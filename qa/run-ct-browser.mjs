@@ -118,7 +118,8 @@ try{
   const accepted=rows.filter(row=>row.accepted).length;
   const angles=rows.flatMap(row=>row.segments?.map(segment=>segment.errorDeg)??[]).filter(Number.isFinite);
   const angleText=angles.length?Math.max(...angles).toFixed(2)+' degrees':'unavailable';
-  const outcomes=rows.map(row=>row.t+' s '+(row.accepted?'gates passed':row.reason)).join(', ');
+  const outcomes=rows.map(row=>row.t+' s '+(row.accepted?'gates passed':row.reason)+
+   (Number.isFinite(row.footErrorMm)?' (foot error '+row.footErrorMm.toFixed(2)+' mm)':'')).join(', ');
   const message=`${kind} ${trialId}: ${accepted}/${sourceFrameCount} passed existing rig gates; max segment error ${angleText}. ${outcomes}`;
   log('REFERENCE RETARGET',message);
   if(process.env.GITHUB_STEP_SUMMARY)console.log('::notice title=Reference retarget::'+message.replaceAll('%','%25').replaceAll('\r','%0D').replaceAll('\n','%0A'));

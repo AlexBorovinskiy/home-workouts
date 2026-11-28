@@ -828,21 +828,31 @@ window.__squatReserveAudit=async(reference=null)=>{
     const track={maxTrunkLean,residual:points=>motionResidual(target,points).residual};
     const fit=solveMotion(null,previous,previous,previousBalance,fixedParameters,0,step,direction,32,track);
     if(!fit){row.reason="infeasible continuity bounds";break}
-    const v=fit.v,knee={r:v[14],l:v[15]},pose=poseVector(v.slice(0,13),knee,v[13]);
+    const v=fit.v.slice(),knee={r:v[14],l:v[15]};
+    // The soft optimizer can end just outside the knee-dependent trunk cap.
+    // Project trunk lean only if it still fits the existing step interval.
+    const upperLean=Math.min(fit.bounds[13][1],maxTrunkLean(v));
+    if(upperLean>=fit.bounds[13][0])v[13]=Math.min(v[13],upperLean);
+    const pose=poseVector(v.slice(0,13),knee,v[13]);
     const checks=inspect(pose.r,pose.legs),points=retargetPoints(pose.r);
     const {rootMm,segments}=motionResidual(target,points);
     const fixedMarginMm=Math.min(...checks.balance.proxies.map(proxy=>margin(fixedSupportPolygon,vec(proxy.point))));
-    const supportAndGeometry=checks.crossHits.length===0&&sideNames.every(s=>{
-     const leg=checks.legs[s];return leg.hipAllowed&&!leg.hits.length&&leg.maxLandmarkErrorMm<=5;
-    });
-    const accepted=supportAndGeometry&&checks.balance.worstMarginMm>=0&&fixedMarginMm>=0&&
-     v[13]<=maxTrunkLean(v)+1e-6&&direction*(v[1]-previous[1])<=1;
-    Object.assign(row,{accepted,rootMm,segments,points,knee,checks,fixedMarginMm,activeBounds:fit.activeBounds});
+    const footErrorMm=Math.max(...sideNames.map(s=>checks.legs[s].maxLandmarkErrorMm));
+    const gates={
+     support:footErrorMm<=5,
+     collisions:checks.crossHits.length===0&&sideNames.every(s=>!checks.legs[s].hits.length),
+     hip:sideNames.every(s=>checks.legs[s].hipAllowed),
+     balance:checks.balance.worstMarginMm>=0&&fixedMarginMm>=0,
+     trunk:v[13]<=maxTrunkLean(v)+1e-6,
+     progression:direction*(v[1]-previous[1])<=1
+    };
+    const accepted=Object.values(gates).every(Boolean);
+    Object.assign(row,{accepted,gates,footErrorMm,rootMm,segments,points,knee,checks,fixedMarginMm,activeBounds:fit.activeBounds});
     rigFrames.push({t:target.t,phase:target.phase,markers:Object.fromEntries(
      Object.entries(points).map(([role,position])=>[role,{position}])
     )});
     retargetStates.push({t:target.t,phase:target.phase,r:pose.r,accepted});
-    if(!accepted){row.reason="support, geometry, balance or continuity gate";break}
+    if(!accepted){row.reason=Object.keys(gates).filter(name=>!gates[name]).join(", ");break}
     previous=v;previousBalance=checks.balance;
     await new Promise(resolve=>setTimeout(resolve,0));
    }
