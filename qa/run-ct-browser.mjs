@@ -124,6 +124,9 @@ try{
    ''
   ];
   await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,lines.join('\n'));
+  const annotation=lines.filter(line=>line.startsWith('- ')).join('\n')
+   .replaceAll('%','%25').replaceAll('\r','%0D').replaceAll('\n','%0A');
+  console.log('::notice title=Squat kinematics::'+annotation);
  }
  log('RESERVE SQUAT SUMMARY',{...reportData,stepAttempts:reportData.stepAttempts.map(x=>({phase:x.phase,target:x.target,delta:x.delta,best:x.alternatives[0]})),groundCandidates:reportData.groundCandidates.map(x=>({score:x.score,heelHeightMismatchMm:x.heelHeightMismatchMm,widthMm:x.widthMm})),jointAttempts:reportData.jointAttempts.map(({variables,angles,...x})=>x),standingAttempts:reportData.standingAttempts.map(x=>({ok:x.ok,max:x.sol.max,score:x.pair.score,balanceOK:x.balanceOK,postureScore:x.postureScore,marginMm:x.checks.balance.nominal.marginMm,worstMarginMm:x.checks.balance.worstMarginMm,lean:x.lean,root:x.sol.v.slice(0,3)})),pictures:pictures.length});
  if(!reportData.frames.length||pictures.length<3)throw Error('Incomplete knee-driven squat diagnostic');
