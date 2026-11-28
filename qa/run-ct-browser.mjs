@@ -101,7 +101,9 @@ try{
   const leveledShankReach=Object.entries(reportData.leveledShankReach).map(([reserve,sides])=>
    reserve+'° reserve: '+Object.entries(sides).map(([side,fit])=>side+' '+(fit?fit.forwardDeg.toFixed(1)+'°':'unavailable')).join(', '));
   const sixDegreeStances=reportData.reserveAttempts.filter(x=>x.reserve===6).map(x=>
-   x.source+' '+x.widthMm.toFixed(0)+' mm / '+(x.ok&&x.balanceOK?'pass':'reject'));
+   x.source+' '+x.widthMm.toFixed(0)+' mm / '+(x.ok&&x.balanceOK?'pass':'reject')+
+   (x.source.endsWith('-width-cap')?', foot '+x.maxMm.toFixed(1)+' mm, balance '+
+    x.worstMarginMm.toFixed(1)+' mm, geometry '+(x.geometryFailures.join(', ')||'pass'):''));
   const accepted=reportData.frames.filter(frame=>frame.diagnosticPass);
   const maxFootError=accepted.length?Math.max(...accepted.flatMap(frame=>Object.values(frame.legs).map(leg=>leg.maxLandmarkErrorMm))):null;
   const minProxyMargin=accepted.length?Math.min(...accepted.map(frame=>frame.balance.worstMarginMm)):null;
