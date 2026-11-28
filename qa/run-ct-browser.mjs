@@ -132,6 +132,8 @@ try{
     ' mm, proxy margin '+rejected.balance.worstMarginMm.toFixed(2)+' mm':'none'),
    '- Most displaced landmark at rejection: '+(rejectedFoot?
     rejectedFoot.side+' '+rejectedFoot.name+', height '+rejectedFoot.height.toFixed(1)+' mm, slide '+rejectedFoot.slide.toFixed(1)+' mm':'none'),
+   '- Active solver bounds at rejection: '+(rejected?.solver.activeBounds?.map(b=>
+    b.name+' '+b.end+' '+b.limit+' ('+b.value.toFixed(1)+')').join(', ')||'none reported'),
    '',
    'The full artifact includes landmarks, balance proxies, collision checks and three rendered viewpoints. These samples do not establish continuous contact or dynamic balance.',
    ''

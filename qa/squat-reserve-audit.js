@@ -517,7 +517,14 @@ window.__squatReserveAudit=async()=>{
    if(score(z)<score(w)-1e-8){v=q;w=z;lambda=Math.max(.0001,lambda*.4)}else lambda=Math.min(1e7,lambda*4);
    if(lambda>=1e7||Math.max(...d.map(Math.abs))<1e-6)break;
   }
-  return {v,max:w.max,score:score(w),iterations,bounds,contactPenalty,margin:w.b.nominal.marginMm,worst:w.b.worstMarginMm};
+  const labels=["pelvis X","pelvis Y","pelvis Z",...sideNames.flatMap(side=>
+   ["hip flexion","hip frontal","hip rotation","ankle","subtalar"].map(joint=>side+" "+joint)),"trunk lean"];
+  const activeBounds=bounds.flatMap(([lo,hi],i)=>{
+   const end=Math.abs(v[i]-lo)<1e-6?0:Math.abs(v[i]-hi)<1e-6?1:null;
+   return end===null?[]:[{name:labels[i],end:end===0?"lower":"upper",value:v[i],
+    limit:Math.abs(bounds[i][end]-globalBounds[i][end])<1e-6?"range":"step"}];
+  });
+  return {v,max:w.max,score:score(w),iterations,bounds,activeBounds,contactPenalty,margin:w.b.nominal.marginMm,worst:w.b.worstMarginMm};
  }
  function inspect(r,parameters){
   const legResults={},crossHits=[];
