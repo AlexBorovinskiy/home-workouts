@@ -68,3 +68,57 @@ export function shankInclinationChanges(frames) {
     return {t: frame.t, changeDeg: angle === null || baseline === null ? null : angle - baseline};
   });
 }
+
+const direction = (a, b) => {
+  if (!a || !b) return null;
+  const delta = sub(b, a), length = Math.hypot(...delta);
+  return length > 0 ? delta.map(value => value / length) : null;
+};
+
+// Scale root displacement once. Compare segment directions on the target
+// lengths, so a different thigh-to-shank ratio cannot stretch the skeleton.
+export function createMotionTargets(frames, setup) {
+  const {root, segments, standingRigPoints, displacementScale} = setup;
+  const standing = frames[0];
+  if (standing?.phase !== 'standing' || !standing.markers[root]?.position ||
+      !finiteVector(standingRigPoints[root], 3) ||
+      !Number.isFinite(displacementScale) || displacementScale <= 0) {
+    throw new Error('A standing root correspondence and explicit displacement scale are required');
+  }
+  const lengths = segments.map(([from, to]) => {
+    if (!finiteVector(standingRigPoints[from], 3) || !finiteVector(standingRigPoints[to], 3)) {
+      throw new Error('Missing rig segment endpoint: ' + from + '–' + to);
+    }
+    const length = Math.hypot(...sub(standingRigPoints[to], standingRigPoints[from]));
+    if (length === 0) throw new Error('Degenerate rig segment: ' + from + '–' + to);
+    return length;
+  });
+  const sourceRoot = standing.markers[root].position;
+  return frames.map(frame => {
+    const position = frame.markers[root]?.position;
+    const rootTarget = position ? sub(position, sourceRoot).map((x, i) =>
+      x * displacementScale + standingRigPoints[root][i]) : null;
+    return {
+      t: frame.t, phase: frame.phase, contacts: frame.contacts, root, rootTarget,
+      segments: segments.map(([from, to], i) => ({
+        from, to, length: lengths[i],
+        unit: direction(frame.markers[from]?.position, frame.markers[to]?.position)
+      }))
+    };
+  });
+}
+
+export function motionResidual(target, rigPoints) {
+  const rootMm = target.rootTarget && rigPoints[target.root] ?
+    sub(rigPoints[target.root], target.rootTarget).map(x => x * 1000) : null;
+  const segments = target.segments.map(({from, to, unit, length}) => {
+    const actual = direction(rigPoints[from], rigPoints[to]);
+    const delta = unit && actual ? sub(actual, unit) : null;
+    return {
+      from, to,
+      errorDeg: delta ? 2 * Math.asin(Math.min(1, Math.hypot(...delta) / 2)) * 180 / Math.PI : null,
+      residualMm: delta ? delta.map(x => x * length * 1000) : null
+    };
+  });
+  return {rootMm, segments, residual: [...(rootMm ?? []), ...segments.flatMap(s => s.residualMm ?? [])]};
+}

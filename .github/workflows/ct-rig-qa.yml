@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - 'codex/squat-kinematics'
+      - 'codex/reference-first'
     paths:
       - 'qa/**'
       - '.github/workflows/ct-rig-qa.yml'
@@ -49,6 +50,8 @@ jobs:
           fi
           python3 -m zipfile -t .qa-cache/fhs.zip
       - name: Run full knee-axis comparison
+        env:
+          REFERENCE_CT_SMOKE: ${{ github.ref == 'refs/heads/codex/reference-first' && '1' || '0' }}
         run: node qa/run-ct-browser.mjs
       - name: Upload QA outputs
         if: always()

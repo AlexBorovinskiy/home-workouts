@@ -3,7 +3,25 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
+import { readReference } from './exercise-reference.mjs';
 
+async function loadRetargetInput() {
+ const inputPath=process.env.EXERCISE_REFERENCE_CONFIG;
+ if(process.env.REFERENCE_CT_SMOKE==='1' && inputPath)throw Error('Choose one reference input');
+ if(process.env.REFERENCE_CT_SMOKE==='1')
+  return {smoke:true,trialId:'CT-ROUND-TRIP',displacementScale:1,stepDurationS:.1};
+ if(!inputPath)return null;
+ const {referenceFile,channelMap,displacementScale,scaleMethod,stepDurationS}=
+  JSON.parse(await fs.readFile(inputPath,'utf8'));
+ if(typeof referenceFile!=='string' || !channelMap || typeof scaleMethod!=='string' || !scaleMethod.trim() ||
+    !Number.isFinite(displacementScale) || displacementScale<=0 || !Number.isFinite(stepDurationS) || stepDurationS<=0)
+  throw Error('Expected referenceFile, channelMap, explicit displacement scale/method and positive stepDurationS');
+ const document=JSON.parse(await fs.readFile(path.resolve(path.dirname(inputPath),referenceFile),'utf8'));
+ return {kind:document.source?.kind,trialId:document.trialId,source:document.source,
+  displacementScale,scaleMethod,stepDurationS,frames:readReference(document,channelMap)};
+}
+
+const retargetInput=await loadRetargetInput();
 const output = path.resolve('qa-results');
 await fs.mkdir(output,{recursive:true});
 const logs=[];
@@ -88,10 +106,25 @@ try{
 
 
  log('RESERVE SQUAT AUDIT START');
- const audit=await page.evaluate(()=>window.__squatReserveAudit());
+ const audit=await page.evaluate(input=>window.__squatReserveAudit(input),retargetInput);
  const {pictures,...reportData}=audit;
  await fs.writeFile(path.join(output,'squat-reserve-audit.json'),JSON.stringify(reportData,null,2));
  for(const p of pictures)await fs.writeFile(path.join(output,p.name),Buffer.from(p.data,'base64'));
+ if(reportData.retargetReport){
+  const {kind,trialId,rows,sourceFrameCount}=reportData.retargetReport;
+  await fs.writeFile(path.join(output,'reference-retarget.json'),JSON.stringify({
+   ...reportData.retargetReport,source:retargetInput.source,scaleMethod:retargetInput.scaleMethod
+  },null,2));
+  const accepted=rows.filter(row=>row.accepted).length;
+  const angles=rows.flatMap(row=>row.segments?.map(segment=>segment.errorDeg)??[]).filter(Number.isFinite);
+  const angleText=angles.length?Math.max(...angles).toFixed(2)+' degrees':'unavailable';
+  const outcomes=rows.map(row=>row.t+' s '+(row.accepted?'gates passed':row.reason)).join(', ');
+  const message=`${kind} ${trialId}: ${accepted}/${sourceFrameCount} passed existing rig gates; max segment error ${angleText}. ${outcomes}`;
+  log('REFERENCE RETARGET',message);
+  if(process.env.GITHUB_STEP_SUMMARY)console.log('::notice title=Reference retarget::'+message.replaceAll('%','%25').replaceAll('\r','%0D').replaceAll('\n','%0A'));
+  if(retargetInput.smoke && (accepted!==sourceFrameCount || !angles.length))
+   throw Error('CT round-trip retarget smoke did not pass; see reference-retarget.json');
+ }
  if(process.env.GITHUB_STEP_SUMMARY){
   const descent=reportData.frames.filter(frame=>frame.phase==='descent'&&frame.diagnosticPass);
   const ascent=reportData.frames.filter(frame=>frame.phase==='ascent'&&frame.diagnosticPass);

@@ -1,0 +1,49 @@
+# Reference-first CT squat adapter
+
+This isolated QA entry point uses the [exercise-reference-v1 format, draft 0.1](https://github.com/AlexBorovinskiy/home-workouts/blob/581991978d8a1d7b3ad6e7f722efdc8d22a8df35/docs/exercise-reference-v1.md).
+Use a calibrated input whose points have been converted to metres. The
+loader applies its declared source-to-canonical transform. The CT adapter
+uses one standing offset and one explicit scale for pelvis displacement.
+It compares lower-limb segment directions on the CT segment lengths.
+Knee angles are solved internally in the CT coordinate systems.
+
+## Run locally
+
+Use the CT browser QA dependencies and FHS archive expected by
+`.github/workflows/ct-rig-qa.yml`. Provide an input JSON alongside a
+configuration file that points to it. The configuration expects these keys.
+
+- `referenceFile` is a path relative to the configuration file.
+- `channelMap` maps each rig role to a source marker name. Map `pelvis` to the hip-centre midpoint and `hipR`, `kneeR`, `ankleR`, `hipL`, `kneeL`, `ankleL` to homologous centres. For the signed shank metric, map `heelR`, `toeR`, `heelL`, `toeL` to the posterior and anterior foot landmarks. The anterior CT landmark is the midpoint of the first and fifth metatarsal-head proxies. Check that the source definitions match.
+- `displacementScale` is the documented conversion from source to rig translation after conversion to metres. `scaleMethod` records how this factor was obtained.
+- `stepDurationS` is the time interval corresponding to one full step of the existing CT continuity budget. Shorter time intervals receive proportionally smaller bounds. Longer gaps receive at most one step budget. Record this engineering setting when comparing runs.
+
+```sh
+EXERCISE_REFERENCE_CONFIG=./local-trial-config.json node qa/run-ct-browser.mjs
+```
+
+The first frame must be labelled standing. The current lower-body adapter
+expects both feet to be marked in contact throughout the input. It holds
+the calibrated CT standing targets, including heel and metatarsal points.
+For unconfirmed contact, missing required markers, or a failed rig gate,
+it records the first interruption and leaves later timestamps untested.
+The source standing foot direction stays fixed for each side's shank
+comparison. No per-frame registration is performed. Toe and heel are
+needed for that metric even when the hip-to-ankle fit is available.
+
+The output `qa-results/reference-retarget.json` records source timestamps,
+signed errors in shank inclination changes, segment direction residuals,
+pelvis residuals, and the existing support, joint and collision checks.
+It also records the mass proxy relative to the fixed support footprint.
+A gate pass says the geometry checks passed at a frame; assess the actual
+tracking residuals and renders separately. The current adapter fits legs
+and pelvis translation. It has no upper-body reference correspondence yet.
+The report includes selected front, side and oblique renders and retains
+the previous prescribed-angle audit alongside the retargeted result.
+
+`REFERENCE_CT_SMOKE=1` runs a self-generated CT round trip for integration
+testing. It supplies neither observed kinematics nor real exercise timing.
+Measured markers and video-estimated landmarks use the same mapping path.
+An estimator must first supply documented spatial calibration, timestamps
+and matching landmark definitions. Frames with unknown scale are rejected
+for the metric fit. The CT support and balance measurements remain proxies.
