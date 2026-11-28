@@ -115,6 +115,8 @@ try{
    '## Squat kinematics',
    '',
    '- Standing candidate: '+reportData.selectedSource,
+   '- Stance probes (accepted excursion and depth): '+reportData.reserveProbes.map(probe=>
+    probe.source+' '+probe.acceptedKneeDeg+'° / '+probe.depthMm.toFixed(1)+' mm').join(', '),
    '- Accepted descent samples: '+descent.length,
    '- Accepted ascent samples: '+ascent.length,
    '- Complete sampled cycle: '+(reportData.cycleComplete?'yes':'no'),
