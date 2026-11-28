@@ -690,14 +690,16 @@ window.__squatReserveAudit=async()=>{
   const initial=[...frozen.v,frozen.lean],initialPose=poseVector(frozen.v,frozen.knee,frozen.lean),initialChecks=inspect(initialPose.r,initialPose.legs);
   const standing={knee:frozen.knee,lean:frozen.lean,pair:{jointOptimized:true},checks:initialChecks};
   const stand={x:initialPose.root[0],y:initialPose.root[1],z:initialPose.root[2],sol:{v:frozen.v},ok:sideNames.every(s=>initialChecks.legs[s].maxLandmarkErrorMm<=5&&initialChecks.legs[s].hipAllowed&&!initialChecks.legs[s].hits.length)&&!initialChecks.crossHits.length,balanceOK:initialChecks.balance.worstMarginMm>=0,lean:frozen.lean,balance:initialChecks.balance,targets:frozen.targets};
+  const fixedSupportPolygon=hull(sideNames.flatMap(s=>contexts[s].targets));
   const states=[],stepAttempts=[],motionSpec={targetKneeDeg:45,kneeStepDeg:2.5,retryStepDeg:1.25,leanStepMaxDeg:3,rootStepMaxMm:[20,18,5],maxLandmarkMm:5,allProxyMarginsNonnegative:true,standingSource:selectedSource,ascent:"independent return solve from last accepted descent pose with the same support targets; full cycle still requires the target knee excursion"};
   let prev=initial.slice(),previousBalance=initialChecks.balance,progress=0,acceptedProgressDeg=0;
   function checkPose(v,knee,sol,phase,delta,returnsToInitial=false){
    const p=poseVector(v.slice(0,13),knee,v[13]),checks=inspect(p.r,p.legs),depth=(stand.y-p.root[1])*1000;
    const landmarkPass=checks.crossHits.length===0&&sideNames.every(s=>{const l=checks.legs[s];return l.hipAllowed&&!l.hits.length&&l.maxLandmarkErrorMm<=5});
    const balanceOK=checks.balance.nominal.marginMm>=0,robustOK=checks.balance.worstMarginMm>=0;
+   const fixedSupportMarginMm=Math.min(...checks.balance.proxies.map(proxy=>margin(fixedSupportPolygon,vec(proxy.point))));
    const prior=results.findLast(frame=>frame.diagnosticPass),dir=phase==="ascent"?-1:1,progression=!prior||dir*(depth-prior.depthMm)>=-1;
-   const result={frame:results.length+1,phase,kneeTargetDeg:knee,depthMm:depth,pelvisBackMm:(stand.x-p.root[0])*1000,pelvisLateralMm:(p.root[2]-stand.z)*1000,trunkLeanDeg:v[13],parameters:p.legs,solver:sol,...checks,landmarkPass,balanceProxyPass:balanceOK,robustProxyPass:robustOK,progression,deltaKneeDeg:delta,returnsToInitial,deltaLeanDeg:prior?v[13]-prior.trunkLeanDeg:0,diagnosticPass:landmarkPass&&robustOK&&progression};
+   const result={frame:results.length+1,phase,kneeTargetDeg:knee,depthMm:depth,pelvisBackMm:(stand.x-p.root[0])*1000,pelvisLateralMm:(p.root[2]-stand.z)*1000,trunkLeanDeg:v[13],parameters:p.legs,solver:sol,...checks,landmarkPass,balanceProxyPass:balanceOK,robustProxyPass:robustOK,fixedSupportMarginMm,progression,deltaKneeDeg:delta,returnsToInitial,deltaLeanDeg:prior?v[13]-prior.trunkLeanDeg:0,diagnosticPass:landmarkPass&&robustOK&&progression};
    return {p,result,v};
   }
   function append(c){results.push(c.result);states.push(c.p.r);if(c.result.diagnosticPass){prev=c.v.slice();previousBalance=c.result.balance}}

@@ -100,6 +100,7 @@ try{
   const accepted=reportData.frames.filter(frame=>frame.diagnosticPass);
   const maxFootError=accepted.length?Math.max(...accepted.flatMap(frame=>Object.values(frame.legs).map(leg=>leg.maxLandmarkErrorMm))):null;
   const minProxyMargin=accepted.length?Math.min(...accepted.map(frame=>frame.balance.worstMarginMm)):null;
+  const minFixedProxyMargin=accepted.length?Math.min(...accepted.map(frame=>frame.fixedSupportMarginMm)):null;
   const lines=[
    '## Squat kinematics',
    '',
@@ -112,6 +113,7 @@ try{
    '- Last accepted descent knee targets: '+(reached?JSON.stringify(reached.kneeTargetDeg):'unavailable'),
    '- Maximum foot landmark error in accepted frames (mm): '+(maxFootError?.toFixed(2)??'unavailable'),
    '- Minimum balance proxy margin in accepted frames (mm): '+(minProxyMargin?.toFixed(2)??'unavailable'),
+   '- Minimum margin against the fixed standing footprint (mm): '+(minFixedProxyMargin?.toFixed(2)??'unavailable'),
    '- First rejected frame: '+(rejected?rejected.phase+' at '+JSON.stringify(rejected.kneeTargetDeg)+
     ' degrees, foot error '+Math.max(...Object.values(rejected.legs).map(leg=>leg.maxLandmarkErrorMm)).toFixed(2)+
     ' mm, proxy margin '+rejected.balance.worstMarginMm.toFixed(2)+' mm':'none'),
