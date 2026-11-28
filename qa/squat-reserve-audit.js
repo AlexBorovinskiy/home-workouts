@@ -438,6 +438,7 @@ window.__squatReserveAudit=async()=>{
     .12*b.nominal.apFromSupportCenterMm,.15*b.nominal.mlFromSupportCenterMm,
     .25*(width-widthGoal),.6*(R.x-L.x)*1000,2*crossed,
     (cfg.widthCapWeight??0)*Math.max(0,width-470),
+    ...pts.map(x=>(cfg.supportCapWeight??0)*Math.max(0,Math.abs(x.y-y)*1000-4.5)),
     .8*(forward[0]-yawGoal*stanceSign),.8*(forward[1]+yawGoal*stanceSign),
     ...b.legs.flatMap(l=>[.35*l.femurTiltDeg,.35*l.shinTiltDeg,.10*l.kneeLateralMm,.12*l.kneeForwardMm]),
     .5*v[12],.2*(v[10]+v[11]),.6*(v[10]-v[11]),...b.legs.map(l=>(cfg.forwardWeight??0)*Math.max(0,-l.kneeForwardMm))];
@@ -668,8 +669,8 @@ window.__squatReserveAudit=async()=>{
     reservePlans.push({reserve,widthGoal:380,yawGoal:15,seed,source:"aligned-shank-"+reserve});
    }
   }
-  for(const {reserve,widthGoal,yawGoal,seed,source,widthCapWeight=0} of reservePlans){
-   const cfg={reserve,flatWeight:5,forwardWeight:.18,widthCapWeight},fit=fitStance(seed,widthGoal,yawGoal,cfg),w=fit.w,p=w.p;
+  for(const {reserve,widthGoal,yawGoal,seed,source,widthCapWeight=0,supportCapWeight=0} of reservePlans){
+   const cfg={reserve,flatWeight:5,forwardWeight:.18,widthCapWeight,supportCapWeight},fit=fitStance(seed,widthGoal,yawGoal,cfg),w=fit.w,p=w.p;
    floorY=w.y;for(let j=0;j<2;j++)contexts[sideNames[j]].targets=w.pts.slice(3*j,3*j+3).map(x=>{const q=x.clone();q.y=floorY;return q});
    const checks=inspect(p.r,p.legs),ok=w.width>=160&&w.width<=480&&!checks.crossHits.length&&sideNames.every(s=>{const q=checks.legs[s];return q.hipAllowed&&!q.hits.length&&q.maxLandmarkErrorMm<=5});
    const candidate={source,reserve,widthGoal,yawGoal,widthMm:w.width,v:p.q,knee:p.knee,lean:p.lean,floorY,targets:Object.fromEntries(sideNames.map(s=>[s,contexts[s].targets.map(v=>v.toArray())])),checks,ok,balanceOK:checks.balance.worstMarginMm>=0,maxMm:w.flatMaxMm,score:fit.score,angles:p.legs};
@@ -679,6 +680,10 @@ window.__squatReserveAudit=async()=>{
    // interior margin guides the soft solver; acceptance remains 480 mm.
    if(reserve===6&&widthGoal===300&&w.width>480&&widthCapWeight===0)
     reservePlans.push({reserve,widthGoal,yawGoal,seed:fit.v,source:source+"-width-cap",widthCapWeight:2});
+   // Run #48 recovered width but moved one support landmark too far from
+   // the floor. Search the same joint bounds with both constraints active.
+   if(widthCapWeight&&supportCapWeight===0&&w.width<=480&&w.flatMaxMm>5)
+    reservePlans.push({reserve,widthGoal,yawGoal,seed:fit.v,source:source+"-support-cap",widthCapWeight,supportCapWeight:12});
    console.log("STANCE RESERVE "+JSON.stringify({source:candidate.source,ok,balanceOK:candidate.balanceOK,maxMm:candidate.maxMm,margin:checks.balance.worstMarginMm,widthMm:w.width,angles:p.legs,kneeForwardMm:checks.balance.legs.map(l=>l.kneeForwardMm)}));
    await new Promise(r=>setTimeout(r,0));
   }
