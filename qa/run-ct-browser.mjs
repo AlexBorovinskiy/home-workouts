@@ -100,6 +100,8 @@ try{
   const shankAngles=frame=>frame?frame.balance.legs.map(leg=>leg.s+' '+leg.shinForwardDeg.toFixed(1)+'°').join(', '):'unavailable';
   const leveledShankReach=Object.entries(reportData.leveledShankReach).map(([reserve,sides])=>
    reserve+'° reserve: '+Object.entries(sides).map(([side,fit])=>side+' '+(fit?fit.forwardDeg.toFixed(1)+'°':'unavailable')).join(', '));
+  const sixDegreeStances=reportData.reserveAttempts.filter(x=>x.reserve===6).map(x=>
+   x.source+' '+x.widthMm.toFixed(0)+' mm / '+(x.ok&&x.balanceOK?'pass':'reject'));
   const accepted=reportData.frames.filter(frame=>frame.diagnosticPass);
   const maxFootError=accepted.length?Math.max(...accepted.flatMap(frame=>Object.values(frame.legs).map(leg=>leg.maxLandmarkErrorMm))):null;
   const minProxyMargin=accepted.length?Math.min(...accepted.map(frame=>frame.balance.worstMarginMm)):null;
@@ -116,6 +118,7 @@ try{
    '- Last accepted descent knee targets: '+(reached?JSON.stringify(reached.kneeTargetDeg):'unavailable'),
    '- Signed forward shank angles, standing → deepest accepted descent: '+shankAngles(reportData.frames[0])+' → '+shankAngles(reached),
    '- Closest unilateral level-foot angles to vertical: '+leveledShankReach.join(' | '),
+   '- Six-degree reserve stance trials (achieved widths): '+sixDegreeStances.join(', '),
    '- Maximum foot landmark error in accepted frames (mm): '+(maxFootError?.toFixed(2)??'unavailable'),
    '- Minimum balance proxy margin in accepted frames (mm): '+(minProxyMargin?.toFixed(2)??'unavailable'),
    '- Minimum margin against the fixed standing footprint (mm): '+(minFixedProxyMargin?.toFixed(2)??'unavailable'),

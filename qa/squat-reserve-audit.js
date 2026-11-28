@@ -647,7 +647,10 @@ window.__squatReserveAudit=async()=>{
   const reserveSeed=bestOld[0]?.variables??[0,0,0,18,-20,0,0,0,18,-25,5,5,0];
   const reservePlans=[],leveledShankReach={};
   for(const reserve of [3,6,9]){
-   for(const widthGoal of [380,450])for(const yawGoal of [15,25]){
+   // In run #40 the 6-degree reserve stances passed contact and the
+   // balance proxies but exceeded the 480 mm bilateral width limit.
+   const widthGoals=reserve===6?[300,340,380,450]:[380,450];
+   for(const widthGoal of widthGoals)for(const yawGoal of [15,25]){
     reservePlans.push({reserve,widthGoal,yawGoal,seed:reserveSeed,source:"reserve-"+reserve+"-"+widthGoal+"-"+yawGoal});
    }
    // Use a seed already screened for joint bounds, unilateral mesh crossing and
