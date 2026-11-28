@@ -655,20 +655,21 @@ window.__squatReserveAudit=async()=>{
   // report values; recalculated alternatives remain available for comparison.
   const baselineFrozen={v:[0,0,0,3.2313820620430644,-3.796441456214261,1.7460904667916544,23,-23,2.3059074133334847,3.837202427482215,-12.863641185631314,21,-33.64468346691952],knee:{r:0,l:0},lean:10,floorY:-0.9392648578945559,targets:{r:[[0.047558644812759815,-0.9392648578945559,0.23601935181670725],[0.1920929469434221,-0.9392648578945559,0.2592059564247957],[0.15355750582002384,-0.9392648578945559,0.31329477391680044]],l:[[0.04700629349020352,-0.9392648578945559,-0.21668745402059786],[0.19410775004635775,-0.9392648578945559,-0.23644744235416082],[0.15576744643237497,-0.9392648578945559,-0.29158601977213283]]}};
 
-  // Compare actual short motion trials before selecting a stance. A good
-  // static fit alone is insufficient. Never modify the targets mid-trial.
+  // A good static fit is insufficient. Compare each feasible reserve stance
+  // through the first failed angle in run #40 with its support targets fixed.
   const reserveProbes=[];
   const available=[...reserveAttempts.filter(x=>x.ok&&x.balanceOK),...bestOld.filter(x=>x.ok&&x.checks.balance.worstMarginMm>=0).map((x,j)=>({source:"previous-alternative-"+j,v:x.sol.v,knee:x.knee,lean:x.lean,floorY:x.floorY,targets:x.targets,checks:x.checks,reserve:0,maxMm:x.sol.max,score:x.sol.score}))];
   available.sort((a,b)=>b.reserve-a.reserve||a.maxMm-b.maxMm||b.checks.balance.worstMarginMm-a.checks.balance.worstMarginMm);
-  const shortlist=[{...baselineFrozen,source:"run38-frozen-baseline",reserve:0}];
-  for(const reserve of [9,6,3,0]){const q=available.find(x=>x.reserve===reserve);if(q)shortlist.push(q)}
+  const shortlist=[{...baselineFrozen,source:"run38-frozen-baseline",reserve:0},...available.filter(x=>x.reserve>0)];
+  const previousAlternative=available.find(x=>x.reserve===0);
+  if(previousAlternative)shortlist.push(previousAlternative);
   for(const q of shortlist){
    floorY=q.floorY;for(const s of sideNames)contexts[s].targets=q.targets[s].map(vec);
    const initial=[...q.v,q.lean],k0=typeof q.knee==="number"?{r:q.knee,l:q.knee}:q.knee;
    let v=initial.slice(),p=poseVector(q.v,k0,q.lean),checks=inspect(p.r,p.legs),b=checks.balance,last=0,depth=0,stop=null;
    const rows=[];
    const good=c=>!c.crossHits.length&&c.balance.worstMarginMm>=0&&sideNames.every(s=>{const l=c.legs[s];return l.hipAllowed&&!l.hits.length&&l.maxLandmarkErrorMm<=5});
-   if(good(checks))for(let target=2.5;target<=10;target+=2.5){
+   if(good(checks))for(let target=2.5;target<=15;target+=2.5){
     const knee={r:k0.r+target,l:k0.l+target},sol=solveMotion(knee,v,v,b,initial,target,2.5,1);
     if(!sol){stop="infeasible bounds";break}
     p=poseVector(sol.v.slice(0,13),knee,sol.v[13]);checks=inspect(p.r,p.legs);
