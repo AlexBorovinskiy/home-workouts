@@ -1,5 +1,11 @@
 name: CT rig browser QA
 on:
+  push:
+    branches:
+      - 'codex/squat-kinematics'
+    paths:
+      - 'qa/**'
+      - '.github/workflows/ct-rig-qa.yml'
   pull_request:
     paths:
       - 'qa/**'
