@@ -1,0 +1,23 @@
+name: UI-PRMD reference intake
+on:
+  push:
+    branches: [qa/ui-prmd-reference-intake]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parser smoke tests
+        run: python3 qa/ui_prmd_intake.py --selftest
+      - name: Download pinned public source
+        run: curl --fail --location --retry 3 --retry-delay 3 --max-time 480 'https://zenodo.org/records/23104965/files/Segmented%20Movements.zip?download=1' -o /tmp/ui-prmd.zip
+      - name: Inspect measured trial
+        run: python3 qa/ui_prmd_intake.py --archive /tmp/ui-prmd.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui-prmd-s02-e01-raw-intake
+          path: qa-results/ui-prmd/
+          if-no-files-found: error
