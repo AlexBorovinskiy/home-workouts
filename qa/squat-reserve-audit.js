@@ -58,7 +58,9 @@ window.__squatReserveAudit=async()=>{
    // Construct approximate FOOT frame (not laboratory standing frame).
    // Infer plantar support landmarks from low-y subsets, use first/fifth
    // metatarsal head positions to distinguish medial/lateral.
-   const low=p=>rigCenter(rigRegion(p,"y",false,.12)),frontHead=p=>low(rigRegion(p,"x",true,.25)),heel=low(rigRegion(calc,"x",false,.35)),medHead=frontHead(m1),latHead=frontHead(m5),fore=medHead.clone().add(latHead).multiplyScalar(.5);
+   const soleRegions=[rigRegion(calc,"x",false,.35),rigRegion(m1,"x",true,.25),rigRegion(m5,"x",true,.25)];
+   const soleLandmarks=fraction=>soleRegions.map(p=>rigCenter(rigRegion(p,"y",false,fraction)));
+   const [heel,medHead,latHead]=soleLandmarks(.12),fore=medHead.clone().add(latHead).multiplyScalar(.5);
    const forward=fore.clone().sub(heel).normalize(),medial=medHead.clone().sub(latHead);medial.addScaledVector(forward,-medial.dot(forward)).normalize();
    const up=forward.clone().cross(medial).normalize();if(up.y<0)up.negate();
    if(up.y<.5||forward.x<.5||Math.abs(medial.z)<.5)throw Error("Unexpected foot anatomical frame "+side);
@@ -252,7 +254,8 @@ window.__squatReserveAudit=async()=>{
    extension.sampledRange=[testedLo,hi];extension.interpolation="linear extension; quarter-degree samples at four ankle angles; not clinical ROM or continuous proof";
    console.log("STANCE EXTENSION "+side+" "+JSON.stringify({range:extension.sampledRange,stop:extension.stop,ankle:extension.testAnkleDeg,steps:extension.steps.map(x=>[x.deg,x.checked,x.accepted])}));
    contexts[side]={...contexts[side],subRange:[testedLo,hi],extension,os,gs,hitList,heel,medHead,latHead,up,forward,medial,ac,ax,k,pivot,
-    contact(r){const cm=r.moves.get("calcn_"+side),x=r.lowerExtras.get(side);return [heel.clone().applyMatrix4(cm),medHead.clone().applyMatrix4(cm).applyMatrix4(x.midDelta),latHead.clone().applyMatrix4(cm).applyMatrix4(x.midDelta)]},
+    contact(r,[h,m,l]=[heel,medHead,latHead]){const cm=r.moves.get("calcn_"+side),x=r.lowerExtras.get(side);return [h.clone().applyMatrix4(cm),m.clone().applyMatrix4(cm).applyMatrix4(x.midDelta),l.clone().applyMatrix4(cm).applyMatrix4(x.midDelta)]},
+    soleLandmarks,
     footMeshes:[...os].filter(([n])=>!["TIBIA","FIBULA","TALUS","FEMUR","PATELLA"].includes(n)).map(([name,o])=>({name,o,points:ctPoints(o.geometry,4000)}))
    };
   }catch(e){for(const g of gs.values()){g.boundsTree=null;g.dispose()}throw e}
@@ -733,6 +736,20 @@ window.__squatReserveAudit=async()=>{
 
   floorY=frozen.floorY;for(const s of sideNames)contexts[s].targets=frozen.targets[s].map(vec);
   const initial=[...frozen.v,frozen.lean],initialPose=poseVector(frozen.v,frozen.knee,frozen.lean),initialChecks=inspect(initialPose.r,initialPose.legs);
+  // Compare sagittal orientation of alternative surface samples without moving
+  // the skeleton or replacing any landmark in the solver or acceptance test.
+  const solePlaneSensitivity=Object.fromEntries(sideNames.map(side=>{
+   const c=contexts[side];
+   const pitch=points=>{
+    const [heel,medial,lateral]=points;
+    const axis=medial.clone().add(lateral).multiplyScalar(.5).sub(heel);
+    return Math.atan2(axis.y,Math.hypot(axis.x,axis.z))/rad;
+   };
+   const reference=pitch(c.contact(initialPose.r));
+   const comparisons=[.05,.12,.25].map(fraction=>({fraction,
+    pitchDeltaDeg:pitch(c.contact(initialPose.r,c.soleLandmarks(fraction)))-reference}));
+   return [side,comparisons];
+  }));
   const standing={knee:frozen.knee,lean:frozen.lean,pair:{jointOptimized:true},checks:initialChecks};
   const stand={x:initialPose.root[0],y:initialPose.root[1],z:initialPose.root[2],sol:{v:frozen.v},ok:sideNames.every(s=>initialChecks.legs[s].maxLandmarkErrorMm<=5&&initialChecks.legs[s].hipAllowed&&!initialChecks.legs[s].hits.length)&&!initialChecks.crossHits.length,balanceOK:initialChecks.balance.worstMarginMm>=0,lean:frozen.lean,balance:initialChecks.balance,targets:frozen.targets};
   const fixedSupportPolygon=hull(sideNames.flatMap(s=>contexts[s].targets));
@@ -846,7 +863,7 @@ window.__squatReserveAudit=async()=>{
   }finally{scene.remove(overlay);overlay.geometry.dispose();overlay.material.dispose()}
   const prefix=results.findIndex(x=>!x.diagnosticPass),last=prefix<0?results.length-1:prefix-1;
   const summaries=Object.fromEntries(sideNames.map(s=>[s,{maxLandmarkErrorMm:Math.max(...results.map(x=>x.legs[s].maxLandmarkErrorMm)),maxSlideMm:Math.max(...results.flatMap(x=>x.legs[s].landmarkSlideMm)),hitFrames:results.filter(x=>x.legs[s].hits.length).length,hipBlockedFrames:results.filter(x=>!x.legs[s].hipAllowed).length,angles:Object.fromEntries(Object.keys(results[0].legs[s].angles).map(k=>[k,[Math.min(...results.map(x=>x.legs[s].angles[k])),Math.max(...results.map(x=>x.legs[s].angles[k]))]]))}]));
-  visibility();fit();return {method:"Compare run #38 baseline with reserve-constrained stance variants using short fixed-target motion probes; coupled 14-variable lower-body and trunk optimizer, prescribed knee progression to 45 degrees in 2.5-degree steps with 1.25-degree retry, all three illustrative mass proxies inside support hull, explicit per-step continuity bounds, 5 mm landmark engineering criterion with per-point violation recovery after a failed motion fit. Return independently from the last accepted descent pose; a partial descent and return do not count as a full cycle. 102 same-leg and 441 cross-leg pairs, hip limits. No floor sole, balance or load proof, no production change.",floorY,standing:{...stand,knee:standing.knee,jointOptimized:true},motionSpec,stepAttempts,acceptedProgressDeg,descentComplete,returnedToStart,cycleComplete,reserveAttempts:reserveAttempts.map(x=>({source:x.source,reserve:x.reserve,widthMm:x.widthMm,ok:x.ok,balanceOK:x.balanceOK,maxMm:x.maxMm,worstMarginMm:x.checks.balance.worstMarginMm,geometryFailures:[...x.checks.crossHits,...sideNames.flatMap(side=>{const leg=x.checks.legs[side];return [...(leg.hipAllowed?[]:[side+" hip"]),...leg.hits]})],angles:x.angles,kneeForwardMm:x.checks.balance.legs.map(l=>l.kneeForwardMm)})),reserveProbes,selectedSource,leveledShankReach,jointAttempts:jointAttempts.map(x=>({widthGoal:x.widthGoal,yawGoal:x.yawGoal,widthMm:x.pair.widthMm,ok:x.ok,balanceOK:x.balanceOK,marginMm:x.checks.balance.nominal.marginMm,worstMarginMm:x.checks.balance.worstMarginMm,maxMm:x.sol.max,knee:x.knee,lean:x.lean,variables:x.variables,angles:Object.fromEntries(sideNames.map(s=>[s,x.checks.legs[s].angles]))})),extensions:Object.fromEntries(sideNames.map(s=>[s,contexts[s].extension])),groundCandidates:groundCandidates.slice(0,12),diagnostics,pairStats,standingAttempts:attempts,frames:results,summaries,crossHitFrames:results.filter(x=>x.crossHits.length).length,acceptedPrefixFrames:last+1,acceptedDepthMm:last>=0?Math.max(...results.slice(0,last+1).map(x=>x.depthMm)):null,captures,pictures};
+  visibility();fit();return {method:"Compare run #38 baseline with reserve-constrained stance variants using short fixed-target motion probes; coupled 14-variable lower-body and trunk optimizer, prescribed knee progression to 45 degrees in 2.5-degree steps with 1.25-degree retry, all three illustrative mass proxies inside support hull, explicit per-step continuity bounds, 5 mm landmark engineering criterion with per-point violation recovery after a failed motion fit. Return independently from the last accepted descent pose; a partial descent and return do not count as a full cycle. 102 same-leg and 441 cross-leg pairs, hip limits. No floor sole, balance or load proof, no production change.",floorY,standing:{...stand,knee:standing.knee,jointOptimized:true},motionSpec,stepAttempts,acceptedProgressDeg,descentComplete,returnedToStart,cycleComplete,reserveAttempts:reserveAttempts.map(x=>({source:x.source,reserve:x.reserve,widthMm:x.widthMm,ok:x.ok,balanceOK:x.balanceOK,maxMm:x.maxMm,worstMarginMm:x.checks.balance.worstMarginMm,geometryFailures:[...x.checks.crossHits,...sideNames.flatMap(side=>{const leg=x.checks.legs[side];return [...(leg.hipAllowed?[]:[side+" hip"]),...leg.hits]})],angles:x.angles,kneeForwardMm:x.checks.balance.legs.map(l=>l.kneeForwardMm)})),reserveProbes,selectedSource,leveledShankReach,solePlaneSensitivity,jointAttempts:jointAttempts.map(x=>({widthGoal:x.widthGoal,yawGoal:x.yawGoal,widthMm:x.pair.widthMm,ok:x.ok,balanceOK:x.balanceOK,marginMm:x.checks.balance.nominal.marginMm,worstMarginMm:x.checks.balance.worstMarginMm,maxMm:x.sol.max,knee:x.knee,lean:x.lean,variables:x.variables,angles:Object.fromEntries(sideNames.map(s=>[s,x.checks.legs[s].angles]))})),extensions:Object.fromEntries(sideNames.map(s=>[s,contexts[s].extension])),groundCandidates:groundCandidates.slice(0,12),diagnostics,pairStats,standingAttempts:attempts,frames:results,summaries,crossHitFrames:results.filter(x=>x.crossHits.length).length,acceptedPrefixFrames:last+1,acceptedDepthMm:last>=0?Math.max(...results.slice(0,last+1).map(x=>x.depthMm)):null,captures,pictures};
  }finally{
   for(const s of sideNames){hipQueries[s].dispose();for(const g of contexts[s].gs.values()){g.boundsTree=null;g.dispose()}}
  }

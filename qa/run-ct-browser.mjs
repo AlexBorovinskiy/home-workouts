@@ -123,6 +123,8 @@ try{
    '- Last accepted descent knee targets: '+(reached?JSON.stringify(reached.kneeTargetDeg):'unavailable'),
    '- Signed forward shank angles, standing → deepest accepted descent: '+shankAngles(reportData.frames[0])+' → '+shankAngles(reached),
    '- Closest unilateral level-foot angles to vertical: '+leveledShankReach.join(' | '),
+   '- Standing foot plane pitch change by surface sample: '+Object.entries(reportData.solePlaneSensitivity)
+    .map(([side,rows])=>side+' '+rows.map(row=>Math.round(row.fraction*100)+'% '+row.pitchDeltaDeg.toFixed(1)+'°').join(', ')).join(' | '),
    '- Six-degree reserve stance trials (achieved widths): '+sixDegreeStances.join(', '),
    '- Maximum foot landmark error in accepted frames (mm): '+(maxFootError?.toFixed(2)??'unavailable'),
    '- Minimum balance proxy margin in accepted frames (mm): '+(minProxyMargin?.toFixed(2)??'unavailable'),
