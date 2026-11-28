@@ -106,6 +106,9 @@ try{
   const maxFootError=accepted.length?Math.max(...accepted.flatMap(frame=>Object.values(frame.legs).map(leg=>leg.maxLandmarkErrorMm))):null;
   const minProxyMargin=accepted.length?Math.min(...accepted.map(frame=>frame.balance.worstMarginMm)):null;
   const minFixedProxyMargin=accepted.length?Math.min(...accepted.map(frame=>frame.fixedSupportMarginMm)):null;
+  const rejectedFoot=rejected?Object.entries(rejected.legs).flatMap(([side,leg])=>
+   leg.landmarkHeightMm.map((height,i)=>({side,height,slide:leg.landmarkSlideMm[i],name:['heel','first metatarsal','fifth metatarsal'][i]}))
+  ).sort((a,b)=>Math.hypot(b.height,b.slide)-Math.hypot(a.height,a.slide))[0]:null;
   const lines=[
    '## Squat kinematics',
    '',
@@ -125,6 +128,8 @@ try{
    '- First rejected frame: '+(rejected?rejected.phase+' at '+JSON.stringify(rejected.kneeTargetDeg)+
     ' degrees, foot error '+Math.max(...Object.values(rejected.legs).map(leg=>leg.maxLandmarkErrorMm)).toFixed(2)+
     ' mm, proxy margin '+rejected.balance.worstMarginMm.toFixed(2)+' mm':'none'),
+   '- Most displaced landmark at rejection: '+(rejectedFoot?
+    rejectedFoot.side+' '+rejectedFoot.name+', height '+rejectedFoot.height.toFixed(1)+' mm, slide '+rejectedFoot.slide.toFixed(1)+' mm':'none'),
    '',
    'The full artifact includes landmarks, balance proxies, collision checks and three rendered viewpoints. These samples do not establish continuous contact or dynamic balance.',
    ''
