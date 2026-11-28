@@ -47,3 +47,14 @@ Measured markers and video-estimated landmarks use the same mapping path.
 An estimator must first supply documented spatial calibration, timestamps
 and matching landmark definitions. Frames with unknown scale are rejected
 for the metric fit. The CT support and balance measurements remain proxies.
+
+## Verified integration result
+
+The CT browser run at `896d363` passed support, hip, collision, balance
+and continuity checks in all three synthetic frames. Maximum direction
+error was 0.24° and maximum foot landmark error was 1.52 mm. The legacy
+squat audit in the same run retained its 16.3 mm accepted depth.
+These numbers only describe the synthetic integration run. No measured
+trial was available for retargeting. The run produced screenshots, but
+the archive could not be downloaded through the task environment.
+[Run and annotation](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46192994969)
