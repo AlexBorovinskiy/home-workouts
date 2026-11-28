@@ -655,13 +655,7 @@ window.__squatReserveAudit=async()=>{
   const bestOld=attempts.filter(x=>x.pair.jointOptimized).sort((a,b)=>Number(b.ok&&b.balanceOK)-Number(a.ok&&a.balanceOK)||a.sol.score-b.sol.score);
   const reserveSeed=bestOld[0]?.variables??[0,0,0,18,-20,0,0,0,18,-25,5,5,0];
   const reservePlans=[],leveledShankReach={};
-  for(const reserve of [3,6,9]){
-   // In run #40 the 6-degree reserve stances passed contact and the
-   // balance proxies but exceeded the 480 mm bilateral width limit.
-   const widthGoals=reserve===6?[300,340,380,450]:[380,450];
-   for(const widthGoal of widthGoals)for(const yawGoal of [15,25]){
-    reservePlans.push({reserve,widthGoal,yawGoal,seed:reserveSeed,source:"reserve-"+reserve+"-"+widthGoal+"-"+yawGoal});
-   }
+  for(const reserve of [0,3,6,9]){
    // Use a seed already screened for joint bounds, unilateral mesh crossing and
    // hip clearance. The bilateral optimizer still has to pass all stance gates.
    const aligned=sideNames.map(s=>{
@@ -671,6 +665,14 @@ window.__squatReserveAudit=async()=>{
    leveledShankReach[reserve]=Object.fromEntries(sideNames.map((s,i)=>[s,aligned[i]?{
     forwardDeg:aligned[i].shinForwardDeg,ankle:aligned[i].p[4],subtalar:aligned[i].p[5]
    }:null]));
+   // Report zero reserve for diagnosis only.
+   if(reserve===0)continue;
+   // In run #40 the 6-degree reserve stances passed contact and the
+   // balance proxies but exceeded the 480 mm bilateral width limit.
+   const widthGoals=reserve===6?[300,340,380,450]:[380,450];
+   for(const widthGoal of widthGoals)for(const yawGoal of [15,25]){
+    reservePlans.push({reserve,widthGoal,yawGoal,seed:reserveSeed,source:"reserve-"+reserve+"-"+widthGoal+"-"+yawGoal});
+   }
    if(aligned.every(Boolean)){
     const seed=[...aligned.flatMap(({p})=>[...p.slice(0,3),p[4],p[5]]),...aligned.map(({p})=>p[3]),5];
     reservePlans.push({reserve,widthGoal:380,yawGoal:15,seed,source:"aligned-shank-"+reserve});
