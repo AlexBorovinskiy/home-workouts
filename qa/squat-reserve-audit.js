@@ -393,14 +393,15 @@ window.__squatReserveAudit=async()=>{
    const c=contexts[s],H=vec(hipCenterProfile[s]).applyMatrix4(r.moves.get("pelvis")),K=axisModel.sides[s].geom.center.clone().applyMatrix4(r.moves.get("femur_"+s)),A=c.ac.clone().applyMatrix4(r.moves.get("tibia_"+s)),F=c.contact(r).reduce((v,p)=>v.add(p),new THREE.Vector3()).multiplyScalar(1/3);
    const femur=H.clone().sub(K).normalize(),shin=K.clone().sub(A).normalize(),foot=c.contact(r),forward=foot[1].clone().add(foot[2]).multiplyScalar(.5).sub(foot[0]);forward.y=0;forward.normalize();
    const lateral=new THREE.Vector3(-forward.z,0,forward.x),kneeOffset=K.clone().sub(A);
-   return {s,H,K,A,F,thigh:H.clone().lerp(K,.43),shank:K.clone().lerp(A,.43),femurTiltDeg:Math.acos(clamp(femur.y,-1,1))/rad,shinTiltDeg:Math.acos(clamp(shin.y,-1,1))/rad,kneeLateralMm:kneeOffset.dot(lateral)*1000,kneeForwardMm:kneeOffset.dot(forward)*1000};
+   const shinForwardDeg=Math.atan2(shin.dot(forward),shin.y)/rad;
+   return {s,H,K,A,F,thigh:H.clone().lerp(K,.43),shank:K.clone().lerp(A,.43),femurTiltDeg:Math.acos(clamp(femur.y,-1,1))/rad,shinTiltDeg:Math.acos(clamp(shin.y,-1,1))/rad,shinForwardDeg,kneeLateralMm:kneeOffset.dot(lateral)*1000,kneeForwardMm:kneeOffset.dot(forward)*1000};
   });
   const proxies=[["lightUpper",.55,.50],["nominal",.60,.55],["heavyUpper",.65,.60]].map(([id,w,frac])=>{
    const v=hip.clone().lerp(head,frac).multiplyScalar(w),legMass=(1-w)/2;
    for(const l of legs)v.addScaledVector(l.thigh,legMass*.70).addScaledVector(l.shank,legMass*.225).addScaledVector(l.F,legMass*.075);
    return {id,point:v.toArray(),marginMm:margin(poly,v),apFromSupportCenterMm:(v.x-center.x)*1000,mlFromSupportCenterMm:(v.z-center.z)*1000};
   });
-  return {supportPolygonXZ:poly,center:center.toArray(),hip:hip.toArray(),head:head.toArray(),hipMarginMm:margin(poly,hip),torsoTiltDeg:Math.acos(clamp(torso.y,-1,1))/rad,nominal:proxies[1],worstMarginMm:Math.min(...proxies.map(x=>x.marginMm)),proxies,legs:legs.map(({s,femurTiltDeg,shinTiltDeg,kneeLateralMm,kneeForwardMm})=>({s,femurTiltDeg,shinTiltDeg,kneeLateralMm,kneeForwardMm}))};
+  return {supportPolygonXZ:poly,center:center.toArray(),hip:hip.toArray(),head:head.toArray(),hipMarginMm:margin(poly,hip),torsoTiltDeg:Math.acos(clamp(torso.y,-1,1))/rad,nominal:proxies[1],worstMarginMm:Math.min(...proxies.map(x=>x.marginMm)),proxies,legs:legs.map(({s,femurTiltDeg,shinTiltDeg,shinForwardDeg,kneeLateralMm,kneeForwardMm})=>({s,femurTiltDeg,shinTiltDeg,shinForwardDeg,kneeLateralMm,kneeForwardMm}))};
  }
  function postureRank(b,standing=false){
   // Reject an outside nominal projection separately; rank positive margin,
