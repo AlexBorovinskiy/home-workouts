@@ -740,6 +740,19 @@ window.__squatReserveAudit=async()=>{
   }
   function append(c){results.push(c.result);states.push(c.p.r);if(c.result.diagnosticPass){prev=c.v.slice();previousBalance=c.result.balance}}
   append(checkPose(initial,frozen.knee,{v:frozen.v,max:Math.max(...sideNames.map(s=>initialChecks.legs[s].maxLandmarkErrorMm)),score:0},"standing",0));
+  function leveledMotionSeed(knee,previous){
+   const translation=new THREE.Vector3(),legs={};
+   for(const [i,side] of sideNames.entries()){
+    const offset=3+i*5;
+    const solved=levelLeg(side,knee[side],previous[offset+3],previous[offset+4]);
+    legs[side]=solved.p;
+    for(const [j,point] of solved.points.entries())
+     translation.add(contexts[side].targets[j].clone().sub(vec(point)));
+   }
+   // A shared root translation matches the mean of the planted targets.
+   // solveMotion projects this seed into the existing per-step joint bounds.
+   return [...flatten(translation.multiplyScalar(1000/6).toArray(),legs),previous[13]];
+  }
   function tryStep(target,delta,phase){
    const knee={r:frozen.knee.r+target,l:frozen.knee.l+target},direction=phase==="ascent"?-1:1;
    const seeds=[prev.slice(),prev.slice(),prev.slice()];
@@ -766,6 +779,10 @@ window.__squatReserveAudit=async()=>{
      if(candidate.result.diagnosticPass)break;
      if(candidate.result.solver.max<bestSupport.result.solver.max)bestSupport=candidate;
     }
+    if(!candidates.some(c=>c.result.diagnosticPass)){
+     const planted=evaluateSeed(leveledMotionSeed(knee,prev),32);
+     if(planted)candidates.push(toCandidate({...planted,seedKind:"leveled-foot"}));
+    }
    }
    const bounds=candidates[0]?.result.solver.bounds;
    if(phase==="ascent"&&Math.abs(target)<1e-8&&bounds?.every(([lo,hi],j)=>initial[j]>=lo-1e-8&&initial[j]<=hi+1e-8)){
@@ -777,7 +794,7 @@ window.__squatReserveAudit=async()=>{
    candidates.sort((a,b)=>Number(b.result.diagnosticPass)-Number(a.result.diagnosticPass)||
     Number(b.result.returnsToInitial)-Number(a.result.returnsToInitial)||a.result.solver.score-b.result.solver.score);
    const best=candidates[0];
-   stepAttempts.push({phase,target,delta,alternatives:candidates.map(c=>({pass:c.result.diagnosticPass,landmark:c.result.landmarkPass,robust:c.result.robustProxyPass,progression:c.result.progression,contactPenalty:c.result.solver.contactPenalty,returnsToInitial:c.result.returnsToInitial,max:c.result.solver.max,worst:c.result.balance.worstMarginMm,lean:c.result.trunkLeanDeg,depth:c.result.depthMm,score:c.result.solver.score}))});
+   stepAttempts.push({phase,target,delta,alternatives:candidates.map(c=>({pass:c.result.diagnosticPass,landmark:c.result.landmarkPass,robust:c.result.robustProxyPass,progression:c.result.progression,contactPenalty:c.result.solver.contactPenalty,seedKind:c.result.solver.seedKind,returnsToInitial:c.result.returnsToInitial,max:c.result.solver.max,worst:c.result.balance.worstMarginMm,lean:c.result.trunkLeanDeg,depth:c.result.depthMm,score:c.result.solver.score}))});
    console.log("SQUAT STEP "+JSON.stringify({phase,target,delta,best:stepAttempts.at(-1).alternatives[0]??null}));
    return best;
   }
