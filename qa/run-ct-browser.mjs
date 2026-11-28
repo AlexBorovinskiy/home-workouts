@@ -95,8 +95,11 @@ try{
  if(process.env.GITHUB_STEP_SUMMARY){
   const descent=reportData.frames.filter(frame=>frame.phase==='descent'&&frame.diagnosticPass);
   const ascent=reportData.frames.filter(frame=>frame.phase==='ascent'&&frame.diagnosticPass);
-  const failure=reportData.stepAttempts.findLast(step=>!step.alternatives.some(candidate=>candidate.pass));
+  const rejected=reportData.frames.find(frame=>!frame.diagnosticPass);
   const reached=descent.at(-1);
+  const accepted=reportData.frames.filter(frame=>frame.diagnosticPass);
+  const maxFootError=accepted.length?Math.max(...accepted.flatMap(frame=>Object.values(frame.legs).map(leg=>leg.maxLandmarkErrorMm))):null;
+  const minProxyMargin=accepted.length?Math.min(...accepted.map(frame=>frame.balance.worstMarginMm)):null;
   const lines=[
    '## Squat kinematics',
    '',
@@ -104,9 +107,14 @@ try{
    '- Accepted descent samples: '+descent.length,
    '- Accepted ascent samples: '+ascent.length,
    '- Complete sampled cycle: '+(reportData.cycleComplete?'yes':'no'),
+   '- Returned to the initial standing pose: '+(reportData.returnedToStart?'yes':'no'),
    '- Accepted depth (mm): '+(reportData.acceptedDepthMm?.toFixed(1)??'unavailable'),
    '- Last accepted descent knee targets: '+(reached?JSON.stringify(reached.kneeTargetDeg):'unavailable'),
-   '- Last rejected attempt: '+(failure?failure.phase+' at '+failure.target+'° progression':'none'),
+   '- Maximum foot landmark error in accepted frames (mm): '+(maxFootError?.toFixed(2)??'unavailable'),
+   '- Minimum balance proxy margin in accepted frames (mm): '+(minProxyMargin?.toFixed(2)??'unavailable'),
+   '- First rejected frame: '+(rejected?rejected.phase+' at '+JSON.stringify(rejected.kneeTargetDeg)+
+    ' degrees, foot error '+Math.max(...Object.values(rejected.legs).map(leg=>leg.maxLandmarkErrorMm)).toFixed(2)+
+    ' mm, proxy margin '+rejected.balance.worstMarginMm.toFixed(2)+' mm':'none'),
    '',
    'The full artifact includes landmarks, balance proxies, collision checks and three rendered viewpoints. These samples do not establish continuous contact or dynamic balance.',
    ''
