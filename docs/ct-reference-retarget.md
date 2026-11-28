@@ -19,8 +19,17 @@ configuration file that points to it. The configuration expects these keys.
 - `stepDurationS` is the time interval corresponding to one full step of the existing CT continuity budget. Shorter time intervals receive proportionally smaller bounds. Longer gaps receive at most one step budget. Record this engineering setting when comparing runs.
 
 ```sh
+node qa/ct-reference-input.mjs ./local-trial-config.json
 EXERCISE_REFERENCE_CONFIG=./local-trial-config.json node qa/run-ct-browser.mjs
 ```
+
+Run the first command to check the file before loading Chromium or CT assets.
+It verifies the declared provenance for observed or video-derived inputs,
+requires distinct source channels for the pelvis and six joint centres,
+and reports missing standing foot channels and the first timestamp with
+unavailable required markers or unconfirmed contact. A valid prefix can
+still be fitted up to a later interruption. An invalid standing frame
+stops the run before the assets are loaded.
 
 The first frame must be labelled standing. The current lower-body adapter
 expects both feet to be marked in contact throughout the input. It holds

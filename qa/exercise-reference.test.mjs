@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 import {createMotionTargets, motionResidual, readReference, shankInclinationChanges} from './exercise-reference.mjs';
+import {loadCTReference} from './ct-reference-input.mjs';
 
 const marker = position => ({position, confidence: null, occluded: false});
 const document = {
@@ -50,4 +54,32 @@ test('retargets directions at fixed rig lengths and scales root displacement onc
     pelvis:[0,1,0], hip:[0,1,0], knee:[0,.5,0], ankle:[0,0,0]
   }).residual, Array(9).fill(0));
   assert.deepEqual(motionResidual(targets[2], {}).residual, []);
+});
+
+test('preflight identifies the exact time of the first unusable planted frame', async t => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'ct-reference-test-'));
+  t.after(() => fs.rm(dir, {recursive: true}));
+  const trial = structuredClone(document);
+  trial.trialId = 'SYNTHETIC-PREFLIGHT-TEST';
+  trial.source = {kind: 'synthetic'};
+  const contacts = {left:{state:'contact'}, right:{state:'contact'}};
+  const channels = ['pelvis','hipR','kneeR','ankleR','hipL','kneeL','ankleL'];
+  const markers = Object.fromEntries(channels.map((role, i) => [role, marker([0,i,0])]));
+  trial.frames = [
+    {t:.3, phase:'standing', markers, contacts},
+    {t:.7, phase:'descent', markers:{...markers, kneeR:marker(null)}, contacts:{left:contacts.left}}
+  ];
+  const config = {
+    referenceFile:'trial.json', channelMap:Object.fromEntries(channels.map(role=>[role,role])),
+    displacementScale:1, scaleMethod:'synthetic test', stepDurationS:.1
+  };
+  const configPath = path.join(dir, 'config.json');
+  await fs.writeFile(path.join(dir, 'trial.json'), JSON.stringify(trial));
+  await fs.writeFile(configPath, JSON.stringify(config));
+  const {preflight} = await loadCTReference(configPath);
+  assert.deepEqual(preflight, {frameCount:2, firstUnavailable:{t:.7, missing:['kneeR'], unconfirmedContacts:['right']},
+    standingFootChannelsMissing:['heelR','toeR','heelL','toeL']});
+  config.channelMap.kneeR = 'kneeL';
+  await fs.writeFile(configPath, JSON.stringify(config));
+  await assert.rejects(loadCTReference(configPath), /distinct source channels/);
 });

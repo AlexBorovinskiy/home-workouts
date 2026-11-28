@@ -1,0 +1,54 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {readReference} from './exercise-reference.mjs';
+
+const requiredRoles = ['pelvis', 'hipR', 'kneeR', 'ankleR', 'hipL', 'kneeL', 'ankleL'];
+const footRoles = ['heelR', 'toeR', 'heelL', 'toeL'];
+const nonempty = value => typeof value === 'string' && Boolean(value.trim());
+
+export async function loadCTReference(inputPath) {
+  const {referenceFile, channelMap, displacementScale, scaleMethod, stepDurationS} =
+    JSON.parse(await fs.readFile(inputPath, 'utf8'));
+  if (!nonempty(referenceFile) || !nonempty(scaleMethod) ||
+      !Number.isFinite(displacementScale) || displacementScale <= 0 ||
+      !Number.isFinite(stepDurationS) || stepDurationS <= 0) {
+    throw new Error('Expected referenceFile, an explicit displacement scale/method and positive stepDurationS');
+  }
+  const unmapped = requiredRoles.filter(role => !nonempty(channelMap?.[role]));
+  if (unmapped.length) throw new Error('Missing landmark roles: ' + unmapped.join(', '));
+  if (new Set(requiredRoles.map(role => channelMap[role])).size !== requiredRoles.length) {
+    throw new Error('Required landmark roles must have distinct source channels');
+  }
+  const document = JSON.parse(await fs.readFile(path.resolve(path.dirname(inputPath), referenceFile), 'utf8'));
+  const {source, trialId} = document;
+  if (!nonempty(trialId) || !['measured_markers', 'reconstructed_video', 'synthetic', 'model_estimate'].includes(source?.kind)) {
+    throw new Error('Expected trialId and declared source.kind');
+  }
+  if (['measured_markers', 'reconstructed_video'].includes(source.kind) &&
+      (!nonempty(source.url) || !nonempty(source.version) || !nonempty(source.toolVersion) ||
+       !(source.license === null || nonempty(source.license)))) {
+    throw new Error('Document source URL, version, tool version and license (or null if unknown)');
+  }
+  const frames = readReference(document, channelMap);
+  if (frames[0].phase !== 'standing') throw new Error('The first frame must be standing');
+  const firstUnavailable = frames.map(frame => {
+    const missing = requiredRoles.filter(role => !frame.markers[role]?.position);
+    const unconfirmedContacts = ['left', 'right'].filter(side => frame.contacts?.[side]?.state !== 'contact');
+    return {t: frame.t, missing, unconfirmedContacts};
+  }).find(row => row.missing.length || row.unconfirmedContacts.length) ?? null;
+  const standingFootChannelsMissing = footRoles.filter(role => !frames[0].markers[role]?.position);
+  if (firstUnavailable?.t === frames[0].t) {
+    throw new Error('The standing frame lacks required data: ' + JSON.stringify(firstUnavailable));
+  }
+  return {
+    kind: source.kind, trialId, source, displacementScale, scaleMethod, stepDurationS, frames,
+    preflight: {frameCount: frames.length, firstUnavailable, standingFootChannelsMissing}
+  };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv.length !== 3) throw new Error('Usage: node qa/ct-reference-input.mjs path/to/trial-config.json');
+  const {kind, trialId, preflight} = await loadCTReference(process.argv[2]);
+  console.log(JSON.stringify({trialId, kind, ...preflight}, null, 2));
+}
