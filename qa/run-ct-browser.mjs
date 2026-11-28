@@ -92,6 +92,27 @@ try{
  const {pictures,...reportData}=audit;
  await fs.writeFile(path.join(output,'squat-reserve-audit.json'),JSON.stringify(reportData,null,2));
  for(const p of pictures)await fs.writeFile(path.join(output,p.name),Buffer.from(p.data,'base64'));
+ if(process.env.GITHUB_STEP_SUMMARY){
+  const descent=reportData.frames.filter(frame=>frame.phase==='descent'&&frame.diagnosticPass);
+  const ascent=reportData.frames.filter(frame=>frame.phase==='ascent'&&frame.diagnosticPass);
+  const failure=reportData.stepAttempts.findLast(step=>!step.alternatives.some(candidate=>candidate.pass));
+  const reached=descent.at(-1);
+  const lines=[
+   '## Squat kinematics',
+   '',
+   '- Standing candidate: '+reportData.selectedSource,
+   '- Accepted descent samples: '+descent.length,
+   '- Accepted ascent samples: '+ascent.length,
+   '- Complete sampled cycle: '+(reportData.cycleComplete?'yes':'no'),
+   '- Accepted depth (mm): '+(reportData.acceptedDepthMm?.toFixed(1)??'unavailable'),
+   '- Last accepted descent knee targets: '+(reached?JSON.stringify(reached.kneeTargetDeg):'unavailable'),
+   '- Last rejected attempt: '+(failure?failure.phase+' at '+failure.target+'° progression':'none'),
+   '',
+   'The full artifact includes landmarks, balance proxies, collision checks and three rendered viewpoints. These samples do not establish continuous contact or dynamic balance.',
+   ''
+  ];
+  await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,lines.join('\n'));
+ }
  log('RESERVE SQUAT SUMMARY',{...reportData,stepAttempts:reportData.stepAttempts.map(x=>({phase:x.phase,target:x.target,delta:x.delta,best:x.alternatives[0]})),groundCandidates:reportData.groundCandidates.map(x=>({score:x.score,heelHeightMismatchMm:x.heelHeightMismatchMm,widthMm:x.widthMm})),jointAttempts:reportData.jointAttempts.map(({variables,angles,...x})=>x),standingAttempts:reportData.standingAttempts.map(x=>({ok:x.ok,max:x.sol.max,score:x.pair.score,balanceOK:x.balanceOK,postureScore:x.postureScore,marginMm:x.checks.balance.nominal.marginMm,worstMarginMm:x.checks.balance.worstMarginMm,lean:x.lean,root:x.sol.v.slice(0,3)})),pictures:pictures.length});
  if(!reportData.frames.length||pictures.length<3)throw Error('Incomplete knee-driven squat diagnostic');
 }catch(e){log('FAIL',e.stack||String(e));process.exitCode=1}
