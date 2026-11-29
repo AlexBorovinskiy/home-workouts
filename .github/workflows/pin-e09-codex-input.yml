@@ -1,0 +1,37 @@
+name: Pin measured e09 for offline Codex access
+on:
+  push:
+    branches: [qa/e09-codex-input]
+    paths: ['.github/workflows/pin-e09-codex-input.yml']
+permissions:
+  contents: write
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download public source
+        run: curl --fail --location --retry 3 --max-time 480 'https://zenodo.org/records/23104965/files/Segmented%20Movements.zip?download=1' -o /tmp/ui-prmd.zip
+      - name: Verify original and prepare repository input
+        run: |
+          python3 - <<'PY'
+          import hashlib, zipfile, pathlib, json
+          p=pathlib.Path('/tmp/ui-prmd.zip')
+          assert hashlib.md5(p.read_bytes()).hexdigest()=='7626dfdd0ceb3a7cebf9e1e0d0cb173f'
+          name='Segmented Movements/Vicon/Positions/m01_s02_e09_positions.txt'
+          with zipfile.ZipFile(p) as z: raw=z.read(name)
+          sha=hashlib.sha256(raw).hexdigest()
+          assert sha=='cd0eea1102bf245dc9070102696be11c1c1de769bb7e40ea28d0bf5f942cfbf4'
+          out=pathlib.Path('reference-data/ui-prmd/e09');out.mkdir(parents=True,exist_ok=True)
+          (out/'m01_s02_e09_positions.txt').write_bytes(raw)
+          (out/'source.json').write_text(json.dumps(dict(dataset='UI-PRMD v1.0',source='https://doi.org/10.5281/zenodo.23104965',paper='https://doi.org/10.3390/data3010002',license='PDDL-1.0',member=name,rawSHA256=sha,archiveMD5='7626dfdd0ceb3a7cebf9e1e0d0cb173f',sampleRateHz=100,frames=233,markers=39,units='mm',limitation='Surface markers; not joint centers, lab axes/contact unverified. CT virtual landmarks not yet approved.'),indent=2)+'\n')
+          PY
+      - name: Commit verified input on handoff branch only
+        run: |
+          test "$GITHUB_REF_NAME" = "qa/e09-codex-input"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reference-data/ui-prmd/e09/
+          git commit -m "Pin original measured UI-PRMD e09 and provenance for Codex"
+          git push origin HEAD:refs/heads/qa/e09-codex-input
