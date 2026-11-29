@@ -110,6 +110,19 @@ test('preflight identifies the exact time of the first unusable planted frame', 
   await fs.writeFile(configPath, JSON.stringify(config));
   assert.deepEqual((await loadCTReference(configPath)).virtualPelvisMarkers.restPoints,
     [[-1,1,0], [1,1,0], [-1,-1,0], [1,-1,0]]);
+  config.trackPelvisOrientation = true;
+  await fs.writeFile(configPath, JSON.stringify(config));
+  await assert.rejects(loadCTReference(configPath), /four distinct source marker channels/);
+  for (const [name, point] of Object.entries(config.virtualPelvisMarkers.restPoints)) {
+    config.channelMap[name] = name;
+    trial.frames[0].markers[name] = marker(point);
+    trial.frames[1].markers[name] = marker(name === 'RPSI' ? null : point);
+  }
+  await fs.writeFile(path.join(dir, 'trial.json'), JSON.stringify(trial));
+  await fs.writeFile(configPath, JSON.stringify(config));
+  const tracked = await loadCTReference(configPath);
+  assert.equal(tracked.trackPelvisOrientation, true);
+  assert.deepEqual(tracked.preflight.firstUnavailable.missing, ['kneeR', 'RPSI']);
   delete config.virtualPelvisMarkers.restPoints.RPSI;
   await fs.writeFile(configPath, JSON.stringify(config));
   await assert.rejects(loadCTReference(configPath), /four finite rest-space XYZ triples/);

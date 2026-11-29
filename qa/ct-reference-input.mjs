@@ -9,7 +9,8 @@ const pelvisMarkerOrder = ['LASI', 'RASI', 'LPSI', 'RPSI'];
 const nonempty = value => typeof value === 'string' && Boolean(value.trim());
 
 export async function loadCTReference(inputPath) {
-  const {referenceFile, channelMap, channelDefinitions, displacementScale, scaleMethod, stepDurationS, virtualPelvisMarkers} =
+  const {referenceFile, channelMap, channelDefinitions, displacementScale, scaleMethod, stepDurationS,
+    virtualPelvisMarkers, trackPelvisOrientation = false} =
     JSON.parse(await fs.readFile(inputPath, 'utf8'));
   if (!nonempty(referenceFile) || !nonempty(scaleMethod) ||
       !Number.isFinite(displacementScale) || displacementScale <= 0 ||
@@ -50,9 +51,15 @@ export async function loadCTReference(inputPath) {
       }))) {
     throw new Error('Expected virtual pelvis marker placement method and four finite rest-space XYZ triples');
   }
+  if (typeof trackPelvisOrientation !== 'boolean' || (trackPelvisOrientation &&
+      (!virtualPelvisMarkers || pelvisMarkerOrder.some(name => !nonempty(channelMap[name])) ||
+       new Set(pelvisMarkerOrder.map(name => channelMap[name])).size !== pelvisMarkerOrder.length))) {
+    throw new Error('Pelvis orientation tracking requires four distinct source marker channels and CT virtual marker placements');
+  }
   if (frames[0].phase !== 'standing') throw new Error('The first frame must be standing');
   const firstUnavailable = frames.map(frame => {
     const missing = requiredRoles.filter(role => !frame.markers[role]?.position);
+    if (trackPelvisOrientation) missing.push(...pelvisMarkerOrder.filter(name => !frame.markers[name]?.position));
     const unconfirmedContacts = ['left', 'right'].filter(side => frame.contacts?.[side]?.state !== 'contact');
     return {t: frame.t, missing, unconfirmedContacts};
   }).find(row => row.missing.length || row.unconfirmedContacts.length) ?? null;
@@ -61,7 +68,8 @@ export async function loadCTReference(inputPath) {
     throw new Error('The standing frame lacks required data: ' + JSON.stringify(firstUnavailable));
   }
   return {
-    kind: source.kind, trialId, source, channelMap, channelDefinitions, displacementScale, scaleMethod, stepDurationS, frames,
+    kind: source.kind, trialId, source, channelMap, channelDefinitions, displacementScale, scaleMethod, stepDurationS,
+    frames, trackPelvisOrientation,
     virtualPelvisMarkers: virtualPelvisMarkers && {
       markerOrder: pelvisMarkerOrder,
       landmarkDefinition: virtualPelvisMarkers.landmarkDefinition,

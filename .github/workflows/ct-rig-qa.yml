@@ -36,6 +36,7 @@ jobs:
           npx playwright install --with-deps chromium
           node --check qa/run-ct-browser.mjs
           node --check qa/squat-reserve-audit.js
+          node --test qa/*.test.mjs
       - name: Cache public source archive
         uses: actions/cache@v4
         with:

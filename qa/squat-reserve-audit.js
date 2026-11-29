@@ -1,5 +1,6 @@
 
 window.__squatReserveAudit=async(reference=null)=>{
+ const {applySquatRoot,hipMotion,pelvisRotationTargets}=await import("/qa/ct-pelvis-motion.mjs");
  const model=rigModel,ref=headData.sequences.find(s=>s.id===model.reference).frames[0];
  if(!model?.hipLimit||!axisModel||!$("#hipLimitFix").checked||!$("#kneeAxis").checked)throw Error("Integrated rig inactive");
  const {MeshBVH}=await import("https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.5/build/index.module.js");collisionSelfTest(MeshBVH);depthSelfTest(MeshBVH);
@@ -262,8 +263,9 @@ window.__squatReserveAudit=async(reference=null)=>{
  }
  const sideNames=["r","l"],I=new THREE.Vector3(0,1,0),results=[],captures=[];
  const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
- const rootAt=(x,y,z=0)=>new THREE.Matrix4().makeTranslation(x,y,z);
  const pelvisCenter=vec(hipCenterProfile.r).add(vec(hipCenterProfile.l)).multiplyScalar(.5);
+ const spineBaseJoint=model.order.find(j=>j.parent==="sacrum"&&j.child==="lumbar5")?.joint;
+ const spinePivot=neutral.joints.get(spineBaseJoint);
  const heelY=sideNames.map(s=>contexts[s].heel.y),foreY=sideNames.map(s=>(contexts[s].medHead.y+contexts[s].latHead.y)/2);
  // Establish a horizontal plane using heel/first/fifth metatarsal landmarks,
  // retaining their original horizontal heel locations and foot yaw as closely as possible.
@@ -274,19 +276,16 @@ window.__squatReserveAudit=async(reference=null)=>{
   c.targets=[H,...[c.medHead,c.latHead].map(p=>p.clone().sub(c.heel).applyQuaternion(q).add(H))];
   c.limits=[[-25,100],[-30,30],[-25,25],[0,120],c.range,c.subRange]; // engineering search bounds, not normative ROM
  }
- function translatedRoot(x,y,lean=0,z=0){
-  const r=original(model,ref),P=rootAt(x,y,z),T=P.clone().multiply(axisAround(pelvisCenter,new THREE.Vector3(0,0,1),-lean*rad));
-  for(const [body,m] of r.moves)m.premultiply(/^(femur|tibia|patella|talus|calcn|toes)_[rl]$/.test(body)||body==="pelvis"||body==="sacrum"?P:T);
-  for(const j of model.order)if(r.joints.has(j.joint))r.joints.get(j.joint).applyMatrix4(/^(femur|tibia|patella|talus|calcn|toes)_[rl]$/.test(j.child)||j.child==="pelvis"||j.child==="sacrum"?P:T);
-  r.upper.premultiply(T);
-  return r;
+ function translatedRoot(x,y,lean=0,z=0,pelvisRotation=null){
+  return applySquatRoot(THREE,original(model,ref),model.order,[x,y,z],pelvisCenter,lean*rad,
+   pelvisRotation,pelvisRotation?spinePivot:pelvisCenter);
  }
  function leg(r,s,p){
   const c=contexts[s],hc=vec(hipCenterProfile[s]),fit=axisModel.sides[s],root=r.moves.get("pelvis");
   // x,y,z hip rotations expressed as a single quaternion, with positive
   // sagittal flexion around +z (anterior +x, vertical +y).
   const hipQ=new THREE.Quaternion().setFromEuler(new THREE.Euler(p[1]*rad,p[2]*rad,p[0]*rad,"ZXY"));
-  const f=root.clone().multiply(new THREE.Matrix4().makeTranslation(...hc.toArray())).multiply(new THREE.Matrix4().makeRotationFromQuaternion(hipQ)).multiply(new THREE.Matrix4().makeTranslation(...hc.clone().negate().toArray()));
+  const f=hipMotion(THREE,root,hc,hipQ);
   r.moves.set("femur_"+s,f);
   const t=f.clone().multiply(axisAround(fit.geom.center,fit.ctAxis,p[3]*rad));
   for(const b of ["tibia_","talus_","calcn_","toes_"])r.moves.set(b+s,t.clone());
@@ -330,8 +329,8 @@ window.__squatReserveAudit=async(reference=null)=>{
  function decode(v,knee){
   return {root:v.slice(0,3).map(x=>x/1000),legs:Object.fromEntries(sideNames.map((s,i)=>{const p=v.slice(3+5*i,8+5*i);return [s,[p[0],p[1],p[2],typeof knee==='number'?knee:knee[s],p[3],p[4]]]}))};
  }
- function poseVector(v,knee,lean=0){
-  const p=decode(v,knee),r=translatedRoot(p.root[0],p.root[1],lean,p.root[2]);
+ function poseVector(v,knee,lean=0,pelvisRotation=null){
+  const p=decode(v,knee),r=translatedRoot(p.root[0],p.root[1],lean,p.root[2],pelvisRotation);
   for(const s of sideNames)leg(r,s,p.legs[s]);
   return {r,...p};
  }
@@ -510,7 +509,7 @@ window.__squatReserveAudit=async(reference=null)=>{
   const preferred=initial[13]+.45*progress;
   function measure(v){
    const fittedKnee=track?{r:v[14],l:v[15]}:knee;
-   const p=poseVector(v.slice(0,13),fittedKnee,v[13]),b=balance(p.r);
+   const p=poseVector(v.slice(0,13),fittedKnee,v[13],track?.pelvisRotation),b=balance(p.r);
    const raw=sideNames.flatMap(s=>contexts[s].contact(p.r).flatMap((w,j)=>w.clone().sub(contexts[s].targets[j]).multiplyScalar(1000).toArray()));
    const landmarkDistances=Array.from({length:6},(_,j)=>Math.hypot(...raw.slice(j*3,j*3+3)));
    const max=Math.max(...landmarkDistances);
@@ -794,20 +793,36 @@ window.__squatReserveAudit=async(reference=null)=>{
    const {createMotionTargets,motionResidual,shankInclinationChanges}=await import("/qa/exercise-reference.mjs");
    const standingRigPoints=retargetPoints(initialPose.r);
    const fixedParameters=[...initial,frozen.knee.r,frozen.knee.l];
+   const trackPelvisOrientation=Boolean(reference.smoke||reference.trackPelvisOrientation);
+   if(trackPelvisOrientation&&!spinePivot)throw Error("Missing CT L5–S1 joint anchor");
+   const virtualMarkers=reference.smoke?{
+    markerOrder:["LASI","RASI","LPSI","RPSI"],
+    landmarkDefinition:"Synthetic points around the CT hip midpoint for the round trip",
+    restPoints:[[.08,0,-.12],[.08,0,.12],[-.08,0,-.12],[-.08,0,.12]].map(offset=>
+     pelvisCenter.clone().add(vec(offset)).toArray())
+   }:reference.virtualPelvisMarkers;
+   const virtualPositions=r=>virtualMarkers.restPoints.map(point=>
+    vec(point).applyMatrix4(r.moves.get("pelvis")).toArray());
    const smokeFrames=()=>Array.from({length:3},(_,i)=>{
     // Self-generated CT round trip exercises the adapter only. No human
     // timing, observed joint centers or anatomical acceptance is inferred.
-    const pose=i===1?poseVector(initial.slice(0,13),{r:frozen.knee.r+1,l:frozen.knee.l+1},initial[13]):initialPose;
+    const rotation=new THREE.Matrix4();
+    if(i===1)rotation.makeRotationZ(.5*rad).multiply(new THREE.Matrix4().makeRotationY(.25*rad));
+    const knee=i===1?{r:frozen.knee.r+1,l:frozen.knee.l+1}:frozen.knee;
+    const pose=poseVector(initial.slice(0,13),knee,initial[13],rotation);
     return {t:i*.1,phase:["standing","descent","return"][i],markers:Object.fromEntries(
-     Object.entries(retargetPoints(pose.r)).map(([role,position])=>[role,{position}])
+     [...Object.entries(retargetPoints(pose.r)),...virtualPositions(pose.r).map((point,j)=>[virtualMarkers.markerOrder[j],point])]
+      .map(([role,position])=>[role,{position}])
     ),contacts:{left:{state:"contact"},right:{state:"contact"}}};
    });
    const sourceFrames=reference.smoke?smokeFrames():reference.frames;
+   const pelvisRotations=trackPelvisOrientation?
+    pelvisRotationTargets(THREE,sourceFrames,virtualMarkers.markerOrder,virtualPositions(initialPose.r)):null;
+   const rotationQuaternion=rotation=>new THREE.Quaternion().setFromRotationMatrix(rotation).normalize();
    const targets=createMotionTargets(sourceFrames,{
     root:"pelvis",segments:referenceSegments,standingRigPoints,displacementScale:reference.displacementScale
    });
    const rows=[],rigFrames=[];
-   const virtualMarkers=reference.virtualPelvisMarkers;
    const pelvisMarkerTrajectory=virtualMarkers&&{
     markerOrder:virtualMarkers.markerOrder,landmarkDefinition:virtualMarkers.landmarkDefinition,frames:[]
    };
@@ -827,9 +842,14 @@ window.__squatReserveAudit=async(reference=null)=>{
      row.reason="missing or occluded root or segment landmarks";
      break;
     }
+    const pelvisRotation=pelvisRotations?.[i];
+    if(pelvisRotations&&!pelvisRotation){
+     row.reason="missing, occluded or degenerate pelvis orientation landmarks";
+     break;
+    }
     const step=i===0?2.5:2.5*Math.min(1,(target.t-targets[i-1].t)/reference.stepDurationS);
     const direction=target.phase==="ascent"||target.phase==="return"?-1:target.phase==="descent"?1:0;
-    const track={maxTrunkLean,residual:points=>motionResidual(target,points).residual};
+    const track={maxTrunkLean,pelvisRotation,residual:points=>motionResidual(target,points).residual};
     const fit=solveMotion(null,previous,previous,previousBalance,fixedParameters,0,step,direction,32,track);
     if(!fit){row.reason="infeasible continuity bounds";break}
     const v=fit.v.slice(),knee={r:v[14],l:v[15]};
@@ -837,7 +857,7 @@ window.__squatReserveAudit=async(reference=null)=>{
     // Project trunk lean only if it still fits the existing step interval.
     const upperLean=Math.min(fit.bounds[13][1],maxTrunkLean(v));
     if(upperLean>=fit.bounds[13][0])v[13]=Math.min(v[13],upperLean);
-    const pose=poseVector(v.slice(0,13),knee,v[13]);
+    const pose=poseVector(v.slice(0,13),knee,v[13],pelvisRotation);
     const checks=inspect(pose.r,pose.legs),points=retargetPoints(pose.r);
     const {rootMm,segments}=motionResidual(target,points);
     const fixedMarginMm=Math.min(...checks.balance.proxies.map(proxy=>margin(fixedSupportPolygon,vec(proxy.point))));
@@ -852,19 +872,28 @@ window.__squatReserveAudit=async(reference=null)=>{
     };
     const accepted=Object.values(gates).every(Boolean);
     Object.assign(row,{accepted,gates,footErrorMm,rootMm,segments,points,knee,checks,fixedMarginMm,activeBounds:fit.activeBounds});
+    if(pelvisRotation)row.targetPelvisDeltaQuaternionXYZW=rotationQuaternion(pelvisRotation).toArray();
     rigFrames.push({t:target.t,phase:target.phase,markers:Object.fromEntries(
      Object.entries(points).map(([role,position])=>[role,{position}])
     )});
     retargetStates.push({t:target.t,phase:target.phase,r:pose.r,accepted});
     if(!accepted){row.reason=Object.keys(gates).filter(name=>!gates[name]).join(", ");break}
     if(pelvisMarkerTrajectory){
-     const transform=pose.r.moves.get("pelvis");
-     pelvisMarkerTrajectory.frames.push({
-      t:target.t,markers:virtualMarkers.restPoints.map(point=>vec(point).applyMatrix4(transform).toArray())
-     });
+     pelvisMarkerTrajectory.frames.push({t:target.t,markers:virtualPositions(pose.r)});
     }
     previous=v;previousBalance=checks.balance;
     await new Promise(resolve=>setTimeout(resolve,0));
+   }
+   if(pelvisRotations&&pelvisMarkerTrajectory.frames.length){
+    const exported=pelvisMarkerTrajectory.frames.map(({markers})=>({markers:Object.fromEntries(
+     virtualMarkers.markerOrder.map((name,i)=>[name,{position:markers[i]}])
+    )}));
+    const rotations=pelvisRotationTargets(THREE,exported,virtualMarkers.markerOrder,virtualPositions(initialPose.r));
+    for(const [i,rotation] of rotations.entries()){
+     const actual=rotationQuaternion(rotation),target=rotationQuaternion(pelvisRotations[i]);
+     rows[i].actualPelvisDeltaQuaternionXYZW=actual.toArray();
+     rows[i].pelvisOrientationErrorDeg=actual.angleTo(target)/rad;
+    }
    }
    for(const side of sideNames){
     const source=shankInclinationChanges(asSide(sourceFrames,side)),rig=shankInclinationChanges(asSide(rigFrames,side));
@@ -878,7 +907,7 @@ window.__squatReserveAudit=async(reference=null)=>{
     kind:reference.smoke?"synthetic CT round trip":reference.kind,
     trialId:reference.trialId,displacementScale:reference.displacementScale,stepDurationS:reference.stepDurationS,
     sourceFrameCount:targets.length,untestedTimestamps:targets.slice(rows.length).map(target=>target.t),rows,
-    pelvisMarkerTrajectory
+    trackPelvisOrientation,pelvisMarkerTrajectory
    };
   }
   const states=[],stepAttempts=[],motionSpec={targetKneeDeg:45,kneeStepDeg:2.5,retryStepDeg:1.25,leanStepMaxDeg:3,rootStepMaxMm:[20,18,5],maxLandmarkMm:5,allProxyMarginsNonnegative:true,standingSource:selectedSource,ascent:"independent return solve from last accepted descent pose with the same support targets; full cycle still requires the target knee excursion"};

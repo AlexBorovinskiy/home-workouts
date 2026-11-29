@@ -45,13 +45,15 @@ signed errors in shank inclination changes, segment direction residuals,
 pelvis residuals, and the existing support, joint and collision checks.
 It also records the mass proxy relative to the fixed support footprint.
 A gate pass says the geometry checks passed at a frame; assess the actual
-tracking residuals and renders separately. The current adapter fits legs
-and pelvis translation. It has no upper-body reference correspondence yet.
+tracking residuals and renders separately. The adapter fits legs and pelvis
+translation, with optional source-driven pelvis orientation. Upper-body
+joints inherit the resulting root motion and have no reference correspondence yet.
 The report includes selected front, side and oblique renders and retains
 the previous prescribed-angle audit alongside the retargeted result.
 
-`REFERENCE_CT_SMOKE=1` runs a self-generated CT round trip for integration
-testing. It supplies neither observed kinematics nor real exercise timing.
+`REFERENCE_CT_SMOKE=1` runs a synthetic CT round trip for integration
+testing with a three-frame pelvis rotation and knee motion. It supplies
+neither observed kinematics nor real exercise timing.
 Measured markers and video-estimated landmarks use the same mapping path.
 An estimator must first supply documented spatial calibration, timestamps
 and matching landmark definitions. For each mapped pelvis, hip, knee and ankle
@@ -87,9 +89,18 @@ Set `virtualPelvisMarkers` in the CT trial config to enable browser QA export.
 Provide `landmarkDefinition` and `restPoints`, an object keyed by marker
 name with XYZ coordinates in the CT mesh's rest coordinate system and units.
 The runner writes `ct-pelvis-markers.json` for the frames that pass rig gates.
-The current lower-body fitter translates the pelvis and applies trunk
-lean above it. The export measures the pelvis transform independently
-of trunk lean.
+
+To drive pelvis rotation, also set `trackPelvisOrientation: true` and map
+`LASI`, `RASI`, `LPSI` and `RPSI` in `channelMap` to four homologous
+source markers. The adapter expresses each source rotation relative to
+the standing marker frame and applies it about the CT hip centre midpoint
+in the corresponding CT standing axes. The legs inherit the pelvis transform
+before solving against the fixed foot targets. The spine inherits it through
+the sacrum, with separate sagittal trunk lean pivoting at the CT L5–S1 anchor.
+The report records target and actual relative pelvis quaternions in CT axes
+and the geodesic orientation residual for each accepted frame.
+An unavailable or degenerate orientation sample interrupts the fit at its
+timestamp. The default remains translation-only pelvis tracking.
 
 The comparison computes each trajectory's relative rotations from its
 own standing marker frame and reports framewise geodesic error. The CT

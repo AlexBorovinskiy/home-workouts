@@ -115,12 +115,16 @@ try{
   const accepted=rows.filter(row=>row.accepted).length;
   const angles=rows.flatMap(row=>row.segments?.map(segment=>segment.errorDeg)??[]).filter(Number.isFinite);
   const angleText=angles.length?Math.max(...angles).toFixed(2)+' degrees':'unavailable';
+  const pelvisErrors=rows.map(row=>row.pelvisOrientationErrorDeg).filter(Number.isFinite);
+  const pelvisText=pelvisErrors.length?` Max pelvis orientation residual ${Math.max(...pelvisErrors).toFixed(6)} degrees.`:'';
   const outcomes=rows.map(row=>row.t+' s '+(row.accepted?'gates passed':row.reason)+
    (Number.isFinite(row.footErrorMm)?' (foot error '+row.footErrorMm.toFixed(2)+' mm)':'')).join(', ');
-  const message=`${kind} ${trialId}: ${accepted}/${sourceFrameCount} passed existing rig gates; max segment error ${angleText}. ${outcomes}`;
+  const message=`${kind} ${trialId}: ${accepted}/${sourceFrameCount} passed existing rig gates; max segment error ${angleText}.${pelvisText} ${outcomes}`;
   log('REFERENCE RETARGET',message);
   if(process.env.GITHUB_STEP_SUMMARY)console.log('::notice title=Reference retarget::'+message.replaceAll('%','%25').replaceAll('\r','%0D').replaceAll('\n','%0A'));
-  if(retargetInput.smoke && (accepted!==sourceFrameCount || !angles.length))
+  const pelvisMoved=rows.some(row=>Math.hypot(...(row.actualPelvisDeltaQuaternionXYZW?.slice(0,3)??[]))>1e-4);
+  if(retargetInput.smoke && (accepted!==sourceFrameCount || !angles.length || !pelvisMoved ||
+     pelvisErrors.length!==sourceFrameCount || Math.max(...pelvisErrors)>1e-4))
    throw Error('CT round-trip retarget smoke did not pass; see reference-retarget.json');
  }
  if(process.env.GITHUB_STEP_SUMMARY){
