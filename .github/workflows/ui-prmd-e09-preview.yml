@@ -1,0 +1,19 @@
+name: UI-PRMD e09 measured-marker preview
+on:
+  push:
+    branches: [qa/ui-prmd-e09-preview]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl --fail --location --retry 3 --max-time 480 'https://zenodo.org/records/23104965/files/Segmented%20Movements.zip?download=1' -o /tmp/ui-prmd.zip
+      - run: python3 tools/ui-prmd-e09-preview.py /tmp/ui-prmd.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui-prmd-e09-preview
+          path: qa-results/e09-preview/
+          if-no-files-found: error
