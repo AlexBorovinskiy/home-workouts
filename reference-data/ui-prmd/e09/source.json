@@ -1,0 +1,14 @@
+{
+  "dataset": "UI-PRMD v1.0",
+  "source": "https://doi.org/10.5281/zenodo.23104965",
+  "paper": "https://doi.org/10.3390/data3010002",
+  "license": "PDDL-1.0",
+  "member": "Segmented Movements/Vicon/Positions/m01_s02_e09_positions.txt",
+  "rawSHA256": "cd0eea1102bf245dc9070102696be11c1c1de769bb7e40ea28d0bf5f942cfbf4",
+  "archiveMD5": "7626dfdd0ceb3a7cebf9e1e0d0cb173f",
+  "sampleRateHz": 100,
+  "frames": 233,
+  "markers": 39,
+  "units": "mm",
+  "limitation": "Surface markers; not joint centers, lab axes/contact unverified. CT virtual landmarks not yet approved."
+}
