@@ -54,7 +54,14 @@ the previous prescribed-angle audit alongside the retargeted result.
 testing. It supplies neither observed kinematics nor real exercise timing.
 Measured markers and video-estimated landmarks use the same mapping path.
 An estimator must first supply documented spatial calibration, timestamps
-and matching landmark definitions. Frames with unknown scale are rejected
+and matching landmark definitions. For each mapped pelvis, hip, knee and ankle
+channel, non-synthetic trials must provide a `channelDefinitions` entry keyed
+by channel name. Set `kind` to `pelvis_origin` for the pelvis or `joint_center`
+for the other roles, describe the target point in `anatomicalDefinition`, and
+record how its coordinates were obtained in `derivation`. A surface marker
+cannot be declared as a surface marker and used as a joint center. Review
+the reconstruction evidence independently of the loader's metadata check.
+Frames with unknown scale are rejected
 for the metric fit. The CT support and balance measurements remain proxies.
 
 ## Verified integration result

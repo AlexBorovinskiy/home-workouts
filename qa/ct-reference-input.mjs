@@ -8,7 +8,7 @@ const footRoles = ['heelR', 'toeR', 'heelL', 'toeL'];
 const nonempty = value => typeof value === 'string' && Boolean(value.trim());
 
 export async function loadCTReference(inputPath) {
-  const {referenceFile, channelMap, displacementScale, scaleMethod, stepDurationS} =
+  const {referenceFile, channelMap, channelDefinitions, displacementScale, scaleMethod, stepDurationS} =
     JSON.parse(await fs.readFile(inputPath, 'utf8'));
   if (!nonempty(referenceFile) || !nonempty(scaleMethod) ||
       !Number.isFinite(displacementScale) || displacementScale <= 0 ||
@@ -30,6 +30,17 @@ export async function loadCTReference(inputPath) {
        !(source.license === null || nonempty(source.license)))) {
     throw new Error('Document source URL, version, tool version and license (or null if unknown)');
   }
+  if (source.kind !== 'synthetic') {
+    for (const role of requiredRoles) {
+      const channel = channelMap[role];
+      const definition = channelDefinitions?.[channel];
+      const expected = role === 'pelvis' ? 'pelvis_origin' : 'joint_center';
+      if (definition?.kind !== expected || !nonempty(definition.anatomicalDefinition) ||
+          !nonempty(definition.derivation)) {
+        throw new Error(`Expected ${expected} definition and derivation for ${role} (${channel})`);
+      }
+    }
+  }
   const frames = readReference(document, channelMap);
   if (frames[0].phase !== 'standing') throw new Error('The first frame must be standing');
   const firstUnavailable = frames.map(frame => {
@@ -42,7 +53,7 @@ export async function loadCTReference(inputPath) {
     throw new Error('The standing frame lacks required data: ' + JSON.stringify(firstUnavailable));
   }
   return {
-    kind: source.kind, trialId, source, displacementScale, scaleMethod, stepDurationS, frames,
+    kind: source.kind, trialId, source, channelMap, channelDefinitions, displacementScale, scaleMethod, stepDurationS, frames,
     preflight: {frameCount: frames.length, firstUnavailable, standingFootChannelsMissing}
   };
 }

@@ -82,4 +82,25 @@ test('preflight identifies the exact time of the first unusable planted frame', 
   config.channelMap.kneeR = 'kneeL';
   await fs.writeFile(configPath, JSON.stringify(config));
   await assert.rejects(loadCTReference(configPath), /distinct source channels/);
+
+  trial.source = {
+    kind:'measured_markers', url:'https://example.org/trial', version:'1', toolVersion:'1', license:null
+  };
+  config.channelMap.kneeR = 'RKNE';
+  for (const frame of trial.frames) frame.markers = {...frame.markers, RKNE:frame.markers.kneeR};
+  config.channelDefinitions = Object.fromEntries(channels.map(role => [config.channelMap[role], {
+    kind:role === 'pelvis' ? 'pelvis_origin' : 'joint_center',
+    anatomicalDefinition:role, derivation:'Test calibration'
+  }]));
+  config.channelDefinitions.RKNE.kind = 'surface_marker';
+  await fs.writeFile(path.join(dir, 'trial.json'), JSON.stringify(trial));
+  await fs.writeFile(configPath, JSON.stringify(config));
+  await assert.rejects(loadCTReference(configPath), /joint_center definition and derivation for kneeR \(RKNE\)/);
+  config.channelMap.kneeR = 'kneeR';
+  config.channelDefinitions.kneeR = {
+    kind:'joint_center', anatomicalDefinition:'Right tibiofemoral center',
+    derivation:'Test center reconstructed from a calibrated segment model'
+  };
+  await fs.writeFile(configPath, JSON.stringify(config));
+  assert.deepEqual((await loadCTReference(configPath)).preflight, preflight);
 });

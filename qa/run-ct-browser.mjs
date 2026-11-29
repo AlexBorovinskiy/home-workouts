@@ -105,7 +105,8 @@ try{
  if(reportData.retargetReport){
   const {kind,trialId,rows,sourceFrameCount}=reportData.retargetReport;
   await fs.writeFile(path.join(output,'reference-retarget.json'),JSON.stringify({
-   ...reportData.retargetReport,source:retargetInput.source,scaleMethod:retargetInput.scaleMethod,preflight:retargetInput.preflight
+   ...reportData.retargetReport,source:retargetInput.source,scaleMethod:retargetInput.scaleMethod,
+   channelMap:retargetInput.channelMap,channelDefinitions:retargetInput.channelDefinitions,preflight:retargetInput.preflight
   },null,2));
   const accepted=rows.filter(row=>row.accepted).length;
   const angles=rows.flatMap(row=>row.segments?.map(segment=>segment.errorDeg)??[]).filter(Number.isFinite);
