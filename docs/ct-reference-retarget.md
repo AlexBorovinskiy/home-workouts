@@ -68,6 +68,14 @@ for the metric fit. The CT support and balance measurements remain proxies.
 
 ## Verified integration result
 
+The CT browser run at `c028d14` passed the existing rig gates in all three
+synthetic frames with independent pelvis rotation. Maximum pelvis
+orientation residual was below 0.000001°, maximum lower-limb segment
+direction error was 0.53°, and maximum foot landmark error was 1.52 mm.
+The prescribed-angle audit in the same run retained its 16.3 mm accepted
+depth. These results describe a synthetic round trip.
+[Run and annotation](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46277482459)
+
 The CT browser run at `896d363` passed support, hip, collision, balance
 and continuity checks in all three synthetic frames. Maximum direction
 error was 0.24° and maximum foot landmark error was 1.52 mm. The legacy
