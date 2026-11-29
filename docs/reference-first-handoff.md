@@ -1,0 +1,120 @@
+# REFERENCE-FIRST handoff
+
+## Target
+
+Deliver a visually credible, standing-to-standing measured squat on the
+existing CT trainer rig. Preserve the current support, joint-envelope and
+collision checks. Integrate on `codex/reference-first`. The owner reviews any
+merge to `main`.
+
+## Who does the work
+
+| Role | Confirmed capability | Assignment |
+| --- | --- | --- |
+| Codex lead | Workspace, Git branches, code, local tests and push-triggered browser QA | Own the integration branch, choose inputs and acceptance evidence, run one CI per integrated code change, and review renders. |
+| Native subagents | Started on demand in this runtime and returned findings in the shared thread. They share the workspace. | Bounded work with explicit file ownership, or independent analysis. Codex integrates and verifies their results. |
+| Scheduled ANATOMY | Reads GitHub and has reproduced marker analyses from accessible artifacts. Access to the interactive CT page is unverified. | Select real anatomical landmarks from registered geometry if accessible. Review proposed centre and contact methods. |
+| Scheduled DEV/COORD | Writes separate agent branches and can build isolated tools. | Prepare the measured input converter once the required inputs are available. |
+| Scheduled QA | Read-only independent numeric and artifact review, with render inspection when files are accessible. | Verify the first usable landmark export and subsequent replay evidence. |
+
+Scheduled workers currently read and publish in issue #3 on their existing
+roughly hourly cadence. Codex can dispatch native agents directly. Activation
+of a scheduled worker on demand, edit access to its instructions, and a cloud
+heartbeat are unverified. The proposed worker instructions below take effect
+after the owner updates them. Schedules and settings follow the existing setup.
+
+## One claim per deliverable
+
+In issue #3, use one line per task and add a link when its state changes.
+
+```text
+ID | ASSIGNEE | STATUS | INPUT (SHA/path) | OUTPUT (commit/artifact) | ACCEPTANCE | DEPENDS ON
+```
+
+A lead assignment starts at READY, or WAITING when a listed dependency is
+missing. The assignee posts CLAIMED before writing or launching jobs. Mark
+RESULT with the actual output, check command or render and remaining limits.
+Mark BLOCKED with the specific missing input and first recoverable step.
+Post on state changes, with code, data or renders linked where applicable.
+
+A worker checks the latest claim and branch before starting. Work with a live
+claim stays with that assignee. After two scheduled windows without a claim
+or material update, the lead checks the branch and artifacts, then records
+a reassignment or a fallback in the issue. A late worker follows the current
+assignment. While waiting, work another assigned READY item. Only the lead
+launches integration CI. When CI starts from a branch push, use that run.
+
+If ANATOMY has access only to the browser QA artifact, it can mark candidate
+pixels on the named unmarked views and explain each landmark. The lead can
+repeat the same view, raycast those pixels onto the corresponding mesh, and
+send the resulting 3D coordinates and new renders for anatomical review.
+
+## Inputs
+
+- Measured trial `m01_s02_e09`. Git commit
+  `35782c2c6372fc060d300413dde1180dd4ffd68c`, file
+  `reference-data/ui-prmd/e09/m01_s02_e09_positions.txt`, SHA256
+  `cd0eea1102bf245dc9070102696be11c1c1de769bb7e40ea28d0bf5f942cfbf4`.
+- CT baseline `0db65e7910c870db843e5429b54e83d13563f206`. Browser source
+  `unified-rig/ankle-qa-ct.html`, fitting code `qa/squat-reserve-audit.js`,
+  input contract `docs/ct-reference-retarget.md`.
+- Verified synthetic CT round trip at
+  [run 46277482459](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46277482459).
+  Measured `e09` surface marker orientation peaked at 18.34°.
+  Joint centres, contact and CT landmark placement remain open.
+- The source audit found about 24 mm of heel travel on each side and under
+  5 mm of toe-marker travel. This supports inspecting a forefoot support
+  hypothesis. The current fixed heel and forefoot constraint needs its own
+  justification.
+- The unscaled OpenSim 4.6 fit over all 233 measured frames and 12 candidate
+  marker correspondences had 34.92 mm RMS error and 74.18 mm maximum error.
+  It assumed Z-up and used the standing heel-to-toe direction for horizontal
+  alignment. Reproduce with `python opensim-lab/check_e09_marker_fit.py
+  m01_s02_e09_positions.txt RajagopalLaiUhlrich2023.osim`. The script checks
+  both source hashes.
+  Use a subject-calibrated model and report its residuals before using
+  reconstructed centres.
+  [Pinned OpenSim model](https://github.com/opensim-org/opensim-models/blob/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Rajagopal/RajagopalLaiUhlrich2023.osim)
+
+## First assignments
+
+| ID and assignee | State and dependencies | Deliverable and acceptance |
+| --- | --- | --- |
+| E09-CT-PICK · native implementation | CLAIMED · CT baseline | Opt-in picker on the registered HIP_LEFT/RIGHT surfaces. Select four named points in rig rest metres and export the marker definitions, mesh provenance and view evidence. |
+| E09-CT-LANDMARKS · ANATOMY | WAITING · E09-CT-PICK | Inspect both actual registered meshes. Publish `restPoints` for LASI, RASI, LPSI and RPSI with placement rationale, mesh identifiers and front, back and oblique images. If interactive access fails, provide anatomical review of the available geometry or renders and identify the needed view. |
+| E09-CT-INPUT · DEV/COORD | READY for source companion inspection · conversion waits for anatomical definitions | Use the pinned trial and format contract. Locate provenance for source axes, centres and foot contact, and report any unresolved input. Deliver a reproducible converter that requires documented centre/contact inputs before emitting a planted-foot CT trial. Preserve the 233 original samples. Keep model-estimated centres and contact proxies labelled. |
+| E09-CT-LANDMARK-QA · QA | WAITING · marker export | Check all four surface placements and reference axes from images and mesh provenance. Report any placement that needs a different view or revised coordinates. |
+| E09-CT-SWEEP · Codex | CLAIMED · CT baseline | Run the three mandatory synthetic frames and a synthetic rotation sweep from 1° to 20°. Publish the accepted range, first failed gate and selected renders. |
+| E09-CT-REPLAY · Codex | WAITING · reviewed marker export and calibrated input | Run measured replay. Where inputs support the full cycle, deliver front, side and oblique views plus the tracking and gate report. Preserve the first rejection and keep the remainder marked unevaluated when interrupted. |
+| E09-CT-VERIFY · QA | WAITING · measured replay | Verify the trial SHA, 100 Hz grid and channel definitions. Reproduce the accepted-prefix report and identify the first failed gate using actual rig output. |
+
+## Proposed changes to scheduled worker instructions
+
+- **ANATOMY** — Read issue #3 and this file at the run start. Claim one READY
+  ANATOMY task. Use its pinned inputs. Report actual CT landmark evidence
+  with mesh identity, coordinate space and view images. Use BLOCKED when a
+  required view or dataset cannot be inspected. Keep source surface markers,
+  reconstructed centres and confirmed contact distinct.
+- **DEV/COORD** — Claim one READY DEV task in #3. Work on a separate
+  `agent/*` branch, touching only the task's files. Link the commit and a
+  reproducible command or artifact. Request integration through the lead.
+  Move to another assigned READY task when dependencies are missing.
+- **QA** — Claim one READY QA task in #3 with a named input or output artifact.
+  Check the actual SHA, data and renders required in its acceptance criteria.
+  Record the demonstrated result and first failure. Label static inspection
+  and synthetic execution. When data is inaccessible, record the missing
+  artifact or permission with BLOCKED.
+
+## Resume checkpoint
+
+Start from `codex/reference-first` and the pinned trial above. Check issue #3
+for E09-CT-LANDMARKS and E09-CT-INPUT results. Run loader preflight before
+starting the measured browser replay. If only the pelvis placements are
+available, review the source marker orientation and the placements while
+the calibrated leg and support inputs are prepared. Use the project test
+`node --test qa/*.test.mjs` and the browser QA path from
+`docs/ct-reference-retarget.md` for the integration branch.
+
+If the calibrated deep trial reaches a range limit, keep its measured
+prefix as a benchmark. Select a measured shallower trial with documented
+input channels for the first full-cycle demonstration.

@@ -52,8 +52,11 @@ The report includes selected front, side and oblique renders and retains
 the previous prescribed-angle audit alongside the retargeted result.
 
 `REFERENCE_CT_SMOKE=1` runs a synthetic CT round trip for integration
-testing with a three-frame pelvis rotation and knee motion. It supplies
-neither observed kinematics nor real exercise timing.
+testing with three mandatory frames of pelvis rotation and knee motion.
+It then probes 1° to 20° of combined pelvis rotation around a primarily
+sagittal axis, while targeting standing leg directions and fixed foot
+support. The sweep reports the accepted prefix and first failed rig gate.
+Both exercises use synthetic trajectories.
 Measured markers and video-estimated landmarks use the same mapping path.
 An estimator must first supply documented spatial calibration, timestamps
 and matching landmark definitions. For each mapped pelvis, hip, knee and ankle
@@ -86,6 +89,13 @@ the archive could not be downloaded through the task environment.
 [Run and annotation](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46192994969)
 
 ## Measured pelvis marker comparison
+
+Open `unified-rig/ankle-qa-ct.html?pelvis-landmarks` with the registered
+CT pelvis loaded. Expand the marker panel and open the reference meshes.
+Use the names to mark the corresponding surfaces and enter the anatomical
+placement method. The export includes rest-space points, the source STL
+hashes, hit triangles and front, back and oblique images for review.
+Browser QA also saves unmarked views of those same registered surfaces.
 
 Run `python qa/compare-e09-pelvis.py m01_s02_e09_positions.txt ct-pelvis-markers.json`
 with NumPy installed. The JSON contains `markerOrder` (LASI, RASI, LPSI, RPSI),

@@ -58,12 +58,26 @@ try{
  });
  log('FHS seeded');
  const auditSource=await fs.readFile(new URL('./squat-reserve-audit.js',import.meta.url),'utf8');
- await page.route(origin+'/unified-rig/ankle-qa-ct.html',async route=>{const html=await fs.readFile(path.resolve('unified-rig/ankle-qa-ct.html'),'utf8');if(!html.includes('</script></body></html>'))throw Error('Audit injection target missing');await route.fulfill({status:200,contentType:'text/html',body:html.replace('</script></body></html>',auditSource+'\n</script></body></html>')})});
- await page.goto(origin+'/unified-rig/ankle-qa-ct.html',{waitUntil:'domcontentloaded',timeout:120000});
+ const rigURL=origin+'/unified-rig/ankle-qa-ct.html';
+ const auditURL=retargetInput?.smoke?rigURL+'?pelvis-landmarks':rigURL;
+ await page.route(auditURL,async route=>{const html=await fs.readFile(path.resolve('unified-rig/ankle-qa-ct.html'),'utf8');if(!html.includes('</script></body></html>'))throw Error('Audit injection target missing');await route.fulfill({status:200,contentType:'text/html',body:html.replace('</script></body></html>',auditSource+'\n</script></body></html>')})});
+ await page.goto(auditURL,{waitUntil:'domcontentloaded',timeout:120000});
  let previous='';
  monitor=setInterval(async()=>{try{const s=JSON.stringify(await snapshot());if(s!==previous){previous=s;log('PROGRESS',s)}}catch{}},20000);
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatch');return !!window.__unifiedSurfaceQA?.rigReport&&b&&!b.disabled},{},{timeout:20*60*1000,polling:2000});
  log('RIG READY',await snapshot());
+ if(retargetInput?.smoke){
+  const picker=page.locator('#ct-pelvis-landmark-picker');
+  const title=picker.locator('summary');
+  await title.click();
+  await picker.locator('[data-start]').click();
+  for(const view of ['front','back','oblique']){
+   await picker.locator(`[data-view="${view}"]`).click({timeout:15000});
+   await picker.locator('[data-canvas] canvas').screenshot({path:path.join(output,`ct-pelvis-unmarked-${view}.png`),timeout:15000});
+  }
+  await title.click();
+  log('CT PELVIS PICKER surface views captured');
+ }
  await page.locator('#depthBatch').click({timeout:60000});
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatchStop');const s=document.getElementById('depthBatchStatus')?.textContent||'';return b?.disabled&&(/Сравнение:|Серия:/.test(s));},{},{timeout:25*60*1000,polling:2000});
  const report=await page.locator('#reportPreview').inputValue();
@@ -103,7 +117,7 @@ try{
  await fs.writeFile(path.join(output,'squat-reserve-audit.json'),JSON.stringify(reportData,null,2));
  for(const p of pictures)await fs.writeFile(path.join(output,p.name),Buffer.from(p.data,'base64'));
  if(reportData.retargetReport){
-  const {kind,trialId,rows,sourceFrameCount}=reportData.retargetReport;
+  const {kind,trialId,rows,sourceFrameCount,smokeFrameCount,probeFrameCount}=reportData.retargetReport;
   await fs.writeFile(path.join(output,'reference-retarget.json'),JSON.stringify({
    ...reportData.retargetReport,source:retargetInput.source,scaleMethod:retargetInput.scaleMethod,
    channelMap:retargetInput.channelMap,channelDefinitions:retargetInput.channelDefinitions,preflight:retargetInput.preflight
@@ -112,20 +126,30 @@ try{
    await fs.writeFile(path.join(output,'ct-pelvis-markers.json'),
     JSON.stringify(reportData.retargetReport.pelvisMarkerTrajectory,null,2));
   }
-  const accepted=rows.filter(row=>row.accepted).length;
-  const angles=rows.flatMap(row=>row.segments?.map(segment=>segment.errorDeg)??[]).filter(Number.isFinite);
+  const roundTrip=retargetInput.smoke?rows.slice(0,smokeFrameCount):rows;
+  const evaluatedCount=retargetInput.smoke?smokeFrameCount:sourceFrameCount;
+  const accepted=roundTrip.filter(row=>row.accepted).length;
+  const angles=roundTrip.flatMap(row=>row.segments?.map(segment=>segment.errorDeg)??[]).filter(Number.isFinite);
   const angleText=angles.length?Math.max(...angles).toFixed(2)+' degrees':'unavailable';
-  const pelvisErrors=rows.map(row=>row.pelvisOrientationErrorDeg).filter(Number.isFinite);
+  const pelvisErrors=roundTrip.map(row=>row.pelvisOrientationErrorDeg).filter(Number.isFinite);
   const pelvisText=pelvisErrors.length?` Max pelvis orientation residual ${Math.max(...pelvisErrors).toFixed(6)} degrees.`:'';
-  const outcomes=rows.map(row=>row.t+' s '+(row.accepted?'gates passed':row.reason)+
+  const outcomes=roundTrip.map(row=>row.t+' s '+(row.accepted?'gates passed':row.reason)+
    (Number.isFinite(row.footErrorMm)?' (foot error '+row.footErrorMm.toFixed(2)+' mm)':'')).join(', ');
-  const message=`${kind} ${trialId}: ${accepted}/${sourceFrameCount} passed existing rig gates; max segment error ${angleText}.${pelvisText} ${outcomes}`;
+  const message=`${kind} ${trialId}: ${accepted}/${evaluatedCount} passed existing rig gates; max segment error ${angleText}.${pelvisText} ${outcomes}`;
   log('REFERENCE RETARGET',message);
   if(process.env.GITHUB_STEP_SUMMARY)console.log('::notice title=Reference retarget::'+message.replaceAll('%','%25').replaceAll('\r','%0D').replaceAll('\n','%0A'));
-  const pelvisMoved=rows.some(row=>Math.hypot(...(row.actualPelvisDeltaQuaternionXYZW?.slice(0,3)??[]))>1e-4);
-  if(retargetInput.smoke && (accepted!==sourceFrameCount || !angles.length || !pelvisMoved ||
-     pelvisErrors.length!==sourceFrameCount || Math.max(...pelvisErrors)>1e-4))
-   throw Error('CT round-trip retarget smoke did not pass; see reference-retarget.json');
+  if(retargetInput.smoke){
+   const pelvisMoved=roundTrip.some(row=>row.targetPelvisAngleDeg>.1&&Number.isFinite(row.pelvisOrientationErrorDeg));
+   if(accepted!==smokeFrameCount || !angles.length || !pelvisMoved ||
+      pelvisErrors.length!==smokeFrameCount || Math.max(...pelvisErrors)>1e-4)
+    throw Error('CT round-trip retarget smoke did not pass; see reference-retarget.json');
+   const probe=rows.slice(smokeFrameCount),passed=probe.filter(row=>row.accepted),firstRejected=probe.find(row=>!row.accepted);
+   const maxAngle=passed.at(-1)?.targetPelvisAngleDeg?.toFixed(2)??'unavailable';
+   const rejection=firstRejected?` First rejection at ${firstRejected.targetPelvisAngleDeg?.toFixed(2)??'unknown'}°: ${firstRejected.reason}.`:'';
+   const summary=`${passed.length}/${probeFrameCount} angle steps passed; highest accepted ${maxAngle}°.${rejection}`;
+   log('SYNTHETIC PELVIS PROBE',summary);
+   if(process.env.GITHUB_STEP_SUMMARY)console.log('::notice title=Synthetic pelvis probe::'+summary);
+  }
  }
  if(process.env.GITHUB_STEP_SUMMARY){
   const descent=reportData.frames.filter(frame=>frame.phase==='descent'&&frame.diagnosticPass);

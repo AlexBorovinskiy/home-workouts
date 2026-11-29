@@ -803,18 +803,30 @@ window.__squatReserveAudit=async(reference=null)=>{
    }:reference.virtualPelvisMarkers;
    const virtualPositions=r=>virtualMarkers.restPoints.map(point=>
     vec(point).applyMatrix4(r.moves.get("pelvis")).toArray());
-   const smokeFrames=()=>Array.from({length:3},(_,i)=>{
-    // Self-generated CT round trip exercises the adapter only. No human
-    // timing, observed joint centers or anatomical acceptance is inferred.
-    const rotation=new THREE.Matrix4();
-    if(i===1)rotation.makeRotationZ(.5*rad).multiply(new THREE.Matrix4().makeRotationY(.25*rad));
-    const knee=i===1?{r:frozen.knee.r+1,l:frozen.knee.l+1}:frozen.knee;
+   const smokeFrame=(i,phase,rotation,knee,keepStandingSegments=false)=>{
     const pose=poseVector(initial.slice(0,13),knee,initial[13],rotation);
-    return {t:i*.1,phase:["standing","descent","return"][i],markers:Object.fromEntries(
-     [...Object.entries(retargetPoints(pose.r)),...virtualPositions(pose.r).map((point,j)=>[virtualMarkers.markerOrder[j],point])]
-      .map(([role,position])=>[role,{position}])
+    const centres=keepStandingSegments?standingRigPoints:retargetPoints(pose.r);
+    const markerPoints=virtualPositions(pose.r).map((point,j)=>[virtualMarkers.markerOrder[j],point]);
+    return {t:i*reference.stepDurationS,phase,markers:Object.fromEntries(
+     [...Object.entries(centres),...markerPoints].map(([role,position])=>[role,{position}])
     ),contacts:{left:{state:"contact"},right:{state:"contact"}}};
-   });
+   };
+   const smokeFrameCount=3,probeFrameCount=20;
+   const smokeFrames=()=>{
+    // Start with the established round trip, then probe a larger synthetic
+    // pelvis excursion while asking the legs to stay near the standing pose.
+    const identity=new THREE.Matrix4(), rotation=new THREE.Matrix4().makeRotationZ(.5*rad)
+     .multiply(new THREE.Matrix4().makeRotationY(.25*rad));
+    const knee={r:frozen.knee.r+1,l:frozen.knee.l+1};
+    const probeAxis=new THREE.Vector3(.1,.15,1).normalize();
+    return [
+     smokeFrame(0,"standing",identity,frozen.knee),
+     smokeFrame(1,"descent",rotation,knee),
+     smokeFrame(2,"return",identity,frozen.knee),
+     ...Array.from({length:probeFrameCount},(_,i)=>smokeFrame(i+smokeFrameCount,"pelvis-probe",
+      new THREE.Matrix4().makeRotationAxis(probeAxis,(i+1)*rad),frozen.knee,true))
+    ];
+   };
    const sourceFrames=reference.smoke?smokeFrames():reference.frames;
    const pelvisRotations=trackPelvisOrientation?
     pelvisRotationTargets(THREE,sourceFrames,virtualMarkers.markerOrder,virtualPositions(initialPose.r)):null;
@@ -872,7 +884,11 @@ window.__squatReserveAudit=async(reference=null)=>{
     };
     const accepted=Object.values(gates).every(Boolean);
     Object.assign(row,{accepted,gates,footErrorMm,rootMm,segments,points,knee,checks,fixedMarginMm,activeBounds:fit.activeBounds});
-    if(pelvisRotation)row.targetPelvisDeltaQuaternionXYZW=rotationQuaternion(pelvisRotation).toArray();
+    if(pelvisRotation){
+     const orientation=rotationQuaternion(pelvisRotation);
+     row.targetPelvisDeltaQuaternionXYZW=orientation.toArray();
+     row.targetPelvisAngleDeg=orientation.angleTo(new THREE.Quaternion())/rad;
+    }
     rigFrames.push({t:target.t,phase:target.phase,markers:Object.fromEntries(
      Object.entries(points).map(([role,position])=>[role,{position}])
     )});
@@ -907,7 +923,8 @@ window.__squatReserveAudit=async(reference=null)=>{
     kind:reference.smoke?"synthetic CT round trip":reference.kind,
     trialId:reference.trialId,displacementScale:reference.displacementScale,stepDurationS:reference.stepDurationS,
     sourceFrameCount:targets.length,untestedTimestamps:targets.slice(rows.length).map(target=>target.t),rows,
-    trackPelvisOrientation,pelvisMarkerTrajectory
+    trackPelvisOrientation,pelvisMarkerTrajectory,
+    ...(reference.smoke?{smokeFrameCount,probeFrameCount}:null)
    };
   }
   const states=[],stepAttempts=[],motionSpec={targetKneeDeg:45,kneeStepDeg:2.5,retryStepDeg:1.25,leanStepMaxDeg:3,rootStepMaxMm:[20,18,5],maxLandmarkMm:5,allProxyMarginsNonnegative:true,standingSource:selectedSource,ascent:"independent return solve from last accepted descent pose with the same support targets; full cycle still requires the target knee excursion"};
@@ -1021,7 +1038,8 @@ window.__squatReserveAudit=async(reference=null)=>{
     captures.push({frame:i+1,phase:results[i].phase,depthMm:results[i].depthMm,diagnosticPass:results[i].diagnosticPass});
    }
    if(retargetReport)for(const i of new Set([
-    0,retargetStates.findIndex(item=>item.phase==="bottom"),Math.floor(retargetStates.length/2),retargetStates.length-1
+    0,reference.smoke?1:retargetStates.findIndex(item=>item.phase==="bottom"),
+    retargetStates.findLastIndex(item=>item.accepted),retargetStates.length-1
    ])){
     if(retargetStates[i])capturePose(retargetStates[i].r,"reference-"+String(i+1).padStart(2,"0"));
    }
