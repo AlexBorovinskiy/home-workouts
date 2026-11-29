@@ -75,8 +75,15 @@ try{
    const canvas=picker.locator('[data-canvas] canvas');
    if(!(await canvas.count()))throw Error(await picker.locator('[data-status]').innerText());
    for(const view of ['front','back','oblique']){
-    await picker.locator(`[data-view="${view}"]`).evaluate(button=>button.click(),undefined,{timeout:5000});
-    await canvas.screenshot({path:path.join(output,`ct-pelvis-unmarked-${view}.png`),timeout:15000});
+    // Read the framebuffer in the same task as the view's synchronous
+    // render, without waiting for layout stability in the full rig page.
+    const image=await picker.evaluate((panel,name)=>{
+     panel.querySelector(`[data-view="${name}"]`).click();
+     return panel.querySelector('[data-canvas] canvas').toDataURL('image/png');
+    },view,{timeout:15000});
+    const pngPrefix='data:image/png;base64,';
+    if(!image.startsWith(pngPrefix))throw Error('Missing CT pelvis PNG for '+view);
+    await fs.writeFile(path.join(output,`ct-pelvis-unmarked-${view}.png`),Buffer.from(image.slice(pngPrefix.length),'base64'));
    }
    log('CT PELVIS PICKER surface views captured');
    if(process.env.GITHUB_STEP_SUMMARY)console.log('::notice title=CT pelvis surfaces::Registered front, back and oblique images captured.');
