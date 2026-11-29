@@ -16,9 +16,11 @@ FEET = (32, 33, 38, 39)
 
 def proxy(raw):
     out = []
-    for row in csv.reader(io.StringIO(raw.decode("utf-8-sig"))):
-        if not row or not any(v.strip() for v in row):
-            continue
+    rows = list(csv.reader(io.StringIO(raw.decode("utf-8-sig"))))
+    blank = [i for i, row in enumerate(rows) if not row or not any(v.strip() for v in row)]
+    if blank:
+        raise ValueError(f"blank rows={len(blank)}; first zero-based row={blank[0]}; timing not inferred")
+    for row in rows:
         if len(row) == 118 and not row[-1].strip():
             row.pop()
         if len(row) != 117:
@@ -81,7 +83,14 @@ def selftest():
     for m in PELVIS:
         row[3*m-1] = 101
     assert proxy((",".join(map(str,row))+"\n").encode()) == [100]
-    print("synthetic arithmetic tests PASS")
+    line = ",".join(map(str, row))
+    try:
+        proxy((line + "\n\n" + line + "\n").encode())
+    except ValueError as e:
+        assert "blank rows=1; first zero-based row=1" in str(e)
+    else:
+        raise AssertionError("missing frame silently compressed")
+    print("synthetic arithmetic and gap rejection tests PASS")
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
