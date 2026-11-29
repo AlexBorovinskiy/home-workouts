@@ -1,0 +1,43 @@
+name: UI-PRMD measured repetition screening
+on:
+  push:
+    branches: [qa/ui-prmd-screen-run]
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Synthetic parser tests
+        run: python3 tools/ui-prmd-screen.py --selftest
+      - name: Download pinned original archive
+        run: curl --fail --location --retry 3 --max-time 480 'https://zenodo.org/records/23104965/files/Segmented%20Movements.zip?download=1' -o /tmp/ui-prmd.zip
+      - name: Screen all s02 squat repetitions and verify e01
+        run: |
+          mkdir -p qa-results/ui-prmd-screen
+          python3 tools/ui-prmd-screen.py --archive /tmp/ui-prmd.zip > qa-results/ui-prmd-screen/report.json
+          python3 - <<'PY'
+          import json, math
+          from pathlib import Path
+          p=Path("qa-results/ui-prmd-screen/report.json")
+          r=json.loads(p.read_text())
+          t=r["trials"]
+          e=next(x for x in t if x["member"].lower().endswith("m01_s02_e01_positions.txt"))
+          assert e["frames"]==222 and e["bottomIndex"]==88
+          for k,v in {"startMM":859.311625,"bottomMM":376.208275,"endMM":996.91005}.items():
+              assert math.isclose(e[k],v,abs_tol=1e-6), (k,e[k],v)
+          print("E01 independent QA regression PASS")
+          valid=[x for x in t if "error" not in x]
+          for x in sorted(valid,key=lambda x:abs(x["endpointDeltaMM"])):
+              print(json.dumps(x))
+          for x in t:
+              if "error" in x: print("REJECTED",json.dumps(x))
+          print("Ranked by endpoint difference only; velocities and excursion are diagnostics, not acceptance thresholds.")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui-prmd-s02-screen-results
+          path: qa-results/ui-prmd-screen/
+          if-no-files-found: error
