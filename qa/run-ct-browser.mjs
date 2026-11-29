@@ -18,8 +18,10 @@ const output = path.resolve('qa-results');
 await fs.mkdir(output,{recursive:true});
 const logs=[];
 const log=(...x)=>{const s=x.map(v=>typeof v==='string'?v:JSON.stringify(v)).join(' ');logs.push(new Date().toISOString()+' '+s);console.log(s)};
+const actionMessage=message=>message.replaceAll('%','%25').replaceAll('\r','%0D').replaceAll('\n','%0A');
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{stdio:'ignore'});
 let browser,page,monitor;
+let pelvisCaptureError;
 const origin='http://127.0.0.1:8765';
 const statuses=['status','ctStatus','cacheInfo','fhsStorage','thoraxStatus','pelvisStatus','femurStatus','lowerStatus','skullStatus','shoulderStatus','armFitStatus','rigStatus','axisStatus','depthStatus','depthBatchStatus','reportStatus'];
 async function snapshot(){return page.evaluate(ids=>Object.fromEntries(ids.map(id=>[id,document.getElementById(id)?.textContent?.trim()||''])),statuses)}
@@ -68,15 +70,23 @@ try{
  log('RIG READY',await snapshot());
  if(retargetInput?.smoke){
   const picker=page.locator('#ct-pelvis-landmark-picker');
-  const title=picker.locator('summary');
-  await title.click();
-  await picker.locator('[data-start]').click();
-  for(const view of ['front','back','oblique']){
-   await picker.locator(`[data-view="${view}"]`).click({timeout:15000});
-   await picker.locator('[data-canvas] canvas').screenshot({path:path.join(output,`ct-pelvis-unmarked-${view}.png`),timeout:15000});
+  try{
+   await picker.evaluate(panel=>{panel.open=true;panel.querySelector('[data-start]').click()},undefined,{timeout:5000});
+   const canvas=picker.locator('[data-canvas] canvas');
+   if(!(await canvas.count()))throw Error(await picker.locator('[data-status]').innerText());
+   for(const view of ['front','back','oblique']){
+    await picker.locator(`[data-view="${view}"]`).evaluate(button=>button.click(),undefined,{timeout:5000});
+    await canvas.screenshot({path:path.join(output,`ct-pelvis-unmarked-${view}.png`),timeout:15000});
+   }
+   log('CT PELVIS PICKER surface views captured');
+   if(process.env.GITHUB_STEP_SUMMARY)console.log('::notice title=CT pelvis surfaces::Registered front, back and oblique images captured.');
+  }catch(error){
+   pelvisCaptureError=error;
+   log('CT PELVIS PICKER',error.stack||String(error));
+   if(process.env.GITHUB_STEP_SUMMARY)console.log('::error title=CT pelvis surfaces::'+actionMessage(error.message));
+  }finally{
+   if(await picker.count())await picker.evaluate(panel=>{panel.open=false});
   }
-  await title.click();
-  log('CT PELVIS PICKER surface views captured');
  }
  await page.locator('#depthBatch').click({timeout:60000});
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatchStop');const s=document.getElementById('depthBatchStatus')?.textContent||'';return b?.disabled&&(/Сравнение:|Серия:/.test(s));},{},{timeout:25*60*1000,polling:2000});
@@ -208,7 +218,11 @@ try{
  }
  log('RESERVE SQUAT SUMMARY',{...reportData,stepAttempts:reportData.stepAttempts.map(x=>({phase:x.phase,target:x.target,delta:x.delta,best:x.alternatives[0]})),groundCandidates:reportData.groundCandidates.map(x=>({score:x.score,heelHeightMismatchMm:x.heelHeightMismatchMm,widthMm:x.widthMm})),jointAttempts:reportData.jointAttempts.map(({variables,angles,...x})=>x),standingAttempts:reportData.standingAttempts.map(x=>({ok:x.ok,max:x.sol.max,score:x.pair.score,balanceOK:x.balanceOK,postureScore:x.postureScore,marginMm:x.checks.balance.nominal.marginMm,worstMarginMm:x.checks.balance.worstMarginMm,lean:x.lean,root:x.sol.v.slice(0,3)})),pictures:pictures.length});
  if(!reportData.frames.length||pictures.length<3)throw Error('Incomplete knee-driven squat diagnostic');
-}catch(e){log('FAIL',e.stack||String(e));process.exitCode=1}
+ if(pelvisCaptureError)throw Error('CT pelvis views were not captured. See the CT pelvis surfaces annotation.');
+}catch(e){
+ log('FAIL',e.stack||String(e));process.exitCode=1;
+ if(process.env.GITHUB_STEP_SUMMARY)console.log('::error title=CT browser QA::'+actionMessage(e.message));
+}
 finally{
  clearInterval(monitor);
  if(page){try{await fs.writeFile(path.join(output,'status.json'),JSON.stringify(await snapshot(),null,2));await page.screenshot({path:path.join(output,'final-page.png'),fullPage:false,timeout:20000})}catch(e){log('Final snapshot failed',String(e))}}

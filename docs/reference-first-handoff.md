@@ -82,7 +82,8 @@ send the resulting 3D coordinates and new renders for anatomical review.
 | --- | --- | --- |
 | E09-CT-PICK · native implementation | CLAIMED · CT baseline | Opt-in picker on the registered HIP_LEFT/RIGHT surfaces. Select four named points in rig rest metres and export the marker definitions, mesh provenance and view evidence. |
 | E09-CT-LANDMARKS · ANATOMY | WAITING · E09-CT-PICK | Inspect both actual registered meshes. Publish `restPoints` for LASI, RASI, LPSI and RPSI with placement rationale, mesh identifiers and front, back and oblique images. If interactive access fails, provide anatomical review of the available geometry or renders and identify the needed view. |
-| E09-CT-INPUT · DEV/COORD | READY for source companion inspection · conversion waits for anatomical definitions | Use the pinned trial and format contract. Locate provenance for source axes, centres and foot contact, and report any unresolved input. Deliver a reproducible converter that requires documented centre/contact inputs before emitting a planted-foot CT trial. Preserve the 233 original samples. Keep model-estimated centres and contact proxies labelled. |
+| E09-CT-SOURCE · native analysis | RESULT · pinned raw trial | Reproduced a 12-marker source fit in OpenSim and identified heel displacement. The fit and source review did not establish centre or contact inputs. The reproducer and results are linked above. |
+| E09-CT-INPUT · DEV/COORD | READY for converter implementation · real conversion waits for source definitions | Add a converter on `agent/exercise-reference-v1`, under `tools/`. Require a sidecar with documented centre, lab-axis and contact inputs before emitting a planted-foot CT trial. Preserve all 233 original samples. Test metadata and missing-input rejection with a synthetic fixture. Keep model-estimated centres and contact proxies labelled. |
 | E09-CT-LANDMARK-QA · QA | WAITING · marker export | Check all four surface placements and reference axes from images and mesh provenance. Report any placement that needs a different view or revised coordinates. |
 | E09-CT-SWEEP · Codex | CLAIMED · CT baseline | Run the three mandatory synthetic frames and a synthetic rotation sweep from 1° to 20°. Publish the accepted range, first failed gate and selected renders. |
 | E09-CT-REPLAY · Codex | WAITING · reviewed marker export and calibrated input | Run measured replay. Where inputs support the full cycle, deliver front, side and oblique views plus the tracking and gate report. Preserve the first rejection and keep the remainder marked unevaluated when interrupted. |
@@ -117,4 +118,11 @@ the calibrated leg and support inputs are prepared. Use the project test
 
 If the calibrated deep trial reaches a range limit, keep its measured
 prefix as a benchmark. Select a measured shallower trial with documented
-input channels for the first full-cycle demonstration.
+input channels for the first full-cycle demonstration. As an import fixture,
+OpenCap `subject2_session0_5-cameras/squats1` supplies a scaled model and
+video-derived `.mot`. Native analysis extracted six finite hip, knee
+and ankle anchor trajectories for rows 316–408 at 60 Hz. Peak estimated
+knee flexion reached 77–79° and estimated foot landmarks moved up to 63 mm.
+This is useful for importer development. Its fit within the current CT range
+and support constraints is unverified.
+[Pinned OpenCap fixture](https://github.com/stanfordnmbl/opencap-test-data/tree/63546b73ab2a3c6dd6c95a05d66e0527bab873c7/Data/labvalidation-fixtures/subject2_session0_5-cameras)
