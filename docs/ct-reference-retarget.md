@@ -74,3 +74,17 @@ These numbers only describe the synthetic integration run. No measured
 trial was available for retargeting. The run produced screenshots, but
 the archive could not be downloaded through the task environment.
 [Run and annotation](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46192994969)
+
+## Measured pelvis marker comparison
+
+Run `python qa/compare-e09-pelvis.py m01_s02_e09_positions.txt ct-pelvis-markers.json`
+with NumPy installed. The JSON contains `markerOrder` (LASI, RASI, LPSI, RPSI),
+`landmarkDefinition` (the CT placement method), and `frames` (rows with `t`
+in seconds and `markers` containing four XYZ triples in that order).
+Export the markers on the original 100 Hz grid, starting at time zero.
+A contiguous prefix is supported and remaining timestamps are reported.
+
+The comparison computes each trajectory's relative rotations from its
+own standing marker frame and reports framewise geodesic error. The CT
+input needs homologous virtual marker placements. The result describes
+marker-frame agreement and does not validate hip centers or joint motion.
