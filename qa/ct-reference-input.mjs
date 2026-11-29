@@ -5,10 +5,11 @@ import {readReference} from './exercise-reference.mjs';
 
 const requiredRoles = ['pelvis', 'hipR', 'kneeR', 'ankleR', 'hipL', 'kneeL', 'ankleL'];
 const footRoles = ['heelR', 'toeR', 'heelL', 'toeL'];
+const pelvisMarkerOrder = ['LASI', 'RASI', 'LPSI', 'RPSI'];
 const nonempty = value => typeof value === 'string' && Boolean(value.trim());
 
 export async function loadCTReference(inputPath) {
-  const {referenceFile, channelMap, channelDefinitions, displacementScale, scaleMethod, stepDurationS} =
+  const {referenceFile, channelMap, channelDefinitions, displacementScale, scaleMethod, stepDurationS, virtualPelvisMarkers} =
     JSON.parse(await fs.readFile(inputPath, 'utf8'));
   if (!nonempty(referenceFile) || !nonempty(scaleMethod) ||
       !Number.isFinite(displacementScale) || displacementScale <= 0 ||
@@ -42,6 +43,13 @@ export async function loadCTReference(inputPath) {
     }
   }
   const frames = readReference(document, channelMap);
+  if (virtualPelvisMarkers !== undefined &&
+      (!nonempty(virtualPelvisMarkers?.landmarkDefinition) || pelvisMarkerOrder.some(name => {
+        const point = virtualPelvisMarkers?.restPoints?.[name];
+        return !Array.isArray(point) || point.length !== 3 || !point.every(Number.isFinite);
+      }))) {
+    throw new Error('Expected virtual pelvis marker placement method and four finite rest-space XYZ triples');
+  }
   if (frames[0].phase !== 'standing') throw new Error('The first frame must be standing');
   const firstUnavailable = frames.map(frame => {
     const missing = requiredRoles.filter(role => !frame.markers[role]?.position);
@@ -54,6 +62,11 @@ export async function loadCTReference(inputPath) {
   }
   return {
     kind: source.kind, trialId, source, channelMap, channelDefinitions, displacementScale, scaleMethod, stepDurationS, frames,
+    virtualPelvisMarkers: virtualPelvisMarkers && {
+      markerOrder: pelvisMarkerOrder,
+      landmarkDefinition: virtualPelvisMarkers.landmarkDefinition,
+      restPoints: pelvisMarkerOrder.map(name => virtualPelvisMarkers.restPoints[name])
+    },
     preflight: {frameCount: frames.length, firstUnavailable, standingFootChannelsMissing}
   };
 }

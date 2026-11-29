@@ -108,6 +108,10 @@ try{
    ...reportData.retargetReport,source:retargetInput.source,scaleMethod:retargetInput.scaleMethod,
    channelMap:retargetInput.channelMap,channelDefinitions:retargetInput.channelDefinitions,preflight:retargetInput.preflight
   },null,2));
+  if(reportData.retargetReport.pelvisMarkerTrajectory){
+   await fs.writeFile(path.join(output,'ct-pelvis-markers.json'),
+    JSON.stringify(reportData.retargetReport.pelvisMarkerTrajectory,null,2));
+  }
   const accepted=rows.filter(row=>row.accepted).length;
   const angles=rows.flatMap(row=>row.segments?.map(segment=>segment.errorDeg)??[]).filter(Number.isFinite);
   const angleText=angles.length?Math.max(...angles).toFixed(2)+' degrees':'unavailable';

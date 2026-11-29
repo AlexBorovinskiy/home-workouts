@@ -807,6 +807,10 @@ window.__squatReserveAudit=async(reference=null)=>{
     root:"pelvis",segments:referenceSegments,standingRigPoints,displacementScale:reference.displacementScale
    });
    const rows=[],rigFrames=[];
+   const virtualMarkers=reference.virtualPelvisMarkers;
+   const pelvisMarkerTrajectory=virtualMarkers&&{
+    markerOrder:virtualMarkers.markerOrder,landmarkDefinition:virtualMarkers.landmarkDefinition,frames:[]
+   };
    const asSide=(frames,side)=>frames.map(frame=>({...frame,markers:Object.fromEntries(
     referenceRoles[side].slice(1).map((role,i)=>[["knee","ankle","heel","toe"][i],frame.markers[role]])
    )}));
@@ -853,6 +857,12 @@ window.__squatReserveAudit=async(reference=null)=>{
     )});
     retargetStates.push({t:target.t,phase:target.phase,r:pose.r,accepted});
     if(!accepted){row.reason=Object.keys(gates).filter(name=>!gates[name]).join(", ");break}
+    if(pelvisMarkerTrajectory){
+     const transform=pose.r.moves.get("pelvis");
+     pelvisMarkerTrajectory.frames.push({
+      t:target.t,markers:virtualMarkers.restPoints.map(point=>vec(point).applyMatrix4(transform).toArray())
+     });
+    }
     previous=v;previousBalance=checks.balance;
     await new Promise(resolve=>setTimeout(resolve,0));
    }
@@ -867,7 +877,8 @@ window.__squatReserveAudit=async(reference=null)=>{
    retargetReport={
     kind:reference.smoke?"synthetic CT round trip":reference.kind,
     trialId:reference.trialId,displacementScale:reference.displacementScale,stepDurationS:reference.stepDurationS,
-    sourceFrameCount:targets.length,untestedTimestamps:targets.slice(rows.length).map(target=>target.t),rows
+    sourceFrameCount:targets.length,untestedTimestamps:targets.slice(rows.length).map(target=>target.t),rows,
+    pelvisMarkerTrajectory
    };
   }
   const states=[],stepAttempts=[],motionSpec={targetKneeDeg:45,kneeStepDeg:2.5,retryStepDeg:1.25,leanStepMaxDeg:3,rootStepMaxMm:[20,18,5],maxLandmarkMm:5,allProxyMarginsNonnegative:true,standingSource:selectedSource,ascent:"independent return solve from last accepted descent pose with the same support targets; full cycle still requires the target knee excursion"};

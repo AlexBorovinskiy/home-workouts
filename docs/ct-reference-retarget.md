@@ -83,6 +83,13 @@ with NumPy installed. The JSON contains `markerOrder` (LASI, RASI, LPSI, RPSI),
 in seconds and `markers` containing four XYZ triples in that order).
 Export the markers on the original 100 Hz grid, starting at time zero.
 A contiguous prefix is supported and remaining timestamps are reported.
+Set `virtualPelvisMarkers` in the CT trial config to enable browser QA export.
+Provide `landmarkDefinition` and `restPoints`, an object keyed by marker
+name with XYZ coordinates in the CT mesh's rest coordinate system and units.
+The runner writes `ct-pelvis-markers.json` for the frames that pass rig gates.
+The current lower-body fitter translates the pelvis and applies trunk
+lean above it. The export measures the pelvis transform independently
+of trunk lean.
 
 The comparison computes each trajectory's relative rotations from its
 own standing marker frame and reports framewise geodesic error. The CT

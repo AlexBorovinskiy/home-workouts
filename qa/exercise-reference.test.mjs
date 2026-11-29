@@ -103,4 +103,14 @@ test('preflight identifies the exact time of the first unusable planted frame', 
   };
   await fs.writeFile(configPath, JSON.stringify(config));
   assert.deepEqual((await loadCTReference(configPath)).preflight, preflight);
+  config.virtualPelvisMarkers = {
+    landmarkDefinition:'Synthetic rest-space points',
+    restPoints:{RPSI:[1,-1,0], LASI:[-1,1,0], RASI:[1,1,0], LPSI:[-1,-1,0]}
+  };
+  await fs.writeFile(configPath, JSON.stringify(config));
+  assert.deepEqual((await loadCTReference(configPath)).virtualPelvisMarkers.restPoints,
+    [[-1,1,0], [1,1,0], [-1,-1,0], [1,-1,0]]);
+  delete config.virtualPelvisMarkers.restPoints.RPSI;
+  await fs.writeFile(configPath, JSON.stringify(config));
+  await assert.rejects(loadCTReference(configPath), /four finite rest-space XYZ triples/);
 });
