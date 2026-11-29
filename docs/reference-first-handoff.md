@@ -17,15 +17,16 @@ merge to `main`.
 | Scheduled DEV/COORD | Writes separate agent branches and can build isolated tools. | Prepare the measured input converter once the required inputs are available. |
 | Scheduled QA | Read-only independent numeric and artifact review, with render inspection when files are accessible. | Verify the first usable landmark export and subsequent replay evidence. |
 
-Scheduled workers currently read and publish in issue #3 on their existing
-roughly hourly cadence. Codex can dispatch native agents directly. Activation
-of a scheduled worker on demand, edit access to its instructions, and a cloud
-heartbeat are unverified. The proposed worker instructions below take effect
-after the owner updates them. Schedules and settings follow the existing setup.
+Scheduled workers read issue #3 and this file on their existing roughly
+hourly cadence. The owner confirmed the handoff instructions are active.
+Codex dispatches native agents directly. Scheduled workers can report in
+issue #3. When comment writes are unavailable, this file carries the
+authoritative lead assignments and status updates.
 
 ## One claim per deliverable
 
-In issue #3, use one line per task and add a link when its state changes.
+Use one line per task in the handoff or issue #3 and link the output when
+its state changes.
 
 ```text
 ID | ASSIGNEE | STATUS | INPUT (SHA/path) | OUTPUT (commit/artifact) | ACCEPTANCE | DEPENDS ON
@@ -40,7 +41,7 @@ Post on state changes, with code, data or renders linked where applicable.
 A worker checks the latest claim and branch before starting. Work with a live
 claim stays with that assignee. After two scheduled windows without a claim
 or material update, the lead checks the branch and artifacts, then records
-a reassignment or a fallback in the issue. A late worker follows the current
+a reassignment or a fallback in the handoff. A late worker follows the current
 assignment. While waiting, work another assigned READY item. Only the lead
 launches integration CI. When CI starts from a branch push, use that run.
 
@@ -81,15 +82,20 @@ send the resulting 3D coordinates and new renders for anatomical review.
 | ID and assignee | State and dependencies | Deliverable and acceptance |
 | --- | --- | --- |
 | E09-CT-PICK · native implementation | RESULT · local synthetic interaction/export and registered surface capture | The picker selects named points in rig rest metres and exports marker definitions, mesh provenance and view evidence. [Registered surface images](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46297057254/artifacts/15324429626) are `ct-pelvis-unmarked-front.png`, `ct-pelvis-unmarked-back.png` and `ct-pelvis-unmarked-oblique.png`. |
-| E09-CT-LANDMARKS · ANATOMY | READY · picker and unmarked images | Inspect both actual registered meshes. Publish `restPoints` for LASI, RASI, LPSI and RPSI with placement rationale, mesh identifiers and front, back and oblique images. If interactive access fails, use the named unmarked views for candidate pixel annotation. |
+| E09-CT-VIEWS · native implementation | CLAIMED · CT picker at `2c9afd7` | Export isolated HIP_LEFT/HIP_RIGHT lateral and medial-oblique PNGs with axes, raw STL hashes and a reproducible camera/pixel manifest. |
+| E09-CT-LANDMARKS · ANATOMY | WAITING on E09-CT-VIEWS · prior visual review established that the wide views cannot resolve PSIS | Inspect the new registered views. Publish four side-labelled 3D placements or view/PNG pixel coordinates with placement rationale, mesh identity and uncertainty. |
+| E09-CT-CALIBRATION · ANATOMY | READY · pinned e09 raw trial and source fit | Review feasible subject-specific calibration, homologous joint centres and source evidence for heel and forefoot support. Return a sidecar candidate or the exact missing source data. Preserve raw-marker and reconstructed-centre provenance. |
 | E09-CT-SOURCE · native analysis | RESULT · pinned raw trial | Reproduced a 12-marker source fit in OpenSim and identified heel displacement. The fit and source review did not establish centre or contact inputs. The reproducer and results are linked above. |
-| E09-CT-INPUT · DEV/COORD | READY for converter implementation · real conversion waits for source definitions | Add a converter on `agent/exercise-reference-v1`, under `tools/`. Require a sidecar with documented centre, lab-axis and contact inputs before emitting a planted-foot CT trial. Preserve all 233 original samples. Test metadata and missing-input rejection with a synthetic fixture. Keep model-estimated centres and contact proxies labelled. |
+| E09-CT-INPUT · Codex integration | CLAIMED · DEV result `3d9afb457c2f260716ffb9d9f06a587357397bf5` | Keep the DEV converter and test its output with the CT loader. Real conversion waits for reviewed markers and sidecar data. |
+| REF-SQUAT-SELECT · DEV/COORD | READY · pinned OpenCap import fixture and e09 source review | Inspect alternative complete measured cycles with lower knee excursion, original timing, metric calibration, documented joint centres and support. Record exact source identity and what is still missing. |
 | E09-CT-LANDMARK-QA · QA | WAITING · marker export | Check all four surface placements and reference axes from images and mesh provenance. Report any placement that needs a different view or revised coordinates. |
 | E09-CT-SWEEP · Codex | RESULT · [browser run 46297057254](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46297057254) | All three mandatory synthetic frames passed. The wider sweep in the tested stance accepted 1° and stopped at 2° on the balance gate. Later angles remain unevaluated. The prescribed-angle audit retained its 16.3 mm accepted depth. |
+| CT-FIXED-HULL · native implementation | CLAIMED · baseline run 46297057254 | Account for fixed-hull reserve in the tracked objective. Retain both balance gates, joint bounds, contact and collision criteria. Export both margins and the first rejection from the matched sweep. |
+| CT-FIXED-HULL-QA · QA | WAITING · CT-FIXED-HULL run | Compare fixed and moving margins with baseline and independently reproduce gate outcomes from the new artifact. |
 | E09-CT-REPLAY · Codex | WAITING · reviewed marker export and calibrated input | Run measured replay. Where inputs support the full cycle, deliver front, side and oblique views plus the tracking and gate report. Preserve the first rejection and keep the remainder marked unevaluated when interrupted. |
 | E09-CT-VERIFY · QA | WAITING · measured replay | Verify the trial SHA, 100 Hz grid and channel definitions. Reproduce the accepted-prefix report and identify the first failed gate using actual rig output. |
 
-## Proposed changes to scheduled worker instructions
+## Scheduled worker instructions
 
 - **ANATOMY** — Read issue #3 and this file at the run start. Claim one READY
   ANATOMY task. Use its pinned inputs. Report actual CT landmark evidence
