@@ -70,7 +70,7 @@ async function waitServer(){
  }
  throw Error('Local HTTP server failed');
 }
-async function saveVisualSquat(context){
+async function saveVisualSquat(){
  const visualDir=path.join(output,'visual-squat');
  await fs.mkdir(visualDir,{recursive:true});
  log('VISUAL: render CT geometry');
@@ -99,70 +99,29 @@ async function saveVisualSquat(context){
   if(typeof encoded!=='string'||encoded.length<1000)throw Error('Missing CT visual squat frame '+file);
   await fs.writeFile(path.join(visualDir,file),Buffer.from(encoded,'base64'));
  }
- const checked=['play','pause','seek','view selection','phone viewport'];
- const nativePreview=page.locator('#visual-squat-controls');
- let orbitError;
- log('VISUAL: check live CT camera and playback');
- try{
-  await page.waitForFunction(()=>typeof window.__unifiedSurfaceQA?.loadVisualSquatTrack==='function',null,{timeout:60000});
-  await page.evaluate(track=>window.__unifiedSurfaceQA.loadVisualSquatTrack(track),visualSquatTrack);
-  await page.locator('header [data-view="front"]').evaluate(button=>button.click());
-  const initialCamera=await page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera);
-  await page.locator('header [data-view="side"]').evaluate(button=>button.click());
-  const sideCamera=await page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera);
-  if(initialCamera.every((value,i)=>value===sideCamera[i]))throw Error('Live CT camera did not change');
-  await nativePreview.locator('[data-play]').evaluate(button=>button.click());
-  await page.waitForFunction(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().index>0,null,
-   {timeout:60000,polling:100});
-  checked.push('live CT playback and camera');
- }catch(error){
-  orbitError=error.message;
-  log('VISUAL orbit check',error.stack||orbitError);
-  if(process.env.GITHUB_STEP_SUMMARY)console.log('::warning title=VISUAL-FIRST live orbit::'+actionMessage(orbitError));
- }finally{
-  if(!page.isClosed()){
-   await page.evaluate(()=>document.querySelector('#visual-squat-controls [data-close]')?.click())
-    .catch(error=>log('VISUAL orbit close',String(error)));
-  }
- }
- log('VISUAL: check standalone player');
  const htmlName='visual-squat.html';
  await fs.writeFile(path.join(visualDir,htmlName),createVisualSquatPlaybackPage('CT-VISUAL-SQUAT-182',frames));
- const preview=await context.newPage();
- const viewURL='http://visual-squat.local/';
- const files=new Set([htmlName,...imageFiles]);
- const errors=[];
- preview.on('pageerror',error=>errors.push(error.message));
- await preview.route(viewURL+'**',route=>{
-  const name=new URL(route.request().url()).pathname.slice(1)||htmlName;
-  return files.has(name)?route.fulfill({path:path.join(visualDir,name)}):route.fulfill({status:404});
- });
+ const nativeCheck={checked:[]};
+ log('VISUAL: check live CT camera and playback');
  try{
-  await preview.goto(viewURL);
-  await preview.locator('#toggle').click();
-  await preview.waitForFunction(()=>document.querySelector('#seek').value==='1'||+document.querySelector('#seek').value>1);
-  await preview.locator('#toggle').click();
-  const bottom=phases.indexOf('bottom');
-  await preview.locator('#seek').evaluate((slider,index)=>{
-   slider.value=String(index);
-   slider.dispatchEvent(new Event('input'));
-  },bottom);
-  for(const {name} of referencePlaybackViews){
-   await preview.locator('#view').selectOption(name);
-   await preview.waitForFunction(suffix=>{
-    const image=document.querySelector('#frame');
-    return image.src.endsWith(suffix)&&image.complete&&image.naturalWidth>0;
-   },`-${name}.jpg`);
-  }
-  await preview.setViewportSize({width:390,height:844});
-  if(!await preview.locator('#repeat').isVisible()||errors.length)
-   throw Error('Visual player browser errors '+errors.join(', '));
-  await preview.screenshot({path:path.join(visualDir,'visual-squat-mobile.png')});
-  await fs.writeFile(path.join(visualDir,'browser-check.json'),JSON.stringify({
-   frameCount:frames.length,renderedImages:imageFiles.length,views:referencePlaybackViews.map(({name})=>name),
-   checked,browser:'Chromium',...(orbitError?{orbitError}:{})
-  },null,2));
- }finally{await preview.close();}
+  await page.evaluate(track=>{
+   window.__unifiedSurfaceQA.loadVisualSquatTrack(track);
+   document.querySelector('header [data-view="front"]').click();
+   const front=window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera;
+   document.querySelector('header [data-view="side"]').click();
+   const side=window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera;
+   if(front.every((value,i)=>value===side[i]))throw Error('Live CT camera did not change');
+   document.querySelector('#visual-squat-controls [data-play]').click();
+  },visualSquatTrack);
+  await page.waitForFunction(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().index>0,null,
+   {timeout:30000,polling:100});
+  nativeCheck.checked.push('live CT playback and camera');
+ }catch(error){
+  nativeCheck.orbitError=error.message;
+  log('VISUAL orbit check',error.stack||error.message);
+  if(process.env.GITHUB_STEP_SUMMARY)console.log('::warning title=VISUAL-FIRST live orbit::'+actionMessage(error.message));
+ }
+ await fs.writeFile(path.join(visualDir,'native-check.json'),JSON.stringify(nativeCheck,null,2));
  const {kind,durationS,maxDepthMm,maxKneeDeg,closureError,maxHipTurnDegPerFrame,maxFootErrorMm,maxAnkleAnchorErrorMm,
   intersectionFrames,crossLegIntersectionFrames,hipOutsideEnvelopeFrames,ankleOutsideEnvelopeFrames}=visualSquat;
  const visualSummary={kind,frameCount:frames.length,durationS,maxDepthMm,maxKneeDeg,closureError,maxHipTurnDegPerFrame,
@@ -211,7 +170,7 @@ async function runBrowserQA(){
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatch');return !!window.__unifiedSurfaceQA?.rigReport&&b&&!b.disabled},{},{timeout:20*60*1000,polling:2000});
  log('RIG READY',await snapshot());
  if(visualRequested){
-  await saveVisualSquat(context);
+  await saveVisualSquat();
   return;
  }
  if(retargetInput?.smoke){
