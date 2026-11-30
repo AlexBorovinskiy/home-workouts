@@ -134,6 +134,15 @@ PNG. In the opt-in viewer with those same meshes loaded, call
 using the full view entry from that manifest. The returned point is a
 candidate for anatomy review.
 
+For batch raycasting in CI, put the original manifest and
+`pelvis-pixel-picks.json` under `qa/fixtures/e09/`. The input JSON supplies
+`manifestFile` relative to itself, the exact `manifestSha256`, and a `picks`
+object. Key it by the available landmark names. Each pick has `file`,
+integer `x` and `y` in the original PNG, and `evidence` describing the
+placement. The synthetic browser step writes `ct-pelvis-pixel-candidates.json`
+with the ray hits, any rejected annotations, and the missing labels.
+The candidate report requires anatomical review before CT trial import.
+
 Run `python qa/compare-e09-pelvis.py m01_s02_e09_positions.txt ct-pelvis-markers.json`
 with NumPy installed. The JSON contains `markerOrder` (LASI, RASI, LPSI, RPSI),
 `landmarkDefinition` (the CT placement method), and `frames` (rows with `t`

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { loadCTReference } from './ct-reference-input.mjs';
+import {loadPelvisPixelPicks} from './ct-pelvis-pixel-picks.mjs';
 import {createReferencePlaybackPage, referencePlaybackPrefix, referencePlaybackViews} from './ct-reference-playback.mjs';
 
 async function loadRetargetInput() {
@@ -15,6 +16,8 @@ async function loadRetargetInput() {
 }
 
 const retargetInput=await loadRetargetInput();
+const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
+if(pixelConfig&&!retargetInput?.smoke)throw Error('CT pelvis pixel picks require REFERENCE_CT_SMOKE=1');
 const requireComplete=process.env.REFERENCE_CT_REQUIRE_COMPLETE==='1';
 const measuredInput=['measured_markers','reconstructed_video'].includes(retargetInput?.kind);
 if(requireComplete&&!measuredInput)throw Error('A non-synthetic reference config is required for the measured CI run');
@@ -29,6 +32,30 @@ let pelvisCaptureError;
 const origin='http://127.0.0.1:8765';
 const statuses=['status','ctStatus','cacheInfo','fhsStorage','thoraxStatus','pelvisStatus','femurStatus','lowerStatus','skullStatus','shoulderStatus','armFitStatus','rigStatus','axisStatus','depthStatus','depthBatchStatus','reportStatus'];
 async function snapshot(){return page.evaluate(ids=>Object.fromEntries(ids.map(id=>[id,document.getElementById(id)?.textContent?.trim()||''])),statuses)}
+async function savePelvisPixelCandidates(){
+ const resultFile=path.join(output,'ct-pelvis-pixel-candidates.json');
+ let report;
+ try{
+  const {manifestSha256,reference,annotations,missingLabels}=await loadPelvisPixelPicks(pixelConfig);
+  const placements=await page.evaluate(picks=>picks.map(({label,view,pixel,evidence})=>{
+   const annotation={label,file:view.file,meshId:view.meshId,sourceSha256:view.source.sha256,pixel,evidence};
+   try{
+    const hit=window.__unifiedSurfaceQA.raycastIsolatedPelvisPixel(view,pixel,label);
+    return hit?{...annotation,hit}:{...annotation,error:'Pixel ray did not hit the named mesh'};
+   }catch(error){return {...annotation,error:error.message};}
+  }),annotations);
+  report={status:'anatomical_review_pending',manifestSha256,reference,missingLabels,placements};
+  const count=placements.filter(placement=>placement.hit).length;
+  const summary=`${count}/${placements.length} annotated pixels hit the named mesh. Anatomical review pending.`;
+  log('CT PELVIS PIXELS',summary);
+  if(process.env.GITHUB_STEP_SUMMARY)console.log('::notice title=CT pelvis pixel replay::'+summary);
+ }catch(error){
+  report={status:'pixel_replay_failed',error:error.message};
+  log('CT PELVIS PIXELS',error.message);
+  if(process.env.GITHUB_STEP_SUMMARY)console.log('::warning title=CT pelvis pixel replay::'+actionMessage(error.message));
+ }
+ await fs.writeFile(resultFile,JSON.stringify(report,null,2));
+}
 async function waitServer(){
  for(let i=0;i<60;i++){
   const ok=await new Promise(resolve=>{
@@ -104,6 +131,7 @@ try{
     await fs.writeFile(path.join(output,file),Buffer.from(dataUrl.slice(pngPrefix.length),'base64'));
    }
    await fs.writeFile(path.join(output,'ct-pelvis-isolated-views.json'),JSON.stringify(isolated.manifest,null,2));
+   if(pixelConfig)await savePelvisPixelCandidates();
    log('CT PELVIS PICKER surface views captured');
    if(process.env.GITHUB_STEP_SUMMARY)
     console.log('::notice title=CT pelvis surfaces::Registered front, back, oblique and four isolated views captured with pixel replay manifest.');

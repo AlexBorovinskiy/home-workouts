@@ -53,6 +53,7 @@ jobs:
       - name: Run full knee-axis comparison
         env:
           REFERENCE_CT_SMOKE: ${{ github.ref == 'refs/heads/codex/reference-first' && '1' || '0' }}
+          CT_PELVIS_PIXEL_PICKS: ${{ github.ref == 'refs/heads/codex/reference-first' && hashFiles('qa/fixtures/e09/pelvis-pixel-picks.json') != '' && 'qa/fixtures/e09/pelvis-pixel-picks.json' || '' }}
         run: node qa/run-ct-browser.mjs
       - name: Replay pinned measured squat
         if: github.ref == 'refs/heads/codex/reference-first' && hashFiles('qa/fixtures/measured-squat/config.json') != ''
