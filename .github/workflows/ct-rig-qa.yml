@@ -69,7 +69,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Run full knee-axis comparison
-        if: '!cancelled() && steps.fhs.outcome == "success"'
+        if: ${{ !cancelled() && steps.fhs.outcome == 'success' }}
         env:
           REFERENCE_CT_SMOKE: ${{ github.ref == 'refs/heads/codex/reference-first' && '1' || '0' }}
           CT_PELVIS_PIXEL_PICKS: ${{ github.ref == 'refs/heads/codex/reference-first' && hashFiles('qa/fixtures/e09/pelvis-pixel-picks.json') != '' && 'qa/fixtures/e09/pelvis-pixel-picks.json' || '' }}

@@ -18,16 +18,33 @@ preview on `preview/visual-squat`. The owner reviews any merge to `main`.
 
 | ID and assignee | State | Deliverable and acceptance |
 | --- | --- | --- |
-| VISUAL-SQUAT-MOTION · native implementation | CLAIMED · existing CT rig | Complete procedural descent and return using the same skeleton. Hold both foot transforms fixed, preserve ankle anchors and use L5–S1 for trunk articulation. Report closure, depth and diagnostic surface intersections. |
-| VISUAL-SQUAT-PLAYER · Codex integration | CLAIMED · existing browser QA | Package the exact rendered poses with play, pause, repeat, seek and three views. Export pose matrices for a live orbit preview on the original registered meshes. |
-| VISUAL-SQUAT-DEV · DEV/COORD | WAITING for first rendered artifact | Open the standalone preview and the loaded-rig orbit playback. Take one specific transfer or playback defect if found. Keep the correction isolated and report the exact repro and fix. |
-| VISUAL-SQUAT-ANATOMY · ANATOMY | WAITING for first rendered artifact | Review the whole clip, including start, mid-descent, bottom, ascent and return. Check knee alignment, planted heels, hip and ankle seams, patella, and continuity from sacrum to spine. Identify any gross intersection by time, side and view. |
-| VISUAL-SQUAT-QA · QA | WAITING for first rendered artifact | Independently confirm full cycle and endpoint closure, foot/ankle drift, obvious intersections, and playback in Chromium at desktop and mobile widths. Report the play, pause, seek, view and orbit checks and relevant diagnostic counts. |
+| VISUAL-SQUAT-MOTION · native implementation | RESULT · implemented in `41ce753` | Complete procedural descent and return using the same skeleton. Hold both foot transforms fixed, preserve ankle anchors and use L5–S1 for trunk articulation. Report closure, depth and diagnostic surface intersections. |
+| VISUAL-SQUAT-PLAYER · Codex integration | RESULT · implemented in `41ce753` and `8f74f03` | Package the exact rendered poses with play, pause, repeat, seek and three views. Export pose matrices for a live orbit preview on the original registered meshes. |
+| VISUAL-SQUAT-DEV · DEV/COORD | READY · preview published | Open the standalone preview and the loaded-rig orbit playback. If playback works, reproduce the loaded-rig workflow from a fresh checkout and report the shortest sequence of steps. If it fails, repair the first reproducible transfer or playback defect on a separate branch. |
+| VISUAL-SQUAT-ANATOMY · ANATOMY | READY · preview published | Review the whole clip, including start, mid-descent, bottom, ascent and return. Check knee alignment, planted heels, hip and ankle seams, patella, and continuity from sacrum to spine. Identify any gross intersection by time, side and view. |
+| VISUAL-SQUAT-QA · QA | READY · preview published | Independently confirm full cycle and endpoint closure, foot/ankle drift, obvious intersections, and playback in Chromium at desktop and mobile widths. Report the play, pause, seek, view and orbit checks and relevant diagnostic counts. |
 
-The next integration batch supplies the first preview and diagnostics.
-Evidence-driven fixes to visible defects take priority over further tuning
-of strict balance. The experimental tasks below remain available as the
-separate measured track.
+### Browser demo and review order
+
+1. Download the [browser ZIP](https://github.com/AlexBorovinskiy/home-workouts/raw/refs/heads/preview/visual-squat/visual-squat.zip),
+   extract it and open `visual-squat.html`. The front, side and three-quarter
+   views show the same timeline.
+2. To orbit the original meshes, serve the checkout with
+   `python3 -m http.server 8000` and open
+   `http://localhost:8000/unified-rig/ankle-qa-ct.html?visual-squat`.
+   Load the original [FHS archive](https://zenodo.org/records/18259702)
+   in the rig and wait for the CT modules. In «Позы приседания» select
+   `visual-squat-track.json` from the browser ZIP. Drag the model to rotate
+   it. The wheel zooms and the three preset cameras remain available.
+3. Use `visual-squat.json` to check the relevant frame by time. Review
+   visible defects across the full cycle before refining anatomical detail.
+   The experimental tasks below remain available as the measured track.
+
+The demo starts from the archived `aligned-shank-3` stance. It calculates
+the existing CT knee hinge and plays the entire procedural cycle without
+running the strict stance or motion optimizer. Joint and balance values
+remain diagnostic in the browser package. The separate experimental CI step
+still runs knee-axis comparison and the existing strict checks.
 
 ## Who does the work
 
