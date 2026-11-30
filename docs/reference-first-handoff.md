@@ -1,11 +1,33 @@
-# REFERENCE-FIRST handoff
+# VISUAL-FIRST handoff
 
 ## Target
 
-Deliver a visually credible, standing-to-standing measured squat on the
-existing CT trainer rig. Preserve the current support, joint-envelope and
-collision checks. Integrate on `codex/reference-first`. The owner reviews any
-merge to `main`.
+Deliver a complete, visually credible standing-to-standing squat on the
+existing 182 cm CT trainer rig. The standalone browser package shows front,
+side and oblique views; the loaded CT viewer also supports free orbit.
+Label the procedural motion as a visual approximation. Plant the feet and
+assess gross collisions and joint appearance during the full movement.
+Use strict support, joint-envelope, balance and collision reports as
+diagnostics in the visual mode. The REFERENCE-FIRST experiment retains its
+original acceptance gates.
+
+Integrate on `codex/reference-first` and publish only the derived browser
+preview on `preview/visual-squat`. The owner reviews any merge to `main`.
+
+## Active VISUAL-FIRST assignments
+
+| ID and assignee | State | Deliverable and acceptance |
+| --- | --- | --- |
+| VISUAL-SQUAT-MOTION · native implementation | CLAIMED · existing CT rig | Complete procedural descent and return using the same skeleton. Hold both foot transforms fixed, preserve ankle anchors and use L5–S1 for trunk articulation. Report closure, depth and diagnostic surface intersections. |
+| VISUAL-SQUAT-PLAYER · Codex integration | CLAIMED · existing browser QA | Package the exact rendered poses with play, pause, repeat, seek and three views. Export pose matrices for a live orbit preview on the original registered meshes. |
+| VISUAL-SQUAT-DEV · DEV/COORD | WAITING for first rendered artifact | Open the standalone preview and the loaded-rig orbit playback. Take one specific transfer or playback defect if found. Keep the correction isolated and report the exact repro and fix. |
+| VISUAL-SQUAT-ANATOMY · ANATOMY | WAITING for first rendered artifact | Review the whole clip, including start, mid-descent, bottom, ascent and return. Check knee alignment, planted heels, hip and ankle seams, patella, and continuity from sacrum to spine. Identify any gross intersection by time, side and view. |
+| VISUAL-SQUAT-QA · QA | WAITING for first rendered artifact | Independently confirm full cycle and endpoint closure, foot/ankle drift, obvious intersections, and playback in Chromium at desktop and mobile widths. Report the play, pause, seek, view and orbit checks and relevant diagnostic counts. |
+
+The next integration batch supplies the first preview and diagnostics.
+Evidence-driven fixes to visible defects take priority over further tuning
+of strict balance. The experimental tasks below remain available as the
+separate measured track.
 
 ## Who does the work
 
@@ -50,7 +72,7 @@ pixels on the named unmarked views and explain each landmark. The lead can
 repeat the same view, raycast those pixels onto the corresponding mesh, and
 send the resulting 3D coordinates and new renders for anatomical review.
 
-## Inputs
+## REFERENCE-FIRST experimental inputs
 
 - Measured trial `m01_s02_e09`. Git commit
   `35782c2c6372fc060d300413dde1180dd4ffd68c`, file
@@ -77,7 +99,7 @@ send the resulting 3D coordinates and new renders for anatomical review.
   reconstructed centres.
   [Pinned OpenSim model](https://github.com/opensim-org/opensim-models/blob/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Rajagopal/RajagopalLaiUhlrich2023.osim)
 
-## First assignments
+## REFERENCE-FIRST experimental assignments
 
 | ID and assignee | State and dependencies | Deliverable and acceptance |
 | --- | --- | --- |
@@ -99,7 +121,7 @@ send the resulting 3D coordinates and new renders for anatomical review.
 | E09-CT-REPLAY · Codex | WAITING · reviewed marker export and calibrated input | Run measured replay. Where inputs support the full cycle, deliver front, side and oblique views plus the tracking and gate report. Preserve the first rejection and keep the remainder marked unevaluated when interrupted. |
 | E09-CT-VERIFY · QA | WAITING · measured replay | Verify the trial SHA, 100 Hz grid and channel definitions. Reproduce the accepted prefix or complete cycle from actual rig output. Review the three views and check playback on desktop Chromium and mobile Safari when a full artifact is available. |
 
-## Scheduled worker instructions
+## REFERENCE-FIRST worker notes
 
 - **ANATOMY** — Read issue #3 and this file at the run start. Claim one READY
   ANATOMY task. Use its pinned inputs. Report actual CT landmark evidence

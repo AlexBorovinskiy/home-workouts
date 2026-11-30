@@ -5,7 +5,8 @@ import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { loadCTReference } from './ct-reference-input.mjs';
 import {loadPelvisPixelPicks} from './ct-pelvis-pixel-picks.mjs';
-import {createReferencePlaybackPage, referencePlaybackPrefix, referencePlaybackViews} from './ct-reference-playback.mjs';
+import {createReferencePlaybackPage, createVisualSquatPlaybackPage, referencePlaybackPrefix,
+ referencePlaybackViews, visualSquatPlaybackPrefix} from './ct-reference-playback.mjs';
 
 async function loadRetargetInput() {
  const inputPath=process.env.EXERCISE_REFERENCE_CONFIG;
@@ -16,6 +17,7 @@ async function loadRetargetInput() {
 }
 
 const retargetInput=await loadRetargetInput();
+const visualRequested=process.env.CT_VISUAL_SQUAT==='1';
 const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
 if(pixelConfig&&!retargetInput?.smoke)throw Error('CT pelvis pixel picks require REFERENCE_CT_SMOKE=1');
 const requireComplete=process.env.REFERENCE_CT_REQUIRE_COMPLETE==='1';
@@ -29,6 +31,7 @@ const actionMessage=message=>message.replaceAll('%','%25').replaceAll('\r','%0D'
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{stdio:'ignore'});
 let browser,page,monitor;
 let pelvisCaptureError;
+let visualError;
 const origin='http://127.0.0.1:8765';
 const statuses=['status','ctStatus','cacheInfo','fhsStorage','thoraxStatus','pelvisStatus','femurStatus','lowerStatus','skullStatus','shoulderStatus','armFitStatus','rigStatus','axisStatus','depthStatus','depthBatchStatus','reportStatus'];
 async function snapshot(){return page.evaluate(ids=>Object.fromEntries(ids.map(id=>[id,document.getElementById(id)?.textContent?.trim()||''])),statuses)}
@@ -67,6 +70,86 @@ async function waitServer(){
  }
  throw Error('Local HTTP server failed');
 }
+async function saveVisualSquat(context){
+ const visualDir=path.join(output,'visual-squat');
+ await fs.mkdir(visualDir,{recursive:true});
+ const audit=await page.evaluate(()=>window.__squatReserveAudit({visualSquat:true}));
+ const {pictures,visualSquat,visualSquatTrack}=audit;
+ if(!Array.isArray(visualSquat?.frames)||!Array.isArray(pictures)||!visualSquatTrack)
+  throw Error('CT visual motion produced no frame sequence');
+ const {frames}=visualSquat;
+ await fs.writeFile(path.join(visualDir,'visual-squat.json'),JSON.stringify(visualSquat,null,2));
+ await fs.writeFile(path.join(visualDir,'visual-squat-track.json'),JSON.stringify(visualSquatTrack));
+ const phases=frames.map(frame=>frame.phase);
+ const order=['standing','descent','bottom','ascent','return'];
+ const phaseOrder=phases.filter((phase,i)=>i===0||phase!==phases[i-1]);
+ if(phaseOrder.join()!==order.join()&&phaseOrder.join()!==[...order.slice(0,-1),'standing'].join())
+  throw Error('Expected standing, descent, bottom, ascent and a return to standing. Got '+phaseOrder.join(', '));
+ if(!visualSquat.complete||frames[0].t!==0||frames.some(({t},i)=>!Number.isFinite(t)||(i>0&&t<=frames[i-1].t)))
+  throw Error('Invalid visual squat timestamps');
+ const bitmaps=new Map(pictures.map(picture=>[picture.name,picture.data]));
+ const imageFiles=frames.flatMap((_,i)=>referencePlaybackViews.map(({name})=>visualSquatPlaybackPrefix(i)+'-'+name+'.jpg'));
+ for(const file of imageFiles){
+  const encoded=bitmaps.get(file);
+  if(typeof encoded!=='string'||encoded.length<1000)throw Error('Missing CT visual squat frame '+file);
+  await fs.writeFile(path.join(visualDir,file),Buffer.from(encoded,'base64'));
+ }
+ const nativePreview=page.locator('#visual-squat-controls');
+ await page.evaluate(track=>window.__unifiedSurfaceQA.loadVisualSquatTrack(track),visualSquatTrack);
+ try{
+  const initialCamera=await page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera);
+  await page.locator('header [data-view="side"]').evaluate(button=>button.click());
+  const sideCamera=await page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera);
+  if(initialCamera.every((value,i)=>value===sideCamera[i]))throw Error('Live CT camera did not change');
+  await nativePreview.locator('[data-play]').evaluate(button=>button.click());
+  await page.waitForFunction(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().index>0);
+ }finally{await nativePreview.locator('[data-close]').evaluate(button=>button.click());}
+ const htmlName='visual-squat.html';
+ await fs.writeFile(path.join(visualDir,htmlName),createVisualSquatPlaybackPage('CT-VISUAL-SQUAT-182',frames));
+ const preview=await context.newPage();
+ const viewURL='http://visual-squat.local/';
+ const files=new Set([htmlName,...imageFiles]);
+ const errors=[];
+ preview.on('pageerror',error=>errors.push(error.message));
+ await preview.route(viewURL+'**',route=>{
+  const name=new URL(route.request().url()).pathname.slice(1)||htmlName;
+  return files.has(name)?route.fulfill({path:path.join(visualDir,name)}):route.fulfill({status:404});
+ });
+ try{
+  await preview.goto(viewURL);
+  await preview.locator('#toggle').click();
+  await preview.waitForFunction(()=>document.querySelector('#seek').value==='1'||+document.querySelector('#seek').value>1);
+  await preview.locator('#toggle').click();
+  const bottom=phases.indexOf('bottom');
+  await preview.locator('#seek').evaluate((slider,index)=>{
+   slider.value=String(index);
+   slider.dispatchEvent(new Event('input'));
+  },bottom);
+  for(const {name} of referencePlaybackViews){
+   await preview.locator('#view').selectOption(name);
+   await preview.waitForFunction(suffix=>{
+    const image=document.querySelector('#frame');
+    return image.src.endsWith(suffix)&&image.complete&&image.naturalWidth>0;
+   },`-${name}.jpg`);
+  }
+  await preview.setViewportSize({width:390,height:844});
+  if(!await preview.locator('#repeat').isVisible()||errors.length)
+   throw Error('Visual player browser errors '+errors.join(', '));
+  await preview.screenshot({path:path.join(visualDir,'visual-squat-mobile.png')});
+  await fs.writeFile(path.join(visualDir,'browser-check.json'),JSON.stringify({
+   frameCount:frames.length,renderedImages:imageFiles.length,views:referencePlaybackViews.map(({name})=>name),
+   checked:['play','pause','seek','view selection','phone viewport','live CT playback and camera'],browser:'Chromium'
+  },null,2));
+ }finally{await preview.close();}
+ const {kind,durationS,maxDepthMm,maxKneeDeg,closureError,maxFootErrorMm,maxAnkleAnchorErrorMm,
+  intersectionFrames,crossLegIntersectionFrames,hipOutsideEnvelopeFrames,ankleOutsideEnvelopeFrames}=visualSquat;
+ const visualSummary={kind,frameCount:frames.length,durationS,maxDepthMm,maxKneeDeg,closureError,
+  maxFootErrorMm,maxAnkleAnchorErrorMm,intersectionFrames,crossLegIntersectionFrames,
+  hipOutsideEnvelopeFrames,ankleOutsideEnvelopeFrames};
+ log('VISUAL SQUAT',visualSummary);
+ if(process.env.GITHUB_STEP_SUMMARY)
+  console.log('::notice title=VISUAL-FIRST CT squat::'+actionMessage(JSON.stringify(visualSummary)));
+}
 try{
  await waitServer();
  browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
@@ -97,7 +180,8 @@ try{
  log('FHS seeded');
  const auditSource=await fs.readFile(new URL('./squat-reserve-audit.js',import.meta.url),'utf8');
  const rigURL=origin+'/unified-rig/ankle-qa-ct.html';
- const auditURL=retargetInput?.smoke?rigURL+'?pelvis-landmarks':rigURL;
+ const auditFlags=[retargetInput?.smoke?'pelvis-landmarks':'',visualRequested?'visual-squat':''].filter(Boolean);
+ const auditURL=auditFlags.length?rigURL+'?'+auditFlags.join('&'):rigURL;
  await page.route(auditURL,async route=>{const html=await fs.readFile(path.resolve('unified-rig/ankle-qa-ct.html'),'utf8');if(!html.includes('</script></body></html>'))throw Error('Audit injection target missing');await route.fulfill({status:200,contentType:'text/html',body:html.replace('</script></body></html>',auditSource+'\n</script></body></html>')})});
  await page.goto(auditURL,{waitUntil:'domcontentloaded',timeout:120000});
  let previous='';
@@ -145,6 +229,14 @@ try{
  }
  await page.locator('#depthBatch').click({timeout:60000});
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatchStop');const s=document.getElementById('depthBatchStatus')?.textContent||'';return b?.disabled&&(/Сравнение:|Серия:/.test(s));},{},{timeout:25*60*1000,polling:2000});
+ if(visualRequested){
+  try{await saveVisualSquat(context);}
+  catch(error){
+   visualError=error;
+   log('VISUAL SQUAT',error.stack||String(error));
+   if(process.env.GITHUB_STEP_SUMMARY)console.log('::error title=VISUAL-FIRST CT squat::'+actionMessage(error.message));
+  }
+ }
  const report=await page.locator('#reportPreview').inputValue();
  await fs.writeFile(path.join(output,'report.json'),report);
  const parsed=JSON.parse(report);
@@ -288,6 +380,7 @@ try{
  log('RESERVE SQUAT SUMMARY',{...reportData,stepAttempts:reportData.stepAttempts.map(x=>({phase:x.phase,target:x.target,delta:x.delta,best:x.alternatives[0]})),groundCandidates:reportData.groundCandidates.map(x=>({score:x.score,heelHeightMismatchMm:x.heelHeightMismatchMm,widthMm:x.widthMm})),jointAttempts:reportData.jointAttempts.map(({variables,angles,...x})=>x),standingAttempts:reportData.standingAttempts.map(x=>({ok:x.ok,max:x.sol.max,score:x.pair.score,balanceOK:x.balanceOK,postureScore:x.postureScore,marginMm:x.checks.balance.nominal.marginMm,worstMarginMm:x.checks.balance.worstMarginMm,lean:x.lean,root:x.sol.v.slice(0,3)})),pictures:pictures.length});
  if(!reportData.frames.length||pictures.length<3)throw Error('Incomplete knee-driven squat diagnostic');
  if(pelvisCaptureError)throw Error('CT pelvis views were not captured. See the CT pelvis surfaces annotation.');
+ if(visualError)throw visualError;
  if(requireComplete&&!reportData.retargetReport?.cycle?.complete)
   throw Error('Measured cycle did not pass the complete-cycle checks; see reference-retarget.json');
 }catch(e){

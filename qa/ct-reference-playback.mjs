@@ -4,6 +4,9 @@ export const referencePlaybackViews = [
   {name: 'oblique', label: 'Три четверти', offset: [1.8, .15, 1.8]}
 ];
 
+const referencePrefix = 'reference-frame-';
+const visualSquatPrefix = 'visual-squat-';
+
 export function summarizeReferenceCycle(frames, rows) {
   const phases = frames.map(frame => frame.phase).filter((phase, i) => i === 0 || frames[i - 1].phase !== phase);
   const orderedCycle = [
@@ -28,10 +31,30 @@ export function summarizeReferenceCycle(frames, rows) {
 }
 
 export function referencePlaybackPrefix(index) {
-  return 'reference-frame-' + String(index).padStart(5, '0');
+  return referencePrefix + String(index).padStart(5, '0');
+}
+
+export function visualSquatPlaybackPrefix(index) {
+  return visualSquatPrefix + String(index).padStart(5, '0');
 }
 
 export function createReferencePlaybackPage(trialId, frames) {
+  return createPlaybackPage(trialId, frames, false);
+}
+
+export function createVisualSquatPlaybackPage(trialId, frames) {
+  return createPlaybackPage(trialId, frames, true);
+}
+
+function createPlaybackPage(trialId, frames, visual) {
+  const framePrefix = visual ? visualSquatPrefix : referencePrefix;
+  const title = visual ? 'Приседание · КТ-тренер' : 'Приседание на КТ-риге';
+  const description = visual
+    ? 'Модель 182 см · процедурная анимация, визуальная аппроксимация'
+    : 'Запись <span id="trial"></span> · проверены покадровые ограничения рига';
+  const additionalControls = visual
+    ? '<button id="restart" type="button">Сначала</button><label class="repeat"><input id="repeat" type="checkbox"> Повтор</label>'
+    : '';
   const data = JSON.stringify({
     trialId,
     views: referencePlaybackViews.map(({name, label}) => ({name, label})),
@@ -41,43 +64,74 @@ export function createReferencePlaybackPage(trialId, frames) {
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Приседание на КТ-риге</title>
+<title>${title}</title>
 <style>
   body{margin:0;padding:1rem;background:#111827;color:#f8fafc;font:1rem system-ui}
-  main{max-width:70rem;margin:auto}
-  h1{margin-top:0;font-size:1.5rem}
-  img{display:block;width:100%;aspect-ratio:11/9;object-fit:contain;background:#0b1220}
+  main{max-width:65rem;margin:auto}
+  h1{margin:0 0 .35rem;font-size:1.5rem}
+  p{margin:0 0 .8rem;color:#cbd5e1}
+  img{display:block;width:100%;max-height:65vh;aspect-ratio:11/9;object-fit:contain;background:#0b1220;border-radius:.5rem}
   .controls{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;padding-top:.75rem}
-  button,select{font:inherit;padding:.55rem;background:#26374b;color:inherit;border:1px solid #718399;border-radius:.4rem}
-  input{width:100%;margin:.8rem 0}
+  button,select{min-height:44px;font:inherit;padding:.55rem;background:#26374b;color:inherit;border:1px solid #718399;border-radius:.4rem}
+  .repeat{display:inline-flex;min-height:44px;align-items:center;gap:.35rem}
+  input[type=range]{display:block;width:100%;margin:.8rem 0;accent-color:#7dd3fc}
+  output{font-variant-numeric:tabular-nums}
 </style>
 <main>
-  <h1>Приседание на КТ-риге</h1>
-  <p>Запись <span id="trial"></span> · проверены покадровые ограничения рига</p>
+  <h1>${title}</h1>
+  <p>${description}</p>
   <img id="frame" alt="КТ-модель в выбранной позе">
   <div class="controls">
     <button id="toggle" type="button">Воспроизвести</button>
+    ${additionalControls}
     <label>Ракурс <select id="view"></select></label>
-    <output id="time" for="seek"></output>
+    <output id="time" for="seek" aria-live="off"></output>
   </div>
-  <input id="seek" type="range" min="0" step="1" value="0" aria-label="Кадр исходной записи">
+  <input id="seek" type="range" min="0" step="1" value="0" aria-label="${visual ? 'Шкала времени' : 'Кадр исходной записи'}">
 </main>
 <script type="application/json" id="track">${data}</script>
 <script>
   const {trialId, views, timestamps} = JSON.parse(document.getElementById('track').textContent);
   const byId = id => document.getElementById(id);
   const seek = byId('seek'), view = byId('view'), toggle = byId('toggle');
+  const frameImage = byId('frame'), repeat = byId('repeat'), restart = byId('restart');
+  const timeOutput = byId('time'), trial = byId('trial');
   const last = timestamps.length - 1;
   const startTime = timestamps[0];
+  const duration = timestamps[last] - startTime;
+  const framePrefix = ${JSON.stringify(framePrefix)};
+  const prefetched = new Map();
   let index = 0, started = null, animation = 0;
-  byId('trial').textContent = trialId;
+  if (trial) trial.textContent = trialId;
   seek.max = last;
   view.replaceChildren(...views.map(({name, label}) => new Option(label, name)));
+  function frameUrl(frame) {
+    return framePrefix + String(frame).padStart(5, '0') + '-' + view.value + '.jpg';
+  }
+  function preloadNext(frame) {
+    const upcoming = new Set();
+    const steps = Math.min(last, 8);
+    for (let step = 1; step <= steps; step += 1) {
+      let next = frame + step;
+      if (next > last && repeat.checked) next %= last + 1;
+      if (next > last) break;
+      const url = frameUrl(next);
+      upcoming.add(url);
+      if (prefetched.has(url)) continue;
+      const image = new Image();
+      image.src = url;
+      prefetched.set(url, image);
+    }
+    for (const url of prefetched.keys()) if (!upcoming.has(url)) prefetched.delete(url);
+  }
   function show(frame) {
     index = frame;
     seek.value = frame;
-    byId('frame').src = 'reference-frame-' + String(frame).padStart(5, '0') + '-' + view.value + '.jpg';
-    byId('time').textContent = (timestamps[frame] - startTime).toFixed(2) + ' с';
+    frameImage.src = frameUrl(frame);
+    const current = (timestamps[frame] - startTime).toFixed(2);
+    timeOutput.textContent = current${visual ? " + ' / ' + duration.toFixed(2)" : ''} + ' с';
+    seek.setAttribute('aria-valuetext', current + ' с');
+    if (repeat) preloadNext(frame);
   }
   function stop() {
     cancelAnimationFrame(animation);
@@ -85,6 +139,16 @@ export function createReferencePlaybackPage(trialId, frames) {
     toggle.textContent = 'Воспроизвести';
   }
   function tick(now) {
+    const elapsed = (now - started) / 1000;
+    if (elapsed >= duration) {
+      if (!repeat?.checked || duration <= 0) {
+        show(last);
+        stop();
+        return;
+      }
+      started += Math.floor(elapsed / duration) * duration * 1000;
+      show(0);
+    }
     const time = startTime + (now - started) / 1000;
     let next = index;
     while (next < last && timestamps[next + 1] <= time) next += 1;
@@ -101,6 +165,11 @@ export function createReferencePlaybackPage(trialId, frames) {
   };
   seek.oninput = () => { stop(); show(Number(seek.value)); };
   view.onchange = () => show(index);
+  if (repeat) repeat.onchange = () => preloadNext(index);
+  if (restart) restart.onclick = () => {
+    show(0);
+    if (started !== null) started = performance.now();
+  };
   show(0);
 </script>
 </html>`;

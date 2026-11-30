@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  createReferencePlaybackPage, referencePlaybackPrefix, summarizeReferenceCycle
+  createReferencePlaybackPage, createVisualSquatPlaybackPage, referencePlaybackPrefix,
+  summarizeReferenceCycle, visualSquatPlaybackPrefix
 } from './ct-reference-playback.mjs';
 
 const frames = ['standing', 'descent', 'bottom', 'ascent', 'return'].map((phase, i) =>
@@ -29,4 +30,16 @@ test('embeds the exact playback timeline and safely renders the trial label', ()
   assert.deepEqual(data.timestamps, [0, .12, .35, .61, .9]);
   assert.deepEqual(data.views.map(view => view.name), ['front', 'side', 'oblique']);
   assert.equal(referencePlaybackPrefix(4), 'reference-frame-00004');
+});
+
+test('labels the visual approximation and exposes its playable frame paths', () => {
+  const visual = createVisualSquatPlaybackPage('VISUAL-SQUAT', frames);
+  assert.match(visual, /Модель 182 см · процедурная анимация, визуальная аппроксимация/);
+  assert.match(visual, /id="restart"/);
+  assert.match(visual, /id="repeat"/);
+  assert.match(visual, /const framePrefix = "visual-squat-";/);
+  assert.equal(visualSquatPlaybackPrefix(4), 'visual-squat-00004');
+  const reference = createReferencePlaybackPage('MEASURED-SQUAT', frames);
+  assert.match(reference, /проверены покадровые ограничения рига/);
+  assert.match(reference, /const framePrefix = "reference-frame-";/);
 });

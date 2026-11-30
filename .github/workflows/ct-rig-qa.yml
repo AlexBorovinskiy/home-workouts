@@ -23,6 +23,8 @@ jobs:
   chromium:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs:
+      visual-artifact: ${{ steps.visual-artifact.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,6 +55,7 @@ jobs:
       - name: Run full knee-axis comparison
         env:
           REFERENCE_CT_SMOKE: ${{ github.ref == 'refs/heads/codex/reference-first' && '1' || '0' }}
+          CT_VISUAL_SQUAT: ${{ github.ref == 'refs/heads/codex/reference-first' && '1' || '0' }}
           CT_PELVIS_PIXEL_PICKS: ${{ github.ref == 'refs/heads/codex/reference-first' && hashFiles('qa/fixtures/e09/pelvis-pixel-picks.json') != '' && 'qa/fixtures/e09/pelvis-pixel-picks.json' || '' }}
         run: node qa/run-ct-browser.mjs
       - name: Replay pinned measured squat
@@ -72,3 +75,61 @@ jobs:
           path: qa-results/
           if-no-files-found: warn
           retention-days: 7
+      - name: Upload checked browser demonstration
+        id: visual-artifact
+        if: always() && hashFiles('qa-results/visual-squat/browser-check.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-squat-browser
+          path: qa-results/visual-squat/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-visual-preview:
+    needs: chromium
+    if: always() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/codex/reference-first' && needs.chromium.outputs.visual-artifact != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: visual-squat-browser
+          path: ${{ runner.temp }}/visual-squat
+      - name: Package and publish rendered preview
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import zipfile
+
+          folder = Path(os.environ['RUNNER_TEMP']) / 'visual-squat'
+          check = json.loads((folder / 'browser-check.json').read_text())
+          assert check['renderedImages'] == 3 * check['frameCount']
+          with zipfile.ZipFile(folder.parent / 'visual-squat.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+              for entry in sorted(folder.iterdir()):
+                  if entry.is_file() and entry.suffix in {'.html', '.jpg', '.json', '.png'}:
+                      archive.write(entry, entry.name)
+          PY
+          preview_ref=refs/heads/preview/visual-squat
+          if git ls-remote --exit-code origin "$preview_ref" >/dev/null; then
+            git fetch --no-tags origin "$preview_ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan visual-squat-preview
+          else
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/visual-squat.zip" visual-squat.zip
+          cp "$RUNNER_TEMP/visual-squat/visual-squat.json" visual-squat.json
+          printf '# VISUAL-FIRST CT squat\n\nOpen visual-squat.html from the extracted visual-squat.zip.\n\nProcedural visual approximation. Source commit: %s.\n' "$GITHUB_SHA" > README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md visual-squat.json visual-squat.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish CT visual squat preview from $GITHUB_SHA"
+            git push origin "HEAD:$preview_ref"
+          fi
