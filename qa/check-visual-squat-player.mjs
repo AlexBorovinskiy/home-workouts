@@ -17,12 +17,6 @@ await Promise.all(imageFiles.map(async name => {
   if ((await fs.stat(path.join(dir, name))).size < 1000) throw new Error('Invalid frame ' + name);
 }));
 const visibleFiles = new Set([html, ...imageFiles]);
-const nativeCheck = await fs.readFile(path.join(dir, 'native-check.json'), 'utf8')
-  .then(JSON.parse, error => {
-    if (error.code !== 'ENOENT') throw error;
-    return {checked: [], orbitError: 'The archived render did not include a completed orbit smoke test.'};
-  });
-
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({viewport: {width: 1100, height: 900}});
@@ -57,9 +51,8 @@ try {
     frameCount: frames.length,
     renderedImages: imageFiles.length,
     views: referencePlaybackViews.map(({name}) => name),
-    checked: ['play', 'pause', 'seek', 'view selection', 'phone viewport', ...nativeCheck.checked],
-    browser: 'Chromium',
-    ...(nativeCheck.orbitError ? {orbitError: nativeCheck.orbitError} : {})
+    checked: ['play', 'pause', 'seek', 'view selection', 'phone viewport'],
+    browser: 'Chromium'
   }, null, 2));
 } finally {
   await browser.close();

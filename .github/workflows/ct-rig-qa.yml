@@ -89,6 +89,35 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+  orbit:
+    if: github.ref == 'refs/heads/codex/reference-first'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ct-browser
+      - name: Load the published pose track
+        run: |
+          git fetch --no-tags --depth=1 origin refs/heads/preview/visual-squat
+          git rev-parse FETCH_HEAD
+          git show FETCH_HEAD:visual-squat.zip > qa-results/visual-squat.zip
+          unzip -p qa-results/visual-squat.zip visual-squat-track.json > qa-results/visual-squat-track.json
+      - name: Check file load, motion and free orbit on the CT rig
+        env:
+          CT_VISUAL_SQUAT_TRACK: qa-results/visual-squat-track.json
+          CT_QA_OUTPUT_DIR: qa-results/orbit
+        run: node qa/run-ct-browser.mjs
+      - name: Upload live orbit checks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-squat-orbit
+          path: qa-results/orbit/
+          if-no-files-found: warn
+          retention-days: 7
+
   publish-visual-preview:
     needs: visual
     if: always() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/codex/reference-first' && needs.visual.outputs.visual-artifact != ''
