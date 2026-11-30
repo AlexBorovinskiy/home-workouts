@@ -18,6 +18,7 @@ async function loadRetargetInput() {
 
 const retargetInput=await loadRetargetInput();
 const visualRequested=process.env.CT_VISUAL_SQUAT==='1';
+if(visualRequested&&retargetInput)throw Error('Run visual and reference QA separately');
 const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
 if(pixelConfig&&!retargetInput?.smoke)throw Error('CT pelvis pixel picks require REFERENCE_CT_SMOKE=1');
 const requireComplete=process.env.REFERENCE_CT_REQUIRE_COMPLETE==='1';
@@ -31,7 +32,6 @@ const actionMessage=message=>message.replaceAll('%','%25').replaceAll('\r','%0D'
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{stdio:'ignore'});
 let browser,page,monitor;
 let pelvisCaptureError;
-let visualError;
 const origin='http://127.0.0.1:8765';
 const statuses=['status','ctStatus','cacheInfo','fhsStorage','thoraxStatus','pelvisStatus','femurStatus','lowerStatus','skullStatus','shoulderStatus','armFitStatus','rigStatus','axisStatus','depthStatus','depthBatchStatus','reportStatus'];
 async function snapshot(){return page.evaluate(ids=>Object.fromEntries(ids.map(id=>[id,document.getElementById(id)?.textContent?.trim()||''])),statuses)}
@@ -152,7 +152,7 @@ async function saveVisualSquat(context){
  if(process.env.GITHUB_STEP_SUMMARY)
   console.log('::notice title=VISUAL-FIRST CT squat::'+actionMessage(JSON.stringify(visualSummary)));
 }
-try{
+async function runBrowserQA(){
  await waitServer();
  browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
  const context=await browser.newContext({viewport:{width:1100,height:900},acceptDownloads:true});
@@ -190,6 +190,10 @@ try{
  monitor=setInterval(async()=>{try{const s=JSON.stringify(await snapshot());if(s!==previous){previous=s;log('PROGRESS',s)}}catch{}},20000);
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatch');return !!window.__unifiedSurfaceQA?.rigReport&&b&&!b.disabled},{},{timeout:20*60*1000,polling:2000});
  log('RIG READY',await snapshot());
+ if(visualRequested){
+  await saveVisualSquat(context);
+  return;
+ }
  if(retargetInput?.smoke){
   const picker=page.locator('#ct-pelvis-landmark-picker');
   try{
@@ -231,14 +235,6 @@ try{
  }
  await page.locator('#depthBatch').click({timeout:60000});
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatchStop');const s=document.getElementById('depthBatchStatus')?.textContent||'';return b?.disabled&&(/Сравнение:|Серия:/.test(s));},{},{timeout:25*60*1000,polling:2000});
- if(visualRequested){
-  try{await saveVisualSquat(context);}
-  catch(error){
-   visualError=error;
-   log('VISUAL SQUAT',error.stack||String(error));
-   if(process.env.GITHUB_STEP_SUMMARY)console.log('::error title=VISUAL-FIRST CT squat::'+actionMessage(error.message));
-  }
- }
  const report=await page.locator('#reportPreview').inputValue();
  await fs.writeFile(path.join(output,'report.json'),report);
  const parsed=JSON.parse(report);
@@ -382,9 +378,11 @@ try{
  log('RESERVE SQUAT SUMMARY',{...reportData,stepAttempts:reportData.stepAttempts.map(x=>({phase:x.phase,target:x.target,delta:x.delta,best:x.alternatives[0]})),groundCandidates:reportData.groundCandidates.map(x=>({score:x.score,heelHeightMismatchMm:x.heelHeightMismatchMm,widthMm:x.widthMm})),jointAttempts:reportData.jointAttempts.map(({variables,angles,...x})=>x),standingAttempts:reportData.standingAttempts.map(x=>({ok:x.ok,max:x.sol.max,score:x.pair.score,balanceOK:x.balanceOK,postureScore:x.postureScore,marginMm:x.checks.balance.nominal.marginMm,worstMarginMm:x.checks.balance.worstMarginMm,lean:x.lean,root:x.sol.v.slice(0,3)})),pictures:pictures.length});
  if(!reportData.frames.length||pictures.length<3)throw Error('Incomplete knee-driven squat diagnostic');
  if(pelvisCaptureError)throw Error('CT pelvis views were not captured. See the CT pelvis surfaces annotation.');
- if(visualError)throw visualError;
  if(requireComplete&&!reportData.retargetReport?.cycle?.complete)
   throw Error('Measured cycle did not pass the complete-cycle checks; see reference-retarget.json');
+}
+try {
+ await runBrowserQA();
 }catch(e){
  log('FAIL',e.stack||String(e));process.exitCode=1;
  if(process.env.GITHUB_STEP_SUMMARY)console.log('::error title=CT browser QA::'+actionMessage(e.message));

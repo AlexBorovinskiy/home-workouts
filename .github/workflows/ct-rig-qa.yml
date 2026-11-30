@@ -45,6 +45,7 @@ jobs:
           path: .qa-cache/fhs.zip
           key: fhs-zenodo-18259702-4x-v1
       - name: Download and check FHS archive
+        id: fhs
         run: |
           mkdir -p .qa-cache qa-results
           if ! test -s .qa-cache/fhs.zip; then
@@ -52,10 +53,25 @@ jobs:
             mv .qa-cache/fhs.zip.part .qa-cache/fhs.zip
           fi
           python3 -m zipfile -t .qa-cache/fhs.zip
+      - name: Render Visual-First cycle independently
+        if: github.ref == 'refs/heads/codex/reference-first'
+        env:
+          CT_VISUAL_SQUAT: '1'
+          CT_QA_OUTPUT_DIR: qa-results/demo
+        run: node qa/run-ct-browser.mjs
+      - name: Upload checked browser demonstration
+        id: visual-artifact
+        if: always() && hashFiles('qa-results/demo/visual-squat/browser-check.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-squat-browser
+          path: qa-results/demo/visual-squat/
+          if-no-files-found: error
+          retention-days: 14
       - name: Run full knee-axis comparison
+        if: '!cancelled() && steps.fhs.outcome == "success"'
         env:
           REFERENCE_CT_SMOKE: ${{ github.ref == 'refs/heads/codex/reference-first' && '1' || '0' }}
-          CT_VISUAL_SQUAT: ${{ github.ref == 'refs/heads/codex/reference-first' && '1' || '0' }}
           CT_PELVIS_PIXEL_PICKS: ${{ github.ref == 'refs/heads/codex/reference-first' && hashFiles('qa/fixtures/e09/pelvis-pixel-picks.json') != '' && 'qa/fixtures/e09/pelvis-pixel-picks.json' || '' }}
         run: node qa/run-ct-browser.mjs
       - name: Replay pinned measured squat
@@ -75,15 +91,6 @@ jobs:
           path: qa-results/
           if-no-files-found: warn
           retention-days: 7
-      - name: Upload checked browser demonstration
-        id: visual-artifact
-        if: always() && hashFiles('qa-results/visual-squat/browser-check.json') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: visual-squat-browser
-          path: qa-results/visual-squat/
-          if-no-files-found: error
-          retention-days: 14
 
   publish-visual-preview:
     needs: chromium

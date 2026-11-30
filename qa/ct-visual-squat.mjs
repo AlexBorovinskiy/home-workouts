@@ -2,6 +2,18 @@
 export const visualSquatDuration = 3;
 export const visualSquatFps = 24;
 
+// Standing parameters reproduced from aligned-shank-3 in CT QA run 46462488061.
+// They seed the visual cycle without running the strict stance search.
+export const visualSquatStance = {
+  source:'aligned-shank-3',
+  v:[0,0,0,
+    5.361383457429151,-5.0983800111168485,-15.581852104244831,20,-23,
+    4.31761644777511,4.693834582686631,4.869195301163142,18,-35],
+  knee:{r:0,l:0},
+  lean:10,
+  floorY:-.9351702324641004
+};
+
 function ease(u) {
   const t = Math.min(1, Math.max(0, u));
   return t ** 3 * (10 + t * (-15 + 6 * t));

@@ -1958,7 +1958,7 @@ function axisApply(model,r,fit){
   r.moves.set(pat,p);const j=model.order.find(x=>x.child===pat);if(j)r.joints.set(j.joint,a.geom.patCenter.clone().applyMatrix4(p));
  }
 }
-async function axisBuildAndTest(model,guard){
+async function axisFit(model,guard){
  const ref=headData.sequences.find(s=>s.id===model.reference).frames[0],frames=headData.sequences.flatMap(s=>s.frames.map(f=>({f,seq:s.id})));
  const fit={sides:{},method:"independent 1-DOF condylar centerline hinge; signed source flexion; tethered patella profile from QA run 7; no secondary knee translations or rotations",patellaProfile:"qa-run-45898035697"};
  for(const side of ["r","l"]){
@@ -1974,6 +1974,11 @@ async function axisBuildAndTest(model,guard){
  const neutral=rigDeltaModel(model,ref,true),before=new Map([...neutral.moves].map(([k,m])=>[k,m.clone()]));axisApply(model,neutral,fit);
  let err=0;for(const [body,m] of neutral.moves)for(let i=0;i<16;i++)err=Math.max(err,Math.abs(m.elements[i]-before.get(body).elements[i]));
  if(err>1e-6)throw Error("Изменение исходной позы "+err);fit.neutralError=err;
+ return fit;
+}
+async function axisBuildAndTest(model,guard){
+ const ref=headData.sequences.find(s=>s.id===model.reference).frames[0],frames=headData.sequences.flatMap(s=>s.frames.map(f=>({f,seq:s.id})));
+ const fit=await axisFit(model,guard);
  const {MeshBVH}=await import("https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.5/build/index.module.js");collisionSelfTest(MeshBVH);guard();
  const poses=frames.map(x=>{const base=rigDeltaModel(model,x.f,true),alt=rigDeltaModel(model,x.f,true);axisApply(model,alt,fit);return {...x,base,alt}}),rows=[];
  for(const spec of depthSpecs().filter(s=>s.region==="knees")){
@@ -2018,13 +2023,13 @@ function reportManifest(){
 function reportRecord(key,obj){
  try{reportData.tests[key]={at:new Date().toISOString(),context:reportContext(),result:reportPlain(obj)};reportPersist()}catch(e){$("#reportStatus").textContent="Не удалось сохранить "+key+": "+e.message;}
 }
-function reportImage(name){
+function reportImage(name,caption){
  renderer.render(scene,camera);
  const canvas=renderer.domElement,w=Math.min(canvas.width,840),h=Math.max(1,Math.round(canvas.height*w/canvas.width));
  if(!w||!h)throw Error("Нет изображения модели");
  const out=document.createElement("canvas");out.width=w;out.height=h+38;
  const ctx=out.getContext("2d");ctx.fillStyle="#0b1220";ctx.fillRect(0,0,w,h+38);ctx.drawImage(canvas,0,0,w,h);
- ctx.fillStyle="#e5edf7";ctx.font="13px sans-serif";ctx.fillText((seq?.label||"")+" · "+(frame+1)+" · "+(axisModel&&$("#kneeAxis").checked?"новая ось":kneeReport&&$("#kneeFix").checked?"коррекция":"без коррекции")+" · "+name,8,h+23);
+ ctx.fillStyle="#e5edf7";ctx.font="13px sans-serif";ctx.fillText(caption??((seq?.label||"")+" · "+(frame+1)+" · "+(axisModel&&$("#kneeAxis").checked?"новая ось":kneeReport&&$("#kneeFix").checked?"коррекция":"без коррекции")+" · "+name),8,h+23);
  return {name,data:out.toDataURL("image/jpeg",.79).split(",")[1]};
 }
 function reportCaptureImages(multi){
