@@ -86,8 +86,9 @@ send the resulting 3D coordinates and new renders for anatomical review.
 | E09-CT-LANDMARKS · ANATOMY | WAITING on E09-CT-VIEWS · prior visual review established that the wide views cannot resolve PSIS | Inspect the new registered views. Publish four side-labelled 3D placements or view/PNG pixel coordinates with placement rationale, mesh identity and uncertainty. |
 | E09-CT-CALIBRATION · ANATOMY | READY · pinned e09 raw trial and source fit | Review feasible subject-specific calibration, homologous joint centres and source evidence for heel and forefoot support. Return a sidecar candidate or the exact missing source data. Preserve raw-marker and reconstructed-centre provenance. |
 | E09-CT-SOURCE · native analysis | RESULT · pinned raw trial | Reproduced a 12-marker source fit in OpenSim and identified heel displacement. The fit and source review did not establish centre or contact inputs. The reproducer and results are linked above. |
-| E09-CT-INPUT · Codex integration | CLAIMED · DEV result `3d9afb457c2f260716ffb9d9f06a587357397bf5` | Keep the DEV converter and test its output with the CT loader. Real conversion waits for reviewed markers and sidecar data. |
-| REF-SQUAT-SELECT · DEV/COORD | READY · pinned OpenCap import fixture and e09 source review | Inspect alternative complete measured cycles with lower knee excursion, original timing, metric calibration, documented joint centres and support. Record exact source identity and what is still missing. |
+| E09-CT-INPUT · Codex integration | RESULT · DEV converter `3d9afb457c2f260716ffb9d9f06a587357397bf5` integrated and CT loader exercised on 233 synthetic frames | Use the converter with reviewed markers and a real evidence sidecar when available. The pinned raw trial is present and its SHA256 was checked. |
+| REF-SQUAT-SELECT · native analysis | RESULT · 100 correct UI-PRMD Vicon squat trials screened | Fallback candidate `m01_s07_e09`, 374 original samples at 100 Hz. It closed to 1.3 mm on the pelvic marker proxy and reached 375.6 mm depth compared with 720.5 mm for `m01_s02_e09`. The four foot markers moved up to 6.0 mm. |
+| REF-SQUAT-CALIBRATION · DEV/COORD | READY · selected fallback, `m01_s07_e09` | Verify origin and SHA below and look for subject-specific calibration and support evidence. Compare with the e09 sidecar requirements. Record whether source-derived movement fits the rig bounds once homologous centres are available. |
 | E09-CT-LANDMARK-QA · QA | WAITING · marker export | Check all four surface placements and reference axes from images and mesh provenance. Report any placement that needs a different view or revised coordinates. |
 | E09-CT-SWEEP · Codex | RESULT · [browser run 46297057254](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46297057254) | All three mandatory synthetic frames passed. The wider sweep in the tested stance accepted 1° and stopped at 2° on the balance gate. Later angles remain unevaluated. The prescribed-angle audit retained its 16.3 mm accepted depth. |
 | CT-FIXED-HULL · native implementation | CLAIMED · baseline run 46297057254 | Account for fixed-hull reserve in the tracked objective. Retain both balance gates, joint bounds, contact and collision criteria. Export both margins and the first rejection from the matched sweep. |
@@ -124,7 +125,16 @@ the calibrated leg and support inputs are prepared. Use the project test
 
 If the calibrated deep trial reaches a range limit, keep its measured
 prefix as a benchmark. Select a measured shallower trial with documented
-input channels for the first full-cycle demonstration. As an import fixture,
+input channels for the first full-cycle demonstration. The screening fallback
+`m01_s07_e09` has SHA256
+`50dd662fa6ce1588a4a5b7ef6de90d852bcf15d476c5781929f2f7b3823b6989`.
+It is the `Segmented Movements/Vicon/Positions/m01_s07_e09_positions.txt`
+file in the pinned mirror below. The screening proxies use surface
+markers, so lab axes, centre reconstruction, fixed-foot support and
+rig feasibility still need evidence.
+[Pinned UI-PRMD mirror](https://github.com/jkaethee/UI-PRMD_Exercise_Model/tree/475c66aba07731adbe1c90a15462fd30be564593)
+
+As an import fixture,
 OpenCap `subject2_session0_5-cameras/squats1` supplies a scaled model and
 video-derived `.mot`. Native analysis extracted six finite hip, knee
 and ankle anchor trajectories for rows 316–408 at 60 Hz. Peak estimated

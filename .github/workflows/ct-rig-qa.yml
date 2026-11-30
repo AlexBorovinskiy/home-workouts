@@ -54,6 +54,15 @@ jobs:
         env:
           REFERENCE_CT_SMOKE: ${{ github.ref == 'refs/heads/codex/reference-first' && '1' || '0' }}
         run: node qa/run-ct-browser.mjs
+      - name: Replay pinned measured squat
+        if: github.ref == 'refs/heads/codex/reference-first' && hashFiles('qa/fixtures/measured-squat/config.json') != ''
+        env:
+          EXERCISE_REFERENCE_CONFIG: qa/fixtures/measured-squat/config.json
+          CT_QA_OUTPUT_DIR: qa-results/measured
+          REFERENCE_CT_REQUIRE_COMPLETE: '1'
+        run: |
+          node qa/ct-reference-input.mjs "$EXERCISE_REFERENCE_CONFIG"
+          node qa/run-ct-browser.mjs
       - name: Upload QA outputs
         if: always()
         uses: actions/upload-artifact@v4

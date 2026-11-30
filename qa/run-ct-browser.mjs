@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { loadCTReference } from './ct-reference-input.mjs';
+import {createReferencePlaybackPage, referencePlaybackPrefix, referencePlaybackViews} from './ct-reference-playback.mjs';
 
 async function loadRetargetInput() {
  const inputPath=process.env.EXERCISE_REFERENCE_CONFIG;
@@ -14,7 +15,10 @@ async function loadRetargetInput() {
 }
 
 const retargetInput=await loadRetargetInput();
-const output = path.resolve('qa-results');
+const requireComplete=process.env.REFERENCE_CT_REQUIRE_COMPLETE==='1';
+const measuredInput=['measured_markers','reconstructed_video'].includes(retargetInput?.kind);
+if(requireComplete&&!measuredInput)throw Error('A non-synthetic reference config is required for the measured CI run');
+const output = path.resolve(process.env.CT_QA_OUTPUT_DIR||'qa-results');
 await fs.mkdir(output,{recursive:true});
 const logs=[];
 const log=(...x)=>{const s=x.map(v=>typeof v==='string'?v:JSON.stringify(v)).join(' ');logs.push(new Date().toISOString()+' '+s);console.log(s)};
@@ -41,6 +45,11 @@ try{
  browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
  const context=await browser.newContext({viewport:{width:1100,height:900},acceptDownloads:true});
  page=await context.newPage();
+ if(measuredInput){
+  const checkpoint=path.join(output,'reference-checkpoint.ndjson');
+  await fs.writeFile(checkpoint,'');
+  await page.exposeFunction('__writeCTReferenceCheckpoint',row=>fs.appendFile(checkpoint,JSON.stringify(row)+'\n'));
+ }
  page.on('pageerror',e=>log('PAGE ERROR',e.message));
  page.on('console',m=>{if(['error','warning'].includes(m.type())||m.text().startsWith('STANCE '))log('CONSOLE',m.type(),m.text().slice(0,800))});
  page.on('requestfailed',r=>log('REQUEST FAILED',r.url(),r.failure()?.errorText));
@@ -85,8 +94,19 @@ try{
     if(!image.startsWith(pngPrefix))throw Error('Missing CT pelvis PNG for '+view);
     await fs.writeFile(path.join(output,`ct-pelvis-unmarked-${view}.png`),Buffer.from(image.slice(pngPrefix.length),'base64'));
    }
+   const isolated=await page.evaluate(()=>window.__unifiedSurfaceQA.captureIsolatedPelvisViews());
+   const names=['left','right'].flatMap(side=>['lateral','medial-oblique'].map(view=>`ct-pelvis-${side}-${view}.png`));
+   if(isolated.images.length!==names.length||names.some(name=>!isolated.images.some(image=>image.file===name)))
+    throw Error('Incomplete isolated pelvis views');
+   for(const {file,dataUrl} of isolated.images){
+    const pngPrefix='data:image/png;base64,';
+    if(!dataUrl.startsWith(pngPrefix))throw Error('Missing isolated CT pelvis PNG for '+file);
+    await fs.writeFile(path.join(output,file),Buffer.from(dataUrl.slice(pngPrefix.length),'base64'));
+   }
+   await fs.writeFile(path.join(output,'ct-pelvis-isolated-views.json'),JSON.stringify(isolated.manifest,null,2));
    log('CT PELVIS PICKER surface views captured');
-   if(process.env.GITHUB_STEP_SUMMARY)console.log('::notice title=CT pelvis surfaces::Registered front, back and oblique images captured.');
+   if(process.env.GITHUB_STEP_SUMMARY)
+    console.log('::notice title=CT pelvis surfaces::Registered front, back, oblique and four isolated views captured with pixel replay manifest.');
   }catch(error){
    pelvisCaptureError=error;
    log('CT PELVIS PICKER',error.stack||String(error));
@@ -129,19 +149,28 @@ try{
 
 
  log('RESERVE SQUAT AUDIT START');
- const audit=await page.evaluate(input=>window.__squatReserveAudit(input),retargetInput);
+ const auditInput=measuredInput?{...retargetInput,capturePlayback:true}:retargetInput;
+ const audit=await page.evaluate(input=>window.__squatReserveAudit(input),auditInput);
  const {pictures,...reportData}=audit;
  await fs.writeFile(path.join(output,'squat-reserve-audit.json'),JSON.stringify(reportData,null,2));
  for(const p of pictures)await fs.writeFile(path.join(output,p.name),Buffer.from(p.data,'base64'));
  if(reportData.retargetReport){
-  const {kind,trialId,rows,sourceFrameCount,smokeFrameCount,probeFrameCount}=reportData.retargetReport;
+  const {kind,trialId,rows,sourceFrameCount,smokeFrameCount,probeFrameCount,cycle}=reportData.retargetReport;
   await fs.writeFile(path.join(output,'reference-retarget.json'),JSON.stringify({
    ...reportData.retargetReport,source:retargetInput.source,scaleMethod:retargetInput.scaleMethod,
-   channelMap:retargetInput.channelMap,channelDefinitions:retargetInput.channelDefinitions,preflight:retargetInput.preflight
+   provenance:retargetInput.provenance,channelMap:retargetInput.channelMap,channelDefinitions:retargetInput.channelDefinitions,
+   landmarkReview:retargetInput.landmarkReview,footLandmarkReview:retargetInput.footLandmarkReview,preflight:retargetInput.preflight
   },null,2));
   if(reportData.retargetReport.pelvisMarkerTrajectory){
    await fs.writeFile(path.join(output,'ct-pelvis-markers.json'),
     JSON.stringify(reportData.retargetReport.pelvisMarkerTrajectory,null,2));
+  }
+  if(cycle?.complete){
+   const frameFiles=new Set(pictures.map(picture=>picture.name));
+   const hasAllImages=retargetInput.frames.every((_,i)=>referencePlaybackViews.every(({name})=>
+    frameFiles.has(referencePlaybackPrefix(i)+'-'+name+'.jpg')));
+   if(!hasAllImages)throw Error('Full reference replay is missing rendered frames');
+   await fs.writeFile(path.join(output,'reference-playback.html'),createReferencePlaybackPage(trialId,retargetInput.frames));
   }
   const roundTrip=retargetInput.smoke?rows.slice(0,smokeFrameCount):rows;
   const evaluatedCount=retargetInput.smoke?smokeFrameCount:sourceFrameCount;
@@ -150,7 +179,8 @@ try{
   const angleText=angles.length?Math.max(...angles).toFixed(2)+' degrees':'unavailable';
   const pelvisErrors=roundTrip.map(row=>row.pelvisOrientationErrorDeg).filter(Number.isFinite);
   const pelvisText=pelvisErrors.length?` Max pelvis orientation residual ${Math.max(...pelvisErrors).toFixed(6)} degrees.`:'';
-  const outcomes=roundTrip.map(row=>row.t+' s '+(row.accepted?'gates passed':row.reason)+
+  const annotatedRows=retargetInput.smoke?roundTrip:rows.filter(row=>!row.accepted);
+  const outcomes=annotatedRows.map(row=>row.t+' s '+(row.accepted?'gates passed':row.reason)+
    (Number.isFinite(row.footErrorMm)?' (foot error '+row.footErrorMm.toFixed(2)+' mm)':'')).join(', ');
   const message=`${kind} ${trialId}: ${accepted}/${evaluatedCount} passed existing rig gates; max segment error ${angleText}.${pelvisText} ${outcomes}`;
   log('REFERENCE RETARGET',message);
@@ -226,6 +256,8 @@ try{
  log('RESERVE SQUAT SUMMARY',{...reportData,stepAttempts:reportData.stepAttempts.map(x=>({phase:x.phase,target:x.target,delta:x.delta,best:x.alternatives[0]})),groundCandidates:reportData.groundCandidates.map(x=>({score:x.score,heelHeightMismatchMm:x.heelHeightMismatchMm,widthMm:x.widthMm})),jointAttempts:reportData.jointAttempts.map(({variables,angles,...x})=>x),standingAttempts:reportData.standingAttempts.map(x=>({ok:x.ok,max:x.sol.max,score:x.pair.score,balanceOK:x.balanceOK,postureScore:x.postureScore,marginMm:x.checks.balance.nominal.marginMm,worstMarginMm:x.checks.balance.worstMarginMm,lean:x.lean,root:x.sol.v.slice(0,3)})),pictures:pictures.length});
  if(!reportData.frames.length||pictures.length<3)throw Error('Incomplete knee-driven squat diagnostic');
  if(pelvisCaptureError)throw Error('CT pelvis views were not captured. See the CT pelvis surfaces annotation.');
+ if(requireComplete&&!reportData.retargetReport?.cycle?.complete)
+  throw Error('Measured cycle did not pass the complete-cycle checks; see reference-retarget.json');
 }catch(e){
  log('FAIL',e.stack||String(e));process.exitCode=1;
  if(process.env.GITHUB_STEP_SUMMARY)console.log('::error title=CT browser QA::'+actionMessage(e.message));

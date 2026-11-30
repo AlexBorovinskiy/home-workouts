@@ -6,6 +6,22 @@ const landmarks = {
 };
 const names = Object.keys(landmarks);
 const views = {front: [1, 0, 0], back: [-1, 0, 0], oblique: [1, .3, .85]};
+const axes = {x: 'anterior', y: 'superior', z: 'right'};
+const isolatedViews = [
+  {side: 'L', key: 'left-lateral', label: 'Левая, латерально', direction: [0, 0, -1]},
+  {side: 'L', key: 'left-medial-oblique', label: 'Левая, медиально-косой', direction: [-.55, .2, 1]},
+  {side: 'R', key: 'right-lateral', label: 'Правая, латерально', direction: [0, 0, 1]},
+  {side: 'R', key: 'right-medial-oblique', label: 'Правая, медиально-косой', direction: [-.55, .2, -1]}
+];
+
+function registeredBone(THREE, {geometry, matrix, ...metadata}, material) {
+  const bone = new THREE.Mesh(geometry, material);
+  bone.userData = metadata;
+  bone.matrixAutoUpdate = false;
+  bone.matrix.copy(matrix);
+  bone.updateMatrixWorld(true);
+  return bone;
+}
 
 // Raycast both visible bones before filtering, so an occluding bone cannot
 // be clicked through. Face indices refer to the registered STL mesh.
@@ -26,6 +42,170 @@ export function pickPelvisSurface(THREE, ray, bones, label) {
     barycentric: barycentric.toArray(),
     meshLocalPointM: local.toArray()
   };
+}
+
+export function frameIsolatedPelvisCamera(THREE, bone, direction, aspect) {
+  const bounds = new THREE.Box3().setFromObject(bone);
+  const target = bounds.getCenter(new THREE.Vector3());
+  const radius = bounds.getBoundingSphere(new THREE.Sphere()).radius;
+  const camera = new THREE.OrthographicCamera();
+  camera.position.copy(target).addScaledVector(new THREE.Vector3(...direction).normalize(), 3 * radius);
+  camera.lookAt(target);
+  camera.updateMatrixWorld();
+
+  const inCamera = new THREE.Matrix4().multiplyMatrices(camera.matrixWorldInverse, bone.matrixWorld);
+  const projected = new THREE.Box3();
+  const vertex = new THREE.Vector3();
+  const positions = bone.geometry.attributes.position;
+  for (let i = 0; i < positions.count; i++) {
+    projected.expandByPoint(vertex.fromBufferAttribute(positions, i).applyMatrix4(inCamera));
+  }
+  const center = projected.getCenter(new THREE.Vector3());
+  const extent = projected.getSize(new THREE.Vector3());
+  const height = 1.14 * Math.max(extent.y, extent.x / aspect);
+  camera.left = center.x - height * aspect / 2;
+  camera.right = center.x + height * aspect / 2;
+  camera.top = center.y + height / 2;
+  camera.bottom = center.y - height / 2;
+  camera.near = -projected.max.z - radius;
+  camera.far = -projected.min.z + radius;
+  camera.updateProjectionMatrix();
+  return {camera, target};
+}
+
+function matchingMatrix(actual, saved) {
+  return Array.isArray(saved) && saved.length === 16 &&
+    actual.every((value, i) => Number.isFinite(saved[i]) && Math.abs(value - saved[i]) <= 1e-10);
+}
+
+export function raycastIsolatedPelvisPixel(THREE, reference, view, pixel, label) {
+  const placement = landmarks[label];
+  if (!placement || placement.side !== view.side) return null;
+  const boneSource = reference.bones.find(bone => bone.side === view.side && bone.meshId === view.meshId);
+  const {viewportPx: {left, top, width, height}, camera: saved} = view;
+  const {x, y} = pixel;
+  if (!Number.isInteger(x) || !Number.isInteger(y) || x < left || x >= left + width || y < top || y >= top + height) return null;
+  if (!boneSource || boneSource.source.sha256 !== view.source?.sha256 ||
+      !matchingMatrix(boneSource.matrix.elements, view.meshLocalToRestColumnMajor)) {
+    throw Error('Pelvis pixel view does not match the registered mesh');
+  }
+  const stlToMesh = boneSource.source.stlMillimetresToMeshLocalColumnMajor;
+  if (stlToMesh && !matchingMatrix(stlToMesh, view.source.stlMillimetresToMeshLocalColumnMajor)) {
+    throw Error('Pelvis pixel view does not match the registered STL transform');
+  }
+  const camera = new THREE.OrthographicCamera();
+  camera.near = saved.nearM;
+  camera.far = saved.farM;
+  camera.matrixWorld.fromArray(saved.cameraToRestColumnMajor);
+  camera.projectionMatrix.fromArray(saved.projectionColumnMajor);
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2(2 * (x + .5 - left) / width - 1, 1 - 2 * (y + .5 - top) / height);
+  ray.setFromCamera(ndc, camera);
+  const material = new THREE.MeshBasicMaterial({side: THREE.DoubleSide});
+  try {
+    return pickPelvisSurface(THREE, ray, [registeredBone(THREE, boneSource, material)], label);
+  } finally {
+    material.dispose();
+  }
+}
+
+function drawOrientation(THREE, ctx, camera, x, y) {
+  const symbols = [['+X', '#ffad93', [1, 0, 0]], ['+Y', '#a4e7b5', [0, 1, 0]], ['+Z', '#a4d8ff', [0, 0, 1]]];
+  ctx.font = '13px system-ui';
+  ctx.lineWidth = 2;
+  for (const [name, color, axis] of symbols) {
+    const direction = new THREE.Vector3(...axis).transformDirection(camera.matrixWorldInverse);
+    const length = Math.hypot(direction.x, direction.y);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    if (length < .1) {
+      ctx.fillText((direction.z > 0 ? '⊙ ' : '⊗ ') + name, x + 39, y + 5);
+      continue;
+    }
+    const dx = 20 * direction.x;
+    const dy = -20 * direction.y;
+    const tipX = x + dx, tipY = y + dy;
+    const ux = direction.x / length, uy = -direction.y / length;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(tipX, tipY);
+    ctx.moveTo(tipX - 5 * ux + 3 * uy, tipY - 5 * uy - 3 * ux);
+    ctx.lineTo(tipX, tipY);
+    ctx.lineTo(tipX - 5 * ux - 3 * uy, tipY - 5 * uy + 3 * ux);
+    ctx.stroke();
+    ctx.fillText(name, tipX + (dx < -3 ? -22 : 4), tipY + (dy < -3 ? 0 : 10));
+  }
+}
+
+function isolatedPelvisCapture(THREE, renderer, reference) {
+  const width = 900, height = 900, captionHeight = 64;
+  renderer.setPixelRatio(1);
+  renderer.setSize(width, height, false);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x111c2b);
+  scene.add(new THREE.HemisphereLight(0xf2f6ff, 0x6d7480, 2.5));
+  const light = new THREE.DirectionalLight(0xfff4eb, 1.8);
+  scene.add(light, light.target);
+  const material = new THREE.MeshStandardMaterial({color: 0xd9d6d1, side: THREE.DoubleSide, roughness: .8});
+  const manifest = {
+    version: 1,
+    reference: {sequenceId: reference.sequenceId, frameIndex: reference.frameIndex},
+    units: 'm',
+    axes: {...axes},
+    space: 'CT rig registered resting world coordinates',
+    matrixOrder: 'column-major',
+    pixelConvention: {
+      indexing: 'zero-based integer indices from the top-left of the PNG, sampled at pixel center',
+      ndcX: '2 * (x + 0.5 - viewportPx.left) / viewportPx.width - 1',
+      ndcY: '1 - 2 * (y + 0.5 - viewportPx.top) / viewportPx.height',
+      intersection: 'First double-sided triangle of the named isolated mesh along the orthographic ray. Caption pixels are excluded.'
+    },
+    views: []
+  };
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height + captionHeight;
+  const ctx = canvas.getContext('2d');
+  try {
+    const images = isolatedViews.map(({side, key, direction}) => {
+      const input = reference.bones.find(bone => bone.side === side);
+      const bone = registeredBone(THREE, input, material);
+      scene.add(bone);
+      const {camera, target} = frameIsolatedPelvisCamera(THREE, bone, direction, width / height);
+      light.position.copy(camera.position).add(new THREE.Vector3(.3, .4, 0));
+      light.target.position.copy(target);
+      renderer.render(scene, camera);
+      ctx.drawImage(renderer.domElement, 0, 0);
+      ctx.fillStyle = '#111c2b';
+      ctx.fillRect(0, height, width, captionHeight);
+      ctx.fillStyle = '#e5edf7';
+      ctx.font = '20px system-ui';
+      ctx.fillText(input.meshId + '  ·  ' + key, 18, height + 26);
+      ctx.font = '15px system-ui';
+      ctx.fillText('+X anterior  ·  +Y superior  ·  +Z anatomical right', 18, height + 50);
+      drawOrientation(THREE, ctx, camera, width - 105, height + 34);
+      const file = 'ct-pelvis-' + key + '.png';
+      manifest.views.push({
+        file, side, view: key, meshId: input.meshId, source: structuredClone(input.source),
+        meshLocalToRestColumnMajor: bone.matrixWorld.toArray(),
+        imagePx: {width: canvas.width, height: canvas.height},
+        viewportPx: {left: 0, top: 0, width, height},
+        camera: {
+          type: 'orthographic', nearM: camera.near, farM: camera.far,
+          positionM: camera.position.toArray(), targetM: target.toArray(),
+          cameraToRestColumnMajor: camera.matrixWorld.toArray(),
+          restToCameraColumnMajor: camera.matrixWorldInverse.toArray(),
+          projectionColumnMajor: camera.projectionMatrix.toArray()
+        }
+      });
+      scene.remove(bone);
+      return {file, dataUrl: canvas.toDataURL('image/png')};
+    });
+    return {manifest, images};
+  } finally {
+    material.dispose();
+  }
 }
 
 function fileDownload(blob, name) {
@@ -52,6 +232,7 @@ export function mountPelvisLandmarkPicker({THREE, OrbitControls, host, JSZip, ge
       <button type="button" data-view="front">Спереди</button>
       <button type="button" data-view="back">Сзади</button>
       <button type="button" data-view="oblique">3/4</button>
+      <div>${isolatedViews.map(({key, label}) => '<button type="button" data-view="' + key + '">' + label + '</button>').join('')}</div>
       <br><label>Метод и обоснование разметки <input type="text" size="45" data-method></label>
       <button type="button" data-export disabled>Скачать ZIP</button>
       <div data-canvas style="width:100%;height:clamp(280px,48vh,520px)"></div>
@@ -65,10 +246,10 @@ export function mountPelvisLandmarkPicker({THREE, OrbitControls, host, JSZip, ge
   const select = element('select');
   const method = element('[data-method]');
   const exportButton = element('[data-export]');
-  let active;
+  let activeRenderer, restoreFrame;
 
   element('[data-start]').onclick = () => {
-    if (active) return;
+    if (activeRenderer) return;
     let renderer;
     try {
       const reference = getReference();
@@ -81,39 +262,48 @@ export function mountPelvisLandmarkPicker({THREE, OrbitControls, host, JSZip, ge
       light.position.set(.8, .9, .7);
       scene.add(light);
 
-      const bones = reference.bones.map(({geometry, matrix, ...metadata}) => {
-        const bone = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({
-          color: metadata.side === 'L' ? 0xc3cfe1 : 0xe1cbbc, side: THREE.DoubleSide, roughness: .8
+      const bones = reference.bones.map(input => {
+        const bone = registeredBone(THREE, input, new THREE.MeshStandardMaterial({
+          color: input.side === 'L' ? 0xc3cfe1 : 0xe1cbbc, side: THREE.DoubleSide, roughness: .8
         }));
-        bone.userData = metadata;
-        bone.matrixAutoUpdate = false;
-        bone.matrix.copy(matrix);
         scene.add(bone);
         return bone;
       });
       scene.updateMatrixWorld(true);
-      const bounds = new THREE.Box3();
-      bones.forEach(bone => bounds.expandByObject(bone));
-      const center = bounds.getCenter(new THREE.Vector3());
-      const radius = bounds.getBoundingSphere(new THREE.Sphere()).radius;
+      const bySide = new Map(bones.map(bone => [bone.userData.side, new THREE.Box3().setFromObject(bone)]));
+      const combinedBounds = new THREE.Box3();
+      for (const bounds of bySide.values()) combinedBounds.union(bounds);
       const camera = new THREE.PerspectiveCamera(34, 1, .001, 8);
       const orbit = new OrbitControls(camera, renderer.domElement);
-      orbit.target.copy(center);
-      orbit.minDistance = radius * 1.25;
-      orbit.maxDistance = radius * 12;
       const markers = new Map();
       const picks = new Map();
       const ray = new THREE.Raycaster();
       const pointOnCanvas = new THREE.Vector2();
-      let start;
+      let start, currentView, isolatedSide;
 
       const render = () => renderer.render(scene, camera);
+      function showMarkers() {
+        for (const [label, marker] of markers) {
+          marker.visible = picks.has(label) && (!isolatedSide || landmarks[label].side === isolatedSide);
+        }
+      }
       function setView(name) {
+        const isolated = isolatedViews.find(view => view.key === name);
+        isolatedSide = isolated?.side;
+        currentView = name;
+        for (const bone of bones) bone.visible = !isolatedSide || bone.userData.side === isolatedSide;
+        showMarkers();
+        const bounds = isolatedSide ? bySide.get(isolatedSide) : combinedBounds;
+        const center = bounds.getCenter(new THREE.Vector3());
+        const radius = bounds.getBoundingSphere(new THREE.Sphere()).radius;
         orbit.target.copy(center);
+        orbit.minDistance = radius * 1.25;
+        orbit.maxDistance = radius * 12;
         const halfV = THREE.MathUtils.degToRad(camera.fov / 2);
         const halfH = Math.atan(Math.tan(halfV) * camera.aspect);
         const distance = 1.10 * radius / Math.sin(Math.min(halfV, halfH));
-        camera.position.copy(center).addScaledVector(new THREE.Vector3(...views[name]).normalize(), distance);
+        const direction = isolated?.direction ?? views[name];
+        camera.position.copy(center).addScaledVector(new THREE.Vector3(...direction).normalize(), distance);
         orbit.update();
         render();
       }
@@ -126,6 +316,7 @@ export function mountPelvisLandmarkPicker({THREE, OrbitControls, host, JSZip, ge
           return li;
         }));
         exportButton.disabled = picks.size !== names.length || !method.value.trim();
+        showMarkers();
         render();
       }
 
@@ -149,7 +340,7 @@ export function mountPelvisLandmarkPicker({THREE, OrbitControls, host, JSZip, ge
         pointOnCanvas.set((e.clientX - rect.left) * 2 / rect.width - 1, 1 - (e.clientY - rect.top) * 2 / rect.height);
         ray.setFromCamera(pointOnCanvas, camera);
         const label = select.value;
-        const pick = pickPelvisSurface(THREE, ray, bones, label);
+        const pick = pickPelvisSurface(THREE, ray, bones.filter(bone => bone.visible), label);
         if (!pick) {
           status.textContent = 'Для ' + label + ' выберите видимую поверхность ' + (landmarks[label].side === 'L' ? 'левой' : 'правой') + ' КТ-тазовой кости.';
           return;
@@ -157,14 +348,12 @@ export function mountPelvisLandmarkPicker({THREE, OrbitControls, host, JSZip, ge
         picks.set(label, {...pick, cameraPositionM: camera.position.toArray(), cameraTargetM: orbit.target.toArray()});
         const marker = markers.get(label);
         marker.position.fromArray(pick.restPointM);
-        marker.visible = true;
         status.textContent = label + ' отмечен на ' + pick.meshId;
         if (picks.size < names.length) select.value = names.find(name => !picks.has(name));
         showPlacements();
       });
       element('[data-clear]').onclick = () => {
         picks.delete(select.value);
-        markers.get(select.value).visible = false;
         status.textContent = select.value + ' снят.';
         showPlacements();
       };
@@ -210,6 +399,7 @@ export function mountPelvisLandmarkPicker({THREE, OrbitControls, host, JSZip, ge
 
       exportButton.onclick = async () => {
         exportButton.disabled = true;
+        const previousView = currentView;
         const cameraPosition = camera.position.clone();
         const target = orbit.target.clone();
         try {
@@ -225,7 +415,7 @@ export function mountPelvisLandmarkPicker({THREE, OrbitControls, host, JSZip, ge
           const payload = {
             units: 'm',
             reference: {sequenceId: reference.sequenceId, frameIndex: reference.frameIndex,
-              axes: {x: 'anterior', y: 'superior', z: 'right'}, space: 'CT rig registered resting world coordinates'},
+              axes, space: 'CT rig registered resting world coordinates'},
             virtualPelvisMarkers: {
               landmarkDefinition: method.value.trim(),
               restPoints: Object.fromEntries(names.map(name => [name, picks.get(name).restPointM]))
@@ -246,6 +436,7 @@ export function mountPelvisLandmarkPicker({THREE, OrbitControls, host, JSZip, ge
         } catch (error) {
           status.textContent = error.message;
         } finally {
+          setView(previousView);
           orbit.target.copy(target);
           camera.position.copy(cameraPosition);
           orbit.update();
@@ -266,13 +457,40 @@ export function mountPelvisLandmarkPicker({THREE, OrbitControls, host, JSZip, ge
       new ResizeObserver(resize).observe(viewport);
       resize();
       setView('oblique');
-      active = true;
       element('[data-start]').disabled = true;
       status.textContent = 'Открыт опорный кадр ' + reference.sequenceId + '.';
       showPlacements();
+      activeRenderer = renderer;
+      restoreFrame = render;
     } catch (error) {
       renderer?.dispose();
       status.textContent = error.message;
+    }
+  };
+
+  return {
+    captureIsolatedPelvisViews() {
+      const reference = getReference();
+      if (!activeRenderer) {
+        const renderer = new THREE.WebGLRenderer({antialias: true});
+        try {
+          return isolatedPelvisCapture(THREE, renderer, reference);
+        } finally {
+          renderer.dispose();
+        }
+      }
+      const size = activeRenderer.getSize(new THREE.Vector2());
+      const pixelRatio = activeRenderer.getPixelRatio();
+      try {
+        return isolatedPelvisCapture(THREE, activeRenderer, reference);
+      } finally {
+        activeRenderer.setPixelRatio(pixelRatio);
+        activeRenderer.setSize(size.x, size.y, false);
+        restoreFrame();
+      }
+    },
+    raycastIsolatedPelvisPixel(view, pixel, label) {
+      return raycastIsolatedPelvisPixel(THREE, getReference(), view, pixel, label);
     }
   };
 }

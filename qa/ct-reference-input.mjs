@@ -10,7 +10,7 @@ const nonempty = value => typeof value === 'string' && Boolean(value.trim());
 
 export async function loadCTReference(inputPath) {
   const {referenceFile, channelMap, channelDefinitions, displacementScale, scaleMethod, stepDurationS,
-    virtualPelvisMarkers, trackPelvisOrientation = false} =
+    virtualPelvisMarkers, trackPelvisOrientation = false, landmarkReview, footLandmarkReview} =
     JSON.parse(await fs.readFile(inputPath, 'utf8'));
   if (!nonempty(referenceFile) || !nonempty(scaleMethod) ||
       !Number.isFinite(displacementScale) || displacementScale <= 0 ||
@@ -68,7 +68,8 @@ export async function loadCTReference(inputPath) {
     throw new Error('The standing frame lacks required data: ' + JSON.stringify(firstUnavailable));
   }
   return {
-    kind: source.kind, trialId, source, channelMap, channelDefinitions, displacementScale, scaleMethod, stepDurationS,
+    kind: source.kind, trialId, source, provenance: document.provenance, channelMap, channelDefinitions,
+    displacementScale, scaleMethod, stepDurationS, landmarkReview, footLandmarkReview,
     frames, trackPelvisOrientation,
     virtualPelvisMarkers: virtualPelvisMarkers && {
       markerOrder: pelvisMarkerOrder,

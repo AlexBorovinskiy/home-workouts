@@ -495,6 +495,9 @@ window.__squatReserveAudit=async(reference=null)=>{
  // Fixed support and simultaneous lower-body / torso optimization.
  // Step limits are explicit engineering continuity constraints, not
  // normative biomechanics. All bounds from the prior joint audit remain.
+ const balanceReserveTargetMm=5,balanceReserveWeight=2.5;
+ const balanceReserveResidual=({marginMm})=>balanceReserveWeight*Math.max(0,balanceReserveTargetMm-marginMm);
+ const fixedProxyMargins=(polygon,proxies)=>proxies.map(({id,point})=>({id,marginMm:margin(polygon,vec(point))}));
  function solveMotion(knee,seed,previous,previousBalance,initial,progress,step,direction,contactPenalty=0,track=null){
   const n=track?16:14,cap=step/2.5,globalBounds=[[-450,450],[-500,150],[-100,100],...sideNames.flatMap(s=>[...contexts[s].limits.slice(0,3),contexts[s].range,contexts[s].subRange]),[0,track?45:Math.min(45,initial[13]+.75*progress)]];
   const stepLimits=[20,18,5,4,3,4,4,3,4,3,4,4,3,3].map(x=>x*cap);
@@ -510,10 +513,14 @@ window.__squatReserveAudit=async(reference=null)=>{
   function measure(v){
    const fittedKnee=track?{r:v[14],l:v[15]}:knee;
    const p=poseVector(v.slice(0,13),fittedKnee,v[13],track?.pelvisRotation),b=balance(p.r);
+   // The reference acceptance gate also checks the original planted hull.
+   // Its reserve must not be supplied by drift of the moving foot points.
+   const fixedMargins=track?fixedProxyMargins(track.fixedSupportPolygon,b.proxies):[];
    const raw=sideNames.flatMap(s=>contexts[s].contact(p.r).flatMap((w,j)=>w.clone().sub(contexts[s].targets[j]).multiplyScalar(1000).toArray()));
    const landmarkDistances=Array.from({length:6},(_,j)=>Math.hypot(...raw.slice(j*3,j*3+3)));
    const max=Math.max(...landmarkDistances);
-   const errors=[...raw.map(x=>x*2),...landmarkDistances.map(d=>contactPenalty*Math.max(0,d-4.5)),...b.proxies.map(x=>2.5*Math.max(0,5-x.marginMm)),
+   const errors=[...raw.map(x=>x*2),...landmarkDistances.map(d=>contactPenalty*Math.max(0,d-4.5)),
+    ...b.proxies.map(balanceReserveResidual),...fixedMargins.map(balanceReserveResidual),
     .045*b.nominal.apFromSupportCenterMm,.10*b.nominal.mlFromSupportCenterMm,
     ...v.map((x,j)=>(x-previous[j])*(j<3?.18:j===13?1.2:.55)),
     ...(track?[
@@ -525,7 +532,7 @@ window.__squatReserveAudit=async(reference=null)=>{
     ]),
     2*Math.max(0,direction*(v[1]-previous[1])-1),
     .35*Math.max(0,Math.abs(v[0]-previous[0])-10*cap)];
-   return {p,b,errors,max};
+   return {p,b,errors,max,fixedMargins};
   }
   const score=w=>w.errors.reduce((s,x)=>s+x*x,0);
   let v=project(seed),w=measure(v),lambda=.1,iterations=0;
@@ -556,7 +563,8 @@ window.__squatReserveAudit=async(reference=null)=>{
    return end===null?[]:[{name:labels[i],end:end===0?"lower":"upper",value:v[i],
     limit:Math.abs(bounds[i][end]-globalBounds[i][end])<1e-6?"range":"step"}];
   });
-  return {v,max:w.max,score:score(w),iterations,bounds,activeBounds,contactPenalty,margin:w.b.nominal.marginMm,worst:w.b.worstMarginMm};
+  return {v,max:w.max,score:score(w),iterations,bounds,activeBounds,contactPenalty,margin:w.b.nominal.marginMm,worst:w.b.worstMarginMm,
+   ...(track?{fixedMarginMm:Math.min(...w.fixedMargins.map(proxy=>proxy.marginMm))}:{})};
  }
  function inspect(r,parameters){
   const legResults={},crossHits=[];
@@ -788,6 +796,7 @@ window.__squatReserveAudit=async(reference=null)=>{
   const stand={x:initialPose.root[0],y:initialPose.root[1],z:initialPose.root[2],sol:{v:frozen.v},ok:sideNames.every(s=>initialChecks.legs[s].maxLandmarkErrorMm<=5&&initialChecks.legs[s].hipAllowed&&!initialChecks.legs[s].hits.length)&&!initialChecks.crossHits.length,balanceOK:initialChecks.balance.worstMarginMm>=0,lean:frozen.lean,balance:initialChecks.balance,targets:frozen.targets};
   const fixedSupportPolygon=hull(sideNames.flatMap(s=>contexts[s].targets));
   let retargetReport=null;
+  const playback=reference?.capturePlayback?await import("/qa/ct-reference-playback.mjs"):null;
   const retargetStates=[];
   if(reference){
    const {createMotionTargets,motionResidual,shankInclinationChanges}=await import("/qa/exercise-reference.mjs");
@@ -842,28 +851,38 @@ window.__squatReserveAudit=async(reference=null)=>{
     referenceRoles[side].slice(1).map((role,i)=>[["knee","ankle","heel","toe"][i],frame.markers[role]])
    )}));
    const maxTrunkLean=v=>Math.min(45,initial[13]+.75*Math.max(0,(v[14]-fixedParameters[14]+v[15]-fixedParameters[15])/2));
+   const recordFrame=async row=>{
+    if(playback&&window.__writeCTReferenceCheckpoint)await window.__writeCTReferenceCheckpoint(row);
+   };
    let previous=fixedParameters,previousBalance=initialChecks.balance;
    for(const [i,target] of targets.entries()){
     const row={t:target.t,phase:target.phase,accepted:false};
     rows.push(row);
     if(target.contacts?.left?.state!=="contact"||target.contacts?.right?.state!=="contact"){
      row.reason="planted-foot mode requires both contacts";
+     await recordFrame(row);
      break;
     }
     if(!target.rootTarget||target.segments.some(s=>!s.unit)){
      row.reason="missing or occluded root or segment landmarks";
+     await recordFrame(row);
      break;
     }
     const pelvisRotation=pelvisRotations?.[i];
     if(pelvisRotations&&!pelvisRotation){
      row.reason="missing, occluded or degenerate pelvis orientation landmarks";
+     await recordFrame(row);
      break;
     }
     const step=i===0?2.5:2.5*Math.min(1,(target.t-targets[i-1].t)/reference.stepDurationS);
     const direction=target.phase==="ascent"||target.phase==="return"?-1:target.phase==="descent"?1:0;
-    const track={maxTrunkLean,pelvisRotation,residual:points=>motionResidual(target,points).residual};
+    const track={maxTrunkLean,pelvisRotation,fixedSupportPolygon,residual:points=>motionResidual(target,points).residual};
     const fit=solveMotion(null,previous,previous,previousBalance,fixedParameters,0,step,direction,32,track);
-    if(!fit){row.reason="infeasible continuity bounds";break}
+    if(!fit){
+     row.reason="infeasible continuity bounds";
+     await recordFrame(row);
+     break;
+    }
     const v=fit.v.slice(),knee={r:v[14],l:v[15]};
     // The soft optimizer can end just outside the knee-dependent trunk cap.
     // Project trunk lean only if it still fits the existing step interval.
@@ -872,18 +891,24 @@ window.__squatReserveAudit=async(reference=null)=>{
     const pose=poseVector(v.slice(0,13),knee,v[13],pelvisRotation);
     const checks=inspect(pose.r,pose.legs),points=retargetPoints(pose.r);
     const {rootMm,segments}=motionResidual(target,points);
-    const fixedMarginMm=Math.min(...checks.balance.proxies.map(proxy=>margin(fixedSupportPolygon,vec(proxy.point))));
+    const fixedMargins=fixedProxyMargins(fixedSupportPolygon,checks.balance.proxies);
+    const fixedMarginMm=Math.min(...fixedMargins.map(proxy=>proxy.marginMm));
+    const movingMarginMm=checks.balance.worstMarginMm;
     const footErrorMm=Math.max(...sideNames.map(s=>checks.legs[s].maxLandmarkErrorMm));
     const gates={
      support:footErrorMm<=5,
      collisions:checks.crossHits.length===0&&sideNames.every(s=>!checks.legs[s].hits.length),
      hip:sideNames.every(s=>checks.legs[s].hipAllowed),
-     balance:checks.balance.worstMarginMm>=0&&fixedMarginMm>=0,
+     balance:movingMarginMm>=0&&fixedMarginMm>=0,
      trunk:v[13]<=maxTrunkLean(v)+1e-6,
      progression:direction*(v[1]-previous[1])<=1
     };
     const accepted=Object.values(gates).every(Boolean);
-    Object.assign(row,{accepted,gates,footErrorMm,rootMm,segments,points,knee,checks,fixedMarginMm,activeBounds:fit.activeBounds});
+    Object.assign(row,{accepted,gates,footErrorMm,rootMm,segments,points,knee,checks,fixedMarginMm,movingMarginMm,
+     fixedProxyMargins:fixedMargins,activeBounds:fit.activeBounds,
+     solver:{score:fit.score,iterations:fit.iterations,fixedMarginMm:fit.fixedMarginMm,movingMarginMm:fit.worst}});
+    row.targetPelvisDepthMm=(targets[0].rootTarget[1]-target.rootTarget[1])*1000;
+    row.rigPelvisDepthMm=(rows[0].points.pelvis[1]-points.pelvis[1])*1000;
     if(pelvisRotation){
      const orientation=rotationQuaternion(pelvisRotation);
      row.targetPelvisDeltaQuaternionXYZW=orientation.toArray();
@@ -893,7 +918,9 @@ window.__squatReserveAudit=async(reference=null)=>{
      Object.entries(points).map(([role,position])=>[role,{position}])
     )});
     retargetStates.push({t:target.t,phase:target.phase,r:pose.r,accepted});
-    if(!accepted){row.reason=Object.keys(gates).filter(name=>!gates[name]).join(", ");break}
+    if(!accepted)row.reason=Object.keys(gates).filter(name=>!gates[name]).join(", ");
+    await recordFrame(row);
+    if(!accepted)break;
     if(pelvisMarkerTrajectory){
      pelvisMarkerTrajectory.frames.push({t:target.t,markers:virtualPositions(pose.r)});
     }
@@ -924,6 +951,8 @@ window.__squatReserveAudit=async(reference=null)=>{
     trialId:reference.trialId,displacementScale:reference.displacementScale,stepDurationS:reference.stepDurationS,
     sourceFrameCount:targets.length,untestedTimestamps:targets.slice(rows.length).map(target=>target.t),rows,
     trackPelvisOrientation,pelvisMarkerTrajectory,
+    cycle:playback?.summarizeReferenceCycle(sourceFrames,rows),
+    balanceReserveObjective:{targetMm:balanceReserveTargetMm,weight:balanceReserveWeight},
     ...(reference.smoke?{smokeFrameCount,probeFrameCount}:null)
    };
   }
@@ -1023,8 +1052,13 @@ window.__squatReserveAudit=async(reference=null)=>{
     try{
      visibility();apply(0);
      for(const o of meshes.filter(o=>o.isMesh&&o.userData.group==="CTLower"))world(o,r).decompose(o.position,o.quaternion,o.scale);
-     for(const [name,off] of [["front",[2.5,.10,0]],["side",[0,.10,2.5]],["oblique",[1.8,.15,1.8]]]){
-      orbit.target.set(0,-.10+stand.y,0);camera.position.copy(orbit.target).add(vec(off));orbit.update();
+     const views=playback?.referencePlaybackViews??[
+      {name:"front",offset:[2.5,.10,0]},
+      {name:"side",offset:[0,.10,2.5]},
+      {name:"oblique",offset:[1.8,.15,1.8]}
+     ];
+     for(const {name,offset} of views){
+      orbit.target.set(0,-.10+stand.y,0);camera.position.copy(orbit.target).add(vec(offset));orbit.update();
       pictures.push(reportImage(prefix+"-"+name+".jpg"));
      }
     }finally{rigDeltaModel=original;apply(0)}
@@ -1042,6 +1076,10 @@ window.__squatReserveAudit=async(reference=null)=>{
     retargetStates.findLastIndex(item=>item.accepted),retargetStates.length-1
    ])){
     if(retargetStates[i])capturePose(retargetStates[i].r,"reference-"+String(i+1).padStart(2,"0"));
+   }
+   if(retargetReport?.cycle?.complete)for(const [i,state] of retargetStates.entries()){
+    capturePose(state.r,playback.referencePlaybackPrefix(i));
+    await new Promise(resolve=>setTimeout(resolve,0));
    }
   }finally{scene.remove(overlay);overlay.geometry.dispose();overlay.material.dispose()}
   const prefix=results.findIndex(x=>!x.diagnosticPass),last=prefix<0?results.length-1:prefix-1;

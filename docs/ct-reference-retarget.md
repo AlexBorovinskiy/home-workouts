@@ -31,6 +31,22 @@ unavailable required markers or unconfirmed contact. A valid prefix can
 still be fitted up to a later interruption. An invalid standing frame
 stops the run before the assets are loaded.
 
+For the pinned `m01_s02_e09` source, generate the trial and loader config
+after the source sidecar and CT landmarks have been reviewed.
+
+```sh
+node tools/e09-ct-input.mjs raw.txt sidecar.json trial.json --ct-config settings.json config.json
+node qa/ct-reference-input.mjs config.json
+```
+
+`settings.json` supplies `displacementScale`, `scaleMethod`, `stepDurationS`,
+`markerExportFile` relative to settings, its `markerExportSha256`, and
+`landmarkReview` linking the checked placement. Add `footLandmarkReview`
+after review of the source foot channels and their CT correspondence if
+they will be used for the shank comparison. The sidecar documents axes,
+phases, centres and per-frame support. The converter keeps original 100 Hz
+timestamps and the supplied reconstruction provenance.
+
 The first frame must be labelled standing. The current lower-body adapter
 expects both feet to be marked in contact throughout the input. It holds
 the calibrated CT standing targets, including heel and metatarsal points.
@@ -50,6 +66,20 @@ translation, with optional source-driven pelvis orientation. Upper-body
 joints inherit the resulting root motion and have no reference correspondence yet.
 The report includes selected front, side and oblique renders and retains
 the previous prescribed-angle audit alongside the retargeted result.
+
+For observed-marker and video-reconstructed trials, the runner writes each
+evaluated sample to `reference-checkpoint.ndjson` as fitting proceeds.
+A complete-cycle result requires the original timestamps, ordered
+standing, descent, bottom, ascent and return-to-standing phases, and a
+pass at every frame. The runner saves `reference-playback.html` and
+three render sequences for a complete result. Unzip the full artifact
+before opening the playback page. This mechanical result is the input
+to independent anatomy and visual review.
+
+Keep the config and its cleared inputs under
+`qa/fixtures/measured-squat/` on the integration branch to opt into the
+measured CI step. It uses the existing runner after the synthetic
+regression and writes its own outputs under `qa-results/measured/`.
 
 `REFERENCE_CT_SMOKE=1` runs a synthetic CT round trip for integration
 testing with three mandatory frames of pelvis rotation and knee motion.
@@ -96,6 +126,13 @@ Use the names to mark the corresponding surfaces and enter the anatomical
 placement method. The export includes rest-space points, the source STL
 hashes, hit triangles and front, back and oblique images for review.
 Browser QA also saves unmarked views of those same registered surfaces.
+The four isolated views are named `ct-pelvis-{left,right}-{lateral,medial-oblique}.png`.
+Use `ct-pelvis-isolated-views.json` to identify the mesh, SHA256, camera
+and pickable rectangle for each PNG. Record coordinates on the original
+PNG. In the opt-in viewer with those same meshes loaded, call
+`window.__unifiedSurfaceQA.raycastIsolatedPelvisPixel(view, {x,y}, label)`
+using the full view entry from that manifest. The returned point is a
+candidate for anatomy review.
 
 Run `python qa/compare-e09-pelvis.py m01_s02_e09_positions.txt ct-pelvis-markers.json`
 with NumPy installed. The JSON contains `markerOrder` (LASI, RASI, LPSI, RPSI),
