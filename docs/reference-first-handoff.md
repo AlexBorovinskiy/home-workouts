@@ -21,7 +21,7 @@ preview on `preview/visual-squat`. The owner reviews any merge to `main`.
 | VISUAL-SQUAT-MOTION · native implementation | RESULT · implemented in `41ce753` | Complete procedural descent and return using the same skeleton. Hold both foot transforms fixed, preserve ankle anchors and use L5–S1 for trunk articulation. Report closure, depth and diagnostic surface intersections. |
 | VISUAL-SQUAT-PLAYER · Codex integration | RESULT · implemented in `41ce753` and `8f74f03` | Package the exact rendered poses with play, pause, repeat, seek and three views. Export pose matrices for a live orbit preview on the original registered meshes. |
 | VISUAL-SQUAT-DEV · DEV/COORD | READY · preview published | Open the standalone preview and the loaded-rig orbit playback. If playback works, reproduce the loaded-rig workflow from a fresh checkout and report the shortest sequence of steps. If it fails, repair the first reproducible transfer or playback defect on a separate branch. |
-| VISUAL-SQUAT-ANATOMY · ANATOMY | READY · preview published | Review the whole clip, including start, mid-descent, bottom, ascent and return. Check knee alignment, planted heels, hip and ankle seams, patella, and continuity from sacrum to spine. Identify any gross intersection by time, side and view. |
+| VISUAL-SQUAT-ANATOMY · ANATOMY | CLAIMED in [issue #3](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7286073523) | Review the whole clip, including start, mid-descent, bottom, ascent and return. Check knee alignment, planted heels, hip and ankle seams, patella, and continuity from sacrum to spine. Identify any gross intersection by time, side and view. |
 | VISUAL-SQUAT-QA · QA | READY · preview published | Independently confirm full cycle and endpoint closure, foot/ankle drift, obvious intersections, and playback in Chromium at desktop and mobile widths. Report the play, pause, seek, view and orbit checks and relevant diagnostic counts. |
 
 ### Browser demo and review order
@@ -39,6 +39,18 @@ preview on `preview/visual-squat`. The owner reviews any merge to `main`.
 3. Use `visual-squat.json` to check the relevant frame by time. Review
    visible defects across the full cycle before refining anatomical detail.
    The experimental tasks below remain available as the measured track.
+
+The [checked preview package](https://github.com/AlexBorovinskiy/home-workouts/raw/7351d84345f4901e090f4ca241732e0a52517d1f/visual-squat.zip)
+contains 73 poses across 3 seconds. Both feet keep identical mesh transforms
+throughout the cycle. The maximum descent is 189 mm, with no intersections
+in the tested pairs. Forty-seven frames exceed the diagnostic ankle envelope.
+The revised camera shows the entire skeleton and the revised knee steering
+limits the largest per-frame femur turn to 6.75°. Review this package
+instead of the initial package from `e013cd6`. The [standalone player check](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46475443229/job/142048220654)
+and [strict reference check](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46471803503/job/142035348415)
+ran independently. The archived renderer did not complete the orbit smoke
+test in that run. The upload, manual orbit and full timeline were checked
+separately on a synthetic fixture.
 
 The demo starts from the archived `aligned-shank-3` stance. It calculates
 the existing CT knee hinge and plays the entire procedural cycle without
