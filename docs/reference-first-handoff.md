@@ -35,9 +35,9 @@ separate measured track.
 | --- | --- | --- |
 | Codex lead | Workspace, Git branches, code, local tests and push-triggered browser QA | Own the integration branch, choose inputs and acceptance evidence, run one CI per integrated code change, and review renders. |
 | Native subagents | Started on demand in this runtime and returned findings in the shared thread. They share the workspace. | Bounded work with explicit file ownership, or independent analysis. Codex integrates and verifies their results. |
-| Scheduled ANATOMY | Reads GitHub and has reproduced marker analyses from accessible artifacts. Access to the interactive CT page is unverified. | Select real anatomical landmarks from registered geometry if accessible. Review proposed centre and contact methods. |
-| Scheduled DEV/COORD | Writes separate agent branches and can build isolated tools. | Prepare the measured input converter once the required inputs are available. |
-| Scheduled QA | Read-only independent numeric and artifact review, with render inspection when files are accessible. | Verify the first usable landmark export and subsequent replay evidence. |
+| Scheduled ANATOMY | Has reviewed the registered CT renders and reproduced marker analyses. | Review visible joint motion, support and intersections through the full visual clip. |
+| Scheduled DEV/COORD | Writes separate agent branches and can build isolated tools. | Reproduce visual playback and repair an assigned transfer or player issue. |
+| Scheduled QA | Read-only independent numeric and artifact review, with render inspection when files are accessible. | Independently check the complete clip, planted feet and browser controls. |
 
 Scheduled workers read issue #3 and this file on their existing roughly
 hourly cadence. The owner confirmed the handoff instructions are active.
@@ -138,7 +138,7 @@ send the resulting 3D coordinates and new renders for anatomical review.
   and synthetic execution. When data is inaccessible, record the missing
   artifact or permission with BLOCKED.
 
-## Resume checkpoint
+## REFERENCE-FIRST resume checkpoint
 
 Start from `codex/reference-first` and the pinned trial above. Check issue #3
 for E09-CT-LANDMARKS and E09-CT-INPUT results. Run loader preflight before

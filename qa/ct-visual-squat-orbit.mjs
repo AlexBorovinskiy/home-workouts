@@ -1,6 +1,7 @@
 export function visualSquatMeshKey(mesh) {
   const {group, module, body, side, file} = mesh.userData;
-  return JSON.stringify([group, module, body, side, file]);
+  const representation = mesh.isInstancedMesh ? 'instances' : mesh.isLineSegments ? 'lines' : 'mesh';
+  return JSON.stringify([group, module, body, side, file, representation]);
 }
 
 function keyedMeshes(meshes) {

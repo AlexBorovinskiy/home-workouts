@@ -95,8 +95,10 @@ async function saveVisualSquat(context){
   await fs.writeFile(path.join(visualDir,file),Buffer.from(encoded,'base64'));
  }
  const nativePreview=page.locator('#visual-squat-controls');
+ await page.waitForFunction(()=>typeof window.__unifiedSurfaceQA?.loadVisualSquatTrack==='function');
  await page.evaluate(track=>window.__unifiedSurfaceQA.loadVisualSquatTrack(track),visualSquatTrack);
  try{
+  await page.locator('header [data-view="front"]').evaluate(button=>button.click());
   const initialCamera=await page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera);
   await page.locator('header [data-view="side"]').evaluate(button=>button.click());
   const sideCamera=await page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera);
