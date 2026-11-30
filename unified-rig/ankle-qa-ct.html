@@ -2168,19 +2168,25 @@ if(pelvisLandmarkMode){
 if(new URLSearchParams(location.search).has("visual-squat")){
  const {mountVisualSquatPreview}=await import("../qa/ct-visual-squat-orbit.mjs");
  const nativeControls=["#sequence","#phase","#play","#version","#region","#mode"].map($);
- let previousControls,previousLinks,previousJointVisibility;
+ let previousControls,previousLinks,previousJointVisibility,visualFloor;
  visualSquatPreview=mountVisualSquatPreview({
   host:stage,getRigReference:()=>rigModel?.reference,getMeshes:()=>meshes,
-  onLoad(){
+  onLoad(track){
    previousControls??=nativeControls.map(control=>control.disabled);
    previousLinks??=$("#links").checked;
    previousJointVisibility??=jointRoot.visible;
    for(const control of nativeControls)control.disabled=true;
-   playing=false;$("#links").checked=false;jointRoot.visible=false;fit();
+   playing=false;$("#links").checked=false;jointRoot.visible=false;
+   if(Number.isFinite(track.floorY)){
+    if(!visualFloor){visualFloor=new THREE.GridHelper(1.8,18,0x64748b,0x334155);scene.add(visualFloor);}
+    visualFloor.position.y=track.floorY;visualFloor.visible=true;
+   }else if(visualFloor){visualFloor.visible=false;}
+   fit();
   },
   onClose(){
    nativeControls.forEach((control,i)=>{control.disabled=previousControls[i]});
    $("#links").checked=previousLinks;jointRoot.visible=previousJointVisibility;
+   if(visualFloor)visualFloor.visible=false;
    previousControls=previousLinks=previousJointVisibility=undefined;visibility();apply(frame);
   }
  });

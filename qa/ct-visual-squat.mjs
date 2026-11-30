@@ -19,6 +19,10 @@ function ease(u) {
   return t ** 3 * (10 + t * (-15 + 6 * t));
 }
 
+export function visualSquatSteering(progress) {
+  return ease((progress - .2) / .5);
+}
+
 export function visualSquatSample(t) {
   const progress = t <= 1.5 ? ease((t - .25) / 1.125) : ease((2.75 - t) / 1.125);
   const phase = t <= .25 ? 'standing' : t < 1.375 ? 'descent' : t <= 1.625 ? 'bottom' :
@@ -67,9 +71,9 @@ function chordBasis(THREE, chord, front) {
   return new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y));
 }
 
-export function plantedFemurRotation(THREE, sourceChord, sourceKnee, targetChord, targetKneeDirection) {
-  const source = chordBasis(THREE, sourceChord, sourceKnee);
-  const target = chordBasis(THREE, targetChord, targetKneeDirection);
+export function plantedFemurRotation(THREE, sourceChord, sourceAxis, targetChord, targetAxis) {
+  const source = chordBasis(THREE, sourceChord, sourceAxis);
+  const target = chordBasis(THREE, targetChord, targetAxis);
   if (!source || !target) return null;
   return target.multiply(source.transpose());
 }

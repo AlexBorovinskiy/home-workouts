@@ -80,6 +80,8 @@ async function saveVisualSquat(context){
  const {frames}=visualSquat;
  await fs.writeFile(path.join(visualDir,'visual-squat.json'),JSON.stringify(visualSquat,null,2));
  await fs.writeFile(path.join(visualDir,'visual-squat-track.json'),JSON.stringify(visualSquatTrack));
+ if(!Number.isFinite(visualSquat.maxHipTurnDegPerFrame)||visualSquat.maxHipTurnDegPerFrame>10)
+  throw Error('Abrupt femur turn between visual squat frames: '+visualSquat.maxHipTurnDegPerFrame+' degrees');
  const phases=frames.map(frame=>frame.phase);
  const order=['standing','descent','bottom','ascent','return'];
  const phaseOrder=phases.filter((phase,i)=>i===0||phase!==phases[i-1]);
@@ -95,16 +97,27 @@ async function saveVisualSquat(context){
   await fs.writeFile(path.join(visualDir,file),Buffer.from(encoded,'base64'));
  }
  const nativePreview=page.locator('#visual-squat-controls');
- await page.waitForFunction(()=>typeof window.__unifiedSurfaceQA?.loadVisualSquatTrack==='function');
- await page.evaluate(track=>window.__unifiedSurfaceQA.loadVisualSquatTrack(track),visualSquatTrack);
+ await nativePreview.locator('[data-file]').setInputFiles(path.join(visualDir,'visual-squat-track.json'));
+ await page.waitForFunction(()=>window.__unifiedSurfaceQA?.getVisualSquatPreviewState()?.active);
  try{
   await page.locator('header [data-view="front"]').evaluate(button=>button.click());
   const initialCamera=await page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera);
   await page.locator('header [data-view="side"]').evaluate(button=>button.click());
   const sideCamera=await page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera);
   if(initialCamera.every((value,i)=>value===sideCamera[i]))throw Error('Live CT camera did not change');
+  const canvas=page.locator('#canvas');
+  await canvas.scrollIntoViewIfNeeded();
+  const viewport=await canvas.boundingBox();
+  const x=viewport.x+viewport.width/2,y=viewport.y+viewport.height/2;
+  const beforeDrag=await page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera);
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move(x+70,y+20,{steps:4});
+  await page.mouse.up();
+  await page.waitForFunction(before=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera.some(
+   (value,i)=>Math.abs(value-before[i])>.01),beforeDrag);
   await nativePreview.locator('[data-play]').evaluate(button=>button.click());
-  await page.waitForFunction(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().index>0);
+  await page.waitForFunction(last=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().index===last,frames.length-1);
  }finally{await nativePreview.locator('[data-close]').evaluate(button=>button.click());}
  const htmlName='visual-squat.html';
  await fs.writeFile(path.join(visualDir,htmlName),createVisualSquatPlaybackPage('CT-VISUAL-SQUAT-182',frames));
@@ -140,12 +153,12 @@ async function saveVisualSquat(context){
   await preview.screenshot({path:path.join(visualDir,'visual-squat-mobile.png')});
   await fs.writeFile(path.join(visualDir,'browser-check.json'),JSON.stringify({
    frameCount:frames.length,renderedImages:imageFiles.length,views:referencePlaybackViews.map(({name})=>name),
-   checked:['play','pause','seek','view selection','phone viewport','live CT playback and camera'],browser:'Chromium'
+   checked:['play','pause','seek','view selection','phone viewport','live CT file load, full playback, preset and drag orbit'],browser:'Chromium'
   },null,2));
  }finally{await preview.close();}
- const {kind,durationS,maxDepthMm,maxKneeDeg,closureError,maxFootErrorMm,maxAnkleAnchorErrorMm,
+ const {kind,durationS,maxDepthMm,maxKneeDeg,closureError,maxHipTurnDegPerFrame,maxFootErrorMm,maxAnkleAnchorErrorMm,
   intersectionFrames,crossLegIntersectionFrames,hipOutsideEnvelopeFrames,ankleOutsideEnvelopeFrames}=visualSquat;
- const visualSummary={kind,frameCount:frames.length,durationS,maxDepthMm,maxKneeDeg,closureError,
+ const visualSummary={kind,frameCount:frames.length,durationS,maxDepthMm,maxKneeDeg,closureError,maxHipTurnDegPerFrame,
   maxFootErrorMm,maxAnkleAnchorErrorMm,intersectionFrames,crossLegIntersectionFrames,
   hipOutsideEnvelopeFrames,ankleOutsideEnvelopeFrames};
  log('VISUAL SQUAT',visualSummary);

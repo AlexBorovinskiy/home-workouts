@@ -90,7 +90,7 @@ export function mountVisualSquatPreview({host, getRigReference, getMeshes, onLoa
     time.max = frames.length - 1;
     play.disabled = time.disabled = close.disabled = false;
     show(0);
-    onLoad();
+    onLoad(track);
   }
   file.onchange = async () => {
     if (!file.files[0]) return;
