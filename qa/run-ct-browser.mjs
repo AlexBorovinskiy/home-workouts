@@ -221,7 +221,11 @@ try{
    const probe=rows.slice(smokeFrameCount),passed=probe.filter(row=>row.accepted),firstRejected=probe.find(row=>!row.accepted);
    const maxAngle=passed.at(-1)?.targetPelvisAngleDeg?.toFixed(2)??'unavailable';
    const rejection=firstRejected?` First rejection at ${firstRejected.targetPelvisAngleDeg?.toFixed(2)??'unknown'}°: ${firstRejected.reason}.`:'';
-   const summary=`${passed.length}/${probeFrameCount} angle steps passed; highest accepted ${maxAngle}°.${rejection}`;
+   const retries=probe.filter(row=>row.balanceRecovery);
+   const firstRecovery=retries.find(row=>row.balanceRecovery.accepted);
+   const recovered=retries.filter(row=>row.balanceRecovery.accepted).length;
+   const recovery=firstRecovery?` First recovered target ${firstRecovery.targetPelvisAngleDeg.toFixed(2)}°.`:'';
+   const summary=`${passed.length}/${probeFrameCount} angle steps passed; highest accepted ${maxAngle}°.${rejection} Balance retry recovered ${recovered}/${retries.length} attempted steps.${recovery}`;
    log('SYNTHETIC PELVIS PROBE',summary);
    if(process.env.GITHUB_STEP_SUMMARY)console.log('::notice title=Synthetic pelvis probe::'+summary);
   }

@@ -87,6 +87,12 @@ It then probes 1° to 20° of combined pelvis rotation around a primarily
 sagittal axis, while targeting standing leg directions and fixed foot
 support. The sweep reports the accepted prefix and first failed rig gate.
 Both exercises use synthetic trajectories.
+
+When balance alone rejects a fitted reference frame, the runner tries
+one more fit with an additional penalty for small margins in both support
+contours. It keeps the same source target and per-frame motion bounds.
+Both candidates are checked against the existing gates. The report
+retains the initial and retry margins where recovery was attempted.
 Measured markers and video-estimated landmarks use the same mapping path.
 An estimator must first supply documented spatial calibration, timestamps
 and matching landmark definitions. For each mapped pelvis, hip, knee and ankle

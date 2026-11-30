@@ -496,6 +496,7 @@ window.__squatReserveAudit=async(reference=null)=>{
  // Step limits are explicit engineering continuity constraints, not
  // normative biomechanics. All bounds from the prior joint audit remain.
  const balanceReserveTargetMm=5,balanceReserveWeight=2.5;
+ const balanceRecoveryReserveMm=.5,balanceRecoveryWeight=32;
  const balanceReserveResidual=({marginMm})=>balanceReserveWeight*Math.max(0,balanceReserveTargetMm-marginMm);
  const fixedProxyMargins=(polygon,proxies)=>proxies.map(({id,point})=>({id,marginMm:margin(polygon,vec(point))}));
  function solveMotion(knee,seed,previous,previousBalance,initial,progress,step,direction,contactPenalty=0,track=null){
@@ -519,8 +520,10 @@ window.__squatReserveAudit=async(reference=null)=>{
    const raw=sideNames.flatMap(s=>contexts[s].contact(p.r).flatMap((w,j)=>w.clone().sub(contexts[s].targets[j]).multiplyScalar(1000).toArray()));
    const landmarkDistances=Array.from({length:6},(_,j)=>Math.hypot(...raw.slice(j*3,j*3+3)));
    const max=Math.max(...landmarkDistances);
+   const balanceRecovery=track?.recoverBalance?[...b.proxies,...fixedMargins].map(({marginMm})=>
+    balanceRecoveryWeight*Math.max(0,balanceRecoveryReserveMm-marginMm)):[];
    const errors=[...raw.map(x=>x*2),...landmarkDistances.map(d=>contactPenalty*Math.max(0,d-4.5)),
-    ...b.proxies.map(balanceReserveResidual),...fixedMargins.map(balanceReserveResidual),
+    ...b.proxies.map(balanceReserveResidual),...fixedMargins.map(balanceReserveResidual),...balanceRecovery,
     .045*b.nominal.apFromSupportCenterMm,.10*b.nominal.mlFromSupportCenterMm,
     ...v.map((x,j)=>(x-previous[j])*(j<3?.18:j===13?1.2:.55)),
     ...(track?[
@@ -854,6 +857,28 @@ window.__squatReserveAudit=async(reference=null)=>{
    const recordFrame=async row=>{
     if(playback&&window.__writeCTReferenceCheckpoint)await window.__writeCTReferenceCheckpoint(row);
    };
+   function inspectTrackedFit(fit,pelvisRotation,previous,direction){
+    const v=fit.v.slice(),knee={r:v[14],l:v[15]};
+    // Project soft trunk lean within the original continuity interval.
+    const upperLean=Math.min(fit.bounds[13][1],maxTrunkLean(v));
+    if(upperLean>=fit.bounds[13][0])v[13]=Math.min(v[13],upperLean);
+    const pose=poseVector(v.slice(0,13),knee,v[13],pelvisRotation);
+    const checks=inspect(pose.r,pose.legs);
+    const fixedMargins=fixedProxyMargins(fixedSupportPolygon,checks.balance.proxies);
+    const fixedMarginMm=Math.min(...fixedMargins.map(proxy=>proxy.marginMm));
+    const movingMarginMm=checks.balance.worstMarginMm;
+    const footErrorMm=Math.max(...sideNames.map(s=>checks.legs[s].maxLandmarkErrorMm));
+    const gates={
+     support:footErrorMm<=5,
+     collisions:checks.crossHits.length===0&&sideNames.every(s=>!checks.legs[s].hits.length),
+     hip:sideNames.every(s=>checks.legs[s].hipAllowed),
+     balance:movingMarginMm>=0&&fixedMarginMm>=0,
+     trunk:v[13]<=maxTrunkLean(v)+1e-6,
+     progression:direction*(v[1]-previous[1])<=1
+    };
+    return {fit,v,knee,pose,checks,fixedMargins,fixedMarginMm,movingMarginMm,footErrorMm,gates,
+     accepted:Object.values(gates).every(Boolean)};
+   }
    let previous=fixedParameters,previousBalance=initialChecks.balance;
    for(const [i,target] of targets.entries()){
     const row={t:target.t,phase:target.phase,accepted:false};
@@ -883,30 +908,27 @@ window.__squatReserveAudit=async(reference=null)=>{
      await recordFrame(row);
      break;
     }
-    const v=fit.v.slice(),knee={r:v[14],l:v[15]};
-    // The soft optimizer can end just outside the knee-dependent trunk cap.
-    // Project trunk lean only if it still fits the existing step interval.
-    const upperLean=Math.min(fit.bounds[13][1],maxTrunkLean(v));
-    if(upperLean>=fit.bounds[13][0])v[13]=Math.min(v[13],upperLean);
-    const pose=poseVector(v.slice(0,13),knee,v[13],pelvisRotation);
-    const checks=inspect(pose.r,pose.legs),points=retargetPoints(pose.r);
+    let candidate=inspectTrackedFit(fit,pelvisRotation,previous,direction);
+    if(!candidate.gates.balance&&Object.entries(candidate.gates).every(([name,pass])=>name==="balance"||pass)){
+     const retry=solveMotion(null,candidate.v,previous,previousBalance,fixedParameters,0,step,direction,32,
+      {...track,recoverBalance:true});
+     if(retry){
+      const recovered=inspectTrackedFit(retry,pelvisRotation,previous,direction);
+      row.balanceRecovery={accepted:recovered.accepted,before:{
+       fixedMarginMm:candidate.fixedMarginMm,movingMarginMm:candidate.movingMarginMm
+      },retry:{
+       fixedMarginMm:recovered.fixedMarginMm,movingMarginMm:recovered.movingMarginMm,gates:recovered.gates
+      }};
+      if(recovered.accepted)candidate=recovered;
+     }
+    }
+    const {v,knee,pose,checks,fixedMargins,fixedMarginMm,movingMarginMm,footErrorMm,gates,accepted}=candidate;
+    const points=retargetPoints(pose.r);
     const {rootMm,segments}=motionResidual(target,points);
-    const fixedMargins=fixedProxyMargins(fixedSupportPolygon,checks.balance.proxies);
-    const fixedMarginMm=Math.min(...fixedMargins.map(proxy=>proxy.marginMm));
-    const movingMarginMm=checks.balance.worstMarginMm;
-    const footErrorMm=Math.max(...sideNames.map(s=>checks.legs[s].maxLandmarkErrorMm));
-    const gates={
-     support:footErrorMm<=5,
-     collisions:checks.crossHits.length===0&&sideNames.every(s=>!checks.legs[s].hits.length),
-     hip:sideNames.every(s=>checks.legs[s].hipAllowed),
-     balance:movingMarginMm>=0&&fixedMarginMm>=0,
-     trunk:v[13]<=maxTrunkLean(v)+1e-6,
-     progression:direction*(v[1]-previous[1])<=1
-    };
-    const accepted=Object.values(gates).every(Boolean);
     Object.assign(row,{accepted,gates,footErrorMm,rootMm,segments,points,knee,checks,fixedMarginMm,movingMarginMm,
-     fixedProxyMargins:fixedMargins,activeBounds:fit.activeBounds,
-     solver:{score:fit.score,iterations:fit.iterations,fixedMarginMm:fit.fixedMarginMm,movingMarginMm:fit.worst}});
+     fixedProxyMargins:fixedMargins,activeBounds:candidate.fit.activeBounds,
+     solver:{score:candidate.fit.score,iterations:candidate.fit.iterations,
+      fixedMarginMm:candidate.fit.fixedMarginMm,movingMarginMm:candidate.fit.worst}});
     row.targetPelvisDepthMm=(targets[0].rootTarget[1]-target.rootTarget[1])*1000;
     row.rigPelvisDepthMm=(rows[0].points.pelvis[1]-points.pelvis[1])*1000;
     if(pelvisRotation){
@@ -952,7 +974,8 @@ window.__squatReserveAudit=async(reference=null)=>{
     sourceFrameCount:targets.length,untestedTimestamps:targets.slice(rows.length).map(target=>target.t),rows,
     trackPelvisOrientation,pelvisMarkerTrajectory,
     cycle:playback?.summarizeReferenceCycle(sourceFrames,rows),
-    balanceReserveObjective:{targetMm:balanceReserveTargetMm,weight:balanceReserveWeight},
+    balanceReserveObjective:{targetMm:balanceReserveTargetMm,weight:balanceReserveWeight,
+     recovery:{targetMm:balanceRecoveryReserveMm,weight:balanceRecoveryWeight}},
     ...(reference.smoke?{smokeFrameCount,probeFrameCount}:null)
    };
   }
