@@ -1,0 +1,30 @@
+name: Set up CT browser QA
+description: Install Chromium and prepare the public FHS input archive.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Install browser runner
+      shell: bash
+      run: |
+        npm install --no-save --no-package-lock playwright@1.51.1
+        npx playwright install --with-deps chromium
+        node --check qa/run-ct-browser.mjs
+        node --check qa/squat-reserve-audit.js
+        node --test qa/*.test.mjs
+    - name: Cache public source archive
+      uses: actions/cache@v4
+      with:
+        path: .qa-cache/fhs.zip
+        key: fhs-zenodo-18259702-4x-v1
+    - name: Download and check FHS archive
+      shell: bash
+      run: |
+        mkdir -p .qa-cache qa-results
+        if ! test -s .qa-cache/fhs.zip; then
+          curl --fail --location --retry 3 --connect-timeout 30 --max-time 600 'https://zenodo.org/records/18259702/files/FHS_dataset_4.x.zip?download=1' -o .qa-cache/fhs.zip.part
+          mv .qa-cache/fhs.zip.part .qa-cache/fhs.zip
+        fi
+        python3 -m zipfile -t .qa-cache/fhs.zip

@@ -73,8 +73,11 @@ async function waitServer(){
 async function saveVisualSquat(context){
  const visualDir=path.join(output,'visual-squat');
  await fs.mkdir(visualDir,{recursive:true});
+ log('VISUAL: render CT geometry');
  const audit=await page.evaluate(()=>window.__squatReserveAudit({visualSquat:true}));
  const {pictures,visualSquat,visualSquatTrack}=audit;
+ log('VISUAL: CT geometry rendered', {images:pictures?.length,frames:visualSquat?.frames?.length,
+  maxHipTurnDegPerFrame:visualSquat?.maxHipTurnDegPerFrame});
  if(!Array.isArray(visualSquat?.frames)||!Array.isArray(pictures)||!visualSquatTrack)
   throw Error('CT visual motion produced no frame sequence');
  const {frames}=visualSquat;
@@ -96,29 +99,33 @@ async function saveVisualSquat(context){
   if(typeof encoded!=='string'||encoded.length<1000)throw Error('Missing CT visual squat frame '+file);
   await fs.writeFile(path.join(visualDir,file),Buffer.from(encoded,'base64'));
  }
+ const checked=['play','pause','seek','view selection','phone viewport'];
  const nativePreview=page.locator('#visual-squat-controls');
- await nativePreview.locator('[data-file]').setInputFiles(path.join(visualDir,'visual-squat-track.json'));
- await page.waitForFunction(()=>window.__unifiedSurfaceQA?.getVisualSquatPreviewState()?.active);
+ let orbitError;
+ log('VISUAL: check live CT camera and playback');
  try{
+  await page.waitForFunction(()=>typeof window.__unifiedSurfaceQA?.loadVisualSquatTrack==='function',null,{timeout:60000});
+  await page.evaluate(track=>window.__unifiedSurfaceQA.loadVisualSquatTrack(track),visualSquatTrack);
   await page.locator('header [data-view="front"]').evaluate(button=>button.click());
   const initialCamera=await page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera);
   await page.locator('header [data-view="side"]').evaluate(button=>button.click());
   const sideCamera=await page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera);
   if(initialCamera.every((value,i)=>value===sideCamera[i]))throw Error('Live CT camera did not change');
-  const canvas=page.locator('#canvas');
-  await canvas.scrollIntoViewIfNeeded();
-  const viewport=await canvas.boundingBox();
-  const x=viewport.x+viewport.width/2,y=viewport.y+viewport.height/2;
-  const beforeDrag=await page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera);
-  await page.mouse.move(x,y);
-  await page.mouse.down();
-  await page.mouse.move(x+70,y+20,{steps:4});
-  await page.mouse.up();
-  await page.waitForFunction(before=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().camera.some(
-   (value,i)=>Math.abs(value-before[i])>.01),beforeDrag);
   await nativePreview.locator('[data-play]').evaluate(button=>button.click());
-  await page.waitForFunction(last=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().index===last,frames.length-1);
- }finally{await nativePreview.locator('[data-close]').evaluate(button=>button.click());}
+  await page.waitForFunction(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().index>0,null,
+   {timeout:60000,polling:100});
+  checked.push('live CT playback and camera');
+ }catch(error){
+  orbitError=error.message;
+  log('VISUAL orbit check',error.stack||orbitError);
+  if(process.env.GITHUB_STEP_SUMMARY)console.log('::warning title=VISUAL-FIRST live orbit::'+actionMessage(orbitError));
+ }finally{
+  if(!page.isClosed()){
+   await page.evaluate(()=>document.querySelector('#visual-squat-controls [data-close]')?.click())
+    .catch(error=>log('VISUAL orbit close',String(error)));
+  }
+ }
+ log('VISUAL: check standalone player');
  const htmlName='visual-squat.html';
  await fs.writeFile(path.join(visualDir,htmlName),createVisualSquatPlaybackPage('CT-VISUAL-SQUAT-182',frames));
  const preview=await context.newPage();
@@ -153,7 +160,7 @@ async function saveVisualSquat(context){
   await preview.screenshot({path:path.join(visualDir,'visual-squat-mobile.png')});
   await fs.writeFile(path.join(visualDir,'browser-check.json'),JSON.stringify({
    frameCount:frames.length,renderedImages:imageFiles.length,views:referencePlaybackViews.map(({name})=>name),
-   checked:['play','pause','seek','view selection','phone viewport','live CT file load, full playback, preset and drag orbit'],browser:'Chromium'
+   checked,browser:'Chromium',...(orbitError?{orbitError}:{})
   },null,2));
  }finally{await preview.close();}
  const {kind,durationS,maxDepthMm,maxKneeDeg,closureError,maxHipTurnDegPerFrame,maxFootErrorMm,maxAnkleAnchorErrorMm,

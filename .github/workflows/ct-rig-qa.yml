@@ -7,69 +7,30 @@ on:
     paths:
       - 'qa/**'
       - '.github/workflows/ct-rig-qa.yml'
+      - '.github/actions/setup-ct-browser/action.yml'
   pull_request:
     paths:
       - 'qa/**'
       - 'unified-rig/**'
       - 'opensim-lab/assets/**'
       - '.github/workflows/ct-rig-qa.yml'
+      - '.github/actions/setup-ct-browser/action.yml'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: ct-rig-qa-${{ github.ref }}
+  group: ct-rig-browser-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   chromium:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    outputs:
-      visual-artifact: ${{ steps.visual-artifact.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install browser runner
-        run: |
-          npm install --no-save --no-package-lock playwright@1.51.1
-          npx playwright install --with-deps chromium
-          node --check qa/run-ct-browser.mjs
-          node --check qa/squat-reserve-audit.js
-          node --test qa/*.test.mjs
-      - name: Cache public source archive
-        uses: actions/cache@v4
-        with:
-          path: .qa-cache/fhs.zip
-          key: fhs-zenodo-18259702-4x-v1
-      - name: Download and check FHS archive
-        id: fhs
-        run: |
-          mkdir -p .qa-cache qa-results
-          if ! test -s .qa-cache/fhs.zip; then
-            curl --fail --location --retry 3 --connect-timeout 30 --max-time 600 'https://zenodo.org/records/18259702/files/FHS_dataset_4.x.zip?download=1' -o .qa-cache/fhs.zip.part
-            mv .qa-cache/fhs.zip.part .qa-cache/fhs.zip
-          fi
-          python3 -m zipfile -t .qa-cache/fhs.zip
-      - name: Render Visual-First cycle independently
-        if: github.ref == 'refs/heads/codex/reference-first'
-        env:
-          CT_VISUAL_SQUAT: '1'
-          CT_QA_OUTPUT_DIR: qa-results/demo
-        run: node qa/run-ct-browser.mjs
-      - name: Upload checked browser demonstration
-        id: visual-artifact
-        if: always() && hashFiles('qa-results/demo/visual-squat/browser-check.json') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: visual-squat-browser
-          path: qa-results/demo/visual-squat/
-          if-no-files-found: error
-          retention-days: 14
+      - uses: ./.github/actions/setup-ct-browser
       - name: Run full knee-axis comparison
-        if: ${{ !cancelled() && steps.fhs.outcome == 'success' }}
         env:
           REFERENCE_CT_SMOKE: ${{ github.ref == 'refs/heads/codex/reference-first' && '1' || '0' }}
           CT_PELVIS_PIXEL_PICKS: ${{ github.ref == 'refs/heads/codex/reference-first' && hashFiles('qa/fixtures/e09/pelvis-pixel-picks.json') != '' && 'qa/fixtures/e09/pelvis-pixel-picks.json' || '' }}
@@ -92,9 +53,43 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
+  visual:
+    if: github.ref == 'refs/heads/codex/reference-first'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    outputs:
+      visual-artifact: ${{ steps.visual-artifact.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ct-browser
+      - name: Render Visual-First cycle independently
+        env:
+          CT_VISUAL_SQUAT: '1'
+          CT_QA_OUTPUT_DIR: qa-results/demo
+        run: node qa/run-ct-browser.mjs
+      - name: Upload checked browser demonstration
+        id: visual-artifact
+        if: always() && hashFiles('qa-results/demo/visual-squat/browser-check.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-squat-browser
+          path: qa-results/demo/visual-squat/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload visual diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-squat-diagnostics
+          path: qa-results/demo/
+          if-no-files-found: warn
+          retention-days: 7
+
   publish-visual-preview:
-    needs: chromium
-    if: always() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/codex/reference-first' && needs.chromium.outputs.visual-artifact != ''
+    needs: visual
+    if: always() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/codex/reference-first' && needs.visual.outputs.visual-artifact != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
