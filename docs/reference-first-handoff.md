@@ -42,15 +42,28 @@ preview on `preview/visual-squat`. The owner reviews any merge to `main`.
 
 ### Isolated ankle module assignments
 
+The [isolated browser ZIP](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip)
+contains `ct-ankle.html` and `ct-ankle.json`. Select the side, joint and
+camera in the player, then compare both fits at the same angle. The report
+contains both joint centers and axes in registered CT coordinates, and all
+six surface pairs per pose. This calibration uses the donor registration at
+0°. Its foot pitch relative to the world horizontal is about −26.8° on the
+right and −22.3° on the left. A planted standing position uses a different
+angle. Treat those poses as separate references.
+
+The talocrural support stays −25° to +23° right and −16° to +21° left.
+The subtalar ranges are −15° to +9° right and −15° to +8° left. At 0.25°
+steps the rotation-only control has hits in 92 of 193 right and 62 of 149
+left talocrural poses, and 24 of 97 right and 27 of 93 left subtalar poses.
+The calibrated poses are clear in all six tested pairs at every one of
+these angles. The planted squat is checked separately, including its poses
+outside the calibrated support.
+
 | ID and assignee | State and exact input | Deliverable |
 | --- | --- | --- |
-| ANKLE-GEOMETRY · ANATOMY | READY · source `f7bee8653b98e2fba4c824ed26c605446382dde8`, [isolated calibration run](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46042897954) | Review neutral talar dome, tibial mortise and calcaneal facet on both sides. Mark specific contact regions and distinguish CT-relative zero from a weight-bearing neutral angle. |
-| ANKLE-COMPARISON · DEV/COORD | READY · source `e535b03b558572dea4b823cd7e5c149544cb297f`, [published squat comparison](https://github.com/AlexBorovinskiy/home-workouts/raw/02255510437bdbdbc0ac9f613621c789ac972320/visual-squat.zip) | Reproduce extraction of the 97-frame archive, verify the matrix IDs and identify frames at first hit, peak ankle twist and bottom for both sides. |
-| ANKLE-INDEPENDENT-QA · QA | READY · source `e535b03b558572dea4b823cd7e5c149544cb297f`, [published squat comparison](https://github.com/AlexBorovinskiy/home-workouts/raw/02255510437bdbdbc0ac9f613621c789ac972320/visual-squat.zip) and [isolated source results](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46042897954) | Compare all six unordered pairs of tibia, fibula, talus and calcaneus in the archived range and the squat. Check frame-level changes and pin the exact artifact used. |
-
-The qualified ranges stay −25° to +23° right and −16° to +21° left.
-The acceptance of an isolated open chain is separate from the planted
-squat, especially beyond the qualified values.
+| ANKLE-GEOMETRY · ANATOMY | READY · source `dd819a9dd8df881ccca277df801dd75e664a41b4`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip) | Mark the talar dome, tibial mortise and calcaneal facet on both sides at donor zero and the positive limit, with image, angle, side and uncertainty. Identify what additional loaded-pose evidence would be needed to qualify a new standing zero. |
+| ANKLE-COMPARISON · DEV/COORD | READY · source `dd819a9dd8df881ccca277df801dd75e664a41b4`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip), [pinned previous squat](https://github.com/AlexBorovinskiy/home-workouts/raw/02255510437bdbdbc0ac9f613621c789ac972320/visual-squat.zip) | Reproduce the source run and check joint motion at donor zero and both boundaries. Verify that the open-chain module can be consumed by another caller without a squat pose or standing preset. |
+| ANKLE-INDEPENDENT-QA · QA | READY · source `dd819a9dd8df881ccca277df801dd75e664a41b4`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip) | Independently count the six pair flags at every isolated pose. Check identity at donor zero, fixed bodies in each joint sweep, and browser play, pause and seeking on a mobile-sized viewport. |
 
 ### Joint refinement assignments
 
