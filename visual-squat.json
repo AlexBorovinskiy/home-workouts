@@ -2845,8 +2845,19 @@
       ]
     },
     {
+      "phase": "onset-left",
+      "label": "Первое пересечение слева",
+      "t": 0.3333333333333333,
+      "regions": [
+        {
+          "name": "ankle-l",
+          "label": "Голеностоп слева"
+        }
+      ]
+    },
+    {
       "phase": "onset",
-      "label": "Первое пересечение",
+      "label": "Начало спуска",
       "t": 0.375,
       "regions": [
         {
@@ -3580,6 +3591,5812 @@
                 "vertical": 11.864701515611365
               }
             }
+          ]
+        }
+      }
+    ]
+  },
+  "plantedAnkleCompatibility": {
+    "r": [
+      {
+        "index": 0,
+        "t": 0,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.0188083767065772,
+              "p90Mm": 1.271059581287749,
+              "standingMedianMm": 1.0783884603559504
+            },
+            "FIBULA": {
+              "medianMm": 1.970058788775821,
+              "p90Mm": 3.162863905252468,
+              "standingMedianMm": 1.96323592035634
+            },
+            "CALCANEUS": {
+              "medianMm": 0.6842647864559478,
+              "p90Mm": 1.090984829260157,
+              "standingMedianMm": 1.1543172076862451
+            },
+            "NAVICULAR": {
+              "medianMm": 2.183705924159788,
+              "p90Mm": 2.8415566761744664,
+              "standingMedianMm": 2.493297176485342
+            }
+          }
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.078388460356134,
+              "p90Mm": 1.44355792562939,
+              "standingMedianMm": 1.0783884603559504
+            },
+            "FIBULA": {
+              "medianMm": 1.96323592035634,
+              "p90Mm": 3.062290067726227,
+              "standingMedianMm": 1.96323592035634
+            },
+            "CALCANEUS": {
+              "medianMm": 1.1543172076863573,
+              "p90Mm": 1.501737057382168,
+              "standingMedianMm": 1.1543172076862451
+            },
+            "NAVICULAR": {
+              "medianMm": 2.493297176485262,
+              "p90Mm": 2.8984304612910137,
+              "standingMedianMm": 2.493297176485342
+            }
+          }
+        }
+      },
+      {
+        "index": 1,
+        "t": 0.041666666666666664,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "t": 0.08333333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "t": 0.125,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "t": 0.16666666666666666,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "t": 0.20833333333333334,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      },
+      {
+        "index": 6,
+        "t": 0.25,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      },
+      {
+        "index": 7,
+        "t": 0.2916666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783198494358821,
+          "rotationLowerBoundDeg": 7.658198494358821,
+          "kneeShiftMm": 51.380637521024454,
+          "kneeMotionMm": [
+            24.091605611709685,
+            -11.936432410523556,
+            -43.784541021069835
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -22.997501199579325,
+          "rotationErrorDeg": 0.010071491162715343,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 0.07563625688141624,
+          "kneeMotionMm": [
+            -0.0586574797084502,
+            -0.014416573730025029,
+            -0.04552258594556213
+          ]
+        }
+      },
+      {
+        "index": 8,
+        "t": 0.3333333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.7818865211345285,
+          "rotationLowerBoundDeg": 7.6568865211345285,
+          "kneeShiftMm": 51.37192051443381,
+          "kneeMotionMm": [
+            23.628414201956467,
+            -12.017682808781128,
+            -44.00394936309256
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -22.980843638182026,
+          "rotationErrorDeg": 0.07717505084789282,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 0.579568389883392,
+          "kneeMotionMm": [
+            -0.44951029424853545,
+            -0.11013061137643554,
+            -0.34887141234912766
+          ]
+        }
+      },
+      {
+        "index": 9,
+        "t": 0.375,
+        "isolatedSupport": {
+          "ankleDeg": 18.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.780397293546822,
+          "rotationLowerBoundDeg": 7.655397293546822,
+          "kneeShiftMm": 51.39379966240958,
+          "kneeMotionMm": [
+            24.11207529734824,
+            -11.886860256511312,
+            -43.80220339020711
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.039868254750938,
+              "p90Mm": 1.2950212196433597,
+              "standingMedianMm": 1.0783884603559504
+            },
+            "FIBULA": {
+              "medianMm": 1.9966281378103607,
+              "p90Mm": 3.1170817117240617,
+              "standingMedianMm": 1.96323592035634
+            },
+            "CALCANEUS": {
+              "medianMm": 0.6842647864559478,
+              "p90Mm": 1.090984829260157,
+              "standingMedianMm": 1.1543172076862451
+            },
+            "NAVICULAR": {
+              "medianMm": 2.183705924159788,
+              "p90Mm": 2.8415566761744664,
+              "standingMedianMm": 2.493297176485342
+            }
+          }
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20.25,
+          "subtalarDeg": -22.99577841655709,
+          "rotationErrorDeg": 0.052050856501857985,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 0.1893259208197318,
+          "kneeMotionMm": [
+            0.021409201221019025,
+            0.019736956259064353,
+            -0.1870732555843968
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.1037567769840615,
+              "p90Mm": 1.4692380683767823,
+              "standingMedianMm": 1.0783884603559504
+            },
+            "FIBULA": {
+              "medianMm": 1.9683297911359254,
+              "p90Mm": 3.1246074542881006,
+              "standingMedianMm": 1.96323592035634
+            },
+            "CALCANEUS": {
+              "medianMm": 1.1541795774511376,
+              "p90Mm": 1.5015568024797998,
+              "standingMedianMm": 1.1543172076862451
+            },
+            "NAVICULAR": {
+              "medianMm": 2.492948991494101,
+              "p90Mm": 2.898551383450041,
+              "standingMedianMm": 2.493297176485342
+            }
+          }
+        }
+      },
+      {
+        "index": 10,
+        "t": 0.4166666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 18.75,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.775929571886846,
+          "rotationLowerBoundDeg": 7.650929571886846,
+          "kneeShiftMm": 51.39372159023375,
+          "kneeMotionMm": [
+            23.605225267351717,
+            -11.92424331752484,
+            -44.067225692985296
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20.5,
+          "subtalarDeg": -22.974561517733456,
+          "rotationErrorDeg": 0.1344769615080022,
+          "rotationLowerBoundDeg": 0.009476961508002202,
+          "kneeShiftMm": 0.7574077625074549,
+          "kneeMotionMm": [
+            -0.34100419057123826,
+            -0.05036709249889304,
+            -0.6744225802214898
+          ]
+        }
+      },
+      {
+        "index": 11,
+        "t": 0.4583333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 19.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.7696365123974624,
+          "rotationLowerBoundDeg": 7.6446365123974624,
+          "kneeShiftMm": 51.44517607992661,
+          "kneeMotionMm": [
+            23.618122236667197,
+            -11.86230756066109,
+            -44.137015114807916
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -22.966542334606352,
+          "rotationErrorDeg": 0.22455394122783254,
+          "rotationLowerBoundDeg": 0.09955394122783254,
+          "kneeShiftMm": 1.0316921864087756,
+          "kneeMotionMm": [
+            -0.22876478516802023,
+            0.00853674021955575,
+            -1.005973441314617
+          ]
+        }
+      },
+      {
+        "index": 12,
+        "t": 0.5,
+        "isolatedSupport": {
+          "ankleDeg": 20,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.760585295758861,
+          "rotationLowerBoundDeg": 7.635585295758861,
+          "kneeShiftMm": 51.573535428879936,
+          "kneeMotionMm": [
+            24.04796908216436,
+            -11.767396843343603,
+            -44.08007612503032
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21.75,
+          "subtalarDeg": -22.96457475064052,
+          "rotationErrorDeg": 0.3549632715282937,
+          "rotationLowerBoundDeg": 0.2299632715282937,
+          "kneeShiftMm": 1.2165216159019,
+          "kneeMotionMm": [
+            0.13908561505836248,
+            0.06213104933039393,
+            -1.2069464637462224
+          ]
+        }
+      },
+      {
+        "index": 13,
+        "t": 0.5416666666666666,
+        "isolatedSupport": {
+          "ankleDeg": 20.75,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.747401133334513,
+          "rotationLowerBoundDeg": 7.622401133334513,
+          "kneeShiftMm": 51.540267439080814,
+          "kneeMotionMm": [
+            22.92335276990215,
+            -11.756905050673561,
+            -44.639604042912836
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 22.75,
+          "subtalarDeg": -22.962944393293316,
+          "rotationErrorDeg": 0.5417319044374957,
+          "rotationLowerBoundDeg": 0.41673190443749575,
+          "kneeShiftMm": 1.7078981421035238,
+          "kneeMotionMm": [
+            0.889929172327733,
+            0.146099812239342,
+            -1.4503782185707192
+          ]
+        }
+      },
+      {
+        "index": 14,
+        "t": 0.5833333333333334,
+        "isolatedSupport": {
+          "ankleDeg": 22,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.730048972871151,
+          "rotationLowerBoundDeg": 7.605048972871151,
+          "kneeShiftMm": 51.372252909718824,
+          "kneeMotionMm": [
+            23.529488812359208,
+            -11.507028537242336,
+            -44.19343638474233
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -22.733077085051793,
+          "rotationErrorDeg": 1.024507784014283,
+          "rotationLowerBoundDeg": 0.8995077840142831,
+          "kneeShiftMm": 6.831883881438187,
+          "kneeMotionMm": [
+            -4.025611914570224,
+            -0.7122752810819755,
+            -5.473732730658737
+          ]
+        }
+      },
+      {
+        "index": 15,
+        "t": 0.625,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.714384469416547,
+          "rotationLowerBoundDeg": 7.589384469416547,
+          "kneeShiftMm": 51.261978434373894,
+          "kneeMotionMm": [
+            21.155428828772123,
+            -11.588615544187665,
+            -45.232093184441325
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -22.39137082350347,
+          "rotationErrorDeg": 2.2104622579233495,
+          "rotationLowerBoundDeg": 2.0854622579233495,
+          "kneeShiftMm": 16.374530300622634,
+          "kneeMotionMm": [
+            -11.661873769773152,
+            -1.82324918514426,
+            -11.349083890462547
+          ]
+        }
+      },
+      {
+        "index": 16,
+        "t": 0.6666666666666666,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.897746427128526,
+          "rotationLowerBoundDeg": 7.772746427128526,
+          "kneeShiftMm": 52.607153016534966,
+          "kneeMotionMm": [
+            10.644307263204936,
+            -12.179704215232402,
+            -50.05862639566788
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -21.998173240498208,
+          "rotationErrorDeg": 3.6628752182362128,
+          "rotationLowerBoundDeg": 3.5378752182362128,
+          "kneeShiftMm": 27.44752510486812,
+          "kneeMotionMm": [
+            -20.47731417705026,
+            -2.81019496316115,
+            -18.059596970745663
+          ]
+        }
+      },
+      {
+        "index": 17,
+        "t": 0.7083333333333334,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 8.435667156915015,
+          "rotationLowerBoundDeg": 8.310667156915015,
+          "kneeShiftMm": 56.77318350115472,
+          "kneeMotionMm": [
+            -1.1693372278917398,
+            -12.451093204871476,
+            -55.37867182685818
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -21.558910348036196,
+          "rotationErrorDeg": 5.307725626667219,
+          "rotationLowerBoundDeg": 5.182725626667219,
+          "kneeShiftMm": 39.810353864368466,
+          "kneeMotionMm": [
+            -30.388416391203446,
+            -3.539248066699252,
+            -25.47316523644913
+          ]
+        }
+      },
+      {
+        "index": 18,
+        "t": 0.75,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 9.352563838490042,
+          "rotationLowerBoundDeg": 9.227563838490042,
+          "kneeShiftMm": 63.8505909271903,
+          "kneeMotionMm": [
+            -14.139543763880186,
+            -12.268978758285144,
+            -61.04460192457201
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -21.0790569451559,
+          "rotationErrorDeg": 7.110764435511473,
+          "rotationLowerBoundDeg": 6.985764435511473,
+          "kneeShiftMm": 53.241602252312525,
+          "kneeMotionMm": [
+            -41.27051115909762,
+            -3.8756655319621136,
+            -33.41245779263491
+          ]
+        }
+      },
+      {
+        "index": 19,
+        "t": 0.7916666666666666,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 10.585719523709216,
+          "rotationLowerBoundDeg": 10.460719523709216,
+          "kneeShiftMm": 73.62454484596483,
+          "kneeMotionMm": [
+            -28.028008290416505,
+            -11.547985371600289,
+            -67.09432456553338
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -20.512812665291545,
+          "rotationErrorDeg": 9.040433739320475,
+          "rotationLowerBoundDeg": 8.915433739320475,
+          "kneeShiftMm": 67.56033163000669,
+          "kneeMotionMm": [
+            -52.682014500702174,
+            -3.79145549581994,
+            -42.126341205088124
+          ]
+        }
+      },
+      {
+        "index": 20,
+        "t": 0.8333333333333334,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 12.040951861139416,
+          "rotationLowerBoundDeg": 11.915951861139416,
+          "kneeShiftMm": 85.99858274040204,
+          "kneeMotionMm": [
+            -42.40100778044738,
+            -10.313608805162023,
+            -74.10492727190481
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -19.75207155696664,
+          "rotationErrorDeg": 11.066733756414175,
+          "rotationLowerBoundDeg": 10.941733756414175,
+          "kneeShiftMm": 82.7381728125511,
+          "kneeMotionMm": [
+            -63.71039351115024,
+            -3.483423454579193,
+            -52.6731123064704
+          ]
+        }
+      },
+      {
+        "index": 21,
+        "t": 0.875,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 13.71637393775914,
+          "rotationLowerBoundDeg": 13.59137393775914,
+          "kneeShiftMm": 100.68612011563738,
+          "kneeMotionMm": [
+            -56.70746430791802,
+            -8.634467113514955,
+            -82.74904382149917
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -18.7648791623744,
+          "rotationErrorDeg": 13.191939807101129,
+          "rotationLowerBoundDeg": 13.066939807101129,
+          "kneeShiftMm": 98.83189352979961,
+          "kneeMotionMm": [
+            -73.65022434139205,
+            -3.127307433453519,
+            -65.83014189081577
+          ]
+        }
+      },
+      {
+        "index": 22,
+        "t": 0.9166666666666666,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 15.668425214678082,
+          "rotationLowerBoundDeg": 15.543425214678082,
+          "kneeShiftMm": 117.12318799706988,
+          "kneeMotionMm": [
+            -70.3825656764392,
+            -6.565311323612044,
+            -93.386467449105
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -17.608614617696645,
+          "rotationErrorDeg": 15.451083109812766,
+          "rotationLowerBoundDeg": 15.326083109812766,
+          "kneeShiftMm": 115.97485998276963,
+          "kneeMotionMm": [
+            -82.19082990235968,
+            -2.628550433459109,
+            -81.77974291108502
+          ]
+        }
+      },
+      {
+        "index": 23,
+        "t": 0.9583333333333334,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 17.943867389680534,
+          "rotationLowerBoundDeg": 17.818867389680534,
+          "kneeShiftMm": 134.82614698845686,
+          "kneeMotionMm": [
+            -82.77994206692475,
+            -4.190711530440428,
+            -106.33912281008429
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -16.344634707164833,
+          "rotationErrorDeg": 17.893827263193668,
+          "rotationLowerBoundDeg": 17.768827263193668,
+          "kneeShiftMm": 134.1941077595581,
+          "kneeMotionMm": [
+            -88.93566296150885,
+            -2.107078994226075,
+            -100.46923225093782
+          ]
+        }
+      },
+      {
+        "index": 24,
+        "t": 1,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 20.41775526894624,
+          "rotationLowerBoundDeg": 20.29275526894624,
+          "kneeShiftMm": 152.55380747009244,
+          "kneeMotionMm": [
+            -93.82593553676928,
+            -1.4227613491170077,
+            -120.28023006469313
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15.159722508059549,
+          "rotationErrorDeg": 20.417137151756044,
+          "rotationLowerBoundDeg": 20.292137151756044,
+          "kneeShiftMm": 152.46221296545227,
+          "kneeMotionMm": [
+            -94.56053960785492,
+            -1.1675314839693085,
+            -119.58957982043486
+          ]
+        }
+      },
+      {
+        "index": 25,
+        "t": 1.0416666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -14.163428405075784,
+          "rotationErrorDeg": 22.82213561428791,
+          "rotationLowerBoundDeg": 22.69713561428791,
+          "kneeShiftMm": 169.71370561500845,
+          "kneeMotionMm": [
+            -99.91862259944119,
+            0.3544147757968408,
+            -137.1819416744598
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -14.163428405075784,
+          "rotationErrorDeg": 22.82213561428791,
+          "rotationLowerBoundDeg": 22.69713561428791,
+          "kneeShiftMm": 169.71370561500845,
+          "kneeMotionMm": [
+            -99.91862259944119,
+            0.3544147757968408,
+            -137.1819416744598
+          ]
+        }
+      },
+      {
+        "index": 26,
+        "t": 1.0833333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -13.392303142124947,
+          "rotationErrorDeg": 24.90298465635384,
+          "rotationLowerBoundDeg": 24.77798465635384,
+          "kneeShiftMm": 184.82814521696733,
+          "kneeMotionMm": [
+            -105.60522721527626,
+            2.571395382060193,
+            -151.66531302490807
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -13.392303142124947,
+          "rotationErrorDeg": 24.90298465635384,
+          "rotationLowerBoundDeg": 24.77798465635384,
+          "kneeShiftMm": 184.82814521696733,
+          "kneeMotionMm": [
+            -105.60522721527626,
+            2.571395382060193,
+            -151.66531302490807
+          ]
+        }
+      },
+      {
+        "index": 27,
+        "t": 1.125,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -12.807007121603363,
+          "rotationErrorDeg": 26.55363192833491,
+          "rotationLowerBoundDeg": 26.42863192833491,
+          "kneeShiftMm": 197.09549355666402,
+          "kneeMotionMm": [
+            -111.77314513074036,
+            5.246633792388766,
+            -162.25248978606155
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -12.807007121603363,
+          "rotationErrorDeg": 26.55363192833491,
+          "rotationLowerBoundDeg": 26.42863192833491,
+          "kneeShiftMm": 197.09549355666402,
+          "kneeMotionMm": [
+            -111.77314513074036,
+            5.246633792388766,
+            -162.25248978606155
+          ]
+        }
+      },
+      {
+        "index": 28,
+        "t": 1.1666666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -12.322072631140738,
+          "rotationErrorDeg": 27.81873345761524,
+          "rotationLowerBoundDeg": 27.69373345761524,
+          "kneeShiftMm": 206.67870082909323,
+          "kneeMotionMm": [
+            -117.70986649637352,
+            7.955576700283851,
+            -169.69732321157468
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -12.322072631140738,
+          "rotationErrorDeg": 27.81873345761524,
+          "rotationLowerBoundDeg": 27.69373345761524,
+          "kneeShiftMm": 206.67870082909323,
+          "kneeMotionMm": [
+            -117.70986649637352,
+            7.955576700283851,
+            -169.69732321157468
+          ]
+        }
+      },
+      {
+        "index": 29,
+        "t": 1.2083333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -11.870705729402452,
+          "rotationErrorDeg": 28.826602781329253,
+          "rotationLowerBoundDeg": 28.701602781329253,
+          "kneeShiftMm": 214.2778494314159,
+          "kneeMotionMm": [
+            -122.20259706428106,
+            10.18937924476171,
+            -175.7205126850702
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -11.870705729402452,
+          "rotationErrorDeg": 28.826602781329253,
+          "rotationLowerBoundDeg": 28.701602781329253,
+          "kneeShiftMm": 214.2778494314159,
+          "kneeMotionMm": [
+            -122.20259706428106,
+            10.18937924476171,
+            -175.7205126850702
+          ]
+        }
+      },
+      {
+        "index": 30,
+        "t": 1.25,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -11.459159900485723,
+          "rotationErrorDeg": 29.597627405277603,
+          "rotationLowerBoundDeg": 29.472627405277603,
+          "kneeShiftMm": 220.0322181722369,
+          "kneeMotionMm": [
+            -125.0322954364756,
+            11.756959332389073,
+            -180.67339604639443
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -11.459159900485723,
+          "rotationErrorDeg": 29.597627405277603,
+          "rotationLowerBoundDeg": 29.472627405277603,
+          "kneeShiftMm": 220.0322181722369,
+          "kneeMotionMm": [
+            -125.0322954364756,
+            11.756959332389073,
+            -180.67339604639443
+          ]
+        }
+      },
+      {
+        "index": 31,
+        "t": 1.2916666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -11.101800179058724,
+          "rotationErrorDeg": 30.1280648852057,
+          "rotationLowerBoundDeg": 30.0030648852057,
+          "kneeShiftMm": 223.93292046125543,
+          "kneeMotionMm": [
+            -126.26022694354869,
+            12.616656984905383,
+            -184.513218835388
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -11.101800179058724,
+          "rotationErrorDeg": 30.1280648852057,
+          "rotationLowerBoundDeg": 30.0030648852057,
+          "kneeShiftMm": 223.93292046125543,
+          "kneeMotionMm": [
+            -126.26022694354869,
+            12.616656984905383,
+            -184.513218835388
+          ]
+        }
+      },
+      {
+        "index": 32,
+        "t": 1.3333333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.805266597418804,
+          "rotationErrorDeg": 30.42662703325597,
+          "rotationLowerBoundDeg": 30.30162703325597,
+          "kneeShiftMm": 226.05245737211604,
+          "kneeMotionMm": [
+            -126.01194857813918,
+            12.777402522020086,
+            -187.23632202193843
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.1530189378754887,
+              "p90Mm": 1.552943583565015,
+              "standingMedianMm": 1.0783884603559504
+            },
+            "FIBULA": {
+              "medianMm": 2.5008496275971948,
+              "p90Mm": 3.585037344868531,
+              "standingMedianMm": 1.96323592035634
+            },
+            "CALCANEUS": {
+              "medianMm": 0.5989294724816892,
+              "p90Mm": 1.0472259276959097,
+              "standingMedianMm": 1.1543172076862451
+            },
+            "NAVICULAR": {
+              "medianMm": 2.425445504678831,
+              "p90Mm": 3.126702811513591,
+              "standingMedianMm": 2.493297176485342
+            }
+          }
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.805266597418804,
+          "rotationErrorDeg": 30.42662703325597,
+          "rotationLowerBoundDeg": 30.30162703325597,
+          "kneeShiftMm": 226.05245737211604,
+          "kneeMotionMm": [
+            -126.01194857813918,
+            12.777402522020086,
+            -187.23632202193843
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.1530189378754887,
+              "p90Mm": 1.552943583565015,
+              "standingMedianMm": 1.0783884603559504
+            },
+            "FIBULA": {
+              "medianMm": 2.5008496275971948,
+              "p90Mm": 3.585037344868531,
+              "standingMedianMm": 1.96323592035634
+            },
+            "CALCANEUS": {
+              "medianMm": 0.5989294724816892,
+              "p90Mm": 1.0472259276959097,
+              "standingMedianMm": 1.1543172076862451
+            },
+            "NAVICULAR": {
+              "medianMm": 2.425445504678831,
+              "p90Mm": 3.126702811513591,
+              "standingMedianMm": 2.493297176485342
+            }
+          }
+        }
+      },
+      {
+        "index": 33,
+        "t": 1.375,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.5716318538873,
+          "rotationErrorDeg": 30.518777261448275,
+          "rotationLowerBoundDeg": 30.393777261448275,
+          "kneeShiftMm": 226.58538530338987,
+          "kneeMotionMm": [
+            -124.51700528462783,
+            12.30202568686961,
+            -188.90503538030217
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.5716318538873,
+          "rotationErrorDeg": 30.518777261448275,
+          "rotationLowerBoundDeg": 30.393777261448275,
+          "kneeShiftMm": 226.58538530338987,
+          "kneeMotionMm": [
+            -124.51700528462783,
+            12.30202568686961,
+            -188.90503538030217
+          ]
+        }
+      },
+      {
+        "index": 34,
+        "t": 1.4166666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.39938095603429,
+          "rotationErrorDeg": 30.446235073992284,
+          "rotationLowerBoundDeg": 30.321235073992284,
+          "kneeShiftMm": 225.84203963363316,
+          "kneeMotionMm": [
+            -122.08851834845926,
+            11.32185243047762,
+            -189.6597907066755
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.39938095603429,
+          "rotationErrorDeg": 30.446235073992284,
+          "rotationLowerBoundDeg": 30.321235073992284,
+          "kneeShiftMm": 225.84203963363316,
+          "kneeMotionMm": [
+            -122.08851834845926,
+            11.32185243047762,
+            -189.6597907066755
+          ]
+        }
+      },
+      {
+        "index": 35,
+        "t": 1.4583333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.28321170481419,
+          "rotationErrorDeg": 30.262167732590093,
+          "rotationLowerBoundDeg": 30.137167732590093,
+          "kneeShiftMm": 224.21872929004402,
+          "kneeMotionMm": [
+            -119.10032325466807,
+            10.031720321061366,
+            -189.70639460090854
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.28321170481419,
+          "rotationErrorDeg": 30.262167732590093,
+          "rotationLowerBoundDeg": 30.137167732590093,
+          "kneeShiftMm": 224.21872929004402,
+          "kneeMotionMm": [
+            -119.10032325466807,
+            10.031720321061366,
+            -189.70639460090854
+          ]
+        }
+      },
+      {
+        "index": 36,
+        "t": 1.5,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.213916895806559,
+          "rotationErrorDeg": 30.02339471027027,
+          "rotationLowerBoundDeg": 29.89839471027027,
+          "kneeShiftMm": 222.15113039673324,
+          "kneeMotionMm": [
+            -115.95559487803084,
+            8.647342119246948,
+            -189.28985241502266
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.213916895806559,
+          "rotationErrorDeg": 30.02339471027027,
+          "rotationLowerBoundDeg": 29.89839471027027,
+          "kneeShiftMm": 222.15113039673324,
+          "kneeMotionMm": [
+            -115.95559487803084,
+            8.647342119246948,
+            -189.28985241502266
+          ]
+        }
+      },
+      {
+        "index": 37,
+        "t": 1.5416666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.179323990511236,
+          "rotationErrorDeg": 29.78158550589613,
+          "rotationLowerBoundDeg": 29.65658550589613,
+          "kneeShiftMm": 220.05286130352772,
+          "kneeMotionMm": [
+            -113.03684946889126,
+            7.363127013113536,
+            -188.6576709031615
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.179323990511236,
+          "rotationErrorDeg": 29.78158550589613,
+          "rotationLowerBoundDeg": 29.65658550589613,
+          "kneeShiftMm": 220.05286130352772,
+          "kneeMotionMm": [
+            -113.03684946889126,
+            7.363127013113536,
+            -188.6576709031615
+          ]
+        }
+      },
+      {
+        "index": 38,
+        "t": 1.5833333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.16646564479572,
+          "rotationErrorDeg": 29.575746302991767,
+          "rotationLowerBoundDeg": 29.450746302991767,
+          "kneeShiftMm": 218.25308974157358,
+          "kneeMotionMm": [
+            -110.64704556847407,
+            6.320391165698435,
+            -188.0204646952665
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.16646564479572,
+          "rotationErrorDeg": 29.575746302991767,
+          "rotationLowerBoundDeg": 29.450746302991767,
+          "kneeShiftMm": 218.25308974157358,
+          "kneeMotionMm": [
+            -110.64704556847407,
+            6.320391165698435,
+            -188.0204646952665
+          ]
+        }
+      },
+      {
+        "index": 39,
+        "t": 1.625,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.164219335576604,
+          "rotationErrorDeg": 29.42783719992685,
+          "rotationLowerBoundDeg": 29.30283719992685,
+          "kneeShiftMm": 216.94957940611278,
+          "kneeMotionMm": [
+            -108.95852688678495,
+            5.5906503047610805,
+            -187.52040969537387
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.164219335576604,
+          "rotationErrorDeg": 29.42783719992685,
+          "rotationLowerBoundDeg": 29.30283719992685,
+          "kneeShiftMm": 216.94957940611278,
+          "kneeMotionMm": [
+            -108.95852688678495,
+            5.5906503047610805,
+            -187.52040969537387
+          ]
+        }
+      },
+      {
+        "index": 40,
+        "t": 1.6666666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.165193849350826,
+          "rotationErrorDeg": 29.342152461687203,
+          "rotationLowerBoundDeg": 29.217152461687203,
+          "kneeShiftMm": 216.19000364700187,
+          "kneeMotionMm": [
+            -107.98697198102826,
+            5.173830266086976,
+            -187.21688769883187
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.165193849350826,
+          "rotationErrorDeg": 29.342152461687203,
+          "rotationLowerBoundDeg": 29.217152461687203,
+          "kneeShiftMm": 216.19000364700187,
+          "kneeMotionMm": [
+            -107.98697198102826,
+            5.173830266086976,
+            -187.21688769883187
+          ]
+        }
+      },
+      {
+        "index": 41,
+        "t": 1.7083333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166017898824803,
+          "rotationErrorDeg": 29.307771562990983,
+          "rotationLowerBoundDeg": 29.182771562990983,
+          "kneeShiftMm": 215.88425072015198,
+          "kneeMotionMm": [
+            -107.59808024691644,
+            5.007657564227053,
+            -187.09245362092778
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166017898824803,
+          "rotationErrorDeg": 29.307771562990983,
+          "rotationLowerBoundDeg": 29.182771562990983,
+          "kneeShiftMm": 215.88425072015198,
+          "kneeMotionMm": [
+            -107.59808024691644,
+            5.007657564227053,
+            -187.09245362092778
+          ]
+        }
+      },
+      {
+        "index": 42,
+        "t": 1.75,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        }
+      },
+      {
+        "index": 43,
+        "t": 1.7916666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        }
+      },
+      {
+        "index": 44,
+        "t": 1.8333333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        }
+      },
+      {
+        "index": 45,
+        "t": 1.875,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        }
+      },
+      {
+        "index": 46,
+        "t": 1.9166666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        }
+      },
+      {
+        "index": 47,
+        "t": 1.9583333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        }
+      },
+      {
+        "index": 48,
+        "t": 2,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.153018937875761,
+              "p90Mm": 1.5529435835652978,
+              "standingMedianMm": 1.0783884603559504
+            },
+            "FIBULA": {
+              "medianMm": 2.500849627597355,
+              "p90Mm": 3.5850373448685966,
+              "standingMedianMm": 1.96323592035634
+            },
+            "CALCANEUS": {
+              "medianMm": 0.7176434366932357,
+              "p90Mm": 1.1637531433017851,
+              "standingMedianMm": 1.1543172076862451
+            },
+            "NAVICULAR": {
+              "medianMm": 2.433004461081319,
+              "p90Mm": 3.1738249401236795,
+              "standingMedianMm": 2.493297176485342
+            }
+          }
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.153018937875761,
+              "p90Mm": 1.5529435835652978,
+              "standingMedianMm": 1.0783884603559504
+            },
+            "FIBULA": {
+              "medianMm": 2.500849627597355,
+              "p90Mm": 3.5850373448685966,
+              "standingMedianMm": 1.96323592035634
+            },
+            "CALCANEUS": {
+              "medianMm": 0.7176434366932357,
+              "p90Mm": 1.1637531433017851,
+              "standingMedianMm": 1.1543172076862451
+            },
+            "NAVICULAR": {
+              "medianMm": 2.433004461081319,
+              "p90Mm": 3.1738249401236795,
+              "standingMedianMm": 2.493297176485342
+            }
+          }
+        }
+      },
+      {
+        "index": 49,
+        "t": 2.0416666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        }
+      },
+      {
+        "index": 50,
+        "t": 2.0833333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        }
+      },
+      {
+        "index": 51,
+        "t": 2.125,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        }
+      },
+      {
+        "index": 52,
+        "t": 2.1666666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        }
+      },
+      {
+        "index": 53,
+        "t": 2.2083333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        }
+      },
+      {
+        "index": 54,
+        "t": 2.25,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166163602726364,
+          "rotationErrorDeg": 29.30256486198509,
+          "rotationLowerBoundDeg": 29.17756486198509,
+          "kneeShiftMm": 215.83789706325217,
+          "kneeMotionMm": [
+            -107.53922433205851,
+            4.982542872079332,
+            -187.0734810315832
+          ]
+        }
+      },
+      {
+        "index": 55,
+        "t": 2.2916666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166017898824803,
+          "rotationErrorDeg": 29.307771562990983,
+          "rotationLowerBoundDeg": 29.182771562990983,
+          "kneeShiftMm": 215.88425072015198,
+          "kneeMotionMm": [
+            -107.59808024691644,
+            5.007657564227053,
+            -187.09245362092778
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.166017898824803,
+          "rotationErrorDeg": 29.307771562990983,
+          "rotationLowerBoundDeg": 29.182771562990983,
+          "kneeShiftMm": 215.88425072015198,
+          "kneeMotionMm": [
+            -107.59808024691644,
+            5.007657564227053,
+            -187.09245362092778
+          ]
+        }
+      },
+      {
+        "index": 56,
+        "t": 2.3333333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.165193849350826,
+          "rotationErrorDeg": 29.342152461687203,
+          "rotationLowerBoundDeg": 29.217152461687203,
+          "kneeShiftMm": 216.19000364700187,
+          "kneeMotionMm": [
+            -107.98697198102826,
+            5.173830266086976,
+            -187.21688769883187
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.165193849350826,
+          "rotationErrorDeg": 29.342152461687203,
+          "rotationLowerBoundDeg": 29.217152461687203,
+          "kneeShiftMm": 216.19000364700187,
+          "kneeMotionMm": [
+            -107.98697198102826,
+            5.173830266086976,
+            -187.21688769883187
+          ]
+        }
+      },
+      {
+        "index": 57,
+        "t": 2.375,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.164219335576604,
+          "rotationErrorDeg": 29.42783719992685,
+          "rotationLowerBoundDeg": 29.30283719992685,
+          "kneeShiftMm": 216.94957940611278,
+          "kneeMotionMm": [
+            -108.95852688678495,
+            5.5906503047610805,
+            -187.52040969537387
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.164219335576604,
+          "rotationErrorDeg": 29.42783719992685,
+          "rotationLowerBoundDeg": 29.30283719992685,
+          "kneeShiftMm": 216.94957940611278,
+          "kneeMotionMm": [
+            -108.95852688678495,
+            5.5906503047610805,
+            -187.52040969537387
+          ]
+        }
+      },
+      {
+        "index": 58,
+        "t": 2.4166666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.16646564479572,
+          "rotationErrorDeg": 29.575746302991767,
+          "rotationLowerBoundDeg": 29.450746302991767,
+          "kneeShiftMm": 218.25308974157358,
+          "kneeMotionMm": [
+            -110.64704556847407,
+            6.320391165698435,
+            -188.0204646952665
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.16646564479572,
+          "rotationErrorDeg": 29.575746302991767,
+          "rotationLowerBoundDeg": 29.450746302991767,
+          "kneeShiftMm": 218.25308974157358,
+          "kneeMotionMm": [
+            -110.64704556847407,
+            6.320391165698435,
+            -188.0204646952665
+          ]
+        }
+      },
+      {
+        "index": 59,
+        "t": 2.4583333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.179323990511236,
+          "rotationErrorDeg": 29.78158550589613,
+          "rotationLowerBoundDeg": 29.65658550589613,
+          "kneeShiftMm": 220.05286130352772,
+          "kneeMotionMm": [
+            -113.03684946889126,
+            7.363127013113536,
+            -188.6576709031615
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.179323990511236,
+          "rotationErrorDeg": 29.78158550589613,
+          "rotationLowerBoundDeg": 29.65658550589613,
+          "kneeShiftMm": 220.05286130352772,
+          "kneeMotionMm": [
+            -113.03684946889126,
+            7.363127013113536,
+            -188.6576709031615
+          ]
+        }
+      },
+      {
+        "index": 60,
+        "t": 2.5,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.213916895806559,
+          "rotationErrorDeg": 30.02339471027027,
+          "rotationLowerBoundDeg": 29.89839471027027,
+          "kneeShiftMm": 222.15113039673324,
+          "kneeMotionMm": [
+            -115.95559487803084,
+            8.647342119246948,
+            -189.28985241502266
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.213916895806559,
+          "rotationErrorDeg": 30.02339471027027,
+          "rotationLowerBoundDeg": 29.89839471027027,
+          "kneeShiftMm": 222.15113039673324,
+          "kneeMotionMm": [
+            -115.95559487803084,
+            8.647342119246948,
+            -189.28985241502266
+          ]
+        }
+      },
+      {
+        "index": 61,
+        "t": 2.5416666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.28321170481419,
+          "rotationErrorDeg": 30.262167732590093,
+          "rotationLowerBoundDeg": 30.137167732590093,
+          "kneeShiftMm": 224.21872929004402,
+          "kneeMotionMm": [
+            -119.10032325466807,
+            10.031720321061366,
+            -189.70639460090854
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.28321170481419,
+          "rotationErrorDeg": 30.262167732590093,
+          "rotationLowerBoundDeg": 30.137167732590093,
+          "kneeShiftMm": 224.21872929004402,
+          "kneeMotionMm": [
+            -119.10032325466807,
+            10.031720321061366,
+            -189.70639460090854
+          ]
+        }
+      },
+      {
+        "index": 62,
+        "t": 2.5833333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.39938095603429,
+          "rotationErrorDeg": 30.446235073992284,
+          "rotationLowerBoundDeg": 30.321235073992284,
+          "kneeShiftMm": 225.84203963363316,
+          "kneeMotionMm": [
+            -122.08851834845926,
+            11.32185243047762,
+            -189.6597907066755
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.39938095603429,
+          "rotationErrorDeg": 30.446235073992284,
+          "rotationLowerBoundDeg": 30.321235073992284,
+          "kneeShiftMm": 225.84203963363316,
+          "kneeMotionMm": [
+            -122.08851834845926,
+            11.32185243047762,
+            -189.6597907066755
+          ]
+        }
+      },
+      {
+        "index": 63,
+        "t": 2.625,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.5716318538873,
+          "rotationErrorDeg": 30.518777261448275,
+          "rotationLowerBoundDeg": 30.393777261448275,
+          "kneeShiftMm": 226.58538530338987,
+          "kneeMotionMm": [
+            -124.51700528462783,
+            12.30202568686961,
+            -188.90503538030217
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.5716318538873,
+          "rotationErrorDeg": 30.518777261448275,
+          "rotationLowerBoundDeg": 30.393777261448275,
+          "kneeShiftMm": 226.58538530338987,
+          "kneeMotionMm": [
+            -124.51700528462783,
+            12.30202568686961,
+            -188.90503538030217
+          ]
+        }
+      },
+      {
+        "index": 64,
+        "t": 2.6666666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.805266597418804,
+          "rotationErrorDeg": 30.42662703325597,
+          "rotationLowerBoundDeg": 30.30162703325597,
+          "kneeShiftMm": 226.05245737211604,
+          "kneeMotionMm": [
+            -126.01194857813918,
+            12.777402522020086,
+            -187.23632202193843
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -10.805266597418804,
+          "rotationErrorDeg": 30.42662703325597,
+          "rotationLowerBoundDeg": 30.30162703325597,
+          "kneeShiftMm": 226.05245737211604,
+          "kneeMotionMm": [
+            -126.01194857813918,
+            12.777402522020086,
+            -187.23632202193843
+          ]
+        }
+      },
+      {
+        "index": 65,
+        "t": 2.7083333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -11.101800179058724,
+          "rotationErrorDeg": 30.1280648852057,
+          "rotationLowerBoundDeg": 30.0030648852057,
+          "kneeShiftMm": 223.93292046125543,
+          "kneeMotionMm": [
+            -126.26022694354869,
+            12.616656984905383,
+            -184.513218835388
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -11.101800179058724,
+          "rotationErrorDeg": 30.1280648852057,
+          "rotationLowerBoundDeg": 30.0030648852057,
+          "kneeShiftMm": 223.93292046125543,
+          "kneeMotionMm": [
+            -126.26022694354869,
+            12.616656984905383,
+            -184.513218835388
+          ]
+        }
+      },
+      {
+        "index": 66,
+        "t": 2.75,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -11.459159900485723,
+          "rotationErrorDeg": 29.597627405277603,
+          "rotationLowerBoundDeg": 29.472627405277603,
+          "kneeShiftMm": 220.0322181722369,
+          "kneeMotionMm": [
+            -125.0322954364756,
+            11.756959332389073,
+            -180.67339604639443
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -11.459159900485723,
+          "rotationErrorDeg": 29.597627405277603,
+          "rotationLowerBoundDeg": 29.472627405277603,
+          "kneeShiftMm": 220.0322181722369,
+          "kneeMotionMm": [
+            -125.0322954364756,
+            11.756959332389073,
+            -180.67339604639443
+          ]
+        }
+      },
+      {
+        "index": 67,
+        "t": 2.7916666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -11.870705729402452,
+          "rotationErrorDeg": 28.826602781329253,
+          "rotationLowerBoundDeg": 28.701602781329253,
+          "kneeShiftMm": 214.2778494314159,
+          "kneeMotionMm": [
+            -122.20259706428106,
+            10.18937924476171,
+            -175.7205126850702
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -11.870705729402452,
+          "rotationErrorDeg": 28.826602781329253,
+          "rotationLowerBoundDeg": 28.701602781329253,
+          "kneeShiftMm": 214.2778494314159,
+          "kneeMotionMm": [
+            -122.20259706428106,
+            10.18937924476171,
+            -175.7205126850702
+          ]
+        }
+      },
+      {
+        "index": 68,
+        "t": 2.8333333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -12.322072631140738,
+          "rotationErrorDeg": 27.81873345761524,
+          "rotationLowerBoundDeg": 27.69373345761524,
+          "kneeShiftMm": 206.67870082909323,
+          "kneeMotionMm": [
+            -117.70986649637352,
+            7.955576700283851,
+            -169.69732321157468
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -12.322072631140738,
+          "rotationErrorDeg": 27.81873345761524,
+          "rotationLowerBoundDeg": 27.69373345761524,
+          "kneeShiftMm": 206.67870082909323,
+          "kneeMotionMm": [
+            -117.70986649637352,
+            7.955576700283851,
+            -169.69732321157468
+          ]
+        }
+      },
+      {
+        "index": 69,
+        "t": 2.875,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -12.807007121603363,
+          "rotationErrorDeg": 26.55363192833491,
+          "rotationLowerBoundDeg": 26.42863192833491,
+          "kneeShiftMm": 197.09549355666402,
+          "kneeMotionMm": [
+            -111.77314513074036,
+            5.246633792388766,
+            -162.25248978606155
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -12.807007121603363,
+          "rotationErrorDeg": 26.55363192833491,
+          "rotationLowerBoundDeg": 26.42863192833491,
+          "kneeShiftMm": 197.09549355666402,
+          "kneeMotionMm": [
+            -111.77314513074036,
+            5.246633792388766,
+            -162.25248978606155
+          ]
+        }
+      },
+      {
+        "index": 70,
+        "t": 2.9166666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -13.392303142124947,
+          "rotationErrorDeg": 24.90298465635384,
+          "rotationLowerBoundDeg": 24.77798465635384,
+          "kneeShiftMm": 184.82814521696733,
+          "kneeMotionMm": [
+            -105.60522721527626,
+            2.571395382060193,
+            -151.66531302490807
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -13.392303142124947,
+          "rotationErrorDeg": 24.90298465635384,
+          "rotationLowerBoundDeg": 24.77798465635384,
+          "kneeShiftMm": 184.82814521696733,
+          "kneeMotionMm": [
+            -105.60522721527626,
+            2.571395382060193,
+            -151.66531302490807
+          ]
+        }
+      },
+      {
+        "index": 71,
+        "t": 2.9583333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -14.163428405075784,
+          "rotationErrorDeg": 22.82213561428791,
+          "rotationLowerBoundDeg": 22.69713561428791,
+          "kneeShiftMm": 169.71370561500845,
+          "kneeMotionMm": [
+            -99.91862259944119,
+            0.3544147757968408,
+            -137.1819416744598
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -14.163428405075784,
+          "rotationErrorDeg": 22.82213561428791,
+          "rotationLowerBoundDeg": 22.69713561428791,
+          "kneeShiftMm": 169.71370561500845,
+          "kneeMotionMm": [
+            -99.91862259944119,
+            0.3544147757968408,
+            -137.1819416744598
+          ]
+        }
+      },
+      {
+        "index": 72,
+        "t": 3,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 20.41775526894624,
+          "rotationLowerBoundDeg": 20.29275526894624,
+          "kneeShiftMm": 152.55380747009244,
+          "kneeMotionMm": [
+            -93.82593553676928,
+            -1.4227613491170077,
+            -120.28023006469313
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15.159722508059549,
+          "rotationErrorDeg": 20.417137151756044,
+          "rotationLowerBoundDeg": 20.292137151756044,
+          "kneeShiftMm": 152.46221296545227,
+          "kneeMotionMm": [
+            -94.56053960785492,
+            -1.1675314839693085,
+            -119.58957982043486
+          ]
+        }
+      },
+      {
+        "index": 73,
+        "t": 3.0416666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 17.943867389680534,
+          "rotationLowerBoundDeg": 17.818867389680534,
+          "kneeShiftMm": 134.82614698845686,
+          "kneeMotionMm": [
+            -82.77994206692475,
+            -4.190711530440428,
+            -106.33912281008429
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -16.344634707164833,
+          "rotationErrorDeg": 17.893827263193668,
+          "rotationLowerBoundDeg": 17.768827263193668,
+          "kneeShiftMm": 134.1941077595581,
+          "kneeMotionMm": [
+            -88.93566296150885,
+            -2.107078994226075,
+            -100.46923225093782
+          ]
+        }
+      },
+      {
+        "index": 74,
+        "t": 3.0833333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 15.668425214678082,
+          "rotationLowerBoundDeg": 15.543425214678082,
+          "kneeShiftMm": 117.12318799706988,
+          "kneeMotionMm": [
+            -70.3825656764392,
+            -6.565311323612044,
+            -93.386467449105
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -17.608614617696645,
+          "rotationErrorDeg": 15.451083109812766,
+          "rotationLowerBoundDeg": 15.326083109812766,
+          "kneeShiftMm": 115.97485998276963,
+          "kneeMotionMm": [
+            -82.19082990235968,
+            -2.628550433459109,
+            -81.77974291108502
+          ]
+        }
+      },
+      {
+        "index": 75,
+        "t": 3.125,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 13.71637393775914,
+          "rotationLowerBoundDeg": 13.59137393775914,
+          "kneeShiftMm": 100.68612011563738,
+          "kneeMotionMm": [
+            -56.70746430791802,
+            -8.634467113514955,
+            -82.74904382149917
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -18.7648791623744,
+          "rotationErrorDeg": 13.191939807101129,
+          "rotationLowerBoundDeg": 13.066939807101129,
+          "kneeShiftMm": 98.83189352979961,
+          "kneeMotionMm": [
+            -73.65022434139205,
+            -3.127307433453519,
+            -65.83014189081577
+          ]
+        }
+      },
+      {
+        "index": 76,
+        "t": 3.1666666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 12.040951861139416,
+          "rotationLowerBoundDeg": 11.915951861139416,
+          "kneeShiftMm": 85.99858274040204,
+          "kneeMotionMm": [
+            -42.40100778044738,
+            -10.313608805162023,
+            -74.10492727190481
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -19.75207155696664,
+          "rotationErrorDeg": 11.066733756414175,
+          "rotationLowerBoundDeg": 10.941733756414175,
+          "kneeShiftMm": 82.7381728125511,
+          "kneeMotionMm": [
+            -63.71039351115024,
+            -3.483423454579193,
+            -52.6731123064704
+          ]
+        }
+      },
+      {
+        "index": 77,
+        "t": 3.2083333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 10.585719523709216,
+          "rotationLowerBoundDeg": 10.460719523709216,
+          "kneeShiftMm": 73.62454484596483,
+          "kneeMotionMm": [
+            -28.028008290416505,
+            -11.547985371600289,
+            -67.09432456553338
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -20.512812665291545,
+          "rotationErrorDeg": 9.040433739320475,
+          "rotationLowerBoundDeg": 8.915433739320475,
+          "kneeShiftMm": 67.56033163000669,
+          "kneeMotionMm": [
+            -52.682014500702174,
+            -3.79145549581994,
+            -42.126341205088124
+          ]
+        }
+      },
+      {
+        "index": 78,
+        "t": 3.25,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 9.352563838490042,
+          "rotationLowerBoundDeg": 9.227563838490042,
+          "kneeShiftMm": 63.8505909271903,
+          "kneeMotionMm": [
+            -14.139543763880186,
+            -12.268978758285144,
+            -61.04460192457201
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -21.0790569451559,
+          "rotationErrorDeg": 7.110764435511473,
+          "rotationLowerBoundDeg": 6.985764435511473,
+          "kneeShiftMm": 53.241602252312525,
+          "kneeMotionMm": [
+            -41.27051115909762,
+            -3.8756655319621136,
+            -33.41245779263491
+          ]
+        }
+      },
+      {
+        "index": 79,
+        "t": 3.2916666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 8.435667156915015,
+          "rotationLowerBoundDeg": 8.310667156915015,
+          "kneeShiftMm": 56.77318350115472,
+          "kneeMotionMm": [
+            -1.1693372278917398,
+            -12.451093204871476,
+            -55.37867182685818
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -21.558910348036196,
+          "rotationErrorDeg": 5.307725626667219,
+          "rotationLowerBoundDeg": 5.182725626667219,
+          "kneeShiftMm": 39.810353864368466,
+          "kneeMotionMm": [
+            -30.388416391203446,
+            -3.539248066699252,
+            -25.47316523644913
+          ]
+        }
+      },
+      {
+        "index": 80,
+        "t": 3.3333333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.897746427128526,
+          "rotationLowerBoundDeg": 7.772746427128526,
+          "kneeShiftMm": 52.607153016534966,
+          "kneeMotionMm": [
+            10.644307263204936,
+            -12.179704215232402,
+            -50.05862639566788
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -21.998173240498208,
+          "rotationErrorDeg": 3.6628752182362128,
+          "rotationLowerBoundDeg": 3.5378752182362128,
+          "kneeShiftMm": 27.44752510486812,
+          "kneeMotionMm": [
+            -20.47731417705026,
+            -2.81019496316115,
+            -18.059596970745663
+          ]
+        }
+      },
+      {
+        "index": 81,
+        "t": 3.375,
+        "isolatedSupport": {
+          "ankleDeg": 23,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.714384469416547,
+          "rotationLowerBoundDeg": 7.589384469416547,
+          "kneeShiftMm": 51.261978434373894,
+          "kneeMotionMm": [
+            21.155428828772123,
+            -11.588615544187665,
+            -45.232093184441325
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -22.39137082350347,
+          "rotationErrorDeg": 2.2104622579233495,
+          "rotationLowerBoundDeg": 2.0854622579233495,
+          "kneeShiftMm": 16.374530300622634,
+          "kneeMotionMm": [
+            -11.661873769773152,
+            -1.82324918514426,
+            -11.349083890462547
+          ]
+        }
+      },
+      {
+        "index": 82,
+        "t": 3.4166666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 22,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.730048972871151,
+          "rotationLowerBoundDeg": 7.605048972871151,
+          "kneeShiftMm": 51.372252909718824,
+          "kneeMotionMm": [
+            23.529488812359208,
+            -11.507028537242336,
+            -44.19343638474233
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 23,
+          "subtalarDeg": -22.733077085051793,
+          "rotationErrorDeg": 1.024507784014283,
+          "rotationLowerBoundDeg": 0.8995077840142831,
+          "kneeShiftMm": 6.831883881438187,
+          "kneeMotionMm": [
+            -4.025611914570224,
+            -0.7122752810819755,
+            -5.473732730658737
+          ]
+        }
+      },
+      {
+        "index": 83,
+        "t": 3.4583333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 20.75,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.747401133334513,
+          "rotationLowerBoundDeg": 7.622401133334513,
+          "kneeShiftMm": 51.540267439080814,
+          "kneeMotionMm": [
+            22.92335276990215,
+            -11.756905050673561,
+            -44.639604042912836
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 22.75,
+          "subtalarDeg": -22.962944393293316,
+          "rotationErrorDeg": 0.5417319044374957,
+          "rotationLowerBoundDeg": 0.41673190443749575,
+          "kneeShiftMm": 1.7078981421035238,
+          "kneeMotionMm": [
+            0.889929172327733,
+            0.146099812239342,
+            -1.4503782185707192
+          ]
+        }
+      },
+      {
+        "index": 84,
+        "t": 3.5,
+        "isolatedSupport": {
+          "ankleDeg": 20,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.760585295758861,
+          "rotationLowerBoundDeg": 7.635585295758861,
+          "kneeShiftMm": 51.573535428879936,
+          "kneeMotionMm": [
+            24.04796908216436,
+            -11.767396843343603,
+            -44.08007612503032
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21.75,
+          "subtalarDeg": -22.96457475064052,
+          "rotationErrorDeg": 0.3549632715282937,
+          "rotationLowerBoundDeg": 0.2299632715282937,
+          "kneeShiftMm": 1.2165216159019,
+          "kneeMotionMm": [
+            0.13908561505836248,
+            0.06213104933039393,
+            -1.2069464637462224
+          ]
+        }
+      },
+      {
+        "index": 85,
+        "t": 3.5416666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 19.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.7696365123974624,
+          "rotationLowerBoundDeg": 7.6446365123974624,
+          "kneeShiftMm": 51.44517607992661,
+          "kneeMotionMm": [
+            23.618122236667197,
+            -11.86230756066109,
+            -44.137015114807916
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -22.966542334606352,
+          "rotationErrorDeg": 0.22455394122783254,
+          "rotationLowerBoundDeg": 0.09955394122783254,
+          "kneeShiftMm": 1.0316921864087756,
+          "kneeMotionMm": [
+            -0.22876478516802023,
+            0.00853674021955575,
+            -1.005973441314617
+          ]
+        }
+      },
+      {
+        "index": 86,
+        "t": 3.5833333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 18.75,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.775929571886846,
+          "rotationLowerBoundDeg": 7.650929571886846,
+          "kneeShiftMm": 51.39372159023375,
+          "kneeMotionMm": [
+            23.605225267351717,
+            -11.92424331752484,
+            -44.067225692985296
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20.5,
+          "subtalarDeg": -22.974561517733456,
+          "rotationErrorDeg": 0.1344769615080022,
+          "rotationLowerBoundDeg": 0.009476961508002202,
+          "kneeShiftMm": 0.7574077625074549,
+          "kneeMotionMm": [
+            -0.34100419057123826,
+            -0.05036709249889304,
+            -0.6744225802214898
+          ]
+        }
+      },
+      {
+        "index": 87,
+        "t": 3.625,
+        "isolatedSupport": {
+          "ankleDeg": 18.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.780397293546822,
+          "rotationLowerBoundDeg": 7.655397293546822,
+          "kneeShiftMm": 51.39379966240958,
+          "kneeMotionMm": [
+            24.11207529734824,
+            -11.886860256511312,
+            -43.80220339020711
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20.25,
+          "subtalarDeg": -22.99577841655709,
+          "rotationErrorDeg": 0.052050856501857985,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 0.1893259208197318,
+          "kneeMotionMm": [
+            0.021409201221019025,
+            0.019736956259064353,
+            -0.1870732555843968
+          ]
+        }
+      },
+      {
+        "index": 88,
+        "t": 3.6666666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.7818865211345285,
+          "rotationLowerBoundDeg": 7.6568865211345285,
+          "kneeShiftMm": 51.37192051443381,
+          "kneeMotionMm": [
+            23.628414201956467,
+            -12.017682808781128,
+            -44.00394936309256
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -22.980843638182026,
+          "rotationErrorDeg": 0.07717505084789282,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 0.579568389883392,
+          "kneeMotionMm": [
+            -0.44951029424853545,
+            -0.11013061137643554,
+            -0.34887141234912766
+          ]
+        }
+      },
+      {
+        "index": 89,
+        "t": 3.7083333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783198494358821,
+          "rotationLowerBoundDeg": 7.658198494358821,
+          "kneeShiftMm": 51.380637521024454,
+          "kneeMotionMm": [
+            24.091605611709685,
+            -11.936432410523556,
+            -43.784541021069835
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -22.997501199579325,
+          "rotationErrorDeg": 0.010071491162715343,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 0.07563625688141624,
+          "kneeMotionMm": [
+            -0.0586574797084502,
+            -0.014416573730025029,
+            -0.04552258594556213
+          ]
+        }
+      },
+      {
+        "index": 90,
+        "t": 3.75,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      },
+      {
+        "index": 91,
+        "t": 3.7916666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      },
+      {
+        "index": 92,
+        "t": 3.8333333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      },
+      {
+        "index": 93,
+        "t": 3.875,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      },
+      {
+        "index": 94,
+        "t": 3.9166666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      },
+      {
+        "index": 95,
+        "t": 3.9583333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      },
+      {
+        "index": 96,
+        "t": 4,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 7.783447096126041,
+          "rotationLowerBoundDeg": 7.658447096126041,
+          "kneeShiftMm": 51.38238108070138,
+          "kneeMotionMm": [
+            24.161113429223878,
+            -11.924183434998737,
+            -43.75161177363753
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20,
+          "subtalarDeg": -23,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 1.4438902883526792e-13,
+          "kneeMotionMm": [
+            1.0408340855860843e-13,
+            5.551115123125783e-14,
+            -8.326672684688674e-14
+          ]
+        }
+      }
+    ],
+    "l": [
+      {
+        "index": 0,
+        "t": 0,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.2719722941649494,
+              "p90Mm": 1.8624096436915674,
+              "standingMedianMm": 1.3070633453038358
+            },
+            "FIBULA": {
+              "medianMm": 1.348350856793659,
+              "p90Mm": 3.0656914756018847,
+              "standingMedianMm": 1.6605334544404056
+            },
+            "CALCANEUS": {
+              "medianMm": 1.0279003370888613,
+              "p90Mm": 2.1713249071411918,
+              "standingMedianMm": 0.7665167351693808
+            },
+            "NAVICULAR": {
+              "medianMm": 1.3273026341997383,
+              "p90Mm": 1.5712975093247339,
+              "standingMedianMm": 2.129046288357377
+            }
+          }
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.307063345303621,
+              "p90Mm": 1.8124143602717007,
+              "standingMedianMm": 1.3070633453038358
+            },
+            "FIBULA": {
+              "medianMm": 1.6605334544403139,
+              "p90Mm": 3.1147948445130536,
+              "standingMedianMm": 1.6605334544404056
+            },
+            "CALCANEUS": {
+              "medianMm": 0.7665167351691698,
+              "p90Mm": 1.134169956270569,
+              "standingMedianMm": 0.7665167351693808
+            },
+            "NAVICULAR": {
+              "medianMm": 2.1290462883573147,
+              "p90Mm": 3.0031115899851857,
+              "standingMedianMm": 2.129046288357377
+            }
+          }
+        }
+      },
+      {
+        "index": 1,
+        "t": 0.041666666666666664,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ]
+        }
+      },
+      {
+        "index": 2,
+        "t": 0.08333333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ]
+        }
+      },
+      {
+        "index": 3,
+        "t": 0.125,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ]
+        }
+      },
+      {
+        "index": 4,
+        "t": 0.16666666666666666,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "t": 0.20833333333333334,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ]
+        }
+      },
+      {
+        "index": 6,
+        "t": 0.25,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ]
+        }
+      },
+      {
+        "index": 7,
+        "t": 0.2916666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.464811269600396,
+          "rotationLowerBoundDeg": 19.339811269600396,
+          "kneeShiftMm": 126.83639768902654,
+          "kneeMotionMm": [
+            62.129443980842815,
+            -37.33457314628641,
+            104.08426210212954
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -34.998504875244585,
+          "rotationErrorDeg": 0.009986899783161807,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 0.07468584079942543,
+          "kneeMotionMm": [
+            -0.05934551023682039,
+            -0.014024468430573478,
+            0.043120755047754145
+          ]
+        }
+      },
+      {
+        "index": 8,
+        "t": 0.3333333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46992465054509,
+          "rotationLowerBoundDeg": 19.34492465054509,
+          "kneeShiftMm": 126.84195793454519,
+          "kneeMotionMm": [
+            61.693069976514316,
+            -37.41991438436998,
+            104.31968853964365
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.2719722941649494,
+              "p90Mm": 1.8624096436915674,
+              "standingMedianMm": 1.3070633453038358
+            },
+            "FIBULA": {
+              "medianMm": 1.348350856793659,
+              "p90Mm": 3.0656914756018847,
+              "standingMedianMm": 1.6605334544404056
+            },
+            "CALCANEUS": {
+              "medianMm": 1.0279003370888613,
+              "p90Mm": 2.1713249071411918,
+              "standingMedianMm": 0.7665167351693808
+            },
+            "NAVICULAR": {
+              "medianMm": 1.3273026341997383,
+              "p90Mm": 1.5712975093247339,
+              "standingMedianMm": 2.129046288357377
+            }
+          }
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -34.98853323888175,
+          "rotationErrorDeg": 0.07652632101755236,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 0.5722886712536274,
+          "kneeMotionMm": [
+            -0.45478460033867435,
+            -0.10713610251644745,
+            0.3304650451675939
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.3070633453038178,
+              "p90Mm": 1.8124143602719518,
+              "standingMedianMm": 1.3070633453038358
+            },
+            "FIBULA": {
+              "medianMm": 1.6605334544403318,
+              "p90Mm": 3.1147948445131446,
+              "standingMedianMm": 1.6605334544404056
+            },
+            "CALCANEUS": {
+              "medianMm": 0.7681295941883395,
+              "p90Mm": 1.1342361566737904,
+              "standingMedianMm": 0.7665167351693808
+            },
+            "NAVICULAR": {
+              "medianMm": 2.1265701681123046,
+              "p90Mm": 3.0038355994818042,
+              "standingMedianMm": 2.129046288357377
+            }
+          }
+        }
+      },
+      {
+        "index": 9,
+        "t": 0.375,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.484004583819917,
+          "rotationLowerBoundDeg": 19.359004583819917,
+          "kneeShiftMm": 126.86417206234624,
+          "kneeMotionMm": [
+            60.573720451679556,
+            -37.635980585530746,
+            104.923188614681
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0.09840670815091143,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 0.37380802047790085,
+          "kneeMotionMm": [
+            0.15734636017594728,
+            -0.043930831182592556,
+            0.3362211194803122
+          ]
+        }
+      },
+      {
+        "index": 10,
+        "t": 0.4166666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 14,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.508702530498688,
+          "rotationLowerBoundDeg": 19.383702530498688,
+          "kneeShiftMm": 127.04608409403549,
+          "kneeMotionMm": [
+            61.733341099442335,
+            -37.440197338465154,
+            104.5367576672695
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18.5,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0.21921847300019445,
+          "rotationLowerBoundDeg": 0.09421847300019445,
+          "kneeShiftMm": 0.9268382923189199,
+          "kneeMotionMm": [
+            -0.11625558726990198,
+            -0.1676603026233292,
+            0.9041039107654802
+          ]
+        }
+      },
+      {
+        "index": 11,
+        "t": 0.4583333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 14.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.546864725228478,
+          "rotationLowerBoundDeg": 19.421864725228478,
+          "kneeShiftMm": 127.32892355912183,
+          "kneeMotionMm": [
+            61.90783181826494,
+            -37.41458252702062,
+            104.78656473334202
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 19,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0.40613102395212847,
+          "rotationLowerBoundDeg": 0.28113102395212847,
+          "kneeShiftMm": 1.5795278294738904,
+          "kneeMotionMm": [
+            0.26614346539554495,
+            -0.23910858739523144,
+            1.538474212765234
+          ]
+        }
+      },
+      {
+        "index": 12,
+        "t": 0.5,
+        "isolatedSupport": {
+          "ankleDeg": 15,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.598943599966553,
+          "rotationLowerBoundDeg": 19.473943599966553,
+          "kneeShiftMm": 127.61214686392611,
+          "kneeMotionMm": [
+            60.817006938594155,
+            -37.59352868389543,
+            105.70183676428887
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 19.5,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0.6730046806215023,
+          "rotationLowerBoundDeg": 0.5480046806215023,
+          "kneeShiftMm": 3.21477336393869,
+          "kneeMotionMm": [
+            -0.6545687440245516,
+            -0.5379140234572644,
+            3.1011217396619273
+          ]
+        }
+      },
+      {
+        "index": 13,
+        "t": 0.5416666666666666,
+        "isolatedSupport": {
+          "ankleDeg": 16,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.664652028608398,
+          "rotationLowerBoundDeg": 19.539652028608398,
+          "kneeShiftMm": 128.21469906649486,
+          "kneeMotionMm": [
+            61.65365951860087,
+            -37.47737522183814,
+            105.98717691852077
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20.5,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 1.0012825798189842,
+          "rotationLowerBoundDeg": 0.8762825798189842,
+          "kneeShiftMm": 4.523967340545148,
+          "kneeMotionMm": [
+            0.7254538958818696,
+            -0.6046695450016015,
+            4.424293376870087
+          ]
+        }
+      },
+      {
+        "index": 14,
+        "t": 0.5833333333333334,
+        "isolatedSupport": {
+          "ankleDeg": 17,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.74437643120835,
+          "rotationLowerBoundDeg": 19.61937643120835,
+          "kneeShiftMm": 128.85024195028734,
+          "kneeMotionMm": [
+            60.88971960327223,
+            -37.70482128629104,
+            107.11290001232962
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 1.473606513191298,
+          "rotationLowerBoundDeg": 1.348606513191298,
+          "kneeShiftMm": 7.904943120527676,
+          "kneeMotionMm": [
+            -2.819122022394274,
+            -1.1799653982172975,
+            7.290292066895493
+          ]
+        }
+      },
+      {
+        "index": 15,
+        "t": 0.625,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.837707096072762,
+          "rotationLowerBoundDeg": 19.712707096072762,
+          "kneeShiftMm": 129.04756556935837,
+          "kneeMotionMm": [
+            60.84462435327233,
+            -37.67981160237316,
+            107.38453177388581
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -34.85583311649498,
+          "rotationErrorDeg": 2.49975601594184,
+          "rotationLowerBoundDeg": 2.37475601594184,
+          "kneeShiftMm": 16.698446901228984,
+          "kneeMotionMm": [
+            -10.820445739869387,
+            -2.208273778762815,
+            12.525159073709796
+          ]
+        }
+      },
+      {
+        "index": 16,
+        "t": 0.6666666666666666,
+        "isolatedSupport": {
+          "ankleDeg": 19.75,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.94370142515228,
+          "rotationLowerBoundDeg": 19.81870142515228,
+          "kneeShiftMm": 129.17202421224823,
+          "kneeMotionMm": [
+            60.82457765155795,
+            -37.609952279377744,
+            107.5698567543072
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -34.60201383096133,
+          "rotationErrorDeg": 3.867507179435905,
+          "rotationLowerBoundDeg": 3.742507179435905,
+          "kneeShiftMm": 27.517127701021696,
+          "kneeMotionMm": [
+            -19.705007078908167,
+            -3.1883396931159935,
+            18.940419819418352
+          ]
+        }
+      },
+      {
+        "index": 17,
+        "t": 0.7083333333333334,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 20.067418299003965,
+          "rotationLowerBoundDeg": 19.942418299003965,
+          "kneeShiftMm": 129.19027845624635,
+          "kneeMotionMm": [
+            58.096333032420716,
+            -37.65463649061296,
+            109.07370208509624
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -34.318775457887035,
+          "rotationErrorDeg": 5.456079121873103,
+          "rotationLowerBoundDeg": 5.331079121873103,
+          "kneeShiftMm": 39.69017168300197,
+          "kneeMotionMm": [
+            -29.70192053672345,
+            -3.9272200106452715,
+            26.03233734500851
+          ]
+        }
+      },
+      {
+        "index": 18,
+        "t": 0.75,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 20.321039299149845,
+          "rotationLowerBoundDeg": 20.196039299149845,
+          "kneeShiftMm": 129.55676726586023,
+          "kneeMotionMm": [
+            45.83932086142445,
+            -37.735482813357365,
+            115.15097022685681
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -34.01004623801857,
+          "rotationErrorDeg": 7.2139579317237565,
+          "rotationLowerBoundDeg": 7.0889579317237565,
+          "kneeShiftMm": 52.9695333062185,
+          "kneeMotionMm": [
+            -40.69341870747812,
+            -4.297245658588745,
+            33.63555874853577
+          ]
+        }
+      },
+      {
+        "index": 19,
+        "t": 0.7916666666666666,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 20.726862697664476,
+          "rotationLowerBoundDeg": 20.601862697664476,
+          "kneeShiftMm": 131.34164496885637,
+          "kneeMotionMm": [
+            32.701116106476,
+            -37.32613795933348,
+            121.60602013698455
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -33.63671249593521,
+          "rotationErrorDeg": 9.110941963469632,
+          "rotationLowerBoundDeg": 8.985941963469632,
+          "kneeShiftMm": 67.21581992074711,
+          "kneeMotionMm": [
+            -52.361510107601916,
+            -4.256730271153419,
+            41.92992909925383
+          ]
+        }
+      },
+      {
+        "index": 20,
+        "t": 0.8333333333333334,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 21.231272110584182,
+          "rotationLowerBoundDeg": 21.106272110584182,
+          "kneeShiftMm": 135.21099743831658,
+          "kneeMotionMm": [
+            19.09120412419049,
+            -36.4150553608219,
+            128.80793258344465
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -33.11273573547492,
+          "rotationErrorDeg": 11.123331232521808,
+          "rotationLowerBoundDeg": 10.998331232521808,
+          "kneeShiftMm": 82.28711393289265,
+          "kneeMotionMm": [
+            -63.899547855125206,
+            -3.8824174277950485,
+            51.70051970949396
+          ]
+        }
+      },
+      {
+        "index": 21,
+        "t": 0.875,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 21.84269710144422,
+          "rotationLowerBoundDeg": 21.71769710144422,
+          "kneeShiftMm": 141.67267320751185,
+          "kneeMotionMm": [
+            5.51173542896588,
+            -35.02882894038428,
+            137.16321755262533
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -32.418393534804956,
+          "rotationErrorDeg": 13.230815764790114,
+          "rotationLowerBoundDeg": 13.105815764790114,
+          "kneeShiftMm": 97.98158804129532,
+          "kneeMotionMm": [
+            -74.60743469662333,
+            -3.2282523672666485,
+            63.43264671867657
+          ]
+        }
+      },
+      {
+        "index": 22,
+        "t": 0.9166666666666666,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 22.623074438357012,
+          "rotationLowerBoundDeg": 22.498074438357012,
+          "kneeShiftMm": 150.73460807970847,
+          "kneeMotionMm": [
+            -7.554794526700437,
+            -33.20168638531873,
+            146.8383300564726
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -31.6026321518908,
+          "rotationErrorDeg": 15.421561486888534,
+          "rotationLowerBoundDeg": 15.296561486888534,
+          "kneeShiftMm": 114.1115184049317,
+          "kneeMotionMm": [
+            -84.18625431198232,
+            -2.3164436503068098,
+            76.99835911506334
+          ]
+        }
+      },
+      {
+        "index": 23,
+        "t": 0.9583333333333334,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 23.622505424872358,
+          "rotationLowerBoundDeg": 23.497505424872358,
+          "kneeShiftMm": 162.17025759139707,
+          "kneeMotionMm": [
+            -19.589621036767756,
+            -31.00678743566576,
+            157.96840927164945
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -30.714705027809746,
+          "rotationErrorDeg": 17.692901746952323,
+          "rotationLowerBoundDeg": 17.567901746952323,
+          "kneeShiftMm": 130.5314520257192,
+          "kneeMotionMm": [
+            -92.32183301962253,
+            -1.1885910585910375,
+            92.26985622149309
+          ]
+        }
+      },
+      {
+        "index": 24,
+        "t": 1,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 24.857513528751262,
+          "rotationLowerBoundDeg": 24.732513528751262,
+          "kneeShiftMm": 174.83725873639818,
+          "kneeMotionMm": [
+            -30.4538922814932,
+            -28.4523804979353,
+            169.79720118825915
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -29.873373461756145,
+          "rotationErrorDeg": 19.973131599677757,
+          "rotationLowerBoundDeg": 19.848131599677757,
+          "kneeShiftMm": 146.8030698662564,
+          "kneeMotionMm": [
+            -99.46135000864386,
+            0.2956642124286035,
+            107.97450513564989
+          ]
+        }
+      },
+      {
+        "index": 25,
+        "t": 1.0416666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 26.226042314465232,
+          "rotationLowerBoundDeg": 26.101042314465232,
+          "kneeShiftMm": 187.24064987401755,
+          "kneeMotionMm": [
+            -40.3700708401499,
+            -25.546556651011688,
+            181.04334229372358
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -29.173945187764946,
+          "rotationErrorDeg": 22.122595414212935,
+          "rotationLowerBoundDeg": 21.997595414212935,
+          "kneeShiftMm": 162.109613953113,
+          "kneeMotionMm": [
+            -106.25928503220226,
+            2.268273677032806,
+            122.40647946493115
+          ]
+        }
+      },
+      {
+        "index": 26,
+        "t": 1.0833333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 27.56531956136299,
+          "rotationLowerBoundDeg": 27.44031956136299,
+          "kneeShiftMm": 198.21472030018347,
+          "kneeMotionMm": [
+            -49.61998758717057,
+            -22.37747710522031,
+            190.59428295186177
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -28.63825613065678,
+          "rotationErrorDeg": 24.012033424901215,
+          "rotationLowerBoundDeg": 23.887033424901215,
+          "kneeShiftMm": 175.70445418486352,
+          "kneeMotionMm": [
+            -113.10792539164508,
+            4.6959818773560364,
+            134.37484953742793
+          ]
+        }
+      },
+      {
+        "index": 27,
+        "t": 1.125,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 28.74260476806637,
+          "rotationLowerBoundDeg": 28.61760476806637,
+          "kneeShiftMm": 207.12169052669145,
+          "kneeMotionMm": [
+            -58.30625001084791,
+            -19.118026701596456,
+            197.82385334267477
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -28.23323269219831,
+          "rotationErrorDeg": 25.572213854958285,
+          "rotationLowerBoundDeg": 25.447213854958285,
+          "kneeShiftMm": 187.12719808424586,
+          "kneeMotionMm": [
+            -119.97127269202682,
+            7.3796186578024,
+            143.41904761914066
+          ]
+        }
+      },
+      {
+        "index": 28,
+        "t": 1.1666666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 29.70872898388925,
+          "rotationLowerBoundDeg": 29.58372898388925,
+          "kneeShiftMm": 214.08734062558622,
+          "kneeMotionMm": [
+            -66.07611387712164,
+            -16.02832625637385,
+            203.00352053216386
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -27.89576396307307,
+          "rotationErrorDeg": 26.82085597923516,
+          "rotationLowerBoundDeg": 26.69585597923516,
+          "kneeShiftMm": 196.38539175160474,
+          "kneeMotionMm": [
+            -126.22340639432869,
+            9.976404547537065,
+            150.11777084658328
+          ]
+        }
+      },
+      {
+        "index": 29,
+        "t": 1.2083333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.482890882443435,
+          "rotationLowerBoundDeg": 30.357890882443435,
+          "kneeShiftMm": 219.743721685675,
+          "kneeMotionMm": [
+            -72.24298823099498,
+            -13.405962317694641,
+            207.09547084874714
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -27.579883347366728,
+          "rotationErrorDeg": 27.822249762783546,
+          "rotationLowerBoundDeg": 27.697249762783546,
+          "kneeShiftMm": 203.79262912265767,
+          "kneeMotionMm": [
+            -130.97792794731663,
+            12.122441698015907,
+            155.65752305182951
+          ]
+        }
+      },
+      {
+        "index": 30,
+        "t": 1.25,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 31.053402047444113,
+          "rotationLowerBoundDeg": 30.928402047444113,
+          "kneeShiftMm": 224.08734523682722,
+          "kneeMotionMm": [
+            -76.59813865167811,
+            -11.429038826260507,
+            210.2789588187442
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -27.28625774526272,
+          "rotationErrorDeg": 28.574566073504165,
+          "rotationLowerBoundDeg": 28.449566073504165,
+          "kneeShiftMm": 209.29542432953514,
+          "kneeMotionMm": [
+            -134.01663692836067,
+            13.6492437742472,
+            160.1805662871851
+          ]
+        }
+      },
+      {
+        "index": 31,
+        "t": 1.2916666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 31.411899665561403,
+          "rotationLowerBoundDeg": 31.286899665561403,
+          "kneeShiftMm": 227.0281763670997,
+          "kneeMotionMm": [
+            -79.15446003254684,
+            -10.18538975571548,
+            212.5385192313408
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -27.025884545917773,
+          "rotationErrorDeg": 29.07239412825733,
+          "rotationLowerBoundDeg": 28.94739412825733,
+          "kneeShiftMm": 212.87615487838426,
+          "kneeMotionMm": [
+            -135.4027329361373,
+            14.487830487233566,
+            163.62292014569383
+          ]
+        }
+      },
+      {
+        "index": 32,
+        "t": 1.3333333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 31.57017024973795,
+          "rotationLowerBoundDeg": 31.44517024973795,
+          "kneeShiftMm": 228.61507430594216,
+          "kneeMotionMm": [
+            -80.02144982979584,
+            -9.682269301712953,
+            213.93380618363716
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.0853747706989303,
+              "p90Mm": 1.6314017604512212,
+              "standingMedianMm": 1.3070633453038358
+            },
+            "FIBULA": {
+              "medianMm": 1.795291729347381,
+              "p90Mm": 3.3015864583520576,
+              "standingMedianMm": 1.6605334544404056
+            },
+            "CALCANEUS": {
+              "medianMm": 1.0279003370888613,
+              "p90Mm": 2.1713249071411918,
+              "standingMedianMm": 0.7665167351693808
+            },
+            "NAVICULAR": {
+              "medianMm": 1.3273026341997383,
+              "p90Mm": 1.5712975093247339,
+              "standingMedianMm": 2.129046288357377
+            }
+          }
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.81032787841508,
+          "rotationErrorDeg": 29.330074670307365,
+          "rotationLowerBoundDeg": 29.205074670307365,
+          "kneeShiftMm": 214.6437402354819,
+          "kneeMotionMm": [
+            -135.298556474237,
+            14.663212661166769,
+            165.98561995762807
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.085374770698725,
+              "p90Mm": 1.6314017604511948,
+              "standingMedianMm": 1.3070633453038358
+            },
+            "FIBULA": {
+              "medianMm": 1.7952917293471853,
+              "p90Mm": 3.301586458351976,
+              "standingMedianMm": 1.6605334544404056
+            },
+            "CALCANEUS": {
+              "medianMm": 1.1376031518859588,
+              "p90Mm": 1.6121361842392292,
+              "standingMedianMm": 0.7665167351693808
+            },
+            "NAVICULAR": {
+              "medianMm": 1.5000086795128287,
+              "p90Mm": 2.393810035935601,
+              "standingMedianMm": 2.129046288357377
+            }
+          }
+        }
+      },
+      {
+        "index": 33,
+        "t": 1.375,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 31.555370307038533,
+          "rotationLowerBoundDeg": 31.430370307038533,
+          "kneeShiftMm": 229.004995078118,
+          "kneeMotionMm": [
+            -79.40981526283356,
+            -9.847379412666058,
+            214.57026385162155
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.646639652646545,
+          "rotationErrorDeg": 29.378294092498777,
+          "rotationLowerBoundDeg": 29.253294092498777,
+          "kneeShiftMm": 214.8310596067706,
+          "kneeMotionMm": [
+            -133.94819668556408,
+            14.247938334675636,
+            167.3537003763721
+          ]
+        }
+      },
+      {
+        "index": 34,
+        "t": 1.4166666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 31.40666835898608,
+          "rotationLowerBoundDeg": 31.28166835898608,
+          "kneeShiftMm": 228.4417526714115,
+          "kneeMotionMm": [
+            -77.6289641589268,
+            -10.540115928746541,
+            214.58863959540585
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.535309290503637,
+          "rotationErrorDeg": 29.26127428617356,
+          "rotationLowerBoundDeg": 29.13627428617356,
+          "kneeShiftMm": 213.76269664480893,
+          "kneeMotionMm": [
+            -131.66431786996588,
+            13.38381958407403,
+            167.8686130580644
+          ]
+        }
+      },
+      {
+        "index": 35,
+        "t": 1.4583333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 31.171409086889955,
+          "rotationLowerBoundDeg": 31.046409086889955,
+          "kneeShiftMm": 227.2308656415886,
+          "kneeMotionMm": [
+            -75.07128607305746,
+            -11.57308367290394,
+            214.15936132203706
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.4705466341484,
+          "rotationErrorDeg": 29.032956834679837,
+          "rotationLowerBoundDeg": 28.907956834679837,
+          "kneeShiftMm": 211.83881358363584,
+          "kneeMotionMm": [
+            -128.81380028583573,
+            12.25069586858407,
+            167.72778018914664
+          ]
+        }
+      },
+      {
+        "index": 36,
+        "t": 1.5,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.89959426782517,
+          "rotationLowerBoundDeg": 30.77459426782517,
+          "kneeShiftMm": 225.70239620365408,
+          "kneeMotionMm": [
+            -72.17669131260351,
+            -12.742190271860244,
+            213.47068527156625
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.442021616809555,
+          "rotationErrorDeg": 28.751098350541472,
+          "rotationLowerBoundDeg": 28.626098350541472,
+          "kneeShiftMm": 209.49816664531633,
+          "kneeMotionMm": [
+            -125.79017172834762,
+            11.0373677708398,
+            167.16605826839603
+          ]
+        }
+      },
+      {
+        "index": 37,
+        "t": 1.5416666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.636960609769435,
+          "rotationLowerBoundDeg": 30.511960609769435,
+          "kneeShiftMm": 224.16380899695326,
+          "kneeMotionMm": [
+            -69.37632173602177,
+            -13.860078709914625,
+            212.70692857675678
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.437312142420968,
+          "rotationErrorDeg": 28.469555369625358,
+          "rotationLowerBoundDeg": 28.344555369625358,
+          "kneeShiftMm": 207.16226077827585,
+          "kneeMotionMm": [
+            -122.96849568743909,
+            9.91217206104733,
+            166.4232561998678
+          ]
+        }
+      },
+      {
+        "index": 38,
+        "t": 1.5833333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.418275025210445,
+          "rotationLowerBoundDeg": 30.293275025210445,
+          "kneeShiftMm": 222.85382539478775,
+          "kneeMotionMm": [
+            -67.02429092141237,
+            -14.785340002695213,
+            212.02114432427987
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.444495097334325,
+          "rotationErrorDeg": 28.230431184073648,
+          "rotationLowerBoundDeg": 28.105431184073648,
+          "kneeShiftMm": 205.17176531995378,
+          "kneeMotionMm": [
+            -120.64896144263595,
+            8.998055202908361,
+            165.7055110425871
+          ]
+        }
+      },
+      {
+        "index": 39,
+        "t": 1.625,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.2628250154864,
+          "rotationLowerBoundDeg": 30.1378250154864,
+          "kneeShiftMm": 221.91077696159945,
+          "kneeMotionMm": [
+            -65.33630467690432,
+            -15.440789335619321,
+            211.51156528086236
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.454344858645904,
+          "rotationErrorDeg": 28.058347476737612,
+          "rotationLowerBoundDeg": 27.933347476737612,
+          "kneeShiftMm": 203.7336178239341,
+          "kneeMotionMm": [
+            -119.00553350004577,
+            8.35788111943625,
+            165.15209914255314
+          ]
+        }
+      },
+      {
+        "index": 40,
+        "t": 1.6666666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.173237153541265,
+          "rotationLowerBoundDeg": 30.048237153541265,
+          "kneeShiftMm": 221.36353184498418,
+          "kneeMotionMm": [
+            -64.3563805480865,
+            -15.817841719647397,
+            211.21047653221981
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46157075355442,
+          "rotationErrorDeg": 27.95845924032376,
+          "rotationLowerBoundDeg": 27.83345924032376,
+          "kneeShiftMm": 202.89624668912373,
+          "kneeMotionMm": [
+            -118.05829546485954,
+            7.9920298533209255,
+            164.81884980574674
+          ]
+        }
+      },
+      {
+        "index": 41,
+        "t": 1.7083333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.137369283883547,
+          "rotationLowerBoundDeg": 30.012369283883547,
+          "kneeShiftMm": 221.14373353073918,
+          "kneeMotionMm": [
+            -63.962477092639084,
+            -15.968675916861352,
+            211.0884975396586
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.464758799173502,
+          "rotationErrorDeg": 27.91832823265677,
+          "rotationLowerBoundDeg": 27.79332823265677,
+          "kneeShiftMm": 202.55925056830762,
+          "kneeMotionMm": [
+            -117.67881238798552,
+            7.84613622066005,
+            164.6826804863055
+          ]
+        }
+      },
+      {
+        "index": 42,
+        "t": 1.75,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ]
+        }
+      },
+      {
+        "index": 43,
+        "t": 1.7916666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ]
+        }
+      },
+      {
+        "index": 44,
+        "t": 1.8333333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ]
+        }
+      },
+      {
+        "index": 45,
+        "t": 1.875,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ]
+        }
+      },
+      {
+        "index": 46,
+        "t": 1.9166666666666667,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ]
+        }
+      },
+      {
+        "index": 47,
+        "t": 1.9583333333333333,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ]
+        }
+      },
+      {
+        "index": 48,
+        "t": 2,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.0853747706989303,
+              "p90Mm": 1.6314017604512212,
+              "standingMedianMm": 1.3070633453038358
+            },
+            "FIBULA": {
+              "medianMm": 1.795291729347381,
+              "p90Mm": 3.3015864583520576,
+              "standingMedianMm": 1.6605334544404056
+            },
+            "CALCANEUS": {
+              "medianMm": 1.0279003370888613,
+              "p90Mm": 2.1713249071411918,
+              "standingMedianMm": 0.7665167351693808
+            },
+            "NAVICULAR": {
+              "medianMm": 1.3273026341997383,
+              "p90Mm": 1.5712975093247339,
+              "standingMedianMm": 2.129046288357377
+            }
+          }
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ],
+          "hits": [],
+          "gaps": {
+            "TIBIA": {
+              "medianMm": 1.085374770698704,
+              "p90Mm": 1.6314017604511648,
+              "standingMedianMm": 1.3070633453038358
+            },
+            "FIBULA": {
+              "medianMm": 1.7952917293473463,
+              "p90Mm": 3.301586458352053,
+              "standingMedianMm": 1.6605334544404056
+            },
+            "CALCANEUS": {
+              "medianMm": 1.157732243111339,
+              "p90Mm": 1.6610051419499776,
+              "standingMedianMm": 0.7665167351693808
+            },
+            "NAVICULAR": {
+              "medianMm": 1.5078990065979798,
+              "p90Mm": 2.370367338402482,
+              "standingMedianMm": 2.129046288357377
+            }
+          }
+        }
+      },
+      {
+        "index": 49,
+        "t": 2.0416666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ]
+        }
+      },
+      {
+        "index": 50,
+        "t": 2.0833333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ]
+        }
+      },
+      {
+        "index": 51,
+        "t": 2.125,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ]
+        }
+      },
+      {
+        "index": 52,
+        "t": 2.1666666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ]
+        }
+      },
+      {
+        "index": 53,
+        "t": 2.2083333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ]
+        }
+      },
+      {
+        "index": 54,
+        "t": 2.25,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.131941010004955,
+          "rotationLowerBoundDeg": 30.006941010004955,
+          "kneeShiftMm": 221.1104355752035,
+          "kneeMotionMm": [
+            -63.90278229275076,
+            -15.991497466342485,
+            211.06996741432798
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46525553056489,
+          "rotationErrorDeg": 27.912247973774637,
+          "rotationLowerBoundDeg": 27.787247973774637,
+          "kneeShiftMm": 202.50816258098138,
+          "kneeMotionMm": [
+            -117.62136440111075,
+            7.824084389831453,
+            164.6619392932292
+          ]
+        }
+      },
+      {
+        "index": 55,
+        "t": 2.2916666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.137369283883547,
+          "rotationLowerBoundDeg": 30.012369283883547,
+          "kneeShiftMm": 221.14373353073918,
+          "kneeMotionMm": [
+            -63.962477092639084,
+            -15.968675916861352,
+            211.0884975396586
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.464758799173502,
+          "rotationErrorDeg": 27.91832823265677,
+          "rotationLowerBoundDeg": 27.79332823265677,
+          "kneeShiftMm": 202.55925056830762,
+          "kneeMotionMm": [
+            -117.67881238798552,
+            7.84613622066005,
+            164.6826804863055
+          ]
+        }
+      },
+      {
+        "index": 56,
+        "t": 2.3333333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.173237153541265,
+          "rotationLowerBoundDeg": 30.048237153541265,
+          "kneeShiftMm": 221.36353184498418,
+          "kneeMotionMm": [
+            -64.3563805480865,
+            -15.817841719647397,
+            211.21047653221981
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.46157075355442,
+          "rotationErrorDeg": 27.95845924032376,
+          "rotationLowerBoundDeg": 27.83345924032376,
+          "kneeShiftMm": 202.89624668912373,
+          "kneeMotionMm": [
+            -118.05829546485954,
+            7.9920298533209255,
+            164.81884980574674
+          ]
+        }
+      },
+      {
+        "index": 57,
+        "t": 2.375,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.2628250154864,
+          "rotationLowerBoundDeg": 30.1378250154864,
+          "kneeShiftMm": 221.91077696159945,
+          "kneeMotionMm": [
+            -65.33630467690432,
+            -15.440789335619321,
+            211.51156528086236
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.454344858645904,
+          "rotationErrorDeg": 28.058347476737612,
+          "rotationLowerBoundDeg": 27.933347476737612,
+          "kneeShiftMm": 203.7336178239341,
+          "kneeMotionMm": [
+            -119.00553350004577,
+            8.35788111943625,
+            165.15209914255314
+          ]
+        }
+      },
+      {
+        "index": 58,
+        "t": 2.4166666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.418275025210445,
+          "rotationLowerBoundDeg": 30.293275025210445,
+          "kneeShiftMm": 222.85382539478775,
+          "kneeMotionMm": [
+            -67.02429092141237,
+            -14.785340002695213,
+            212.02114432427987
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.444495097334325,
+          "rotationErrorDeg": 28.230431184073648,
+          "rotationLowerBoundDeg": 28.105431184073648,
+          "kneeShiftMm": 205.17176531995378,
+          "kneeMotionMm": [
+            -120.64896144263595,
+            8.998055202908361,
+            165.7055110425871
+          ]
+        }
+      },
+      {
+        "index": 59,
+        "t": 2.4583333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.636960609769435,
+          "rotationLowerBoundDeg": 30.511960609769435,
+          "kneeShiftMm": 224.16380899695326,
+          "kneeMotionMm": [
+            -69.37632173602177,
+            -13.860078709914625,
+            212.70692857675678
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.437312142420968,
+          "rotationErrorDeg": 28.469555369625358,
+          "rotationLowerBoundDeg": 28.344555369625358,
+          "kneeShiftMm": 207.16226077827585,
+          "kneeMotionMm": [
+            -122.96849568743909,
+            9.91217206104733,
+            166.4232561998678
+          ]
+        }
+      },
+      {
+        "index": 60,
+        "t": 2.5,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.89959426782517,
+          "rotationLowerBoundDeg": 30.77459426782517,
+          "kneeShiftMm": 225.70239620365408,
+          "kneeMotionMm": [
+            -72.17669131260351,
+            -12.742190271860244,
+            213.47068527156625
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.442021616809555,
+          "rotationErrorDeg": 28.751098350541472,
+          "rotationLowerBoundDeg": 28.626098350541472,
+          "kneeShiftMm": 209.49816664531633,
+          "kneeMotionMm": [
+            -125.79017172834762,
+            11.0373677708398,
+            167.16605826839603
+          ]
+        }
+      },
+      {
+        "index": 61,
+        "t": 2.5416666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 31.171409086889955,
+          "rotationLowerBoundDeg": 31.046409086889955,
+          "kneeShiftMm": 227.2308656415886,
+          "kneeMotionMm": [
+            -75.07128607305746,
+            -11.57308367290394,
+            214.15936132203706
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.4705466341484,
+          "rotationErrorDeg": 29.032956834679837,
+          "rotationLowerBoundDeg": 28.907956834679837,
+          "kneeShiftMm": 211.83881358363584,
+          "kneeMotionMm": [
+            -128.81380028583573,
+            12.25069586858407,
+            167.72778018914664
+          ]
+        }
+      },
+      {
+        "index": 62,
+        "t": 2.5833333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 31.40666835898608,
+          "rotationLowerBoundDeg": 31.28166835898608,
+          "kneeShiftMm": 228.4417526714115,
+          "kneeMotionMm": [
+            -77.6289641589268,
+            -10.540115928746541,
+            214.58863959540585
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.535309290503637,
+          "rotationErrorDeg": 29.26127428617356,
+          "rotationLowerBoundDeg": 29.13627428617356,
+          "kneeShiftMm": 213.76269664480893,
+          "kneeMotionMm": [
+            -131.66431786996588,
+            13.38381958407403,
+            167.8686130580644
+          ]
+        }
+      },
+      {
+        "index": 63,
+        "t": 2.625,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 31.555370307038533,
+          "rotationLowerBoundDeg": 31.430370307038533,
+          "kneeShiftMm": 229.004995078118,
+          "kneeMotionMm": [
+            -79.40981526283356,
+            -9.847379412666058,
+            214.57026385162155
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.646639652646545,
+          "rotationErrorDeg": 29.378294092498777,
+          "rotationLowerBoundDeg": 29.253294092498777,
+          "kneeShiftMm": 214.8310596067706,
+          "kneeMotionMm": [
+            -133.94819668556408,
+            14.247938334675636,
+            167.3537003763721
+          ]
+        }
+      },
+      {
+        "index": 64,
+        "t": 2.6666666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 31.57017024973795,
+          "rotationLowerBoundDeg": 31.44517024973795,
+          "kneeShiftMm": 228.61507430594216,
+          "kneeMotionMm": [
+            -80.02144982979584,
+            -9.682269301712953,
+            213.93380618363716
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -26.81032787841508,
+          "rotationErrorDeg": 29.330074670307365,
+          "rotationLowerBoundDeg": 29.205074670307365,
+          "kneeShiftMm": 214.6437402354819,
+          "kneeMotionMm": [
+            -135.298556474237,
+            14.663212661166769,
+            165.98561995762807
+          ]
+        }
+      },
+      {
+        "index": 65,
+        "t": 2.7083333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 31.411899665561403,
+          "rotationLowerBoundDeg": 31.286899665561403,
+          "kneeShiftMm": 227.0281763670997,
+          "kneeMotionMm": [
+            -79.15446003254684,
+            -10.18538975571548,
+            212.5385192313408
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -27.025884545917773,
+          "rotationErrorDeg": 29.07239412825733,
+          "rotationLowerBoundDeg": 28.94739412825733,
+          "kneeShiftMm": 212.87615487838426,
+          "kneeMotionMm": [
+            -135.4027329361373,
+            14.487830487233566,
+            163.62292014569383
+          ]
+        }
+      },
+      {
+        "index": 66,
+        "t": 2.75,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 31.053402047444113,
+          "rotationLowerBoundDeg": 30.928402047444113,
+          "kneeShiftMm": 224.08734523682722,
+          "kneeMotionMm": [
+            -76.59813865167811,
+            -11.429038826260507,
+            210.2789588187442
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -27.28625774526272,
+          "rotationErrorDeg": 28.574566073504165,
+          "rotationLowerBoundDeg": 28.449566073504165,
+          "kneeShiftMm": 209.29542432953514,
+          "kneeMotionMm": [
+            -134.01663692836067,
+            13.6492437742472,
+            160.1805662871851
+          ]
+        }
+      },
+      {
+        "index": 67,
+        "t": 2.7916666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 30.482890882443435,
+          "rotationLowerBoundDeg": 30.357890882443435,
+          "kneeShiftMm": 219.743721685675,
+          "kneeMotionMm": [
+            -72.24298823099498,
+            -13.405962317694641,
+            207.09547084874714
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -27.579883347366728,
+          "rotationErrorDeg": 27.822249762783546,
+          "rotationLowerBoundDeg": 27.697249762783546,
+          "kneeShiftMm": 203.79262912265767,
+          "kneeMotionMm": [
+            -130.97792794731663,
+            12.122441698015907,
+            155.65752305182951
+          ]
+        }
+      },
+      {
+        "index": 68,
+        "t": 2.8333333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 29.70872898388925,
+          "rotationLowerBoundDeg": 29.58372898388925,
+          "kneeShiftMm": 214.08734062558622,
+          "kneeMotionMm": [
+            -66.07611387712164,
+            -16.02832625637385,
+            203.00352053216386
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -27.89576396307307,
+          "rotationErrorDeg": 26.82085597923516,
+          "rotationLowerBoundDeg": 26.69585597923516,
+          "kneeShiftMm": 196.38539175160474,
+          "kneeMotionMm": [
+            -126.22340639432869,
+            9.976404547537065,
+            150.11777084658328
+          ]
+        }
+      },
+      {
+        "index": 69,
+        "t": 2.875,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 28.74260476806637,
+          "rotationLowerBoundDeg": 28.61760476806637,
+          "kneeShiftMm": 207.12169052669145,
+          "kneeMotionMm": [
+            -58.30625001084791,
+            -19.118026701596456,
+            197.82385334267477
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -28.23323269219831,
+          "rotationErrorDeg": 25.572213854958285,
+          "rotationLowerBoundDeg": 25.447213854958285,
+          "kneeShiftMm": 187.12719808424586,
+          "kneeMotionMm": [
+            -119.97127269202682,
+            7.3796186578024,
+            143.41904761914066
+          ]
+        }
+      },
+      {
+        "index": 70,
+        "t": 2.9166666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 27.56531956136299,
+          "rotationLowerBoundDeg": 27.44031956136299,
+          "kneeShiftMm": 198.21472030018347,
+          "kneeMotionMm": [
+            -49.61998758717057,
+            -22.37747710522031,
+            190.59428295186177
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -28.63825613065678,
+          "rotationErrorDeg": 24.012033424901215,
+          "rotationLowerBoundDeg": 23.887033424901215,
+          "kneeShiftMm": 175.70445418486352,
+          "kneeMotionMm": [
+            -113.10792539164508,
+            4.6959818773560364,
+            134.37484953742793
+          ]
+        }
+      },
+      {
+        "index": 71,
+        "t": 2.9583333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 26.226042314465232,
+          "rotationLowerBoundDeg": 26.101042314465232,
+          "kneeShiftMm": 187.24064987401755,
+          "kneeMotionMm": [
+            -40.3700708401499,
+            -25.546556651011688,
+            181.04334229372358
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -29.173945187764946,
+          "rotationErrorDeg": 22.122595414212935,
+          "rotationLowerBoundDeg": 21.997595414212935,
+          "kneeShiftMm": 162.109613953113,
+          "kneeMotionMm": [
+            -106.25928503220226,
+            2.268273677032806,
+            122.40647946493115
+          ]
+        }
+      },
+      {
+        "index": 72,
+        "t": 3,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 24.857513528751262,
+          "rotationLowerBoundDeg": 24.732513528751262,
+          "kneeShiftMm": 174.83725873639818,
+          "kneeMotionMm": [
+            -30.4538922814932,
+            -28.4523804979353,
+            169.79720118825915
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -29.873373461756145,
+          "rotationErrorDeg": 19.973131599677757,
+          "rotationLowerBoundDeg": 19.848131599677757,
+          "kneeShiftMm": 146.8030698662564,
+          "kneeMotionMm": [
+            -99.46135000864386,
+            0.2956642124286035,
+            107.97450513564989
+          ]
+        }
+      },
+      {
+        "index": 73,
+        "t": 3.0416666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 23.622505424872358,
+          "rotationLowerBoundDeg": 23.497505424872358,
+          "kneeShiftMm": 162.17025759139707,
+          "kneeMotionMm": [
+            -19.589621036767756,
+            -31.00678743566576,
+            157.96840927164945
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -30.714705027809746,
+          "rotationErrorDeg": 17.692901746952323,
+          "rotationLowerBoundDeg": 17.567901746952323,
+          "kneeShiftMm": 130.5314520257192,
+          "kneeMotionMm": [
+            -92.32183301962253,
+            -1.1885910585910375,
+            92.26985622149309
+          ]
+        }
+      },
+      {
+        "index": 74,
+        "t": 3.0833333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 22.623074438357012,
+          "rotationLowerBoundDeg": 22.498074438357012,
+          "kneeShiftMm": 150.73460807970847,
+          "kneeMotionMm": [
+            -7.554794526700437,
+            -33.20168638531873,
+            146.8383300564726
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -31.6026321518908,
+          "rotationErrorDeg": 15.421561486888534,
+          "rotationLowerBoundDeg": 15.296561486888534,
+          "kneeShiftMm": 114.1115184049317,
+          "kneeMotionMm": [
+            -84.18625431198232,
+            -2.3164436503068098,
+            76.99835911506334
+          ]
+        }
+      },
+      {
+        "index": 75,
+        "t": 3.125,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 21.84269710144422,
+          "rotationLowerBoundDeg": 21.71769710144422,
+          "kneeShiftMm": 141.67267320751185,
+          "kneeMotionMm": [
+            5.51173542896588,
+            -35.02882894038428,
+            137.16321755262533
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -32.418393534804956,
+          "rotationErrorDeg": 13.230815764790114,
+          "rotationLowerBoundDeg": 13.105815764790114,
+          "kneeShiftMm": 97.98158804129532,
+          "kneeMotionMm": [
+            -74.60743469662333,
+            -3.2282523672666485,
+            63.43264671867657
+          ]
+        }
+      },
+      {
+        "index": 76,
+        "t": 3.1666666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 21.231272110584182,
+          "rotationLowerBoundDeg": 21.106272110584182,
+          "kneeShiftMm": 135.21099743831658,
+          "kneeMotionMm": [
+            19.09120412419049,
+            -36.4150553608219,
+            128.80793258344465
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -33.11273573547492,
+          "rotationErrorDeg": 11.123331232521808,
+          "rotationLowerBoundDeg": 10.998331232521808,
+          "kneeShiftMm": 82.28711393289265,
+          "kneeMotionMm": [
+            -63.899547855125206,
+            -3.8824174277950485,
+            51.70051970949396
+          ]
+        }
+      },
+      {
+        "index": 77,
+        "t": 3.2083333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 20.726862697664476,
+          "rotationLowerBoundDeg": 20.601862697664476,
+          "kneeShiftMm": 131.34164496885637,
+          "kneeMotionMm": [
+            32.701116106476,
+            -37.32613795933348,
+            121.60602013698455
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -33.63671249593521,
+          "rotationErrorDeg": 9.110941963469632,
+          "rotationLowerBoundDeg": 8.985941963469632,
+          "kneeShiftMm": 67.21581992074711,
+          "kneeMotionMm": [
+            -52.361510107601916,
+            -4.256730271153419,
+            41.92992909925383
+          ]
+        }
+      },
+      {
+        "index": 78,
+        "t": 3.25,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 20.321039299149845,
+          "rotationLowerBoundDeg": 20.196039299149845,
+          "kneeShiftMm": 129.55676726586023,
+          "kneeMotionMm": [
+            45.83932086142445,
+            -37.735482813357365,
+            115.15097022685681
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -34.01004623801857,
+          "rotationErrorDeg": 7.2139579317237565,
+          "rotationLowerBoundDeg": 7.0889579317237565,
+          "kneeShiftMm": 52.9695333062185,
+          "kneeMotionMm": [
+            -40.69341870747812,
+            -4.297245658588745,
+            33.63555874853577
+          ]
+        }
+      },
+      {
+        "index": 79,
+        "t": 3.2916666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 21,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 20.067418299003965,
+          "rotationLowerBoundDeg": 19.942418299003965,
+          "kneeShiftMm": 129.19027845624635,
+          "kneeMotionMm": [
+            58.096333032420716,
+            -37.65463649061296,
+            109.07370208509624
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -34.318775457887035,
+          "rotationErrorDeg": 5.456079121873103,
+          "rotationLowerBoundDeg": 5.331079121873103,
+          "kneeShiftMm": 39.69017168300197,
+          "kneeMotionMm": [
+            -29.70192053672345,
+            -3.9272200106452715,
+            26.03233734500851
+          ]
+        }
+      },
+      {
+        "index": 80,
+        "t": 3.3333333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 19.75,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.94370142515228,
+          "rotationLowerBoundDeg": 19.81870142515228,
+          "kneeShiftMm": 129.17202421224823,
+          "kneeMotionMm": [
+            60.82457765155795,
+            -37.609952279377744,
+            107.5698567543072
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -34.60201383096133,
+          "rotationErrorDeg": 3.867507179435905,
+          "rotationLowerBoundDeg": 3.742507179435905,
+          "kneeShiftMm": 27.517127701021696,
+          "kneeMotionMm": [
+            -19.705007078908167,
+            -3.1883396931159935,
+            18.940419819418352
+          ]
+        }
+      },
+      {
+        "index": 81,
+        "t": 3.375,
+        "isolatedSupport": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.837707096072762,
+          "rotationLowerBoundDeg": 19.712707096072762,
+          "kneeShiftMm": 129.04756556935837,
+          "kneeMotionMm": [
+            60.84462435327233,
+            -37.67981160237316,
+            107.38453177388581
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -34.85583311649498,
+          "rotationErrorDeg": 2.49975601594184,
+          "rotationLowerBoundDeg": 2.37475601594184,
+          "kneeShiftMm": 16.698446901228984,
+          "kneeMotionMm": [
+            -10.820445739869387,
+            -2.208273778762815,
+            12.525159073709796
+          ]
+        }
+      },
+      {
+        "index": 82,
+        "t": 3.4166666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 17,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.74437643120835,
+          "rotationLowerBoundDeg": 19.61937643120835,
+          "kneeShiftMm": 128.85024195028734,
+          "kneeMotionMm": [
+            60.88971960327223,
+            -37.70482128629104,
+            107.11290001232962
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 21,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 1.473606513191298,
+          "rotationLowerBoundDeg": 1.348606513191298,
+          "kneeShiftMm": 7.904943120527676,
+          "kneeMotionMm": [
+            -2.819122022394274,
+            -1.1799653982172975,
+            7.290292066895493
+          ]
+        }
+      },
+      {
+        "index": 83,
+        "t": 3.4583333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 16,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.664652028608398,
+          "rotationLowerBoundDeg": 19.539652028608398,
+          "kneeShiftMm": 128.21469906649486,
+          "kneeMotionMm": [
+            61.65365951860087,
+            -37.47737522183814,
+            105.98717691852077
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 20.5,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 1.0012825798189842,
+          "rotationLowerBoundDeg": 0.8762825798189842,
+          "kneeShiftMm": 4.523967340545148,
+          "kneeMotionMm": [
+            0.7254538958818696,
+            -0.6046695450016015,
+            4.424293376870087
+          ]
+        }
+      },
+      {
+        "index": 84,
+        "t": 3.5,
+        "isolatedSupport": {
+          "ankleDeg": 15,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.598943599966553,
+          "rotationLowerBoundDeg": 19.473943599966553,
+          "kneeShiftMm": 127.61214686392611,
+          "kneeMotionMm": [
+            60.817006938594155,
+            -37.59352868389543,
+            105.70183676428887
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 19.5,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0.6730046806215023,
+          "rotationLowerBoundDeg": 0.5480046806215023,
+          "kneeShiftMm": 3.21477336393869,
+          "kneeMotionMm": [
+            -0.6545687440245516,
+            -0.5379140234572644,
+            3.1011217396619273
+          ]
+        }
+      },
+      {
+        "index": 85,
+        "t": 3.5416666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 14.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.546864725228478,
+          "rotationLowerBoundDeg": 19.421864725228478,
+          "kneeShiftMm": 127.32892355912183,
+          "kneeMotionMm": [
+            61.90783181826494,
+            -37.41458252702062,
+            104.78656473334202
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 19,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0.40613102395212847,
+          "rotationLowerBoundDeg": 0.28113102395212847,
+          "kneeShiftMm": 1.5795278294738904,
+          "kneeMotionMm": [
+            0.26614346539554495,
+            -0.23910858739523144,
+            1.538474212765234
+          ]
+        }
+      },
+      {
+        "index": 86,
+        "t": 3.5833333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 14,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.508702530498688,
+          "rotationLowerBoundDeg": 19.383702530498688,
+          "kneeShiftMm": 127.04608409403549,
+          "kneeMotionMm": [
+            61.733341099442335,
+            -37.440197338465154,
+            104.5367576672695
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18.5,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0.21921847300019445,
+          "rotationLowerBoundDeg": 0.09421847300019445,
+          "kneeShiftMm": 0.9268382923189199,
+          "kneeMotionMm": [
+            -0.11625558726990198,
+            -0.1676603026233292,
+            0.9041039107654802
+          ]
+        }
+      },
+      {
+        "index": 87,
+        "t": 3.625,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.484004583819917,
+          "rotationLowerBoundDeg": 19.359004583819917,
+          "kneeShiftMm": 126.86417206234624,
+          "kneeMotionMm": [
+            60.573720451679556,
+            -37.635980585530746,
+            104.923188614681
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18.25,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0.09840670815091143,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 0.37380802047790085,
+          "kneeMotionMm": [
+            0.15734636017594728,
+            -0.043930831182592556,
+            0.3362211194803122
+          ]
+        }
+      },
+      {
+        "index": 88,
+        "t": 3.6666666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46992465054509,
+          "rotationLowerBoundDeg": 19.34492465054509,
+          "kneeShiftMm": 126.84195793454519,
+          "kneeMotionMm": [
+            61.693069976514316,
+            -37.41991438436998,
+            104.31968853964365
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -34.98853323888175,
+          "rotationErrorDeg": 0.07652632101755236,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 0.5722886712536274,
+          "kneeMotionMm": [
+            -0.45478460033867435,
+            -0.10713610251644745,
+            0.3304650451675939
+          ]
+        }
+      },
+      {
+        "index": 89,
+        "t": 3.7083333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.464811269600396,
+          "rotationLowerBoundDeg": 19.339811269600396,
+          "kneeShiftMm": 126.83639768902654,
+          "kneeMotionMm": [
+            62.129443980842815,
+            -37.33457314628641,
+            104.08426210212954
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -34.998504875244585,
+          "rotationErrorDeg": 0.009986899783161807,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 0.07468584079942543,
+          "kneeMotionMm": [
+            -0.05934551023682039,
+            -0.014024468430573478,
+            0.043120755047754145
+          ]
+        }
+      },
+      {
+        "index": 90,
+        "t": 3.75,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ]
+        }
+      },
+      {
+        "index": 91,
+        "t": 3.7916666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ]
+        }
+      },
+      {
+        "index": 92,
+        "t": 3.8333333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ]
+        }
+      },
+      {
+        "index": 93,
+        "t": 3.875,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ]
+        }
+      },
+      {
+        "index": 94,
+        "t": 3.9166666666666665,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ]
+        }
+      },
+      {
+        "index": 95,
+        "t": 3.9583333333333335,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
+          ]
+        }
+      },
+      {
+        "index": 96,
+        "t": 4,
+        "isolatedSupport": {
+          "ankleDeg": 13.5,
+          "subtalarDeg": -15,
+          "rotationErrorDeg": 19.46406217218671,
+          "rotationLowerBoundDeg": 19.33906217218671,
+          "kneeShiftMm": 126.83571355216488,
+          "kneeMotionMm": [
+            62.19492673064736,
+            -37.32171302050025,
+            104.04892627255529
+          ]
+        },
+        "sampledStanceExtension": {
+          "ankleDeg": 18,
+          "subtalarDeg": -35,
+          "rotationErrorDeg": 0,
+          "rotationLowerBoundDeg": 0,
+          "kneeShiftMm": 2.371437420133774e-13,
+          "kneeMotionMm": [
+            1.6653345369377348e-13,
+            -1.6653345369377348e-13,
+            -2.7755575615628914e-14
           ]
         }
       }
