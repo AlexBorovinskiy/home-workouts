@@ -1,0 +1,6010 @@
+{
+  "referenceSequence": "pronation",
+  "stepDeg": 0.25,
+  "sides": {
+    "r": {
+      "talocrural": {
+        "side": "r",
+        "supportedAngleDeg": [
+          -25,
+          23
+        ],
+        "neutralAngleDeg": 0,
+        "neutralGlideM": [
+          0,
+          0,
+          0
+        ],
+        "referenceFrame": "Pinned CT neutral; reference bone frame at zero relative motion",
+        "pivotM": [
+          0.020554501261560307,
+          -0.8813377929524339,
+          0.1811617337046643
+        ],
+        "calibratedAxis": [
+          -0.07300393947146874,
+          0.003013063093515664,
+          0.9973271009415321
+        ],
+        "interpretation": "Engineering profile support bounds in the CT model; clinical ROM is unmeasured."
+      },
+      "subtalar": {
+        "pivotM": [
+          0.016795294870927298,
+          -0.8940215801785336,
+          0.17807933499738032
+        ],
+        "axis": [
+          0.9242488232085179,
+          0.2376192798811762,
+          0.29883304808274064
+        ],
+        "supportDeg": [
+          -15,
+          9
+        ]
+      },
+      "axisAngleDeg": 76.62776641014207,
+      "footPitchDeg": -26.769738077020403,
+      "neutralHits": [],
+      "meshes": [
+        {
+          "name": "TIBIA",
+          "file": "TIBIA_RIGHT.stl",
+          "triangles": 153136
+        },
+        {
+          "name": "FIBULA",
+          "file": "FIBULA_RIGHT.stl",
+          "triangles": 57344
+        },
+        {
+          "name": "TALUS",
+          "file": "TALUS_RIGHT.stl",
+          "triangles": 24408
+        },
+        {
+          "name": "CALCANEUS",
+          "file": "CALCANEUS_RIGHT.stl",
+          "triangles": 37552
+        }
+      ],
+      "motions": {
+        "ankle": {
+          "range": [
+            -25,
+            23
+          ],
+          "sampleCount": 193,
+          "neutralError": 1.1102230246251565e-16,
+          "maxIndependenceError": 6.661338147750939e-16,
+          "beforeHitFrames": 92,
+          "afterHitFrames": 0,
+          "dense": [
+            {
+              "angle": -25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS",
+                "FIBULA–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 1.5265566588595902e-16,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–TIBIA",
+                  "TALUS–FIBULA",
+                  "FIBULA–CALCANEUS"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 2.572929550799322,
+                    "p90Mm": 6.735726965800581,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 4.129414733752779,
+                    "p90Mm": 6.914118559678285,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.2165819276207583,
+                    "p90Mm": 1.4113454199345898,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.296052632421211,
+                    "p90Mm": 1.3953774179050047,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 2.9841030162284863,
+                "hotspots": [
+                  {
+                    "pair": "TIBIA–TALUS",
+                    "triangles": 297,
+                    "centerM": [
+                      0.013303164794543765,
+                      -0.8649403002069371,
+                      0.18074444209993518
+                    ]
+                  },
+                  {
+                    "pair": "FIBULA–TALUS",
+                    "triangles": 187,
+                    "centerM": [
+                      0.005766933421401957,
+                      -0.8787808231736066,
+                      0.1965385880091404
+                    ]
+                  },
+                  {
+                    "pair": "FIBULA–CALCANEUS",
+                    "triangles": 49,
+                    "centerM": [
+                      -0.0022281984789706173,
+                      -0.8740676154827577,
+                      0.1880997655207348
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 3.6721072292859698,
+                    "p90Mm": 8.156344320039723,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 3.516473036617021,
+                    "p90Mm": 5.799761271963265,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.216581927620827,
+                    "p90Mm": 1.411345419934622,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.296052632421212,
+                    "p90Mm": 1.3953774179049874,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 3.4703389975794456,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": -24.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS",
+                "FIBULA–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -24.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS",
+                "FIBULA–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 1.249000902703301e-16
+            },
+            {
+              "angle": -24.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS",
+                "FIBULA–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 1.6653345369377348e-16
+            },
+            {
+              "angle": -24,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS",
+                "FIBULA–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -23.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -23.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -23.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.2297563141416834e-16
+            },
+            {
+              "angle": -23,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -22.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -22.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -22.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -22,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -21.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -21.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -21.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.3578276957665336e-16
+            },
+            {
+              "angle": -21,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -20.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -20.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -20.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.6653345369377348e-16
+            },
+            {
+              "angle": -20,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -19.75,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -19.5,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -19.25,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -19,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1796119636642288e-16
+            },
+            {
+              "angle": -18.75,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 9.31871767251291e-17
+            },
+            {
+              "angle": -18.5,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -18.25,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.3183898417423734e-16
+            },
+            {
+              "angle": -18,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -17.75,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -17.5,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -17.25,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -17,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 5.551115123125783e-16
+            },
+            {
+              "angle": -16.75,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -16.5,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 5.551115123125783e-16
+            },
+            {
+              "angle": -16.25,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -16,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -15.75,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -15.5,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -15.25,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -15,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -14.75,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -14.5,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.0408340855860843e-16
+            },
+            {
+              "angle": -14.25,
+              "before": [],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": -14,
+              "before": [],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": -13.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -13.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -13.25,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -13,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -12.75,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -12.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -12.25,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1449174941446927e-16
+            },
+            {
+              "angle": -12,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -11.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -11.5,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -11.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -11,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -10.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -10.5,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -10.25,
+              "before": [],
+              "after": [],
+              "independenceError": 1.0408340855860843e-16
+            },
+            {
+              "angle": -10,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -9.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -9.5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -9.25,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -9,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -8.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -8.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -8.25,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -8,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -7.75,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1275702593849246e-16
+            },
+            {
+              "angle": -7.5,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -7.25,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -7,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -6.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -6.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -6.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -6,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -5.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -5.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -5.25,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -5,
+              "before": [],
+              "after": [],
+              "independenceError": 6.661338147750939e-16
+            },
+            {
+              "angle": -4.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -4.5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1188966420050406e-16
+            },
+            {
+              "angle": -4.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -4,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -3.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -3.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -3.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -3,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1145598333150986e-16
+            },
+            {
+              "angle": -2.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -2.5,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -2.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -2,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -1.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -1.5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1123914289701275e-16
+            },
+            {
+              "angle": -1.25,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -1,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -0.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -0.5,
+              "before": [],
+              "after": [],
+              "independenceError": 5.551115123125783e-16
+            },
+            {
+              "angle": -0.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 0,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16,
+              "beforeContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.2165819276207581,
+                    "p90Mm": 1.4113454199345647,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.2960526324212598,
+                    "p90Mm": 1.3953774179050495,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 2.204902926905561e-13,
+                "hotspots": []
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.2165819276207581,
+                    "p90Mm": 1.4113454199345647,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.2960526324212598,
+                    "p90Mm": 1.3953774179050495,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 2.204902926905561e-13,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": 0.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 0.5,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 0.75,
+              "before": [],
+              "after": [],
+              "independenceError": 6.661338147750939e-16
+            },
+            {
+              "angle": 1,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 1.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 1.5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1123914289701275e-16
+            },
+            {
+              "angle": 1.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 2,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 2.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 2.5,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 2.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 3,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1039888621333649e-16
+            },
+            {
+              "angle": 3.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 3.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 3.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 4,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 4.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 4.5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1210650463500116e-16
+            },
+            {
+              "angle": 4.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 5,
+              "before": [],
+              "after": [],
+              "independenceError": 6.661338147750939e-16
+            },
+            {
+              "angle": 5.25,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 5.5,
+              "before": [],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": 5.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 6,
+              "before": [],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": 6.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 6.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 6.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 7,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 7.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 7.5,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 7.75,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1015494072452725e-16
+            },
+            {
+              "angle": 8,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 8.25,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 8.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 8.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 9,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 9.25,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1188966420050406e-16
+            },
+            {
+              "angle": 9.5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1188966420050406e-16
+            },
+            {
+              "angle": 9.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 10,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 10.25,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 10.5,
+              "before": [],
+              "after": [],
+              "independenceError": 6.661338147750939e-16
+            },
+            {
+              "angle": 10.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 11,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 11.25,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 11.5,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 11.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 12,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.3010426069826053e-16
+            },
+            {
+              "angle": 12.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 12.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 12.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 13,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 13.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 13.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 13.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 14,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 14.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": 14.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 14.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1449174941446927e-16
+            },
+            {
+              "angle": 15,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.2836953722228372e-16
+            },
+            {
+              "angle": 15.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 15.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 15.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 16,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.0061396160665481e-16
+            },
+            {
+              "angle": 16.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 16.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 5.551115123125783e-16
+            },
+            {
+              "angle": 16.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.3214123765630257e-16
+            },
+            {
+              "angle": 17,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 17.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.0061396160665481e-16
+            },
+            {
+              "angle": 17.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 17.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 18,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 18.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.0721404233166032e-16
+            },
+            {
+              "angle": 18.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1796119636642288e-16
+            },
+            {
+              "angle": 18.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.3877787807814457e-16
+            },
+            {
+              "angle": 19,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.6653345369377348e-16
+            },
+            {
+              "angle": 19.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 19.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 19.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 20,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 20.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1796119636642288e-16
+            },
+            {
+              "angle": 20.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 20.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 21,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 21.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.5265566588595902e-16
+            },
+            {
+              "angle": 21.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 21.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 22,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 22.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": 22.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 22.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 23,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–TIBIA",
+                  "TALUS–FIBULA"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 2.5759552714349154,
+                    "p90Mm": 4.910089392455829,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.6983099285466299,
+                    "p90Mm": 5.2719645040905005,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.21658192762072,
+                    "p90Mm": 1.411345419934595,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.2960526324210973,
+                    "p90Mm": 1.3953774179048897,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 0.9348354450358418,
+                "hotspots": [
+                  {
+                    "pair": "TIBIA–TALUS",
+                    "triangles": 249,
+                    "centerM": [
+                      0.028192744687470832,
+                      -0.8629006531908776,
+                      0.17728779971407024
+                    ]
+                  },
+                  {
+                    "pair": "FIBULA–TALUS",
+                    "triangles": 241,
+                    "centerM": [
+                      0.009437471434841728,
+                      -0.8707732865292245,
+                      0.19482333580678435
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 3.0319342716296034,
+                    "p90Mm": 6.017072226959912,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 4.213639166523725,
+                    "p90Mm": 8.072795303585012,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.2165819276207397,
+                    "p90Mm": 1.411345419934555,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.2960526324210306,
+                    "p90Mm": 1.395377417904871,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 3.5273321698297386,
+                "hotspots": []
+              }
+            }
+          ],
+          "rendered": [
+            {
+              "angle": -25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS",
+                "FIBULA–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 1.5265566588595902e-16,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–TIBIA",
+                  "TALUS–FIBULA",
+                  "FIBULA–CALCANEUS"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 2.572929550799322,
+                    "p90Mm": 6.735726965800581,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 4.129414733752779,
+                    "p90Mm": 6.914118559678285,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.2165819276207583,
+                    "p90Mm": 1.4113454199345898,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.296052632421211,
+                    "p90Mm": 1.3953774179050047,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 2.9841030162284863,
+                "hotspots": [
+                  {
+                    "pair": "TIBIA–TALUS",
+                    "triangles": 297,
+                    "centerM": [
+                      0.013303164794543765,
+                      -0.8649403002069371,
+                      0.18074444209993518
+                    ]
+                  },
+                  {
+                    "pair": "FIBULA–TALUS",
+                    "triangles": 187,
+                    "centerM": [
+                      0.005766933421401957,
+                      -0.8787808231736066,
+                      0.1965385880091404
+                    ]
+                  },
+                  {
+                    "pair": "FIBULA–CALCANEUS",
+                    "triangles": 49,
+                    "centerM": [
+                      -0.0022281984789706173,
+                      -0.8740676154827577,
+                      0.1880997655207348
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 3.6721072292859698,
+                    "p90Mm": 8.156344320039723,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 3.516473036617021,
+                    "p90Mm": 5.799761271963265,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.216581927620827,
+                    "p90Mm": 1.411345419934622,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.296052632421212,
+                    "p90Mm": 1.3953774179049874,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 3.4703389975794456,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": -21,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -17,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 5.551115123125783e-16
+            },
+            {
+              "angle": -13,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -9,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -5,
+              "before": [],
+              "after": [],
+              "independenceError": 6.661338147750939e-16
+            },
+            {
+              "angle": -1,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 0,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16,
+              "beforeContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.2165819276207581,
+                    "p90Mm": 1.4113454199345647,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.2960526324212598,
+                    "p90Mm": 1.3953774179050495,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 2.204902926905561e-13,
+                "hotspots": []
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.2165819276207581,
+                    "p90Mm": 1.4113454199345647,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.2960526324212598,
+                    "p90Mm": 1.3953774179050495,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 2.204902926905561e-13,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": 3,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1039888621333649e-16
+            },
+            {
+              "angle": 7,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 11,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 15,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.2836953722228372e-16
+            },
+            {
+              "angle": 19,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.6653345369377348e-16
+            },
+            {
+              "angle": 23,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–TIBIA",
+                  "TALUS–FIBULA"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 2.5759552714349154,
+                    "p90Mm": 4.910089392455829,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.6983099285466299,
+                    "p90Mm": 5.2719645040905005,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.21658192762072,
+                    "p90Mm": 1.411345419934595,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.2960526324210973,
+                    "p90Mm": 1.3953774179048897,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 0.9348354450358418,
+                "hotspots": [
+                  {
+                    "pair": "TIBIA–TALUS",
+                    "triangles": 249,
+                    "centerM": [
+                      0.028192744687470832,
+                      -0.8629006531908776,
+                      0.17728779971407024
+                    ]
+                  },
+                  {
+                    "pair": "FIBULA–TALUS",
+                    "triangles": 241,
+                    "centerM": [
+                      0.009437471434841728,
+                      -0.8707732865292245,
+                      0.19482333580678435
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 3.0319342716296034,
+                    "p90Mm": 6.017072226959912,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 4.213639166523725,
+                    "p90Mm": 8.072795303585012,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.2165819276207397,
+                    "p90Mm": 1.411345419934555,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.2960526324210306,
+                    "p90Mm": 1.395377417904871,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 3.5273321698297386,
+                "hotspots": []
+              }
+            }
+          ]
+        },
+        "subtalar": {
+          "range": [
+            -15,
+            9
+          ],
+          "sampleCount": 97,
+          "neutralError": 1.1102230246251565e-16,
+          "maxIndependenceError": 0,
+          "beforeHitFrames": 24,
+          "afterHitFrames": 0,
+          "dense": [
+            {
+              "angle": -15,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–CALCANEUS"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.6509718554894122,
+                    "p90Mm": 3.8712364932160273,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 2.3605662409403156,
+                    "p90Mm": 2.6705873278416083,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 1.4989035363879304,
+                "hotspots": [
+                  {
+                    "pair": "TALUS–CALCANEUS",
+                    "triangles": 98,
+                    "centerM": [
+                      0.0015910019687737128,
+                      -0.8807548063390983,
+                      0.17826291699423846
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.909316624705102,
+                    "p90Mm": 3.8143749399473186,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 2.0333335118353695,
+                    "p90Mm": 2.504349039466721,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 1.4300155764986742,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": -14.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -14.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -14.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -14,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -13.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -13.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -13.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -13,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -12.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -12.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -12.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -12,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -11.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -11.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -11.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -11,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -10.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -10.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -10.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -10,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -9.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -9.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -9.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -9,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -8.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -8.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -8.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -8,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -7.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -7.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -7.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -7,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -6.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -6.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -6.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -6,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -5.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -5.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -5.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -4.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -4.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -4.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -4,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -3.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -3.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -3.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -3,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -2.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -2.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -2.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -2,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -1.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -1.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -1.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -1,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -0.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -0.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -0.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 0,
+              "before": [],
+              "after": [],
+              "independenceError": 0,
+              "beforeContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.2165819276207581,
+                    "p90Mm": 1.4113454199345647,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.2960526324212598,
+                    "p90Mm": 1.3953774179050495,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 2.204902926905561e-13,
+                "hotspots": []
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.2165819276207581,
+                    "p90Mm": 1.4113454199345647,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.2960526324212598,
+                    "p90Mm": 1.3953774179050495,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 2.204902926905561e-13,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": 0.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 0.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 0.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 1,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 1.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 1.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 1.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 2,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 2.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 2.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 2.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 3,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 3.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 3.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 3.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 4,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 4.25,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 4.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 4.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 5.25,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 5.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 5.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 6,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 6.25,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 6.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 6.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 7,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 7.25,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 7.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 7.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 8,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 8.25,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 8.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 8.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 9,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–CALCANEUS"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1223411067004858,
+                    "p90Mm": 1.962329981499176,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0387919173321063,
+                    "p90Mm": 1.6267515155552348,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 0.3515015360092053,
+                "hotspots": [
+                  {
+                    "pair": "TALUS–CALCANEUS",
+                    "triangles": 254,
+                    "centerM": [
+                      0.021105164125960443,
+                      -0.8895561747456439,
+                      0.16543526400351255
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.8806693660594986,
+                    "p90Mm": 2.9189399433969627,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.7855064582980078,
+                    "p90Mm": 2.4095356927089555,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 1.153541264315709,
+                "hotspots": []
+              }
+            }
+          ],
+          "rendered": [
+            {
+              "angle": -15,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–CALCANEUS"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.6509718554894122,
+                    "p90Mm": 3.8712364932160273,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 2.3605662409403156,
+                    "p90Mm": 2.6705873278416083,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 1.4989035363879304,
+                "hotspots": [
+                  {
+                    "pair": "TALUS–CALCANEUS",
+                    "triangles": 98,
+                    "centerM": [
+                      0.0015910019687737128,
+                      -0.8807548063390983,
+                      0.17826291699423846
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.909316624705102,
+                    "p90Mm": 3.8143749399473186,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 2.0333335118353695,
+                    "p90Mm": 2.504349039466721,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 1.4300155764986742,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": -11,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -7,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -3,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 0,
+              "before": [],
+              "after": [],
+              "independenceError": 0,
+              "beforeContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.2165819276207581,
+                    "p90Mm": 1.4113454199345647,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.2960526324212598,
+                    "p90Mm": 1.3953774179050495,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 2.204902926905561e-13,
+                "hotspots": []
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.2165819276207581,
+                    "p90Mm": 1.4113454199345647,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.2960526324212598,
+                    "p90Mm": 1.3953774179050495,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 2.204902926905561e-13,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": 1,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 9,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–CALCANEUS"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1223411067004858,
+                    "p90Mm": 1.962329981499176,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0387919173321063,
+                    "p90Mm": 1.6267515155552348,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 0.3515015360092053,
+                "hotspots": [
+                  {
+                    "pair": "TALUS–CALCANEUS",
+                    "triangles": 254,
+                    "centerM": [
+                      0.021105164125960443,
+                      -0.8895561747456439,
+                      0.16543526400351255
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.8305255830881704,
+                    "p90Mm": 1.9142085620917293,
+                    "standingMedianMm": 1.8305255830881704
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.8877156852356163,
+                    "p90Mm": 2.4568087413229276,
+                    "standingMedianMm": 1.8877156852356163
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.8806693660594986,
+                    "p90Mm": 2.9189399433969627,
+                    "standingMedianMm": 1.2165819276206549
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.7855064582980078,
+                    "p90Mm": 2.4095356927089555,
+                    "standingMedianMm": 1.2960526324211425
+                  }
+                },
+                "gapErrorMm": 1.153541264315709,
+                "hotspots": []
+              }
+            }
+          ]
+        }
+      }
+    },
+    "l": {
+      "talocrural": {
+        "side": "l",
+        "supportedAngleDeg": [
+          -16,
+          21
+        ],
+        "neutralAngleDeg": 0,
+        "neutralGlideM": [
+          0,
+          0,
+          0
+        ],
+        "referenceFrame": "Pinned CT neutral; reference bone frame at zero relative motion",
+        "pivotM": [
+          0.020724203617134812,
+          -0.8781332523874819,
+          -0.15838618451728453
+        ],
+        "calibratedAxis": [
+          0.1253637128503148,
+          0.12093161017279162,
+          0.9847128947878158
+        ],
+        "interpretation": "Engineering profile support bounds in the CT model; clinical ROM is unmeasured."
+      },
+      "subtalar": {
+        "pivotM": [
+          0.01861779243187843,
+          -0.8945416922251377,
+          -0.15897227778696565
+        ],
+        "axis": [
+          -0.872063040142498,
+          -0.30692493611884386,
+          0.3811864866517013
+        ],
+        "supportDeg": [
+          -15,
+          8
+        ]
+      },
+      "axisAngleDeg": 76.76666520900649,
+      "footPitchDeg": -22.285090835568262,
+      "neutralHits": [],
+      "meshes": [
+        {
+          "name": "TIBIA",
+          "file": "TIBIA_LEFT.stl",
+          "triangles": 155956
+        },
+        {
+          "name": "FIBULA",
+          "file": "FIBULA_LEFT.stl",
+          "triangles": 59108
+        },
+        {
+          "name": "TALUS",
+          "file": "TALUS_LEFT.stl",
+          "triangles": 24772
+        },
+        {
+          "name": "CALCANEUS",
+          "file": "CALCANEUS_LEFT.stl",
+          "triangles": 37620
+        }
+      ],
+      "motions": {
+        "ankle": {
+          "range": [
+            -16,
+            21
+          ],
+          "sampleCount": 149,
+          "neutralError": 1.1102230246251565e-16,
+          "maxIndependenceError": 8.881784197001252e-16,
+          "beforeHitFrames": 62,
+          "afterHitFrames": 0,
+          "dense": [
+            {
+              "angle": -16,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 9.71445146547012e-17,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–FIBULA"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 2.5816079979880557,
+                    "p90Mm": 4.791380023101305,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.9666551166431274,
+                    "p90Mm": 5.246340177733589,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801373298,
+                    "p90Mm": 1.3927851167281393,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346707234,
+                    "p90Mm": 1.240839039596006,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 1.7489553527682682,
+                "hotspots": [
+                  {
+                    "pair": "FIBULA–TALUS",
+                    "triangles": 91,
+                    "centerM": [
+                      0.0037156549892379577,
+                      -0.8800583377439917,
+                      -0.17627768820978296
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 2.3928076473342443,
+                    "p90Mm": 5.056835663977521,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.886514854960089,
+                    "p90Mm": 4.879230601574285,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801373107,
+                    "p90Mm": 1.3927851167282133,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346706126,
+                    "p90Mm": 1.2408390395959543,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 1.480014740431451,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": -15.75,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -15.5,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -15.25,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 5.551115123125783e-16
+            },
+            {
+              "angle": -15,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -14.75,
+              "before": [],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": -14.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -14.25,
+              "before": [],
+              "after": [],
+              "independenceError": 8.881784197001252e-16
+            },
+            {
+              "angle": -14,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -13.75,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1796119636642288e-16
+            },
+            {
+              "angle": -13.5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -13.25,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1796119636642288e-16
+            },
+            {
+              "angle": -13,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -12.75,
+              "before": [],
+              "after": [],
+              "independenceError": 9.020562075079397e-17
+            },
+            {
+              "angle": -12.5,
+              "before": [],
+              "after": [],
+              "independenceError": 9.71445146547012e-17
+            },
+            {
+              "angle": -12.25,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1449174941446927e-16
+            },
+            {
+              "angle": -12,
+              "before": [],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": -11.75,
+              "before": [],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": -11.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -11.25,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -11,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -10.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -10.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -10.25,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -10,
+              "before": [],
+              "after": [],
+              "independenceError": 1.0408340855860843e-16
+            },
+            {
+              "angle": -9.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -9.5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.0408340855860843e-16
+            },
+            {
+              "angle": -9.25,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -9,
+              "before": [],
+              "after": [],
+              "independenceError": 5.551115123125783e-16
+            },
+            {
+              "angle": -8.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -8.5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1796119636642288e-16
+            },
+            {
+              "angle": -8.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -8,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -7.75,
+              "before": [],
+              "after": [],
+              "independenceError": 1.0755285551056204e-16
+            },
+            {
+              "angle": -7.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -7.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -7,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -6.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -6.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -6.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -6,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -5.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -5.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -5.25,
+              "before": [],
+              "after": [],
+              "independenceError": 1.0755285551056204e-16
+            },
+            {
+              "angle": -5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -4.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -4.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -4.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -4,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -3.75,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -3.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -3.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -3,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -2.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -2.5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -2.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -2,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -1.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -1.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -1.25,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": -1,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -0.75,
+              "before": [],
+              "after": [],
+              "independenceError": 6.661338147750939e-16
+            },
+            {
+              "angle": -0.5,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": -0.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 0,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 0.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 0.5,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 0.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 1,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 1.25,
+              "before": [],
+              "after": [],
+              "independenceError": 1.111307226797642e-16
+            },
+            {
+              "angle": 1.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 1.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 2,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 2.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 2.5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.109138822452671e-16
+            },
+            {
+              "angle": 2.75,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 3,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 3.25,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 3.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 3.75,
+              "before": [],
+              "after": [],
+              "independenceError": 1.100465205072787e-16
+            },
+            {
+              "angle": 4,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16,
+              "beforeContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7036562484365843,
+                    "p90Mm": 2.077357156163513,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.7997208709760917,
+                    "p90Mm": 2.73040440226439,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.129876580137467,
+                    "p90Mm": 1.3927851167283505,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346711628,
+                    "p90Mm": 1.2408390395960553,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 0.2959306424510888,
+                "hotspots": []
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.5174470664285962,
+                    "p90Mm": 2.0114439558644897,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.720234089753098,
+                    "p90Mm": 2.60919474790277,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801374957,
+                    "p90Mm": 1.39278511672825,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346711635,
+                    "p90Mm": 1.2408390395960618,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 0.5616266056820998,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": 4.25,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 4.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 4.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 5,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1157795607591448e-16
+            },
+            {
+              "angle": 5.25,
+              "before": [],
+              "after": [],
+              "independenceError": 1.078984449530418e-16
+            },
+            {
+              "angle": 5.5,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 5.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 6,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 6.25,
+              "before": [],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": 6.5,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 6.75,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 7,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 7.25,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 7.5,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 7.75,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1188966420050406e-16
+            },
+            {
+              "angle": 8,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 8.25,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 8.5,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 8.75,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.2620113287731272e-16
+            },
+            {
+              "angle": 9,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 9.25,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": 9.5,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1709383462843448e-16
+            },
+            {
+              "angle": 9.75,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1449174941446927e-16
+            },
+            {
+              "angle": 10,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.0408340855860843e-16
+            },
+            {
+              "angle": 10.25,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 10.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 10.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": 11,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 11.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 11.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 11.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 12,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": 12.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1622647289044608e-16
+            },
+            {
+              "angle": 12.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 12.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.2663481374630692e-16
+            },
+            {
+              "angle": 13,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 13.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 13.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.0755285551056204e-16
+            },
+            {
+              "angle": 13.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1796119636642288e-16
+            },
+            {
+              "angle": 14,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 14.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 14.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 14.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 15,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 15.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 15.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 15.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.491862189340054e-16
+            },
+            {
+              "angle": 16,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1449174941446927e-16
+            },
+            {
+              "angle": 16.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.2836953722228372e-16
+            },
+            {
+              "angle": 16.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 6.661338147750939e-16
+            },
+            {
+              "angle": 16.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 17,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 17.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 17.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": 17.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 18,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 18.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 18.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.0755285551056204e-16
+            },
+            {
+              "angle": 18.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 19,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 19.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.3183898417423734e-16
+            },
+            {
+              "angle": 19.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 19.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 20,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 20.25,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 20.5,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 20.75,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.3183898417423734e-16
+            },
+            {
+              "angle": 21,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–TIBIA",
+                  "TALUS–FIBULA"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 2.065736367003489,
+                    "p90Mm": 4.464468744702444,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.9949014684042654,
+                    "p90Mm": 5.513796603482277,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801370607,
+                    "p90Mm": 1.3927851167277494,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346705802,
+                    "p90Mm": 1.240839039595941,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 0.42208789999936625,
+                "hotspots": [
+                  {
+                    "pair": "TIBIA–TALUS",
+                    "triangles": 290,
+                    "centerM": [
+                      0.02913091766135367,
+                      -0.8626437889321653,
+                      -0.16045593402345187
+                    ]
+                  },
+                  {
+                    "pair": "FIBULA–TALUS",
+                    "triangles": 186,
+                    "centerM": [
+                      0.009348276929804993,
+                      -0.869379430400397,
+                      -0.17548515948182508
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 2.8311700982363037,
+                    "p90Mm": 7.079070314119618,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 4.190159085374237,
+                    "p90Mm": 8.18855443729035,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801371584,
+                    "p90Mm": 1.3927851167278618,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.006801334670561,
+                    "p90Mm": 1.2408390395960012,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 3.2220214217476864,
+                "hotspots": []
+              }
+            }
+          ],
+          "rendered": [
+            {
+              "angle": -16,
+              "before": [
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 9.71445146547012e-17,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–FIBULA"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 2.5816079979880557,
+                    "p90Mm": 4.791380023101305,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.9666551166431274,
+                    "p90Mm": 5.246340177733589,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801373298,
+                    "p90Mm": 1.3927851167281393,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346707234,
+                    "p90Mm": 1.240839039596006,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 1.7489553527682682,
+                "hotspots": [
+                  {
+                    "pair": "FIBULA–TALUS",
+                    "triangles": 91,
+                    "centerM": [
+                      0.0037156549892379577,
+                      -0.8800583377439917,
+                      -0.17627768820978296
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 2.3928076473342443,
+                    "p90Mm": 5.056835663977521,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.886514854960089,
+                    "p90Mm": 4.879230601574285,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801373107,
+                    "p90Mm": 1.3927851167282133,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346706126,
+                    "p90Mm": 1.2408390395959543,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 1.480014740431451,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": -12,
+              "before": [],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": -8,
+              "before": [],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": -4,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16
+            },
+            {
+              "angle": 0,
+              "before": [],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 4,
+              "before": [],
+              "after": [],
+              "independenceError": 2.220446049250313e-16,
+              "beforeContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7036562484365843,
+                    "p90Mm": 2.077357156163513,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.7997208709760917,
+                    "p90Mm": 2.73040440226439,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.129876580137467,
+                    "p90Mm": 1.3927851167283505,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346711628,
+                    "p90Mm": 1.2408390395960553,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 0.2959306424510888,
+                "hotspots": []
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.5174470664285962,
+                    "p90Mm": 2.0114439558644897,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.720234089753098,
+                    "p90Mm": 2.60919474790277,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801374957,
+                    "p90Mm": 1.39278511672825,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346711635,
+                    "p90Mm": 1.2408390395960618,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 0.5616266056820998,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": 8,
+              "before": [
+                "TIBIA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 4.440892098500626e-16
+            },
+            {
+              "angle": 12,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 3.3306690738754696e-16
+            },
+            {
+              "angle": 16,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1449174941446927e-16
+            },
+            {
+              "angle": 20,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16
+            },
+            {
+              "angle": 21,
+              "before": [
+                "TIBIA–TALUS",
+                "FIBULA–TALUS"
+              ],
+              "after": [],
+              "independenceError": 1.1102230246251565e-16,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–TIBIA",
+                  "TALUS–FIBULA"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 2.065736367003489,
+                    "p90Mm": 4.464468744702444,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 1.9949014684042654,
+                    "p90Mm": 5.513796603482277,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801370607,
+                    "p90Mm": 1.3927851167277494,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346705802,
+                    "p90Mm": 1.240839039595941,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 0.42208789999936625,
+                "hotspots": [
+                  {
+                    "pair": "TIBIA–TALUS",
+                    "triangles": 290,
+                    "centerM": [
+                      0.02913091766135367,
+                      -0.8626437889321653,
+                      -0.16045593402345187
+                    ]
+                  },
+                  {
+                    "pair": "FIBULA–TALUS",
+                    "triangles": 186,
+                    "centerM": [
+                      0.009348276929804993,
+                      -0.869379430400397,
+                      -0.17548515948182508
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 2.8311700982363037,
+                    "p90Mm": 7.079070314119618,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 4.190159085374237,
+                    "p90Mm": 8.18855443729035,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801371584,
+                    "p90Mm": 1.3927851167278618,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.006801334670561,
+                    "p90Mm": 1.2408390395960012,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 3.2220214217476864,
+                "hotspots": []
+              }
+            }
+          ]
+        },
+        "subtalar": {
+          "range": [
+            -15,
+            8
+          ],
+          "sampleCount": 93,
+          "neutralError": 1.1102230246251565e-16,
+          "maxIndependenceError": 0,
+          "beforeHitFrames": 27,
+          "afterHitFrames": 0,
+          "dense": [
+            {
+              "angle": -15,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–CALCANEUS",
+                  "TALUS–NAVICULAR"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7240273802315924,
+                    "p90Mm": 1.8539701437764646,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.075280381631459,
+                    "p90Mm": 2.411079959063539,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.765174270967004,
+                    "p90Mm": 3.73036383482447,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 0.7927015206938147,
+                    "p90Mm": 1.5094652144108165,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 0.8493975048066603,
+                "hotspots": [
+                  {
+                    "pair": "TALUS–CALCANEUS",
+                    "triangles": 45,
+                    "centerM": [
+                      0.005665787201893313,
+                      -0.884886164851205,
+                      -0.14818286933471464
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7240273802315924,
+                    "p90Mm": 1.8539701437764646,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.075280381631459,
+                    "p90Mm": 2.411079959063539,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.9258339937142894,
+                    "p90Mm": 3.766114996567881,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 0.9977406368083862,
+                    "p90Mm": 1.7102497796144487,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 0.8050181114393743,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": -14.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -14.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -14.25,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -14,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -13.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -13.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -13.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -13,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -12.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -12.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -12.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -12,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -11.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -11.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -11.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -11,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -10.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -10.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -10.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -10,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -9.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -9.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -9.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -9,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -8.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -8.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -8.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -8,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -7.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -7.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -7.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -7,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -6.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -6.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -6.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -6,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -5.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -5.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -5.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -4.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -4.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -4.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -4,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -3.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -3.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -3.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -3,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -2.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -2.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -2.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -2,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -1.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -1.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -1.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -1,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -0.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -0.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -0.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 0,
+              "before": [],
+              "after": [],
+              "independenceError": 0,
+              "beforeContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7240273802315924,
+                    "p90Mm": 1.8539701437764646,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.075280381631459,
+                    "p90Mm": 2.411079959063539,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801373432,
+                    "p90Mm": 1.3927851167281358,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346708122,
+                    "p90Mm": 1.2408390395959383,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 2.3869795029440866e-13,
+                "hotspots": []
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7240273802315924,
+                    "p90Mm": 1.8539701437764646,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.075280381631459,
+                    "p90Mm": 2.411079959063539,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801373432,
+                    "p90Mm": 1.3927851167281358,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346708122,
+                    "p90Mm": 1.2408390395959383,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 2.3869795029440866e-13,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": 0.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 0.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 0.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 1,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 1.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 1.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 1.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 2,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 2.25,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 2.5,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 2.75,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 3,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 3.25,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 3.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 3.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 4,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 4.25,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 4.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 4.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 5.25,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 5.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 5.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 6,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 6.25,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 6.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 6.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 7,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 7.25,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 7.5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 7.75,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 8,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–CALCANEUS"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7240273802315924,
+                    "p90Mm": 1.8539701437764646,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.075280381631459,
+                    "p90Mm": 2.411079959063539,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 0.9304187939517503,
+                    "p90Mm": 1.7870722808209523,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.086905759103749,
+                    "p90Mm": 1.5222298975193387,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 0.2795622106185276,
+                "hotspots": [
+                  {
+                    "pair": "TALUS–CALCANEUS",
+                    "triangles": 229,
+                    "centerM": [
+                      0.022578998724520453,
+                      -0.8898059938776804,
+                      -0.1465443560666793
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7240273802315924,
+                    "p90Mm": 1.8539701437764646,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.075280381631459,
+                    "p90Mm": 2.411079959063539,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.8959691124359752,
+                    "p90Mm": 2.692398892831423,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.6507610847684122,
+                    "p90Mm": 2.033311211240064,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 1.4100522823964707,
+                "hotspots": []
+              }
+            }
+          ],
+          "rendered": [
+            {
+              "angle": -15,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–CALCANEUS",
+                  "TALUS–NAVICULAR"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7240273802315924,
+                    "p90Mm": 1.8539701437764646,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.075280381631459,
+                    "p90Mm": 2.411079959063539,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.765174270967004,
+                    "p90Mm": 3.73036383482447,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 0.7927015206938147,
+                    "p90Mm": 1.5094652144108165,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 0.8493975048066603,
+                "hotspots": [
+                  {
+                    "pair": "TALUS–CALCANEUS",
+                    "triangles": 45,
+                    "centerM": [
+                      0.005665787201893313,
+                      -0.884886164851205,
+                      -0.14818286933471464
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7240273802315924,
+                    "p90Mm": 1.8539701437764646,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.075280381631459,
+                    "p90Mm": 2.411079959063539,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.9258339937142894,
+                    "p90Mm": 3.766114996567881,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 0.9977406368083862,
+                    "p90Mm": 1.7102497796144487,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 0.8050181114393743,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": -11,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -7,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": -3,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 0,
+              "before": [],
+              "after": [],
+              "independenceError": 0,
+              "beforeContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7240273802315924,
+                    "p90Mm": 1.8539701437764646,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.075280381631459,
+                    "p90Mm": 2.411079959063539,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801373432,
+                    "p90Mm": 1.3927851167281358,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346708122,
+                    "p90Mm": 1.2408390395959383,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 2.3869795029440866e-13,
+                "hotspots": []
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7240273802315924,
+                    "p90Mm": 1.8539701437764646,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.075280381631459,
+                    "p90Mm": 2.411079959063539,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.1298765801373432,
+                    "p90Mm": 1.3927851167281358,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.0068013346708122,
+                    "p90Mm": 1.2408390395959383,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 2.3869795029440866e-13,
+                "hotspots": []
+              }
+            },
+            {
+              "angle": 1,
+              "before": [],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 5,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0
+            },
+            {
+              "angle": 8,
+              "before": [
+                "TALUS–CALCANEUS"
+              ],
+              "after": [],
+              "independenceError": 0,
+              "beforeContacts": {
+                "hits": [
+                  "TALUS–CALCANEUS"
+                ],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7240273802315924,
+                    "p90Mm": 1.8539701437764646,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.075280381631459,
+                    "p90Mm": 2.411079959063539,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 0.9304187939517503,
+                    "p90Mm": 1.7870722808209523,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.086905759103749,
+                    "p90Mm": 1.5222298975193387,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 0.2795622106185276,
+                "hotspots": [
+                  {
+                    "pair": "TALUS–CALCANEUS",
+                    "triangles": 229,
+                    "centerM": [
+                      0.022578998724520453,
+                      -0.8898059938776804,
+                      -0.1465443560666793
+                    ]
+                  }
+                ]
+              },
+              "afterContacts": {
+                "hits": [],
+                "gaps": {
+                  "TIBIA": {
+                    "medianMm": 1.7240273802315924,
+                    "p90Mm": 1.8539701437764646,
+                    "standingMedianMm": 1.7240273802315924
+                  },
+                  "FIBULA": {
+                    "medianMm": 2.075280381631459,
+                    "p90Mm": 2.411079959063539,
+                    "standingMedianMm": 2.075280381631459
+                  },
+                  "CALCANEUS": {
+                    "medianMm": 1.8959691124359752,
+                    "p90Mm": 2.692398892831423,
+                    "standingMedianMm": 1.1298765801372228
+                  },
+                  "NAVICULAR": {
+                    "medianMm": 1.6507610847684122,
+                    "p90Mm": 2.033311211240064,
+                    "standingMedianMm": 1.0068013346706939
+                  }
+                },
+                "gapErrorMm": 1.4100522823964707,
+                "hotspots": []
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "registration": {
+    "reference": "pronation",
+    "bones": [
+      {
+        "file": "TIBIA_RIGHT.stl",
+        "body": "tibia_r",
+        "triangles": 153136
+      },
+      {
+        "file": "FIBULA_RIGHT.stl",
+        "body": "tibia_r",
+        "triangles": 57344
+      },
+      {
+        "file": "PATELLA_RIGHT.stl",
+        "body": "patella_r",
+        "triangles": 14984
+      },
+      {
+        "file": "CALCANEUS_RIGHT.stl",
+        "body": "calcn_r",
+        "triangles": 37552
+      },
+      {
+        "file": "CUBOID_RIGHT.stl",
+        "body": "calcn_r",
+        "triangles": 10848
+      },
+      {
+        "file": "INTERMEDIATE_CUNEIFORM_RIGHT.stl",
+        "body": "calcn_r",
+        "triangles": 4640
+      },
+      {
+        "file": "LATERAL_CUNEIFORM_RIGHT.stl",
+        "body": "calcn_r",
+        "triangles": 6492
+      },
+      {
+        "file": "MEDIAL_CUNEIFORM_RIGHT.stl",
+        "body": "calcn_r",
+        "triangles": 9284
+      },
+      {
+        "file": "METATARSAL_1_RIGHT.stl",
+        "body": "calcn_r",
+        "triangles": 15872
+      },
+      {
+        "file": "METATARSAL_2_RIGHT.stl",
+        "body": "calcn_r",
+        "triangles": 10604
+      },
+      {
+        "file": "METATARSAL_3_RIGHT.stl",
+        "body": "calcn_r",
+        "triangles": 10220
+      },
+      {
+        "file": "METATARSAL_4_RIGHT.stl",
+        "body": "calcn_r",
+        "triangles": 9856
+      },
+      {
+        "file": "METATARSAL_5_RIGHT.stl",
+        "body": "calcn_r",
+        "triangles": 10832
+      },
+      {
+        "file": "NAVICULAR_RIGHT.stl",
+        "body": "calcn_r",
+        "triangles": 9996
+      },
+      {
+        "file": "PHALANGE_FOOT_1_RIGHT.stl",
+        "body": "toes_r",
+        "triangles": 8088
+      },
+      {
+        "file": "PHALANGE_FOOT_2_RIGHT.stl",
+        "body": "toes_r",
+        "triangles": 5204
+      },
+      {
+        "file": "PHALANGE_FOOT_3_RIGHT.stl",
+        "body": "toes_r",
+        "triangles": 4448
+      },
+      {
+        "file": "PHALANGE_FOOT_4_RIGHT.stl",
+        "body": "toes_r",
+        "triangles": 4048
+      },
+      {
+        "file": "PHALANGE_FOOT_5_RIGHT.stl",
+        "body": "toes_r",
+        "triangles": 3620
+      },
+      {
+        "file": "TALUS_RIGHT.stl",
+        "body": "talus_r",
+        "triangles": 24408
+      },
+      {
+        "file": "TIBIA_LEFT.stl",
+        "body": "tibia_l",
+        "triangles": 155956
+      },
+      {
+        "file": "FIBULA_LEFT.stl",
+        "body": "tibia_l",
+        "triangles": 59108
+      },
+      {
+        "file": "PATELLA_LEFT.stl",
+        "body": "patella_l",
+        "triangles": 14636
+      },
+      {
+        "file": "CALCANEUS_LEFT.stl",
+        "body": "calcn_l",
+        "triangles": 37620
+      },
+      {
+        "file": "CUBOID_LEFT.stl",
+        "body": "calcn_l",
+        "triangles": 11000
+      },
+      {
+        "file": "INTERMEDIATE_CUNEIFORM_LEFT.stl",
+        "body": "calcn_l",
+        "triangles": 4864
+      },
+      {
+        "file": "LATERAL_CUNEIFORM_LEFT.stl",
+        "body": "calcn_l",
+        "triangles": 6668
+      },
+      {
+        "file": "MEDIAL_CUNEIFORM_LEFT.stl",
+        "body": "calcn_l",
+        "triangles": 9308
+      },
+      {
+        "file": "METATARSAL_1_LEFT.stl",
+        "body": "calcn_l",
+        "triangles": 15876
+      },
+      {
+        "file": "METATARSAL_2_LEFT.stl",
+        "body": "calcn_l",
+        "triangles": 11468
+      },
+      {
+        "file": "METATARSAL_3_LEFT.stl",
+        "body": "calcn_l",
+        "triangles": 10712
+      },
+      {
+        "file": "METATARSAL_4_LEFT.stl",
+        "body": "calcn_l",
+        "triangles": 10436
+      },
+      {
+        "file": "METATARSAL_5_LEFT.stl",
+        "body": "calcn_l",
+        "triangles": 10636
+      },
+      {
+        "file": "NAVICULAR_LEFT.stl",
+        "body": "calcn_l",
+        "triangles": 10528
+      },
+      {
+        "file": "PHALANGE_FOOT_1_LEFT.stl",
+        "body": "toes_l",
+        "triangles": 9564
+      },
+      {
+        "file": "PHALANGE_FOOT_2_LEFT.stl",
+        "body": "toes_l",
+        "triangles": 5548
+      },
+      {
+        "file": "PHALANGE_FOOT_3_LEFT.stl",
+        "body": "toes_l",
+        "triangles": 5020
+      },
+      {
+        "file": "PHALANGE_FOOT_4_LEFT.stl",
+        "body": "toes_l",
+        "triangles": 4480
+      },
+      {
+        "file": "PHALANGE_FOOT_5_LEFT.stl",
+        "body": "toes_l",
+        "triangles": 3660
+      },
+      {
+        "file": "TALUS_LEFT.stl",
+        "body": "talus_l",
+        "triangles": 24772
+      }
+    ],
+    "metrics": [
+      {
+        "side": "R",
+        "kneeMm": 2.712995304092987,
+        "patellaMm": 1.6943040507587546,
+        "ankleMm": 1.742807169242363,
+        "fibulaMm": 1.5112156453357986,
+        "subtalarMm": 0.5905030733228718
+      },
+      {
+        "side": "L",
+        "kneeMm": 2.6650379133503646,
+        "patellaMm": 1.9827908108377705,
+        "ankleMm": 1.7376845798332632,
+        "fibulaMm": 1.096691755140913,
+        "subtalarMm": 0.7564822345210456
+      }
+    ],
+    "method": "same donor transform, static reference only; phalanges grouped by toe; unchanged movement rig"
+  }
+}
