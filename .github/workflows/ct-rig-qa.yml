@@ -57,9 +57,6 @@ jobs:
     if: github.ref == 'refs/heads/codex/reference-first'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
-    permissions:
-      actions: read
-      contents: read
     outputs:
       visual-artifact: ${{ steps.visual-artifact.outputs.artifact-id }}
     steps:
@@ -67,17 +64,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-ct-browser
-      - name: Recover completed deep-squat render
-        id: recover-render
-        continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: visual-squat-diagnostics
-          path: qa-results/demo
-          run-id: 46589642808
-          github-token: ${{ github.token }}
       - name: Render Visual-First cycle independently
-        if: steps.recover-render.outcome != 'success'
         env:
           CT_VISUAL_SQUAT: '1'
           CT_QA_OUTPUT_DIR: qa-results/demo
@@ -171,8 +158,7 @@ jobs:
           fi
           cp "$RUNNER_TEMP/visual-squat.zip" visual-squat.zip
           cp "$RUNNER_TEMP/visual-squat/visual-squat.json" visual-squat.json
-          render_sha=8e3bfc3e3ec6f821e88f95365475f735ac534d4e
-          printf '# VISUAL-FIRST CT squat\n\nOpen visual-squat.html from the extracted visual-squat.zip.\n\nProcedural visual approximation. Source commit: %s.\n' "$render_sha" > README.md
+          printf '# VISUAL-FIRST CT squat\n\nOpen visual-squat.html from the extracted visual-squat.zip.\n\nProcedural visual approximation. Source commit: %s.\n' "$GITHUB_SHA" > README.md
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add README.md visual-squat.json visual-squat.zip

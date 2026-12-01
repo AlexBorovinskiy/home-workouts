@@ -709,7 +709,8 @@ window.__squatReserveAudit=async(reference=null)=>{
      const h=hipCenter.clone().applyMatrix4(p.r.moves.get("pelvis"));
      const k=knee.geom.center.clone().applyMatrix4(p.r.moves.get("femur_"+side));
      return [side,{thighRiseDeg:Math.atan2(k.y-h.y,k.x-h.x)/rad,
-      shinForwardDeg:Math.atan2(k.x-ankle.x,k.y-ankle.y)/rad}];
+      shinForwardDeg:Math.atan2(k.x-ankle.x,k.y-ankle.y)/rad,
+      kneeOutMm:(k.z-ankle.z)*(side==="r"?1000:-1000)}];
     }));
     return {depthMm:(start.y-root.y)*1000,kneeDeg:knee,pelvisBackMm:(start.x-root.x)*1000,legSilhouette,
      trunkLeanDeg:lean+pelvisPitchDeg,footErrorMm,ankleAnchorErrorMm,intersectionPairs,
@@ -717,8 +718,8 @@ window.__squatReserveAudit=async(reference=null)=>{
      checks};
    }
 
-   // Compare the side silhouette with the supplied stills. The target is a
-   // nearly horizontal thigh and a forward shin, with both feet pinned.
+   // Match the side silhouette and avoid excessive knee spread in front.
+   // Treat modest outward travel as a visual target for this existing stance.
    // Hip/ankle envelopes and the balance proxy are reported separately.
    const trials=[];
    for(const profile of visualSquatProfiles){
@@ -733,7 +734,7 @@ window.__squatReserveAudit=async(reference=null)=>{
     if(samples.length!==8)continue;
     const lowest=samples.at(-1);
     const silhouetteError=Object.values(lowest.legSilhouette).reduce((sum,leg)=>
-     sum+Math.abs(leg.thighRiseDeg-4)+Math.abs(leg.shinForwardDeg-26),0);
+     sum+Math.abs(leg.thighRiseDeg-4)+Math.abs(leg.shinForwardDeg-26)+.18*Math.abs(leg.kneeOutMm-62),0);
     const crossLegHits=samples.reduce((sum,row)=>sum+row.checks.crossHits.length,0);
     const intersectionScore=samples.reduce((sum,row)=>sum+row.intersectionPairs.length,0);
     trials.push({...profile,crossLegHits,intersectionScore,silhouetteError,depthMm:lowest.depthMm,
