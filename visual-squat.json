@@ -229,7 +229,15 @@
         "fibulaResidual": [
           0,
           0
-        ]
+        ],
+        "talarGuide": {
+          "alignAxis": false,
+          "blend": 0.67,
+          "window": {
+            "centerDeg": 0.14875868495675348,
+            "halfWidthDeg": 0.85
+          }
+        }
       },
       "l": {
         "subtalarShift": 9,
@@ -238,7 +246,15 @@
         "fibulaResidual": [
           0,
           0
-        ]
+        ],
+        "talarGuide": {
+          "alignAxis": false,
+          "blend": 1,
+          "window": {
+            "centerDeg": 0.3579378141812697,
+            "halfWidthDeg": 0.85
+          }
+        }
       }
     },
     "kneeGlide": {
@@ -1117,7 +1133,15 @@
             "fibulaResidual": [
               0,
               0
-            ]
+            ],
+            "talarGuide": {
+              "alignAxis": false,
+              "blend": 0.67,
+              "window": {
+                "centerDeg": 0.14875868495675348,
+                "halfWidthDeg": 0.85
+              }
+            }
           },
           "newHits": 0,
           "totalHits": 68,
@@ -1425,7 +1449,15 @@
             "fibulaResidual": [
               0,
               0
-            ]
+            ],
+            "talarGuide": {
+              "alignAxis": false,
+              "blend": 1,
+              "window": {
+                "centerDeg": 0.3579378141812697,
+                "halfWidthDeg": 0.85
+              }
+            }
           },
           "newHits": 0,
           "totalHits": 50,
@@ -1732,54 +1764,376 @@
             "alignAxis": false,
             "blend": 1
           },
-          "newHits": 5,
-          "removed": 9,
-          "exceedsFit": false
+          "newHits": 9,
+          "removed": 18,
+          "visibleRemoved": 9,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348
+          ]
         },
         {
           "talarGuide": {
             "alignAxis": true,
             "blend": 1
           },
-          "newHits": 4,
-          "removed": 9,
-          "exceedsFit": false
+          "newHits": 8,
+          "removed": 17,
+          "visibleRemoved": 9,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505
+          ]
         },
         {
           "talarGuide": {
             "alignAxis": false,
             "blend": 0.67
           },
-          "newHits": 4,
+          "newHits": 8,
+          "removed": 12,
+          "visibleRemoved": 6,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67
+          },
+          "newHits": 7,
+          "removed": 10,
+          "visibleRemoved": 5,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505,
+            0.3903943379497292
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.3903943379497292,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 2,
           "removed": 6,
-          "exceedsFit": false
+          "visibleRemoved": 3,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505,
+            0.3903943379497292
+          ]
         },
         {
           "talarGuide": {
             "alignAxis": true,
-            "blend": 0.67
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.2514232414062505,
+              "halfWidthDeg": 0.85
+            }
           },
-          "newHits": 4,
+          "newHits": 2,
+          "removed": 6,
+          "visibleRemoved": 3,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.14875868495675348,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
           "removed": 5,
-          "exceedsFit": false
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505,
+            0.3903943379497292
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.2514232414062505,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 5,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505,
+            0.3903943379497292
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.2514232414062505,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 2,
+          "removed": 5,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.14875868495675348,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 5,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505,
+            0.3903943379497292
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.14875868495675348,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 3,
+          "removed": 5,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.14875868495675348,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 1,
+          "removed": 5,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.2514232414062505,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 1,
+          "removed": 5,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.14875868495675348,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
+          "removed": 4,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505,
+            0.3903943379497292
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.2514232414062505,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 4,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505,
+            0.3903943379497292
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.2514232414062505,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
+          "removed": 4,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505,
+            0.3903943379497292
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.3903943379497292,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 4,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.2514232414062505,
+            0.3903943379497292
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.14875868495675348,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 3,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.14875868495675348,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 3,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.14875868495675348,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 3,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.14875868495675348,
+            0.2514232414062505
+          ]
         },
         {
           "talarGuide": {
             "alignAxis": false,
             "blend": 0.33
           },
-          "newHits": 3,
+          "newHits": 6,
           "removed": 1,
-          "exceedsFit": false
+          "visibleRemoved": 1,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.2514232414062505
+          ]
         },
         {
           "talarGuide": {
             "alignAxis": true,
             "blend": 0.33
           },
-          "newHits": 3,
+          "newHits": 5,
           "removed": 1,
-          "exceedsFit": false
+          "visibleRemoved": 1,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.2514232414062505
+          ]
         }
       ],
       "l": [
@@ -1788,54 +2142,668 @@
             "alignAxis": false,
             "blend": 1
           },
-          "newHits": 4,
-          "removed": 10,
-          "exceedsFit": false
+          "newHits": 7,
+          "removed": 20,
+          "visibleRemoved": 10,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
         },
         {
           "talarGuide": {
             "alignAxis": true,
             "blend": 1
           },
-          "newHits": 4,
+          "newHits": 7,
+          "removed": 20,
+          "visibleRemoved": 10,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67
+          },
+          "newHits": 5,
+          "removed": 17,
+          "visibleRemoved": 9,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697,
+            0.5223245196056148,
+            0.7268239863603299
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67
+          },
+          "newHits": 6,
           "removed": 10,
-          "exceedsFit": false
+          "visibleRemoved": 5,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697,
+            0.5223245196056148
+          ]
         },
         {
           "talarGuide": {
             "alignAxis": false,
-            "blend": 0.67
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.3579378141812697,
+              "halfWidthDeg": 0.85
+            }
           },
-          "newHits": 3,
+          "newHits": 0,
+          "removed": 10,
+          "visibleRemoved": 4,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697,
+            0.5223245196056148,
+            0.7268239863603299
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.5223245196056148,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
           "removed": 9,
-          "exceedsFit": false
+          "visibleRemoved": 4,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697,
+            0.5223245196056148,
+            0.7268239863603299
+          ]
         },
         {
           "talarGuide": {
             "alignAxis": true,
-            "blend": 0.67
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.3579378141812697,
+              "halfWidthDeg": 0.85
+            }
           },
-          "newHits": 3,
+          "newHits": 2,
+          "removed": 9,
+          "visibleRemoved": 4,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.13638016074297,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
+          "removed": 8,
+          "visibleRemoved": 4,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697,
+            0.5223245196056148
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.23050972800920633,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
+          "removed": 8,
+          "visibleRemoved": 4,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697,
+            0.5223245196056148
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.23050972800920633,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 1,
+          "removed": 8,
+          "visibleRemoved": 4,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.3579378141812697,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 7,
+          "visibleRemoved": 4,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697,
+            0.5223245196056148
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.3579378141812697,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
+          "removed": 7,
+          "visibleRemoved": 4,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697,
+            0.5223245196056148
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.3579378141812697,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
+          "removed": 7,
+          "visibleRemoved": 4,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697,
+            0.5223245196056148
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.3579378141812697,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 7,
+          "visibleRemoved": 4,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697,
+            0.5223245196056148
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.3579378141812697,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 1,
+          "removed": 7,
+          "visibleRemoved": 4,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.7268239863603299,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 1,
+          "removed": 7,
+          "visibleRemoved": 3,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.3579378141812697,
+            0.5223245196056148,
+            0.7268239863603299
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.5223245196056148,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 1,
+          "removed": 7,
+          "visibleRemoved": 3,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697,
+            0.5223245196056148
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.23050972800920633,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
+          "removed": 6,
+          "visibleRemoved": 3,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697,
+            0.5223245196056148
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.13638016074297,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 6,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.23050972800920633,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 6,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.13638016074297,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 6,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.13638016074297,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
+          "removed": 6,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 1,
+            "window": {
+              "centerDeg": 0.23050972800920633,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 6,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.13638016074297,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
           "removed": 5,
-          "exceedsFit": false
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.23050972800920633,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 5,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.5223245196056148,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 5,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.3579378141812697,
+            0.5223245196056148
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.23050972800920633,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
+          "removed": 5,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.3579378141812697,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 5,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.13638016074297,
+              "halfWidthDeg": 0.85
+            }
+          },
+          "newHits": 0,
+          "removed": 4,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.23050972800920633,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 4,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633,
+            0.3579378141812697
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.13638016074297,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 3,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.13638016074297,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 3,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.5223245196056148,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 3,
+          "visibleRemoved": 2,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.3579378141812697,
+            0.5223245196056148
+          ]
         },
         {
           "talarGuide": {
             "alignAxis": false,
             "blend": 0.33
           },
-          "newHits": 2,
-          "removed": 1,
-          "exceedsFit": false
+          "newHits": 3,
+          "removed": 2,
+          "visibleRemoved": 1,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297,
+            0.23050972800920633
+          ]
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67,
+            "window": {
+              "centerDeg": 0.7268239863603299,
+              "halfWidthDeg": 0.5
+            }
+          },
+          "newHits": 0,
+          "removed": 2,
+          "visibleRemoved": 0,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.7268239863603299
+          ]
         },
         {
           "talarGuide": {
             "alignAxis": true,
             "blend": 0.33
           },
-          "newHits": 2,
-          "removed": 0,
-          "exceedsFit": false
+          "newHits": 4,
+          "removed": 1,
+          "visibleRemoved": 0,
+          "exceedsFit": false,
+          "helpfulAt": [
+            0.13638016074297
+          ]
         }
       ]
     }
@@ -2117,13 +3085,10 @@
         },
         "after": {
           "ct": {
-            "twistDeg": 20.25142323951566,
-            "swingDeg": 0.05220237369971902
+            "twistDeg": 20.25142323951567,
+            "swingDeg": 0.05220237369971708
           },
-          "hits": [
-            "TALUS–TIBIA",
-            "TALUS–FIBULA"
-          ],
+          "hits": [],
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 6.572520305780927e-14,
@@ -2136,31 +3101,10 @@
           },
           "relativeToQualifiedUpperBound": {
             "angleDeg": 23,
-            "orientationErrorDeg": 2.7490723478057677,
-            "pivotErrorMm": 0.7180703308172458
+            "orientationErrorDeg": 2.749072347806828,
+            "pivotErrorMm": 0.6749287313087419
           },
-          "hotspot": [
-            {
-              "pair": "TALUS–TIBIA",
-              "triangleHits": 25,
-              "sectionCount": 50,
-              "centroidFromPivotMm": {
-                "anterior": 8.230010115765587,
-                "lateral": -5.207212375393784,
-                "vertical": 18.969276077175024
-              }
-            },
-            {
-              "pair": "TALUS–FIBULA",
-              "triangleHits": 12,
-              "sectionCount": 24,
-              "centroidFromPivotMm": {
-                "anterior": -10.719403392801661,
-                "lateral": 15.083202033811972,
-                "vertical": 11.449963300413923
-              }
-            }
-          ]
+          "hotspot": []
         }
       },
       {
@@ -2452,8 +3396,8 @@
         },
         "after": {
           "ct": {
-            "twistDeg": 18.071369888195317,
-            "swingDeg": 0.02990156477359398
+            "twistDeg": 18.071369888195328,
+            "swingDeg": 0.029901564773593514
           },
           "hits": [
             "TALUS–TIBIA"
@@ -2471,17 +3415,17 @@
           "relativeToQualifiedUpperBound": {
             "angleDeg": 21,
             "orientationErrorDeg": 2.9287827233634114,
-            "pivotErrorMm": 1.243734296383322
+            "pivotErrorMm": 1.2385545022523532
           },
           "hotspot": [
             {
               "pair": "TALUS–TIBIA",
-              "triangleHits": 12,
-              "sectionCount": 24,
+              "triangleHits": 5,
+              "sectionCount": 10,
               "centroidFromPivotMm": {
-                "anterior": 10.698483647567976,
-                "lateral": 2.6901026854885046,
-                "vertical": 15.431498117750685
+                "anterior": 10.950040342388641,
+                "lateral": 2.5160412746515775,
+                "vertical": 15.497409255168183
               }
             }
           ]
@@ -5957,41 +6901,41 @@
       "ankleFit": {
         "r": {
           "ct": {
-            "twistDeg": 20.010158900698514,
-            "swingDeg": 0.0021155799798785353
+            "twistDeg": 20.010158900698528,
+            "swingDeg": 0.0021155799798762884
           },
           "standing": {
             "twistDeg": 20.00000000000001,
             "swingDeg": 9.253109518783227e-16
           },
           "travel": {
-            "twistDeg": 0.010158900698508945,
-            "swingDeg": 0.0021155799798794903
+            "twistDeg": 0.010158900698518629,
+            "swingDeg": 0.0021155799798773063
           },
           "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.0772263016070842,
-              "p90Mm": 1.4428377271958683,
+              "medianMm": 1.0772262260610996,
+              "p90Mm": 1.4428384448037015,
               "standingMedianMm": 1.0783884603559504
             },
             "FIBULA": {
-              "medianMm": 1.9617454761551714,
-              "p90Mm": 3.0627052303564914,
+              "medianMm": 1.9617458844505153,
+              "p90Mm": 3.0627060262544865,
               "standingMedianMm": 1.96323592035634
             },
             "CALCANEUS": {
-              "medianMm": 1.1543172076863573,
-              "p90Mm": 1.501737057382168,
+              "medianMm": 1.154316352784911,
+              "p90Mm": 1.501736149458246,
               "standingMedianMm": 1.1543172076862451
             },
             "NAVICULAR": {
-              "medianMm": 2.493297176485262,
-              "p90Mm": 2.8984304612910137,
+              "medianMm": 2.493297212888646,
+              "p90Mm": 2.8984298795808177,
               "standingMedianMm": 2.493297176485342
             }
           },
-          "gapErrorMm": 0.0026526029502269566,
+          "gapErrorMm": 0.0026531615053135837,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": -6.372680161348399e-14,
@@ -6005,41 +6949,41 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.009313123099552,
-            "swingDeg": 0.003903755523645187
+            "twistDeg": 18.009313123099567,
+            "swingDeg": 0.003903755523644593
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.009313123099557247,
-            "swingDeg": 0.0039037555236441316
+            "twistDeg": 0.009313123099570116,
+            "swingDeg": 0.003903755523643537
           },
           "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.306079275955427,
-              "p90Mm": 1.8096860026993669,
+              "medianMm": 1.3060798836109555,
+              "p90Mm": 1.8096859204693834,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.6587318726376878,
-              "p90Mm": 3.1128138806777517,
+              "medianMm": 1.6587329937124087,
+              "p90Mm": 3.112813725164822,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7665167351691698,
-              "p90Mm": 1.134169956270569,
+              "medianMm": 0.7665156210883709,
+              "p90Mm": 1.1341680928371143,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1290462883573147,
-              "p90Mm": 3.0031115899851857,
+              "medianMm": 2.1290464649021574,
+              "p90Mm": 3.0031124209540163,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.002785651151399726,
+          "gapErrorMm": 0.0027852130466676783,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 0.00016434423718680868,
@@ -6110,7 +7054,7 @@
               "hipX": 4.6993668978753735,
               "hipY": 4.865908943839557,
               "knee": 0.024660398567291603,
-              "ankle": 18.009313123099552,
+              "ankle": 18.009313123099567,
               "subtalar": -35
             },
             "hipAllowed": true,
@@ -6429,41 +7373,41 @@
       "ankleFit": {
         "r": {
           "ct": {
-            "twistDeg": 20.077849620391156,
-            "swingDeg": 0.016198495737318786
+            "twistDeg": 20.077849620391163,
+            "swingDeg": 0.016198495737316528
           },
           "standing": {
             "twistDeg": 20.00000000000001,
             "swingDeg": 9.253109518783227e-16
           },
           "travel": {
-            "twistDeg": 0.07784962039115015,
-            "swingDeg": 0.01619849573731915
+            "twistDeg": 0.07784962039115984,
+            "swingDeg": 0.016198495737316854
           },
           "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.069488668018682,
-              "p90Mm": 1.4376246913663617,
+              "medianMm": 1.0694457072665995,
+              "p90Mm": 1.4392315559795958,
               "standingMedianMm": 1.0783884603559504
             },
             "FIBULA": {
-              "medianMm": 1.9518144624130482,
-              "p90Mm": 3.065487294342723,
+              "medianMm": 1.952725775179501,
+              "p90Mm": 3.0672679610412117,
               "standingMedianMm": 1.96323592035634
             },
             "CALCANEUS": {
-              "medianMm": 1.1543172076863573,
-              "p90Mm": 1.501737057382168,
+              "medianMm": 1.1524086572780567,
+              "p90Mm": 1.4997090296367703,
               "standingMedianMm": 1.1543172076862451
             },
             "NAVICULAR": {
-              "medianMm": 2.493297176485262,
-              "p90Mm": 2.8984304612910137,
+              "medianMm": 2.493380748681203,
+              "p90Mm": 2.8971341780814495,
               "standingMedianMm": 2.493297176485342
             }
           },
-          "gapErrorMm": 0.02032125028075238,
+          "gapErrorMm": 0.02144502087023925,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": -7.505107646466058e-14,
@@ -6477,15 +7421,15 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.071369888195317,
-            "swingDeg": 0.02990156477359398
+            "twistDeg": 18.071369888195328,
+            "swingDeg": 0.029901564773593514
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.07136988819531695,
+            "twistDeg": 0.07136988819532691,
             "swingDeg": 0.029901564773593514
           },
           "hits": [
@@ -6493,27 +7437,27 @@
           ],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.2995338607186273,
-              "p90Mm": 1.8059232986749445,
+              "medianMm": 1.3011579706354595,
+              "p90Mm": 1.8038171630675088,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.6467538723070965,
-              "p90Mm": 3.099581432181713,
+              "medianMm": 1.6497782667342005,
+              "p90Mm": 3.099161770742949,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7665167351691698,
-              "p90Mm": 1.134169956270569,
+              "medianMm": 0.7635418350485651,
+              "p90Mm": 1.1291906368724995,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1290462883573147,
-              "p90Mm": 3.0031115899851857,
+              "medianMm": 2.129522435878967,
+              "p90Mm": 3.005332752535218,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.021309066718790737,
+          "gapErrorMm": 0.020111610016987136,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 0.0012646479444564651,
@@ -6905,44 +7849,41 @@
       "ankleFit": {
         "r": {
           "ct": {
-            "twistDeg": 20.25142323951566,
-            "swingDeg": 0.05220237369971902
+            "twistDeg": 20.25142323951567,
+            "swingDeg": 0.05220237369971708
           },
           "standing": {
             "twistDeg": 20.00000000000001,
             "swingDeg": 9.253109518783227e-16
           },
           "travel": {
-            "twistDeg": 0.25142323951565543,
-            "swingDeg": 0.05220237369971933
+            "twistDeg": 0.25142323951566514,
+            "swingDeg": 0.052202373699717426
           },
-          "hits": [
-            "TALUS–TIBIA",
-            "TALUS–FIBULA"
-          ],
+          "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.049170201018763,
-              "p90Mm": 1.4253204413378697,
+              "medianMm": 1.0889169889336356,
+              "p90Mm": 1.4542237493078343,
               "standingMedianMm": 1.0783884603559504
             },
             "FIBULA": {
-              "medianMm": 1.926350206009655,
-              "p90Mm": 3.072745848068795,
+              "medianMm": 1.9546825748972494,
+              "p90Mm": 3.1049571139333656,
               "standingMedianMm": 1.96323592035634
             },
             "CALCANEUS": {
-              "medianMm": 1.1543172076863573,
-              "p90Mm": 1.501737057382168,
+              "medianMm": 1.120092735009451,
+              "p90Mm": 1.4653192608585022,
               "standingMedianMm": 1.1543172076862451
             },
             "NAVICULAR": {
-              "medianMm": 2.493297176485262,
-              "p90Mm": 2.8984304612910137,
+              "medianMm": 2.4833434263533243,
+              "p90Mm": 2.883378394373892,
               "standingMedianMm": 2.493297176485342
             }
           },
-          "gapErrorMm": 0.06610397368406473,
+          "gapErrorMm": 0.06326009684558787,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 6.572520305780927e-14,
@@ -6956,44 +7897,41 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.23050972627574,
-            "swingDeg": 0.09645729379989339
+            "twistDeg": 18.230509726275745,
+            "swingDeg": 0.09645729379989226
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.23050972627573835,
-            "swingDeg": 0.09645729379989115
+            "twistDeg": 0.2305097262757481,
+            "swingDeg": 0.09645729379989063
           },
-          "hits": [
-            "TALUS–TIBIA",
-            "TALUS–FIBULA"
-          ],
+          "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.2828424435588213,
-              "p90Mm": 1.7903998429513601,
+              "medianMm": 1.2607097828405869,
+              "p90Mm": 1.738985420822084,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.616263642139089,
-              "p90Mm": 3.0653908611881158,
+              "medianMm": 1.7015381045409732,
+              "p90Mm": 3.11668466959006,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7665167351691698,
-              "p90Mm": 1.134169956270569,
+              "medianMm": 0.686869583860893,
+              "p90Mm": 1.0843861181123113,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1290462883573147,
-              "p90Mm": 3.0031115899851857,
+              "medianMm": 2.1433549087032975,
+              "p90Mm": 3.064510940953221,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.06849071404660423,
+          "gapErrorMm": 0.18131398421822498,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 0.004127764325602801,
@@ -7038,7 +7976,7 @@
               "hipX": -5.185265871834442,
               "hipY": -15.486198502004392,
               "knee": 0.6105324074074072,
-              "ankle": 20.25142323951566,
+              "ankle": 20.251423239515663,
               "subtalar": -23
             },
             "hipAllowed": true,
@@ -7064,7 +8002,7 @@
               "hipX": 4.830783610065577,
               "hipY": 4.787462936845275,
               "knee": 0.6105324074074072,
-              "ankle": 18.230509726275738,
+              "ankle": 18.23050972627575,
               "subtalar": -35
             },
             "hipAllowed": true,
@@ -7389,16 +8327,16 @@
       "ankleFit": {
         "r": {
           "ct": {
-            "twistDeg": 20.56965287140056,
-            "swingDeg": 0.11781191993429631
+            "twistDeg": 20.569652871400574,
+            "swingDeg": 0.11781191993429342
           },
           "standing": {
             "twistDeg": 20.00000000000001,
             "swingDeg": 9.253109518783227e-16
           },
           "travel": {
-            "twistDeg": 0.5696528714005603,
-            "swingDeg": 0.11781191993429667
+            "twistDeg": 0.5696528714005672,
+            "swingDeg": 0.11781191993429443
           },
           "hits": [
             "TALUS–TIBIA",
@@ -7406,27 +8344,27 @@
           ],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.0165034813525406,
-              "p90Mm": 1.3908165461021689,
+              "medianMm": 1.0650654006908888,
+              "p90Mm": 1.4332795568309593,
               "standingMedianMm": 1.0783884603559504
             },
             "FIBULA": {
-              "medianMm": 1.921071470172854,
-              "p90Mm": 3.086515974810564,
+              "medianMm": 1.9553709166641227,
+              "p90Mm": 3.1178312128290075,
               "standingMedianMm": 1.96323592035634
             },
             "CALCANEUS": {
-              "medianMm": 1.1543172076863573,
-              "p90Mm": 1.501737057382168,
+              "medianMm": 1.1142196151194947,
+              "p90Mm": 1.4589605801748695,
               "standingMedianMm": 1.1543172076862451
             },
             "NAVICULAR": {
-              "medianMm": 2.493297176485262,
-              "p90Mm": 2.8984304612910137,
+              "medianMm": 2.4797974964493084,
+              "p90Mm": 2.8838881228913777,
               "standingMedianMm": 2.493297176485342
             }
           },
-          "gapErrorMm": 0.10404942918708793,
+          "gapErrorMm": 0.07478533596006298,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 6.261657858885883e-14,
@@ -7440,7 +8378,7 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.522324519494326,
+            "twistDeg": 18.522324519494337,
             "swingDeg": 0.21807878240346446
           },
           "standing": {
@@ -7448,36 +8386,33 @@
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.5223245194943221,
+            "twistDeg": 0.5223245194943351,
             "swingDeg": 0.218078782403464
           },
-          "hits": [
-            "TALUS–TIBIA",
-            "TALUS–FIBULA"
-          ],
+          "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.2534313488522102,
-              "p90Mm": 1.7254740302862392,
+              "medianMm": 1.2188731564148887,
+              "p90Mm": 1.6789231984419415,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.5598850284027035,
-              "p90Mm": 3.0017510644110246,
+              "medianMm": 1.748829478638987,
+              "p90Mm": 3.1133670147464647,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7665167351691698,
-              "p90Mm": 1.134169956270569,
+              "medianMm": 0.6497405977073848,
+              "p90Mm": 1.0710634662423948,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1290462883573147,
-              "p90Mm": 3.0031115899851857,
+              "medianMm": 2.1641817201701334,
+              "p90Mm": 3.11703548287808,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.15428042248960083,
+          "gapErrorMm": 0.32839778236228123,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 0.009532918785133626,
@@ -7548,7 +8483,7 @@
               "hipX": 5.004207226601894,
               "hipY": 4.682813065697938,
               "knee": 1.3839353757049233,
-              "ankle": 18.522324519494322,
+              "ankle": 18.52232451949433,
               "subtalar": -35
             },
             "hipAllowed": true,
@@ -7924,16 +8859,16 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.974097184350654,
-            "swingDeg": 0.4053041519180957
+            "twistDeg": 18.974097184350658,
+            "swingDeg": 0.40530415191809466
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.9740971843506492,
-            "swingDeg": 0.4053041519180963
+            "twistDeg": 0.974097184350659,
+            "swingDeg": 0.4053041519180958
           },
           "hits": [
             "TALUS–TIBIA",
@@ -7941,27 +8876,27 @@
           ],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.2100929357557377,
-              "p90Mm": 1.7011878950494248,
+              "medianMm": 1.201547574898725,
+              "p90Mm": 1.7024885305767763,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.4696746306600514,
-              "p90Mm": 2.900827593637272,
+              "medianMm": 1.5187632575312073,
+              "p90Mm": 2.9067024562689214,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7665167351691698,
-              "p90Mm": 1.134169956270569,
+              "medianMm": 0.7229061940626578,
+              "p90Mm": 1.0872544594895162,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1290462883573147,
-              "p90Mm": 3.0031115899851857,
+              "medianMm": 2.13759968290003,
+              "p90Mm": 3.038406653644957,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.28782923332872534,
+          "gapErrorMm": 0.29944990296368534,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 0.018296820429795746,
@@ -8032,7 +8967,7 @@
               "hipX": 5.272798140661047,
               "hipY": 4.51815536364889,
               "knee": 2.582435509068739,
-              "ankle": 18.974097184350647,
+              "ankle": 18.974097184350658,
               "subtalar": -35
             },
             "hipAllowed": true,
@@ -43737,16 +44672,16 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.974097184350654,
-            "swingDeg": 0.4053041519180957
+            "twistDeg": 18.974097184350658,
+            "swingDeg": 0.40530415191809466
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.9740971843506492,
-            "swingDeg": 0.4053041519180963
+            "twistDeg": 0.974097184350659,
+            "swingDeg": 0.4053041519180958
           },
           "hits": [
             "TALUS–TIBIA",
@@ -43754,27 +44689,27 @@
           ],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.2100929357557377,
-              "p90Mm": 1.7011878950494248,
+              "medianMm": 1.201547574898725,
+              "p90Mm": 1.7024885305767763,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.4696746306600514,
-              "p90Mm": 2.900827593637272,
+              "medianMm": 1.5187632575312073,
+              "p90Mm": 2.9067024562689214,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7665167351691698,
-              "p90Mm": 1.134169956270569,
+              "medianMm": 0.7229061940626578,
+              "p90Mm": 1.0872544594895162,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1290462883573147,
-              "p90Mm": 3.0031115899851857,
+              "medianMm": 2.13759968290003,
+              "p90Mm": 3.038406653644957,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.28782923332872534,
+          "gapErrorMm": 0.29944990296368534,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 0.018296820429795746,
@@ -43845,7 +44780,7 @@
               "hipX": 5.272798140661047,
               "hipY": 4.51815536364889,
               "knee": 2.582435509068739,
-              "ankle": 18.974097184350647,
+              "ankle": 18.974097184350658,
               "subtalar": -35
             },
             "hipAllowed": true,
@@ -44170,16 +45105,16 @@
       "ankleFit": {
         "r": {
           "ct": {
-            "twistDeg": 20.56965287140056,
-            "swingDeg": 0.11781191993429631
+            "twistDeg": 20.569652871400574,
+            "swingDeg": 0.11781191993429342
           },
           "standing": {
             "twistDeg": 20.00000000000001,
             "swingDeg": 9.253109518783227e-16
           },
           "travel": {
-            "twistDeg": 0.5696528714005603,
-            "swingDeg": 0.11781191993429667
+            "twistDeg": 0.5696528714005672,
+            "swingDeg": 0.11781191993429443
           },
           "hits": [
             "TALUS–TIBIA",
@@ -44187,27 +45122,27 @@
           ],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.0165034813525406,
-              "p90Mm": 1.3908165461021689,
+              "medianMm": 1.0650654006908888,
+              "p90Mm": 1.4332795568309593,
               "standingMedianMm": 1.0783884603559504
             },
             "FIBULA": {
-              "medianMm": 1.921071470172854,
-              "p90Mm": 3.086515974810564,
+              "medianMm": 1.9553709166641227,
+              "p90Mm": 3.1178312128290075,
               "standingMedianMm": 1.96323592035634
             },
             "CALCANEUS": {
-              "medianMm": 1.1543172076863573,
-              "p90Mm": 1.501737057382168,
+              "medianMm": 1.1142196151194947,
+              "p90Mm": 1.4589605801748695,
               "standingMedianMm": 1.1543172076862451
             },
             "NAVICULAR": {
-              "medianMm": 2.493297176485262,
-              "p90Mm": 2.8984304612910137,
+              "medianMm": 2.4797974964493084,
+              "p90Mm": 2.8838881228913777,
               "standingMedianMm": 2.493297176485342
             }
           },
-          "gapErrorMm": 0.10404942918708793,
+          "gapErrorMm": 0.07478533596006298,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 6.261657858885883e-14,
@@ -44221,7 +45156,7 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.522324519494326,
+            "twistDeg": 18.522324519494337,
             "swingDeg": 0.21807878240346446
           },
           "standing": {
@@ -44229,36 +45164,33 @@
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.5223245194943221,
+            "twistDeg": 0.5223245194943351,
             "swingDeg": 0.218078782403464
           },
-          "hits": [
-            "TALUS–TIBIA",
-            "TALUS–FIBULA"
-          ],
+          "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.2534313488522102,
-              "p90Mm": 1.7254740302862392,
+              "medianMm": 1.2188731564148887,
+              "p90Mm": 1.6789231984419415,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.5598850284027035,
-              "p90Mm": 3.0017510644110246,
+              "medianMm": 1.748829478638987,
+              "p90Mm": 3.1133670147464647,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7665167351691698,
-              "p90Mm": 1.134169956270569,
+              "medianMm": 0.6497405977073848,
+              "p90Mm": 1.0710634662423948,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1290462883573147,
-              "p90Mm": 3.0031115899851857,
+              "medianMm": 2.1641817201701334,
+              "p90Mm": 3.11703548287808,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.15428042248960083,
+          "gapErrorMm": 0.32839778236228123,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 0.009532918785133626,
@@ -44329,7 +45261,7 @@
               "hipX": 5.004207226601894,
               "hipY": 4.682813065697938,
               "knee": 1.3839353757049233,
-              "ankle": 18.522324519494322,
+              "ankle": 18.52232451949433,
               "subtalar": -35
             },
             "hipAllowed": true,
@@ -44654,44 +45586,41 @@
       "ankleFit": {
         "r": {
           "ct": {
-            "twistDeg": 20.25142323951566,
-            "swingDeg": 0.05220237369971902
+            "twistDeg": 20.25142323951567,
+            "swingDeg": 0.05220237369971708
           },
           "standing": {
             "twistDeg": 20.00000000000001,
             "swingDeg": 9.253109518783227e-16
           },
           "travel": {
-            "twistDeg": 0.25142323951565543,
-            "swingDeg": 0.05220237369971933
+            "twistDeg": 0.25142323951566514,
+            "swingDeg": 0.052202373699717426
           },
-          "hits": [
-            "TALUS–TIBIA",
-            "TALUS–FIBULA"
-          ],
+          "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.049170201018763,
-              "p90Mm": 1.4253204413378697,
+              "medianMm": 1.0889169889336356,
+              "p90Mm": 1.4542237493078343,
               "standingMedianMm": 1.0783884603559504
             },
             "FIBULA": {
-              "medianMm": 1.926350206009655,
-              "p90Mm": 3.072745848068795,
+              "medianMm": 1.9546825748972494,
+              "p90Mm": 3.1049571139333656,
               "standingMedianMm": 1.96323592035634
             },
             "CALCANEUS": {
-              "medianMm": 1.1543172076863573,
-              "p90Mm": 1.501737057382168,
+              "medianMm": 1.120092735009451,
+              "p90Mm": 1.4653192608585022,
               "standingMedianMm": 1.1543172076862451
             },
             "NAVICULAR": {
-              "medianMm": 2.493297176485262,
-              "p90Mm": 2.8984304612910137,
+              "medianMm": 2.4833434263533243,
+              "p90Mm": 2.883378394373892,
               "standingMedianMm": 2.493297176485342
             }
           },
-          "gapErrorMm": 0.06610397368406473,
+          "gapErrorMm": 0.06326009684558787,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 6.572520305780927e-14,
@@ -44705,44 +45634,41 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.23050972627574,
-            "swingDeg": 0.09645729379989339
+            "twistDeg": 18.230509726275745,
+            "swingDeg": 0.09645729379989226
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.23050972627573835,
-            "swingDeg": 0.09645729379989115
+            "twistDeg": 0.2305097262757481,
+            "swingDeg": 0.09645729379989063
           },
-          "hits": [
-            "TALUS–TIBIA",
-            "TALUS–FIBULA"
-          ],
+          "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.2828424435588213,
-              "p90Mm": 1.7903998429513601,
+              "medianMm": 1.2607097828405869,
+              "p90Mm": 1.738985420822084,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.616263642139089,
-              "p90Mm": 3.0653908611881158,
+              "medianMm": 1.7015381045409732,
+              "p90Mm": 3.11668466959006,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7665167351691698,
-              "p90Mm": 1.134169956270569,
+              "medianMm": 0.686869583860893,
+              "p90Mm": 1.0843861181123113,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1290462883573147,
-              "p90Mm": 3.0031115899851857,
+              "medianMm": 2.1433549087032975,
+              "p90Mm": 3.064510940953221,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.06849071404660423,
+          "gapErrorMm": 0.18131398421822498,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 0.004127764325602801,
@@ -44787,7 +45713,7 @@
               "hipX": -5.185265871834442,
               "hipY": -15.486198502004392,
               "knee": 0.6105324074074072,
-              "ankle": 20.25142323951566,
+              "ankle": 20.251423239515663,
               "subtalar": -23
             },
             "hipAllowed": true,
@@ -44813,7 +45739,7 @@
               "hipX": 4.830783610065577,
               "hipY": 4.787462936845275,
               "knee": 0.6105324074074072,
-              "ankle": 18.230509726275738,
+              "ankle": 18.23050972627575,
               "subtalar": -35
             },
             "hipAllowed": true,
@@ -45138,41 +46064,41 @@
       "ankleFit": {
         "r": {
           "ct": {
-            "twistDeg": 20.077849620391156,
-            "swingDeg": 0.016198495737318786
+            "twistDeg": 20.077849620391163,
+            "swingDeg": 0.016198495737316528
           },
           "standing": {
             "twistDeg": 20.00000000000001,
             "swingDeg": 9.253109518783227e-16
           },
           "travel": {
-            "twistDeg": 0.07784962039115015,
-            "swingDeg": 0.01619849573731915
+            "twistDeg": 0.07784962039115984,
+            "swingDeg": 0.016198495737316854
           },
           "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.069488668018682,
-              "p90Mm": 1.4376246913663617,
+              "medianMm": 1.0694457072665995,
+              "p90Mm": 1.4392315559795958,
               "standingMedianMm": 1.0783884603559504
             },
             "FIBULA": {
-              "medianMm": 1.9518144624130482,
-              "p90Mm": 3.065487294342723,
+              "medianMm": 1.952725775179501,
+              "p90Mm": 3.0672679610412117,
               "standingMedianMm": 1.96323592035634
             },
             "CALCANEUS": {
-              "medianMm": 1.1543172076863573,
-              "p90Mm": 1.501737057382168,
+              "medianMm": 1.1524086572780567,
+              "p90Mm": 1.4997090296367703,
               "standingMedianMm": 1.1543172076862451
             },
             "NAVICULAR": {
-              "medianMm": 2.493297176485262,
-              "p90Mm": 2.8984304612910137,
+              "medianMm": 2.493380748681203,
+              "p90Mm": 2.8971341780814495,
               "standingMedianMm": 2.493297176485342
             }
           },
-          "gapErrorMm": 0.02032125028075238,
+          "gapErrorMm": 0.02144502087023925,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": -7.505107646466058e-14,
@@ -45186,15 +46112,15 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.071369888195317,
-            "swingDeg": 0.02990156477359398
+            "twistDeg": 18.071369888195328,
+            "swingDeg": 0.029901564773593514
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.07136988819531695,
+            "twistDeg": 0.07136988819532691,
             "swingDeg": 0.029901564773593514
           },
           "hits": [
@@ -45202,27 +46128,27 @@
           ],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.2995338607186273,
-              "p90Mm": 1.8059232986749445,
+              "medianMm": 1.3011579706354595,
+              "p90Mm": 1.8038171630675088,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.6467538723070965,
-              "p90Mm": 3.099581432181713,
+              "medianMm": 1.6497782667342005,
+              "p90Mm": 3.099161770742949,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7665167351691698,
-              "p90Mm": 1.134169956270569,
+              "medianMm": 0.7635418350485651,
+              "p90Mm": 1.1291906368724995,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1290462883573147,
-              "p90Mm": 3.0031115899851857,
+              "medianMm": 2.129522435878967,
+              "p90Mm": 3.005332752535218,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.021309066718790737,
+          "gapErrorMm": 0.020111610016987136,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 0.0012646479444564651,
@@ -45614,41 +46540,41 @@
       "ankleFit": {
         "r": {
           "ct": {
-            "twistDeg": 20.010158900698514,
-            "swingDeg": 0.0021155799798785353
+            "twistDeg": 20.010158900698528,
+            "swingDeg": 0.0021155799798762884
           },
           "standing": {
             "twistDeg": 20.00000000000001,
             "swingDeg": 9.253109518783227e-16
           },
           "travel": {
-            "twistDeg": 0.010158900698508945,
-            "swingDeg": 0.0021155799798794903
+            "twistDeg": 0.010158900698518629,
+            "swingDeg": 0.0021155799798773063
           },
           "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.0772263016070842,
-              "p90Mm": 1.4428377271958683,
+              "medianMm": 1.0772262260610996,
+              "p90Mm": 1.4428384448037015,
               "standingMedianMm": 1.0783884603559504
             },
             "FIBULA": {
-              "medianMm": 1.9617454761551714,
-              "p90Mm": 3.0627052303564914,
+              "medianMm": 1.9617458844505153,
+              "p90Mm": 3.0627060262544865,
               "standingMedianMm": 1.96323592035634
             },
             "CALCANEUS": {
-              "medianMm": 1.1543172076863573,
-              "p90Mm": 1.501737057382168,
+              "medianMm": 1.154316352784911,
+              "p90Mm": 1.501736149458246,
               "standingMedianMm": 1.1543172076862451
             },
             "NAVICULAR": {
-              "medianMm": 2.493297176485262,
-              "p90Mm": 2.8984304612910137,
+              "medianMm": 2.493297212888646,
+              "p90Mm": 2.8984298795808177,
               "standingMedianMm": 2.493297176485342
             }
           },
-          "gapErrorMm": 0.0026526029502269566,
+          "gapErrorMm": 0.0026531615053135837,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": -6.372680161348399e-14,
@@ -45662,41 +46588,41 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.009313123099552,
-            "swingDeg": 0.003903755523645187
+            "twistDeg": 18.009313123099567,
+            "swingDeg": 0.003903755523644593
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.009313123099557247,
-            "swingDeg": 0.0039037555236441316
+            "twistDeg": 0.009313123099570116,
+            "swingDeg": 0.003903755523643537
           },
           "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.306079275955427,
-              "p90Mm": 1.8096860026993669,
+              "medianMm": 1.3060798836109555,
+              "p90Mm": 1.8096859204693834,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.6587318726376878,
-              "p90Mm": 3.1128138806777517,
+              "medianMm": 1.6587329937124087,
+              "p90Mm": 3.112813725164822,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7665167351691698,
-              "p90Mm": 1.134169956270569,
+              "medianMm": 0.7665156210883709,
+              "p90Mm": 1.1341680928371143,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1290462883573147,
-              "p90Mm": 3.0031115899851857,
+              "medianMm": 2.1290464649021574,
+              "p90Mm": 3.0031124209540163,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.002785651151399726,
+          "gapErrorMm": 0.0027852130466676783,
           "tibiofibular": {
             "proximal": {
               "medianChangeMm": 0.00016434423718680868,
@@ -45767,7 +46693,7 @@
               "hipX": 4.6993668978753735,
               "hipY": 4.865908943839557,
               "knee": 0.024660398567291603,
-              "ankle": 18.009313123099552,
+              "ankle": 18.009313123099567,
               "subtalar": -35
             },
             "hipAllowed": true,
