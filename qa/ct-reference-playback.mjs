@@ -42,11 +42,16 @@ export function createReferencePlaybackPage(trialId, frames) {
   return createPlaybackPage(trialId, frames, false);
 }
 
-export function createVisualSquatPlaybackPage(trialId, frames) {
-  return createPlaybackPage(trialId, frames, true);
+export function createVisualSquatPlaybackPage(trialId, frames, comparison = []) {
+  return createPlaybackPage(trialId, frames, true, comparison);
 }
 
-function createPlaybackPage(trialId, frames, visual) {
+export function visualSquatComparisonFiles(comparison) {
+  return comparison.flatMap(({phase, regions}) => regions.flatMap(({name}) =>
+    ['before','after'].map(version => 'visual-squat-' + version + '-' + phase + '-' + name + '.jpg')));
+}
+
+function createPlaybackPage(trialId, frames, visual, comparison = []) {
   const framePrefix = visual ? visualSquatPrefix : referencePrefix;
   const title = visual ? 'Приседание · КТ-тренер' : 'Приседание на КТ-риге';
   const description = visual
@@ -55,10 +60,22 @@ function createPlaybackPage(trialId, frames, visual) {
   const additionalControls = visual
     ? '<button id="restart" type="button">Сначала</button><label class="repeat"><input id="repeat" type="checkbox"> Повтор</label>'
     : '';
+  const comparisonControls = comparison.length ? `
+    <details id="comparison">
+      <summary>Суставы крупным планом · до и после</summary>
+      <div class="controls">
+        <label>Фаза <select id="compare-phase"></select></label>
+        <label>Сустав <select id="compare-region"></select></label>
+      </div>
+      <div class="comparison-images">
+        <figure><img id="compare-before" alt="Крупный план до коррекции"><figcaption>До</figcaption></figure>
+        <figure><img id="compare-after" alt="Крупный план после коррекции"><figcaption>После</figcaption></figure>
+      </div>
+    </details>` : '';
   const data = JSON.stringify({
     trialId,
     views: referencePlaybackViews.map(({name, label}) => ({name, label})),
-    timestamps: frames.map(frame => frame.t)
+    timestamps: frames.map(frame => frame.t), comparison
   }).replaceAll('<', '\\u003c');
   return `<!doctype html>
 <html lang="ru">
@@ -76,6 +93,12 @@ function createPlaybackPage(trialId, frames, visual) {
   .repeat{display:inline-flex;min-height:44px;align-items:center;gap:.35rem}
   input[type=range]{display:block;width:100%;margin:.8rem 0;accent-color:#7dd3fc}
   output{font-variant-numeric:tabular-nums}
+  #comparison summary{cursor:pointer}
+  .comparison-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-top:.8rem}
+  .comparison-images figure{margin:0}
+  .comparison-images img{aspect-ratio:2/1}
+  .comparison-images figcaption{padding:.3rem 0}
+  @media(max-width:38rem){.comparison-images{grid-template-columns:1fr}}
 </style>
 <main>
   <h1>${title}</h1>
@@ -88,14 +111,34 @@ function createPlaybackPage(trialId, frames, visual) {
     <output id="time" for="seek" aria-live="off"></output>
   </div>
   <input id="seek" type="range" min="0" step="1" value="0" aria-label="${visual ? 'Шкала времени' : 'Кадр исходной записи'}">
+  ${comparisonControls}
 </main>
 <script type="application/json" id="track">${data}</script>
 <script>
-  const {trialId, views, timestamps} = JSON.parse(document.getElementById('track').textContent);
+  const {trialId, views, timestamps, comparison} = JSON.parse(document.getElementById('track').textContent);
   const byId = id => document.getElementById(id);
   const seek = byId('seek'), view = byId('view'), toggle = byId('toggle');
   const frameImage = byId('frame'), repeat = byId('repeat'), restart = byId('restart');
   const timeOutput = byId('time'), trial = byId('trial');
+  if (comparison.length) {
+    const pane = byId('comparison'), phases = byId('compare-phase'), regions = byId('compare-region');
+    phases.replaceChildren(...comparison.map(({phase,label}) => new Option(label,phase)));
+    const refreshImages = () => {
+      for (const version of ['before','after']) {
+        byId('compare-' + version).src = 'visual-squat-' + version + '-' + phases.value + '-' + regions.value + '.jpg';
+      }
+    };
+    const refreshRegions = () => {
+      const old = regions.value;
+      const current = comparison.find(({phase}) => phase === phases.value);
+      regions.replaceChildren(...current.regions.map(({name,label}) => new Option(label,name)));
+      if (current.regions.some(({name}) => name === old)) regions.value = old;
+      if (pane.open) refreshImages();
+    };
+    pane.ontoggle = () => { if (pane.open) refreshRegions(); };
+    phases.onchange = refreshRegions;
+    regions.onchange = refreshImages;
+  }
   const last = timestamps.length - 1;
   const startTime = timestamps[0];
   const duration = timestamps[last] - startTime;

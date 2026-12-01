@@ -40,6 +40,17 @@ preview on `preview/visual-squat`. The owner reviews any merge to `main`.
    visible defects across the full cycle before refining anatomical detail.
    The experimental tasks below remain available as the measured track.
 
+### Joint refinement assignments
+
+Use the accepted deep-squat package as the fixed comparison reference.
+Keep the REFERENCE-FIRST jobs and acceptance ranges separate.
+
+| ID and assignee | Deliverable |
+| --- | --- |
+| JOINT-CLOSEUPS · ANATOMY | Inspect the matched ankle, left hip and shoulder views at descent and bottom. Give the joint, phase, side and camera for any visible gap, axis deviation or bone overlap. Browser access is optional. |
+| JOINT-PACKAGE · DEV/COORD | Verify the archive checksum, 97-pose file and matched close-up files against the release. Report the extraction and opening steps that were actually verified. |
+| JOINT-MATRIX-QA · QA | Independently check heel and forefoot matrices, endpoint closure and worst frame-to-frame turns using the JSON and compare the unchanged ankle/hip diagnostics with the baseline. Review actual paired renders where accessible. |
+
 ### Deep visual reference refinement
 
 The [current browser package](https://github.com/AlexBorovinskiy/home-workouts/raw/d36a77e01b696c22538233cab4ff6832b93f3593/visual-squat.zip)

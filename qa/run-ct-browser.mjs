@@ -6,7 +6,7 @@ import http from 'node:http';
 import { loadCTReference } from './ct-reference-input.mjs';
 import {loadPelvisPixelPicks} from './ct-pelvis-pixel-picks.mjs';
 import {createReferencePlaybackPage, createVisualSquatPlaybackPage, referencePlaybackPrefix,
- referencePlaybackViews, visualSquatPlaybackPrefix} from './ct-reference-playback.mjs';
+ referencePlaybackViews, visualSquatPlaybackPrefix,visualSquatComparisonFiles} from './ct-reference-playback.mjs';
 
 async function loadRetargetInput() {
  const inputPath=process.env.EXERCISE_REFERENCE_CONFIG;
@@ -95,14 +95,14 @@ async function saveVisualSquat(){
   throw Error('Invalid visual squat timestamps');
  const bitmaps=new Map(pictures.map(picture=>[picture.name,picture.data]));
  const imageFiles=frames.flatMap((_,i)=>referencePlaybackViews.map(({name})=>visualSquatPlaybackPrefix(i)+'-'+name+'.jpg'));
- imageFiles.push('visual-squat-bottom-side.jpg','visual-squat-bottom-oblique.jpg');
+ imageFiles.push('visual-squat-bottom-side.jpg','visual-squat-bottom-oblique.jpg',...visualSquatComparisonFiles(visualSquat.comparison));
  for(const file of imageFiles){
   const encoded=bitmaps.get(file);
   if(typeof encoded!=='string'||encoded.length<1000)throw Error('Missing CT visual squat frame '+file);
   await fs.writeFile(path.join(visualDir,file),Buffer.from(encoded,'base64'));
  }
  const htmlName='visual-squat.html';
- await fs.writeFile(path.join(visualDir,htmlName),createVisualSquatPlaybackPage('CT-VISUAL-SQUAT-182',frames));
+ await fs.writeFile(path.join(visualDir,htmlName),createVisualSquatPlaybackPage('CT-VISUAL-SQUAT-182',frames,visualSquat.comparison));
  const {kind,durationS,maxDepthMm,maxKneeDeg,closureError,maxHipTurnDegPerFrame,maxFootErrorMm,maxAnkleAnchorErrorMm,
   intersectionFrames,crossLegIntersectionFrames,hipOutsideEnvelopeFrames,ankleOutsideEnvelopeFrames}=visualSquat;
  const visualSummary={kind,frameCount:frames.length,durationS,maxDepthMm,maxKneeDeg,closureError,maxHipTurnDegPerFrame,

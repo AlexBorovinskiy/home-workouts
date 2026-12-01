@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {visualSquatPlaybackPrefix, referencePlaybackViews} from './ct-reference-playback.mjs';
+import {visualSquatPlaybackPrefix, referencePlaybackViews, visualSquatComparisonFiles} from './ct-reference-playback.mjs';
 
 const dir = path.resolve(process.argv[2] || 'qa-results/demo/visual-squat');
 const report = JSON.parse(await fs.readFile(path.join(dir, 'visual-squat.json'), 'utf8'));
@@ -13,10 +13,11 @@ if (!report.complete || !Array.isArray(frames) ||
 const html = 'visual-squat.html';
 const imageFiles = frames.flatMap((_, i) => referencePlaybackViews.map(({name}) =>
   visualSquatPlaybackPrefix(i) + '-' + name + '.jpg'));
-await Promise.all(imageFiles.map(async name => {
+const comparisonFiles = visualSquatComparisonFiles(report.comparison ?? []);
+await Promise.all([...imageFiles,...comparisonFiles].map(async name => {
   if ((await fs.stat(path.join(dir, name))).size < 1000) throw new Error('Invalid frame ' + name);
 }));
-const visibleFiles = new Set([html, ...imageFiles]);
+const visibleFiles = new Set([html, ...imageFiles, ...comparisonFiles]);
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({viewport: {width: 1100, height: 900}});
@@ -44,6 +45,15 @@ try {
       return image.src.endsWith(suffix) && image.complete && image.naturalWidth > 0;
     }, `-${name}.jpg`);
   }
+  if (comparisonFiles.length) {
+    await page.locator('#comparison summary').click();
+    await page.locator('#compare-phase').selectOption('bottom');
+    await page.locator('#compare-region').selectOption('ankle-l');
+    await page.waitForFunction(() => ['before','after'].every(version => {
+      const image = document.getElementById('compare-' + version);
+      return image.src.endsWith(version + '-bottom-ankle-l.jpg') && image.complete && image.naturalWidth > 0;
+    }));
+  }
   await page.setViewportSize({width: 390, height: 844});
   if (!await page.locator('#repeat').isVisible() || errors.length) throw new Error('Visual player errors ' + errors.join(', '));
   await page.screenshot({path: path.join(dir, 'visual-squat-mobile.png')});
@@ -51,7 +61,9 @@ try {
     frameCount: frames.length,
     renderedImages: imageFiles.length,
     views: referencePlaybackViews.map(({name}) => name),
-    checked: ['play', 'pause', 'seek', 'view selection', 'phone viewport'],
+    comparisonImages: comparisonFiles.length,
+    checked: ['play', 'pause', 'seek', 'view selection', 'phone viewport',
+      ...(comparisonFiles.length ? ['matched comparison views'] : [])],
     browser: 'Chromium'
   }, null, 2));
 } finally {
