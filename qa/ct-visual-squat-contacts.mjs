@@ -51,3 +51,29 @@ export function createVisualAnkleContactCheck({geometries, points, standingWorld
     return {hits, gaps, gapErrorMm};
   };
 }
+
+// Use the proximal tibial surface, where the plateau meets the femur.
+// The standing surface distances provide a common comparison datum.
+export function createVisualKneeContactCheck({geometries, points, standingWorld, collisionHit}) {
+  const tibia = geometries.get('TIBIA'), femur = geometries.get('FEMUR'), patella = geometries.get('PATELLA');
+  const standingTibia = standingWorld('TIBIA'), standingFemur = standingWorld('FEMUR');
+  const ordered = points('TIBIA').map(point => ({point, height:point.clone().applyMatrix4(standingTibia).y}))
+    .sort((a, b) => b.height - a.height);
+  const top = ordered.slice(0, Math.ceil(.16 * ordered.length)).map(row => row.point);
+  const distances = measureDistances(top, femur, standingTibia, standingFemur);
+  const patch = top.map((point, i) => ({point, distance:distances[i]}))
+    .sort((a,b) => a.distance-b.distance).slice(0, 64);
+  const samples = patch.map(row => row.point);
+  const standingMedianMm = quantile(patch.map(row => row.distance), .5);
+  return world => {
+    const t=world('TIBIA'), f=world('FEMUR'), p=world('PATELLA');
+    const distances = measureDistances(samples, femur, t, f);
+    const medianMm = quantile(distances, .5);
+    return {
+      gotGapMm: medianMm, standingMedianMm, p90GapMm: quantile(distances, .9),
+      excessGapMm: Math.max(0, medianMm-standingMedianMm),
+      intersections: Number(collisionHit(tibia, femur, t, f)) +
+        Number(collisionHit(tibia, patella, t, p)) + Number(collisionHit(femur, patella, f, p)),
+    };
+  };
+}
