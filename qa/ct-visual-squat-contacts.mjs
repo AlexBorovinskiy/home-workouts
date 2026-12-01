@@ -77,3 +77,26 @@ export function createVisualKneeContactCheck({geometries, points, standingWorld,
     };
   };
 }
+
+// Compare proximal and distal tibiofibular neighborhoods to the same standing
+// bone surfaces. The result protects the proximal articulation against a distal fit.
+export function createCtTibiofibularCheck({geometries, points, standingWorld}) {
+  const fib = standingWorld('FIBULA'), tib = standingWorld('TIBIA'), tibia = geometries.get('TIBIA');
+  const rows = points('FIBULA').map(point=>({point,y:point.clone().applyMatrix4(fib).y}))
+    .sort((a,b)=>a.y-b.y);
+  const end = Math.ceil(rows.length*.15);
+  const patches = [rows.slice(-end),rows.slice(0,end)].map(region=>{
+    const points = region.map(row=>row.point);
+    const distances = measureDistances(points,tibia,fib,tib);
+    const ranked = points.map((point,i)=>({point,gap:distances[i]})).sort((a,b)=>a.gap-b.gap).slice(0,48);
+    return {points:ranked.map(row=>row.point),median:quantile(ranked.map(row=>row.gap),.5),
+      p95:quantile(ranked.map(row=>row.gap),.95)};
+  });
+  return world=>Object.fromEntries(patches.map((patch,i)=>{
+    const distances = measureDistances(patch.points,tibia,world('FIBULA'),world('TIBIA'));
+    return [i===0?'proximal':'distal',{
+      medianChangeMm:quantile(distances,.5)-patch.median,
+      p95IncreaseMm:quantile(distances,.95)-patch.p95,
+    }];
+  }));
+}

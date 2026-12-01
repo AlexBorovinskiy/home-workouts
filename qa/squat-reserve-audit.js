@@ -10,7 +10,7 @@ window.__squatReserveAudit=async(reference=null)=>{
  }
  if(!model?.hipLimit||!axisModel||!$("#hipLimitFix").checked||!$("#kneeAxis").checked)throw Error("Integrated rig inactive");
  const {MeshBVH}=await import("https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.5/build/index.module.js");collisionSelfTest(MeshBVH);depthSelfTest(MeshBVH);
- const {ctAnkleProfile,ctTalocruralMotion,ctSubtalarMotion,ctFibulaMotion}=await import("/qa/ct-ankle-motion.mjs");
+ const {ctAnkleProfile,ctTalocruralMotion,ctSubtalarMotion,ctFibulaMotion,ctFibulaResidual}=await import("/qa/ct-ankle-motion.mjs");
  const contexts={};
  const rad=Math.PI/180,neutral=rigDeltaModel(model,ref),original=rigDeltaModel,sides={},pictures=[];
  const frames=headData.sequences.flatMap(s=>s.frames.map((f,i)=>({f,sequence:s.id,frame:i+1,r:rigDeltaModel(model,f)})));
@@ -266,7 +266,7 @@ window.__squatReserveAudit=async(reference=null)=>{
    console.log("STANCE EXTENSION "+side+" "+JSON.stringify({range:extension.sampledRange,stop:extension.stop,ankle:extension.testAnkleDeg,steps:extension.steps.map(x=>[x.deg,x.checked,x.accepted])}));
    contexts[side]={...contexts[side],subRange:[testedLo,hi],extension,os,gs,hitList,heel,medHead,latHead,up,forward,medial,ac,ax,k,pivot,
     contact(r,[h,m,l]=[heel,medHead,latHead]){const cm=r.moves.get("calcn_"+side),x=r.lowerExtras.get(side);return [h.clone().applyMatrix4(cm),m.clone().applyMatrix4(cm).applyMatrix4(x.midDelta),l.clone().applyMatrix4(cm).applyMatrix4(x.midDelta)]},
-    soleLandmarks,talusForPlantedCalcaneus,visualFibularOffset,fibularAnchors:{head,tip},
+    soleLandmarks,talusForPlantedCalcaneus,visualFibularOffset,fibularAnchors:{head,tip,anterior,lateral},
     footMeshes:[...os].filter(([n])=>!["TIBIA","FIBULA","TALUS","FEMUR","PATELLA"].includes(n)).map(([name,o])=>({name,o,points:ctPoints(o.geometry,4000)}))
    };
   }catch(e){for(const g of gs.values()){g.boundsTree=null;g.dispose()}throw e}
@@ -635,7 +635,7 @@ window.__squatReserveAudit=async(reference=null)=>{
     await import("/qa/ct-visual-squat-upper.mjs");
    const {visualAnkleOrientation,visualAnkleRoll}=await import("/qa/ct-visual-squat-ankle.mjs");
    const {applyVisualLumbarFlexion}=await import("/qa/ct-visual-squat-lumbar.mjs");
-   const {createVisualAnkleContactCheck,createVisualKneeContactCheck}=await import("/qa/ct-visual-squat-contacts.mjs");
+   const {createVisualAnkleContactCheck,createVisualKneeContactCheck,createCtTibiofibularCheck}=await import("/qa/ct-visual-squat-contacts.mjs");
    const {deriveVisualSquatGirdleAxes,solveVisualSquatGirdle}=await import("/qa/ct-visual-squat-girdle.mjs");
    const track={version:1,rigReference:model.reference,meshKeys:[],frames:[]};
    const frozen=visualSquatStance;
@@ -643,6 +643,10 @@ window.__squatReserveAudit=async(reference=null)=>{
    const standingPose=poseVector(frozen.v,frozen.knee,frozen.lean,new THREE.Matrix4());
    const start=new THREE.Vector3(...standingPose.root);
    const accepted={depth:124,back:.115,steeringScale:.5};
+   // Replay the published joint-refined baseline for the aligned before views.
+   const beforeProfile={depth:120,back:.17,steeringScale:.5,finalLean:39,pitchCorrectionDeg:-7,distributedLumbar:true,
+    ankleFit:{r:{subtalarShift:3,roll:1,fibularGlide:false},l:{subtalarShift:9,roll:1,fibularGlide:true}}};
+   const beforeGirdle=[5,15];
    const support=sideNames.map(side=>{
     const context=contexts[side],knee=axisModel.sides[side],r=standingPose.r;
     const hipCenter=vec(hipCenterProfile[side]);
@@ -662,6 +666,8 @@ window.__squatReserveAudit=async(reference=null)=>{
       points:name=>ctPoints(context.gs.get(name),1800),standingWorld:name=>world(context.os.get(name),r),collisionHit}),
      kneeContact:createVisualKneeContactCheck({geometries:context.gs,
       points:name=>ctPoints(context.gs.get(name),2800),standingWorld:name=>world(context.os.get(name),r),collisionHit}),
+     tibiofibularCheck:createCtTibiofibularCheck({geometries:context.gs,
+      points:name=>ctPoints(context.gs.get(name),2800),standingWorld:name=>world(context.os.get(name),r)}),
      standingTibiaInverse:tibia.clone().invert()};
    });
    const floorTargets=Object.fromEntries(support.map(({side,context})=>{
@@ -717,7 +723,7 @@ window.__squatReserveAudit=async(reference=null)=>{
       q.slerp(new THREE.Quaternion().setFromRotationMatrix(steered),steering);
       worldRotation.makeRotationFromQuaternion(q);
      }
-     const {subtalarShift=0,roll=0,fibularGlide=false,talusGlide}=ankleFit[side]??{};
+     const {subtalarShift=0,roll=0,fibularGlide=false,talusGlide,fibulaResidual}=ankleFit[side]??{};
      const standingRig=standingPose.r;
      const subAngle=standingPose.legs[side][5]+subtalarShift*ankleProgress;
      const talus=subtalarShift?s.context.talusForPlantedCalcaneus(standingRig.moves.get("calcn_"+side),subAngle):
@@ -750,6 +756,14 @@ window.__squatReserveAudit=async(reference=null)=>{
      const ankleTwist=twist(ankleRelative,s.context.ax)/rad;
      const fibDelta=fibularGlide?s.context.visualFibularOffset(tibia,ankleTwist):
       tibiaDelta.clone().multiply(oldExtras.fibDelta).multiply(tibiaDelta.clone().invert());
+     if(fibulaResidual){
+      const {head,tip,anterior,lateral}=s.context.fibularAnchors;
+      const already=tibia.clone().invert().multiply(fibDelta).multiply(tibia);
+      const distalShift=anterior.clone().multiplyScalar(fibulaResidual[0]*ankleProgress)
+       .addScaledVector(lateral,fibulaResidual[1]*ankleProgress);
+      const adjust=ctFibulaResidual(THREE,{head,tip:tip.clone().applyMatrix4(already),distalShift});
+      fibDelta.premultiply(tibia.clone().multiply(adjust).multiply(tibia.clone().invert()));
+     }
      r.lowerExtras.set(side,{fibDelta,midDelta:oldExtras.midDelta.clone()});
      if(s.joints["femur_"+side])r.joints.set(s.joints["femur_"+side],hipPoint);
      if(s.joints["tibia_"+side])r.joints.set(s.joints["tibia_"+side],s.knee.geom.center.clone().applyMatrix4(femur));
@@ -762,8 +776,11 @@ window.__squatReserveAudit=async(reference=null)=>{
 
    function ankleEvidence(leg,r){
     const {side,context,standingAnkleRelative,ankleContact}=leg;
+    const transforms=name=>world(context.os.get(name),r);
     return {...visualAnkleOrientation(THREE,r.moves.get("tibia_"+side),r.moves.get("talus_"+side),
-      context.ax,standingAnkleRelative),...ankleContact(name=>world(context.os.get(name),r))};
+      context.ax,standingAnkleRelative),...ankleContact(transforms),
+     tibiofibular:leg.tibiofibularCheck(transforms)};
+
    }
 
    function kneeEvidence(leg,r){
@@ -886,7 +903,40 @@ window.__squatReserveAudit=async(reference=null)=>{
    }
    const combinedHipTrials=compareHipPitch(chosen);
    chosen.pitchCorrectionDeg=combinedHipTrials[0].pitchCorrectionDeg;
-   console.log("VISUAL SQUAT refinement "+JSON.stringify({hipTrials,combinedHipTrials,ankleTrials,chosen}));
+   // Verify the fixed-support fit at every unique sample, including onset
+   // and the peak before the bottom. Only accept motions that add no hit
+   // to a previously clear pair and respect the original tibiofibular bounds.
+   const sampledMotion=[...new Set(Array.from({length:visualSquatDuration*visualSquatFps/2+1},
+    (_,i)=>visualSquatSample(i/visualSquatFps).progress.toFixed(10)))].map(Number);
+   const closedAnkleTrials={};
+   for(const leg of support){
+    const {side}=leg;
+    const before=sampledMotion.map(p=>ankleEvidence(leg,samplePose(p,beforeProfile).p.r));
+    const options=[];
+    const original=beforeProfile.ankleFit[side];
+    const staged=chosen.ankleFit[side];
+    for(const ankleFit of [original,staged]){
+     for(const fibulaResidual of [[0,0],[.0006,0],[-.0006,0],[0,.0006],[0,-.0006],
+      [.0004,.0004],[-.0004,.0004],[.0004,-.0004],[-.0004,-.0004]]){
+      const candidate={...ankleFit,fibulaResidual};
+      const profile={...chosen,ankleFit:{...chosen.ankleFit,[side]:candidate}};
+      const rows=sampledMotion.map(p=>ankleEvidence(leg,samplePose(p,profile).p.r));
+      const newHits=rows.reduce((v,row,i)=>v+row.hits.filter(pair=>!before[i].hits.includes(pair)).length,0);
+      const totalHits=rows.reduce((v,row)=>v+row.hits.length,0);
+      const fibulaHits=rows.filter(row=>row.hits.includes("TALUS–FIBULA")).length;
+      const exceedsFit=rows.some(({tibiofibular:t})=>Math.abs(t.proximal.medianChangeMm)>.25||
+       t.proximal.p95IncreaseMm>1||t.distal.p95IncreaseMm>1);
+      options.push({candidate,newHits,totalHits,fibulaHits,exceedsFit});
+     }
+    }
+    options.sort((a,b)=>a.newHits-b.newHits||a.totalHits-b.totalHits||a.fibulaHits-b.fibulaHits);
+    const selected=options.find(row=>!row.exceedsFit&&row.newHits===0);
+    chosen.ankleFit[side]=selected?.candidate??original;
+    closedAnkleTrials[side]=options;
+   }
+   const finalHipTrials=compareHipPitch(chosen);
+   chosen.pitchCorrectionDeg=finalHipTrials[0].pitchCorrectionDeg;
+   console.log("VISUAL SQUAT refinement "+JSON.stringify({hipTrials,finalHipTrials,closedAnkleTrials,chosen}));
 
    const timeline=[],memo=new Map();
    const comparison=[];
@@ -898,7 +948,7 @@ window.__squatReserveAudit=async(reference=null)=>{
      const state=visualPose(sample.progress,chosen,previous);
      if(!state)throw Error("No visual squat pose at "+sample.t.toFixed(3)+" s");
      const report=inspectVisualPose(state);
-     const before=samplePose(sample.progress,accepted).p.r;
+     const before=samplePose(sample.progress,beforeProfile).p.r;
      report.ankleFitBefore=Object.fromEntries(support.map(leg=>[leg.side,ankleEvidence(leg,before)]));
      report.kneeFitBefore=Object.fromEntries(support.map(leg=>[leg.side,kneeEvidence(leg,before)]));
      memo.set(key,{state,report});
@@ -906,6 +956,41 @@ window.__squatReserveAudit=async(reference=null)=>{
     const {state,report}=memo.get(key);
     previous=state.root;
     timeline.push({state,report:{...sample,...report}});
+   }
+
+   const ankleCrossingCases={};
+   for(const leg of support){
+    const {side,context}=leg;
+    const onset=timeline.findIndex(({report})=>report.ankleFitBefore[side].hits.length);
+    const maximum=timeline.reduce((best,item,i)=>item.report.ankleFitBefore[side].ct.twistDeg>
+     timeline[best].report.ankleFitBefore[side].ct.twistDeg?i:best,0);
+    ankleCrossingCases[side]=[...new Set([0,onset,maximum,Math.round(timeline.length/2)-1])].filter(i=>i>=0).map(index=>{
+     const {report,state}=timeline[index];
+     function inspectCase(r){
+      const tibia=r.moves.get("tibia_"+side),talus=r.moves.get("talus_"+side);
+      const actual=tibia.clone().invert().multiply(talus);
+      const motion=ctTalocruralMotion(THREE,side,context.range[1]);
+      const expected=motion.delta;
+      const offset=context.ac.clone().applyMatrix4(actual).sub(motion.talarPivot);
+      const turn=new THREE.Quaternion().setFromRotationMatrix(actual).angleTo(
+       new THREE.Quaternion().setFromRotationMatrix(expected))/rad;
+      const contact=ankleEvidence(leg,r);
+      const hotspot=contact.hits.filter(pair=>/^TALUS–(?:TIBIA|FIBULA)$/.test(pair)).map(pair=>{
+       const [a,b]=pair.split("–"),wa=world(context.os.get(a),r),wb=world(context.os.get(b),r);
+       const hit=depthLines(context.gs.get(a),context.gs.get(b),wa.clone().invert().multiply(wb),wa);
+       const center=hit.segments.length?
+        hit.segments.reduce((v,p)=>v.add(p),new THREE.Vector3()).multiplyScalar(1/hit.segments.length)
+         .applyMatrix4(tibia.clone().invert()).sub(context.ac).multiplyScalar(1000):null;
+       const {anterior,lateral}=context.fibularAnchors;
+       return {pair,triangleHits:hit.hits,sectionCount:hit.segments.length,
+        centroidFromPivotMm:center?{anterior:center.dot(anterior),lateral:center.dot(lateral),vertical:center.y}:null};
+      });
+      return {ct:contact.ct,hits:contact.hits,tibiofibular:contact.tibiofibular,
+       relativeToQualifiedUpperBound:{angleDeg:context.range[1],orientationErrorDeg:turn,pivotErrorMm:offset.length()*1000},
+       hotspot};
+     }
+     return {index,t:report.t,before:inspectCase(samplePose(report.progress,beforeProfile).p.r),after:inspectCase(state.p.r)};
+    });
    }
 
    const visualFloorY=floorY+Math.min(...Object.values(standing.legs).map(
@@ -1004,7 +1089,7 @@ window.__squatReserveAudit=async(reference=null)=>{
     const girdleAngles=shoulderTrials.find(trial=>trial.newHits===0).angles;
     const spineTrials=[];
     for(const p of [.25,.5,.75,.9,1]){
-     poseMeshes(samplePose(p,accepted),p);
+     poseMeshes(samplePose(p,beforeProfile),p,beforeGirdle);
      const before=testedHits();
      poseMeshes(samplePose(p,chosen),p,girdleAngles);
      const after=testedHits();
@@ -1014,13 +1099,14 @@ window.__squatReserveAudit=async(reference=null)=>{
     chosen.shoulderTrials=shoulderTrials;
     chosen.spineTrials=spineTrials;
 
-    const phaseLabel={standing:"Стойка",descent:"Спуск",bottom:"Нижняя точка",ascent:"Подъём"};
-    const comparisonFrames=new Map([[0,"standing"],[24,"descent"],[48,"bottom"],[72,"ascent"]]);
+    const phaseLabel={standing:"Стойка",onset:"Первое пересечение",descent:"Спуск",peak:"Максимальный поворот голеностопа",
+     bottom:"Нижняя точка",ascent:"Подъём"};
+    const comparisonFrames=new Map([[0,"standing"],[9,"onset"],[24,"descent"],[32,"peak"],[48,"bottom"],[72,"ascent"]]);
     function captureComparison(i,report,state,posed){
      const phase=comparisonFrames.get(i);
      if(!phase)return;
      const r=state.p.r;
-     const centers=[
+     const allCenters=[
       ...support.flatMap(({side,ankle})=>{
        const knee=ctxPoint(side,r),direction=[.22,.08,side==="r"?1:-1];
        return [
@@ -1032,6 +1118,7 @@ window.__squatReserveAudit=async(reference=null)=>{
       ["lumbar","Крестец и поясница",r.joints.get(spineBaseJoint).clone().add(new THREE.Vector3(.02,.105,0)),.65,[-.40,.10,-1]],
       ["shoulders","Плечевой пояс",posed.shoulders,.72,[.76,.14,-1]],
      ];
+     const centers=phase==="onset"||phase==="peak"?allCenters.filter(([name])=>name.startsWith("ankle-")):allCenters;
      const draw=(version)=>{
       for(const [name,label,target,distance,direction] of centers){
        orbit.target.copy(target);camera.position.copy(target).addScaledVector(vec(direction).normalize(),distance);orbit.update();
@@ -1040,8 +1127,8 @@ window.__squatReserveAudit=async(reference=null)=>{
       }
      };
      draw("after");
-     const before=samplePose(report.progress,accepted);
-     poseMeshes(before,report.progress);
+     const before=samplePose(report.progress,beforeProfile);
+     poseMeshes(before,report.progress,beforeGirdle);
      draw("before");
      poseMeshes(state,report.progress,girdleAngles);
      comparison.push({phase,label:phaseLabel[phase],t:report.t,regions:centers.map(([name,label])=>({name,label}))});
@@ -1105,7 +1192,8 @@ window.__squatReserveAudit=async(reference=null)=>{
    const visualSquat={
     kind:"procedural visual approximation",trialId:"CT-VISUAL-SQUAT",fps:visualSquatFps,durationS:visualSquatDuration,
     complete:frames.length===visualSquatDuration*visualSquatFps+1&&closureError<=1e-10,
-    initialSource:frozen.source,standing,selectedProfile:chosen,profileDiagnostics:{movementTrials,hipTrials,combinedHipTrials,kneeTrials,ankleTrials,talusTrials},comparison,
+    initialSource:frozen.source,standing,selectedProfile:chosen,profileDiagnostics:{movementTrials,hipTrials,combinedHipTrials,finalHipTrials,kneeTrials,ankleTrials,talusTrials,closedAnkleTrials},
+    comparison,comparisonBaseline:"02255510437bdbdbc0ac9f613621c789ac972320",ankleCrossingCases,
     bottom:{t:bottom.t,legSilhouette:bottom.legSilhouette,upperSilhouette:bottom.upperSilhouette},
     closureError,maxHipTurnDegPerFrame,maxDepthMm:Math.max(...frames.map(row=>row.depthMm)),
     maxKneeDeg:Math.max(...frames.flatMap(row=>Object.values(row.kneeDeg))),

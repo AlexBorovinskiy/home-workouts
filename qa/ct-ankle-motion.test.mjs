@@ -3,7 +3,8 @@ import {createHash} from 'node:crypto';
 import test from 'node:test';
 import * as THREE from '../opensim-lab/vendor/three-anatomy.mjs';
 import {
-  ctAnkleProfile, ctAnkleRangeReport, ctFibulaMotion, ctSubtalarMotion, ctTalocruralMotion, sampleCtAnkle,
+  ctAnkleProfile, ctAnkleRangeReport, ctFibulaMotion, ctFibulaResidual, ctSubtalarMotion,
+  ctTalocruralMotion, sampleCtAnkle,
 } from './ct-ankle-motion.mjs';
 
 const pinned = {
@@ -73,4 +74,19 @@ test('fibular motion preserves its proximal landmark and introduces no offset at
   assert.ok(head.clone().applyMatrix4(motion).distanceTo(head) < 1e-12);
   assert.ok(tip.clone().applyMatrix4(motion).distanceTo(tip) > 1e-5);
   assert.ok(ctFibulaMotion(THREE, {...fixed, degrees: 0}).equals(new THREE.Matrix4()));
+});
+
+test('distal fibular compensation aims at the target while preserving proximal anchoring and length', () => {
+  const head = point(.03, -.42, .18);
+  const tip = point(.04, -.81, .19);
+  const distalShift = point(.00038, .0001, -.00035);
+  const motion = ctFibulaResidual(THREE, {head, tip, distalShift});
+  const actual = tip.clone().applyMatrix4(motion);
+  const target = tip.clone().add(distalShift).sub(head).setLength(head.distanceTo(tip)).add(head);
+  assert.ok(head.clone().applyMatrix4(motion).distanceTo(head) < 1e-12);
+  assert.ok(actual.distanceTo(target) < 1e-12);
+  assert.ok(Math.abs(actual.distanceTo(head) - tip.distanceTo(head)) < 1e-12);
+  assert.ok(ctFibulaResidual(THREE, {head, tip, distalShift: point(0, 0, 0)})
+    .equals(new THREE.Matrix4()));
+  assert.throws(() => ctFibulaResidual(THREE, {head, tip: head, distalShift}), /fibular landmark/);
 });

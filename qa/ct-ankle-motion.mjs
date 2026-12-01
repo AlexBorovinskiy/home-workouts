@@ -127,9 +127,25 @@ export function ctFibulaMotion(THREE, {side, degrees, fibulaScale, head, tip, an
   const rotation = new THREE.Quaternion().setFromUnitVectors(
     tip.clone().sub(head).normalize(), tip.clone().add(displacement).sub(head).normalize())
     .multiply(new THREE.Quaternion().setFromAxisAngle(shaft, externalRotation)).normalize();
+  return fibularRotationAboutHead(THREE, head, rotation);
+}
+
+function fibularRotationAboutHead(THREE, head, rotation) {
   return new THREE.Matrix4().makeTranslation(...head.toArray())
     .multiply(new THREE.Matrix4().makeRotationFromQuaternion(rotation))
     .multiply(new THREE.Matrix4().makeTranslation(...head.clone().negate().toArray()));
+}
+
+// Aim the distal landmark toward its requested offset in the tibial reference
+// frame. The rotation preserves the proximal landmark and the shaft length.
+export function ctFibulaResidual(THREE, {head, tip, distalShift}) {
+  const from = tip.clone().sub(head);
+  const to = from.clone().add(distalShift);
+  if (![from.lengthSq(), to.lengthSq()].every(length => Number.isFinite(length) && length > 0)) {
+    throw new Error('Degenerate fibular landmark direction');
+  }
+  const rotation = new THREE.Quaternion().setFromUnitVectors(from.normalize(), to.normalize());
+  return fibularRotationAboutHead(THREE, head, rotation);
 }
 
 export function ctAnkleRangeReport(side) {
