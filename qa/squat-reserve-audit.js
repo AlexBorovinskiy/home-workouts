@@ -739,7 +739,10 @@ window.__squatReserveAudit=async(reference=null)=>{
      if(talarGuide){
       const standingTwist=twist(s.standingAnkleRelative,s.context.ax)/rad;
       const upper=s.context.range[1];
-      const weight=talarGuide.blend*recoveryRamp((ankleTwist-standingTwist)/.25,0)*recoveryRamp((upper-ankleTwist)/.5,0);
+      const travel=ankleTwist-standingTwist;
+      const window=talarGuide.window;
+      const taper=window?recoveryRamp(1-Math.abs(travel-window.centerDeg)/window.halfWidthDeg,0):1;
+      const weight=talarGuide.blend*taper*recoveryRamp(travel/.25,0)*recoveryRamp((upper-ankleTwist)/.5,0);
       if(weight>0){
        const atAngle=ctTalocruralMotion(THREE,side,ankleTwist);
        const atStanding=ctTalocruralMotion(THREE,side,standingTwist);
@@ -941,29 +944,47 @@ window.__squatReserveAudit=async(reference=null)=>{
    }
    const finalHipTrials=compareHipPitch(chosen);
    chosen.pitchCorrectionDeg=finalHipTrials[0].pitchCorrectionDeg;
+   const visibleMotion=new Set(sampledMotion);
+   const fineEarlyMotion=[...new Set(Array.from({length:visualSquatDuration*visualSquatFps+1},
+    (_,i)=>visualSquatSample(i/(2*visualSquatFps)).progress.toFixed(10)))].map(Number);
    const talarGuideTrials={};
    for(const leg of support){
     const {side,context,standingAnkleRelative}=leg;
     const startAngle=twist(standingAnkleRelative,context.ax)/rad;
-    const baseline=sampledMotion.map(p=>({p,row:ankleEvidence(leg,samplePose(p,chosen).p.r)}))
+    const baseline=fineEarlyMotion.map(p=>({p,row:ankleEvidence(leg,samplePose(p,chosen).p.r)}))
      .filter(({row})=>row.ct.twistDeg>startAngle&&row.ct.twistDeg<context.range[1]);
     const variants=[false,true].flatMap(alignAxis=>[.33,.67,1].map(blend=>({alignAxis,blend})));
-    const trials=variants.map(talarGuide=>{
+    const evaluateGuide=talarGuide=>{
      const option={...chosen.ankleFit[side],talarGuide};
      const profile={...chosen,ankleFit:{...chosen.ankleFit,[side]:option}};
-     let newHits=0,removed=0,exceedsFit=false;
+     let newHits=0,removed=0,visibleRemoved=0,exceedsFit=false;
+     const helpfulAt=[];
      for(const {p,row:before} of baseline){
+      const travel=before.ct.twistDeg-startAngle;
+      if(talarGuide.window&&Math.abs(travel-talarGuide.window.centerDeg)>=talarGuide.window.halfWidthDeg)continue;
       const after=ankleEvidence(leg,samplePose(p,profile).p.r);
-      newHits+=after.hits.filter(pair=>!before.hits.includes(pair)).length;
-      removed+=before.hits.filter(pair=>!after.hits.includes(pair)).length;
+      const gained=after.hits.filter(pair=>!before.hits.includes(pair)).length;
+      const cleared=before.hits.filter(pair=>!after.hits.includes(pair)).length;
+      newHits+=gained;
+      removed+=cleared;
+      if(visibleMotion.has(p))visibleRemoved+=cleared;
+      if(cleared&&!gained)helpfulAt.push(travel);
       // Protect the same downstream contact patches while keeping the foot fixed.
       exceedsFit||=["CALCANEUS","NAVICULAR"].some(bone=>
        after.gaps[bone].medianMm-before.gaps[bone].medianMm>.25||
        after.gaps[bone].p90Mm-before.gaps[bone].p90Mm>.5);
      }
-     return {talarGuide,newHits,removed,exceedsFit};
-    }).sort((a,b)=>b.removed-a.removed||a.talarGuide.blend-b.talarGuide.blend);
-    const selected=trials.find(row=>row.removed>0&&row.newHits===0&&!row.exceedsFit);
+     return {talarGuide,newHits,removed,visibleRemoved,exceedsFit,helpfulAt};
+    };
+    const trials=variants.map(evaluateGuide);
+    const usefulProjections=trials.filter(row=>row.helpfulAt.length&&row.talarGuide.blend>=.67);
+    for(const {talarGuide,helpfulAt} of usefulProjections){
+     for(const centerDeg of helpfulAt)for(const halfWidthDeg of [.5,.85]){
+      trials.push(evaluateGuide({...talarGuide,window:{centerDeg,halfWidthDeg}}));
+     }
+    }
+    trials.sort((a,b)=>b.visibleRemoved-a.visibleRemoved||b.removed-a.removed||a.talarGuide.blend-b.talarGuide.blend);
+    const selected=trials.find(row=>row.visibleRemoved>0&&row.newHits===0&&!row.exceedsFit);
     if(selected)chosen.ankleFit[side].talarGuide=selected.talarGuide;
     talarGuideTrials[side]=trials;
    }
