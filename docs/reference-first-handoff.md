@@ -42,7 +42,7 @@ preview on `preview/visual-squat`. The owner reviews any merge to `main`.
 
 ### Isolated ankle module assignments
 
-The [isolated browser ZIP](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip)
+The [isolated browser ZIP](https://github.com/AlexBorovinskiy/home-workouts/raw/3d07a4cd520038f1c7030839f3382937879b17b3/ct-ankle.zip)
 contains `ct-ankle.html` and `ct-ankle.json`. Select the side, joint and
 camera in the player, then compare both fits at the same angle. The report
 contains both joint centers and axes in registered CT coordinates, and all
@@ -59,7 +59,15 @@ The calibrated poses are clear in all six tested pairs at every one of
 these angles. The planted squat is checked separately, including its poses
 outside the calibrated support.
 
-The [matched squat comparison](https://github.com/AlexBorovinskiy/home-workouts/raw/396f6963b1a21d5fe8bd6760671291a7e1ec3fad/visual-squat.zip)
+Rig callers can compose `ctTalocruralMotion(...).delta` with
+`ctCalibratedSubtalarMotion(...)` from `qa/ct-ankle-motion.mjs`. The first
+transform moves the talus relative to the tibia. The second moves the
+calcaneus relative to the talus. The two functions take independently
+specified angles and return `null` beyond their calibrated support.
+Fibular coupling uses the same tibial CT frame and preserves the proximal
+fibular landmark. The model uses rigid transformations of the same meshes.
+
+The [matched squat comparison](https://github.com/AlexBorovinskiy/home-workouts/raw/e83ad565897914920beeb1dc03c1c4081462fc77/visual-squat.zip)
 retains 498.34 mm depth, the same planted foot matrices and exact cycle
 closure. It adds both onset and peak-ankle-rotation close-ups. The first
 checked distal fibular perturbations left the crossing counts unchanged.
@@ -70,11 +78,33 @@ onsets are within the twist ranges. At the peak, the twists are +51.35°
 right and +45.15° left and the relative ankle rotation deviates from the
 upper calibrated pose by 31.77° and 29.34° respectively.
 
+At the first flagged poses, the talar pivot differs from the isolated
+calibration at the same twist by about 0.07 mm right and 0.06 mm left. At the
+right peak the pivot is only 0.25 mm from the pivot at +23° while the joint
+orientation differs by 31.77°. This separates the early sensitivity to
+glide from the deep mismatch in orientation. Applying the in-range guide
+over the full early motion cleared some triangle pairs and created other
+crossings, so that guide was rejected in the matched comparison.
+
+The isolated ZIP has SHA256 `79d97e4ab4318f4738ac3ecaed5f6862ac9f0b1ac1d4f39481315934e33d2372`. The squat ZIP has SHA256
+`6b2e9c1cef54b10b769eb53cf19e9099af7a8f6da0fd3a74e4ccf177ebfaed3e`.
+
+The final fit keeps the calibrated correction only in windows with no
+new pair crossings at 48 Hz. At 24 Hz, both mortise crossings clear on both
+sides at 0.375 s and 3.625 s. They also clear on the left at 0.417 s and
+3.583 s. The full-cycle counts are 79 → 77 for both right pairs, 81 → 77
+for left talus–tibia, and 30 → 26 for left talus–fibula. 69 of 97 frames
+remain above the old limits.
+In the onset and peak close-ups, red marks tibia–talus intersection lines
+and amber marks fibula–talus lines.
+[Isolated CI](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46655409947)
+[Squat CI and separate strict checks](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46655409392)
+
 | ID and assignee | State and exact input | Deliverable |
 | --- | --- | --- |
-| ANKLE-GEOMETRY · ANATOMY | READY · source `dd819a9dd8df881ccca277df801dd75e664a41b4`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip), [squat contact cases](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/396f6963b1a21d5fe8bd6760671291a7e1ec3fad/visual-squat.json) | Mark the talar dome, tibial mortise and calcaneal facet on both sides at donor zero and the positive limit. Compare the recorded early and peak intersection locations with those landmarks. Record the image, angle, side and uncertainty. |
-| ANKLE-COMPARISON · DEV/COORD | READY · source `dd819a9dd8df881ccca277df801dd75e664a41b4`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip), [matched squat preview](https://github.com/AlexBorovinskiy/home-workouts/raw/396f6963b1a21d5fe8bd6760671291a7e1ec3fad/visual-squat.zip) | Reproduce the registered joint transforms at donor zero and both boundaries without a squat pose. Then derive a planted sensitivity case with posterior pelvis travel, retained depth and the exact same foot matrices. Keep the previous track as the comparison. |
-| ANKLE-INDEPENDENT-QA · QA | READY · source `dd819a9dd8df881ccca277df801dd75e664a41b4`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip), [matched squat preview](https://github.com/AlexBorovinskiy/home-workouts/raw/396f6963b1a21d5fe8bd6760671291a7e1ec3fad/visual-squat.zip) | Count all six pair flags in the isolated poses. For the squat, report hits inside and outside the twist range by side and frame, then check both endpoints and stationary foot matrices in the extracted track. |
+| ANKLE-GEOMETRY · ANATOMY | READY · source `2d8e4dfd545fd6ce3ac47c0e363bb99e32ad2c45`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/3d07a4cd520038f1c7030839f3382937879b17b3/ct-ankle.zip), [squat contact cases](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/e83ad565897914920beeb1dc03c1c4081462fc77/visual-squat.json) | Mark the talar dome, tibial mortise and calcaneal facet on both sides at donor zero and the positive limit. Compare the recorded early and peak intersection locations with those landmarks. Record the image, angle, side and uncertainty. |
+| ANKLE-COMPARISON · DEV/COORD | READY · source `2d8e4dfd545fd6ce3ac47c0e363bb99e32ad2c45`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/3d07a4cd520038f1c7030839f3382937879b17b3/ct-ankle.zip), [matched squat preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e83ad565897914920beeb1dc03c1c4081462fc77/visual-squat.zip) | Reproduce the registered joint transforms at donor zero and both boundaries without a squat pose. Then derive a planted sensitivity case with posterior pelvis travel, retained depth and the exact same foot matrices. Keep the previous track as the comparison. |
+| ANKLE-INDEPENDENT-QA · QA | READY · source `2d8e4dfd545fd6ce3ac47c0e363bb99e32ad2c45`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/3d07a4cd520038f1c7030839f3382937879b17b3/ct-ankle.zip), [matched squat preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e83ad565897914920beeb1dc03c1c4081462fc77/visual-squat.zip) | Count all six pair flags in the isolated poses. For the squat, report hits inside and outside the twist range by side and frame, then check both endpoints and stationary foot matrices in the extracted track. |
 
 ### Joint refinement assignments
 
