@@ -1724,6 +1724,120 @@
           "exceedsFit": false
         }
       ]
+    },
+    "talarGuideTrials": {
+      "r": [
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 1
+          },
+          "newHits": 5,
+          "removed": 9,
+          "exceedsFit": false
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 1
+          },
+          "newHits": 4,
+          "removed": 9,
+          "exceedsFit": false
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67
+          },
+          "newHits": 4,
+          "removed": 6,
+          "exceedsFit": false
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67
+          },
+          "newHits": 4,
+          "removed": 5,
+          "exceedsFit": false
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.33
+          },
+          "newHits": 3,
+          "removed": 1,
+          "exceedsFit": false
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.33
+          },
+          "newHits": 3,
+          "removed": 1,
+          "exceedsFit": false
+        }
+      ],
+      "l": [
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 1
+          },
+          "newHits": 4,
+          "removed": 10,
+          "exceedsFit": false
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 1
+          },
+          "newHits": 4,
+          "removed": 10,
+          "exceedsFit": false
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.67
+          },
+          "newHits": 3,
+          "removed": 9,
+          "exceedsFit": false
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.67
+          },
+          "newHits": 3,
+          "removed": 5,
+          "exceedsFit": false
+        },
+        {
+          "talarGuide": {
+            "alignAxis": false,
+            "blend": 0.33
+          },
+          "newHits": 2,
+          "removed": 1,
+          "exceedsFit": false
+        },
+        {
+          "talarGuide": {
+            "alignAxis": true,
+            "blend": 0.33
+          },
+          "newHits": 2,
+          "removed": 0,
+          "exceedsFit": false
+        }
+      ]
     }
   },
   "comparison": [
