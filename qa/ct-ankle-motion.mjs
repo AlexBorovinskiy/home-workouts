@@ -115,6 +115,89 @@ export function ctSubtalarMotion(THREE, {pivot, axis, angleDeg, glide}) {
   return jointMotion(THREE, pivot, axis, angleDeg * degreesToRadians, glide);
 }
 
+// Frozen subtalar glide from the registered CT comparison in QA run #24.
+const subtalarProfiles = Object.freeze({
+  r: freezeSubtalarProfile({
+    center: [0.016795294870927298, -0.8940215801785336, 0.17807933499738032],
+    axis: [0.9242488232085179, 0.2376192798811762, 0.29883304808274064],
+    range: [-15, 9],
+    bump: [-14, [0.00459460082258125, -0.010963992571805595, -0.003864001833142351]],
+    knots: [
+      [-0.273717202,0.055384791,0.375181847], [-0.194831751,0.206128384,0.327187528], [-0.148384707,0.304881899,0.388141735],
+      [-0.004521788,0.300571222,0.285502178], [0.139341131,0.296260545,0.182862622], [0.092894087,0.19750703,0.121908414],
+      [0.092894087,0.19750703,0.121908414], [0.092894087,0.19750703,0.121908414], [0.046447044,0.098753515,0.060954207],
+      [0.046447044,0.098753515,0.060954207], [0,0,0], [0,0,0],
+      [0,0,0], [0,0,0], [0,0,0],
+      [0,0,0], [0,0,0], [0,0,0],
+      [-0.111424512,0.056300755,-0.00630897], [0.032438407,0.051990078,-0.108948527], [-0.06045568,-0.145516952,-0.230856941],
+      [-0.26477428,-0.286723227,-0.359074326], [-0.246243855,-0.540531012,-0.47467377], [-0.037403468,-0.69989596,-0.631958564],
+      [-0.051311451,-1.005693823,-0.638609481],
+    ],
+  }),
+  l: freezeSubtalarProfile({
+    center: [0.01861779243187843, -0.8945416922251377, -0.15897227778696565],
+    axis: [-0.872063040142498, -0.30692493611884386, 0.3811864866517013],
+    range: [-15, 8],
+    bump: [3, [-0.015129002555859748, -0.02215728667105958, -0.04219203632252508]],
+    knots: [
+      [0.048862119,-0.250474809,0.114016943], [0.081694665,-0.148938367,0.048921822], [0.114527211,-0.047401924,-0.016173299],
+      [0.114527211,-0.047401924,-0.016173299], [0.152349717,0.007991292,0.089306791], [0.152349717,0.007991292,0.089306791],
+      [0.114527211,-0.047401924,-0.016173299], [0.114527211,-0.047401924,-0.016173299], [0,0,0],
+      [0,0,0], [0,0,0], [0,0,0],
+      [0,0,0], [0,0,0], [0,0,0],
+      [0,0,0], [0,0,0], [0,0,0],
+      [0,0,0], [0.081694665,-0.148938367,0.048921822], [-0.021792933,-0.407404468,0.073631974],
+      [-0.087458024,-0.610477353,0.203822217], [-0.153123115,-0.813550237,0.33401246], [-0.218788206,-1.016623122,0.464202702],
+    ],
+  }),
+});
+
+function freezeSubtalarProfile(profile) {
+  for (const row of profile.knots) Object.freeze(row);
+  Object.freeze(profile.bump[1]);
+  for (const values of Object.values(profile)) Object.freeze(values);
+  return Object.freeze(profile);
+}
+
+export function ctSubtalarProfile(side) {
+  if (side !== 'r' && side !== 'l') throw new Error('Invalid CT ankle side ' + side);
+  return subtalarProfiles[side];
+}
+
+export function sampleCtSubtalarGlideMm(THREE, side, degrees) {
+  const {range: [lo, hi], knots, bump} = ctSubtalarProfile(side);
+  if (!Number.isFinite(degrees) || degrees < lo - oldRangeToleranceDeg || degrees > hi + oldRangeToleranceDeg) {
+    return null;
+  }
+  const q = Math.max(lo, Math.min(hi, degrees)) - lo;
+  const i = Math.min(knots.length - 2, Math.floor(q)), t = q - i;
+  const knot = index => new THREE.Vector3().fromArray(knots[index]);
+  const tangent = index => {
+    if (index === 0) return knot(1).sub(knot(0));
+    if (index === knots.length - 1) return knot(index).sub(knot(index - 1));
+    return knot(index + 1).sub(knot(index - 1)).multiplyScalar(.5);
+  };
+  const glide = knot(i).multiplyScalar(2*t*t*t-3*t*t+1)
+    .addScaledVector(tangent(i), t*t*t-2*t*t+t)
+    .addScaledVector(knot(i+1), -2*t*t*t+3*t*t)
+    .addScaledVector(tangent(i+1), t*t*t-t*t);
+  // Zero value and derivative at each endpoint keep the local correction smooth.
+  if (i + lo === bump[0]) glide.addScaledVector(new THREE.Vector3().fromArray(bump[1]), 16*t*t*(1-t)*(1-t));
+  return glide;
+}
+
+export function ctCalibratedSubtalarMotion(THREE, side, angleDeg) {
+  const {center, axis} = ctSubtalarProfile(side);
+  const glideMm = sampleCtSubtalarGlideMm(THREE, side, angleDeg);
+  if (!glideMm) return null;
+  return ctSubtalarMotion(THREE, {
+    pivot: new THREE.Vector3().fromArray(center),
+    axis: new THREE.Vector3().fromArray(axis),
+    angleDeg,
+    glide: glideMm.multiplyScalar(.001),
+  });
+}
+
 // Isolated fibula offset in the original tibial reference frame. The supplied
 // directions and endpoint landmarks come from the same CT meshes as the audit.
 export function ctFibulaMotion(THREE, {side, degrees, fibulaScale, head, tip, anterior, lateral}) {

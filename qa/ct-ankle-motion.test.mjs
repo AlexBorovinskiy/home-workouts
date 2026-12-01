@@ -3,8 +3,9 @@ import {createHash} from 'node:crypto';
 import test from 'node:test';
 import * as THREE from '../opensim-lab/vendor/three-anatomy.mjs';
 import {
-  ctAnkleProfile, ctAnkleRangeReport, ctFibulaMotion, ctFibulaResidual, ctSubtalarMotion,
-  ctTalocruralMotion, sampleCtAnkle,
+  ctAnkleProfile, ctAnkleRangeReport, ctCalibratedSubtalarMotion, ctFibulaMotion,
+  ctFibulaResidual, ctSubtalarMotion, ctSubtalarProfile, ctTalocruralMotion,
+  sampleCtAnkle, sampleCtSubtalarGlideMm,
 } from './ct-ankle-motion.mjs';
 
 const pinned = {
@@ -64,6 +65,28 @@ test('independent subtalar motion composes with the talocrural profile without c
   assert.ok(pivot.clone().applyMatrix4(calcaneus).distanceTo(
     pivot.clone().add(glide).applyMatrix4(talocrural.delta)) < 1e-12);
   assert.ok(talocrural.delta.equals(ctTalocruralMotion(THREE, 'r', 12).delta));
+});
+
+test('calibrated subtalar motion preserves the archived glide and its own support', () => {
+  const baseline = {
+    r: 'fa0fedc8e855bb4a98024228f75a21518ed07d22e78dd90c84f25520a9ae0202',
+    l: '425334408a4ece09a791cd343c569a844daeef56258cf9357cee6c499829ae35',
+  };
+  for (const side of ['r', 'l']) {
+    const {center, range: [lo, hi]} = ctSubtalarProfile(side);
+    const pivot = point(...center);
+    const samples = [];
+    for (let angle = lo; angle <= hi; angle += .25) {
+      const glide = sampleCtSubtalarGlideMm(THREE, side, angle);
+      samples.push(glide.toArray());
+      const delta = ctCalibratedSubtalarMotion(THREE, side, angle);
+      assert.ok(pivot.clone().applyMatrix4(delta).distanceTo(pivot.clone().addScaledVector(glide, .001)) < 1e-12);
+    }
+    assert.equal(createHash('sha256').update(JSON.stringify(samples)).digest('hex'), baseline[side]);
+    assert.ok(ctCalibratedSubtalarMotion(THREE, side, 0).equals(new THREE.Matrix4()));
+    assert.equal(ctCalibratedSubtalarMotion(THREE, side, lo - .25), null);
+    assert.equal(ctCalibratedSubtalarMotion(THREE, side, hi + .25), null);
+  }
 });
 
 test('fibular motion preserves its proximal landmark and introduces no offset at zero', () => {

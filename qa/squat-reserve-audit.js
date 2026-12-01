@@ -10,7 +10,7 @@ window.__squatReserveAudit=async(reference=null)=>{
  }
  if(!model?.hipLimit||!axisModel||!$("#hipLimitFix").checked||!$("#kneeAxis").checked)throw Error("Integrated rig inactive");
  const {MeshBVH}=await import("https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.5/build/index.module.js");collisionSelfTest(MeshBVH);depthSelfTest(MeshBVH);
- const {ctAnkleProfile,ctTalocruralMotion,ctSubtalarMotion,ctFibulaMotion,ctFibulaResidual}=await import("/qa/ct-ankle-motion.mjs");
+ const {ctAnkleProfile,ctTalocruralMotion,ctSubtalarProfile,sampleCtSubtalarGlideMm,ctSubtalarMotion,ctCalibratedSubtalarMotion,ctFibulaMotion,ctFibulaResidual}=await import("/qa/ct-ankle-motion.mjs");
  const contexts={};
  const rad=Math.PI/180,neutral=rigDeltaModel(model,ref),original=rigDeltaModel,sides={},pictures=[];
  const frames=headData.sequences.flatMap(s=>s.frames.map((f,i)=>({f,sequence:s.id,frame:i+1,r:rigDeltaModel(model,f)})));
@@ -36,12 +36,12 @@ window.__squatReserveAudit=async(reference=null)=>{
  // Test isolated talocalcaneal rotation in the CT reference pose. The
  // successfully tested ankle candidate is retained at its exact zero transform.
  // The entire calcn/toes subtree is moved rigidly: not a complete foot model.
- function applySub(r,side,c,axis,t,glide){
-  const parent=r.moves.get("talus_"+side),old=r.moves.get("calcn_"+side),target=parent.clone().multiply(ctSubtalarMotion(THREE,{pivot:c,axis,angleDeg:t,glide})),delta=target.clone().multiply(old.clone().invert());
+ function applySub(r,side,pivot,motion){
+  const parent=r.moves.get("talus_"+side),old=r.moves.get("calcn_"+side),target=parent.clone().multiply(motion),delta=target.clone().multiply(old.clone().invert());
   for(const b of ["calcn_","toes_"]){
    const body=b+side,m=r.moves.get(body);m.premultiply(delta);
    const j=model.order.find(x=>x.child===body);
-   if(j&&r.joints.has(j.joint)){if(b==="calcn_")r.joints.set(j.joint,c.clone().add(glide).applyMatrix4(parent));else r.joints.get(j.joint).applyMatrix4(delta)}
+   if(j&&r.joints.has(j.joint)){if(b==="calcn_")r.joints.set(j.joint,pivot.clone().applyMatrix4(target));else r.joints.get(j.joint).applyMatrix4(delta)}
   }return r;
  }
  function tri(g,i){const p=g.getAttribute("position"),idx=g.index;return new THREE.Triangle(...[0,1,2].map(j=>new THREE.Vector3().fromBufferAttribute(p,idx?idx.getX(i*3+j):i*3+j)))}
@@ -135,27 +135,8 @@ window.__squatReserveAudit=async(reference=null)=>{
    const base=evaluate(neutral),baseFine=evaluate(neutral,ref,true,true),area=(v,k)=>v.bands[k].find(x=>x.cut===4).areaMm2,baseArea=Object.fromEntries(Object.keys(base.bands).map(k=>[k,area(base,k)]));
 
 
-   // Frozen run #24 artifact knots in millimetres; rounded below 1e-8 mm.
-   const frozen={r:{range:[-15,9],knots:[[-.273717202,.055384791,.375181847],[-.194831751,.206128384,.327187528],[-.148384707,.304881899,.388141735],[-.004521788,.300571222,.285502178],[.139341131,.296260545,.182862622],[.092894087,.19750703,.121908414],[.092894087,.19750703,.121908414],[.092894087,.19750703,.121908414],[.046447044,.098753515,.060954207],[.046447044,.098753515,.060954207],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[-.111424512,.056300755,-.00630897],[.032438407,.051990078,-.108948527],[-.06045568,-.145516952,-.230856941],[-.26477428,-.286723227,-.359074326],[-.246243855,-.540531012,-.47467377],[-.037403468,-.69989596,-.631958564],[-.051311451,-1.005693823,-.638609481]]},l:{range:[-15,8],knots:[[.048862119,-.250474809,.114016943],[.081694665,-.148938367,.048921822],[.114527211,-.047401924,-.016173299],[.114527211,-.047401924,-.016173299],[.152349717,.007991292,.089306791],[.152349717,.007991292,.089306791],[.114527211,-.047401924,-.016173299],[.114527211,-.047401924,-.016173299],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[.081694665,-.148938367,.048921822],[-.021792933,-.407404468,.073631974],[-.087458024,-.610477353,.203822217],[-.153123115,-.813550237,.33401246],[-.218788206,-1.016623122,.464202702]]}}[side];
-   const [lo,hi]=frozen.range,knots=frozen.knots.map(vec),k=candidates.find(x=>x.id==="contact-42-6");
-   if(knots.length!==hi-lo+1||knots[-lo].length()>1e-9)throw Error("Frozen knot count/zero");
-   const tangent=i=>i===0?knots[1].clone().sub(knots[0]):i===knots.length-1?knots[i].clone().sub(knots[i-1]):knots[i+1].clone().sub(knots[i-1]).multiplyScalar(.5);
-   const bumps=new Map();
-   function glideAt(d,smooth,repair=false){
-    const q=Math.max(lo,Math.min(hi,d))-lo,i=Math.min(knots.length-2,Math.floor(q)),t=q-i,a=knots[i],b=knots[i+1];
-    if(!smooth)return a.clone().lerp(b,t);
-    const v=a.clone().multiplyScalar(2*t*t*t-3*t*t+1).addScaledVector(tangent(i),t*t*t-2*t*t+t).addScaledVector(b,-2*t*t*t+3*t*t).addScaledVector(tangent(i+1),t*t*t-t*t);
-    // Compact quartic bump: value AND derivative vanish at either endpoint.
-    if(repair&&bumps.has(i+lo))v.addScaledVector(bumps.get(i+lo),16*t*t*(1-t)*(1-t));
-    return v;
-   }
-   function deriv(d,smooth,repair=false){
-    const q=Math.max(lo,Math.min(hi,d))-lo,i=Math.min(knots.length-2,Math.floor(q)),t=q-i,a=knots[i],b=knots[i+1];
-    if(!smooth)return b.clone().sub(a);
-    const v=a.clone().multiplyScalar(6*t*t-6*t).addScaledVector(tangent(i),3*t*t-4*t+1).addScaledVector(b,-6*t*t+6*t).addScaledVector(tangent(i+1),3*t*t-2*t);
-    if(repair&&bumps.has(i+lo))v.addScaledVector(bumps.get(i+lo),32*t*(1-t)*(1-2*t));
-    return v;
-   }
+   const subProfile=ctSubtalarProfile(side),[lo,hi]=subProfile.range;
+   const k=candidates.find(x=>x.id==="contact-42-6");
    function patchCenter(a,b){
     const p=patch.find(x=>x.a===a&&x.b===b);if(!p)throw Error("Missing midfoot patch "+a);
     return p.points.reduce((v,x)=>v.add(x.clone().applyMatrix4(nw.get(a))),new THREE.Vector3()).multiplyScalar(1/p.points.length);
@@ -175,27 +156,25 @@ window.__squatReserveAudit=async(reference=null)=>{
    const anterior=new THREE.Vector3(1,0,0).addScaledVector(tup,-tup.x).normalize(),lateral=anterior.clone().cross(tup).normalize().multiplyScalar(side==="r"?1:-1);
    const fib=armWorldPoints(os.get("FIBULA"),ref,10000);
    const head=rigCenter(rigRegion(fib,"y",true,.07)),tip=rigCenter(rigRegion(fib,"y",false,.07));
-   const bp=side==="r"?[-14,[.00459460082258125,-.010963992571805595,-.003864001833142351]]:[3,[-.015129002555859748,-.02215728667105958,-.04219203632252508]];
-   bumps.set(bp[0],vec(bp[1]));
    const expectedPivot=vec(side==="r"?[.04131828902952476,-.912664275637475,.18689142116181065]:[.04243567694447707,-.9119870476067755,-.16925700818470152]);
    if(expectedPivot.distanceTo(pivot)>1e-8)throw Error("Frozen pivot mismatch");
-   const expectedSub=side==="r"?{c:[.016795294870927298,-.8940215801785336,.17807933499738032],a:[.9242488232085179,.2376192798811762,.29883304808274064]}:{c:[.01861779243187843,-.8945416922251377,-.15897227778696565],a:[-.872063040142498,-.30692493611884386,.3811864866517013]};
-   if(k.center.distanceTo(vec(expectedSub.c))>1e-8||k.axis.distanceTo(vec(expectedSub.a))>1e-8)throw Error("Frozen subtalar axis mismatch");
+   if(k.center.distanceTo(vec(subProfile.center))>1e-8||k.axis.distanceTo(vec(subProfile.axis))>1e-8)throw Error("Frozen subtalar axis mismatch");
    const ratio=side==="r"?.3:0; // use the actually ranked #26 profiles
    const ankleAt=d=>ctTalocruralMotion(THREE,side,d);
    const fibMotion=(degrees,fibulaScale)=>ctFibulaMotion(THREE,{side,degrees,fibulaScale,head,tip,anterior,lateral});
    let testedLo=lo;
-   const extended=new Map([[lo,glideAt(lo,true,true)]]);
+   const extended=new Map([[lo,sampleCtSubtalarGlideMm(THREE,side,lo)]]);
    function supportedGlide(s){
-    if(s>=lo)return glideAt(s,true,true);
+    if(s>=lo)return sampleCtSubtalarGlideMm(THREE,side,s);
     const i=Math.floor(s),j=Math.ceil(s);
     if(!extended.has(i)||!extended.has(j))throw Error("Missing validated extension knot "+side+" "+s);
     return extended.get(i).clone().lerp(extended.get(j),s-i);
    }
+   const subtalarAt=(angleDeg,glide)=>ctSubtalarMotion(THREE,{pivot:k.center,axis:k.axis,angleDeg,glide});
+   const calibratedSubtalarAt=angle=>ctCalibratedSubtalarMotion(THREE,side,angle)??
+    subtalarAt(angle,supportedGlide(angle).multiplyScalar(.001));
    function talusForPlantedCalcaneus(calcaneus,sub){
-    const offset=supportedGlide(sub).multiplyScalar(.001);
-    const calcnFromTalus=ctSubtalarMotion(THREE,{pivot:k.center,axis:k.axis,angleDeg:sub,glide:offset});
-    return calcaneus.clone().multiply(calcnFromTalus.invert());
+    return calcaneus.clone().multiply(calibratedSubtalarAt(sub).invert());
    }
    function visualFibularOffset(tibia,angle){
     const d=Math.max(al,Math.min(ah,angle));
@@ -207,8 +186,9 @@ window.__squatReserveAudit=async(reference=null)=>{
     applyHinge(r,side,talocrural);
     const t=r.moves.get("tibia_"+side),fibDelta=useGlide?
      t.clone().multiply(fibMotion(d,v.fibulaScale)).multiply(t.clone().invert()):new THREE.Matrix4();
-    const glide=useGlide?(trialGlide?trialGlide.clone():supportedGlide(s)).multiplyScalar(.001):new THREE.Vector3();
-    applySub(r,side,k.center,k.axis,s,glide);
+    const subtalar=!useGlide?subtalarAt(s,new THREE.Vector3()):
+     trialGlide?subtalarAt(s,trialGlide.clone().multiplyScalar(.001)):calibratedSubtalarAt(s);
+    applySub(r,side,k.center,subtalar);
     const cm=r.moves.get("calcn_"+side),midDelta=cm.clone().multiply(axisAround(pivot,k.axis,s*ratio*rad)).multiply(cm.clone().invert());
     if(!r.lowerExtras)r.lowerExtras=new Map();r.lowerExtras.set(side,{fibDelta,midDelta});
     const j=model.order.find(x=>x.child==="toes_"+side);if(j&&r.joints.has(j.joint))r.joints.get(j.joint).applyMatrix4(midDelta);
@@ -801,6 +781,13 @@ window.__squatReserveAudit=async(reference=null)=>{
 
    }
 
+   function ankleMortiseSections(context,r,hits){
+    return hits.filter(pair=>/^TALUS–(?:TIBIA|FIBULA)$/.test(pair)).map(pair=>{
+     const [a,b]=pair.split("–"),wa=world(context.os.get(a),r),wb=world(context.os.get(b),r);
+     return {pair,...depthLines(context.gs.get(a),context.gs.get(b),wa.clone().invert().multiply(wb),wa)};
+    });
+   }
+
    function kneeEvidence(leg,r){
     return leg.kneeContact(name=>world(leg.context.os.get(name),r));
    }
@@ -1019,14 +1006,12 @@ window.__squatReserveAudit=async(reference=null)=>{
       const turn=new THREE.Quaternion().setFromRotationMatrix(actual).angleTo(
        new THREE.Quaternion().setFromRotationMatrix(expected))/rad;
       const contact=ankleEvidence(leg,r);
-      const hotspot=contact.hits.filter(pair=>/^TALUS–(?:TIBIA|FIBULA)$/.test(pair)).map(pair=>{
-       const [a,b]=pair.split("–"),wa=world(context.os.get(a),r),wb=world(context.os.get(b),r);
-       const hit=depthLines(context.gs.get(a),context.gs.get(b),wa.clone().invert().multiply(wb),wa);
-       const center=hit.segments.length?
-        hit.segments.reduce((v,p)=>v.add(p),new THREE.Vector3()).multiplyScalar(1/hit.segments.length)
+      const hotspot=ankleMortiseSections(context,r,contact.hits).map(({pair,segments,hits})=>{
+       const center=segments.length?
+        segments.reduce((v,p)=>v.add(p),new THREE.Vector3()).multiplyScalar(1/segments.length)
          .applyMatrix4(tibia.clone().invert()).sub(context.ac).multiplyScalar(1000):null;
        const {anterior,lateral}=context.fibularAnchors;
-       return {pair,triangleHits:hit.hits,sectionCount:hit.segments.length,
+       return {pair,triangleHits:hits,sectionCount:segments.length,
         centroidFromPivotMm:center?{anterior:center.dot(anterior),lateral:center.dot(lateral),vertical:center.y}:null};
       });
       return {ct:contact.ct,hits:contact.hits,tibiofibular:contact.tibiofibular,
@@ -1163,17 +1148,33 @@ window.__squatReserveAudit=async(reference=null)=>{
       ["shoulders","Плечевой пояс",posed.shoulders,.72,[.76,.14,-1]],
      ];
      const centers=phase==="onset"||phase==="peak"?allCenters.filter(([name])=>name.startsWith("ankle-")):allCenters;
-     const draw=(version)=>{
+     const draw=(version,rig,ankles)=>{
       for(const [name,label,target,distance,direction] of centers){
        orbit.target.copy(target);camera.position.copy(target).addScaledVector(vec(direction).normalize(),distance);orbit.update();
        const file="visual-squat-"+version+"-"+phase+"-"+name+".jpg";
-       pictures.push(reportImage(file,phaseLabel[phase]+" · "+label+" · "+(version==="before"?"До":"После")));
+       const side=name.startsWith("ankle-")&&name.at(-1);
+       const marked=side&&(phase==="onset"||phase==="peak");
+       const markers=marked?ankleMortiseSections(contexts[side],rig,ankles[side].hits).map(({pair,segments})=>{
+        const geometry=new THREE.BufferGeometry().setFromPoints(segments);
+        const color=pair.endsWith("TIBIA")?0xff656d:0xffc15a;
+        const material=new THREE.LineBasicMaterial({color,depthTest:false,depthWrite:false});
+        const mesh=new THREE.LineSegments(geometry,material);
+        mesh.renderOrder=100;
+        scene.add(mesh);
+        return mesh;
+       }):[];
+       const note=marked?" · Красный: ББК · Жёлтый: МБК":"";
+       try{
+        pictures.push(reportImage(file,phaseLabel[phase]+" · "+label+" · "+(version==="before"?"До":"После")+note));
+       }finally{
+        for(const marker of markers){scene.remove(marker);marker.geometry.dispose();marker.material.dispose()}
+       }
       }
      };
-     draw("after");
+     draw("after",r,report.ankleFit);
      const before=samplePose(report.progress,beforeProfile);
      poseMeshes(before,report.progress,beforeGirdle);
-     draw("before");
+     draw("before",before.p.r,report.ankleFitBefore);
      poseMeshes(state,report.progress,girdleAngles);
      comparison.push({phase,label:phaseLabel[phase],t:report.t,regions:centers.map(([name,label])=>({name,label}))});
     }
