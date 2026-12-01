@@ -2,4 +2,4 @@
 
 Open ct-ankle.html from the extracted ct-ankle.zip.
 
-CT-relative procedural geometry. Source commit 1176a11b5557000b7e260bc20b30acbafbe90021.
+CT-relative procedural geometry. Source commit 2d8e4dfd545fd6ce3ac47c0e363bb99e32ad2c45.
