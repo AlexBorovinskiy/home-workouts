@@ -42,8 +42,32 @@ preview on `preview/visual-squat`. The owner reviews any merge to `main`.
 
 ### Joint refinement assignments
 
-Use the accepted deep-squat package as the fixed comparison reference.
-Keep the REFERENCE-FIRST jobs and acceptance ranges separate.
+Use the [accepted deep-squat baseline](https://github.com/AlexBorovinskiy/home-workouts/raw/d36a77e01b696c22538233cab4ff6832b93f3593/visual-squat.zip)
+and the [published joint refinement](https://github.com/AlexBorovinskiy/home-workouts/raw/02255510437bdbdbc0ac9f613621c789ac972320/visual-squat.zip).
+Open «Суставы крупным планом · до и после» in the standalone player for
+matched views in four phases. Each pair uses the same camera. The 56
+comparison images and both diagnostic trajectories are included in the ZIP.
+
+The refined pose descends 498.3 mm with a bottom torso incline of 34.4°,
+forward horizontal arms and unchanged heel and forefoot transforms.
+The original hip criterion flagged 21 left-side frames. Reducing pelvis
+pitch late in descent, while compensating the lumbar motion, clears
+all 97 frames under that same criterion. The extra bend is distributed
+across the lumbar joints. Bottom relative L5–S1 rotation falls from 22°
+to 4.3°. The selected shoulder correction uses 5° at SC and 15° at AC.
+
+The old ankle profile starts with about 3° of remaining calibrated travel.
+The added shank motion and off-axis component both contribute to the
+exceedances. Peak CT-axis rotation changes from 57.8° to 51.3° on the
+right and from 51.3° to 45.1° on the left. The count beyond the unchanged
+calibrated limits remains 69 frames. Left fibula–talus crossings decrease
+from 77 to 30 frames. The additional joint-surface diagnostics still
+find local crossings around the ankles, lumbar spine and shoulders.
+The attempted knee glides added mesh crossings, so the knee hinge and
+patellar linkage were kept. These are diagnostic properties of the
+procedural animation and registered bone surfaces.
+
+[Browser comparison and separate strict run](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46605453852)
 
 | ID and assignee | Deliverable |
 | --- | --- |
