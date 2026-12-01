@@ -40,6 +40,31 @@ preview on `preview/visual-squat`. The owner reviews any merge to `main`.
    visible defects across the full cycle before refining anatomical detail.
    The experimental tasks below remain available as the measured track.
 
+### Deep visual reference refinement
+
+The [current browser package](https://github.com/AlexBorovinskiy/home-workouts/raw/d36a77e01b696c22538233cab4ff6832b93f3593/visual-squat.zip)
+contains a four-second cycle with 97 poses. The bottom is held from 1.75
+to 2.25 seconds. The two bottom close-ups are in the ZIP as
+`visual-squat-bottom-side.jpg` and `visual-squat-bottom-oblique.jpg`.
+
+The supplied images set visual targets for depth, upper-body posture and
+foot support. The final CT render shows a 498 mm pelvis drop, a torso lean
+of 35° from vertical, projected thighs 4–5° above horizontal, and forward
+shin inclination of 26–29°. Both arms reach forward at shoulder height
+and the head returns to the forward-facing reference orientation. The
+frontal review reduced outward knee travel from about 109–131 mm in the
+first deep render to 63–64 mm at the bottom. The foot mesh transforms and
+the standing endpoints are identical across the cycle.
+
+The sampled lower-limb mesh pairs had no intersections. The separate
+anatomical diagnostics marked 21 left hip and 69 ankle frames outside
+the earlier engineering limits. No measured trajectory or clinical
+validation is implied. The strict REFERENCE-FIRST track and its gates
+stay in their separate job.
+[Deep visual render and standalone player checks](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46591370383/job/142449866757)
+
+### Initial visual demo
+
 The [checked preview package](https://github.com/AlexBorovinskiy/home-workouts/raw/633e15ea73c563cf793a967f33fbbc4aea90fccd/visual-squat.zip)
 contains 73 poses across 3 seconds. Both feet keep identical mesh transforms
 throughout the cycle. The maximum descent is 189 mm, with no intersections
