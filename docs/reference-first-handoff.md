@@ -106,6 +106,51 @@ and amber marks fibula–talus lines.
 | ANKLE-COMPARISON · DEV/COORD | READY · source `2d8e4dfd545fd6ce3ac47c0e363bb99e32ad2c45`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/3d07a4cd520038f1c7030839f3382937879b17b3/ct-ankle.zip), [matched squat preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e83ad565897914920beeb1dc03c1c4081462fc77/visual-squat.zip) | Reproduce the registered joint transforms at donor zero and both boundaries without a squat pose. Then derive a planted sensitivity case with posterior pelvis travel, retained depth and the exact same foot matrices. Keep the previous track as the comparison. |
 | ANKLE-INDEPENDENT-QA · QA | READY · source `2d8e4dfd545fd6ce3ac47c0e363bb99e32ad2c45`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/3d07a4cd520038f1c7030839f3382937879b17b3/ct-ankle.zip), [matched squat preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e83ad565897914920beeb1dc03c1c4081462fc77/visual-squat.zip) | Count all six pair flags in the isolated poses. For the squat, report hits inside and outside the twist range by side and frame, then check both endpoints and stationary foot matrices in the extracted track. |
 
+### Coupled ankle closure with the foot planted
+
+Source `497faa4773cbe913ec989e78673140e0416fdf38` adds `plantedAnkleCompatibility`
+to the browser report. It composes both CT hinge transforms against each
+original tibia–calcaneus pose while holding the calcaneus and forefoot fixed.
+It reports the isolated support and the previously sampled standing extension
+separately. The orientation lower bound allows for half of the 0.25°
+talocrural grid step. The subtalar angle is optimized continuously.
+
+The published stance uses −23° right and −35° left in the subtalar profile.
+These angles belong to the older sampled stance extension. Within original
+isolated support, the smallest sampled angle error at 1.333 s is 30.43° right
+and 31.57° left. Aligning both supported joints in that pose would move the
+knee centers about 226 and 229 mm. At the bottom their shifts are about 216
+and 221 mm. The closest fit in each reported case is evaluated against the
+CT surfaces with the tibia and talus placed from the held foot.
+
+With the older sampled stance interval enabled, the residual at 1.333 s is
+30.43° right and 29.33° left. At the bottom it is 29.30° and 27.91°, with
+knee shifts of 216 and 203 mm. At the original left onset (0.333 s), the
+joint fit moves the knee by 0.57 mm and all seven checked mesh pairs clear.
+This is a candidate for reintegration into the complete limb. The actual
+displayed pose at 0.333 s still has the left talus–tibia crossing. The new
+comparison has a dedicated left onset view alongside the bilateral 0.375 s
+case. Depth and the published foot matrices are retained.
+
+The independently searched 0.375 s whole-leg candidate is a geometric
+starting point for a mesh check. Its talocrural, subtalar and knee angles
+are +21.73°, −22.98° and 3.55° right and +17.94°, −35° and 0° left. The
+search holds depth and both feet and changes pelvis orientation by about
+0.07°. At full depth, the best sampled geometry with the observed stance
+extension needs about 51° of pelvis reorientation and exceeds the tested
+hip limits. These candidate values guide the next geometry checks.
+
+[Checked comparison ZIP](https://github.com/AlexBorovinskiy/home-workouts/raw/b3b074a38cfdd0678d32f4465c4b356f6e0f8db8/visual-squat.zip)
+with SHA256 `eef749bf7b0f8ce60ac81148e10261dd597e47495c668ce52886001591fd632d`.
+[Report JSON](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/b3b074a38cfdd0678d32f4465c4b356f6e0f8db8/visual-squat.json)
+[CT browser run](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46658746171)
+
+| ID and assignee | State and exact input | Deliverable |
+| --- | --- | --- |
+| PLANTED-STANCE · ANATOMY | READY · source `497faa4773cbe913ec989e78673140e0416fdf38`, [registered report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/b3b074a38cfdd0678d32f4465c4b356f6e0f8db8/visual-squat.json) | Inspect the stance axes and suggest donor-compatible initial heel yaw and calcaneal alignment for both sides. Give the proposed difference from the current stance and the geometry or measured data used to choose it. |
+| PLANTED-ONSET · DEV/COORD | READY · source `497faa4773cbe913ec989e78673140e0416fdf38`, [comparison and pose track](https://github.com/AlexBorovinskiy/home-workouts/raw/b3b074a38cfdd0678d32f4465c4b356f6e0f8db8/visual-squat.zip) | Test the mesh-cleared left candidate at 0.333 s in the complete limb on a separate branch. Preserve knee and hip attachment, foot matrices and endpoint closure. Compare the unmodified and corrected onset at matched cadence. |
+| PLANTED-CLOSURE-QA · QA | READY · source `497faa4773cbe913ec989e78673140e0416fdf38`, [comparison and pose track](https://github.com/AlexBorovinskiy/home-workouts/raw/b3b074a38cfdd0678d32f4465c4b356f6e0f8db8/visual-squat.zip) | Independently replay the relative rotations and knee displacement in `plantedAnkleCompatibility`. Check the actual left onset viewer, impact on all affected surface pairs and exact foot stationarity. |
+
 ### Joint refinement assignments
 
 Use the [accepted deep-squat baseline](https://github.com/AlexBorovinskiy/home-workouts/raw/d36a77e01b696c22538233cab4ff6832b93f3593/visual-squat.zip)
