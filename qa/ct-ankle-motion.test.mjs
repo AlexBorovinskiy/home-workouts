@@ -7,6 +7,7 @@ import {
   ctFibulaResidual, ctSubtalarMotion, ctSubtalarProfile, ctTalocruralMotion,
   sampleCtAnkle, sampleCtSubtalarGlideMm,
 } from './ct-ankle-motion.mjs';
+import {fitPlantedCtAnkle} from './ct-planted-ankle.mjs';
 
 const pinned = {
   r: '5631e60bcab5c8186b220d9d4c0db75b56b2aeba06575011fdf42365593d2ea9',
@@ -15,6 +16,35 @@ const pinned = {
 const point = (...xyz) => new THREE.Vector3(...xyz);
 const Y = point(0, 1, 0);
 const Z = point(0, 0, 1);
+
+test('fitting the coupled ankle preserves the absolute calcaneus transform', () => {
+  const tibia = new THREE.Matrix4().makeRotationX(.67).setPosition(.12, -.4, .08);
+  for (const side of ['r', 'l']) {
+    const ankle = ctTalocruralMotion(THREE, side, 18.25).delta;
+    const subtalar = ctCalibratedSubtalarMotion(THREE, side, -8.137);
+    const calcaneus = tibia.clone().multiply(ankle).multiply(subtalar);
+    const result = fitPlantedCtAnkle(THREE, {side, tibia, calcaneus});
+    assert.equal(result.ankleDeg, 18.25);
+    assert.ok(Math.abs(result.subtalarDeg + 8.137) < 1e-10);
+    assert.ok(result.rotationErrorDeg < 1e-5);
+    assert.equal(result.rotationLowerBoundDeg, 0);
+    for (const [expected, actual] of [[tibia, result.tibia], [tibia.clone().multiply(ankle), result.talus]]) {
+      assert.ok(expected.elements.every((value, i) => Math.abs(value - actual.elements[i]) < 1e-12));
+    }
+  }
+});
+
+test('the coupled ankle fit reports a bounded residual for an unsupported orientation', () => {
+  const side = 'r';
+  const tibia = new THREE.Matrix4();
+  const ankleAxis = new THREE.Vector3().fromArray(ctAnkleProfile(side).axis);
+  const calcaneus = new THREE.Matrix4().makeRotationAxis(ankleAxis, 50 * Math.PI / 180);
+  const result = fitPlantedCtAnkle(THREE, {side, tibia, calcaneus});
+  assert.equal(result.ankleDeg, 23);
+  assert.ok(result.rotationLowerBoundDeg > 20);
+  const predicted = result.talus.clone().multiply(ctCalibratedSubtalarMotion(THREE, side, result.subtalarDeg));
+  assert.ok(predicted.elements.every((value, i) => Math.abs(value - calcaneus.elements[i]) < 1e-12));
+});
 
 test('preserves the frozen CT calibration and legacy interpolation at every quarter degree', () => {
   for (const side of ['r', 'l']) {
