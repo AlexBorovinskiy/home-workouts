@@ -59,11 +59,22 @@ The calibrated poses are clear in all six tested pairs at every one of
 these angles. The planted squat is checked separately, including its poses
 outside the calibrated support.
 
+The [matched squat comparison](https://github.com/AlexBorovinskiy/home-workouts/raw/396f6963b1a21d5fe8bd6760671291a7e1ec3fad/visual-squat.zip)
+retains 498.34 mm depth, the same planted foot matrices and exact cycle
+closure. It adds both onset and peak-ankle-rotation close-ups. The first
+checked distal fibular perturbations left the crossing counts unchanged.
+`ankleCrossingCases` in `visual-squat.json` records the intersection centroids
+and the pose deviation from the last supported ankle angle. Review the left
+onset at 0.333 s, right onset at 0.375 s and bilateral peak at 1.333 s. The
+onsets are within the twist ranges. At the peak, the twists are +51.35°
+right and +45.15° left and the relative ankle rotation deviates from the
+upper calibrated pose by 31.77° and 29.34° respectively.
+
 | ID and assignee | State and exact input | Deliverable |
 | --- | --- | --- |
-| ANKLE-GEOMETRY · ANATOMY | READY · source `dd819a9dd8df881ccca277df801dd75e664a41b4`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip) | Mark the talar dome, tibial mortise and calcaneal facet on both sides at donor zero and the positive limit, with image, angle, side and uncertainty. Identify what additional loaded-pose evidence would be needed to qualify a new standing zero. |
-| ANKLE-COMPARISON · DEV/COORD | READY · source `dd819a9dd8df881ccca277df801dd75e664a41b4`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip), [pinned previous squat](https://github.com/AlexBorovinskiy/home-workouts/raw/02255510437bdbdbc0ac9f613621c789ac972320/visual-squat.zip) | Reproduce the source run and check joint motion at donor zero and both boundaries. Verify that the open-chain module can be consumed by another caller without a squat pose or standing preset. |
-| ANKLE-INDEPENDENT-QA · QA | READY · source `dd819a9dd8df881ccca277df801dd75e664a41b4`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip) | Independently count the six pair flags at every isolated pose. Check identity at donor zero, fixed bodies in each joint sweep, and browser play, pause and seeking on a mobile-sized viewport. |
+| ANKLE-GEOMETRY · ANATOMY | READY · source `dd819a9dd8df881ccca277df801dd75e664a41b4`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip), [squat contact cases](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/396f6963b1a21d5fe8bd6760671291a7e1ec3fad/visual-squat.json) | Mark the talar dome, tibial mortise and calcaneal facet on both sides at donor zero and the positive limit. Compare the recorded early and peak intersection locations with those landmarks. Record the image, angle, side and uncertainty. |
+| ANKLE-COMPARISON · DEV/COORD | READY · source `dd819a9dd8df881ccca277df801dd75e664a41b4`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip), [matched squat preview](https://github.com/AlexBorovinskiy/home-workouts/raw/396f6963b1a21d5fe8bd6760671291a7e1ec3fad/visual-squat.zip) | Reproduce the registered joint transforms at donor zero and both boundaries without a squat pose. Then derive a planted sensitivity case with posterior pelvis travel, retained depth and the exact same foot matrices. Keep the previous track as the comparison. |
+| ANKLE-INDEPENDENT-QA · QA | READY · source `dd819a9dd8df881ccca277df801dd75e664a41b4`, [isolated ankle preview](https://github.com/AlexBorovinskiy/home-workouts/raw/e1b7ec8d4febe8da2d1f55c70a9e7a532e5cc97b/ct-ankle.zip), [matched squat preview](https://github.com/AlexBorovinskiy/home-workouts/raw/396f6963b1a21d5fe8bd6760671291a7e1ec3fad/visual-squat.zip) | Count all six pair flags in the isolated poses. For the squat, report hits inside and outside the twist range by side and frame, then check both endpoints and stationary foot matrices in the extracted track. |
 
 ### Joint refinement assignments
 
