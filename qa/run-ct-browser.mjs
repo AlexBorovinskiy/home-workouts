@@ -107,7 +107,7 @@ async function saveVisualSquat(){
   intersectionFrames,crossLegIntersectionFrames,hipOutsideEnvelopeFrames,ankleOutsideEnvelopeFrames}=visualSquat;
  const visualSummary={kind,frameCount:frames.length,durationS,maxDepthMm,maxKneeDeg,closureError,maxHipTurnDegPerFrame,
   maxFootErrorMm,maxAnkleAnchorErrorMm,intersectionFrames,crossLegIntersectionFrames,
-  hipOutsideEnvelopeFrames,ankleOutsideEnvelopeFrames,bottom};
+  hipOutsideEnvelopeFrames,ankleOutsideEnvelopeFrames,bottom:visualSquat.bottom};
  log('VISUAL SQUAT',visualSummary);
  if(process.env.GITHUB_STEP_SUMMARY)
   console.log('::notice title=VISUAL-FIRST CT squat::'+actionMessage(JSON.stringify(visualSummary)));
