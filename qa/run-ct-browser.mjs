@@ -19,7 +19,9 @@ async function loadRetargetInput() {
 const retargetInput=await loadRetargetInput();
 const visualTrackFile=process.env.CT_VISUAL_SQUAT_TRACK;
 const visualRequested=process.env.CT_VISUAL_SQUAT==='1'||Boolean(visualTrackFile);
-if(visualRequested&&retargetInput)throw Error('Run visual and reference QA separately');
+const ankleRequested=process.env.CT_ANKLE_MODULE==='1';
+if((visualRequested||ankleRequested)&&retargetInput||visualRequested&&ankleRequested)
+ throw Error('Run isolated ankle, visual squat and reference QA separately');
 const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
 if(pixelConfig&&!retargetInput?.smoke)throw Error('CT pelvis pixel picks require REFERENCE_CT_SMOKE=1');
 const requireComplete=process.env.REFERENCE_CT_REQUIRE_COMPLETE==='1';
@@ -70,6 +72,27 @@ async function waitServer(){
   await new Promise(r=>setTimeout(r,500));
  }
  throw Error('Local HTTP server failed');
+}
+async function saveCtAnkle(){
+ const {ctAnkle,pictures}=await page.evaluate(()=>window.__squatReserveAudit({ankleModule:true}));
+ if(!ctAnkle?.sides?.l||!ctAnkle?.sides?.r||!Array.isArray(pictures))throw Error('No bilateral CT ankle replay');
+ const folder=path.join(output,'ankle');
+ await fs.mkdir(folder,{recursive:true});
+ await fs.writeFile(path.join(folder,'ct-ankle.json'),JSON.stringify(ctAnkle,null,2));
+ for(const {name,data} of pictures){
+  if(typeof data!=='string'||data.length<1000||!/^ankle-[rl]-(ankle|subtalar)-(side|front)-(before|after)-[0-9]{3}\.jpg$/.test(name))
+   throw Error('Invalid CT ankle frame '+name);
+  await fs.writeFile(path.join(folder,name),Buffer.from(data,'base64'));
+ }
+ await fs.writeFile(path.join(folder,'ct-ankle.html'),createCtAnklePlayer(ctAnkle));
+ const summary=Object.fromEntries(Object.entries(ctAnkle.sides).map(([side,row])=>[side,
+  Object.fromEntries(Object.entries(row.motions).map(([joint,m])=>[joint,{
+   range:m.range,checked:m.sampleCount,before:m.beforeHitFrames,after:m.afterHitFrames,
+   independence:m.maxIndependenceError,neutral:m.neutralError,
+  }]))]));
+ log('CT ANKLE',summary);
+ if(process.env.GITHUB_STEP_SUMMARY)
+  console.log('::notice title=Isolated CT ankle::'+actionMessage(JSON.stringify(summary)));
 }
 async function saveVisualSquat(){
  const visualDir=path.join(output,'visual-squat');
@@ -179,6 +202,10 @@ async function runBrowserQA(){
  monitor=setInterval(async()=>{try{const s=JSON.stringify(await snapshot());if(s!==previous){previous=s;log('PROGRESS',s)}}catch{}},20000);
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatch');return !!window.__unifiedSurfaceQA?.rigReport&&b&&!b.disabled},{},{timeout:20*60*1000,polling:2000});
  log('RIG READY',await snapshot());
+ if(ankleRequested){
+  await saveCtAnkle();
+  return;
+ }
  if(visualRequested){
   if(visualTrackFile)await checkVisualOrbit();
   else await saveVisualSquat();

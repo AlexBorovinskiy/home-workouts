@@ -2,7 +2,7 @@
 window.__squatReserveAudit=async(reference=null)=>{
  const {applySquatRoot,hipMotion,pelvisRotationTargets}=await import("/qa/ct-pelvis-motion.mjs");
  const model=rigModel,ref=headData.sequences.find(s=>s.id===model.reference).frames[0];
- if(reference?.visualSquat){
+ if(reference?.visualSquat||reference?.ankleModule){
   const guard=()=>{if(model!==rigModel||!rigActive())throw Error("Integrated rig changed during visual setup")};
   guard();
   axisModel=await axisFit(model,guard);
@@ -10,7 +10,8 @@ window.__squatReserveAudit=async(reference=null)=>{
  }
  if(!model?.hipLimit||!axisModel||!$("#hipLimitFix").checked||!$("#kneeAxis").checked)throw Error("Integrated rig inactive");
  const {MeshBVH}=await import("https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.5/build/index.module.js");collisionSelfTest(MeshBVH);depthSelfTest(MeshBVH);
- const ankleProfiles={"r":{"center":[0.020554501261560307,-0.8813377929524339,0.1811617337046643],"axis":[-0.07300393947146874,0.003013063093515664,0.9973271009415321],"range":[-25,23],"knots":[[-3.375,-2.25,-1.75],[-3.375,-2.125,-1.625],[-3.125,-1.875,-1.625],[-3.125,-1.75,-1.5],[-3,-1.625,-1.375],[-2.625,-1.375,-1.25],[-2.25,-1.25,-0.875],[-2,-1.125,-0.625],[-1.875,-1,-0.5],[-1.75,-0.75,-0.375],[-1.625,-0.5,-0.375],[-1.5,-0.25,-0.375],[-1.5,-0.125,-0.25],[-1.375,-0.125,-0.125],[-1.25,0,0],[-1.125,0,0],[-1,0,0],[-0.875,0,0],[-0.75,0,0],[-0.625,0,0],[-0.5,0,0],[-0.375,0,0],[-0.25,0,0],[-0.125,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,-0.125],[0,0,-0.25],[0,0,-0.375],[0,0,-0.375],[0,0,-0.375],[0,0,-0.375],[0,0,-0.375],[0.125,0,-0.375],[0.25,0,-0.375],[0.25,0,-0.375],[0.125,-0.125,-0.5],[0,-0.25,-0.75],[-0.125,-0.375,-1.125],[-0.25,-0.625,-1.25],[-0.375,-0.75,-1.5],[-0.375,-0.875,-1.75],[-0.375,-1.125,-1.875],[-0.375,-1.25,-2],[-0.375,-1.5,-2.125],[-0.375,-1.625,-2.375],[-0.375,-1.75,-2.5]],"residual":[[1.125,0.125,-0.375,0.75],[0.875,0.125,-0.5,0.75],[0.875,0.125,-0.375,0.75],[1,0.25,-0.5,0.75],[0.75,0.25,-0.5,0.75],[0.75,0.25,-0.5,0.75],[0.5,0.25,-0.5,0.5],[0.5,0.5,-0.75,0.25],[0.5,0.5,-0.75,0.5],[0.75,0.375,-0.625,0.75],[0.75,0.25,-0.375,0.5],[0.375,0,0,0.5],[0.125,0.125,-0.375,0.5],[-0.125,0,-0.25,0.5],[0,0.125,-0.125,0.25],[0,0.375,-0.125,0.25],[-0.125,0.5,-0.125,0.25],[-0.25,0.625,-0.125,0.25],[-0.125,0.75,0.125,0.5],[-0.125,0.5,0.125,0.5],[-0.125,0.375,0.125,0.5],[0,0.375,0.125,0.5],[0,0.375,0,0.5],[-0.125,0.25,0,0.5],[-0.25,0.125,0,0.5],[0,0,0,0.5],[0.125,0.125,0,0.5],[-0.125,0.375,-0.125,0.5],[-0.375,0.75,-0.25,0.5],[-0.5,1,-0.125,0.25],[-0.375,1.125,0,0.25],[-0.5,1,0,0.25],[-0.75,0.75,0,0.25],[-0.5,0.625,0.125,0.25],[-0.375,0.5,0.125,0.25],[-0.375,0.25,0.125,0.25],[-0.625,0,-0.125,0.25],[-0.875,0,-0.375,0.25],[-0.75,0,-0.375,0.25],[-0.75,0,-0.375,0.5],[-0.625,-0.125,-0.5,0.5],[-0.5,0,-0.375,0.5],[-0.5,0,-0.375,0.5],[-0.25,0,-0.25,0.5],[-0.25,0,-0.25,0.25],[-0.375,0,-0.125,0.25],[-0.375,0,-0.125,0.25],[-0.25,0,-0.125,0.25],[-0.25,0,-0.125,0.25]]},"l":{"center":[0.020724203617134812,-0.8781332523874819,-0.15838618451728453],"axis":[0.1253637128503148,0.12093161017279162,0.9847128947878158],"range":[-16,21],"knots":[[0.375,0.125,0.375],[0.125,0.125,0.125],[0,0.25,0],[0,0.375,-0.125],[-0.125,0.5,-0.25],[-0.25,0.625,-0.25],[-0.5,0.625,-0.25],[-0.5,0.75,-0.25],[-0.5,0.75,-0.125],[-0.5,0.75,0],[-0.375,0.625,0],[-0.25,0.5,0],[-0.125,0.375,0],[0,0.25,0],[0,0.125,0],[0,0,0],[0,0,0],[0,0,0],[0,-0.125,0],[0,-0.25,0.125],[0,-0.375,0.25],[0,-0.5,0.375],[0,-0.625,0.375],[0,-0.625,0.375],[0,-0.625,0.375],[0,-0.625,0.375],[0,-0.75,0.375],[0,-0.875,0.375],[0,-1,0.375],[0.125,-1.25,0.375],[0.25,-1.375,0.5],[0.375,-1.5,0.625],[0.375,-1.75,0.625],[0.5,-1.875,0.75],[0.375,-2,1],[0.25,-2.125,1.375],[0,-2.25,1.75],[-0.25,-2.375,2.125]],"residual":[[-0.375,-0.375,0.625,1],[-0.125,-0.125,0.625,0.75],[0,-0.125,0.5,0.75],[0.125,0,0.5,0.75],[0.25,0,0.5,0.75],[0.25,0,0.5,0.75],[0.5,0.125,0.25,0.75],[0.375,0.125,0.125,0.75],[0,0.125,0,0.75],[-0.125,0.125,0.125,0.75],[-0.375,0.25,0.25,0.75],[-0.5,0.5,0.125,0.75],[-0.5,0.5,0,0.5],[-0.5,0.5,0,0.5],[-0.375,0.375,-0.125,0.5],[-0.125,0.125,-0.125,0.5],[0,0,0,0.5],[-0.125,0.125,-0.125,0.5],[-0.25,0.375,0,0.5],[-0.375,0.5,0,0.5],[-0.625,0.5,0.25,0.5],[-0.625,0.625,0.25,0.5],[-0.75,0.75,0.25,0.5],[-0.5,0.75,0.25,0.25],[-0.5,0.5,0.25,0.25],[-0.75,0.25,0.25,0.25],[-0.875,0.25,0.375,0.25],[-0.625,0.25,0.625,0.25],[-0.875,0.25,0.875,0.25],[-1.125,0.25,0.75,0.5],[-1.125,0.25,0.875,0.5],[-1.375,0.125,0.875,0.5],[-1.375,0.125,0.875,0.75],[-1.25,0.125,0.625,0.75],[-1.5,0.125,0.75,0.75],[-1.5,0.125,1,0.5],[-1.25,0.125,0.75,0.5],[-1.25,0.125,0.75,0.5]]}},contexts={};
+ const {ctAnkleProfile,ctTalocruralMotion,ctSubtalarMotion,ctFibulaMotion}=await import("/qa/ct-ankle-motion.mjs");
+ const contexts={};
  const rad=Math.PI/180,neutral=rigDeltaModel(model,ref),original=rigDeltaModel,sides={},pictures=[];
  const frames=headData.sequences.flatMap(s=>s.frames.map((f,i)=>({f,sequence:s.id,frame:i+1,r:rigDeltaModel(model,f)})));
  const relative=(r,p,b)=>r.moves.get(p).clone().invert().multiply(r.moves.get(b)),matError=(a,b)=>Math.max(...a.elements.map((v,i)=>Math.abs(v-b.elements[i])));
@@ -24,9 +25,9 @@ window.__squatReserveAudit=async(reference=null)=>{
   return w;
  }
  function twist(m,axis){const q=new THREE.Quaternion().setFromRotationMatrix(m).normalize();let t=2*Math.atan2(q.x*axis.x+q.y*axis.y+q.z*axis.z,q.w);if(t>Math.PI)t-=2*Math.PI;if(t< -Math.PI)t+=2*Math.PI;return t}
- function applyHinge(r,side,c,axis,t,glide=new THREE.Vector3()){
-  const parent=r.moves.get("tibia_"+side),old=r.moves.get("talus_"+side),target=parent.clone().multiply(new THREE.Matrix4().makeTranslation(...glide.toArray())).multiply(axisAround(c,axis,t)),delta=target.clone().multiply(old.clone().invert());
-  for(const b of ["talus_","calcn_","toes_"]){const body=b+side,m=r.moves.get(body);if(m)m.premultiply(delta);const j=model.order.find(x=>x.child===body);if(j&&r.joints.has(j.joint)){if(b==="talus_")r.joints.set(j.joint,c.clone().add(glide).applyMatrix4(parent));else r.joints.get(j.joint).applyMatrix4(delta)}}
+ function applyHinge(r,side,motion){
+  const parent=r.moves.get("tibia_"+side),old=r.moves.get("talus_"+side),target=parent.clone().multiply(motion.delta),delta=target.clone().multiply(old.clone().invert());
+  for(const b of ["talus_","calcn_","toes_"]){const body=b+side,m=r.moves.get(body);if(m)m.premultiply(delta);const j=model.order.find(x=>x.child===body);if(j&&r.joints.has(j.joint)){if(b==="talus_")r.joints.set(j.joint,motion.talarPivot.clone().applyMatrix4(parent));else r.joints.get(j.joint).applyMatrix4(delta)}}
   return r;
  }
 
@@ -35,8 +36,8 @@ window.__squatReserveAudit=async(reference=null)=>{
  // Test isolated talocalcaneal rotation in the CT reference pose. The
  // successfully tested ankle candidate is retained at its exact zero transform.
  // The entire calcn/toes subtree is moved rigidly: not a complete foot model.
- function applySub(r,side,c,axis,t,glide=new THREE.Vector3()){
-  const parent=r.moves.get("talus_"+side),old=r.moves.get("calcn_"+side),target=parent.clone().multiply(new THREE.Matrix4().makeTranslation(...glide.toArray())).multiply(axisAround(c,axis,t)),delta=target.clone().multiply(old.clone().invert());
+ function applySub(r,side,c,axis,t,glide){
+  const parent=r.moves.get("talus_"+side),old=r.moves.get("calcn_"+side),target=parent.clone().multiply(ctSubtalarMotion(THREE,{pivot:c,axis,angleDeg:t,glide})),delta=target.clone().multiply(old.clone().invert());
   for(const b of ["calcn_","toes_"]){
    const body=b+side,m=r.moves.get(body);m.premultiply(delta);
    const j=model.order.find(x=>x.child===body);
@@ -167,12 +168,13 @@ window.__squatReserveAudit=async(reference=null)=>{
    // Rotation fraction about subtalar axis, and small translations along foot axes,
    // are sensitivity parameters only, not measured physiology.
 
-   const ap=ankleProfiles[side],ac=vec(ap.center),ax=vec(ap.axis).normalize(),[al,ah]=ap.range;
+   const ap=ctAnkleProfile(side),ac=vec(ap.center),ax=vec(ap.axis).normalize(),[al,ah]=ap.range;
    const src=frames.map(x=>new THREE.Quaternion().setFromRotationMatrix(relative(x.r,"tibia_"+side,"talus_"+side)).normalize()).sort((a,b)=>Math.abs(a.w)-Math.abs(b.w))[0];
    const sourceAxis=new THREE.Vector3(src.x,src.y,src.z).normalize();if(sourceAxis.z<0)sourceAxis.negate();
    const tib=armWorldPoints(os.get("TIBIA"),ref,6000),tup=rigCenter(rigRegion(tib,"y",true,.12)).sub(rigCenter(rigRegion(tib,"y",false,.12))).normalize();
    const anterior=new THREE.Vector3(1,0,0).addScaledVector(tup,-tup.x).normalize(),lateral=anterior.clone().cross(tup).normalize().multiplyScalar(side==="r"?1:-1);
-   const fib=armWorldPoints(os.get("FIBULA"),ref,10000),head=rigCenter(rigRegion(fib,"y",true,.07)),tip=rigCenter(rigRegion(fib,"y",false,.07)),shaft=head.clone().sub(tip).normalize();
+   const fib=armWorldPoints(os.get("FIBULA"),ref,10000);
+   const head=rigCenter(rigRegion(fib,"y",true,.07)),tip=rigCenter(rigRegion(fib,"y",false,.07));
    const bp=side==="r"?[-14,[.00459460082258125,-.010963992571805595,-.003864001833142351]]:[3,[-.015129002555859748,-.02215728667105958,-.04219203632252508]];
    bumps.set(bp[0],vec(bp[1]));
    const expectedPivot=vec(side==="r"?[.04131828902952476,-.912664275637475,.18689142116181065]:[.04243567694447707,-.9119870476067755,-.16925700818470152]);
@@ -180,18 +182,8 @@ window.__squatReserveAudit=async(reference=null)=>{
    const expectedSub=side==="r"?{c:[.016795294870927298,-.8940215801785336,.17807933499738032],a:[.9242488232085179,.2376192798811762,.29883304808274064]}:{c:[.01861779243187843,-.8945416922251377,-.15897227778696565],a:[-.872063040142498,-.30692493611884386,.3811864866517013]};
    if(k.center.distanceTo(vec(expectedSub.c))>1e-8||k.axis.distanceTo(vec(expectedSub.a))>1e-8)throw Error("Frozen subtalar axis mismatch");
    const ratio=side==="r"?.3:0; // use the actually ranked #26 profiles
-   function ankleAt(d){
-    if(d<al-1e-6||d>ah+1e-6)return null;
-    const q=Math.max(al,Math.min(ah,d))-al,i=Math.min(ap.knots.length-2,Math.floor(q)),t=q-i;
-    const v=vec(ap.knots[i]).lerp(vec(ap.knots[i+1]),t).add(vec(ap.residual[i].slice(0,3)).lerp(vec(ap.residual[i+1].slice(0,3)),t));
-    const scale=ap.residual[i][3]+(ap.residual[i+1][3]-ap.residual[i][3])*t;
-    return {glide:v.multiplyScalar(.001),scale};
-   }
-   function fibMotion(d,scale){
-    const t=d/(ah-al)*scale,v=lateral.clone().multiplyScalar(t*.001).addScaledVector(anterior,-t*.001),ext=-(side==="r"?1:-1)*1.2*t*rad;
-    const q=new THREE.Quaternion().setFromUnitVectors(tip.clone().sub(head).normalize(),tip.clone().add(v).sub(head).normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(shaft,ext)).normalize();
-    return new THREE.Matrix4().makeTranslation(...head.toArray()).multiply(new THREE.Matrix4().makeRotationFromQuaternion(q)).multiply(new THREE.Matrix4().makeTranslation(...head.clone().negate().toArray()));
-   }
+   const ankleAt=d=>ctTalocruralMotion(THREE,side,d);
+   const fibMotion=(degrees,fibulaScale)=>ctFibulaMotion(THREE,{side,degrees,fibulaScale,head,tip,anterior,lateral});
    let testedLo=lo;
    const extended=new Map([[lo,glideAt(lo,true,true)]]);
    function supportedGlide(s){
@@ -202,19 +194,21 @@ window.__squatReserveAudit=async(reference=null)=>{
    }
    function talusForPlantedCalcaneus(calcaneus,sub){
     const offset=supportedGlide(sub).multiplyScalar(.001);
-    const calcnFromTalus=new THREE.Matrix4().makeTranslation(...offset.toArray())
-     .multiply(axisAround(k.center,k.axis,sub*rad));
+    const calcnFromTalus=ctSubtalarMotion(THREE,{pivot:k.center,axis:k.axis,angleDeg:sub,glide:offset});
     return calcaneus.clone().multiply(calcnFromTalus.invert());
    }
    function visualFibularOffset(tibia,angle){
     const d=Math.max(al,Math.min(ah,angle));
-    return tibia.clone().multiply(fibMotion(d,ankleAt(d).scale)).multiply(tibia.clone().invert());
+    return tibia.clone().multiply(fibMotion(d,ankleAt(d).fibulaScale)).multiply(tibia.clone().invert());
    }
-   function applyLower(r,d,s,trialGlide=null){
+   function applyLower(r,d,s,trialGlide=null,useGlide=true){
     const v=ankleAt(d);if(!v||(!trialGlide&&s<testedLo-1e-6)||s>hi+1e-6)throw Error("Unsupported lower angle "+side+" "+d+" "+s);
-    applyHinge(r,side,ac,ax,d*rad,v.glide);
-    const t=r.moves.get("tibia_"+side),fibDelta=t.clone().multiply(fibMotion(d,v.scale)).multiply(t.clone().invert());
-    applySub(r,side,k.center,k.axis,s*rad,(trialGlide?trialGlide.clone():supportedGlide(s)).multiplyScalar(.001));
+    const talocrural=useGlide?v:{delta:axisAround(ac,ax,d*rad),talarPivot:ac};
+    applyHinge(r,side,talocrural);
+    const t=r.moves.get("tibia_"+side),fibDelta=useGlide?
+     t.clone().multiply(fibMotion(d,v.fibulaScale)).multiply(t.clone().invert()):new THREE.Matrix4();
+    const glide=useGlide?(trialGlide?trialGlide.clone():supportedGlide(s)).multiplyScalar(.001):new THREE.Vector3();
+    applySub(r,side,k.center,k.axis,s,glide);
     const cm=r.moves.get("calcn_"+side),midDelta=cm.clone().multiply(axisAround(pivot,k.axis,s*ratio*rad)).multiply(cm.clone().invert());
     if(!r.lowerExtras)r.lowerExtras=new Map();r.lowerExtras.set(side,{fibDelta,midDelta});
     const j=model.order.find(x=>x.child==="toes_"+side);if(j&&r.joints.has(j.joint))r.joints.get(j.joint).applyMatrix4(midDelta);
@@ -272,7 +266,7 @@ window.__squatReserveAudit=async(reference=null)=>{
    console.log("STANCE EXTENSION "+side+" "+JSON.stringify({range:extension.sampledRange,stop:extension.stop,ankle:extension.testAnkleDeg,steps:extension.steps.map(x=>[x.deg,x.checked,x.accepted])}));
    contexts[side]={...contexts[side],subRange:[testedLo,hi],extension,os,gs,hitList,heel,medHead,latHead,up,forward,medial,ac,ax,k,pivot,
     contact(r,[h,m,l]=[heel,medHead,latHead]){const cm=r.moves.get("calcn_"+side),x=r.lowerExtras.get(side);return [h.clone().applyMatrix4(cm),m.clone().applyMatrix4(cm).applyMatrix4(x.midDelta),l.clone().applyMatrix4(cm).applyMatrix4(x.midDelta)]},
-    soleLandmarks,talusForPlantedCalcaneus,visualFibularOffset,
+    soleLandmarks,talusForPlantedCalcaneus,visualFibularOffset,fibularAnchors:{head,tip},
     footMeshes:[...os].filter(([n])=>!["TIBIA","FIBULA","TALUS","FEMUR","PATELLA"].includes(n)).map(([name,o])=>({name,o,points:ctPoints(o.geometry,4000)}))
    };
   }catch(e){for(const g of gs.values()){g.boundsTree=null;g.dispose()}throw e}
@@ -601,6 +595,38 @@ window.__squatReserveAudit=async(reference=null)=>{
 
  let groundCandidates=[];
  try{
+  if(reference?.ankleModule){
+   const {auditCtAnkle}=await import("/qa/ct-ankle-audit.mjs");
+   const colors={TIBIA:0xbca8f7,FIBULA:0x8fd4f5,TALUS:0xf5ba65,CALCANEUS:0xa6deb3},originalColors=new Map();
+   const closeup=async(body,point,direction)=>{
+    rigDeltaModel=(m,f,skipKnee=false,skipHip=false)=>m===model&&f===ref&&!skipKnee&&!skipHip?body:original(m,f,skipKnee,skipHip);
+    apply(0);
+    for(const o of meshes){
+     const visibleMesh=o.isMesh&&o.userData.group==="CTLower"&&o.userData.side===direction.side&&
+      /^(TIBIA|FIBULA|TALUS|CALCANEUS)_/.test(o.userData.file||"");
+     o.visible=visibleMesh;
+     if(visibleMesh){
+      if(!originalColors.has(o))originalColors.set(o,o.material.color.clone());
+      o.material.color.setHex(colors[o.userData.file.split("_")[0]]);
+      world(o,body).decompose(o.position,o.quaternion,o.scale);
+     }
+    }
+    orbit.target.copy(point);camera.position.copy(point).addScaledVector(vec(direction.view).normalize(),.38);orbit.update();
+    return reportImage(direction.filename,direction.caption);
+   };
+   window.__visualSquatCapturing=true;
+   try{
+    $("#sequence").value=model.reference;choose();$("#region").value="all";$("#links").checked=false;
+    const audit=await auditCtAnkle({THREE,contexts,neutral,referenceSequence:model.reference,makePose:()=>original(model,ref),
+     world,collisionHit,depthLines,closeup});
+    audit.ctAnkle.registration=lowerCTReport;
+    return audit;
+   }finally{
+    delete window.__visualSquatCapturing;
+    for(const [mesh,color] of originalColors)mesh.material.color.copy(color);
+    rigDeltaModel=original;apply(0);visibility();fit();
+   }
+  }
   if(reference?.visualSquat){
    const {visualSquatDuration,visualSquatFps,visualSquatSample,plantedPelvisTranslation,
     plantedFemurRotation,visualSquatFramePrefix,visualSquatStance,visualSquatSteering}=await import("/qa/ct-visual-squat.mjs");

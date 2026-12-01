@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import test from 'node:test';
+import * as THREE from '../opensim-lab/vendor/three-anatomy.mjs';
+import {
+  ctAnkleProfile, ctAnkleRangeReport, ctFibulaMotion, ctSubtalarMotion, ctTalocruralMotion, sampleCtAnkle,
+} from './ct-ankle-motion.mjs';
+
+const pinned = {
+  r: '5631e60bcab5c8186b220d9d4c0db75b56b2aeba06575011fdf42365593d2ea9',
+  l: '0a7bc79f8f7b0adbc684f52747b3ae9315ea5f5f5cc77219f9a73d9c474e64a3',
+};
+const point = (...xyz) => new THREE.Vector3(...xyz);
+const Y = point(0, 1, 0);
+const Z = point(0, 0, 1);
+
+test('preserves the frozen CT calibration and legacy interpolation at every quarter degree', () => {
+  for (const side of ['r', 'l']) {
+    const profile = ctAnkleProfile(side);
+    assert.equal(createHash('sha256').update(JSON.stringify(profile)).digest('hex'), pinned[side]);
+    assert.throws(() => { profile.knots[0][0] = 1; }, TypeError);
+    const {range: [lo, hi], knots, residual} = profile;
+    for (let degrees = lo; degrees <= hi; degrees += .25) {
+      const i = Math.min(knots.length - 2, Math.floor(degrees - lo));
+      const fraction = degrees - lo - i;
+      const vector = values => new THREE.Vector3().fromArray(values);
+      const legacy = vector(knots[i]).lerp(vector(knots[i + 1]), fraction)
+        .add(vector(residual[i]).lerp(vector(residual[i + 1]), fraction)).multiplyScalar(.001);
+      const actual = sampleCtAnkle(side, degrees);
+      assert.deepEqual(actual.glide, legacy.toArray());
+      assert.equal(actual.fibulaScale, residual[i][3] + fraction * (residual[i + 1][3] - residual[i][3]));
+    }
+    assert.equal(sampleCtAnkle(side, lo - 2e-6), null);
+    assert.equal(sampleCtAnkle(side, hi + 2e-6), null);
+    assert.deepEqual(sampleCtAnkle(side, hi + 2e-7), sampleCtAnkle(side, hi));
+    assert.deepEqual(ctAnkleRangeReport(side).supportedAngleDeg, [lo, hi]);
+    assert.deepEqual(ctAnkleRangeReport(side).neutralGlideM, [0, 0, 0]);
+  }
+  assert.equal(sampleCtAnkle('r', NaN), null);
+  assert.throws(() => ctAnkleProfile('left'), /CT ankle side/);
+});
+
+test('talocrural motion retains the calibrated center with the legacy glide, and neutral stays identity', () => {
+  for (const side of ['r', 'l']) {
+    const zero = ctTalocruralMotion(THREE, side, 0);
+    assert.ok(zero.delta.equals(new THREE.Matrix4()));
+    const motion = ctTalocruralMotion(THREE, side, 14.75);
+    assert.ok(motion.pivot.clone().applyMatrix4(motion.delta).distanceTo(motion.talarPivot) < 1e-12);
+    const q = new THREE.Quaternion().setFromRotationMatrix(motion.delta);
+    assert.ok(Math.abs(q.angleTo(new THREE.Quaternion()) * 180 / Math.PI - motion.angleDeg) < 1e-10);
+    assert.ok(motion.axis.clone().applyQuaternion(q).distanceTo(motion.axis) < 1e-12);
+    assert.equal(ctTalocruralMotion(THREE, side, 26), null);
+  }
+});
+
+test('independent subtalar motion composes with the talocrural profile without changing it', () => {
+  const talocrural = ctTalocruralMotion(THREE, 'r', 12);
+  const pivot = point(.01, -.86, .02);
+  const glide = point(.001, 0, 0);
+  const subtalar = ctSubtalarMotion(THREE, {pivot, axis: Y, angleDeg: -15, glide});
+  assert.ok(pivot.clone().applyMatrix4(subtalar).distanceTo(pivot.clone().add(glide)) < 1e-12);
+  const calcaneus = talocrural.delta.clone().multiply(subtalar);
+  assert.ok(pivot.clone().applyMatrix4(calcaneus).distanceTo(
+    pivot.clone().add(glide).applyMatrix4(talocrural.delta)) < 1e-12);
+  assert.ok(talocrural.delta.equals(ctTalocruralMotion(THREE, 'r', 12).delta));
+});
+
+test('fibular motion preserves its proximal landmark and introduces no offset at zero', () => {
+  const head = point(.03, -.42, .18);
+  const tip = point(.04, -.81, .19);
+  const fixed = {side: 'r', head, tip, anterior: point(1, 0, 0), lateral: Z, fibulaScale: .75};
+  const motion = ctFibulaMotion(THREE, {...fixed, degrees: 14});
+  assert.ok(head.clone().applyMatrix4(motion).distanceTo(head) < 1e-12);
+  assert.ok(tip.clone().applyMatrix4(motion).distanceTo(tip) > 1e-5);
+  assert.ok(ctFibulaMotion(THREE, {...fixed, degrees: 0}).equals(new THREE.Matrix4()));
+});

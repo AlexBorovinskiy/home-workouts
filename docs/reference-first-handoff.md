@@ -40,6 +40,18 @@ preview on `preview/visual-squat`. The owner reviews any merge to `main`.
    visible defects across the full cycle before refining anatomical detail.
    The experimental tasks below remain available as the measured track.
 
+### Isolated ankle module assignments
+
+| ID and assignee | State and exact input | Deliverable |
+| --- | --- | --- |
+| ANKLE-GEOMETRY · ANATOMY | READY · source `f7bee8653b98e2fba4c824ed26c605446382dde8`, [isolated calibration run](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46042897954) | Review neutral talar dome, tibial mortise and calcaneal facet on both sides. Mark specific contact regions and distinguish CT-relative zero from a weight-bearing neutral angle. |
+| ANKLE-COMPARISON · DEV/COORD | READY · source `e535b03b558572dea4b823cd7e5c149544cb297f`, [published squat comparison](https://github.com/AlexBorovinskiy/home-workouts/raw/02255510437bdbdbc0ac9f613621c789ac972320/visual-squat.zip) | Reproduce extraction of the 97-frame archive, verify the matrix IDs and identify frames at first hit, peak ankle twist and bottom for both sides. |
+| ANKLE-INDEPENDENT-QA · QA | READY · source `e535b03b558572dea4b823cd7e5c149544cb297f`, [published squat comparison](https://github.com/AlexBorovinskiy/home-workouts/raw/02255510437bdbdbc0ac9f613621c789ac972320/visual-squat.zip) and [isolated source results](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46042897954) | Compare all six unordered pairs of tibia, fibula, talus and calcaneus in the archived range and the squat. Check frame-level changes and pin the exact artifact used. |
+
+The qualified ranges stay −25° to +23° right and −16° to +21° left.
+The acceptance of an isolated open chain is separate from the planted
+squat, especially beyond the qualified values.
+
 ### Joint refinement assignments
 
 Use the [accepted deep-squat baseline](https://github.com/AlexBorovinskiy/home-workouts/raw/d36a77e01b696c22538233cab4ff6832b93f3593/visual-squat.zip)

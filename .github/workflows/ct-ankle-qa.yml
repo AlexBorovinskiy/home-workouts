@@ -1,0 +1,82 @@
+name: Isolated CT ankle module
+on:
+  push:
+    branches: ['codex/reference-first']
+    paths:
+      - 'qa/ct-ankle-*.mjs'
+      - 'qa/squat-reserve-audit.js'
+      - 'qa/run-ct-browser.mjs'
+      - '.github/workflows/ct-ankle-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ct-ankle-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ankle:
+    if: github.ref == 'refs/heads/codex/reference-first'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ct-browser
+      - name: Sweep isolated CT heel and ankle geometry
+        env:
+          CT_ANKLE_MODULE: '1'
+          CT_QA_OUTPUT_DIR: qa-results/ct-ankle
+        run: node qa/run-ct-browser.mjs
+      - name: Verify bilateral browser comparisons
+        run: node qa/check-ct-ankle-player.mjs
+      - name: Upload checked ankle demo
+        uses: actions/upload-artifact@v4
+        with:
+          name: ct-ankle-browser
+          path: qa-results/ct-ankle/ankle/
+          if-no-files-found: error
+      - name: Upload ankle diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ct-ankle-diagnostics
+          path: qa-results/ct-ankle/
+          if-no-files-found: warn
+
+  publish:
+    needs: ankle
+    if: github.ref == 'refs/heads/codex/reference-first'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ct-ankle-browser
+          path: ${{ runner.temp }}/ct-ankle
+      - name: Publish CT ankle preview
+        run: |
+          test -s "$RUNNER_TEMP/ct-ankle/browser-check.json"
+          python3 -m zipfile -c "$RUNNER_TEMP/ct-ankle.zip" "$RUNNER_TEMP"/ct-ankle/*
+          preview_ref=refs/heads/preview/ct-ankle
+          if git ls-remote --exit-code origin "$preview_ref" >/dev/null; then
+            git fetch --no-tags origin "$preview_ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan ct-ankle-preview
+          else
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/ct-ankle.zip" ct-ankle.zip
+          cp "$RUNNER_TEMP/ct-ankle/ct-ankle.json" ct-ankle.json
+          printf '# Isolated CT ankle and subtalar motion\n\nOpen ct-ankle.html from the extracted ct-ankle.zip.\n\nCT-relative procedural geometry. Source commit %s.\n' "$GITHUB_SHA" > README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md ct-ankle.json ct-ankle.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish isolated CT ankle preview from $GITHUB_SHA"
+            git push origin "HEAD:$preview_ref"
+          fi
