@@ -1,6 +1,22 @@
 // A procedural standing-to-standing profile. Units are seconds and metres.
-export const visualSquatDuration = 3;
+export const visualSquatDuration = 4;
 export const visualSquatFps = 24;
+
+// Bottom poses inferred from the CT joint geometry for the visual reference.
+// Vary femur steering with knee flexion and posterior travel so the browser
+// check can select a silhouette that also clears the registered bone meshes.
+export const visualSquatProfiles = [
+  {depth:126, back:.085, steeringScale:1},
+  {depth:126, back:.090, steeringScale:1},
+  {depth:124, back:.090, steeringScale:1},
+  {depth:128, back:.080, steeringScale:1},
+  {depth:126, back:.095, steeringScale:.8},
+  {depth:124, back:.100, steeringScale:.8},
+  {depth:124, back:.115, steeringScale:.5},
+  {depth:122, back:.120, steeringScale:.5},
+  {depth:122, back:.130, steeringScale:.25},
+  {depth:120, back:.145, steeringScale:0},
+];
 
 // Standing parameters reproduced from aligned-shank-3 in CT QA run 46462488061.
 // They seed the visual cycle without running the strict stance search.
@@ -24,9 +40,14 @@ export function visualSquatSteering(progress) {
 }
 
 export function visualSquatSample(t) {
-  const progress = t <= 1.5 ? ease((t - .25) / 1.125) : ease((2.75 - t) / 1.125);
-  const phase = t <= .25 ? 'standing' : t < 1.375 ? 'descent' : t <= 1.625 ? 'bottom' :
-    t < 2.75 ? 'ascent' : 'return';
+  const standingEnd = .25;
+  const descentEnd = 1.75;
+  const ascentStart = visualSquatDuration - descentEnd;
+  const returnStart = visualSquatDuration - standingEnd;
+  const timeFromEndpoint = Math.min(t, visualSquatDuration - t);
+  const progress = ease((timeFromEndpoint - standingEnd) / (descentEnd - standingEnd));
+  const phase = t <= standingEnd ? 'standing' : t < descentEnd ? 'descent' :
+    t <= ascentStart ? 'bottom' : t < returnStart ? 'ascent' : 'return';
   return {t, phase, progress};
 }
 

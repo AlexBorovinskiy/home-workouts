@@ -95,6 +95,7 @@ async function saveVisualSquat(){
   throw Error('Invalid visual squat timestamps');
  const bitmaps=new Map(pictures.map(picture=>[picture.name,picture.data]));
  const imageFiles=frames.flatMap((_,i)=>referencePlaybackViews.map(({name})=>visualSquatPlaybackPrefix(i)+'-'+name+'.jpg'));
+ imageFiles.push('visual-squat-bottom-side.jpg','visual-squat-bottom-oblique.jpg');
  for(const file of imageFiles){
   const encoded=bitmaps.get(file);
   if(typeof encoded!=='string'||encoded.length<1000)throw Error('Missing CT visual squat frame '+file);
@@ -106,7 +107,7 @@ async function saveVisualSquat(){
   intersectionFrames,crossLegIntersectionFrames,hipOutsideEnvelopeFrames,ankleOutsideEnvelopeFrames}=visualSquat;
  const visualSummary={kind,frameCount:frames.length,durationS,maxDepthMm,maxKneeDeg,closureError,maxHipTurnDegPerFrame,
   maxFootErrorMm,maxAnkleAnchorErrorMm,intersectionFrames,crossLegIntersectionFrames,
-  hipOutsideEnvelopeFrames,ankleOutsideEnvelopeFrames};
+  hipOutsideEnvelopeFrames,ankleOutsideEnvelopeFrames,bottom};
  log('VISUAL SQUAT',visualSummary);
  if(process.env.GITHUB_STEP_SUMMARY)
   console.log('::notice title=VISUAL-FIRST CT squat::'+actionMessage(JSON.stringify(visualSummary)));
