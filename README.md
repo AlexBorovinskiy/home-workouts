@@ -2,4 +2,4 @@
 
 Open visual-squat.html from the extracted visual-squat.zip.
 
-Procedural visual approximation. Source commit: 8e3bfc3e3ec6f821e88f95365475f735ac534d4e.
+Procedural visual approximation. Source commit: 2dd632c5c3f2c6f7f8aff89d77f0d358622bd96e.
