@@ -723,7 +723,7 @@ window.__squatReserveAudit=async(reference=null)=>{
       q.slerp(new THREE.Quaternion().setFromRotationMatrix(steered),steering);
       worldRotation.makeRotationFromQuaternion(q);
      }
-     const {subtalarShift=0,roll=0,fibularGlide=false,talusGlide,fibulaResidual}=ankleFit[side]??{};
+     const {subtalarShift=0,roll=0,fibularGlide=false,talusGlide,fibulaResidual,talarGuide}=ankleFit[side]??{};
      const standingRig=standingPose.r;
      const subAngle=standingPose.legs[side][5]+subtalarShift*ankleProgress;
      const talus=subtalarShift?s.context.talusForPlantedCalcaneus(standingRig.moves.get("calcn_"+side),subAngle):
@@ -753,9 +753,27 @@ window.__squatReserveAudit=async(reference=null)=>{
      const oldExtras=standingRig.lowerExtras.get(side);
      const tibiaDelta=tibia.clone().multiply(s.standingTibiaInverse);
      const ankleRelative=tibia.clone().invert().multiply(talus);
-     const ankleTwist=twist(ankleRelative,s.context.ax)/rad;
+     let ankleTwist=twist(ankleRelative,s.context.ax)/rad;
      const fibDelta=fibularGlide?s.context.visualFibularOffset(tibia,ankleTwist):
       tibiaDelta.clone().multiply(oldExtras.fibDelta).multiply(tibiaDelta.clone().invert());
+     if(talarGuide){
+      const standingTwist=twist(s.standingAnkleRelative,s.context.ax)/rad;
+      const upper=s.context.range[1];
+      const weight=talarGuide.blend*recoveryRamp((ankleTwist-standingTwist)/.25,0)*recoveryRamp((upper-ankleTwist)/.5,0);
+      if(weight>0){
+       const atAngle=ctTalocruralMotion(THREE,side,ankleTwist);
+       const atStanding=ctTalocruralMotion(THREE,side,standingTwist);
+       const center=s.context.ac.clone().applyMatrix4(ankleRelative);
+       const standingCenter=s.context.ac.clone().applyMatrix4(s.standingAnkleRelative);
+       // Transfer the calibrated glide relative to the planted standing talus.
+       const drift=atAngle.talarPivot.clone().sub(atStanding.talarPivot).add(standingCenter).sub(center);
+       center.addScaledVector(drift.clampLength(0,.001),weight).applyMatrix4(tibia);
+       const rotation=new THREE.Quaternion().setFromRotationMatrix(talus);
+       if(talarGuide.alignAxis)rotation.slerp(new THREE.Quaternion().setFromRotationMatrix(tibia.clone().multiply(atAngle.delta)),weight);
+       talus.makeRotationFromQuaternion(rotation).setPosition(center.sub(s.context.ac.clone().applyQuaternion(rotation)));
+       ankleTwist=twist(tibia.clone().invert().multiply(talus),s.context.ax)/rad;
+      }
+     }
      if(fibulaResidual){
       const {head,tip,anterior,lateral}=s.context.fibularAnchors;
       const already=tibia.clone().invert().multiply(fibDelta).multiply(tibia);
@@ -936,7 +954,33 @@ window.__squatReserveAudit=async(reference=null)=>{
    }
    const finalHipTrials=compareHipPitch(chosen);
    chosen.pitchCorrectionDeg=finalHipTrials[0].pitchCorrectionDeg;
-   console.log("VISUAL SQUAT refinement "+JSON.stringify({hipTrials,finalHipTrials,closedAnkleTrials,chosen}));
+   const talarGuideTrials={};
+   for(const leg of support){
+    const {side,context,standingAnkleRelative}=leg;
+    const startAngle=twist(standingAnkleRelative,context.ax)/rad;
+    const baseline=sampledMotion.map(p=>({p,row:ankleEvidence(leg,samplePose(p,chosen).p.r)}))
+     .filter(({row})=>row.ct.twistDeg>startAngle&&row.ct.twistDeg<context.range[1]);
+    const variants=[false,true].flatMap(alignAxis=>[.33,.67,1].map(blend=>({alignAxis,blend})));
+    const trials=variants.map(talarGuide=>{
+     const option={...chosen.ankleFit[side],talarGuide};
+     const profile={...chosen,ankleFit:{...chosen.ankleFit,[side]:option}};
+     let newHits=0,removed=0,exceedsFit=false;
+     for(const {p,row:before} of baseline){
+      const after=ankleEvidence(leg,samplePose(p,profile).p.r);
+      newHits+=after.hits.filter(pair=>!before.hits.includes(pair)).length;
+      removed+=before.hits.filter(pair=>!after.hits.includes(pair)).length;
+      // Protect the same downstream contact patches while keeping the foot fixed.
+      exceedsFit||=["CALCANEUS","NAVICULAR"].some(bone=>
+       after.gaps[bone].medianMm-before.gaps[bone].medianMm>.25||
+       after.gaps[bone].p90Mm-before.gaps[bone].p90Mm>.5);
+     }
+     return {talarGuide,newHits,removed,exceedsFit};
+    }).sort((a,b)=>b.removed-a.removed||a.talarGuide.blend-b.talarGuide.blend);
+    const selected=trials.find(row=>row.removed>0&&row.newHits===0&&!row.exceedsFit);
+    if(selected)chosen.ankleFit[side].talarGuide=selected.talarGuide;
+    talarGuideTrials[side]=trials;
+   }
+   console.log("VISUAL SQUAT refinement "+JSON.stringify({hipTrials,finalHipTrials,closedAnkleTrials,talarGuideTrials,chosen}));
 
    const timeline=[],memo=new Map();
    const comparison=[];
@@ -1192,7 +1236,7 @@ window.__squatReserveAudit=async(reference=null)=>{
    const visualSquat={
     kind:"procedural visual approximation",trialId:"CT-VISUAL-SQUAT",fps:visualSquatFps,durationS:visualSquatDuration,
     complete:frames.length===visualSquatDuration*visualSquatFps+1&&closureError<=1e-10,
-    initialSource:frozen.source,standing,selectedProfile:chosen,profileDiagnostics:{movementTrials,hipTrials,combinedHipTrials,finalHipTrials,kneeTrials,ankleTrials,talusTrials,closedAnkleTrials},
+    initialSource:frozen.source,standing,selectedProfile:chosen,profileDiagnostics:{movementTrials,hipTrials,combinedHipTrials,finalHipTrials,kneeTrials,ankleTrials,talusTrials,closedAnkleTrials,talarGuideTrials},
     comparison,comparisonBaseline:"02255510437bdbdbc0ac9f613621c789ac972320",ankleCrossingCases,
     bottom:{t:bottom.t,legSilhouette:bottom.legSilhouette,upperSilhouette:bottom.upperSilhouette},
     closureError,maxHipTurnDegPerFrame,maxDepthMm:Math.max(...frames.map(row=>row.depthMm)),
