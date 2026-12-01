@@ -652,7 +652,7 @@ window.__squatReserveAudit=async(reference=null)=>{
     return t*t*t*(10+t*(-15+6*t));
    }
    function visualPose(progress,profile,previous){
-    const {depth,back,steeringScale,pitchCorrectionDeg=0,ankleFit={},distributedLumbar=false}=profile;
+    const {depth,back,steeringScale,finalLean=32,pitchCorrectionDeg=0,ankleFit={},distributedLumbar=false}=profile;
     if(progress===0)return {p:standingPose,root:start.clone(),knee:frozen.knee,lean:frozen.lean,pelvisPitchDeg:0};
     const late=recoveryRamp(progress,.72),ankleProgress=recoveryRamp(progress,.03);
     const pelvisPitchDeg=12*progress+pitchCorrectionDeg*late;
@@ -667,7 +667,7 @@ window.__squatReserveAudit=async(reference=null)=>{
     });
     const root=plantedPelvisTranslation(THREE,chains,start.clone().add(new THREE.Vector3(-back*progress,0,0)),previous);
     if(!root)return null;
-    const lean=frozen.lean+(32-frozen.lean)*progress-pitchCorrectionDeg*late;
+    const lean=frozen.lean+(finalLean-frozen.lean)*progress-pitchCorrectionDeg*late;
     const base=translatedRoot(root.x,root.y,distributedLumbar?frozen.lean:lean,root.z,rotation);
     const r=distributedLumbar?applyVisualLumbarFlexion(THREE,base,model.order,(lean-frozen.lean)*rad):base;
     const pelvis=r.moves.get("pelvis");
@@ -766,8 +766,8 @@ window.__squatReserveAudit=async(reference=null)=>{
      checks};
    }
 
-   // Preserve the accepted deep-squat timing, stance and knee/hip path.
-   // Choose the smallest late-pitch correction that clears the same CT hip criterion.
+   // Keep the planted stance and accepted depth. Compare modest posterior
+   // alternatives to reduce how far the tibia needs to travel over the foot.
    const sampleProgress=[.18,.35,.55,.72,.8,.86,.92,.96,.98,.99,1];
    const samplePose=(p,profile)=>visualPose(p,profile,start);
    function compareHipPitch(baseProfile){
@@ -782,8 +782,20 @@ window.__squatReserveAudit=async(reference=null)=>{
      maxHeadRadiusMm:Math.max(0,...rows.map(row=>row.maxRadiusMm??0))};
     }).sort((a,b)=>a.failedSamples-b.failedSamples||Math.abs(a.pitchCorrectionDeg)-Math.abs(b.pitchCorrectionDeg));
    }
-   const hipTrials=compareHipPitch(accepted);
-   const hipProfile={...accepted,pitchCorrectionDeg:hipTrials[0].pitchCorrectionDeg};
+   const movementTrials=[accepted,{...accepted,depth:122,back:.143,finalLean:36},
+    {...accepted,depth:120,back:.170,finalLean:39}].map(profile=>{
+    const rows=sampleProgress.map(p=>inspectVisualPose(samplePose(p,profile)));
+    const peakExcess=Math.max(...rows.flatMap(row=>support.map(({side,context})=>
+     row.ankleFit[side].ct.twistDeg-context.range[1])));
+    const contactHits=rows.reduce((sum,row)=>sum+row.intersectionPairs.length,0);
+    const minSupportMm=Math.min(...rows.map(row=>row.fixedMarginMm));
+    return {profile,peakExcess,contactHits,minSupportMm,depthMm:rows.at(-1).depthMm,
+     score:peakExcess+.25*Math.max(0,-minSupportMm)};
+   }).sort((a,b)=>a.contactHits-b.contactHits||a.score-b.score);
+   // The hip search retains the same registered surfaces and head radius.
+   const chosenMovement=movementTrials.find(row=>Math.abs(row.depthMm-498)<8).profile;
+   const hipTrials=compareHipPitch(chosenMovement);
+   const hipProfile={...chosenMovement,pitchCorrectionDeg:hipTrials[0].pitchCorrectionDeg};
    const chosen={...hipProfile,ankleFit:{},distributedLumbar:true};
    const ankleTrials={};
    for(const leg of support){
@@ -848,7 +860,8 @@ window.__squatReserveAudit=async(reference=null)=>{
     const lowerMeshes=meshes.filter(o=>o.isMesh&&o.userData.group==="CTLower");
     const girdleAxes=deriveVisualSquatGirdleAxes(THREE,headData);
     const jointsByName=new Map(top.joints.map(joint=>[joint.joint,joint]));
-    const anchor=joint=>vec(rigJointPoint(joint,ref,rigLastArms,rigLastFrame));
+    const point=joint=>rigJointPoint(joint,ref,rigLastArms,rigLastFrame);
+    const anchor=joint=>vec(point(joint));
     const meshByBody=(body,group)=>meshes.find(o=>o.isMesh&&o.userData.body===body&&o.userData.group===group);
     const scapularPairs=["R","L"].flatMap(side=>{
      const clav=meshByBody(side+"A_clavicle","CTShoulder"),scap=meshByBody(side+"A_scapula","CTShoulder");
@@ -873,7 +886,7 @@ window.__squatReserveAudit=async(reference=null)=>{
      rigDeltaModel=(m,f,skipKnee=false,skipHip=false)=>m===model&&f===ref&&!skipKnee&&!skipHip?r:original(m,f,skipKnee,skipHip);
      apply(0);
      for(const o of lowerMeshes)world(o,r).decompose(o.position,o.quaternion,o.scale);
-     const anchors=captureVisualSquatUpperAnchors(THREE,top.joints,anchor);
+     const anchors=captureVisualSquatUpperAnchors(THREE,top.joints,point);
      const headRotation=r.moves.get("skull");
      solveUpper??=createVisualSquatUpper(THREE,anchors,neutral.moves.get("skull"),headRotation);
      let girdle;
@@ -1024,7 +1037,7 @@ window.__squatReserveAudit=async(reference=null)=>{
    const visualSquat={
     kind:"procedural visual approximation",trialId:"CT-VISUAL-SQUAT",fps:visualSquatFps,durationS:visualSquatDuration,
     complete:frames.length===visualSquatDuration*visualSquatFps+1&&closureError<=1e-10,
-    initialSource:frozen.source,standing,selectedProfile:chosen,profileDiagnostics:{hipTrials,combinedHipTrials,ankleTrials},comparison,
+    initialSource:frozen.source,standing,selectedProfile:chosen,profileDiagnostics:{movementTrials,hipTrials,combinedHipTrials,ankleTrials},comparison,
     bottom:{t:bottom.t,legSilhouette:bottom.legSilhouette,upperSilhouette:bottom.upperSilhouette},
     closureError,maxHipTurnDegPerFrame,maxDepthMm:Math.max(...frames.map(row=>row.depthMm)),
     maxKneeDeg:Math.max(...frames.flatMap(row=>Object.values(row.kneeDeg))),
