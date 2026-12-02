@@ -21,8 +21,9 @@ const retargetInput=await loadRetargetInput();
 const visualTrackFile=process.env.CT_VISUAL_SQUAT_TRACK;
 const visualRequested=process.env.CT_VISUAL_SQUAT==='1'||Boolean(visualTrackFile);
 const ankleRequested=process.env.CT_ANKLE_MODULE==='1';
-if((visualRequested||ankleRequested)&&retargetInput||visualRequested&&ankleRequested)
- throw Error('Run isolated ankle, visual squat and reference QA separately');
+const nominalStanceRequested=process.env.CT_NOMINAL_STANCE==='1';
+if([visualRequested,ankleRequested,nominalStanceRequested,Boolean(retargetInput)].filter(Boolean).length>1)
+ throw Error('Run isolated ankle, visual squat, nominal stance and reference QA separately');
 const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
 if(pixelConfig&&!retargetInput?.smoke)throw Error('CT pelvis pixel picks require REFERENCE_CT_SMOKE=1');
 const requireComplete=process.env.REFERENCE_CT_REQUIRE_COMPLETE==='1';
@@ -94,6 +95,46 @@ async function saveCtAnkle(){
  log('CT ANKLE',summary);
  if(process.env.GITHUB_STEP_SUMMARY)
   console.log('::notice title=Isolated CT ankle::'+actionMessage(JSON.stringify(summary)));
+}
+async function saveNominalStance(){
+ const folder=path.join(output,'nominal-stance');
+ await fs.mkdir(folder,{recursive:true});
+ const {nominalStance,pictures}=await page.evaluate(()=>window.__squatReserveAudit({nominalStance:true}));
+ if(!Array.isArray(nominalStance?.trials))
+  throw Error('Missing nominal-stance report');
+ await fs.writeFile(path.join(folder,'nominal-stance.json'),JSON.stringify(nominalStance,null,2));
+ if(!Array.isArray(pictures))throw Error('Invalid nominal-stance pictures');
+ const expected=['baseline','candidate'].flatMap(group=>
+  ['front','side','oblique'].map(view=>`${group}-${view}.jpg`));
+ const written=new Set();
+ for(const {name,data} of pictures){
+  if(!expected.includes(name)||written.has(name)||typeof data!=='string')
+   throw Error('Invalid nominal-stance picture '+name);
+  const image=Buffer.from(data,'base64');
+  if(image.length<4||image[0]!==0xff||image[1]!==0xd8||image.at(-2)!==0xff||image.at(-1)!==0xd9)
+   throw Error('Invalid nominal-stance JPEG '+name);
+  await fs.writeFile(path.join(folder,name),image);
+  written.add(name);
+ }
+ const {kind,referenceSequence,trials,selected,comparison,partial}=nominalStance;
+ const chosen=trials.find(trial=>trial.id===selected);
+ const summary={
+  kind,referenceSequence,
+  status:chosen?(chosen.balanceProxyPass?'stance-selected':'geometry-only-stance'):'no-valid-stance',
+  trialCount:trials.length,
+  geometryPassCount:trials.filter(trial=>trial.geometryPass===true).length,
+  balanceProxyPassCount:trials.filter(trial=>trial.balanceProxyPass===true).length,
+  geometryAndBalancePassCount:trials.filter(trial=>trial.geometryPass===true&&trial.balanceProxyPass===true).length,
+  selected:selected??null,comparison,
+  partialReported:partial!=null,
+  images:expected.filter(name=>written.has(name)),
+ };
+ await fs.writeFile(path.join(folder,'summary.json'),JSON.stringify(summary,null,2));
+ log('CT NOMINAL STANCE',summary);
+ if(process.env.GITHUB_STEP_SUMMARY)
+  console.log('::notice title=Nominal CT squat stance::'+actionMessage(JSON.stringify(summary)));
+ const missing=expected.filter(name=>!written.has(name));
+ if(missing.length)throw Error('Missing nominal-stance comparison JPEGs: '+missing.join(', '));
 }
 async function saveVisualSquat(){
  const visualDir=path.join(output,'visual-squat');
@@ -203,6 +244,10 @@ async function runBrowserQA(){
  monitor=setInterval(async()=>{try{const s=JSON.stringify(await snapshot());if(s!==previous){previous=s;log('PROGRESS',s)}}catch{}},20000);
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatch');return !!window.__unifiedSurfaceQA?.rigReport&&b&&!b.disabled},{},{timeout:20*60*1000,polling:2000});
  log('RIG READY',await snapshot());
+ if(nominalStanceRequested){
+  await saveNominalStance();
+  return;
+ }
  if(ankleRequested){
   await saveCtAnkle();
   return;

@@ -2,7 +2,7 @@
 window.__squatReserveAudit=async(reference=null)=>{
  const {applySquatRoot,hipMotion,pelvisRotationTargets}=await import("/qa/ct-pelvis-motion.mjs");
  const model=rigModel,ref=headData.sequences.find(s=>s.id===model.reference).frames[0];
- if(reference?.visualSquat||reference?.ankleModule){
+ if(reference?.visualSquat||reference?.ankleModule||reference?.nominalStance){
   const guard=()=>{if(model!==rigModel||!rigActive())throw Error("Integrated rig changed during visual setup")};
   guard();
   axisModel=await axisFit(model,guard);
@@ -447,16 +447,16 @@ window.__squatReserveAudit=async(reference=null)=>{
   const crossed=Math.max(0,160-(R.z-L.z)*stanceSign*1000);
   const errors=[...pts.map(x=>(x.y-y)*1000*(cfg.flatWeight??2)),...balancePenalty,
     .12*b.nominal.apFromSupportCenterMm,.15*b.nominal.mlFromSupportCenterMm,
-    .25*(width-widthGoal),.6*(R.x-L.x)*1000,2*crossed,
-    (cfg.widthCapWeight??0)*Math.max(0,width-470),
+    (cfg.widthWeight??.25)*(width-widthGoal),.6*(R.x-L.x)*1000,2*crossed,
+    (cfg.widthCapWeight??0)*Math.max(0,width-(cfg.widthCapMm??470)),
     ...pts.map(x=>(cfg.supportCapWeight??0)*Math.max(0,Math.abs(x.y-y)*1000-4.5)),
-    .8*(forward[0]-yawGoal*stanceSign),.8*(forward[1]+yawGoal*stanceSign),
+    (cfg.yawWeight??.8)*(forward[0]-yawGoal*stanceSign),(cfg.yawWeight??.8)*(forward[1]+yawGoal*stanceSign),
     ...b.legs.flatMap(l=>[.35*l.femurTiltDeg,.35*l.shinTiltDeg,.10*l.kneeLateralMm,.12*l.kneeForwardMm]),
     .5*v[12],.2*(v[10]+v[11]),.6*(v[10]-v[11]),...b.legs.map(l=>(cfg.forwardWeight??0)*Math.max(0,-l.kneeForwardMm))];
   return {errors,p,b,width,forward,y,flatMaxMm:Math.max(...pts.map(x=>Math.abs(x.y-y)*1000)),pts};
  }
  function fitStance(seed,widthGoal,yawGoal,cfg={}){
-  const bounds=[...sideNames.flatMap(s=>[...contexts[s].limits.slice(0,3),[contexts[s].range[0],contexts[s].range[1]-(cfg.reserve??0)],contexts[s].subRange]),[0,15],[0,15],[0,10]],n=bounds.length;
+  const bounds=[...sideNames.flatMap(s=>[...contexts[s].limits.slice(0,3),[contexts[s].range[0],contexts[s].range[1]-(cfg.reserve??0)],cfg.subtalarRangeBySide?.[s]??contexts[s].subRange]),[0,15],[0,15],[0,10]],n=bounds.length;
   const project=v=>v.map((x,i)=>clamp(x,...bounds[i])),score=w=>w.errors.reduce((s,x)=>s+x*x,0);
   let v=project(seed),w=stanceResidual(v,widthGoal,yawGoal,cfg),lambda=.1,iterations=0;
   for(;iterations<120;iterations++){
@@ -606,6 +606,121 @@ window.__squatReserveAudit=async(reference=null)=>{
     for(const [mesh,color] of originalColors)mesh.material.color.copy(color);
     rigDeltaModel=original;apply(0);visibility();fit();
    }
+  }
+  if(reference?.nominalStance){
+   const {visualSquatStance}=await import("/qa/ct-visual-squat.mjs");
+   const {captureVisualSquatMeshTransforms}=await import("/qa/ct-visual-squat-orbit.mjs");
+   const baseline=poseVector(visualSquatStance.v,visualSquatStance.knee,visualSquatStance.lean,new THREE.Matrix4());
+   const baselineId="published-visual-stance";
+   const nominalRanges=Object.fromEntries(sideNames.map(side=>[side,ctSubtalarProfile(side).range]));
+   const shoulderWidthMm=model.ac.get("R").point.distanceTo(model.ac.get("L").point)*1000;
+   const widthRangeMm=[shoulderWidthMm,1.3*shoulderWidthMm];
+   const stanceSign=Math.sign(contexts.r.heel.z-contexts.l.heel.z);
+   const kneeStart=5;
+   const soleOrientation=([heel,medial,lateral])=>{
+    const forward=medial.clone().lerp(lateral,.5).sub(heel).normalize();
+    const normal=forward.clone().cross(medial.clone().sub(lateral)).normalize();
+    if(normal.y<0)normal.negate();
+    return {normal:normal.toArray(),rollDeg:Math.atan2(normal.z,normal.y)/rad,
+     pitchDeg:Math.atan2(forward.y,Math.hypot(forward.x,forward.z))/rad,
+     yawDeg:Math.atan2(forward.z,forward.x)/rad};
+   };
+   const referenceSole=Object.fromEntries(sideNames.map(side=>{
+    const c=contexts[side];
+    return [side,{donor:soleOrientation([c.heel,c.medHead,c.latHead]),published:soleOrientation(c.contact(baseline.r)),
+     samplingSensitivity:[.05,.12,.25].map(fraction=>({fraction,orientation:soleOrientation(c.soleLandmarks(fraction))}))}];
+   }));
+   const nativeHeading=Object.fromEntries(sideNames.map(side=>{
+    const [heel,a,b]=contexts[side].targets,forward=a.clone().lerp(b,.5).sub(heel);
+    return [side,Math.atan2(forward.z,forward.x)/rad];
+   }));
+   const configs=[6,0].flatMap(reserve=>[1,1.15,1.3].flatMap(widthScale=>[10,20].flatMap(yawGoal=>
+    [[5,-5],[10,-10]].map(seed=>({reserve,widthScale,yawGoal,seed})))));
+   const fits=[];
+   const fitCfg={flatWeight:5,forwardWeight:.18,widthWeight:.7,widthCapWeight:2,widthCapMm:widthRangeMm[1]-3,
+    yawWeight:1.75,subtalarRangeBySide:nominalRanges};
+   const kneeCaps=(rig)=>sideNames.filter(side=>{
+    const {os,gs}=contexts[side],f=os.get("FEMUR"),p=os.get("PATELLA");
+    return collisionHit(gs.get("FEMUR"),gs.get("PATELLA"),world(f,rig),world(p,rig));
+   });
+   for(const [index,{reserve,widthScale,yawGoal,seed}] of configs.entries()){
+    const seedLegs=sideNames.map(side=>{
+     const signedYaw=yawGoal*stanceSign*(side==="r"?1:-1);
+     const {p}=levelLeg(side,kneeStart,seed[0],seed[1],nativeHeading[side]-signedYaw);
+     return p;
+    });
+    const variables=[...seedLegs.flatMap(p=>[...p.slice(0,3),p[4],p[5]]),kneeStart,kneeStart,5];
+    const widthGoal=widthScale*shoulderWidthMm;
+    const fitted=fitStance(variables,widthGoal,yawGoal,{...fitCfg,reserve}),{w}=fitted;
+    const {p}=w;
+    floorY=w.y;
+    for(const [i,side] of sideNames.entries())contexts[side].targets=w.pts.slice(i*3,i*3+3).map(v=>v.clone().setY(floorY));
+    const checks=inspect(p.r,p.legs),patellaHits=kneeCaps(p.r);
+    const signedWidth=(w.pts[0].z-w.pts[3].z)*stanceSign*1000;
+    const supportPts=Object.fromEntries(sideNames.map(s=>[s,contexts[s].contact(p.r).map(v=>v.toArray())]));
+    const supportProjection=Object.fromEntries(sideNames.map(s=>[s,contexts[s].targets.map(v=>v.toArray())]));
+    const margin=checks.balance.worstMarginMm;
+    const rejections=[];
+    if(signedWidth<widthRangeMm[0]-1e-8||signedWidth>widthRangeMm[1]+1e-8)rejections.push("stance width or side order");
+    if(w.forward.some((angle,i)=>angle*stanceSign*(i===0?1:-1)<0||Math.abs(angle)>30))rejections.push("foot heading");
+    if(w.flatMaxMm>5)rejections.push("plantar support landmarks");
+    if(checks.crossHits.length)rejections.push("cross-leg intersections");
+    if(patellaHits.length)rejections.push("femur–patella intersection");
+    for(const side of sideNames){
+     const leg=checks.legs[side];
+     if(!leg.hipAllowed)rejections.push(side+" hip envelope");
+     if(leg.hits.length)rejections.push(side+" mesh intersections");
+    }
+    const row={id:"nominal-"+(index+1),widthGoalMm:widthGoal,yawGoalDeg:yawGoal,seedAnkleSubtalarDeg:seed,reserveSeedDeg:reserve,
+     widthMm:w.width,signedWidthMm:signedWidth,yawDeg:Object.fromEntries(sideNames.map((s,i)=>[s,w.forward[i]])),flatMaxMm:w.flatMaxMm,floorY,
+     parameters:p.legs,knees:p.knee,leanDeg:p.lean,supportPts,supportProjection,checks,patellaHits,iterations:fitted.iterations,score:fitted.score,
+     geometryPass:rejections.length===0,balanceProxyPass:margin>=0,rejections};
+    fits.push({row,pose:p});
+    console.log("NOMINAL STANCE "+JSON.stringify({id:row.id,widthMm:row.widthMm,flatMaxMm:row.flatMaxMm,margin,rejections,parameters:p.legs}));
+    await new Promise(resolve=>setTimeout(resolve,0));
+   }
+   fits.sort((a,b)=>a.row.rejections.length-b.row.rejections.length||Number(b.row.balanceProxyPass)-Number(a.row.balanceProxyPass)||a.row.score-b.row.score);
+   const closest=fits[0];
+   const comparison={baseline:baselineId,candidate:closest.row.id};
+   const views=[],tracks={};
+   const cameras=[["front",[1,.025,0]],["side",[0,.025,1]],["oblique",[1,.06,1]]];
+   window.__visualSquatCapturing=true;
+   try{
+    $("#sequence").value=model.reference;choose();$("#region").value="all";$("#links").checked=false;
+    const lowerMeshes=meshes.filter(o=>o.isMesh&&o.userData.group==="CTLower");
+    const capture=(label,pose,ground,caption)=>{
+     const rig=pose.r;
+     rigDeltaModel=(m,f,skipKnee=false,skipHip=false)=>m===model&&f===ref&&!skipKnee&&!skipHip?rig:original(m,f,skipKnee,skipHip);
+     apply(0);
+     for(const bone of lowerMeshes)world(bone,rig).decompose(bone.position,bone.quaternion,bone.scale);
+     tracks[label]=captureVisualSquatMeshTransforms(meshes);
+     const center=pelvisCenter.clone().applyMatrix4(rig.moves.get("pelvis"));
+     center.y=ground+.91;
+     const grid=new THREE.GridHelper(1.7,17,0x72809a,0x39435c);
+     grid.position.y=ground;scene.add(grid);
+     try{
+      for(const [view,direction] of cameras){
+       const distance=Math.max(3,2/camera.aspect);
+       orbit.target.copy(center);camera.position.copy(center).addScaledVector(vec(direction).normalize(),distance);orbit.update();
+       const filename=label+"-"+view+".jpg";
+       pictures.push(reportImage(filename,caption));
+       views.push({filename,targetM:center.toArray(),positionM:camera.position.toArray(),verticalFovDeg:camera.fov,floorYM:ground});
+      }
+     }finally{scene.remove(grid);grid.geometry.dispose();grid.material.dispose();}
+    };
+    capture("baseline",baseline,visualSquatStance.floorY,"Опубликованная стойка");
+    capture("candidate",closest.pose,closest.row.floorY,closest.row.geometryPass?"Стойка в исходных диапазонах":"Проба в исходных диапазонах · диагностика");
+   }finally{
+    delete window.__visualSquatCapturing;
+    rigDeltaModel=original;apply(0);visibility();fit();
+   }
+   const trials=fits.map(({row})=>row);
+   return {pictures,nominalStance:{kind:"CT stance sensitivity with nominal joint ranges",referenceSequence:model.reference,
+    calibration:{space:"CT metres, +X anterior, +Y superior, +Z right",ankleDeg:Object.fromEntries(sideNames.map(s=>[s,contexts[s].range])),
+     subtalarDeg:nominalRanges,shoulderWidthMm,shoulderWidthLandmark:"AC joint center distance used as a biacromial proxy",widthRangeMm,
+     stanceSign,ankleReserveSeedsDeg:[6,0],footHeading:"heel to midpoint of first and fifth metatarsal heads",
+     contactThresholdMm:5,referenceSole},
+    trials,selected:closest.row.geometryPass?closest.row.id:null,comparison,views,tracks}};
   }
   if(reference?.visualSquat){
    const {visualSquatDuration,visualSquatFps,visualSquatSample,plantedPelvisTranslation,

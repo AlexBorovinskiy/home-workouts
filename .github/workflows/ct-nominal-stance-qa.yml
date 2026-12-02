@@ -1,0 +1,123 @@
+name: Nominal CT squat stance
+on:
+  push:
+    branches: ['codex/nominal-stance']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ct-nominal-stance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  stance:
+    if: github.ref == 'refs/heads/codex/nominal-stance'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ct-browser
+      - name: Evaluate nominal CT stance and render comparisons
+        env:
+          CT_NOMINAL_STANCE: '1'
+        run: node qa/run-ct-browser.mjs
+      - name: Record source metadata
+        run: |
+          export FHS_SHA256="$(sha256sum .qa-cache/fhs.zip | cut -d' ' -f1)"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          folder = Path("qa-results/nominal-stance")
+          source = {
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "sourceRef": os.environ["GITHUB_REF"],
+              "sourceCommit": os.environ["GITHUB_SHA"],
+              "workflowRun": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"]
+                  + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+              "runAttempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "fhsArchiveSha256": os.environ["FHS_SHA256"],
+              "reportSha256": hashlib.sha256((folder / "nominal-stance.json").read_bytes()).hexdigest(),
+          }
+          (folder / "source.json").write_text(json.dumps(source, indent=2) + "\n")
+          PY
+      - name: Upload stance report and matched views
+        uses: actions/upload-artifact@v4
+        with:
+          name: ct-nominal-stance-browser
+          path: qa-results/nominal-stance/
+          if-no-files-found: error
+      - name: Upload diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ct-nominal-stance-diagnostics
+          path: qa-results/
+          if-no-files-found: warn
+
+  publish:
+    needs: stance
+    if: github.ref == 'refs/heads/codex/nominal-stance'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ct-nominal-stance-browser
+          path: ${{ runner.temp }}/ct-nominal-stance
+      - name: Publish nominal stance report and ZIP
+        run: |
+          cd "$RUNNER_TEMP/ct-nominal-stance"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+
+          source = json.loads(Path("source.json").read_text())
+          if source["sourceCommit"] != os.environ["GITHUB_SHA"]:
+              raise SystemExit("Metadata does not match the workflow's source commit.")
+          report = Path("nominal-stance.json").read_bytes()
+          if hashlib.sha256(report).hexdigest() != source["reportSha256"]:
+              raise SystemExit("The nominal stance report checksum does not match.")
+          files = sorted(Path(".").iterdir())
+          with ZipFile(Path(os.environ["RUNNER_TEMP"]) / "nominal-stance.zip",
+                       "w", compression=ZIP_DEFLATED) as archive:
+              for file in files:
+                  if file.is_file():
+                      archive.write(file, file.name)
+          PY
+          cd "$GITHUB_WORKSPACE"
+          preview_ref=refs/heads/preview/nominal-stance
+          if git ls-remote --exit-code origin "$preview_ref" >/dev/null; then
+            git fetch --no-tags origin "$preview_ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan nominal-stance-preview
+          else
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/nominal-stance.zip" nominal-stance.zip
+          cp "$RUNNER_TEMP/ct-nominal-stance/summary.json" summary.json
+          cp "$RUNNER_TEMP/ct-nominal-stance/source.json" source.json
+          {
+            printf '# Nominal CT squat stance\n\n'
+            printf 'The ZIP contains the full diagnostic report and matched baseline and candidate views. See summary.json for the selected stance or a record that no candidate passed.\n\n'
+            printf 'Source commit [%s](%s/%s/commit/%s). [Workflow run](%s/%s/actions/runs/%s).\n' \
+              "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA" \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } > README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md summary.json source.json nominal-stance.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish nominal CT squat stance from $GITHUB_SHA"
+            git push origin "HEAD:$preview_ref"
+          fi
