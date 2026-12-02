@@ -127,10 +127,9 @@ With the older sampled stance interval enabled, the residual at 1.333 s is
 30.43° right and 29.33° left. At the bottom it is 29.30° and 27.91°, with
 knee shifts of 216 and 203 mm. At the original left onset (0.333 s), the
 joint fit moves the knee by 0.57 mm and all seven checked mesh pairs clear.
-This is a candidate for reintegration into the complete limb. The actual
-displayed pose at 0.333 s still has the left talus–tibia crossing. The new
-comparison has a dedicated left onset view alongside the bilateral 0.375 s
-case. Depth and the published foot matrices are retained.
+This was a candidate for reintegration into the complete limb. The
+`b3b074a` baseline still has the left talus–tibia crossing at 0.333 s and
+includes a dedicated left onset view alongside the bilateral 0.375 s case.
 
 The independently searched 0.375 s whole-leg candidate is a geometric
 starting point for a mesh check. Its talocrural, subtalar and knee angles
@@ -148,8 +147,42 @@ with SHA256 `eef749bf7b0f8ce60ac81148e10261dd597e47495c668ce52886001591fd632d`.
 | ID and assignee | State and exact input | Deliverable |
 | --- | --- | --- |
 | PLANTED-STANCE · ANATOMY | READY · source `497faa4773cbe913ec989e78673140e0416fdf38`, [registered report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/b3b074a38cfdd0678d32f4465c4b356f6e0f8db8/visual-squat.json) | Inspect the stance axes and suggest donor-compatible initial heel yaw and calcaneal alignment for both sides. Give the proposed difference from the current stance and the geometry or measured data used to choose it. |
-| PLANTED-ONSET · DEV/COORD | READY · source `497faa4773cbe913ec989e78673140e0416fdf38`, [comparison and pose track](https://github.com/AlexBorovinskiy/home-workouts/raw/b3b074a38cfdd0678d32f4465c4b356f6e0f8db8/visual-squat.zip) | Test the mesh-cleared left candidate at 0.333 s in the complete limb on a separate branch. Preserve knee and hip attachment, foot matrices and endpoint closure. Compare the unmodified and corrected onset at matched cadence. |
+| PLANTED-ONSET · DEV/COORD | RESULT · implemented at `901bfc65c728240894309b5c454948df5b79568a`, [checked comparison and pose track](https://github.com/AlexBorovinskiy/home-workouts/raw/f3a0694a55a4380742a4ca317df8c3c4feabed3c/visual-squat.zip) | Use the result below for the next replanting study. |
 | PLANTED-CLOSURE-QA · QA | READY · source `497faa4773cbe913ec989e78673140e0416fdf38`, [comparison and pose track](https://github.com/AlexBorovinskiy/home-workouts/raw/b3b074a38cfdd0678d32f4465c4b356f6e0f8db8/visual-squat.zip) | Independently replay the relative rotations and knee displacement in `plantedAnkleCompatibility`. Check the actual left onset viewer, impact on all affected surface pairs and exact foot stationarity. |
+
+### Left onset correction in the complete limb
+
+Source `901bfc65c728240894309b5c454948df5b79568a` closes the left ankle through
+both original knee hinges and the rigid pelvis. The right tibia and talus
+remain fixed within each corrected pose. The left ankle uses its calibrated
+talocrural profile and the previously sampled stance subtalar interval.
+The 24 Hz left talus–tibia count falls from 77 to 75. At 0.333 s and the
+mirrored 3.667 s all seven checked ankle pairs on the left are clear. The
+pelvis moves by 0.0084 mm vertically and turns 0.031° at the corrected peak.
+The fit was chosen using 48 Hz samples. With the fit frozen, the 96 Hz replay
+checks intersections at all 22 changed samples and uses the existing pose
+elsewhere in the 385-sample cycle. The replay shows zero added lower-limb
+crossings. Independent replay of the release matrices reproduced hip and
+knee attachment and patellar tendon length. All 32 meshes associated with
+heel, forefoot and toes hold their original matrices throughout the cycle.
+
+Depth is 498.34 mm and the display still has 97 frames with exact endpoint
+closure. The deep phase still exceeds diagnostic ankle bounds in 69 frames.
+For the provisional technique passport, the first independent standing
+screen leveled the heel and both forefoot contacts. The tested combinations
+at 328 and 377 mm heel spacing and 10° and 20° yaw did not close the bilateral
+hip span with the nominal seed angles and 0–15° knee flexion. Search the
+foot placement and bilateral hip fit jointly in the separate stance study.
+
+[Checked browser ZIP](https://github.com/AlexBorovinskiy/home-workouts/raw/f3a0694a55a4380742a4ca317df8c3c4feabed3c/visual-squat.zip)
+with SHA256 `68628e4375b652d63b61b45120974e5b25179e5efbfe159e677d965d2efe015e`.
+[Browser and separate rig QA](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46831919305)
+
+| ID and assignee | State and exact input | Deliverable |
+| --- | --- | --- |
+| ONSET-CHAIN-QA · QA | READY · source `901bfc65c728240894309b5c454948df5b79568a`, [paired browser archive](https://github.com/AlexBorovinskiy/home-workouts/raw/f3a0694a55a4380742a4ca317df8c3c4feabed3c/visual-squat.zip) | Recompute both hip and knee attachments and patellar tendon length in frames 8 and 88 from the exported meshes. Check the `onsetClosureStudy` holdout timestamps and foot matrices. |
+| NOMINAL-STANCE · DEV/COORD and ANATOMY | READY · source `901bfc65c728240894309b5c454948df5b79568a`, [provisional technique passport](https://github.com/AlexBorovinskiy/home-workouts/blob/6ab47d1cb936af8b9593aeacc7cb7758f09fab9c/docs/exercise-technique/bodyweight-squat.md), [pinned motion and comparison](https://github.com/AlexBorovinskiy/home-workouts/raw/f3a0694a55a4380742a4ca317df8c3c4feabed3c/visual-squat.zip) | On a separate branch, solve planted standing under the original talocrural and subtalar bounds using the heel and forefoot landmarks. Record signed yaw, stance width, contact geometry and both hip and knee attachments. Begin partial-depth motion from the first surface-verified stance. |
+| TRAINER-ONSET · TRAINER | READY · source `901bfc65c728240894309b5c454948df5b79568a`, [paired browser archive](https://github.com/AlexBorovinskiy/home-workouts/raw/f3a0694a55a4380742a4ca317df8c3c4feabed3c/visual-squat.zip) | Review whole-cycle technique in front, side and oblique views, and compare the left onset at 0.333 s. Record any visible heel lift, knee tracking issue or abrupt trunk change with its timestamp and view. |
 
 ### Joint refinement assignments
 
