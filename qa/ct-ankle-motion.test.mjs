@@ -7,7 +7,7 @@ import {
   ctFibulaResidual, ctSubtalarMotion, ctSubtalarProfile, ctTalocruralMotion,
   sampleCtAnkle, sampleCtSubtalarGlideMm,
 } from './ct-ankle-motion.mjs';
-import {fitPlantedCtAnkle} from './ct-planted-ankle.mjs';
+import {closePlantedKnees, fitPlantedCtAnkle} from './ct-planted-ankle.mjs';
 
 const pinned = {
   r: '5631e60bcab5c8186b220d9d4c0db75b56b2aeba06575011fdf42365593d2ea9',
@@ -44,6 +44,24 @@ test('the coupled ankle fit reports a bounded residual for an unsupported orient
   assert.ok(result.rotationLowerBoundDeg > 20);
   const predicted = result.talus.clone().multiply(ctCalibratedSubtalarMotion(THREE, side, result.subtalarDeg));
   assert.ok(predicted.elements.every((value, i) => Math.abs(value - calcaneus.elements[i]) < 1e-12));
+});
+
+test('paired knee hinges attach to one rigid pelvis with both shins held', () => {
+  const hip = point(0, .45, 0), kneeAt = angle => new THREE.Matrix4().makeRotationX(angle * Math.PI / 180);
+  const kneeDeg = 3;
+  const shins = [-.10, .10].map(z => new THREE.Matrix4().makeTranslation(0, -.45, z));
+  const previousHips = shins.map(shin => hip.clone().applyMatrix4(shin.clone().multiply(kneeAt(kneeDeg).invert())));
+  const moved = shins[1].clone().setPosition(0, -.45005, .1007);
+  const legs = [shins[0], moved].map(tibia => ({hip, tibia, kneeDeg, kneeAt, limits: [0, 120]}));
+  const fit = closePlantedKnees(THREE, {previousHips, legs});
+  assert.ok(fit && fit.maxHipAnchorErrorM < 1e-10);
+  assert.ok(fit.pelvisTurnDeg < .2);
+  for (const [i, leg] of legs.entries()) {
+    assert.ok(leg.tibia.elements.every((value, j) =>
+      Math.abs(value - fit.femurs[i].clone().multiply(kneeAt(fit.angles[i])).elements[j]) < 1e-12));
+    assert.ok(point(.04, 0, 0).applyMatrix4(fit.femurs[i]).distanceTo(point(.04, 0, 0).applyMatrix4(leg.tibia)) < 1e-12);
+  }
+  assert.equal(closePlantedKnees(THREE, {previousHips, legs: legs.map(leg => ({...leg, limits: [3, 3]}))}), null);
 });
 
 test('preserves the frozen CT calibration and legacy interpolation at every quarter degree', () => {

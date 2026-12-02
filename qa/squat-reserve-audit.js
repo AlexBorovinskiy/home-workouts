@@ -614,7 +614,7 @@ window.__squatReserveAudit=async(reference=null)=>{
    const {applyVisualSquatUpper,captureVisualSquatUpperAnchors,createVisualSquatUpper}=
     await import("/qa/ct-visual-squat-upper.mjs");
    const {visualAnkleOrientation,visualAnkleRoll}=await import("/qa/ct-visual-squat-ankle.mjs");
-   const {fitPlantedCtAnkle}=await import("/qa/ct-planted-ankle.mjs");
+   const {fitPlantedCtAnkle,closePlantedKnees}=await import("/qa/ct-planted-ankle.mjs");
    const {applyVisualLumbarFlexion}=await import("/qa/ct-visual-squat-lumbar.mjs");
    const {createVisualAnkleContactCheck,createVisualKneeContactCheck,createCtTibiofibularCheck}=await import("/qa/ct-visual-squat-contacts.mjs");
    const {deriveVisualSquatGirdleAxes,solveVisualSquatGirdle}=await import("/qa/ct-visual-squat-girdle.mjs");
@@ -827,6 +827,79 @@ window.__squatReserveAudit=async(reference=null)=>{
      checks};
    }
 
+   const leftOnsetS=8/visualSquatFps;
+   const lowerJoints=new Set(support.flatMap(({joints})=>Object.values(joints)));
+   function applyOnsetClosure(state,sample,profile,kneeGlide){
+    const distance=Math.abs(Math.min(sample.t,visualSquatDuration-sample.t)-leftOnsetS);
+    if(distance>=profile.widthS)return {state,closure:null};
+    const weight=profile.strength*recoveryRamp(1-distance/profile.widthS,0);
+    const {p}=state,originalRig=p.r;
+    const left=contexts.l,tibia=originalRig.moves.get("tibia_l"),talus=originalRig.moves.get("talus_l");
+    const heel=originalRig.moves.get("calcn_l");
+    const ankleBase=tibia.clone().invert().multiply(talus),subtalarBase=talus.clone().invert().multiply(heel);
+    const ankleDeg=clamp(p.legs.l[4]+profile.ankleDeltaDeg,...left.range);
+    const subtalarDeg=clamp(p.legs.l[5]+profile.subtalarDeltaDeg,...left.subRange);
+    const blendRigid=(before,after)=>{
+     const rotation=new THREE.Quaternion().setFromRotationMatrix(before)
+      .slerp(new THREE.Quaternion().setFromRotationMatrix(after),weight);
+     const position=new THREE.Vector3().setFromMatrixPosition(before).lerp(new THREE.Vector3().setFromMatrixPosition(after),weight);
+     return new THREE.Matrix4().makeRotationFromQuaternion(rotation).setPosition(position);
+    };
+    const hindfoot=blendRigid(subtalarBase,left.calibratedSubtalarAt(subtalarDeg));
+    const ankle=blendRigid(ankleBase,ctTalocruralMotion(THREE,"l",ankleDeg).delta);
+    const fittedTalus=heel.clone().multiply(hindfoot.invert());
+    const leftShin=fittedTalus.clone().multiply(ankle.invert());
+    const oldPelvis=originalRig.moves.get("pelvis");
+    const previousHips=support.map(({hipCenter})=>hipCenter.clone().applyMatrix4(oldPelvis));
+    const legs=support.map(({side,hipCenter,knee,context})=>({
+     tibia:side==="l"?leftShin:originalRig.moves.get("tibia_"+side),hip:hipCenter,kneeDeg:state.knee[side],limits:context.limits[3],
+     kneeAt(angle){
+      const local=axisAround(knee.geom.center,knee.ctAxis,angle*rad);
+      const glide=(kneeGlide[side]??0)*recoveryRamp(sample.progress,.2);
+      return glide?local.multiply(new THREE.Matrix4().makeTranslation(0,glide,0)):local;
+     },
+    }));
+    const fit=closePlantedKnees(THREE,{previousHips,legs});
+    if(!fit)return {state,closure:{weight,rejected:"hip span could not close"}};
+    const r={...originalRig,moves:new Map(originalRig.moves),joints:new Map(originalRig.joints),
+     upper:originalRig.upper.clone().premultiply(fit.pelvis),lowerExtras:new Map(originalRig.lowerExtras)};
+    for(const [body,motion] of r.moves)if(!/^(femur|tibia|patella|talus|calcn|toes)_[rl]$/.test(body))
+     r.moves.set(body,motion.clone().premultiply(fit.pelvis));
+    for(const [joint,position] of r.joints)if(!lowerJoints.has(joint))r.joints.set(joint,position.clone().applyMatrix4(fit.pelvis));
+    r.moves.set("talus_l",fittedTalus);
+    const fittedKnees={},parameters={},kneeAnchors={},patellarTendonErrors={};
+    const parentInverse=new THREE.Matrix4().extractRotation(r.moves.get("pelvis")).transpose();
+    for(const [i,{side,joints,knee,context}] of support.entries()){
+     const femur=fit.femurs[i],shin=legs[i].tibia,angle=fit.angles[i];
+     fittedKnees[side]=angle;
+     r.moves.set("femur_"+side,femur);
+     r.moves.set("tibia_"+side,shin);
+     const patella=tetherPatella(side,r,axisModel,angle*rad);
+     r.moves.set("patella_"+side,patella);
+     if(joints["femur_"+side])r.joints.set(joints["femur_"+side],fit.hips[i]);
+     if(joints["tibia_"+side])r.joints.set(joints["tibia_"+side],knee.geom.center.clone().applyMatrix4(femur));
+     if(joints["patella_"+side])r.joints.set(joints["patella_"+side],knee.geom.patCenter.clone().applyMatrix4(patella));
+     if(side==="l"&&joints.talus_l)r.joints.set(joints.talus_l,context.ac.clone().applyMatrix4(fittedTalus));
+     const hip=new THREE.Euler().setFromRotationMatrix(parentInverse.clone().multiply(new THREE.Matrix4().extractRotation(femur)),"ZXY");
+     const measured=twist(shin.clone().invert().multiply(r.moves.get("talus_"+side)),context.ax)/rad,sub=p.legs[side][5];
+     const measuredSubtalar=side==="l"?twist(fittedTalus.clone().invert().multiply(heel),left.k.axis)/rad:sub;
+     parameters[side]=[hip.z/rad,hip.x/rad,hip.y/rad,angle,measured,measuredSubtalar];
+     const axisPoints=knee.geom.fits.map(item=>item.center);
+     kneeAnchors[side]=Math.max(...axisPoints.map(point=>point.clone().applyMatrix4(femur).distanceTo(point.clone().applyMatrix4(shin))))*1000;
+     const {inf,tub}=tetherProfile[side],a=vec(inf),b=vec(tub);
+     patellarTendonErrors[side]=Math.abs(a.clone().applyMatrix4(patella).distanceTo(b.clone().applyMatrix4(shin))-a.distanceTo(b))*1000;
+    }
+    const oldFib=originalRig.lowerExtras.get("l");
+    const targetFib=left.visualFibularOffset(leftShin,parameters.l[4]);
+    r.lowerExtras.set("l",{...oldFib,fibDelta:blendRigid(oldFib.fibDelta,targetFib)});
+    const root=state.root.clone().add(fit.midpointDelta);
+    const kneeChanges=Object.fromEntries(sideNames.map(side=>[side,fittedKnees[side]-state.knee[side]]));
+    return {state:{...state,p:{r,legs:parameters},root,knee:fittedKnees},closure:{weight,
+     hipAnchorErrorMm:fit.maxHipAnchorErrorM*1000,kneeAnchorErrorMm:kneeAnchors,patellarTendonErrorMm:patellarTendonErrors,
+     pelvisTurnDeg:fit.pelvisTurnDeg,pelvisDeltaMm:fit.midpointDelta.clone().multiplyScalar(1000).toArray(),
+     kneeChanges,requestedAnkleDeg:ankleDeg,requestedSubtalarDeg:subtalarDeg}};
+   }
+
    // Keep the planted stance and accepted depth. Compare modest posterior
    // alternatives to reduce how far the tibia needs to travel over the foot.
    const sampleProgress=[.18,.35,.55,.72,.8,.86,.92,.96,.98,.99,1];
@@ -989,7 +1062,57 @@ window.__squatReserveAudit=async(reference=null)=>{
     if(selected)chosen.ankleFit[side].talarGuide=selected.talarGuide;
     talarGuideTrials[side]=trials;
    }
-   console.log("VISUAL SQUAT refinement "+JSON.stringify({hipTrials,finalHipTrials,closedAnkleTrials,talarGuideTrials,chosen}));
+   const baseOnset=samplePose(visualSquatSample(leftOnsetS).progress,chosen).p;
+   const onsetTarget=fitPlantedCtAnkle(THREE,{side:"l",tibia:baseOnset.r.moves.get("tibia_l"),calcaneus:baseOnset.r.moves.get("calcn_l"),
+    subtalarRange:contexts.l.subRange,subtalarAt:contexts.l.calibratedSubtalarAt});
+   const onsetAngles={ankleDeltaDeg:onsetTarget.ankleDeg-baseOnset.legs.l[4],subtalarDeltaDeg:onsetTarget.subtalarDeg-baseOnset.legs.l[5]};
+   const onsetBaseline=new Map();
+   function qualifyOnset(profile,hz,fullCycle){
+    const results=[];
+    const cycleSamples=Math.round(visualSquatDuration*hz*(fullCycle?1:.5))+1;
+    const labeledHits=row=>[...row.intersectionPairs,...sideNames.flatMap(side=>row.ankleFit[side].hits.map(pair=>side+":"+pair))];
+    for(let i=0;i<cycleSamples;i++){
+     const sample=visualSquatSample(i/hz),folded=Math.min(sample.t,visualSquatDuration-sample.t);
+     if(Math.abs(folded-leftOnsetS)>=profile.widthS)continue;
+     const key=sample.progress.toFixed(10);
+     if(!onsetBaseline.has(key)){
+      const state=samplePose(sample.progress,chosen);
+      onsetBaseline.set(key,{state,report:inspectVisualPose(state)});
+     }
+     const base=onsetBaseline.get(key),applied=applyOnsetClosure(base.state,sample,profile,chosen.kneeGlide);
+     const {closure}=applied;
+     const faults=[];
+     if(!closure||closure.rejected){results.push({t:sample.t,closure,faults:[closure?.rejected??"missing closure"]});continue;}
+     const before=base.report,after=inspectVisualPose(applied.state);
+     const oldHits=labeledHits(before),newHits=labeledHits(after).filter(hit=>!oldHits.includes(hit));
+     if(newHits.length)faults.push("new crossing");
+     if(after.footErrorMm>1e-8||after.hipsOutsideEnvelope.length||after.anklesOutsideEnvelope.length)faults.push("foot or joint envelope");
+     if(closure.hipAnchorErrorMm>1e-6||Math.max(...Object.values(closure.kneeAnchorErrorMm),...Object.values(closure.patellarTendonErrorMm))>1e-6)
+      faults.push("hip, knee or patellar attachment");
+     if(closure.pelvisTurnDeg>.25||Math.hypot(...closure.pelvisDeltaMm)>1.5||Math.abs(closure.pelvisDeltaMm[1])>.10||
+      Math.max(...Object.values(closure.kneeChanges).map(Math.abs))>.5)faults.push("outside local movement budget");
+     const moreGap=sideNames.some(side=>{
+      const row=after.ankleFit[side],gaps=before.ankleFit[side].gaps;
+      return ["CALCANEUS","NAVICULAR"].some(bone=>row.gaps[bone].medianMm-gaps[bone].medianMm>.25||
+       row.gaps[bone].p90Mm-gaps[bone].p90Mm>.5)||
+       Math.abs(row.tibiofibular.proximal.medianChangeMm)>.25||row.tibiofibular.proximal.p95IncreaseMm>1||row.tibiofibular.distal.p95IncreaseMm>1;
+     });
+     if(moreGap)faults.push("contact gap increase");
+     results.push({t:sample.t,closure,newHits,faults,before:before.ankleFit.l.hits,after:after.ankleFit.l.hits});
+    }
+    const target=results.find(row=>Math.abs(row.t-leftOnsetS)<1e-9);
+    const clearsOnset=Boolean(target?.before?.includes("TALUS–TIBIA")&&!target?.after?.includes("TALUS–TIBIA")&&!target?.faults.length);
+    return {hz,cycleSamples,activeSamples:results.length,clearsOnset,passed:clearsOnset&&results.every(row=>!row.faults.length),results};
+   }
+   const onsetTrials=[.055,.045,.035,.025,.016].flatMap(widthS=>[1,.8,.6].map(strength=>{
+    const profile={...onsetAngles,widthS,strength};
+    return {profile,training:qualifyOnset(profile,48,false)};
+   }));
+   const trained=onsetTrials.find(row=>row.training.passed);
+   const onsetHoldout=trained?qualifyOnset(trained.profile,96,true):null;
+   const onsetProfile=onsetHoldout?.passed?trained.profile:null;
+   console.log("VISUAL SQUAT refinement "+JSON.stringify({hipTrials,finalHipTrials,closedAnkleTrials,talarGuideTrials,
+    onsetTrials:onsetTrials.map(({profile,training})=>({profile,clears:training.clearsOnset,passed:training.passed})),onsetHoldout,chosen}));
 
    const timeline=[],memo=new Map();
    const comparison=[];
@@ -998,17 +1121,19 @@ window.__squatReserveAudit=async(reference=null)=>{
     const sample=visualSquatSample(i/visualSquatFps);
     const key=sample.progress.toFixed(10);
     if(!memo.has(key)){
-     const state=visualPose(sample.progress,chosen,previous);
-     if(!state)throw Error("No visual squat pose at "+sample.t.toFixed(3)+" s");
+     const baseline=visualPose(sample.progress,chosen,previous);
+     if(!baseline)throw Error("No visual squat pose at "+sample.t.toFixed(3)+" s");
+     const {state,closure}=onsetProfile?applyOnsetClosure(baseline,sample,onsetProfile,chosen.kneeGlide):{state:baseline,closure:null};
      const report=inspectVisualPose(state);
+     if(closure)report.onsetClosure=closure;
      const before=samplePose(sample.progress,beforeProfile).p.r;
      report.ankleFitBefore=Object.fromEntries(support.map(leg=>[leg.side,ankleEvidence(leg,before)]));
      report.kneeFitBefore=Object.fromEntries(support.map(leg=>[leg.side,kneeEvidence(leg,before)]));
-     memo.set(key,{state,report});
+     memo.set(key,{state,report,baseline});
     }
-    const {state,report}=memo.get(key);
-    previous=state.root;
-    timeline.push({state,report:{...sample,...report}});
+    const {state,report,baseline}=memo.get(key);
+    previous=baseline.root;
+    timeline.push({state,baseline,report:{...sample,...report}});
    }
 
    const ankleCrossingCases={};
@@ -1223,11 +1348,15 @@ window.__squatReserveAudit=async(reference=null)=>{
       }
      };
      draw("after",r,report.ankleFit);
-     const before=samplePose(report.progress,beforeProfile);
+      const onsetComparison=phase==="onset-left";
+      const before=onsetComparison?timeline[i].baseline:samplePose(report.progress,beforeProfile);
      poseMeshes(before,report.progress,beforeGirdle);
-     draw("before",before.p.r,report.ankleFitBefore);
+      const beforeAnkles=onsetComparison?Object.fromEntries(support.map(leg=>[leg.side,ankleEvidence(leg,before.p.r)])):
+       report.ankleFitBefore;
+      draw("before",before.p.r,beforeAnkles);
      poseMeshes(state,report.progress,girdleAngles);
-     comparison.push({phase,label:phaseLabel[phase],t:report.t,regions:centers.map(([name,label])=>({name,label}))});
+      comparison.push({phase,label:phaseLabel[phase],t:report.t,regions:centers.map(([name,label])=>({name,label})),
+       ...(onsetComparison?{baseline:"b3b074a38cfdd0678d32f4465c4b356f6e0f8db8"}:{})});
     }
     function ctxPoint(side,r){
      return axisModel.sides[side].geom.center.clone().applyMatrix4(r.moves.get("femur_"+side));
@@ -1290,6 +1419,8 @@ window.__squatReserveAudit=async(reference=null)=>{
     complete:frames.length===visualSquatDuration*visualSquatFps+1&&closureError<=1e-10,
     initialSource:frozen.source,standing,selectedProfile:chosen,profileDiagnostics:{movementTrials,hipTrials,combinedHipTrials,finalHipTrials,kneeTrials,ankleTrials,talusTrials,closedAnkleTrials,talarGuideTrials},
     comparison,comparisonBaseline:"02255510437bdbdbc0ac9f613621c789ac972320",ankleCrossingCases,plantedAnkleCompatibility,
+    onsetClosureStudy:{baseline:"b3b074a38cfdd0678d32f4465c4b356f6e0f8db8",targetS:leftOnsetS,
+     profiles:onsetTrials,holdout:onsetHoldout,accepted:onsetProfile},
     bottom:{t:bottom.t,legSilhouette:bottom.legSilhouette,upperSilhouette:bottom.upperSilhouette},
     closureError,maxHipTurnDegPerFrame,maxDepthMm:Math.max(...frames.map(row=>row.depthMm)),
     maxKneeDeg:Math.max(...frames.flatMap(row=>Object.values(row.kneeDeg))),
