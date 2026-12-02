@@ -1,0 +1,23 @@
+{
+  "kind": "CT stance sensitivity with nominal joint ranges",
+  "referenceSequence": "pronation",
+  "status": "no-valid-stance",
+  "trialCount": 24,
+  "geometryPassCount": 0,
+  "balanceProxyPassCount": 14,
+  "geometryAndBalancePassCount": 0,
+  "selected": null,
+  "comparison": {
+    "baseline": "published-visual-stance",
+    "candidate": "nominal-18"
+  },
+  "partialReported": false,
+  "images": [
+    "baseline-front.jpg",
+    "baseline-side.jpg",
+    "baseline-oblique.jpg",
+    "candidate-front.jpg",
+    "candidate-side.jpg",
+    "candidate-oblique.jpg"
+  ]
+}
