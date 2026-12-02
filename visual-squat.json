@@ -2853,7 +2853,8 @@
           "name": "ankle-l",
           "label": "Голеностоп слева"
         }
-      ]
+      ],
+      "baseline": "b3b074a38cfdd0678d32f4465c4b356f6e0f8db8"
     },
     {
       "phase": "onset",
@@ -3407,39 +3408,26 @@
         },
         "after": {
           "ct": {
-            "twistDeg": 18.071369888195328,
-            "swingDeg": 0.029901564773593514
+            "twistDeg": 18.000000000000007,
+            "swingDeg": 8.013266132661394e-16
           },
-          "hits": [
-            "TALUS–TIBIA"
-          ],
+          "hits": [],
           "tibiofibular": {
             "proximal": {
-              "medianChangeMm": 0.0012646479444564651,
-              "p95IncreaseMm": -0.0006642451053502363
+              "medianChangeMm": -6.661338147750939e-16,
+              "p95IncreaseMm": -1.1546319456101628e-14
             },
             "distal": {
-              "medianChangeMm": -0.007332197284115605,
-              "p95IncreaseMm": -0.008590969963762518
+              "medianChangeMm": -1.1723955140041653e-13,
+              "p95IncreaseMm": -1.0613732115416497e-13
             }
           },
           "relativeToQualifiedUpperBound": {
             "angleDeg": 21,
-            "orientationErrorDeg": 2.9287827233634114,
-            "pivotErrorMm": 1.2385545022523532
+            "orientationErrorDeg": 3.0000000000000884,
+            "pivotErrorMm": 1.2437342963832123
           },
-          "hotspot": [
-            {
-              "pair": "TALUS–TIBIA",
-              "triangleHits": 5,
-              "sectionCount": 10,
-              "centroidFromPivotMm": {
-                "anterior": 10.950040342388641,
-                "lateral": 2.5160412746515775,
-                "vertical": 15.497409255168183
-              }
-            }
-          ]
+          "hotspot": []
         }
       },
       {
@@ -6748,25 +6736,25 @@
         "isolatedSupport": {
           "ankleDeg": 13.5,
           "subtalarDeg": -15,
-          "rotationErrorDeg": 19.464811269600396,
-          "rotationLowerBoundDeg": 19.339811269600396,
-          "kneeShiftMm": 126.83639768902654,
+          "rotationErrorDeg": 19.46370606758283,
+          "rotationLowerBoundDeg": 19.33870606758283,
+          "kneeShiftMm": 126.83938635681561,
           "kneeMotionMm": [
-            62.129443980842815,
-            -37.33457314628641,
-            104.08426210212954
+            62.1750675987304,
+            -37.32601684072484,
+            104.06372743311077
           ]
         },
         "sampledStanceExtension": {
           "ankleDeg": 18,
-          "subtalarDeg": -34.998504875244585,
-          "rotationErrorDeg": 0.009986899783161807,
+          "subtalarDeg": -34.998910037919615,
+          "rotationErrorDeg": 0.004316503934133873,
           "rotationLowerBoundDeg": 0,
-          "kneeShiftMm": 0.07468584079942543,
+          "kneeShiftMm": 0.02612535838380534,
           "kneeMotionMm": [
-            -0.05934551023682039,
-            -0.014024468430573478,
-            0.043120755047754145
+            -0.015385029625697433,
+            -0.0051526196933604496,
+            0.02047646757608046
           ]
         }
       },
@@ -6776,13 +6764,13 @@
         "isolatedSupport": {
           "ankleDeg": 13.5,
           "subtalarDeg": -15,
-          "rotationErrorDeg": 19.46992465054509,
-          "rotationLowerBoundDeg": 19.34492465054509,
-          "kneeShiftMm": 126.84195793454519,
+          "rotationErrorDeg": 19.452892481305067,
+          "rotationLowerBoundDeg": 19.327892481305067,
+          "kneeShiftMm": 126.76102656021897,
           "kneeMotionMm": [
-            61.693069976514316,
-            -37.41991438436998,
-            104.31968853964365
+            62.14785457685304,
+            -37.31277828185353,
+            103.98922349447612
           ],
           "hits": [],
           "gaps": {
@@ -6810,35 +6798,35 @@
         },
         "sampledStanceExtension": {
           "ankleDeg": 18,
-          "subtalarDeg": -34.98853323888175,
-          "rotationErrorDeg": 0.07652632101755236,
+          "subtalarDeg": -34.98853323888176,
+          "rotationErrorDeg": 0,
           "rotationLowerBoundDeg": 0,
-          "kneeShiftMm": 0.5722886712536274,
+          "kneeShiftMm": 2.0595777971499128e-13,
           "kneeMotionMm": [
-            -0.45478460033867435,
-            -0.10713610251644745,
-            0.3304650451675939
+            -4.85722573273506e-14,
+            -1.6653345369377348e-13,
+            1.1102230246251565e-13
           ],
           "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.3070633453038178,
-              "p90Mm": 1.8124143602719518,
+              "medianMm": 1.3070633453038183,
+              "p90Mm": 1.8124143602720701,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.6605334544403318,
-              "p90Mm": 3.1147948445131446,
+              "medianMm": 1.6605334544403347,
+              "p90Mm": 3.1147948445131837,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7681295941883395,
-              "p90Mm": 1.1342361566737904,
+              "medianMm": 0.7681295941881886,
+              "p90Mm": 1.1342361566735668,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1265701681123046,
-              "p90Mm": 3.0038355994818042,
+              "medianMm": 2.1265701681122873,
+              "p90Mm": 3.0038355994819463,
               "standingMedianMm": 2.129046288357377
             }
           }
@@ -6850,25 +6838,25 @@
         "isolatedSupport": {
           "ankleDeg": 13.5,
           "subtalarDeg": -15,
-          "rotationErrorDeg": 19.484004583819917,
-          "rotationLowerBoundDeg": 19.359004583819917,
-          "kneeShiftMm": 126.86417206234624,
+          "rotationErrorDeg": 19.480966143871164,
+          "rotationLowerBoundDeg": 19.355966143871164,
+          "kneeShiftMm": 126.83327065494962,
           "kneeMotionMm": [
-            60.573720451679556,
-            -37.635980585530746,
-            104.923188614681
+            60.616012377306426,
+            -37.62179110518493,
+            104.86647902234425
           ]
         },
         "sampledStanceExtension": {
           "ankleDeg": 18.25,
           "subtalarDeg": -35,
-          "rotationErrorDeg": 0.09840670815091143,
+          "rotationErrorDeg": 0.09087722687464679,
           "rotationLowerBoundDeg": 0,
-          "kneeShiftMm": 0.37380802047790085,
+          "kneeShiftMm": 0.3447704844008702,
           "kneeMotionMm": [
-            0.15734636017594728,
-            -0.043930831182592556,
-            0.3362211194803122
+            0.1996382858028209,
+            -0.029741350836776093,
+            0.2795115271435611
           ]
         }
       },
@@ -9126,25 +9114,25 @@
         "isolatedSupport": {
           "ankleDeg": 13.5,
           "subtalarDeg": -15,
-          "rotationErrorDeg": 19.484004583819917,
-          "rotationLowerBoundDeg": 19.359004583819917,
-          "kneeShiftMm": 126.86417206234624,
+          "rotationErrorDeg": 19.480966143871164,
+          "rotationLowerBoundDeg": 19.355966143871164,
+          "kneeShiftMm": 126.83327065494962,
           "kneeMotionMm": [
-            60.573720451679556,
-            -37.635980585530746,
-            104.923188614681
+            60.616012377306426,
+            -37.62179110518493,
+            104.86647902234425
           ]
         },
         "sampledStanceExtension": {
           "ankleDeg": 18.25,
           "subtalarDeg": -35,
-          "rotationErrorDeg": 0.09840670815091143,
+          "rotationErrorDeg": 0.09087722687464679,
           "rotationLowerBoundDeg": 0,
-          "kneeShiftMm": 0.37380802047790085,
+          "kneeShiftMm": 0.3447704844008702,
           "kneeMotionMm": [
-            0.15734636017594728,
-            -0.043930831182592556,
-            0.3362211194803122
+            0.1996382858028209,
+            -0.029741350836776093,
+            0.2795115271435611
           ]
         }
       },
@@ -9154,25 +9142,25 @@
         "isolatedSupport": {
           "ankleDeg": 13.5,
           "subtalarDeg": -15,
-          "rotationErrorDeg": 19.46992465054509,
-          "rotationLowerBoundDeg": 19.34492465054509,
-          "kneeShiftMm": 126.84195793454519,
+          "rotationErrorDeg": 19.452892481305067,
+          "rotationLowerBoundDeg": 19.327892481305067,
+          "kneeShiftMm": 126.76102656021897,
           "kneeMotionMm": [
-            61.693069976514316,
-            -37.41991438436998,
-            104.31968853964365
+            62.14785457685304,
+            -37.31277828185353,
+            103.98922349447612
           ]
         },
         "sampledStanceExtension": {
           "ankleDeg": 18,
-          "subtalarDeg": -34.98853323888175,
-          "rotationErrorDeg": 0.07652632101755236,
+          "subtalarDeg": -34.98853323888176,
+          "rotationErrorDeg": 0,
           "rotationLowerBoundDeg": 0,
-          "kneeShiftMm": 0.5722886712536274,
+          "kneeShiftMm": 2.0595777971499128e-13,
           "kneeMotionMm": [
-            -0.45478460033867435,
-            -0.10713610251644745,
-            0.3304650451675939
+            -4.85722573273506e-14,
+            -1.6653345369377348e-13,
+            1.1102230246251565e-13
           ]
         }
       },
@@ -9182,25 +9170,25 @@
         "isolatedSupport": {
           "ankleDeg": 13.5,
           "subtalarDeg": -15,
-          "rotationErrorDeg": 19.464811269600396,
-          "rotationLowerBoundDeg": 19.339811269600396,
-          "kneeShiftMm": 126.83639768902654,
+          "rotationErrorDeg": 19.46370606758283,
+          "rotationLowerBoundDeg": 19.33870606758283,
+          "kneeShiftMm": 126.83938635681561,
           "kneeMotionMm": [
-            62.129443980842815,
-            -37.33457314628641,
-            104.08426210212954
+            62.1750675987304,
+            -37.32601684072484,
+            104.06372743311077
           ]
         },
         "sampledStanceExtension": {
           "ankleDeg": 18,
-          "subtalarDeg": -34.998504875244585,
-          "rotationErrorDeg": 0.009986899783161807,
+          "subtalarDeg": -34.998910037919615,
+          "rotationErrorDeg": 0.004316503934133873,
           "rotationLowerBoundDeg": 0,
-          "kneeShiftMm": 0.07468584079942543,
+          "kneeShiftMm": 0.02612535838380534,
           "kneeMotionMm": [
-            -0.05934551023682039,
-            -0.014024468430573478,
-            0.043120755047754145
+            -0.015385029625697433,
+            -0.0051526196933604496,
+            0.02047646757608046
           ]
         }
       },
@@ -9402,6 +9390,2583 @@
       }
     ]
   },
+  "onsetClosureStudy": {
+    "baseline": "b3b074a38cfdd0678d32f4465c4b356f6e0f8db8",
+    "targetS": 0.3333333333333333,
+    "profiles": [
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.055,
+          "strength": 1
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 5,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.2916666666666667,
+              "closure": {
+                "weight": 0.09568750210327583,
+                "hipAnchorErrorMm": 4.593632089942336e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 1.688305753616065e-13,
+                  "l": 1.1123893155135927e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.0026143802926382746,
+                "pelvisDeltaMm": [
+                  -0.004025333616373625,
+                  -0.0016056718047108287,
+                  -0.0000310949782589276
+                ],
+                "kneeChanges": {
+                  "r": 0.00004008131157139799,
+                  "l": -0.012326628587425392
+                },
+                "requestedAnkleDeg": 17.937943234904253,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3125,
+              "closure": {
+                "weight": 0.7185252489990335,
+                "hipAnchorErrorMm": 1.8044459848467814e-13,
+                "kneeAnchorErrorMm": {
+                  "r": 6.546139416680337e-14,
+                  "l": 1.5515838457795457e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 0,
+                  "l": 2.7755575615628914e-14
+                },
+                "pelvisTurnDeg": 0.1291006505454982,
+                "pelvisDeltaMm": [
+                  0.07161802268055087,
+                  -0.0038015331197301105,
+                  0.09640024938990799
+                ],
+                "kneeChanges": {
+                  "r": -0.03794300020179443,
+                  "l": -0.0814706296410342
+                },
+                "requestedAnkleDeg": 17.959397124799043,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 1,
+                "hipAnchorErrorMm": 1.4409695421113136e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1102230246251565e-13,
+                  "l": 1.6667795129466247e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.03061455702496471,
+                "pelvisDeltaMm": [
+                  0.2961003634179438,
+                  0.008367260360190448,
+                  0.11425820845412105
+                ],
+                "kneeChanges": {
+                  "r": -0.046452444804783694,
+                  "l": -0.1752089803372301
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            },
+            {
+              "t": 0.3541666666666667,
+              "closure": {
+                "weight": 0.7185252489990315,
+                "hipAnchorErrorMm": 2.8025315438821012e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 6.206335383118183e-14,
+                  "l": 1.1123893155135927e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 4.163336342344337e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.026973335510738067,
+                "pelvisDeltaMm": [
+                  0.4471347700313877,
+                  0.02449460221421937,
+                  0.16128333037199183
+                ],
+                "kneeChanges": {
+                  "r": -0.0658573104420912,
+                  "l": -0.1597030571735788
+                },
+                "requestedAnkleDeg": 18.065010274483768,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.375,
+              "closure": {
+                "weight": 0.09568750210327483,
+                "hipAnchorErrorMm": 1.9167921146844714e-11,
+                "kneeAnchorErrorMm": {
+                  "r": 5.551115123125783e-14,
+                  "l": 5.594315114139762e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.0048439028019436345,
+                "pelvisDeltaMm": [
+                  0.10474636145712916,
+                  0.007162034844659937,
+                  0.036696940475575146
+                ],
+                "kneeChanges": {
+                  "r": -0.015041002089068334,
+                  "l": -0.027788803827663577
+                },
+                "requestedAnkleDeg": 18.159139838080435,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.055,
+          "strength": 0.8
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 5,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.2916666666666667,
+              "closure": {
+                "weight": 0.07655000168262066,
+                "hipAnchorErrorMm": 3.1223810508185416e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 5.594315114139762e-14,
+                  "l": 1.6667795129466247e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.0020960236553553787,
+                "pelvisDeltaMm": [
+                  -0.0032190820647374357,
+                  -0.0012835090518852066,
+                  -0.00002174136057297993
+                ],
+                "kneeChanges": {
+                  "r": 0.000030828206483358295,
+                  "l": -0.009860412343241554
+                },
+                "requestedAnkleDeg": 17.937943234904253,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3125,
+              "closure": {
+                "weight": 0.5748201991992268,
+                "hipAnchorErrorMm": 4.862929714124965e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 7.850462293418876e-14,
+                  "l": 0
+                },
+                "patellarTendonErrorMm": {
+                  "r": 0,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.024322980354787613,
+                "pelvisDeltaMm": [
+                  0.04450466319055185,
+                  -0.004556832778664782,
+                  0.028036782198911925
+                ],
+                "kneeChanges": {
+                  "r": -0.011202257675631891,
+                  "l": -0.08147063078703702
+                },
+                "requestedAnkleDeg": 17.959397124799043,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 0.8,
+                "hipAnchorErrorMm": 1.4409695421113136e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 6.938893903907228e-15
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.024309340103560388,
+                "pelvisDeltaMm": [
+                  0.23695427017926712,
+                  0.006856904328923774,
+                  0.09133653145859677
+                ],
+                "kneeChanges": {
+                  "r": -0.03713848946325221,
+                  "l": -0.14022130897289986
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            },
+            {
+              "t": 0.3541666666666667,
+              "closure": {
+                "weight": 0.5748201991992252,
+                "hipAnchorErrorMm": 3.419142111654046e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1123893155135927e-13,
+                  "l": 1.6725469333392293e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.021502278979287047,
+                "pelvisDeltaMm": [
+                  0.35778397572874127,
+                  0.019742796993658246,
+                  0.12901677030036085
+                ],
+                "kneeChanges": {
+                  "r": -0.052687938146788404,
+                  "l": -0.12778726188760656
+                },
+                "requestedAnkleDeg": 18.065010274483768,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.375,
+              "closure": {
+                "weight": 0.07655000168261987,
+                "hipAnchorErrorMm": 1.4409695421113136e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 6.206335383118183e-14,
+                  "l": 2.7755575615628914e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.0038747021766666733,
+                "pelvisDeltaMm": [
+                  0.08379999963132635,
+                  0.005734822104683235,
+                  0.029359810716236834
+                ],
+                "kneeChanges": {
+                  "r": -0.012033974001980252,
+                  "l": -0.022230749957399376
+                },
+                "requestedAnkleDeg": 18.159139838080435,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.055,
+          "strength": 0.6
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 5,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.2916666666666667,
+              "closure": {
+                "weight": 0.057412501261965496,
+                "hipAnchorErrorMm": 2.131508334701104e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 6.359601310784502e-14,
+                  "l": 5.594315114139762e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 2.7755575615628914e-14
+                },
+                "pelvisTurnDeg": 0.001569000077144564,
+                "pelvisDeltaMm": [
+                  -0.0024145227751019155,
+                  -0.0009619951277517469,
+                  -0.000018044643765313673
+                ],
+                "kneeChanges": {
+                  "r": 0.00002379481544884099,
+                  "l": -0.007395994244727335
+                },
+                "requestedAnkleDeg": 17.937943234904253,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3125,
+              "closure": {
+                "weight": 0.4311151493994201,
+                "hipAnchorErrorMm": 2.1456716056977134e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1464934308770757e-13,
+                  "l": 6.938893903907228e-15
+                },
+                "patellarTendonErrorMm": {
+                  "r": 0,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.011986416538889013,
+                "pelvisDeltaMm": [
+                  0.032308142525791506,
+                  -0.003508338097625574,
+                  0.016951732310740986
+                ],
+                "kneeChanges": {
+                  "r": -0.006807066805608636,
+                  "l": -0.062460236841500316
+                },
+                "requestedAnkleDeg": 17.959397124799043,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 0.6,
+                "hipAnchorErrorMm": 1.3877787807814457e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.6939998869943825e-13,
+                  "l": 1.6653345369377348e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.0182410420101502,
+                "pelvisDeltaMm": [
+                  0.17780246036502162,
+                  0.005269009312705575,
+                  0.06856667990083609
+                ],
+                "kneeChanges": {
+                  "r": -0.027881998571466976,
+                  "l": -0.10516789704123393
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            },
+            {
+              "t": 0.3541666666666667,
+              "closure": {
+                "weight": 0.43111514939941886,
+                "hipAnchorErrorMm": 1.9315067140940723e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 5.594315114139762e-14,
+                  "l": 1.688305753616065e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.016136704391700066,
+                "pelvisDeltaMm": [
+                  0.26841511588018496,
+                  0.01492000527647877,
+                  0.09682977415204075
+                ],
+                "kneeChanges": {
+                  "r": -0.03954678364233205,
+                  "l": -0.09583431612583976
+                },
+                "requestedAnkleDeg": 18.065010274483768,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.375,
+              "closure": {
+                "weight": 0.05741250126196489,
+                "hipAnchorErrorMm": 6.9260209400023e-12,
+                "kneeAnchorErrorMm": {
+                  "r": 6.206335383118183e-14,
+                  "l": 2.7755575615628914e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 4.163336342344337e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.002905721382354957,
+                "pelvisDeltaMm": [
+                  0.06285218596264845,
+                  0.004305012930371638,
+                  0.022021564445806607
+                ],
+                "kneeChanges": {
+                  "r": -0.009026364807209863,
+                  "l": -0.016672838369337084
+                },
+                "requestedAnkleDeg": 18.159139838080435,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.045,
+          "strength": 1
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 5,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.2916666666666667,
+              "closure": {
+                "weight": 0.0036261995425854784,
+                "hipAnchorErrorMm": 1.689299709493315e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 6.245004513516506e-14,
+                  "l": 1.1123893155135927e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.00009904761515210967,
+                "pelvisDeltaMm": [
+                  -0.0001524562800916257,
+                  -0.00006063679209092343,
+                  -0.0000011391147747286112
+                ],
+                "kneeChanges": {
+                  "r": 0.000001501333781309122,
+                  "l": -0.00046715369234090476
+                },
+                "requestedAnkleDeg": 17.937943234904253,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3125,
+              "closure": {
+                "weight": 0.569190836277635,
+                "hipAnchorErrorMm": 1.1939400380597928e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1188630228279524e-13,
+                  "l": 0
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 4.163336342344337e-14
+                },
+                "pelvisTurnDeg": 0.020347822576683675,
+                "pelvisDeltaMm": [
+                  0.043425069026648694,
+                  -0.004590216716442164,
+                  0.02535285569736645
+                ],
+                "kneeChanges": {
+                  "r": -0.010149735431244117,
+                  "l": -0.08147063078703702
+                },
+                "requestedAnkleDeg": 17.959397124799043,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 1,
+                "hipAnchorErrorMm": 1.4409695421113136e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1102230246251565e-13,
+                  "l": 1.6667795129466247e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.03061455702496471,
+                "pelvisDeltaMm": [
+                  0.2961003634179438,
+                  0.008367260360190448,
+                  0.11425820845412105
+                ],
+                "kneeChanges": {
+                  "r": -0.046452444804783694,
+                  "l": -0.1752089803372301
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            },
+            {
+              "t": 0.3541666666666667,
+              "closure": {
+                "weight": 0.5691908362776328,
+                "hipAnchorErrorMm": 3.878959614448864e-15,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1464934308770757e-13,
+                  "l": 6.245004513516506e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.0213502471248827,
+                "pelvisDeltaMm": [
+                  0.35430140329467674,
+                  0.019557470675234806,
+                  0.12782118461747427
+                ],
+                "kneeChanges": {
+                  "r": -0.05219881203875765,
+                  "l": -0.12651413401447512
+                },
+                "requestedAnkleDeg": 18.065010274483768,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.375,
+              "closure": {
+                "weight": 0.0036261995425853058,
+                "hipAnchorErrorMm": 1.4880437718588822e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 5.721958498152797e-14,
+                  "l": 1.1443916996305594e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.00018356534818933894,
+                "pelvisDeltaMm": [
+                  0.003970205776150301,
+                  0.00027260402692824703,
+                  0.0013913601930454211
+                ],
+                "kneeChanges": {
+                  "r": -0.0005703313748048888,
+                  "l": -0.0010529693740641832
+                },
+                "requestedAnkleDeg": 18.159139838080435,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.045,
+          "strength": 0.8
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 5,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.2916666666666667,
+              "closure": {
+                "weight": 0.0029009596340683827,
+                "hipAnchorErrorMm": 1.0801193449579434e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 2.242025235105681e-13,
+                  "l": 1.2412670766236365e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 2.7755575615628914e-14
+                },
+                "pelvisTurnDeg": 0.00008182015962817389,
+                "pelvisDeltaMm": [
+                  -0.00012152175780759389,
+                  -0.00004845405045597606,
+                  7.347638469878959e-7
+                ],
+                "kneeChanges": {
+                  "r": 5.564864344644038e-7,
+                  "l": -0.0003731786109666957
+                },
+                "requestedAnkleDeg": 17.937943234904253,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3125,
+              "closure": {
+                "weight": 0.455352669022108,
+                "hipAnchorErrorMm": 2.8025315438821012e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 5.721958498152797e-14,
+                  "l": 2.8609792490763985e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 0,
+                  "l": 2.7755575615628914e-14
+                },
+                "pelvisTurnDeg": 0.012639915018717059,
+                "pelvisDeltaMm": [
+                  0.0341161431538263,
+                  -0.0037142384547959872,
+                  0.017888011719646713
+                ],
+                "kneeChanges": {
+                  "r": -0.007183101476816375,
+                  "l": -0.06597582917738234
+                },
+                "requestedAnkleDeg": 17.959397124799043,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 0.8,
+                "hipAnchorErrorMm": 1.4409695421113136e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 6.938893903907228e-15
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.024309340103560388,
+                "pelvisDeltaMm": [
+                  0.23695427017926712,
+                  0.006856904328923774,
+                  0.09133653145859677
+                ],
+                "kneeChanges": {
+                  "r": -0.03713848946325221,
+                  "l": -0.14022130897289986
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            },
+            {
+              "t": 0.3541666666666667,
+              "closure": {
+                "weight": 0.45535266902210625,
+                "hipAnchorErrorMm": 2.6915625332721653e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 6.245004513516506e-14,
+                  "l": 6.245004513516506e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.017031591152430643,
+                "pelvisDeltaMm": [
+                  0.2834886896180243,
+                  0.015738306163484705,
+                  0.10225001151226154
+                ],
+                "kneeChanges": {
+                  "r": -0.04176007664534154,
+                  "l": -0.10122711360886871
+                },
+                "requestedAnkleDeg": 18.065010274483768,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.375,
+              "closure": {
+                "weight": 0.002900959634068245,
+                "hipAnchorErrorMm": 9.52147985610768e-11,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1188630228279524e-13,
+                  "l": 1.1631705747361535e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 2.7755575615628914e-14
+                },
+                "pelvisTurnDeg": 0.00014683742070127252,
+                "pelvisDeltaMm": [
+                  0.0031761617774357653,
+                  0.00021808979376591875,
+                  0.0011130657380509223
+                ],
+                "kneeChanges": {
+                  "r": -0.00045625668048165924,
+                  "l": -0.0008423835882024333
+                },
+                "requestedAnkleDeg": 18.159139838080435,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.045,
+          "strength": 0.6
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 5,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.2916666666666667,
+              "closure": {
+                "weight": 0.002175719725551287,
+                "hipAnchorErrorMm": 6.077926508503682e-11,
+                "kneeAnchorErrorMm": {
+                  "r": 5.551115123125783e-14,
+                  "l": 1.5515838457795457e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 2.7755575615628914e-14
+                },
+                "pelvisTurnDeg": 0.00006135108696603437,
+                "pelvisDeltaMm": [
+                  -0.00009114333138389441,
+                  -0.000036339833472259775,
+                  5.424063559411607e-7
+                ],
+                "kneeChanges": {
+                  "r": 4.207561486863076e-7,
+                  "l": -0.00027988697649483293
+                },
+                "requestedAnkleDeg": 17.937943234904253,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3125,
+              "closure": {
+                "weight": 0.341514501766581,
+                "hipAnchorErrorMm": 1.4409695421113136e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.152775633689051e-13,
+                  "l": 7.88106850030428e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 2.7755575615628914e-14
+                },
+                "pelvisTurnDeg": 0.009490956277061228,
+                "pelvisDeltaMm": [
+                  0.025605582372027064,
+                  -0.0027565460623685256,
+                  0.01343392533827148
+                ],
+                "kneeChanges": {
+                  "r": -0.005394699245308693,
+                  "l": -0.0494812241646549
+                },
+                "requestedAnkleDeg": 17.959397124799043,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 0.6,
+                "hipAnchorErrorMm": 1.3877787807814457e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.6939998869943825e-13,
+                  "l": 1.6653345369377348e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.0182410420101502,
+                "pelvisDeltaMm": [
+                  0.17780246036502162,
+                  0.005269009312705575,
+                  0.06856667990083609
+                ],
+                "kneeChanges": {
+                  "r": -0.027881998571466976,
+                  "l": -0.10516789704123393
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            },
+            {
+              "t": 0.3541666666666667,
+              "closure": {
+                "weight": 0.34151450176657966,
+                "hipAnchorErrorMm": 4.861935285042245e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 5.594315114139762e-14,
+                  "l": 1.1464934308770757e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 0,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.012790051047173172,
+                "pelvisDeltaMm": [
+                  0.21266783433167985,
+                  0.011874967008312226,
+                  0.07674049715437892
+                ],
+                "kneeChanges": {
+                  "r": -0.03134365451563581,
+                  "l": -0.0759128970610457
+                },
+                "requestedAnkleDeg": 18.065010274483768,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.375,
+              "closure": {
+                "weight": 0.0021757197255511834,
+                "hipAnchorErrorMm": 5.358958132298476e-11,
+                "kneeAnchorErrorMm": {
+                  "r": 6.359601310784502e-14,
+                  "l": 6.245004513516506e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.00011011692814325863,
+                "pelvisDeltaMm": [
+                  0.0023821192003808944,
+                  0.00016357227462793222,
+                  0.0008347824915627688
+                ],
+                "kneeChanges": {
+                  "r": -0.00034218619594705846,
+                  "l": -0.0006317937577422494
+                },
+                "requestedAnkleDeg": 18.159139838080435,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.035,
+          "strength": 1
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 3,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.3125,
+              "closure": {
+                "weight": 0.32570074785124165,
+                "hipAnchorErrorMm": 3.074367290940305e-11,
+                "kneeAnchorErrorMm": {
+                  "r": 5.594315114139762e-14,
+                  "l": 2.242025235105681e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.009048379058802684,
+                "pelvisDeltaMm": [
+                  0.02442154075406322,
+                  -0.0026251476845581823,
+                  0.012811160964992796
+                ],
+                "kneeChanges": {
+                  "r": -0.0051446684928510705,
+                  "l": -0.047190941291757174
+                },
+                "requestedAnkleDeg": 17.959397124799043,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 1,
+                "hipAnchorErrorMm": 1.4409695421113136e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1102230246251565e-13,
+                  "l": 1.6667795129466247e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.03061455702496471,
+                "pelvisDeltaMm": [
+                  0.2961003634179438,
+                  0.008367260360190448,
+                  0.11425820845412105
+                ],
+                "kneeChanges": {
+                  "r": -0.046452444804783694,
+                  "l": -0.1752089803372301
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            },
+            {
+              "t": 0.3541666666666667,
+              "closure": {
+                "weight": 0.325700747851239,
+                "hipAnchorErrorMm": 4.424029380983573e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1123893155135927e-13,
+                  "l": 1.1443916996305594e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.01215583410712905,
+                "pelvisDeltaMm": [
+                  0.2028140096796728,
+                  0.011332897061649971,
+                  0.07314548632800233
+                ],
+                "kneeChanges": {
+                  "r": -0.02987636088395107,
+                  "l": -0.07241288358642045
+                },
+                "requestedAnkleDeg": 18.065010274483768,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.035,
+          "strength": 0.8
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 3,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.3125,
+              "closure": {
+                "weight": 0.2605605982809933,
+                "hipAnchorErrorMm": 1.0347342041895057e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 1.6667795129466247e-13,
+                  "l": 6.206335383118183e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.007241611657207863,
+                "pelvisDeltaMm": [
+                  0.019544950803182526,
+                  -0.0020874414908556016,
+                  0.010255452034133028
+                ],
+                "kneeChanges": {
+                  "r": -0.004118445531700987,
+                  "l": -0.03775289986665638
+                },
+                "requestedAnkleDeg": 17.959397124799043,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 0.8,
+                "hipAnchorErrorMm": 1.4409695421113136e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 6.938893903907228e-15
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.024309340103560388,
+                "pelvisDeltaMm": [
+                  0.23695427017926712,
+                  0.006856904328923774,
+                  0.09133653145859677
+                ],
+                "kneeChanges": {
+                  "r": -0.03713848946325221,
+                  "l": -0.14022130897289986
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            },
+            {
+              "t": 0.3541666666666667,
+              "closure": {
+                "weight": 0.2605605982809912,
+                "hipAnchorErrorMm": 3.5462721566787643e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1464934308770757e-13,
+                  "l": 6.245004513516506e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 2.7755575615628914e-14
+                },
+                "pelvisTurnDeg": 0.00970423511856455,
+                "pelvisDeltaMm": [
+                  0.16226541611642603,
+                  0.00909640091293143,
+                  0.058509138424686635
+                ],
+                "kneeChanges": {
+                  "r": -0.0238994692362412,
+                  "l": -0.05793712895174702
+                },
+                "requestedAnkleDeg": 18.065010274483768,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.035,
+          "strength": 0.6
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 3,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.3125,
+              "closure": {
+                "weight": 0.195420448710745,
+                "hipAnchorErrorMm": 2.2218674209112504e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 6.206335383118183e-14,
+                  "l": 5.551115123125783e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 2.7755575615628914e-14
+                },
+                "pelvisTurnDeg": 0.005433724032546077,
+                "pelvisDeltaMm": [
+                  0.014664561502942403,
+                  -0.0015560657731887584,
+                  0.007696700532411338
+                ],
+                "kneeChanges": {
+                  "r": -0.003090953177013578,
+                  "l": -0.02831471249832989
+                },
+                "requestedAnkleDeg": 17.959397124799043,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 0.6,
+                "hipAnchorErrorMm": 1.3877787807814457e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.6939998869943825e-13,
+                  "l": 1.6653345369377348e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.0182410420101502,
+                "pelvisDeltaMm": [
+                  0.17780246036502162,
+                  0.005269009312705575,
+                  0.06856667990083609
+                ],
+                "kneeChanges": {
+                  "r": -0.027881998571466976,
+                  "l": -0.10516789704123393
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            },
+            {
+              "t": 0.3541666666666667,
+              "closure": {
+                "weight": 0.19542044871074338,
+                "hipAnchorErrorMm": 1.0021163002074082e-11,
+                "kneeAnchorErrorMm": {
+                  "r": 5.721958498152797e-14,
+                  "l": 6.206335383118183e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 0,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.007277811873443895,
+                "pelvisDeltaMm": [
+                  0.12171416467102007,
+                  0.0068454248797512884,
+                  0.04389292617179574
+                ],
+                "kneeChanges": {
+                  "r": -0.01792986574600991,
+                  "l": -0.04345248965914572
+                },
+                "requestedAnkleDeg": 18.065010274483768,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.025,
+          "strength": 1
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 3,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.3125,
+              "closure": {
+                "weight": 0.03549382716049426,
+                "hipAnchorErrorMm": 9.431261637044276e-11,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1464934308770757e-13,
+                  "l": 1.688305753616065e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 0,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.0009834425183022763,
+                "pelvisDeltaMm": [
+                  0.002665268681896829,
+                  -0.0002784840483979756,
+                  0.001397114736234606
+                ],
+                "kneeChanges": {
+                  "r": -0.0005611339136999266,
+                  "l": -0.005143787778320308
+                },
+                "requestedAnkleDeg": 17.959397124799043,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 1,
+                "hipAnchorErrorMm": 1.4409695421113136e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1102230246251565e-13,
+                  "l": 1.6667795129466247e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.03061455702496471,
+                "pelvisDeltaMm": [
+                  0.2961003634179438,
+                  0.008367260360190448,
+                  0.11425820845412105
+                ],
+                "kneeChanges": {
+                  "r": -0.046452444804783694,
+                  "l": -0.1752089803372301
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            },
+            {
+              "t": 0.3541666666666667,
+              "closure": {
+                "weight": 0.03549382716049297,
+                "hipAnchorErrorMm": 1.0597162031505773e-10,
+                "kneeAnchorErrorMm": {
+                  "r": 6.938893903907228e-15,
+                  "l": 1.1443916996305594e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 2.7755575615628914e-14
+                },
+                "pelvisTurnDeg": 0.0013160687539146571,
+                "pelvisDeltaMm": [
+                  0.022111759926290303,
+                  0.0012534265038909032,
+                  0.00797092098421548
+                ],
+                "kneeChanges": {
+                  "r": -0.003256479322358341,
+                  "l": -0.007894084891181707
+                },
+                "requestedAnkleDeg": 18.065010274483768,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.025,
+          "strength": 0.8
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 3,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.3125,
+              "closure": {
+                "weight": 0.028395061728395413,
+                "hipAnchorErrorMm": 6.064049352765691e-11,
+                "kneeAnchorErrorMm": {
+                  "r": 5.721958498152797e-14,
+                  "l": 6.206335383118183e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.000788697036503125,
+                "pelvisDeltaMm": [
+                  0.0021326527226885744,
+                  -0.00022259420281306452,
+                  0.0011190549570883057
+                ],
+                "kneeChanges": {
+                  "r": -0.0004494429878354189,
+                  "l": -0.004114606488553441
+                },
+                "requestedAnkleDeg": 17.959397124799043,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 0.8,
+                "hipAnchorErrorMm": 1.4409695421113136e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 6.938893903907228e-15
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.024309340103560388,
+                "pelvisDeltaMm": [
+                  0.23695427017926712,
+                  0.006856904328923774,
+                  0.09133653145859677
+                ],
+                "kneeChanges": {
+                  "r": -0.03713848946325221,
+                  "l": -0.14022130897289986
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            },
+            {
+              "t": 0.3541666666666667,
+              "closure": {
+                "weight": 0.02839506172839438,
+                "hipAnchorErrorMm": 6.78717945756484e-11,
+                "kneeAnchorErrorMm": {
+                  "r": 6.245004513516506e-14,
+                  "l": 1.1443916996305594e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 2.7755575615628914e-14
+                },
+                "pelvisTurnDeg": 0.0010512306931802352,
+                "pelvisDeltaMm": [
+                  0.017689164082571734,
+                  0.0010030473553308827,
+                  0.006375125827531858
+                ],
+                "kneeChanges": {
+                  "r": -0.0026045655322086136,
+                  "l": -0.006315854317439362
+                },
+                "requestedAnkleDeg": 18.065010274483768,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.025,
+          "strength": 0.6
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 3,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.3125,
+              "closure": {
+                "weight": 0.021296296296296556,
+                "hipAnchorErrorMm": 3.4518887587843914e-11,
+                "kneeAnchorErrorMm": {
+                  "r": 6.245004513516506e-14,
+                  "l": 2.7755575615628914e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 0,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.0005929816801467229,
+                "pelvisDeltaMm": [
+                  0.0015998180283305352,
+                  -0.00016680087086551332,
+                  0.0008403140890622662
+                ],
+                "kneeChanges": {
+                  "r": -0.000337484334894958,
+                  "l": -0.0030856369006275752
+                },
+                "requestedAnkleDeg": 17.959397124799043,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            },
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 0.6,
+                "hipAnchorErrorMm": 1.3877787807814457e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.6939998869943825e-13,
+                  "l": 1.6653345369377348e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.0182410420101502,
+                "pelvisDeltaMm": [
+                  0.17780246036502162,
+                  0.005269009312705575,
+                  0.06856667990083609
+                ],
+                "kneeChanges": {
+                  "r": -0.027881998571466976,
+                  "l": -0.10516789704123393
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            },
+            {
+              "t": 0.3541666666666667,
+              "closure": {
+                "weight": 0.021296296296295782,
+                "hipAnchorErrorMm": 7.619952114296893e-12,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1464934308770757e-13,
+                  "l": 5.721958498152797e-14
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.0007872082141385485,
+                "pelvisDeltaMm": [
+                  0.01326669007820254,
+                  0.0007525151365060656,
+                  0.004780136318813244
+                ],
+                "kneeChanges": {
+                  "r": -0.0019529607433205198,
+                  "l": -0.004737330475342805
+                },
+                "requestedAnkleDeg": 18.065010274483768,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.016,
+          "strength": 1
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 1,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 1,
+                "hipAnchorErrorMm": 1.4409695421113136e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.1102230246251565e-13,
+                  "l": 1.6667795129466247e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 0
+                },
+                "pelvisTurnDeg": 0.03061455702496471,
+                "pelvisDeltaMm": [
+                  0.2961003634179438,
+                  0.008367260360190448,
+                  0.11425820845412105
+                ],
+                "kneeChanges": {
+                  "r": -0.046452444804783694,
+                  "l": -0.1752089803372301
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.016,
+          "strength": 0.8
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 1,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 0.8,
+                "hipAnchorErrorMm": 1.4409695421113136e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.3877787807814457e-14,
+                  "l": 6.938893903907228e-15
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.024309340103560388,
+                "pelvisDeltaMm": [
+                  0.23695427017926712,
+                  0.006856904328923774,
+                  0.09133653145859677
+                ],
+                "kneeChanges": {
+                  "r": -0.03713848946325221,
+                  "l": -0.14022130897289986
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            }
+          ]
+        }
+      },
+      {
+        "profile": {
+          "ankleDeltaDeg": -0.07136988819531354,
+          "subtalarDeltaDeg": 0.011466761118249735,
+          "widthS": 0.016,
+          "strength": 0.6
+        },
+        "training": {
+          "hz": 48,
+          "cycleSamples": 97,
+          "activeSamples": 1,
+          "clearsOnset": true,
+          "passed": true,
+          "results": [
+            {
+              "t": 0.3333333333333333,
+              "closure": {
+                "weight": 0.6,
+                "hipAnchorErrorMm": 1.3877787807814457e-14,
+                "kneeAnchorErrorMm": {
+                  "r": 1.6939998869943825e-13,
+                  "l": 1.6653345369377348e-13
+                },
+                "patellarTendonErrorMm": {
+                  "r": 2.7755575615628914e-14,
+                  "l": 1.3877787807814457e-14
+                },
+                "pelvisTurnDeg": 0.0182410420101502,
+                "pelvisDeltaMm": [
+                  0.17780246036502162,
+                  0.005269009312705575,
+                  0.06856667990083609
+                ],
+                "kneeChanges": {
+                  "r": -0.027881998571466976,
+                  "l": -0.10516789704123393
+                },
+                "requestedAnkleDeg": 18,
+                "requestedSubtalarDeg": -34.98853323888175
+              },
+              "newHits": [],
+              "faults": [],
+              "before": [
+                "TALUS–TIBIA"
+              ],
+              "after": []
+            }
+          ]
+        }
+      }
+    ],
+    "holdout": {
+      "hz": 96,
+      "cycleSamples": 385,
+      "activeSamples": 22,
+      "clearsOnset": true,
+      "passed": true,
+      "results": [
+        {
+          "t": 0.28125,
+          "closure": {
+            "weight": 0.0013752133183350388,
+            "hipAnchorErrorMm": 9.020425357817393e-11,
+            "kneeAnchorErrorMm": {
+              "r": 1.6653345369377348e-13,
+              "l": 6.973502068242161e-14
+            },
+            "patellarTendonErrorMm": {
+              "r": 0,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.00003789492122187038,
+            "pelvisDeltaMm": [
+              -0.0000978875263086404,
+              -0.000026005441175480648,
+              -0.000013826610398282035
+            ],
+            "kneeChanges": {
+              "r": 0.0000060466990277376065,
+              "l": -0.00017158503896528253
+            },
+            "requestedAnkleDeg": 17.932600966225305,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 0.2916666666666667,
+          "closure": {
+            "weight": 0.09568750210327583,
+            "hipAnchorErrorMm": 4.593632089942336e-10,
+            "kneeAnchorErrorMm": {
+              "r": 1.688305753616065e-13,
+              "l": 1.1123893155135927e-13
+            },
+            "patellarTendonErrorMm": {
+              "r": 1.3877787807814457e-14,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.0026143802926382746,
+            "pelvisDeltaMm": [
+              -0.004025333616373625,
+              -0.0016056718047108287,
+              -0.0000310949782589276
+            ],
+            "kneeChanges": {
+              "r": 0.00004008131157139799,
+              "l": -0.012326628587425392
+            },
+            "requestedAnkleDeg": 17.937943234904253,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 0.3020833333333333,
+          "closure": {
+            "weight": 0.3737350547148107,
+            "hipAnchorErrorMm": 1.6312941299933722e-10,
+            "kneeAnchorErrorMm": {
+              "r": 7.97218214573518e-14,
+              "l": 0
+            },
+            "patellarTendonErrorMm": {
+              "r": 0,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.024237230663818228,
+            "pelvisDeltaMm": [
+              0.004328017616215402,
+              -0.0047107627340128855,
+              0.014686432171270858
+            ],
+            "kneeChanges": {
+              "r": -0.005742388493684636,
+              "l": -0.04765464481539228
+            },
+            "requestedAnkleDeg": 17.946626942936398,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 0.3125,
+          "closure": {
+            "weight": 0.7185252489990335,
+            "hipAnchorErrorMm": 1.8044459848467814e-13,
+            "kneeAnchorErrorMm": {
+              "r": 6.546139416680337e-14,
+              "l": 1.5515838457795457e-14
+            },
+            "patellarTendonErrorMm": {
+              "r": 0,
+              "l": 2.7755575615628914e-14
+            },
+            "pelvisTurnDeg": 0.1291006505454982,
+            "pelvisDeltaMm": [
+              0.07161802268055087,
+              -0.0038015331197301105,
+              0.09640024938990799
+            ],
+            "kneeChanges": {
+              "r": -0.03794300020179443,
+              "l": -0.0814706296410342
+            },
+            "requestedAnkleDeg": 17.959397124799043,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 0.3229166666666667,
+          "closure": {
+            "weight": 0.9499020795155777,
+            "hipAnchorErrorMm": 3.7471633272114243e-13,
+            "kneeAnchorErrorMm": {
+              "r": 6.206335383118183e-14,
+              "l": 6.938893903907228e-15
+            },
+            "patellarTendonErrorMm": {
+              "r": 2.7755575615628914e-14,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.13209950479528432,
+            "pelvisDeltaMm": [
+              0.17940508377972675,
+              0.0009878103106146507,
+              0.13468076367537107
+            ],
+            "kneeChanges": {
+              "r": -0.053562487007723175,
+              "l": -0.1279883175784378
+            },
+            "requestedAnkleDeg": 17.97696331422455,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 0.3333333333333333,
+          "closure": {
+            "weight": 1,
+            "hipAnchorErrorMm": 1.4409695421113136e-14,
+            "kneeAnchorErrorMm": {
+              "r": 1.1102230246251565e-13,
+              "l": 1.6667795129466247e-13
+            },
+            "patellarTendonErrorMm": {
+              "r": 1.3877787807814457e-14,
+              "l": 0
+            },
+            "pelvisTurnDeg": 0.03061455702496471,
+            "pelvisDeltaMm": [
+              0.2961003634179438,
+              0.008367260360190448,
+              0.11425820845412105
+            ],
+            "kneeChanges": {
+              "r": -0.046452444804783694,
+              "l": -0.1752089803372301
+            },
+            "requestedAnkleDeg": 18,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [
+            "TALUS–TIBIA"
+          ],
+          "after": []
+        },
+        {
+          "t": 0.34375,
+          "closure": {
+            "weight": 0.9499020795155774,
+            "hipAnchorErrorMm": 2.8025315438821012e-14,
+            "kneeAnchorErrorMm": {
+              "r": 5.594315114139762e-14,
+              "l": 1.1443916996305594e-13
+            },
+            "patellarTendonErrorMm": {
+              "r": 0,
+              "l": 0
+            },
+            "pelvisTurnDeg": 0.03165606087125852,
+            "pelvisDeltaMm": [
+              0.4201325342447527,
+              0.01864421859353038,
+              0.15542237381628576
+            ],
+            "kneeChanges": {
+              "r": -0.06334117380179671,
+              "l": -0.18648434592275154
+            },
+            "requestedAnkleDeg": 18.029147074298656,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [
+            "TALUS–TIBIA"
+          ],
+          "after": []
+        },
+        {
+          "t": 0.3541666666666667,
+          "closure": {
+            "weight": 0.7185252489990315,
+            "hipAnchorErrorMm": 2.8025315438821012e-14,
+            "kneeAnchorErrorMm": {
+              "r": 6.206335383118183e-14,
+              "l": 1.1123893155135927e-13
+            },
+            "patellarTendonErrorMm": {
+              "r": 4.163336342344337e-14,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.026973335510738067,
+            "pelvisDeltaMm": [
+              0.4471347700313877,
+              0.02449460221421937,
+              0.16128333037199183
+            ],
+            "kneeChanges": {
+              "r": -0.0658573104420912,
+              "l": -0.1597030571735788
+            },
+            "requestedAnkleDeg": 18.065010274483768,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 0.3645833333333333,
+          "closure": {
+            "weight": 0.3737350547148107,
+            "hipAnchorErrorMm": 5.13966757097838e-11,
+            "kneeAnchorErrorMm": {
+              "r": 6.359601310784502e-14,
+              "l": 1.1188630228279524e-13
+            },
+            "patellarTendonErrorMm": {
+              "r": 1.3877787807814457e-14,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.01617051293785722,
+            "pelvisDeltaMm": [
+              0.3135437938935823,
+              0.019576033848146823,
+              0.11120693910267321
+            ],
+            "kneeChanges": {
+              "r": -0.045494523017696076,
+              "l": -0.09474087497354378
+            },
+            "requestedAnkleDeg": 18.108161619045397,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 0.375,
+          "closure": {
+            "weight": 0.09568750210327483,
+            "hipAnchorErrorMm": 1.9167921146844714e-11,
+            "kneeAnchorErrorMm": {
+              "r": 5.551115123125783e-14,
+              "l": 5.594315114139762e-14
+            },
+            "patellarTendonErrorMm": {
+              "r": 2.7755575615628914e-14,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.0048439028019436345,
+            "pelvisDeltaMm": [
+              0.10474636145712916,
+              0.007162034844659937,
+              0.036696940475575146
+            ],
+            "kneeChanges": {
+              "r": -0.015041002089068334,
+              "l": -0.027788803827663577
+            },
+            "requestedAnkleDeg": 18.159139838080435,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 0.3854166666666667,
+          "closure": {
+            "weight": 0.0013752133183349631,
+            "hipAnchorErrorMm": 1.1428553270955409e-10,
+            "kneeAnchorErrorMm": {
+              "r": 1.1188630228279524e-13,
+              "l": 1.2432050435751765e-13
+            },
+            "patellarTendonErrorMm": {
+              "r": 2.7755575615628914e-14,
+              "l": 6.938893903907228e-14
+            },
+            "pelvisTurnDeg": 0.00008290073684708906,
+            "pelvisDeltaMm": [
+              0.0019141346828729228,
+              0.00013970167968280212,
+              0.000665603800048542
+            ],
+            "kneeChanges": {
+              "r": -0.0002732809035262962,
+              "l": -0.00045793841708241523
+            },
+            "requestedAnkleDeg": 18.218450798510126,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 3.6145833333333335,
+          "closure": {
+            "weight": 0.0013752133183351982,
+            "hipAnchorErrorMm": 1.1428550483806516e-10,
+            "kneeAnchorErrorMm": {
+              "r": 1.1443916996305594e-13,
+              "l": 1.1464934308770757e-13
+            },
+            "patellarTendonErrorMm": {
+              "r": 2.7755575615628914e-14,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.00008290073685059433,
+            "pelvisDeltaMm": [
+              0.001914134682871188,
+              0.00013970167967586322,
+              0.0006656038000624198
+            ],
+            "kneeChanges": {
+              "r": -0.00027328090352463086,
+              "l": -0.0004579384170841916
+            },
+            "requestedAnkleDeg": 18.218450798510126,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 3.625,
+          "closure": {
+            "weight": 0.09568750210327483,
+            "hipAnchorErrorMm": 1.9167921146844714e-11,
+            "kneeAnchorErrorMm": {
+              "r": 5.551115123125783e-14,
+              "l": 5.594315114139762e-14
+            },
+            "patellarTendonErrorMm": {
+              "r": 2.7755575615628914e-14,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.0048439028019436345,
+            "pelvisDeltaMm": [
+              0.10474636145712916,
+              0.007162034844659937,
+              0.036696940475575146
+            ],
+            "kneeChanges": {
+              "r": -0.015041002089068334,
+              "l": -0.027788803827663577
+            },
+            "requestedAnkleDeg": 18.159139838080435,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 3.6354166666666665,
+          "closure": {
+            "weight": 0.37373505471480534,
+            "hipAnchorErrorMm": 5.136895543893888e-11,
+            "kneeAnchorErrorMm": {
+              "r": 1.6711069443220838e-13,
+              "l": 6.245004513516506e-14
+            },
+            "patellarTendonErrorMm": {
+              "r": 0,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.016170512937474357,
+            "pelvisDeltaMm": [
+              0.3135437938934036,
+              0.01957603384811213,
+              0.1112069391021181
+            ],
+            "kneeChanges": {
+              "r": -0.04549452301747531,
+              "l": -0.09474087497372363
+            },
+            "requestedAnkleDeg": 18.108161619045397,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 3.6458333333333335,
+          "closure": {
+            "weight": 0.7185252489990365,
+            "hipAnchorErrorMm": 2.8025315438821012e-14,
+            "kneeAnchorErrorMm": {
+              "r": 6.206335383118183e-14,
+              "l": 1.1123893155135927e-13
+            },
+            "patellarTendonErrorMm": {
+              "r": 4.163336342344337e-14,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.026973335510738067,
+            "pelvisDeltaMm": [
+              0.4471347700313877,
+              0.02449460221421937,
+              0.16128333037199183
+            ],
+            "kneeChanges": {
+              "r": -0.0658573104420912,
+              "l": -0.1597030571735788
+            },
+            "requestedAnkleDeg": 18.065010274483768,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 3.65625,
+          "closure": {
+            "weight": 0.9499020795155774,
+            "hipAnchorErrorMm": 2.8025315438821012e-14,
+            "kneeAnchorErrorMm": {
+              "r": 5.594315114139762e-14,
+              "l": 1.1443916996305594e-13
+            },
+            "patellarTendonErrorMm": {
+              "r": 0,
+              "l": 0
+            },
+            "pelvisTurnDeg": 0.03165606087125852,
+            "pelvisDeltaMm": [
+              0.4201325342447527,
+              0.01864421859353038,
+              0.15542237381628576
+            ],
+            "kneeChanges": {
+              "r": -0.06334117380179671,
+              "l": -0.18648434592275154
+            },
+            "requestedAnkleDeg": 18.029147074298656,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [
+            "TALUS–TIBIA"
+          ],
+          "after": []
+        },
+        {
+          "t": 3.6666666666666665,
+          "closure": {
+            "weight": 0.9999999999999999,
+            "hipAnchorErrorMm": 1.4409695421113136e-14,
+            "kneeAnchorErrorMm": {
+              "r": 1.1102230246251565e-13,
+              "l": 1.6667795129466247e-13
+            },
+            "patellarTendonErrorMm": {
+              "r": 1.3877787807814457e-14,
+              "l": 0
+            },
+            "pelvisTurnDeg": 0.03061455702496471,
+            "pelvisDeltaMm": [
+              0.2961003634179438,
+              0.008367260360190448,
+              0.11425820845412105
+            ],
+            "kneeChanges": {
+              "r": -0.046452444804783694,
+              "l": -0.1752089803372301
+            },
+            "requestedAnkleDeg": 18,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [
+            "TALUS–TIBIA"
+          ],
+          "after": []
+        },
+        {
+          "t": 3.6770833333333335,
+          "closure": {
+            "weight": 0.9499020795155755,
+            "hipAnchorErrorMm": 3.6090587353399954e-13,
+            "kneeAnchorErrorMm": {
+              "r": 6.206335383118183e-14,
+              "l": 5.551115123125783e-14
+            },
+            "patellarTendonErrorMm": {
+              "r": 2.7755575615628914e-14,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.1320995047952658,
+            "pelvisDeltaMm": [
+              0.17940508377975797,
+              0.0009878103106354674,
+              0.13468076367538495
+            ],
+            "kneeChanges": {
+              "r": -0.05356248700772415,
+              "l": -0.1279883175784378
+            },
+            "requestedAnkleDeg": 17.97696331422455,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 3.6875,
+          "closure": {
+            "weight": 0.7185252489990335,
+            "hipAnchorErrorMm": 1.8044459848467814e-13,
+            "kneeAnchorErrorMm": {
+              "r": 6.546139416680337e-14,
+              "l": 1.5515838457795457e-14
+            },
+            "patellarTendonErrorMm": {
+              "r": 0,
+              "l": 2.7755575615628914e-14
+            },
+            "pelvisTurnDeg": 0.1291006505454982,
+            "pelvisDeltaMm": [
+              0.07161802268055087,
+              -0.0038015331197301105,
+              0.09640024938990799
+            ],
+            "kneeChanges": {
+              "r": -0.03794300020179443,
+              "l": -0.0814706296410342
+            },
+            "requestedAnkleDeg": 17.959397124799043,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 3.6979166666666665,
+          "closure": {
+            "weight": 0.3737350547148164,
+            "hipAnchorErrorMm": 1.6312942845801114e-10,
+            "kneeAnchorErrorMm": {
+              "r": 7.97218214573518e-14,
+              "l": 0
+            },
+            "patellarTendonErrorMm": {
+              "r": 0,
+              "l": 0
+            },
+            "pelvisTurnDeg": 0.024237230663820903,
+            "pelvisDeltaMm": [
+              0.004328017616215402,
+              -0.004710762734026763,
+              0.014686432171270858
+            ],
+            "kneeChanges": {
+              "r": -0.005742388493684636,
+              "l": -0.04765464481539228
+            },
+            "requestedAnkleDeg": 17.946626942936398,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 3.7083333333333335,
+          "closure": {
+            "weight": 0.09568750210327281,
+            "hipAnchorErrorMm": 4.593632089942336e-10,
+            "kneeAnchorErrorMm": {
+              "r": 1.688305753616065e-13,
+              "l": 1.1123893155135927e-13
+            },
+            "patellarTendonErrorMm": {
+              "r": 1.3877787807814457e-14,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.0026143802926382746,
+            "pelvisDeltaMm": [
+              -0.004025333616373625,
+              -0.0016056718047108287,
+              -0.0000310949782589276
+            ],
+            "kneeChanges": {
+              "r": 0.00004008131157139799,
+              "l": -0.012326628587425392
+            },
+            "requestedAnkleDeg": 17.937943234904253,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        },
+        {
+          "t": 3.71875,
+          "closure": {
+            "weight": 0.0013752133183350388,
+            "hipAnchorErrorMm": 9.020425357817393e-11,
+            "kneeAnchorErrorMm": {
+              "r": 1.6653345369377348e-13,
+              "l": 6.973502068242161e-14
+            },
+            "patellarTendonErrorMm": {
+              "r": 0,
+              "l": 1.3877787807814457e-14
+            },
+            "pelvisTurnDeg": 0.00003789492122187038,
+            "pelvisDeltaMm": [
+              -0.0000978875263086404,
+              -0.000026005441175480648,
+              -0.000013826610398282035
+            ],
+            "kneeChanges": {
+              "r": 0.0000060466990277376065,
+              "l": -0.00017158503896528253
+            },
+            "requestedAnkleDeg": 17.932600966225305,
+            "requestedSubtalarDeg": -34.98853323888175
+          },
+          "newHits": [],
+          "faults": [],
+          "before": [],
+          "after": []
+        }
+      ]
+    },
+    "accepted": {
+      "ankleDeltaDeg": -0.07136988819531354,
+      "subtalarDeltaDeg": 0.011466761118249735,
+      "widthS": 0.055,
+      "strength": 1
+    }
+  },
   "bottom": {
     "t": 2,
     "legSilhouette": {
@@ -9460,7 +12025,7 @@
   "maxDepthMm": 498.3418840083846,
   "maxKneeDeg": 120,
   "maxFootErrorMm": 0,
-  "maxAnkleAnchorErrorMm": 7.536290470780673e-13,
+  "maxAnkleAnchorErrorMm": 0.0096699952892519,
   "intersectionFrames": 0,
   "crossLegIntersectionFrames": 0,
   "hipOutsideEnvelopeFrames": 0,
@@ -12697,22 +15262,22 @@
       "t": 0.2916666666666667,
       "phase": "descent",
       "progress": 0.0002055033213940967,
-      "depthMm": -0.00019080023649920008,
+      "depthMm": 0.0014148715682116286,
       "kneeDeg": {
-        "r": 0.024660398567291603,
-        "l": 0.024660398567291603
+        "r": 0.024700479878863,
+        "l": 0.01233376997986621
       },
-      "pelvisBackMm": 0.034935564636996444,
+      "pelvisBackMm": 0.03896089825337007,
       "legSilhouette": {
         "r": {
-          "thighRiseDeg": -85.73272685228773,
-          "shinForwardDeg": -4.101191077296864,
+          "thighRiseDeg": -85.73268874459808,
+          "shinForwardDeg": -4.101191077296865,
           "kneeOutMm": -92.48144402753039
         },
         "l": {
-          "thighRiseDeg": -85.83824287931782,
-          "shinForwardDeg": -4.858033144251402,
-          "kneeOutMm": -86.33031944622788
+          "thighRiseDeg": -85.8433465636826,
+          "shinForwardDeg": -4.864332200261633,
+          "kneeOutMm": -86.35085411524668
         }
       },
       "ankleFit": {
@@ -12766,85 +15331,85 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.009313123099567,
-            "swingDeg": 0.003903755523644593
+            "twistDeg": 18.002483917092032,
+            "swingDeg": 0.003530214968065747
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.009313123099570116,
-            "swingDeg": 0.003903755523643537
+            "twistDeg": 0.0024839170920359704,
+            "swingDeg": 0.0035302149680652858
           },
           "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.3060798836109555,
-              "p90Mm": 1.8096859204693834,
+              "medianMm": 1.3060154900388816,
+              "p90Mm": 1.8108947177958432,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.6587329937124087,
-              "p90Mm": 3.112813725164822,
+              "medianMm": 1.659171924781446,
+              "p90Mm": 3.115933143886685,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7665156210883709,
-              "p90Mm": 1.1341680928371143,
+              "medianMm": 0.7666704781107603,
+              "p90Mm": 1.1341740908898545,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1290464649021574,
-              "p90Mm": 3.0031124209540163,
+              "medianMm": 2.128810182251234,
+              "p90Mm": 3.003181975205624,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.0027852130466676783,
+          "gapErrorMm": 0.0027992339714358883,
           "tibiofibular": {
             "proximal": {
-              "medianChangeMm": 0.00016434423718680868,
-              "p95IncreaseMm": -0.00008632521535778537
+              "medianChangeMm": 0.00002523745089733076,
+              "p95IncreaseMm": -0.0002503366644162064
             },
             "distal": {
-              "medianChangeMm": -0.0009528492291535073,
-              "p95IncreaseMm": -0.0011164338877471813
+              "medianChangeMm": -0.0009270581347933238,
+              "p95IncreaseMm": -0.0010768080372307587
             }
           }
         }
       },
       "kneeFit": {
         "r": {
-          "gotGapMm": 3.1672967664733402,
+          "gotGapMm": 3.167300977031709,
           "standingMedianMm": 3.1647038065054955,
-          "p90GapMm": 4.0954730747711885,
-          "excessGapMm": 0.002592959967844699,
+          "p90GapMm": 4.095472426907895,
+          "excessGapMm": 0.0025971705262133327,
           "intersections": 0
         },
         "l": {
-          "gotGapMm": 3.4709604718082607,
+          "gotGapMm": 3.470094745553606,
           "standingMedianMm": 3.469227644983802,
-          "p90GapMm": 4.140556371005882,
-          "excessGapMm": 0.0017328268244587441,
+          "p90GapMm": 4.140094369344422,
+          "excessGapMm": 0.0008671005698039913,
           "intersections": 0
         }
       },
       "trunkLeanDeg": 10.008425636177158,
       "footErrorMm": 0,
-      "ankleAnchorErrorMm": 2.2929868617541514e-13,
+      "ankleAnchorErrorMm": 0.003287222311363837,
       "intersectionPairs": [],
       "hipsOutsideEnvelope": [],
       "anklesOutsideEnvelope": [],
-      "fixedMarginMm": -0.2432588037552463,
-      "movingMarginMm": -0.2432588037552463,
+      "fixedMarginMm": -0.2506206331971113,
+      "movingMarginMm": -0.2506206331971113,
       "checks": {
         "legs": {
           "r": {
             "angles": {
-              "hipFlex": 5.377616503083919,
-              "hipX": -5.101892347384613,
-              "hipY": -15.577997218517686,
-              "knee": 0.024660398567291603,
+              "hipFlex": 5.377425297297512,
+              "hipX": -5.101124916281203,
+              "hipY": -15.580491712312547,
+              "knee": 0.024700479878863,
               "ankle": 20.01015890069851,
               "subtalar": -23
             },
@@ -12867,16 +15432,16 @@
           },
           "l": {
             "angles": {
-              "hipFlex": 4.333458845663599,
-              "hipX": 4.6993668978753735,
-              "hipY": 4.865908943839557,
-              "knee": 0.024660398567291603,
-              "ankle": 18.009313123099567,
-              "subtalar": -35
+              "hipFlex": 4.328708888039536,
+              "hipX": 4.697460360986865,
+              "hipY": 4.8668596724714455,
+              "knee": 0.01233376997986621,
+              "ankle": 18.00248391709204,
+              "subtalar": -34.998902774272715
             },
             "hipAllowed": true,
             "hipReason": null,
-            "hipRadiusMm": 26.232181711677708,
+            "hipRadiusMm": 26.232218831229734,
             "hits": [],
             "maxLandmarkErrorMm": 0,
             "landmarkHeightMm": [
@@ -12926,83 +15491,107 @@
             0.009641047702038255
           ],
           "hip": [
-            0.012195370163169938,
-            -0.02260148880386629,
-            0.0030246825173471234
+            0.012191344829553565,
+            -0.022603094475671003,
+            0.003024651422368864
           ],
           "head": [
-            0.11776068894419318,
-            0.7478418886428643,
-            0.00735373046338597
+            0.11775676695544576,
+            0.747840369921532,
+            0.007335667080128688
           ],
-          "hipMarginMm": -41.96636968536846,
-          "torsoTiltDeg": 7.808498927385258,
+          "hipMarginMm": -41.97039504187579,
+          "torsoTiltDeg": 7.808451774339124,
           "nominal": {
             "id": "nominal",
             "point": [
-              0.058312044601991214,
-              0.0981913868725965,
-              0.006292788635527251
+              0.058305064360961216,
+              0.09818944288804997,
+              0.0062886272214431275
             ],
-            "marginMm": 4.152823826214014,
-            "apFromSupportCenterMm": -66.10639950462064,
-            "mlFromSupportCenterMm": -3.3482590665110044
+            "marginMm": 4.145840362004435,
+            "apFromSupportCenterMm": -66.11337974565062,
+            "mlFromSupportCenterMm": -3.352420480595128
           },
-          "worstMarginMm": -0.2432588037552463,
+          "worstMarginMm": -0.2506206331971113,
           "proxies": [
             {
               "id": "lightUpper",
               "point": [
-                0.05391596697417038,
-                0.03913532125290656,
-                0.006284631035493535
+                0.053908607422770045,
+                0.03913332661028433,
+                0.006281688939268033
               ],
-              "marginMm": -0.2432588037552463,
-              "apFromSupportCenterMm": -70.50247713244147,
-              "mlFromSupportCenterMm": -3.3564166665447206
+              "marginMm": -0.2506206331971113,
+              "apFromSupportCenterMm": -70.50983668384181,
+              "mlFromSupportCenterMm": -3.359358762770223
             },
             {
               "id": "nominal",
               "point": [
-                0.058312044601991214,
-                0.0981913868725965,
-                0.006292788635527251
+                0.058305064360961216,
+                0.09818944288804997,
+                0.0062886272214431275
               ],
-              "marginMm": 4.152823826214014,
-              "apFromSupportCenterMm": -66.10639950462064,
-              "mlFromSupportCenterMm": -3.3482590665110044
+              "marginMm": 4.145840362004435,
+              "apFromSupportCenterMm": -66.11337974565062,
+              "mlFromSupportCenterMm": -3.352420480595128
             },
             {
               "id": "heavyUpper",
               "point": [
-                0.06323594882371716,
-                0.16109966937952003,
-                0.0063225914752911725
+                0.06322934840978185,
+                0.16109777648780169,
+                0.006317120581907031
               ],
-              "marginMm": 9.076749667555589,
-              "apFromSupportCenterMm": -61.182495282894685,
-              "mlFromSupportCenterMm": -3.3184562267470827
+              "marginMm": 9.070145015423469,
+              "apFromSupportCenterMm": -61.189095696829995,
+              "mlFromSupportCenterMm": -3.3239271201312244
             }
           ],
           "legs": [
             {
               "s": "r",
-              "femurTiltDeg": 10.099863555835501,
+              "femurTiltDeg": 10.099891386386341,
               "shinTiltDeg": 13.357050502420865,
-              "shinForwardDeg": -11.259888548803342,
-              "kneeLateralMm": -54.10145093188715,
-              "kneeForwardMm": -83.24764877789256
+              "shinForwardDeg": -11.259888548803346,
+              "kneeLateralMm": -54.10145093188716,
+              "kneeForwardMm": -83.24764877789255
             },
             {
               "s": "l",
-              "femurTiltDeg": 8.38952622300324,
-              "shinTiltDeg": 12.880051364506793,
-              "shinForwardDeg": -11.333269649147054,
-              "kneeLateralMm": 45.84827868597248,
-              "kneeForwardMm": -83.47615575936905
+              "femurTiltDeg": 8.384629501062722,
+              "shinTiltDeg": 12.884624421572868,
+              "shinForwardDeg": -11.339450044277129,
+              "kneeLateralMm": 45.83500896625924,
+              "kneeForwardMm": -83.52136381146562
             }
           ]
         }
+      },
+      "onsetClosure": {
+        "weight": 0.09568750210327583,
+        "hipAnchorErrorMm": 4.593632089942336e-10,
+        "kneeAnchorErrorMm": {
+          "r": 1.688305753616065e-13,
+          "l": 1.1123893155135927e-13
+        },
+        "patellarTendonErrorMm": {
+          "r": 1.3877787807814457e-14,
+          "l": 1.3877787807814457e-14
+        },
+        "pelvisTurnDeg": 0.0026143802926382746,
+        "pelvisDeltaMm": [
+          -0.004025333616373625,
+          -0.0016056718047108287,
+          -0.0000310949782589276
+        ],
+        "kneeChanges": {
+          "r": 0.00004008131157139799,
+          "l": -0.012326628587425392
+        },
+        "requestedAnkleDeg": 17.937943234904253,
+        "requestedSubtalarDeg": -34.98853323888175
       },
       "ankleFitBefore": {
         "r": {
@@ -13121,38 +15710,38 @@
       "upperSilhouette": {
         "arms": {
           "R": {
-            "anchorErrorMm": 1.1210126175528405e-13,
-            "lengthErrorMm": 5.551115123125783e-14,
+            "anchorErrorMm": 1.2412670766236365e-13,
+            "lengthErrorMm": 1.1102230246251565e-13,
             "forwardCosines": [
-              -0.3223986018598521,
-              -0.10952150897919014,
-              -0.24385401827615732
+              -0.32239860185985186,
+              -0.1095215089791901,
+              -0.2438540182761571
             ]
           },
           "L": {
-            "anchorErrorMm": 5.763878168445255e-14,
+            "anchorErrorMm": 2.7755575615628914e-14,
             "lengthErrorMm": 5.551115123125783e-14,
             "forwardCosines": [
-              -0.32035699436708304,
-              -0.13548587467264644,
+              -0.320356994367083,
+              -0.1354858746726464,
               -0.26048380011464334
             ]
           }
         },
-        "cervicalAnchorErrorMm": 1.1188630228279524e-13,
-        "maxCervicalAddedRotationDeg": 0.0013100827634707855,
+        "cervicalAnchorErrorMm": 2.224846260672635e-13,
+        "maxCervicalAddedRotationDeg": 0.001349518820272356,
         "headOrientationErrorDeg": 0,
-        "torsoForwardDeg": 5.2714032019014585,
+        "torsoForwardDeg": 5.271433923398863,
         "girdle": {
           "L": {
             "clavicleRotationDeg": 0.0010275166069704834,
             "scapulaRelativeClavicleDeg": 0.0030825498209114503,
-            "scapulaRelativeThoraxDeg": 0.002637045175705771
+            "scapulaRelativeThoraxDeg": 0.002637044622867676
           },
           "R": {
             "clavicleRotationDeg": 0.0010275166069704834,
             "scapulaRelativeClavicleDeg": 0.0030825498209114503,
-            "scapulaRelativeThoraxDeg": 0.002637045175705771
+            "scapulaRelativeThoraxDeg": 0.002637044622867676
           }
         }
       },
@@ -13169,22 +15758,22 @@
       "t": 0.3333333333333333,
       "phase": "descent",
       "progress": 0.0015749631661840157,
-      "depthMm": -0.00039235731708053834,
+      "depthMm": -0.008759617677270987,
       "kneeDeg": {
-        "r": 0.18899557994208188,
-        "l": 0.18899557994208188
+        "r": 0.1425431351372982,
+        "l": 0.01378659960485179
       },
-      "pelvisBackMm": 0.26774373825128267,
+      "pelvisBackMm": -0.028356625166661167,
       "legSilhouette": {
         "r": {
-          "thighRiseDeg": -85.6392019788981,
-          "shinForwardDeg": -4.037480719164029,
+          "thighRiseDeg": -85.68337431654629,
+          "shinForwardDeg": -4.037480719164031,
           "kneeOutMm": -92.26203568550764
         },
         "l": {
-          "thighRiseDeg": -85.74810370255362,
-          "shinForwardDeg": -4.797751996042821,
-          "kneeOutMm": -86.09489300871378
+          "thighRiseDeg": -85.84479399606339,
+          "shinForwardDeg": -4.86078697676387,
+          "kneeOutMm": -86.42535805388133
         }
       },
       "ankleFit": {
@@ -13238,87 +15827,85 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.071369888195328,
-            "swingDeg": 0.029901564773593514
+            "twistDeg": 18.000000000000007,
+            "swingDeg": 8.013266132661394e-16
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.07136988819532691,
-            "swingDeg": 0.029901564773593514
+            "twistDeg": 9.631719274270193e-15,
+            "swingDeg": 8.013266132661394e-16
           },
-          "hits": [
-            "TALUS–TIBIA"
-          ],
+          "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.3011579706354595,
-              "p90Mm": 1.8038171630675088,
+              "medianMm": 1.3070633453037002,
+              "p90Mm": 1.8124143602719207,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.6497782667342005,
-              "p90Mm": 3.099161770742949,
+              "medianMm": 1.6605334544404287,
+              "p90Mm": 3.1147948445132227,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7635418350485651,
-              "p90Mm": 1.1291906368724995,
+              "medianMm": 0.7681295941884287,
+              "p90Mm": 1.1342361566738526,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.129522435878967,
-              "p90Mm": 3.005332752535218,
+              "medianMm": 2.1265701681124196,
+              "p90Mm": 3.0038355994818215,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.020111610016987136,
+          "gapErrorMm": 0.004088979264163961,
           "tibiofibular": {
             "proximal": {
-              "medianChangeMm": 0.0012646479444564651,
-              "p95IncreaseMm": -0.0006642451053502363
+              "medianChangeMm": -6.661338147750939e-16,
+              "p95IncreaseMm": -1.1546319456101628e-14
             },
             "distal": {
-              "medianChangeMm": -0.007332197284115605,
-              "p95IncreaseMm": -0.008590969963762518
+              "medianChangeMm": -1.1723955140041653e-13,
+              "p95IncreaseMm": -1.0613732115416497e-13
             }
           }
         }
       },
       "kneeFit": {
         "r": {
-          "gotGapMm": 3.1844549581345816,
+          "gotGapMm": 3.179626228593273,
           "standingMedianMm": 3.1647038065054955,
-          "p90GapMm": 4.092412691969825,
-          "excessGapMm": 0.019751151629086028,
+          "p90GapMm": 4.09334457943065,
+          "excessGapMm": 0.014922422087777498,
           "intersections": 0
         },
         "l": {
-          "gotGapMm": 3.48241876858875,
+          "gotGapMm": 3.4701968263075313,
           "standingMedianMm": 3.469227644983802,
-          "p90GapMm": 4.1469319217408875,
-          "excessGapMm": 0.013191123604948007,
+          "p90GapMm": 4.140148592254082,
+          "excessGapMm": 0.0009691813237293623,
           "intersections": 0
         }
       },
       "trunkLeanDeg": 10.064573489813545,
       "footErrorMm": 0,
-      "ankleAnchorErrorMm": 1.152775633689051e-13,
+      "ankleAnchorErrorMm": 0.002564000469286366,
       "intersectionPairs": [],
       "hipsOutsideEnvelope": [],
       "anklesOutsideEnvelope": [],
-      "fixedMarginMm": -0.15497036502526518,
-      "movingMarginMm": -0.15497036502526518,
+      "fixedMarginMm": 0.016543187786620867,
+      "movingMarginMm": 0.016543187786620867,
       "checks": {
         "legs": {
           "r": {
             "angles": {
-              "hipFlex": 5.485804552743518,
-              "hipX": -5.125292156239806,
-              "hipY": -15.552289832812535,
-              "knee": 0.18899557994208188,
+              "hipFlex": 5.440164499494468,
+              "hipX": -5.089901617519663,
+              "hipY": -15.587493674765867,
+              "knee": 0.1425431351372982,
               "ankle": 20.077849620391145,
               "subtalar": -23
             },
@@ -13341,16 +15928,16 @@
           },
           "l": {
             "angles": {
-              "hipFlex": 4.439045664460416,
-              "hipX": 4.736232362556288,
-              "hipY": 4.843976817632324,
-              "knee": 0.18899557994208188,
-              "ankle": 18.071369888195314,
-              "subtalar": -35
+              "hipFlex": 4.345247301103099,
+              "hipX": 4.728364348607486,
+              "hipY": 4.8506434261984595,
+              "knee": 0.01378659960485179,
+              "ankle": 17.999999999999996,
+              "subtalar": -34.98853323888174
             },
             "hipAllowed": true,
             "hipReason": null,
-            "hipRadiusMm": 25.964678335659013,
+            "hipRadiusMm": 26.23217787721471,
             "hits": [],
             "maxLandmarkErrorMm": 0,
             "landmarkHeightMm": [
@@ -13400,83 +15987,107 @@
             0.009641047702038255
           ],
           "hip": [
-            0.011962561989555653,
-            -0.022601287246785708,
-            0.003065270293087224
+            0.012258662352973597,
+            -0.022592919986425514,
+            0.0031795285015413445
           ],
           "head": [
-            0.11815032501695961,
-            0.7477357362568141,
-            0.007394318239126071
+            0.11844426899638147,
+            0.7477462422333744,
+            0.007167453467894198
           ],
-          "hipMarginMm": -42.19914633177638,
-          "torsoTiltDeg": 7.854961885765223,
+          "hipMarginMm": -41.902957502233015,
+          "torsoTiltDeg": 7.853808771366919,
           "nominal": {
             "id": "nominal",
             "point": [
-              0.05841788990119663,
-              0.09817068773283644,
-              0.0063222325044239944
+              0.058603047148712936,
+              0.09816857856571347,
+              0.006324889446375749
             ],
-            "marginMm": 4.258691913902288,
-            "apFromSupportCenterMm": -66.00055420541521,
-            "mlFromSupportCenterMm": -3.318815197614261
+            "marginMm": 4.443851165052373,
+            "apFromSupportCenterMm": -65.81539695789891,
+            "mlFromSupportCenterMm": -3.3161582556625064
           },
-          "worstMarginMm": -0.15497036502526518,
+          "worstMarginMm": 0.016543187786620867,
           "proxies": [
             {
               "id": "lightUpper",
               "point": [
-                0.05400423369876413,
-                0.03912224609306775,
-                0.006312681916034845
+                0.05417573060875235,
+                0.03911862152107508,
+                0.006334221786468592
               ],
-              "marginMm": -0.15497036502526518,
-              "apFromSupportCenterMm": -70.41421040784772,
-              "mlFromSupportCenterMm": -3.3283657860034106
+              "marginMm": 0.016543187786620867,
+              "apFromSupportCenterMm": -70.24271349785948,
+              "mlFromSupportCenterMm": -3.3068259155696635
             },
             {
               "id": "nominal",
               "point": [
-                0.05841788990119663,
-                0.09817068773283644,
-                0.0063222325044239944
+                0.058603047148712936,
+                0.09816857856571347,
+                0.006324889446375749
               ],
-              "marginMm": 4.258691913902288,
-              "apFromSupportCenterMm": -66.00055420541521,
-              "mlFromSupportCenterMm": -3.318815197614261
+              "marginMm": 4.443851165052373,
+              "apFromSupportCenterMm": -65.81539695789891,
+              "mlFromSupportCenterMm": -3.3161582556625064
             },
             {
               "id": "heavyUpper",
               "point": [
-                0.06336248491876617,
-                0.16107081449012314,
-                0.006353428332543327
+                0.06356129172189058,
+                0.16107023142145077,
+                0.006335496731114681
               ],
-              "marginMm": 9.203309624499333,
-              "apFromSupportCenterMm": -61.05595918784567,
-              "mlFromSupportCenterMm": -3.2876193694949287
+              "marginMm": 9.402102470145493,
+              "apFromSupportCenterMm": -60.85715238472127,
+              "mlFromSupportCenterMm": -3.305550970923574
             }
           ],
           "legs": [
             {
               "s": "r",
-              "femurTiltDeg": 10.160944812149774,
-              "shinTiltDeg": 13.309402630250897,
-              "shinForwardDeg": -11.192337423475319,
-              "kneeLateralMm": -54.225315888465516,
-              "kneeForwardMm": -82.75155738519679
+              "femurTiltDeg": 10.128512194287273,
+              "shinTiltDeg": 13.309402630250924,
+              "shinForwardDeg": -11.192337423475323,
+              "kneeLateralMm": -54.2253158884655,
+              "kneeForwardMm": -82.7515573851968
             },
             {
               "s": "l",
-              "femurTiltDeg": 8.466246054520932,
-              "shinTiltDeg": 12.827525787395324,
-              "shinForwardDeg": -11.266755547959578,
-              "kneeLateralMm": 45.93785950547043,
-              "kneeForwardMm": -82.99069965345437
+              "femurTiltDeg": 8.393320319275148,
+              "shinTiltDeg": 12.89291528173994,
+              "shinForwardDeg": -11.343581514094858,
+              "kneeLateralMm": 45.90836369727891,
+              "kneeForwardMm": -83.54983771623891
             }
           ]
         }
+      },
+      "onsetClosure": {
+        "weight": 1,
+        "hipAnchorErrorMm": 1.4409695421113136e-14,
+        "kneeAnchorErrorMm": {
+          "r": 1.1102230246251565e-13,
+          "l": 1.6667795129466247e-13
+        },
+        "patellarTendonErrorMm": {
+          "r": 1.3877787807814457e-14,
+          "l": 0
+        },
+        "pelvisTurnDeg": 0.03061455702496471,
+        "pelvisDeltaMm": [
+          0.2961003634179438,
+          0.008367260360190448,
+          0.11425820845412105
+        ],
+        "kneeChanges": {
+          "r": -0.046452444804783694,
+          "l": -0.1752089803372301
+        },
+        "requestedAnkleDeg": 18,
+        "requestedSubtalarDeg": -34.98853323888175
       },
       "ankleFitBefore": {
         "r": {
@@ -13597,28 +16208,28 @@
       "upperSilhouette": {
         "arms": {
           "R": {
-            "anchorErrorMm": 5.5619465775679635e-14,
-            "lengthErrorMm": 5.551115123125783e-14,
+            "anchorErrorMm": 7.88106850030428e-14,
+            "lengthErrorMm": 1.1102230246251565e-13,
             "forwardCosines": [
-              -0.3199351894995448,
-              -0.10723316577408963,
-              -0.2414393997818564
+              -0.31993518949954475,
+              -0.10723316577408962,
+              -0.24143939978185647
             ]
           },
           "L": {
-            "anchorErrorMm": 6.216025217875882e-14,
-            "lengthErrorMm": 0,
+            "anchorErrorMm": 5.5619465775679635e-14,
+            "lengthErrorMm": 5.551115123125783e-14,
             "forwardCosines": [
-              -0.3178945865176509,
-              -0.13316932443421145,
-              -0.258057174576741
+              -0.31789458651765107,
+              -0.13316932443421142,
+              -0.25805717457674077
             ]
           }
         },
         "cervicalAnchorErrorMm": 1.1443916996305594e-13,
-        "maxCervicalAddedRotationDeg": 0.010040389408692835,
+        "maxCervicalAddedRotationDeg": 0.010713088983435079,
         "headOrientationErrorDeg": 0,
-        "torsoForwardDeg": 5.313970619514488,
+        "torsoForwardDeg": 5.3139886714189455,
         "girdle": {
           "L": {
             "clavicleRotationDeg": 0.00787481583092008,
@@ -13645,22 +16256,22 @@
       "t": 0.375,
       "phase": "descent",
       "progress": 0.005087770061728393,
-      "depthMm": 0.007599108110212249,
+      "depthMm": 0.0004370732655523124,
       "kneeDeg": {
-        "r": 0.6105324074074072,
-        "l": 0.6105324074074072
+        "r": 0.5954914053183389,
+        "l": 0.5827436035797436
       },
-      "pelvisBackMm": 0.8649209104938269,
+      "pelvisBackMm": 0.7601745490366978,
       "legSilhouette": {
         "r": {
-          "thighRiseDeg": -85.3991914959742,
-          "shinForwardDeg": -3.8741571082902153,
+          "thighRiseDeg": -85.41350293773426,
+          "shinForwardDeg": -3.8741571082902144,
           "kneeOutMm": -91.69947232242717
         },
         "l": {
-          "thighRiseDeg": -85.5167614215855,
-          "shinForwardDeg": -4.6432192952356495,
-          "kneeOutMm": -85.49139293367641
+          "thighRiseDeg": -85.53632106019572,
+          "shinForwardDeg": -4.649122876287065,
+          "kneeOutMm": -85.54810252601317
         }
       },
       "ankleFit": {
@@ -13714,85 +16325,85 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.230509726275745,
-            "swingDeg": 0.09645729379989226
+            "twistDeg": 18.223680518083906,
+            "swingDeg": 0.0872275385574957
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.2305097262757481,
-            "swingDeg": 0.09645729379989063
+            "twistDeg": 0.22368051808390987,
+            "swingDeg": 0.08722753855749563
           },
           "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.2607097828405869,
-              "p90Mm": 1.738985420822084,
+              "medianMm": 1.2607462410372325,
+              "p90Mm": 1.7421168185170435,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.7015381045409732,
-              "p90Mm": 3.11668466959006,
+              "medianMm": 1.6994464598899075,
+              "p90Mm": 3.114812245716387,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.686869583860893,
-              "p90Mm": 1.0843861181123113,
+              "medianMm": 0.6970647276342884,
+              "p90Mm": 1.0828039219906336,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1433549087032975,
-              "p90Mm": 3.064510940953221,
+              "medianMm": 2.1416533654369108,
+              "p90Mm": 3.058704322507892,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.18131398421822498,
+          "gapErrorMm": 0.16728919433073153,
           "tibiofibular": {
             "proximal": {
-              "medianChangeMm": 0.004127764325602801,
-              "p95IncreaseMm": -0.002167753650350157
+              "medianChangeMm": 0.003870514349178178,
+              "p95IncreaseMm": -0.0023581437270259187
             },
             "distal": {
-              "medianChangeMm": -0.023931275677865127,
-              "p95IncreaseMm": -0.028039606854419752
+              "medianChangeMm": -0.023792451680029192,
+              "p95IncreaseMm": -0.027920907147233276
             }
           }
         }
       },
       "kneeFit": {
         "r": {
-          "gotGapMm": 3.227503662756311,
+          "gotGapMm": 3.225991506743112,
           "standingMedianMm": 3.1647038065054955,
-          "p90GapMm": 4.0846039840264385,
-          "excessGapMm": 0.06279985625081563,
+          "p90GapMm": 4.084787195573303,
+          "excessGapMm": 0.06128770023761643,
           "intersections": 0
         },
         "l": {
-          "gotGapMm": 3.5111011481951078,
+          "gotGapMm": 3.5092417795690385,
           "standingMedianMm": 3.469227644983802,
-          "p90GapMm": 4.197663338605208,
-          "excessGapMm": 0.041873503211305785,
+          "p90GapMm": 4.192779696882508,
+          "excessGapMm": 0.040014134585236505,
           "intersections": 0
         }
       },
       "trunkLeanDeg": 10.208598572530864,
       "footErrorMm": 0,
-      "ankleAnchorErrorMm": 1.1857187100668867e-13,
+      "ankleAnchorErrorMm": 0.0096699952892519,
       "intersectionPairs": [],
       "hipsOutsideEnvelope": [],
       "anklesOutsideEnvelope": [],
-      "fixedMarginMm": 0.07136308227910362,
-      "movingMarginMm": 0.07136308227910362,
+      "fixedMarginMm": 0.1434834696431075,
+      "movingMarginMm": 0.1434834696431075,
       "checks": {
         "legs": {
           "r": {
             "angles": {
-              "hipFlex": 5.763415509099339,
-              "hipX": -5.185265871834442,
-              "hipY": -15.486198502004392,
-              "knee": 0.6105324074074072,
+              "hipFlex": 5.74917298930167,
+              "hipX": -5.175825561082958,
+              "hipY": -15.491667854804035,
+              "knee": 0.5954914053183389,
               "ankle": 20.251423239515663,
               "subtalar": -23
             },
@@ -13815,16 +16426,16 @@
           },
           "l": {
             "angles": {
-              "hipFlex": 4.710000545107878,
-              "hipX": 4.830783610065577,
-              "hipY": 4.787462936845275,
-              "knee": 0.6105324074074072,
-              "ankle": 18.23050972627575,
-              "subtalar": -35
+              "hipFlex": 4.690530390255504,
+              "hipX": 4.832762053694224,
+              "hipY": 4.787118066890155,
+              "knee": 0.5827436035797436,
+              "ankle": 18.223680518083913,
+              "subtalar": -34.99890277427275
             },
             "hipAllowed": true,
             "hipReason": null,
-            "hipRadiusMm": 25.972558429699262,
+            "hipRadiusMm": 25.971956588286783,
             "hits": [],
             "maxLandmarkErrorMm": 0,
             "landmarkHeightMm": [
@@ -13874,83 +16485,107 @@
             0.009641047702038255
           ],
           "hip": [
-            0.011365384817313109,
-            -0.022609278712213,
-            0.003169569679160068
+            0.011470131178770238,
+            -0.02260211667736834,
+            0.0032062666196356433
           ],
           "head": [
-            0.11914930136702497,
-            0.7474523806536925,
-            0.007498617625198915
+            0.11925315451016202,
+            0.747460033615,
+            0.007469729639810849
           ],
-          "hipMarginMm": -42.79624248811957,
-          "torsoTiltDeg": 7.9741482556392365,
+          "hipMarginMm": -42.69146771640505,
+          "torsoTiltDeg": 7.973887494926457,
           "nominal": {
             "id": "nominal",
             "point": [
-              0.05868923235525697,
-              0.09810978528141324,
-              0.0063979145934752474
+              0.05876489179012409,
+              0.09811423013420043,
+              0.00640884494316637
             ],
-            "marginMm": 4.5300929433614225,
-            "apFromSupportCenterMm": -65.72921175135488,
-            "mlFromSupportCenterMm": -3.243133108563008
+            "marginMm": 4.6057608269987345,
+            "apFromSupportCenterMm": -65.65355231648776,
+            "mlFromSupportCenterMm": -3.2322027588718854
           },
-          "worstMarginMm": 0.07136308227910362,
+          "worstMarginMm": 0.1434834696431075,
           "proxies": [
             {
               "id": "lightUpper",
               "point": [
-                0.05423051132959017,
-                0.03908123356664811,
-                0.006384786842958407
+                0.05430262087089686,
+                0.03908529152000609,
+                0.006398808917915847
               ],
-              "marginMm": 0.07136308227910362,
-              "apFromSupportCenterMm": -70.18793277702167,
-              "mlFromSupportCenterMm": -3.2562608590798483
+              "marginMm": 0.1434834696431075,
+              "apFromSupportCenterMm": -70.115823235715,
+              "mlFromSupportCenterMm": -3.2422387841224083
             },
             {
               "id": "nominal",
               "point": [
-                0.05868923235525697,
-                0.09810978528141324,
-                0.0063979145934752474
+                0.05876489179012409,
+                0.09811423013420043,
+                0.00640884494316637
               ],
-              "marginMm": 4.5300929433614225,
-              "apFromSupportCenterMm": -65.72921175135488,
-              "mlFromSupportCenterMm": -3.243133108563008
+              "marginMm": 4.6057608269987345,
+              "apFromSupportCenterMm": -65.65355231648776,
+              "mlFromSupportCenterMm": -3.2322027588718854
             },
             {
               "id": "heavyUpper",
               "point": [
-                0.06368687296367231,
-                0.16098864529300788,
-                0.006432687583722279
+                0.06376607782600827,
+                0.16099347949985662,
+                0.006440198283517765
               ],
-              "marginMm": 9.527759001327746,
-              "apFromSupportCenterMm": -60.731571142939536,
-              "mlFromSupportCenterMm": -3.2083601183159765
+              "marginMm": 9.606969660992323,
+              "apFromSupportCenterMm": -60.65236628060358,
+              "mlFromSupportCenterMm": -3.2008494185204905
             }
           ],
           "legs": [
             {
               "s": "r",
-              "femurTiltDeg": 10.320053486557509,
+              "femurTiltDeg": 10.309356351827635,
               "shinTiltDeg": 13.188153242442151,
-              "shinForwardDeg": -11.019139749175693,
-              "kneeLateralMm": -54.543204173342765,
-              "kneeForwardMm": -81.47920714295473
+              "shinForwardDeg": -11.01913974917569,
+              "kneeLateralMm": -54.54320417334277,
+              "kneeForwardMm": -81.47920714295472
             },
             {
               "s": "l",
-              "femurTiltDeg": 8.66494756414314,
-              "shinTiltDeg": 12.693545861043756,
-              "shinForwardDeg": -11.096230975666147,
-              "kneeLateralMm": 46.167952126418136,
-              "kneeForwardMm": -81.74568402322377
+              "femurTiltDeg": 8.652614581120032,
+              "shinTiltDeg": 12.704116791833862,
+              "shinForwardDeg": -11.106579132335462,
+              "kneeLateralMm": 46.191921790172316,
+              "kneeForwardMm": -81.820459819193
             }
           ]
         }
+      },
+      "onsetClosure": {
+        "weight": 0.09568750210327483,
+        "hipAnchorErrorMm": 1.9167921146844714e-11,
+        "kneeAnchorErrorMm": {
+          "r": 5.551115123125783e-14,
+          "l": 5.594315114139762e-14
+        },
+        "patellarTendonErrorMm": {
+          "r": 2.7755575615628914e-14,
+          "l": 1.3877787807814457e-14
+        },
+        "pelvisTurnDeg": 0.0048439028019436345,
+        "pelvisDeltaMm": [
+          0.10474636145712916,
+          0.007162034844659937,
+          0.036696940475575146
+        ],
+        "kneeChanges": {
+          "r": -0.015041002089068334,
+          "l": -0.027788803827663577
+        },
+        "requestedAnkleDeg": 18.159139838080435,
+        "requestedSubtalarDeg": -34.98853323888175
       },
       "ankleFitBefore": {
         "r": {
@@ -14078,25 +16713,25 @@
             "anchorErrorMm": 1.1123893155135927e-13,
             "lengthErrorMm": 5.551115123125783e-14,
             "forwardCosines": [
-              -0.3136064221057132,
+              -0.31360642210571327,
               -0.1013607583839447,
-              -0.2352388487712247
+              -0.23523884877122492
             ]
           },
           "L": {
             "anchorErrorMm": 6.293006791785826e-14,
-            "lengthErrorMm": 0,
+            "lengthErrorMm": 5.551115123125783e-14,
             "forwardCosines": [
-              -0.3115684811441805,
-              -0.127223834723668,
-              -0.25182521546335046
+              -0.31156848114418045,
+              -0.12722383472366808,
+              -0.2518252154633509
             ]
           }
         },
-        "cervicalAnchorErrorMm": 1.1188630228279524e-13,
-        "maxCervicalAddedRotationDeg": 0.03243451595713361,
+        "cervicalAnchorErrorMm": 1.1189974934759746e-13,
+        "maxCervicalAddedRotationDeg": 0.03243117072724215,
         "headOrientationErrorDeg": 0,
-        "torsoForwardDeg": 5.423163723817343,
+        "torsoForwardDeg": 5.423100224027046,
         "girdle": {
           "L": {
             "clavicleRotationDeg": 0.025438850308641965,
@@ -51382,22 +54017,22 @@
       "t": 3.625,
       "phase": "ascent",
       "progress": 0.005087770061728393,
-      "depthMm": 0.007599108110212249,
+      "depthMm": 0.0004370732655523124,
       "kneeDeg": {
-        "r": 0.6105324074074072,
-        "l": 0.6105324074074072
+        "r": 0.5954914053183389,
+        "l": 0.5827436035797436
       },
-      "pelvisBackMm": 0.8649209104938269,
+      "pelvisBackMm": 0.7601745490366978,
       "legSilhouette": {
         "r": {
-          "thighRiseDeg": -85.3991914959742,
-          "shinForwardDeg": -3.8741571082902153,
+          "thighRiseDeg": -85.41350293773426,
+          "shinForwardDeg": -3.8741571082902144,
           "kneeOutMm": -91.69947232242717
         },
         "l": {
-          "thighRiseDeg": -85.5167614215855,
-          "shinForwardDeg": -4.6432192952356495,
-          "kneeOutMm": -85.49139293367641
+          "thighRiseDeg": -85.53632106019572,
+          "shinForwardDeg": -4.649122876287065,
+          "kneeOutMm": -85.54810252601317
         }
       },
       "ankleFit": {
@@ -51451,85 +54086,85 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.230509726275745,
-            "swingDeg": 0.09645729379989226
+            "twistDeg": 18.223680518083906,
+            "swingDeg": 0.0872275385574957
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.2305097262757481,
-            "swingDeg": 0.09645729379989063
+            "twistDeg": 0.22368051808390987,
+            "swingDeg": 0.08722753855749563
           },
           "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.2607097828405869,
-              "p90Mm": 1.738985420822084,
+              "medianMm": 1.2607462410372325,
+              "p90Mm": 1.7421168185170435,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.7015381045409732,
-              "p90Mm": 3.11668466959006,
+              "medianMm": 1.6994464598899075,
+              "p90Mm": 3.114812245716387,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.686869583860893,
-              "p90Mm": 1.0843861181123113,
+              "medianMm": 0.6970647276342884,
+              "p90Mm": 1.0828039219906336,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1433549087032975,
-              "p90Mm": 3.064510940953221,
+              "medianMm": 2.1416533654369108,
+              "p90Mm": 3.058704322507892,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.18131398421822498,
+          "gapErrorMm": 0.16728919433073153,
           "tibiofibular": {
             "proximal": {
-              "medianChangeMm": 0.004127764325602801,
-              "p95IncreaseMm": -0.002167753650350157
+              "medianChangeMm": 0.003870514349178178,
+              "p95IncreaseMm": -0.0023581437270259187
             },
             "distal": {
-              "medianChangeMm": -0.023931275677865127,
-              "p95IncreaseMm": -0.028039606854419752
+              "medianChangeMm": -0.023792451680029192,
+              "p95IncreaseMm": -0.027920907147233276
             }
           }
         }
       },
       "kneeFit": {
         "r": {
-          "gotGapMm": 3.227503662756311,
+          "gotGapMm": 3.225991506743112,
           "standingMedianMm": 3.1647038065054955,
-          "p90GapMm": 4.0846039840264385,
-          "excessGapMm": 0.06279985625081563,
+          "p90GapMm": 4.084787195573303,
+          "excessGapMm": 0.06128770023761643,
           "intersections": 0
         },
         "l": {
-          "gotGapMm": 3.5111011481951078,
+          "gotGapMm": 3.5092417795690385,
           "standingMedianMm": 3.469227644983802,
-          "p90GapMm": 4.197663338605208,
-          "excessGapMm": 0.041873503211305785,
+          "p90GapMm": 4.192779696882508,
+          "excessGapMm": 0.040014134585236505,
           "intersections": 0
         }
       },
       "trunkLeanDeg": 10.208598572530864,
       "footErrorMm": 0,
-      "ankleAnchorErrorMm": 1.1857187100668867e-13,
+      "ankleAnchorErrorMm": 0.0096699952892519,
       "intersectionPairs": [],
       "hipsOutsideEnvelope": [],
       "anklesOutsideEnvelope": [],
-      "fixedMarginMm": 0.07136308227910362,
-      "movingMarginMm": 0.07136308227910362,
+      "fixedMarginMm": 0.1434834696431075,
+      "movingMarginMm": 0.1434834696431075,
       "checks": {
         "legs": {
           "r": {
             "angles": {
-              "hipFlex": 5.763415509099339,
-              "hipX": -5.185265871834442,
-              "hipY": -15.486198502004392,
-              "knee": 0.6105324074074072,
+              "hipFlex": 5.74917298930167,
+              "hipX": -5.175825561082958,
+              "hipY": -15.491667854804035,
+              "knee": 0.5954914053183389,
               "ankle": 20.251423239515663,
               "subtalar": -23
             },
@@ -51552,16 +54187,16 @@
           },
           "l": {
             "angles": {
-              "hipFlex": 4.710000545107878,
-              "hipX": 4.830783610065577,
-              "hipY": 4.787462936845275,
-              "knee": 0.6105324074074072,
-              "ankle": 18.23050972627575,
-              "subtalar": -35
+              "hipFlex": 4.690530390255504,
+              "hipX": 4.832762053694224,
+              "hipY": 4.787118066890155,
+              "knee": 0.5827436035797436,
+              "ankle": 18.223680518083913,
+              "subtalar": -34.99890277427275
             },
             "hipAllowed": true,
             "hipReason": null,
-            "hipRadiusMm": 25.972558429699262,
+            "hipRadiusMm": 25.971956588286783,
             "hits": [],
             "maxLandmarkErrorMm": 0,
             "landmarkHeightMm": [
@@ -51611,83 +54246,107 @@
             0.009641047702038255
           ],
           "hip": [
-            0.011365384817313109,
-            -0.022609278712213,
-            0.003169569679160068
+            0.011470131178770238,
+            -0.02260211667736834,
+            0.0032062666196356433
           ],
           "head": [
-            0.11914930136702497,
-            0.7474523806536925,
-            0.007498617625198915
+            0.11925315451016202,
+            0.747460033615,
+            0.007469729639810849
           ],
-          "hipMarginMm": -42.79624248811957,
-          "torsoTiltDeg": 7.9741482556392365,
+          "hipMarginMm": -42.69146771640505,
+          "torsoTiltDeg": 7.973887494926457,
           "nominal": {
             "id": "nominal",
             "point": [
-              0.05868923235525697,
-              0.09810978528141324,
-              0.0063979145934752474
+              0.05876489179012409,
+              0.09811423013420043,
+              0.00640884494316637
             ],
-            "marginMm": 4.5300929433614225,
-            "apFromSupportCenterMm": -65.72921175135488,
-            "mlFromSupportCenterMm": -3.243133108563008
+            "marginMm": 4.6057608269987345,
+            "apFromSupportCenterMm": -65.65355231648776,
+            "mlFromSupportCenterMm": -3.2322027588718854
           },
-          "worstMarginMm": 0.07136308227910362,
+          "worstMarginMm": 0.1434834696431075,
           "proxies": [
             {
               "id": "lightUpper",
               "point": [
-                0.05423051132959017,
-                0.03908123356664811,
-                0.006384786842958407
+                0.05430262087089686,
+                0.03908529152000609,
+                0.006398808917915847
               ],
-              "marginMm": 0.07136308227910362,
-              "apFromSupportCenterMm": -70.18793277702167,
-              "mlFromSupportCenterMm": -3.2562608590798483
+              "marginMm": 0.1434834696431075,
+              "apFromSupportCenterMm": -70.115823235715,
+              "mlFromSupportCenterMm": -3.2422387841224083
             },
             {
               "id": "nominal",
               "point": [
-                0.05868923235525697,
-                0.09810978528141324,
-                0.0063979145934752474
+                0.05876489179012409,
+                0.09811423013420043,
+                0.00640884494316637
               ],
-              "marginMm": 4.5300929433614225,
-              "apFromSupportCenterMm": -65.72921175135488,
-              "mlFromSupportCenterMm": -3.243133108563008
+              "marginMm": 4.6057608269987345,
+              "apFromSupportCenterMm": -65.65355231648776,
+              "mlFromSupportCenterMm": -3.2322027588718854
             },
             {
               "id": "heavyUpper",
               "point": [
-                0.06368687296367231,
-                0.16098864529300788,
-                0.006432687583722279
+                0.06376607782600827,
+                0.16099347949985662,
+                0.006440198283517765
               ],
-              "marginMm": 9.527759001327746,
-              "apFromSupportCenterMm": -60.731571142939536,
-              "mlFromSupportCenterMm": -3.2083601183159765
+              "marginMm": 9.606969660992323,
+              "apFromSupportCenterMm": -60.65236628060358,
+              "mlFromSupportCenterMm": -3.2008494185204905
             }
           ],
           "legs": [
             {
               "s": "r",
-              "femurTiltDeg": 10.320053486557509,
+              "femurTiltDeg": 10.309356351827635,
               "shinTiltDeg": 13.188153242442151,
-              "shinForwardDeg": -11.019139749175693,
-              "kneeLateralMm": -54.543204173342765,
-              "kneeForwardMm": -81.47920714295473
+              "shinForwardDeg": -11.01913974917569,
+              "kneeLateralMm": -54.54320417334277,
+              "kneeForwardMm": -81.47920714295472
             },
             {
               "s": "l",
-              "femurTiltDeg": 8.66494756414314,
-              "shinTiltDeg": 12.693545861043756,
-              "shinForwardDeg": -11.096230975666147,
-              "kneeLateralMm": 46.167952126418136,
-              "kneeForwardMm": -81.74568402322377
+              "femurTiltDeg": 8.652614581120032,
+              "shinTiltDeg": 12.704116791833862,
+              "shinForwardDeg": -11.106579132335462,
+              "kneeLateralMm": 46.191921790172316,
+              "kneeForwardMm": -81.820459819193
             }
           ]
         }
+      },
+      "onsetClosure": {
+        "weight": 0.09568750210327483,
+        "hipAnchorErrorMm": 1.9167921146844714e-11,
+        "kneeAnchorErrorMm": {
+          "r": 5.551115123125783e-14,
+          "l": 5.594315114139762e-14
+        },
+        "patellarTendonErrorMm": {
+          "r": 2.7755575615628914e-14,
+          "l": 1.3877787807814457e-14
+        },
+        "pelvisTurnDeg": 0.0048439028019436345,
+        "pelvisDeltaMm": [
+          0.10474636145712916,
+          0.007162034844659937,
+          0.036696940475575146
+        ],
+        "kneeChanges": {
+          "r": -0.015041002089068334,
+          "l": -0.027788803827663577
+        },
+        "requestedAnkleDeg": 18.159139838080435,
+        "requestedSubtalarDeg": -34.98853323888175
       },
       "ankleFitBefore": {
         "r": {
@@ -51815,25 +54474,25 @@
             "anchorErrorMm": 1.1123893155135927e-13,
             "lengthErrorMm": 5.551115123125783e-14,
             "forwardCosines": [
-              -0.3136064221057132,
+              -0.31360642210571327,
               -0.1013607583839447,
-              -0.2352388487712247
+              -0.23523884877122492
             ]
           },
           "L": {
             "anchorErrorMm": 6.293006791785826e-14,
-            "lengthErrorMm": 0,
+            "lengthErrorMm": 5.551115123125783e-14,
             "forwardCosines": [
-              -0.3115684811441805,
-              -0.127223834723668,
-              -0.25182521546335046
+              -0.31156848114418045,
+              -0.12722383472366808,
+              -0.2518252154633509
             ]
           }
         },
-        "cervicalAnchorErrorMm": 1.1188630228279524e-13,
-        "maxCervicalAddedRotationDeg": 0.03243451595713361,
+        "cervicalAnchorErrorMm": 1.1189974934759746e-13,
+        "maxCervicalAddedRotationDeg": 0.03243117072724215,
         "headOrientationErrorDeg": 0,
-        "torsoForwardDeg": 5.423163723817343,
+        "torsoForwardDeg": 5.423100224027046,
         "girdle": {
           "L": {
             "clavicleRotationDeg": 0.025438850308641965,
@@ -51860,22 +54519,22 @@
       "t": 3.6666666666666665,
       "phase": "ascent",
       "progress": 0.0015749631661840248,
-      "depthMm": -0.00039235731708053834,
+      "depthMm": -0.008759617677270987,
       "kneeDeg": {
-        "r": 0.18899557994208188,
-        "l": 0.18899557994208188
+        "r": 0.1425431351372982,
+        "l": 0.01378659960485179
       },
-      "pelvisBackMm": 0.26774373825128267,
+      "pelvisBackMm": -0.028356625166661167,
       "legSilhouette": {
         "r": {
-          "thighRiseDeg": -85.6392019788981,
-          "shinForwardDeg": -4.037480719164029,
+          "thighRiseDeg": -85.68337431654629,
+          "shinForwardDeg": -4.037480719164031,
           "kneeOutMm": -92.26203568550764
         },
         "l": {
-          "thighRiseDeg": -85.74810370255362,
-          "shinForwardDeg": -4.797751996042821,
-          "kneeOutMm": -86.09489300871378
+          "thighRiseDeg": -85.84479399606339,
+          "shinForwardDeg": -4.86078697676387,
+          "kneeOutMm": -86.42535805388133
         }
       },
       "ankleFit": {
@@ -51929,87 +54588,85 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.071369888195328,
-            "swingDeg": 0.029901564773593514
+            "twistDeg": 18.000000000000007,
+            "swingDeg": 8.013266132661394e-16
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.07136988819532691,
-            "swingDeg": 0.029901564773593514
+            "twistDeg": 9.631719274270193e-15,
+            "swingDeg": 8.013266132661394e-16
           },
-          "hits": [
-            "TALUS–TIBIA"
-          ],
+          "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.3011579706354595,
-              "p90Mm": 1.8038171630675088,
+              "medianMm": 1.3070633453037002,
+              "p90Mm": 1.8124143602719207,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.6497782667342005,
-              "p90Mm": 3.099161770742949,
+              "medianMm": 1.6605334544404287,
+              "p90Mm": 3.1147948445132227,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7635418350485651,
-              "p90Mm": 1.1291906368724995,
+              "medianMm": 0.7681295941884287,
+              "p90Mm": 1.1342361566738526,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.129522435878967,
-              "p90Mm": 3.005332752535218,
+              "medianMm": 2.1265701681124196,
+              "p90Mm": 3.0038355994818215,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.020111610016987136,
+          "gapErrorMm": 0.004088979264163961,
           "tibiofibular": {
             "proximal": {
-              "medianChangeMm": 0.0012646479444564651,
-              "p95IncreaseMm": -0.0006642451053502363
+              "medianChangeMm": -6.661338147750939e-16,
+              "p95IncreaseMm": -1.1546319456101628e-14
             },
             "distal": {
-              "medianChangeMm": -0.007332197284115605,
-              "p95IncreaseMm": -0.008590969963762518
+              "medianChangeMm": -1.1723955140041653e-13,
+              "p95IncreaseMm": -1.0613732115416497e-13
             }
           }
         }
       },
       "kneeFit": {
         "r": {
-          "gotGapMm": 3.1844549581345816,
+          "gotGapMm": 3.179626228593273,
           "standingMedianMm": 3.1647038065054955,
-          "p90GapMm": 4.092412691969825,
-          "excessGapMm": 0.019751151629086028,
+          "p90GapMm": 4.09334457943065,
+          "excessGapMm": 0.014922422087777498,
           "intersections": 0
         },
         "l": {
-          "gotGapMm": 3.48241876858875,
+          "gotGapMm": 3.4701968263075313,
           "standingMedianMm": 3.469227644983802,
-          "p90GapMm": 4.1469319217408875,
-          "excessGapMm": 0.013191123604948007,
+          "p90GapMm": 4.140148592254082,
+          "excessGapMm": 0.0009691813237293623,
           "intersections": 0
         }
       },
       "trunkLeanDeg": 10.064573489813545,
       "footErrorMm": 0,
-      "ankleAnchorErrorMm": 1.152775633689051e-13,
+      "ankleAnchorErrorMm": 0.002564000469286366,
       "intersectionPairs": [],
       "hipsOutsideEnvelope": [],
       "anklesOutsideEnvelope": [],
-      "fixedMarginMm": -0.15497036502526518,
-      "movingMarginMm": -0.15497036502526518,
+      "fixedMarginMm": 0.016543187786620867,
+      "movingMarginMm": 0.016543187786620867,
       "checks": {
         "legs": {
           "r": {
             "angles": {
-              "hipFlex": 5.485804552743518,
-              "hipX": -5.125292156239806,
-              "hipY": -15.552289832812535,
-              "knee": 0.18899557994208188,
+              "hipFlex": 5.440164499494468,
+              "hipX": -5.089901617519663,
+              "hipY": -15.587493674765867,
+              "knee": 0.1425431351372982,
               "ankle": 20.077849620391145,
               "subtalar": -23
             },
@@ -52032,16 +54689,16 @@
           },
           "l": {
             "angles": {
-              "hipFlex": 4.439045664460416,
-              "hipX": 4.736232362556288,
-              "hipY": 4.843976817632324,
-              "knee": 0.18899557994208188,
-              "ankle": 18.071369888195314,
-              "subtalar": -35
+              "hipFlex": 4.345247301103099,
+              "hipX": 4.728364348607486,
+              "hipY": 4.8506434261984595,
+              "knee": 0.01378659960485179,
+              "ankle": 17.999999999999996,
+              "subtalar": -34.98853323888174
             },
             "hipAllowed": true,
             "hipReason": null,
-            "hipRadiusMm": 25.964678335659013,
+            "hipRadiusMm": 26.23217787721471,
             "hits": [],
             "maxLandmarkErrorMm": 0,
             "landmarkHeightMm": [
@@ -52091,83 +54748,107 @@
             0.009641047702038255
           ],
           "hip": [
-            0.011962561989555653,
-            -0.022601287246785708,
-            0.003065270293087224
+            0.012258662352973597,
+            -0.022592919986425514,
+            0.0031795285015413445
           ],
           "head": [
-            0.11815032501695961,
-            0.7477357362568141,
-            0.007394318239126071
+            0.11844426899638147,
+            0.7477462422333744,
+            0.007167453467894198
           ],
-          "hipMarginMm": -42.19914633177638,
-          "torsoTiltDeg": 7.854961885765223,
+          "hipMarginMm": -41.902957502233015,
+          "torsoTiltDeg": 7.853808771366919,
           "nominal": {
             "id": "nominal",
             "point": [
-              0.05841788990119663,
-              0.09817068773283644,
-              0.0063222325044239944
+              0.058603047148712936,
+              0.09816857856571347,
+              0.006324889446375749
             ],
-            "marginMm": 4.258691913902288,
-            "apFromSupportCenterMm": -66.00055420541521,
-            "mlFromSupportCenterMm": -3.318815197614261
+            "marginMm": 4.443851165052373,
+            "apFromSupportCenterMm": -65.81539695789891,
+            "mlFromSupportCenterMm": -3.3161582556625064
           },
-          "worstMarginMm": -0.15497036502526518,
+          "worstMarginMm": 0.016543187786620867,
           "proxies": [
             {
               "id": "lightUpper",
               "point": [
-                0.05400423369876413,
-                0.03912224609306775,
-                0.006312681916034845
+                0.05417573060875235,
+                0.03911862152107508,
+                0.006334221786468592
               ],
-              "marginMm": -0.15497036502526518,
-              "apFromSupportCenterMm": -70.41421040784772,
-              "mlFromSupportCenterMm": -3.3283657860034106
+              "marginMm": 0.016543187786620867,
+              "apFromSupportCenterMm": -70.24271349785948,
+              "mlFromSupportCenterMm": -3.3068259155696635
             },
             {
               "id": "nominal",
               "point": [
-                0.05841788990119663,
-                0.09817068773283644,
-                0.0063222325044239944
+                0.058603047148712936,
+                0.09816857856571347,
+                0.006324889446375749
               ],
-              "marginMm": 4.258691913902288,
-              "apFromSupportCenterMm": -66.00055420541521,
-              "mlFromSupportCenterMm": -3.318815197614261
+              "marginMm": 4.443851165052373,
+              "apFromSupportCenterMm": -65.81539695789891,
+              "mlFromSupportCenterMm": -3.3161582556625064
             },
             {
               "id": "heavyUpper",
               "point": [
-                0.06336248491876617,
-                0.16107081449012314,
-                0.006353428332543327
+                0.06356129172189058,
+                0.16107023142145077,
+                0.006335496731114681
               ],
-              "marginMm": 9.203309624499333,
-              "apFromSupportCenterMm": -61.05595918784567,
-              "mlFromSupportCenterMm": -3.2876193694949287
+              "marginMm": 9.402102470145493,
+              "apFromSupportCenterMm": -60.85715238472127,
+              "mlFromSupportCenterMm": -3.305550970923574
             }
           ],
           "legs": [
             {
               "s": "r",
-              "femurTiltDeg": 10.160944812149774,
-              "shinTiltDeg": 13.309402630250897,
-              "shinForwardDeg": -11.192337423475319,
-              "kneeLateralMm": -54.225315888465516,
-              "kneeForwardMm": -82.75155738519679
+              "femurTiltDeg": 10.128512194287273,
+              "shinTiltDeg": 13.309402630250924,
+              "shinForwardDeg": -11.192337423475323,
+              "kneeLateralMm": -54.2253158884655,
+              "kneeForwardMm": -82.7515573851968
             },
             {
               "s": "l",
-              "femurTiltDeg": 8.466246054520932,
-              "shinTiltDeg": 12.827525787395324,
-              "shinForwardDeg": -11.266755547959578,
-              "kneeLateralMm": 45.93785950547043,
-              "kneeForwardMm": -82.99069965345437
+              "femurTiltDeg": 8.393320319275148,
+              "shinTiltDeg": 12.89291528173994,
+              "shinForwardDeg": -11.343581514094858,
+              "kneeLateralMm": 45.90836369727891,
+              "kneeForwardMm": -83.54983771623891
             }
           ]
         }
+      },
+      "onsetClosure": {
+        "weight": 1,
+        "hipAnchorErrorMm": 1.4409695421113136e-14,
+        "kneeAnchorErrorMm": {
+          "r": 1.1102230246251565e-13,
+          "l": 1.6667795129466247e-13
+        },
+        "patellarTendonErrorMm": {
+          "r": 1.3877787807814457e-14,
+          "l": 0
+        },
+        "pelvisTurnDeg": 0.03061455702496471,
+        "pelvisDeltaMm": [
+          0.2961003634179438,
+          0.008367260360190448,
+          0.11425820845412105
+        ],
+        "kneeChanges": {
+          "r": -0.046452444804783694,
+          "l": -0.1752089803372301
+        },
+        "requestedAnkleDeg": 18,
+        "requestedSubtalarDeg": -34.98853323888175
       },
       "ankleFitBefore": {
         "r": {
@@ -52288,28 +54969,28 @@
       "upperSilhouette": {
         "arms": {
           "R": {
-            "anchorErrorMm": 5.5619465775679635e-14,
-            "lengthErrorMm": 5.551115123125783e-14,
+            "anchorErrorMm": 7.88106850030428e-14,
+            "lengthErrorMm": 1.1102230246251565e-13,
             "forwardCosines": [
-              -0.3199351894995448,
-              -0.10723316577408963,
-              -0.2414393997818564
+              -0.31993518949954475,
+              -0.10723316577408962,
+              -0.24143939978185647
             ]
           },
           "L": {
-            "anchorErrorMm": 6.216025217875882e-14,
-            "lengthErrorMm": 0,
+            "anchorErrorMm": 5.5619465775679635e-14,
+            "lengthErrorMm": 5.551115123125783e-14,
             "forwardCosines": [
-              -0.3178945865176509,
-              -0.13316932443421145,
-              -0.258057174576741
+              -0.31789458651765107,
+              -0.13316932443421142,
+              -0.25805717457674077
             ]
           }
         },
         "cervicalAnchorErrorMm": 1.1443916996305594e-13,
-        "maxCervicalAddedRotationDeg": 0.010040389408692835,
+        "maxCervicalAddedRotationDeg": 0.010713088983435079,
         "headOrientationErrorDeg": 0,
-        "torsoForwardDeg": 5.313970619514488,
+        "torsoForwardDeg": 5.3139886714189455,
         "girdle": {
           "L": {
             "clavicleRotationDeg": 0.00787481583092008,
@@ -52336,22 +55017,22 @@
       "t": 3.7083333333333335,
       "phase": "ascent",
       "progress": 0.00020550332139409425,
-      "depthMm": -0.00019080023649920008,
+      "depthMm": 0.0014148715682116286,
       "kneeDeg": {
-        "r": 0.024660398567291603,
-        "l": 0.024660398567291603
+        "r": 0.024700479878863,
+        "l": 0.01233376997986621
       },
-      "pelvisBackMm": 0.034935564636996444,
+      "pelvisBackMm": 0.03896089825337007,
       "legSilhouette": {
         "r": {
-          "thighRiseDeg": -85.73272685228773,
-          "shinForwardDeg": -4.101191077296864,
+          "thighRiseDeg": -85.73268874459808,
+          "shinForwardDeg": -4.101191077296865,
           "kneeOutMm": -92.48144402753039
         },
         "l": {
-          "thighRiseDeg": -85.83824287931782,
-          "shinForwardDeg": -4.858033144251402,
-          "kneeOutMm": -86.33031944622788
+          "thighRiseDeg": -85.8433465636826,
+          "shinForwardDeg": -4.864332200261633,
+          "kneeOutMm": -86.35085411524668
         }
       },
       "ankleFit": {
@@ -52405,85 +55086,85 @@
         },
         "l": {
           "ct": {
-            "twistDeg": 18.009313123099567,
-            "swingDeg": 0.003903755523644593
+            "twistDeg": 18.002483917092032,
+            "swingDeg": 0.003530214968065747
           },
           "standing": {
             "twistDeg": 17.999999999999996,
             "swingDeg": 0
           },
           "travel": {
-            "twistDeg": 0.009313123099570116,
-            "swingDeg": 0.003903755523643537
+            "twistDeg": 0.0024839170920359704,
+            "swingDeg": 0.0035302149680652858
           },
           "hits": [],
           "gaps": {
             "TIBIA": {
-              "medianMm": 1.3060798836109555,
-              "p90Mm": 1.8096859204693834,
+              "medianMm": 1.3060154900388816,
+              "p90Mm": 1.8108947177958432,
               "standingMedianMm": 1.3070633453038358
             },
             "FIBULA": {
-              "medianMm": 1.6587329937124087,
-              "p90Mm": 3.112813725164822,
+              "medianMm": 1.659171924781446,
+              "p90Mm": 3.115933143886685,
               "standingMedianMm": 1.6605334544404056
             },
             "CALCANEUS": {
-              "medianMm": 0.7665156210883709,
-              "p90Mm": 1.1341680928371143,
+              "medianMm": 0.7666704781107603,
+              "p90Mm": 1.1341740908898545,
               "standingMedianMm": 0.7665167351693808
             },
             "NAVICULAR": {
-              "medianMm": 2.1290464649021574,
-              "p90Mm": 3.0031124209540163,
+              "medianMm": 2.128810182251234,
+              "p90Mm": 3.003181975205624,
               "standingMedianMm": 2.129046288357377
             }
           },
-          "gapErrorMm": 0.0027852130466676783,
+          "gapErrorMm": 0.0027992339714358883,
           "tibiofibular": {
             "proximal": {
-              "medianChangeMm": 0.00016434423718680868,
-              "p95IncreaseMm": -0.00008632521535778537
+              "medianChangeMm": 0.00002523745089733076,
+              "p95IncreaseMm": -0.0002503366644162064
             },
             "distal": {
-              "medianChangeMm": -0.0009528492291535073,
-              "p95IncreaseMm": -0.0011164338877471813
+              "medianChangeMm": -0.0009270581347933238,
+              "p95IncreaseMm": -0.0010768080372307587
             }
           }
         }
       },
       "kneeFit": {
         "r": {
-          "gotGapMm": 3.1672967664733402,
+          "gotGapMm": 3.167300977031709,
           "standingMedianMm": 3.1647038065054955,
-          "p90GapMm": 4.0954730747711885,
-          "excessGapMm": 0.002592959967844699,
+          "p90GapMm": 4.095472426907895,
+          "excessGapMm": 0.0025971705262133327,
           "intersections": 0
         },
         "l": {
-          "gotGapMm": 3.4709604718082607,
+          "gotGapMm": 3.470094745553606,
           "standingMedianMm": 3.469227644983802,
-          "p90GapMm": 4.140556371005882,
-          "excessGapMm": 0.0017328268244587441,
+          "p90GapMm": 4.140094369344422,
+          "excessGapMm": 0.0008671005698039913,
           "intersections": 0
         }
       },
       "trunkLeanDeg": 10.008425636177158,
       "footErrorMm": 0,
-      "ankleAnchorErrorMm": 2.2929868617541514e-13,
+      "ankleAnchorErrorMm": 0.003287222311363837,
       "intersectionPairs": [],
       "hipsOutsideEnvelope": [],
       "anklesOutsideEnvelope": [],
-      "fixedMarginMm": -0.2432588037552463,
-      "movingMarginMm": -0.2432588037552463,
+      "fixedMarginMm": -0.2506206331971113,
+      "movingMarginMm": -0.2506206331971113,
       "checks": {
         "legs": {
           "r": {
             "angles": {
-              "hipFlex": 5.377616503083919,
-              "hipX": -5.101892347384613,
-              "hipY": -15.577997218517686,
-              "knee": 0.024660398567291603,
+              "hipFlex": 5.377425297297512,
+              "hipX": -5.101124916281203,
+              "hipY": -15.580491712312547,
+              "knee": 0.024700479878863,
               "ankle": 20.01015890069851,
               "subtalar": -23
             },
@@ -52506,16 +55187,16 @@
           },
           "l": {
             "angles": {
-              "hipFlex": 4.333458845663599,
-              "hipX": 4.6993668978753735,
-              "hipY": 4.865908943839557,
-              "knee": 0.024660398567291603,
-              "ankle": 18.009313123099567,
-              "subtalar": -35
+              "hipFlex": 4.328708888039536,
+              "hipX": 4.697460360986865,
+              "hipY": 4.8668596724714455,
+              "knee": 0.01233376997986621,
+              "ankle": 18.00248391709204,
+              "subtalar": -34.998902774272715
             },
             "hipAllowed": true,
             "hipReason": null,
-            "hipRadiusMm": 26.232181711677708,
+            "hipRadiusMm": 26.232218831229734,
             "hits": [],
             "maxLandmarkErrorMm": 0,
             "landmarkHeightMm": [
@@ -52565,83 +55246,107 @@
             0.009641047702038255
           ],
           "hip": [
-            0.012195370163169938,
-            -0.02260148880386629,
-            0.0030246825173471234
+            0.012191344829553565,
+            -0.022603094475671003,
+            0.003024651422368864
           ],
           "head": [
-            0.11776068894419318,
-            0.7478418886428643,
-            0.00735373046338597
+            0.11775676695544576,
+            0.747840369921532,
+            0.007335667080128688
           ],
-          "hipMarginMm": -41.96636968536846,
-          "torsoTiltDeg": 7.808498927385258,
+          "hipMarginMm": -41.97039504187579,
+          "torsoTiltDeg": 7.808451774339124,
           "nominal": {
             "id": "nominal",
             "point": [
-              0.058312044601991214,
-              0.0981913868725965,
-              0.006292788635527251
+              0.058305064360961216,
+              0.09818944288804997,
+              0.0062886272214431275
             ],
-            "marginMm": 4.152823826214014,
-            "apFromSupportCenterMm": -66.10639950462064,
-            "mlFromSupportCenterMm": -3.3482590665110044
+            "marginMm": 4.145840362004435,
+            "apFromSupportCenterMm": -66.11337974565062,
+            "mlFromSupportCenterMm": -3.352420480595128
           },
-          "worstMarginMm": -0.2432588037552463,
+          "worstMarginMm": -0.2506206331971113,
           "proxies": [
             {
               "id": "lightUpper",
               "point": [
-                0.05391596697417038,
-                0.03913532125290656,
-                0.006284631035493535
+                0.053908607422770045,
+                0.03913332661028433,
+                0.006281688939268033
               ],
-              "marginMm": -0.2432588037552463,
-              "apFromSupportCenterMm": -70.50247713244147,
-              "mlFromSupportCenterMm": -3.3564166665447206
+              "marginMm": -0.2506206331971113,
+              "apFromSupportCenterMm": -70.50983668384181,
+              "mlFromSupportCenterMm": -3.359358762770223
             },
             {
               "id": "nominal",
               "point": [
-                0.058312044601991214,
-                0.0981913868725965,
-                0.006292788635527251
+                0.058305064360961216,
+                0.09818944288804997,
+                0.0062886272214431275
               ],
-              "marginMm": 4.152823826214014,
-              "apFromSupportCenterMm": -66.10639950462064,
-              "mlFromSupportCenterMm": -3.3482590665110044
+              "marginMm": 4.145840362004435,
+              "apFromSupportCenterMm": -66.11337974565062,
+              "mlFromSupportCenterMm": -3.352420480595128
             },
             {
               "id": "heavyUpper",
               "point": [
-                0.06323594882371716,
-                0.16109966937952003,
-                0.0063225914752911725
+                0.06322934840978185,
+                0.16109777648780169,
+                0.006317120581907031
               ],
-              "marginMm": 9.076749667555589,
-              "apFromSupportCenterMm": -61.182495282894685,
-              "mlFromSupportCenterMm": -3.3184562267470827
+              "marginMm": 9.070145015423469,
+              "apFromSupportCenterMm": -61.189095696829995,
+              "mlFromSupportCenterMm": -3.3239271201312244
             }
           ],
           "legs": [
             {
               "s": "r",
-              "femurTiltDeg": 10.099863555835501,
+              "femurTiltDeg": 10.099891386386341,
               "shinTiltDeg": 13.357050502420865,
-              "shinForwardDeg": -11.259888548803342,
-              "kneeLateralMm": -54.10145093188715,
-              "kneeForwardMm": -83.24764877789256
+              "shinForwardDeg": -11.259888548803346,
+              "kneeLateralMm": -54.10145093188716,
+              "kneeForwardMm": -83.24764877789255
             },
             {
               "s": "l",
-              "femurTiltDeg": 8.38952622300324,
-              "shinTiltDeg": 12.880051364506793,
-              "shinForwardDeg": -11.333269649147054,
-              "kneeLateralMm": 45.84827868597248,
-              "kneeForwardMm": -83.47615575936905
+              "femurTiltDeg": 8.384629501062722,
+              "shinTiltDeg": 12.884624421572868,
+              "shinForwardDeg": -11.339450044277129,
+              "kneeLateralMm": 45.83500896625924,
+              "kneeForwardMm": -83.52136381146562
             }
           ]
         }
+      },
+      "onsetClosure": {
+        "weight": 0.09568750210327583,
+        "hipAnchorErrorMm": 4.593632089942336e-10,
+        "kneeAnchorErrorMm": {
+          "r": 1.688305753616065e-13,
+          "l": 1.1123893155135927e-13
+        },
+        "patellarTendonErrorMm": {
+          "r": 1.3877787807814457e-14,
+          "l": 1.3877787807814457e-14
+        },
+        "pelvisTurnDeg": 0.0026143802926382746,
+        "pelvisDeltaMm": [
+          -0.004025333616373625,
+          -0.0016056718047108287,
+          -0.0000310949782589276
+        ],
+        "kneeChanges": {
+          "r": 0.00004008131157139799,
+          "l": -0.012326628587425392
+        },
+        "requestedAnkleDeg": 17.937943234904253,
+        "requestedSubtalarDeg": -34.98853323888175
       },
       "ankleFitBefore": {
         "r": {
@@ -52760,38 +55465,38 @@
       "upperSilhouette": {
         "arms": {
           "R": {
-            "anchorErrorMm": 1.1210126175528405e-13,
-            "lengthErrorMm": 5.551115123125783e-14,
+            "anchorErrorMm": 1.2412670766236365e-13,
+            "lengthErrorMm": 1.1102230246251565e-13,
             "forwardCosines": [
-              -0.3223986018598521,
-              -0.10952150897919014,
-              -0.24385401827615732
+              -0.32239860185985186,
+              -0.1095215089791901,
+              -0.2438540182761571
             ]
           },
           "L": {
-            "anchorErrorMm": 5.763878168445255e-14,
+            "anchorErrorMm": 2.7755575615628914e-14,
             "lengthErrorMm": 5.551115123125783e-14,
             "forwardCosines": [
-              -0.32035699436708304,
-              -0.13548587467264644,
+              -0.320356994367083,
+              -0.1354858746726464,
               -0.26048380011464334
             ]
           }
         },
-        "cervicalAnchorErrorMm": 1.1188630228279524e-13,
-        "maxCervicalAddedRotationDeg": 0.0013100827634707855,
+        "cervicalAnchorErrorMm": 2.224846260672635e-13,
+        "maxCervicalAddedRotationDeg": 0.001349518820272356,
         "headOrientationErrorDeg": 0,
-        "torsoForwardDeg": 5.2714032019014585,
+        "torsoForwardDeg": 5.271433923398863,
         "girdle": {
           "L": {
             "clavicleRotationDeg": 0.0010275166069704834,
             "scapulaRelativeClavicleDeg": 0.0030825498209114503,
-            "scapulaRelativeThoraxDeg": 0.002637045175705771
+            "scapulaRelativeThoraxDeg": 0.002637044622867676
           },
           "R": {
             "clavicleRotationDeg": 0.0010275166069704834,
             "scapulaRelativeClavicleDeg": 0.0030825498209114503,
-            "scapulaRelativeThoraxDeg": 0.002637045175705771
+            "scapulaRelativeThoraxDeg": 0.002637044622867676
           }
         }
       },
