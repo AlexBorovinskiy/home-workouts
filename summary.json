@@ -1,7 +1,7 @@
 {
   "kind": "CT stance sensitivity with nominal joint ranges",
   "referenceSequence": "pronation",
-  "status": "no-valid-stance",
+  "status": "coupled-stance-selected",
   "trialCount": 24,
   "geometryPassCount": 0,
   "balanceProxyPassCount": 14,
@@ -9,12 +9,30 @@
   "selected": null,
   "comparison": {
     "baseline": "published-visual-stance",
-    "candidate": "tangent-23"
+    "candidate": "coupled-tangent-12"
   },
   "surfaceSensitivity": {
     "trialCount": 24,
     "best": "tangent-23",
     "geometryCandidate": null
+  },
+  "coupledStance": {
+    "trialCount": 24,
+    "best": "coupled-tangent-12",
+    "geometryCandidate": "coupled-tangent-12",
+    "geometryPassCount": 8,
+    "grid": {
+      "r": {
+        "sampleCount": 144,
+        "clearCount": 144,
+        "collisionCount": 0
+      },
+      "l": {
+        "sampleCount": 294,
+        "clearCount": 294,
+        "collisionCount": 0
+      }
+    }
   },
   "partialReported": false,
   "images": [
