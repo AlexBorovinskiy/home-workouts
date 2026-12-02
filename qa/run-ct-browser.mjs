@@ -116,11 +116,13 @@ async function saveNominalStance(){
   await fs.writeFile(path.join(folder,name),image);
   written.add(name);
  }
- const {kind,referenceSequence,trials,selected,comparison,partial,surfaceSensitivity}=nominalStance;
+ const {kind,referenceSequence,trials,selected,comparison,partial,surfaceSensitivity,coupledStance}=nominalStance;
  const chosen=trials.find(trial=>trial.id===selected);
+ const coupled=coupledStance?.trials.find(trial=>trial.id===coupledStance.geometryCandidate);
  const summary={
   kind,referenceSequence,
-  status:chosen?(chosen.balanceProxyPass?'stance-selected':'geometry-only-stance'):'no-valid-stance',
+  status:chosen?(chosen.balanceProxyPass?'stance-selected':'geometry-only-stance'):
+   coupled?(coupled.balanceProxyPass?'coupled-stance-selected':'coupled-geometry-only-stance'):'no-valid-stance',
   trialCount:trials.length,
   geometryPassCount:trials.filter(trial=>trial.geometryPass===true).length,
   balanceProxyPassCount:trials.filter(trial=>trial.balanceProxyPass===true).length,
@@ -128,6 +130,10 @@ async function saveNominalStance(){
   selected:selected??null,comparison,
   ...(surfaceSensitivity?{surfaceSensitivity:{trialCount:surfaceSensitivity.trials.length,best:surfaceSensitivity.best,
    geometryCandidate:surfaceSensitivity.geometryCandidate}}:{}),
+  ...(coupledStance?{coupledStance:{trialCount:coupledStance.trials.length,best:coupledStance.best,
+   geometryCandidate:coupledStance.geometryCandidate,geometryPassCount:coupledStance.trials.filter(trial=>trial.geometryPass).length,
+   grid:Object.fromEntries(Object.entries(coupledStance.grid.sides).map(([side,{sampleCount,clearCount,collisionCount}])=>
+    [side,{sampleCount,clearCount,collisionCount}]))}}:{}),
   partialReported:partial!=null,
   images:expected.filter(name=>written.has(name)),
  };
