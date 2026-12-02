@@ -54,41 +54,69 @@ export function fitPlantedCtAnkle(THREE, {side, tibia, calcaneus, subtalarRange,
 export function closePlantedKnees(THREE, {previousHips, legs}) {
   const originalVector = previousHips[1].clone().sub(previousHips[0]);
   const span = originalVector.length();
+  const originalAxis = originalVector.normalize();
   const originalMiddle = previousHips[0].clone().lerp(previousHips[1], .5);
-  let angles = legs.map(leg => leg.kneeDeg);
+  const initialAngles = legs.map(leg => leg.kneeDeg);
   const femurAt = (leg, angle) => leg.tibia.clone().multiply(leg.kneeAt(angle).invert());
   const evaluate = values => {
     const femurs = legs.map((leg, i) => femurAt(leg, values[i]));
     const hips = legs.map((leg, i) => leg.hip.clone().applyMatrix4(femurs[i]));
-    return {femurs, hips, error: hips[0].distanceTo(hips[1]) - span};
+    return {angles: values, femurs, hips, error: hips[0].distanceTo(hips[1]) - span};
   };
   const clip = (value, [min, max]) => Math.max(min, Math.min(max, value));
-  let fit = evaluate(angles);
-  for (let i = 0; i < 18 && Math.abs(fit.error) > 1e-12; i++) {
-    const gradient = legs.map(({limits}, j) => {
+  const derivative = angles => legs.map(({limits}, j) => {
       const shift = direction => angles.map((value, k) => k === j ? clip(value + direction * .002, limits) : value);
       const before = shift(-1), after = shift(1), delta = after[j] - before[j];
-      if (delta === 0) return 0;
-      const g = (evaluate(after).error - evaluate(before).error) / delta;
-      if ((angles[j] <= limits[0] && fit.error * g > 0) || (angles[j] >= limits[1] && fit.error * g < 0)) return 0;
-      return g;
-    });
-    const norm = gradient.reduce((sum, g) => sum + g*g, 0);
-    if (norm < 1e-15) break;
-    const next = angles.map((angle, j) => clip(angle - fit.error * gradient[j] / norm, legs[j].limits));
-    const candidate = evaluate(next);
-    if (Math.abs(candidate.error) >= Math.abs(fit.error)) break;
-    angles = next;
-    fit = candidate;
+      return delta === 0 ? 0 : (evaluate(after).error - evaluate(before).error) / delta;
+  });
+  function project(seed) {
+    let fit = evaluate(seed);
+    for (let i = 0; i < 18 && Math.abs(fit.error) > 1e-12; i++) {
+      const {angles,error} = fit;
+      const gradient = derivative(angles).map((g,j) => {
+        const [min,max] = legs[j].limits;
+        return (angles[j] <= min && error*g > 0) || (angles[j] >= max && error*g < 0) ? 0 : g;
+      });
+      const norm = gradient.reduce((sum, g) => sum + g*g, 0);
+      if (norm < 1e-15) break;
+      const next = angles.map((angle, j) => clip(angle - error*gradient[j]/norm, legs[j].limits));
+      const candidate = evaluate(next);
+      if (Math.abs(candidate.error) >= Math.abs(error)) break;
+      fit = candidate;
+    }
+    return Math.abs(fit.error) <= 1e-10 ? fit : null;
   }
-  if (Math.abs(fit.error) > 1e-10) return null;
-  const fittedVector = fit.hips[1].clone().sub(fit.hips[0]);
-  const rotation = new THREE.Quaternion().setFromUnitVectors(originalVector.normalize(), fittedVector.normalize());
-  const middle = fit.hips[0].clone().lerp(fit.hips[1], .5);
+  const pelvisPose = fit => {
+    const axis = fit.hips[1].clone().sub(fit.hips[0]).normalize();
+    const turnDeg = degrees(Math.atan2(axis.clone().cross(originalAxis).length(), axis.dot(originalAxis)));
+    const middle = fit.hips[0].clone().lerp(fit.hips[1], .5);
+    const shiftMm = middle.distanceTo(originalMiddle)*1000;
+    const score = fit.angles.reduce((sum,angle,i) => sum + (angle-initialAngles[i])**2, turnDeg**2 + (shiftMm*.1)**2);
+    return {axis, turnDeg, middle, score};
+  };
+  let fit = project(initialAngles);
+  if (!fit) return null;
+  let pose = pelvisPose(fit);
+  let step = Math.max(...fit.angles.map((angle,i) => Math.abs(angle-initialAngles[i])));
+  // Search along the one free combination of knee angles while preserving
+  // the exact hip span. The score discourages unnecessary pelvis rotation.
+  for (let i = 0; i < 18 && step > 1e-6; i++) {
+    const [a,b] = derivative(fit.angles), norm = Math.hypot(a,b);
+    if (norm < 1e-8) break;
+    const tangent = [b/norm,-a/norm];
+    const trials = [-1,1].map(sign => project(fit.angles.map((angle,j) => clip(angle+sign*step*tangent[j],legs[j].limits))))
+      .filter(Boolean).map(candidate => ({candidate, pose: pelvisPose(candidate)})).sort((x,y) => x.pose.score-y.pose.score);
+    if (trials[0]?.pose.score < pose.score - 1e-12) {
+      fit = trials[0].candidate;
+      pose = trials[0].pose;
+    } else step /= 2;
+  }
+  const rotation = new THREE.Quaternion().setFromUnitVectors(originalAxis, pose.axis);
+  const {middle} = pose;
   const move = new THREE.Matrix4().makeRotationFromQuaternion(rotation)
     .setPosition(middle.clone().sub(originalMiddle.clone().applyQuaternion(rotation)));
-  return {angles, hips: fit.hips, femurs: fit.femurs, pelvis: move,
-    midpointDelta: middle.sub(originalMiddle), pelvisTurnDeg: degrees(rotation.angleTo(new THREE.Quaternion())),
+  return {angles: fit.angles, hips: fit.hips, femurs: fit.femurs, pelvis: move,
+    midpointDelta: middle.sub(originalMiddle), pelvisTurnDeg: pose.turnDeg,
     maxHipAnchorErrorM: Math.max(...previousHips.map((point, i) =>
       point.clone().applyMatrix4(move).distanceTo(fit.hips[i])))};
 }
