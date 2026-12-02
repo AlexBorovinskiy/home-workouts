@@ -246,7 +246,7 @@ window.__squatReserveAudit=async(reference=null)=>{
    console.log("STANCE EXTENSION "+side+" "+JSON.stringify({range:extension.sampledRange,stop:extension.stop,ankle:extension.testAnkleDeg,steps:extension.steps.map(x=>[x.deg,x.checked,x.accepted])}));
    contexts[side]={...contexts[side],subRange:[testedLo,hi],extension,os,gs,hitList,heel,medHead,latHead,up,forward,medial,ac,ax,k,pivot,
     contact(r,[h,m,l]=[heel,medHead,latHead]){const cm=r.moves.get("calcn_"+side),x=r.lowerExtras.get(side);return [h.clone().applyMatrix4(cm),m.clone().applyMatrix4(cm).applyMatrix4(x.midDelta),l.clone().applyMatrix4(cm).applyMatrix4(x.midDelta)]},
-    soleLandmarks,talusForPlantedCalcaneus,calibratedSubtalarAt,visualFibularOffset,fibularAnchors:{head,tip,anterior,lateral},
+    soleLandmarks,soleRegions,talusForPlantedCalcaneus,calibratedSubtalarAt,visualFibularOffset,fibularAnchors:{head,tip,anterior,lateral},
     footMeshes:[...os].filter(([n])=>!["TIBIA","FIBULA","TALUS","FEMUR","PATELLA"].includes(n)).map(([name,o])=>({name,o,points:ctPoints(o.geometry,4000)}))
    };
   }catch(e){for(const g of gs.values()){g.boundsTree=null;g.dispose()}throw e}
@@ -610,6 +610,7 @@ window.__squatReserveAudit=async(reference=null)=>{
   if(reference?.nominalStance){
    const {visualSquatStance}=await import("/qa/ct-visual-squat.mjs");
    const {captureVisualSquatMeshTransforms}=await import("/qa/ct-visual-squat-orbit.mjs");
+   const {fitPlantarTangentPlane}=await import("/qa/ct-plantar-support.mjs");
    const baseline=poseVector(visualSquatStance.v,visualSquatStance.knee,visualSquatStance.lean,new THREE.Matrix4());
    const baselineId="published-visual-stance";
    const nominalRanges=Object.fromEntries(sideNames.map(side=>[side,ctSubtalarProfile(side).range]));
@@ -617,6 +618,8 @@ window.__squatReserveAudit=async(reference=null)=>{
    const widthRangeMm=[shoulderWidthMm,1.3*shoulderWidthMm];
    const stanceSign=Math.sign(contexts.r.heel.z-contexts.l.heel.z);
    const kneeStart=5;
+   const originalContacts=Object.fromEntries(sideNames.map(s=>[s,contexts[s].contact]));
+   const seedTargets=Object.fromEntries(sideNames.map(s=>[s,contexts[s].targets]));
    const soleOrientation=([heel,medial,lateral])=>{
     const forward=medial.clone().lerp(lateral,.5).sub(heel).normalize();
     const normal=forward.clone().cross(medial.clone().sub(lateral)).normalize();
@@ -627,15 +630,28 @@ window.__squatReserveAudit=async(reference=null)=>{
    };
    const referenceSole=Object.fromEntries(sideNames.map(side=>{
     const c=contexts[side];
-    return [side,{donor:soleOrientation([c.heel,c.medHead,c.latHead]),published:soleOrientation(c.contact(baseline.r)),
+    const landmarks=[c.heel,c.medHead,c.latHead],published=c.contact(baseline.r);
+    const calc=baseline.r.moves.get("calcn_"+side),mid=baseline.r.lowerExtras.get(side).midDelta;
+    const placed=c.soleRegions.map((region,i)=>region.map(p=>{
+     const point=p.clone().applyMatrix4(calc);
+     return i===0?point:point.applyMatrix4(mid);
+    }));
+    const tangent=(regions,anchors)=>{
+     const fit=fitPlantarTangentPlane({regions,landmarks:anchors});
+     return {normal:fit.normal.toArray(),pointsM:fit.points.map(p=>p.toArray()),spreadMm:fit.spreadMm,deviationDeg:fit.deviationDeg,
+      rollDeg:Math.atan2(fit.normal.z,fit.normal.y)/rad,proxyRollDeg:soleOrientation(anchors).rollDeg};
+    };
+    return [side,{donor:soleOrientation(landmarks),published:soleOrientation(published),
+     tangent:{kind:"sampled CT bone tangency, three named plantar regions",donor:tangent(c.soleRegions,landmarks),published:tangent(placed,published)},
      samplingSensitivity:[.05,.12,.25].map(fraction=>({fraction,orientation:soleOrientation(c.soleLandmarks(fraction))}))}];
    }));
    const nativeHeading=Object.fromEntries(sideNames.map(side=>{
     const [heel,a,b]=contexts[side].targets,forward=a.clone().lerp(b,.5).sub(heel);
     return [side,Math.atan2(forward.z,forward.x)/rad];
    }));
-   const configs=[6,0].flatMap(reserve=>[1,1.15,1.3].flatMap(widthScale=>[10,20].flatMap(yawGoal=>
+   const grid=[6,0].flatMap(reserve=>[1,1.15,1.3].flatMap(widthScale=>[10,20].flatMap(yawGoal=>
     [[5,-5],[10,-10]].map(seed=>({reserve,widthScale,yawGoal,seed})))));
+   const configs=["landmarks","tangency"].flatMap(supportModel=>grid.map((cfg,index)=>({...cfg,index,supportModel})));
    const fits=[];
    const fitCfg={flatWeight:5,forwardWeight:.18,widthWeight:.7,widthCapWeight:2,widthCapMm:widthRangeMm[1]-3,
     yawWeight:1.75,subtalarRangeBySide:nominalRanges};
@@ -643,7 +659,13 @@ window.__squatReserveAudit=async(reference=null)=>{
     const {os,gs}=contexts[side],f=os.get("FEMUR"),p=os.get("PATELLA");
     return collisionHit(gs.get("FEMUR"),gs.get("PATELLA"),world(f,rig),world(p,rig));
    });
-   for(const [index,{reserve,widthScale,yawGoal,seed}] of configs.entries()){
+   for(const {index,supportModel,reserve,widthScale,yawGoal,seed} of configs){
+    for(const side of sideNames){
+     const c=contexts[side];
+     c.targets=seedTargets[side];
+     const anchors=supportModel==="tangency"?referenceSole[side].tangent.donor.pointsM.map(vec):undefined;
+     c.contact=(rig,points=anchors)=>originalContacts[side](rig,points);
+    }
     const seedLegs=sideNames.map(side=>{
      const signedYaw=yawGoal*stanceSign*(side==="r"?1:-1);
      const {p}=levelLeg(side,kneeStart,seed[0],seed[1],nativeHeading[side]-signedYaw);
@@ -671,7 +693,8 @@ window.__squatReserveAudit=async(reference=null)=>{
      if(!leg.hipAllowed)rejections.push(side+" hip envelope");
      if(leg.hits.length)rejections.push(side+" mesh intersections");
     }
-    const row={id:"nominal-"+(index+1),widthGoalMm:widthGoal,yawGoalDeg:yawGoal,seedAnkleSubtalarDeg:seed,reserveSeedDeg:reserve,
+    const row={id:(supportModel==="landmarks"?"nominal-":"tangent-")+(index+1),supportModel,widthGoalMm:widthGoal,
+     yawGoalDeg:yawGoal,seedAnkleSubtalarDeg:seed,reserveSeedDeg:reserve,
      widthMm:w.width,signedWidthMm:signedWidth,yawDeg:Object.fromEntries(sideNames.map((s,i)=>[s,w.forward[i]])),flatMaxMm:w.flatMaxMm,floorY,
      parameters:p.legs,knees:p.knee,leanDeg:p.lean,supportPts,supportProjection,checks,patellaHits,iterations:fitted.iterations,score:fitted.score,
      geometryPass:rejections.length===0,balanceProxyPass:margin>=0,rejections};
@@ -679,8 +702,12 @@ window.__squatReserveAudit=async(reference=null)=>{
     console.log("NOMINAL STANCE "+JSON.stringify({id:row.id,widthMm:row.widthMm,flatMaxMm:row.flatMaxMm,margin,rejections,parameters:p.legs}));
     await new Promise(resolve=>setTimeout(resolve,0));
    }
-   fits.sort((a,b)=>a.row.rejections.length-b.row.rejections.length||Number(b.row.balanceProxyPass)-Number(a.row.balanceProxyPass)||a.row.score-b.row.score);
-   const closest=fits[0];
+   for(const side of sideNames)contexts[side].contact=originalContacts[side];
+   const rank=(a,b)=>a.row.rejections.length-b.row.rejections.length||Number(b.row.balanceProxyPass)-Number(a.row.balanceProxyPass)||a.row.score-b.row.score;
+   const fittedLandmarks=fits.filter(({row})=>row.supportModel==="landmarks").sort(rank);
+   const fittedTangency=fits.filter(({row})=>row.supportModel==="tangency").sort(rank);
+   const bestPrimary=fittedLandmarks[0],bestSensitivity=fittedTangency[0];
+   const closest=bestPrimary.row.geometryPass?bestPrimary:fits.slice().sort(rank)[0];
    const comparison={baseline:baselineId,candidate:closest.row.id};
    const views=[],tracks={};
    const cameras=[["front",[1,.025,0]],["side",[0,.025,1]],["oblique",[1,.06,1]]];
@@ -709,18 +736,22 @@ window.__squatReserveAudit=async(reference=null)=>{
      }finally{scene.remove(grid);grid.geometry.dispose();grid.material.dispose();}
     };
     capture("baseline",baseline,visualSquatStance.floorY,"Опубликованная стойка");
-    capture("candidate",closest.pose,closest.row.floorY,closest.row.geometryPass?"Стойка в исходных диапазонах":"Проба в исходных диапазонах · диагностика");
+    const caption=closest.row.supportModel==="tangency"?"Проба по касательным костным точкам · диагностика":
+     closest.row.geometryPass?"Стойка в исходных диапазонах":"Проба в исходных диапазонах · диагностика";
+    capture("candidate",closest.pose,closest.row.floorY,caption);
    }finally{
     delete window.__visualSquatCapturing;
     rigDeltaModel=original;apply(0);visibility();fit();
    }
-   const trials=fits.map(({row})=>row);
+   const trials=fittedLandmarks.map(({row})=>row);
+   const surfaceSensitivity={kind:"tangent surface landmarks substituted for the same three anatomical regions",trials:fittedTangency.map(({row})=>row),
+    best:bestSensitivity.row.id,geometryCandidate:bestSensitivity.row.geometryPass?bestSensitivity.row.id:null};
    return {pictures,nominalStance:{kind:"CT stance sensitivity with nominal joint ranges",referenceSequence:model.reference,
     calibration:{space:"CT metres, +X anterior, +Y superior, +Z right",ankleDeg:Object.fromEntries(sideNames.map(s=>[s,contexts[s].range])),
      subtalarDeg:nominalRanges,shoulderWidthMm,shoulderWidthLandmark:"AC joint center distance used as a biacromial proxy",widthRangeMm,
      stanceSign,ankleReserveSeedsDeg:[6,0],footHeading:"heel to midpoint of first and fifth metatarsal heads",
      contactThresholdMm:5,referenceSole},
-    trials,selected:closest.row.geometryPass?closest.row.id:null,comparison,views,tracks}};
+    trials,selected:bestPrimary.row.geometryPass?bestPrimary.row.id:null,surfaceSensitivity,comparison,views,tracks}};
   }
   if(reference?.visualSquat){
    const {visualSquatDuration,visualSquatFps,visualSquatSample,plantedPelvisTranslation,

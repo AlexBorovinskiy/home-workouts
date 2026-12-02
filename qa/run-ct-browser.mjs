@@ -116,7 +116,7 @@ async function saveNominalStance(){
   await fs.writeFile(path.join(folder,name),image);
   written.add(name);
  }
- const {kind,referenceSequence,trials,selected,comparison,partial}=nominalStance;
+ const {kind,referenceSequence,trials,selected,comparison,partial,surfaceSensitivity}=nominalStance;
  const chosen=trials.find(trial=>trial.id===selected);
  const summary={
   kind,referenceSequence,
@@ -126,6 +126,8 @@ async function saveNominalStance(){
   balanceProxyPassCount:trials.filter(trial=>trial.balanceProxyPass===true).length,
   geometryAndBalancePassCount:trials.filter(trial=>trial.geometryPass===true&&trial.balanceProxyPass===true).length,
   selected:selected??null,comparison,
+  ...(surfaceSensitivity?{surfaceSensitivity:{trialCount:surfaceSensitivity.trials.length,best:surfaceSensitivity.best,
+   geometryCandidate:surfaceSensitivity.geometryCandidate}}:{}),
   partialReported:partial!=null,
   images:expected.filter(name=>written.has(name)),
  };
