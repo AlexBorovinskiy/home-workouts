@@ -380,7 +380,8 @@ The support optimizer explicitly fitted heel and forefoot contact under
 the original width and angular limits. Six of 24 trials passed, covering
 three distinct fitted poses. The narrowest passing pose was 398.86 mm.
 The [browser run](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47068823291)
-exported 126 matched views.
+exported 126 matched views. [Direct comparison](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/2dc580e19c090990f101b30ca5f82d8f918f1a20/stance-closeups.jpg)
+· [checked sample replay](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/2dc580e19c090990f101b30ca5f82d8f918f1a20/soft-contact-checked-samples.mp4).
 
 The selected `medial-thick-nominal-strict-22` pose has width 425.89 mm,
 active support at both heels and at least one forefoot patch per side,
@@ -395,6 +396,12 @@ This result uses the original talocrural and subtalar limits.
 |---|---|---|
 | SOFT-CONTACT-STRICT-QA · QA | READY · source `31987532ac76aa65e2fd0fb63e1ba3423d56da59`, [strict archive](https://github.com/AlexBorovinskiy/home-workouts/raw/42d38dae932939a59e410a65951e3af1292abfc8/soft-contact-stance.zip) | Independently recompute the original range checks, distinct accepted fits, contact hull and zero-penetration return. |
 | SOFT-CONTACT-RESERVE · DEV/COORD | READY · source `31987532ac76aa65e2fd0fb63e1ba3423d56da59`, [strict starting fits](https://github.com/AlexBorovinskiy/home-workouts/raw/42d38dae932939a59e410a65951e3af1292abfc8/soft-contact-stance.zip) and [donor ray report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/597560ccfc1b06842d0b9575e79016ee74d9ccd6/plantar-rays.json) | Use the 399 mm and wider qualified starts to compare achievable talocrural reserve with the fixed donor-shape sensitivity. Keep actual support and the original angle limits explicit. |
+
+The donor reserve comparison is in progress at
+`525d817fe9785ebff98dcfebfcce4da46b2842eb`. The branch tests fixed
+side-specific donor medians from the ray report and attempts bilateral
+reserve floors of 0°, 2°, 4° and 6° with the original joint ranges.
+[CT run](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47071290608).
 
 ### Joint refinement assignments
 
