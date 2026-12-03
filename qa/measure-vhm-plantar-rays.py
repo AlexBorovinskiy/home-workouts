@@ -1,4 +1,4 @@
-"""Sample preliminary plantar bone-to-air distances from registered donor CT crops."""
+"""Sample plantar bone-to-exterior distances from registered donor CT crops."""
 
 import argparse
 import json
@@ -17,11 +17,13 @@ sha256, load_stl, download = (CROP_TOOLS[key] for key in ("sha256", "load_stl", 
 SIDES = {"r": "RIGHT", "l": "LEFT"}
 REGIONS = {"heel": "CALCANEUS", "mt1": "METATARSAL_1", "mt5": "METATARSAL_5"}
 OFFSET_MM = np.arange(-3, 35.01, .25)
-AIR_THRESHOLDS_HU = (-650, -500, -350)
-PRIMARY_AIR_HU = -500
-AIR_MIN_RUN_MM = 2.5
+EXTERIOR_THRESHOLDS_NATIVE = (350, 500, 650)
+PRIMARY_EXTERIOR_NATIVE = 500
+EXTERIOR_MIN_RUN_MM = 2.5
+MIN_CORTICAL_NATIVE = 1100
 MAX_MESH_RESIDUAL_MM = .15
 PATCH_PREVIEW_SHA = "e8867d74c05354fd6b894cea3dfc66e724b2c7fa87bddbb191d83985fc3b3216"
+INTENSITY_BASELINE_PREVIEW = "384654e4c3e5fc21020c2d415ece71f612bab093"
 
 
 def as_matrix(values):
@@ -91,22 +93,22 @@ def sample_ct(data, mesh_to_crop, points):
                            mode="constant", cval=np.nan, order=1, prefilter=False).reshape(coords.shape[:-1])
 
 
-def skin_edge(profile, threshold_hu):
+def skin_edge(profile, threshold_native):
     finite = np.isfinite(profile)
     inner = (OFFSET_MM >= -2.5) & (OFFSET_MM <= 1) & finite
-    if not inner.any() or np.max(profile[inner]) < 200:
+    if not inner.any() or np.max(profile[inner]) < MIN_CORTICAL_NATIVE:
         return None, "no-cortical-evidence"
-    run = int(np.ceil(AIR_MIN_RUN_MM/(OFFSET_MM[1] - OFFSET_MM[0]))) + 1
-    for i in np.flatnonzero((OFFSET_MM >= 1) & (profile < threshold_hu)):
-        if not finite[i-1] or profile[i-1] < threshold_hu or i+run > len(profile):
+    run = int(np.ceil(EXTERIOR_MIN_RUN_MM/(OFFSET_MM[1] - OFFSET_MM[0]))) + 1
+    for i in np.flatnonzero((OFFSET_MM >= 1) & (profile < threshold_native)):
+        if not finite[i-1] or profile[i-1] < threshold_native or i+run > len(profile):
             continue
-        if not np.all(profile[i:i+run] < threshold_hu):
+        if not np.all(profile[i:i+run] < threshold_native):
             continue
-        weight = (profile[i-1] - threshold_hu) / (profile[i-1] - profile[i])
+        weight = (profile[i-1] - threshold_native) / (profile[i-1] - profile[i])
         return float(OFFSET_MM[i-1] + weight*(OFFSET_MM[i] - OFFSET_MM[i-1])), "sampled"
     if not finite[-1]:
-        return None, "no-sustained-air-before-crop-boundary"
-    return None, "no-sustained-air-within-ray"
+        return None, "no-sustained-exterior-before-crop-boundary"
+    return None, "no-sustained-exterior-within-ray"
 
 
 def quantiles(values):
@@ -142,7 +144,7 @@ def draw_review(data, mesh_to_crop, direction, sample, region_id, outfile):
     image.paste(Image.fromarray(scaled.astype(np.uint8)).convert("RGB"), (0, 45))
     draw = ImageDraw.Draw(image)
     draw.text((10, 9), f"{region_id} | donor CT outward ray", fill="#edf6ff")
-    draw.text((10, 26), "# lime: bone mesh     # blue: tissue-to-air estimate", fill="#b9c9dd")
+    draw.text((10, 26), "Lime: bone mesh. Blue: tissue boundary estimate.", fill="#b9c9dd")
     x = width//2
     y0 = 45 + int(np.interp(0, distance, np.arange(height)))
     depth = sample["thicknessMm"]
@@ -152,7 +154,7 @@ def draw_review(data, mesh_to_crop, direction, sample, region_id, outfile):
     if depth is not None:
         draw.ellipse((x-4, end-4, x+4, end+4), outline="#65e5ff", width=2)
         draw.text((x+12, end-4), f"{depth:.1f} mm (one ray)", fill="#65e5ff")
-    draw.text((10, height+53), f"Native window {low:.0f}–{high:.0f}. Voxel spacing ~1 mm.", fill="#b9c9dd")
+    draw.text((10, height+53), f"Native window {low:.0f} to {high:.0f}. Voxel spacing: about 1 mm.", fill="#b9c9dd")
     image.save(outfile, quality=91)
 
 
@@ -162,12 +164,12 @@ def analyze(data, mesh_to_crop, points, faces, direction):
     profiles = sample_ct(data, mesh_to_crop, volume_points)
     rows = []
     for anchor, profile in zip(origins, profiles):
-        measured = {str(threshold): skin_edge(profile, threshold) for threshold in AIR_THRESHOLDS_HU}
-        primary, status = measured[str(PRIMARY_AIR_HU)]
+        measured = {str(threshold): skin_edge(profile, threshold) for threshold in EXTERIOR_THRESHOLDS_NATIVE}
+        primary, status = measured[str(PRIMARY_EXTERIOR_NATIVE)]
         rows.append({
             "bonePointLpsMm": anchor.tolist(), "status": status, "thicknessMm": primary,
             "skinPointLpsMm": (anchor + primary*direction).tolist() if primary is not None else None,
-            "byAirThresholdMm": {key: value for key, (value, _) in measured.items()},
+            "byExteriorThresholdNativeMm": {key: value for key, (value, _) in measured.items()},
             "nativeIntensity": [round(float(value), 2) if np.isfinite(value) else None for value in profile],
         })
     usable = [row for row in rows if row["thicknessMm"] is not None]
@@ -180,8 +182,8 @@ def analyze(data, mesh_to_crop, points, faces, direction):
         },
         "thickness": nominal,
         "thresholdSensitivity": {str(t): quantiles([
-            row["byAirThresholdMm"][str(t)] for row in rows if row["byAirThresholdMm"][str(t)] is not None
-        ]) for t in AIR_THRESHOLDS_HU},
+            row["byExteriorThresholdNativeMm"][str(t)] for row in rows if row["byExteriorThresholdNativeMm"][str(t)] is not None
+        ]) for t in EXTERIOR_THRESHOLDS_NATIVE},
         "rayValidityCounts": {status: sum(row["status"] == status for row in rows)
                               for status in sorted({row["status"] for row in rows})},
     }
@@ -225,13 +227,20 @@ def main():
     base = f"https://huggingface.co/datasets/{native['repository']}/resolve/{native['revision']}/"
     bilateral = {side: get_crop(args.crops, crops, side) for side in SIDES.values()}
     report = {
-        "kind": "preliminary-ct-bone-to-air-rays",
-        "scope": "Single donor acquisition with unknown loading. Air threshold is an estimate of the skin boundary. Manual anatomical review is pending. No rig calibration or applied force inferred.",
+        "kind": "preliminary-ct-bone-to-exterior-rays",
+        "scope": "Single donor acquisition with unknown loading. The transition to low native intensity estimates the skin boundary and remains subject to manual anatomical review. No rig calibration or applied force inferred.",
         "source": native, "cropRun": "47047674131", "patchRelease": "3d331ad07d204045381f5e3b96334b278df00db7",
         "patchSourceCommit": patches["sourceCommit"], "patchSha256": PATCH_PREVIEW_SHA,
         "voxelSpacingMm": crops["originalVoxelSpacingMm"], "voxelCoordinates": "Donor STL native LPS millimetres.",
-        "primaryAirThresholdHu": PRIMARY_AIR_HU, "airThresholdsHu": AIR_THRESHOLDS_HU,
-        "airPersistenceMm": AIR_MIN_RUN_MM, "rayPitchMm": float(OFFSET_MM[1] - OFFSET_MM[0]),
+        "intensityCalibration": {
+            "units": "native voxel intensity; no HU conversion",
+            "baselinePreview": INTENSITY_BASELINE_PREVIEW,
+            "observations": "The original 216 profiles show exterior intensities mostly under 150 and near-mesh soft-tissue medians around 950–1050. Both crops were observed before choosing a common intensity cutoff.",
+            "primaryExteriorThreshold": PRIMARY_EXTERIOR_NATIVE,
+            "exteriorThresholdSensitivity": EXTERIOR_THRESHOLDS_NATIVE,
+            "minimumCorticalIntensity": MIN_CORTICAL_NATIVE,
+        },
+        "exteriorPersistenceMm": EXTERIOR_MIN_RUN_MM, "rayPitchMm": float(OFFSET_MM[1] - OFFSET_MM[0]),
         "nativeIntensityOffsetsMm": OFFSET_MM.tolist(),
         "cropNativeIntensity": {side: describe_intensity(data[::3, ::3, ::3]) for side, (data, _, _) in bilateral.items()},
         "meshResidualLimitMm": MAX_MESH_RESIDUAL_MM, "regions": {},
