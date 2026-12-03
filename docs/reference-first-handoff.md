@@ -346,6 +346,31 @@ The estimated shape is tied to one donor acquisition.
 | SOFT-DONOR-SHAPE · DEV/COORD | READY · source `0fdda5ee73f374bae9e3945771c1c9a57529d11a`, [ray report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/597560ccfc1b06842d0b9575e79016ee74d9ccd6/plantar-rays.json), [paired CT controls](https://github.com/AlexBorovinskiy/home-workouts/raw/3d331ad07d204045381f5e3b96334b278df00db7/soft-contact-stance.zip) | Replay the separate donor-shape scenario using one fixed side-specific profile. Compare floor movement, heel and forefoot support, and motion reserve under the original joint bounds. |
 | SOFT-DONOR-RAYS-QA · QA | READY · source `0fdda5ee73f374bae9e3945771c1c9a57529d11a`, [ray profiles and MPRs](https://github.com/AlexBorovinskiy/home-workouts/tree/597560ccfc1b06842d0b9575e79016ee74d9ccd6) | Recompute sustained crossings at native intensities 350, 500 and 650 and verify the CT affine, left/right IDs, units and status of outliers. |
 
+### Checked shallow return
+
+Source `d267e99f9a362419ba132118651a21fbdf645ad2` returned from
+`medial-thick-sampled-stance-12` by checking the descent poses in reverse
+order. The 11 poses returned to the exact standing matrices. Added knee
+flexion reached 11.25° and pelvis drop reached 10.36 mm. Maximum planar
+surface drift was 0.85 mm, minimum bone clearance was 3.55 mm, and the
+minimum active support proxy margin was +2.72 mm. The compression schedule
+and geometry checks passed at each sample. The fixed 16/18/7.4 mm
+profile uses the historical sampled subtalar interval, with the original
+talocrural caps and zero talocrural reserve in the starting stance.
+This kinematic sample replay establishes the geometric return. Continuous
+intermediate validity and independently solved ascent remain open.
+
+The [new interactive ZIP](https://github.com/AlexBorovinskiy/home-workouts/raw/940bca4fe1386ff9aa6f3a98ad6eaae0cf945e02/soft-contact-stance.zip)
+contains 144 views, the browser player and the exact matrices. ZIP SHA256
+`f236d37c5145d736875390acd9bef2ab2a64fbdc8529d16302fc9cfdb3405954`.
+[CT browser run](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47067879388)
+· [paired plantar views](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/940bca4fe1386ff9aa6f3a98ad6eaae0cf945e02/stance-closeups.jpg)
+· [checked sample replay](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/940bca4fe1386ff9aa6f3a98ad6eaae0cf945e02/soft-contact-checked-samples.mp4).
+
+| Assignment | Status and immutable inputs | Deliverable |
+|---|---|---|
+| SOFT-CONTACT-RETRACE-QA · QA | READY · capture source `d267e99f9a362419ba132118651a21fbdf645ad2`, [11 pose matrices, player and checks](https://github.com/AlexBorovinskiy/home-workouts/raw/940bca4fe1386ff9aa6f3a98ad6eaae0cf945e02/soft-contact-stance.zip) | Verify the three independent joints and loaded contact at each retained pose. Confirm the exact reversed matrix and compression pairs and state which checks remain to establish intermediate continuity. |
+
 ### Joint refinement assignments
 
 Use the [accepted deep-squat baseline](https://github.com/AlexBorovinskiy/home-workouts/raw/d36a77e01b696c22538233cab4ff6832b93f3593/visual-squat.zip)
