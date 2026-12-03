@@ -1,7 +1,7 @@
-name: CT soft-contact stance
+name: CT soft-contact stance variants
 on:
   push:
-    branches: ['codex/soft-contact-stance']
+    branches: ['codex/soft-contact-stance-variants']
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/codex/soft-contact-stance'
+    if: github.ref == 'refs/heads/codex/soft-contact-stance-variants'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -56,6 +56,8 @@ jobs:
                                   "passed": sum(trial["calibrationModel"] == name and trial["passed"] for trial in fit["trials"])}
                          for name in sorted({trial["calibrationModel"] for trial in fit["trials"]})},
               "selected": fit["selected"],
+              "morphology": fit["comparison"]["morphology"],
+              "motionComparisons": fit["motionComparisons"],
               "comparison": {k: fit["comparison"]["diagnostics"][k] for k in ("id", "support", "jointGates", "gates")},
               "motion": {k: motion[k] for k in ("status", "peakKneeDeg", "depthMm", "returnedToStanding") if k in motion},
               "renderedViews": len(report["views"]),
@@ -110,7 +112,7 @@ jobs:
                       archive.write(file, file.name)
           PY
           cd "$GITHUB_WORKSPACE"
-          preview_ref=refs/heads/preview/soft-contact-stance
+          preview_ref=refs/heads/preview/soft-contact-stance-variants
           if git ls-remote --exit-code origin "$preview_ref" >/dev/null; then
             git fetch --no-tags origin "$preview_ref"
             git switch --detach FETCH_HEAD

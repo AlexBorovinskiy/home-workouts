@@ -450,6 +450,7 @@ window.__squatReserveAudit=async(reference=null)=>{
   const stanceSign=Math.sign(contexts.r.heel.z-contexts.l.heel.z);
   const crossed=Math.max(0,160-(R.z-L.z)*stanceSign*1000);
   const errors=[...supportErrors.map(gap=>gap*(cfg.flatWeight??2)),...balancePenalty,
+    ...(cfg.padFitResidual?.(soft,b)??[]),
     .12*b.nominal.apFromSupportCenterMm,.15*b.nominal.mlFromSupportCenterMm,
     (cfg.widthWeight??.25)*(width-widthGoal),.6*(R.x-L.x)*1000,2*crossed,
     (cfg.widthCapWeight??0)*Math.max(0,width-(cfg.widthCapMm??470)),
@@ -615,7 +616,8 @@ window.__squatReserveAudit=async(reference=null)=>{
   if(reference?.softContactStance){
    const {contact}=await import("/experiments/soft-contact/contact.mjs");
    const {softContactRegions,softContactThresholds,registerSoftContactRegion,contactModes,contactMatricesFromTrack,
-    fitBoundedSoftContact,softContactLimits,probeSoftContactSensitivity,moderateCompression}=await import("/qa/ct-soft-contact-stance.mjs");
+    fitBoundedSoftContact,softContactLimits,probeSoftContactSensitivity,moderateCompression,
+    applySoftContactMorphology,softContactMorphologies}=await import("/qa/ct-soft-contact-stance.mjs");
    const {captureVisualSquatMeshTransforms,visualSquatMeshKey}=await import("/qa/ct-visual-squat-orbit.mjs");
    const {runSoftContactMotion}=await import("/qa/ct-soft-contact-motion.mjs");
    const {renderSoftContactComparison}=await import("/qa/ct-soft-contact-view.mjs");
@@ -665,13 +667,17 @@ window.__squatReserveAudit=async(reference=null)=>{
    };
    const contactMatrices=rig=>Object.fromEntries(regions.map(({bone})=>
     [bone,world(patchMeshes.get(bone),rig).multiply(restMatrixByKey.get(bone)).toArray()]));
-   const buildPose=(id,ground,track,diagnostics,{standing=null,compression=moderateCompression(regions),sensitivity=false}={})=>{
+   const morphologyIds=Object.keys(softContactMorphologies);
+   const patchProfiles=Object.fromEntries(morphologyIds.map(id=>[id,applySoftContactMorphology(regions,id)]));
+   const buildPose=(id,ground,track,diagnostics,{standing=null,compression=moderateCompression(regions),sensitivity=false,morphology="nominal"}={})=>{
     const {meshKeys,matrices}=track,regionContactMatrices=contactMatricesFromTrack(regions,meshKeys,matrices);
-    const modes=contactModes(regions,regionContactMatrices,ground,compression,standing);
-    return {id,floorY:ground,meshKeys,matrices,regionContactMatrices,modes,
+    const modes=contactModes(patchProfiles[morphology],regionContactMatrices,ground,compression,standing);
+    return {id,floorY:ground,meshKeys,matrices,regionContactMatrices,modes,morphology,
      contactSummary:Object.fromEntries(Object.entries(modes).map(([label,rows])=>[label,softContactLimits(rows)])),diagnostics,
      ...(sensitivity?{sensitivity:probeSoftContactSensitivity(regions,regionContactMatrices,ground),
-      floorRefit:fitBoundedSoftContact(regions,regionContactMatrices)}:{})};
+      floorRefit:fitBoundedSoftContact(patchProfiles[morphology],regionContactMatrices),
+      morphologySensitivity:Object.fromEntries(morphologyIds.map(profile=>[profile,
+       fitBoundedSoftContact(patchProfiles[profile],regionContactMatrices)]))}:{})};
    };
    const kneeCaps=rig=>sideNames.filter(s=>{
     const {os,gs}=contexts[s];
@@ -722,20 +728,33 @@ window.__squatReserveAudit=async(reference=null)=>{
      const pose=buildPose("squat-"+phase,visualTrack.floorY,{meshKeys:visualTrack.meshKeys,matrices:track.matrices},
       {source:"visual-squat",representation:"exact pinned bone matrices",index,t:row.t,phase:row.phase,depthMm:row.depthMm,
        jointFlags:{ankle:row.anklesOutsideEnvelope,hip:row.hipsOutsideEnvelope},kneeDeg:row.kneeDeg,
+       ankleTwistDeg:Object.fromEntries(sideNames.map(s=>[s,row.ankleFit[s].ct.twistDeg])),
        intersectionPairs:row.intersectionPairs,balanceProxyMm:row.fixedMarginMm??row.checks.balance.worstMarginMm},
       {standing:visualStanding,sensitivity:true});
      visualStanding??=pose.modes;replay.push(pose);
     }
     const fitRows=[];
     const settings=[6,3,0].flatMap(reserve=>[1.1,1.25].flatMap(widthScale=>[16,24].map(yaw=>({reserve,widthScale,yaw}))));
-    for(const [calibrationModel,ranges,seedTrial] of [["nominal",nominalRanges,nominalTrial],["sampled-stance",historicalRanges,coupledTrial]]){
-     const supportFit=rig=>fitBoundedSoftContact(regions,contactMatrices(rig));
+    const configurations=morphologyIds.flatMap(morphology=>[
+     {morphology,calibrationModel:"nominal",ranges:nominalRanges,seedTrial:nominalTrial},
+     {morphology,calibrationModel:"sampled-stance",ranges:historicalRanges,seedTrial:coupledTrial}
+    ]);
+    for(const {morphology,calibrationModel,ranges,seedTrial} of configurations){
+     const patches=patchProfiles[morphology],preferredCompression=moderateCompression(patches);
+     const supportFit=rig=>fitBoundedSoftContact(patches,contactMatrices(rig),undefined,{preferredCompression});
+     const padFitResidual=(soft,b)=>{
+      // Predict balance on the actual low points. The final gate independently
+      // uses the vertices touching the floor, excluding any unsupported pad.
+      const polygon=hull(soft.contactPointsM.map(vec));
+      return b.proxies.map(({point})=>3*Math.max(0,5-(polygon.length>=3?margin(polygon,vec(point)):-25)));
+     };
      for(const [index,{reserve,widthScale,yaw}] of settings.entries()){
       const seed=[...sideNames.flatMap(s=>{
        const p=seedTrial.parameters[s];return [...p.slice(0,3),p[4],p[5]];
       }),seedTrial.knees.r,seedTrial.knees.l,seedTrial.leanDeg];
+      if(yaw===16&&widthScale===1.25)for(const i of [10,11])seed[i]=Math.max(4,seed[i]);
       const widthGoal=widthScale*shoulderWidthMm;
-      const fitted=fitStance(seed,widthGoal,yaw,{reserve,subtalarRangeBySide:ranges,supportFit,
+      const fitted=fitStance(seed,widthGoal,yaw,{reserve,subtalarRangeBySide:ranges,supportFit,padFitResidual,
        flatWeight:25,widthWeight:.7,widthCapWeight:2,widthCapMm:widthRangeMm[1]-3,yawWeight:1.75,forwardWeight:.18});
       const {p,soft,width,forward,pts}=fitted.w,rig=p.r;
       floorY=soft.floorY;
@@ -743,7 +762,7 @@ window.__squatReserveAudit=async(reference=null)=>{
       const checks=inspect(rig,p.legs),patellaHits=kneeCaps(rig),signedWidthMm=(pts[0].z-pts[3].z)*stanceSign*1000;
       const distalHits=Object.fromEntries(sideNames.map(s=>[s,contexts[s].distalHits(rig)]));
       const fullBoneFloor=Object.fromEntries(sideNames.map(s=>[s,boneFloor(s,rig,floorY)]));
-      const modes=contactModes(regions,contactMatrices(rig),floorY,soft.compression);
+      const modes=contactModes(patches,contactMatrices(rig),floorY,soft.compression);
       const support=softContactLimits(modes.compressed);
       const active=activeSurface(modes.compressed,floorY,checks.balance.proxies);
       const jointGates=Object.fromEntries(sideNames.map(s=>{
@@ -763,35 +782,58 @@ window.__squatReserveAudit=async(reference=null)=>{
        geometry:patellaHits.length===0&&checks.crossHits.length===0&&Object.values(jointGates).every(g=>
         g.ankleAllowed&&g.subtalarAllowed&&g.hipAllowed&&!g.meshHits.length&&!g.distalMeshHits.length)
       };
-      const row={id:calibrationModel+"-"+(index+1),calibrationModel,reserveSeedDeg:reserve,parameters:p.legs,
+      const row={id:morphology+"-"+calibrationModel+"-"+(index+1),morphology,calibrationModel,reserveSeedDeg:reserve,parameters:p.legs,
        knees:p.knee,leanDeg:p.lean,floorY,widthMm:width,signedWidthMm,yawDeg:{r:forward[0],l:forward[1]},
        support,active,checks,jointGates,patellaHits,fullBoneFloor,compression:soft.compression,floorIntervals:soft.intervals,
        score:fitted.score,gates,passed:Object.values(gates).every(Boolean)};
-      fitRows.push({p,row,ranges});
+      fitRows.push({p,row,ranges,patches});
       console.log("SOFT CONTACT STANCE "+JSON.stringify({id:row.id,reserve,passed:row.passed,support,activeMargin:active.worstMarginMm,gates,parameters:p.legs}));
       await new Promise(resolve=>setTimeout(resolve,0));
      }
     }
     const rank=(a,b)=>Number(b.row.passed)-Number(a.row.passed)||
      Object.values(a.row.gates).filter(x=>!x).length-Object.values(b.row.gates).filter(x=>!x).length||
-     b.row.reserveSeedDeg-a.row.reserveSeedDeg||a.row.score-b.row.score;
+     Math.min(...Object.values(b.row.jointGates).map(g=>g.ankleReserveDeg))-
+     Math.min(...Object.values(a.row.jointGates).map(g=>g.ankleReserveDeg))||a.row.score-b.row.score;
     const sorted=fitRows.slice().sort(rank);
-    const selected=sorted.find(x=>x.row.passed&&x.row.calibrationModel==="nominal")??sorted.find(x=>x.row.passed);
+    const qualified=sorted.filter(x=>x.row.passed);
+    const favored=qualified.find(x=>x.row.calibrationModel==="nominal"&&x.row.morphology==="nominal")??
+     qualified.find(x=>x.row.calibrationModel==="nominal")??qualified[0];
+    const starts=new Map();
+    for(const trial of [favored,...qualified].filter(Boolean)){
+     const key=trial.row.morphology+"/"+trial.row.calibrationModel;
+     if(!starts.has(key))starts.set(key,trial);
+    }
+    const motionTrials=[];
+    for(const candidate of starts.values()){
+     floorY=candidate.row.floorY;
+     for(const side of sideNames)contexts[side].targets=baselineTargets[side];
+     const motion=await runSoftContactMotion({
+      selected:{pose:candidate.p,floorY,compression:candidate.row.compression,subtalarRanges:candidate.ranges},regions:candidate.patches,
+      getContact:(rig,c,ground)=>contact(candidate.patches,contactMatrices(rig),c,ground),contexts,point:vec,solveMotion,
+      poseVector,inspect,kneeCaps,capture,
+      boneFloor:rig=>Math.min(...sideNames.map(side=>boneFloor(side,rig,floorY).minGapMm))
+     });
+     motionTrials.push({candidate,motion});
+     if(candidate.row.calibrationModel==="nominal"&&motion.returnedToStanding&&motion.peakKneeDeg>=motion.targetKneeDeg)break;
+    }
+    const bestMotion=motionTrials.slice().sort((a,b)=>
+     Number(Boolean(b.motion.returnedToStanding))-Number(Boolean(a.motion.returnedToStanding))||
+     (b.motion.peakKneeDeg??0)-(a.motion.peakKneeDeg??0)||
+     Number(b.candidate.row.calibrationModel==="nominal")-Number(a.candidate.row.calibrationModel==="nominal")||
+     (b.motion.depthMm??0)-(a.motion.depthMm??0))[0];
+    const selected=bestMotion?.motion.peakKneeDeg>0?bestMotion.candidate:favored;
     const shown=selected??sorted[0];
     const pose=buildPose(selected?"soft-stance":"soft-stance-candidate",shown.row.floorY,capture(shown.p.r),shown.row,
-     {compression:shown.row.compression,sensitivity:true});
+     {compression:shown.row.compression,sensitivity:true,morphology:shown.row.morphology});
     const fitReport={trials:fitRows.map(({row})=>row),selected:selected?.row.id??null,comparison:pose,
+     motionComparisons:motionTrials.map(({candidate,motion})=>({stance:candidate.row.id,status:motion.status,
+      returnedToStanding:motion.returnedToStanding??false,peakKneeDeg:motion.peakKneeDeg??0,depthMm:motion.depthMm??0})),
      status:selected?"qualified-soft-contact-stance":"diagnostic-candidate"};
     const motionPoses=[];
     if(selected){
      floorY=selected.row.floorY;
-     for(const side of sideNames)contexts[side].targets=baselineTargets[side];
-     fitReport.motion=await runSoftContactMotion({
-      selected:{pose:selected.p,floorY,compression:selected.row.compression,subtalarRanges:selected.ranges},regions,
-      getContact:(rig,c,ground)=>contact(regions,contactMatrices(rig),c,ground),contexts,point:vec,solveMotion,
-      poseVector,inspect,kneeCaps,capture,
-      boneFloor:rig=>Math.min(...sideNames.map(side=>boneFloor(side,rig,floorY).minGapMm))
-     });
+     fitReport.motion=motionTrials.find(trial=>trial.candidate===selected).motion;
      const {frames,peakKneeDeg,returnedToStanding}=fitReport.motion;
      if(peakKneeDeg>0){
       const samples=[["motion-standing",frames[0]],["motion-peak",frames.find(f=>f.kneeExcursionDeg===peakKneeDeg)]];
@@ -799,7 +841,7 @@ window.__squatReserveAudit=async(reference=null)=>{
       for(const [id,frame] of samples){
        const {track,...diagnostics}=frame;
        const compression=Object.fromEntries(frame.regionChecks.map(r=>[r.id,r.compression]));
-       motionPoses.push(buildPose(id,floorY,track,diagnostics,{compression,standing:pose.modes}));
+       motionPoses.push(buildPose(id,floorY,track,diagnostics,{compression,standing:pose.modes,morphology:selected.row.morphology}));
       }
      }
      fitReport.motion.poses=motionPoses;
@@ -807,14 +849,15 @@ window.__squatReserveAudit=async(reference=null)=>{
     const {pictures,views}=await renderSoftContactComparison({THREE,scene,camera,orbit,meshes,reportImage,regions,poses:[...replay,pose,...motionPoses],
      restore:()=>{rigDeltaModel=original;apply(0);visibility();fit();}});
     return {pictures,softContactStance:{kind:"paired CT plantar soft-contact sensitivity and stance fit",version:1,
-     rigReference:model.reference,source,registration:lowerCTReport,regions,replay,fit:fitReport,views,
+     rigReference:model.reference,source,registration:{...lowerCTReport,donorToReferenceM:{
+      axes:ctReport.axes,commonTranslationM:ctReport.commonTranslationM,source:ctReport.source}},regions,replay,fit:fitReport,views,
      calibration:{units:"metres; positive gap is above floor, column-major local-to-world",nominalRanges,historicalRanges,
       talocruralRanges:Object.fromEntries(sideNames.map(s=>[s,contexts[s].range])),widthRangeMm,
-      supportThresholds:softContactThresholds,activePatchThresholdMm:.25,
+      supportThresholds:softContactThresholds,activePatchThresholdMm:.25,morphologiesMm:softContactMorphologies,
       footRegistration:"BoneHub Visible Human Male CT. Plantar cap from original triangle vertices sharing validated rig matrices. Positions SHA256 describes the parsed mesh buffer.",
       pressureModel:"Uniform extrusion along each registered patch normal, thickness t0*(1-c); no loads or donor soft segmentation inferred.",
       sensitivity:"Three population-informed thickness profiles and 16 heel/forefoot compression pairs per pose. Displayed replay compression fixed at heel 0.4 and forefoot 0.3 across all poses.",
-      stanceFit:"Common nonpenetrating floor fitted only for new standing poses, fixed morphology and bounded per-region compression. Original joint and BVH checks applied. Projection computed against points within 0.25 mm of floor and original proxy hull separately."
+      stanceFit:"Common nonpenetrating floor fitted only for new standing poses, preferring moderate compression within any exact common interval. Morphologies are fixed by region for both feet throughout each round trip. Original joint and BVH checks applied. Projection computed against points within 0.25 mm of floor and original proxy hull separately."
      }}};
    }finally{
     delete window.__visualSquatCapturing;

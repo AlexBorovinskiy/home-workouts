@@ -6,6 +6,17 @@ export const softContactRegions = Object.freeze({
   mt5: {mesh: 'METATARSAL_5', radiusMm: 7, thicknessMm: [7.4, 10.4, 13.4], compression: [0, .15, .30, .45]}
 });
 
+export const softContactMorphologies = Object.freeze({
+  nominal: Object.freeze({heel: 14, mt1: 15, mt5: 10.4}),
+  'medial-thick': Object.freeze({heel: 16, mt1: 18, mt5: 7.4}),
+});
+
+export function applySoftContactMorphology(regions, id) {
+  const profile = softContactMorphologies[id];
+  if (!profile) throw new Error('Unknown plantar morphology ' + id);
+  return regions.map(region => ({...region, thickness: profile[region.region] * .001}));
+}
+
 export const softContactThresholds = Object.freeze({gapMm: 5, penetrationMm: .02});
 const mm = .001;
 const norm = v => Math.hypot(...v);
@@ -87,23 +98,50 @@ export function patchContactIntervals(regions, matrices, {priorCompression, maxC
   return regions.map(r => {
     const m = matrices[r.bone];
     const drop = -transform(m, r.normal, 0)[1] * r.thickness;
-    const boneMin = Math.min(...r.vertices.map(p => transform(m, p)[1]));
+    let boneMin = Infinity, bottom = null;
+    for (const point of r.vertices) {
+      const y = m[1]*point[0] + m[5]*point[1] + m[9]*point[2] + m[13];
+      if (y < boneMin) {
+        boneMin = y;
+        bottom = point;
+      }
+    }
+    const bottomPoint = transform(m, bottom);
+    const normalWorld = transform(m, r.normal, 0);
     if (drop <= 0) throw new Error('Plantar direction points away from floor ' + r.id);
     const prior = priorCompression?.[r.id];
     const bounds = prior === undefined ? [0, r.maxCompression] :
       [Math.max(0, prior - maxCompressionStep), Math.min(r.maxCompression, prior + maxCompressionStep)];
-    return {id: r.id, boneMin, drop, bounds, low: boneMin - drop*(1-bounds[0]), high: boneMin - drop*(1-bounds[1])};
+    return {id: r.id, boneMin, bottomPoint, normalWorld, drop, bounds, low: boneMin - drop*(1-bounds[0]), high: boneMin - drop*(1-bounds[1])};
   });
 }
 
 /** One horizontal plane, one shared morphology; compression varies regionally within the configured bounds. */
 export function fitBoundedSoftContact(regions, matrices, floorY, options) {
   const intervals = patchContactIntervals(regions, matrices, options);
-  const floor = floorY ?? Math.min(...intervals.map(i => i.high));
+  const lower = Math.max(...intervals.map(i => i.low));
+  const upper = Math.min(...intervals.map(i => i.high));
+  const preferred = options?.preferredCompression;
+  // Overlapping bands admit an entire interval of exact contact. Choose the
+  // floor closest to the fixed moderate profile to avoid saturating a pad
+  // solely because a higher nonpenetrating floor exists.
+  let suggestedFloor = upper;
+  if (preferred && lower <= upper) {
+    const weighted = intervals.reduce((acc, i) => {
+      const weight = 1/(i.drop*i.drop), c = clamp(preferred[i.id], i.bounds);
+      return [acc[0] + (i.boneMin - i.drop*(1-c))*weight, acc[1] + weight];
+    }, [0, 0]);
+    suggestedFloor = clamp(weighted[0]/weighted[1], [lower, upper]);
+  }
+  const floor = floorY ?? suggestedFloor;
   const compression = Object.fromEntries(intervals.map(i =>
     [i.id, clamp(1 - (i.boneMin-floor)/i.drop, i.bounds)]));
   const residualMm = intervals.map(i => (i.boneMin - i.drop*(1-compression[i.id]) - floor) / mm);
-  return {floorY: floor, compression, residualMm, intervals};
+  const contactPointsM = intervals.map((i, index) => {
+    const thickness = regions[index].thickness * (1 - compression[i.id]);
+    return i.bottomPoint.map((value, axis) => value + thickness*i.normalWorld[axis]);
+  });
+  return {floorY: floor, compression, residualMm, intervals, exactFloorBandM: [lower, upper], contactPointsM};
 }
 
 function reportSurface(stats) {

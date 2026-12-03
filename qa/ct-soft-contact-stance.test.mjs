@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   contactMatricesFromTrack, contactModes, fitBoundedSoftContact,
-  reportSoftContact, probeSoftContactSensitivity, softContactLimits
+  reportSoftContact, probeSoftContactSensitivity, softContactLimits, applySoftContactMorphology
 } from './ct-soft-contact-stance.mjs';
 
 const identity = [1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
@@ -61,4 +61,17 @@ test('bounded prior compression constrains the contact band without hiding penet
   const fixed = fitBoundedSoftContact([r], matrices, 0, options);
   assert.equal(fixed.compression['r-heel'], .16);
   assert.ok(fixed.residualMm[0] < -3);
+});
+
+
+test('fixed morphology is shared by side and the fitting floor need not saturate a pad', () => {
+  const regions = [region('r-heel', 'right'), {...region('l-heel', 'left'), side: 'l'}];
+  const patches = applySoftContactMorphology(regions, 'medial-thick');
+  assert.deepEqual(patches.map(patch => patch.thickness), [.016, .016]);
+  assert.deepEqual(regions.map(patch => patch.thickness), [.014, .014]);
+  const matrices = {right: matrix(.016), left: matrix(.016)};
+  const fitted = fitBoundedSoftContact(patches, matrices, undefined, {preferredCompression: {'r-heel': .4, 'l-heel': .4}});
+  assert.ok(Math.abs(fitted.floorY - .0064) < 1e-10);
+  assert.ok(Object.values(fitted.compression).every(c => Math.abs(c - .4) < 1e-10));
+  assert.ok(fitted.residualMm.every(gap => Math.abs(gap) < 1e-10));
 });

@@ -285,7 +285,7 @@ async function runBrowserQA(){
   await page.exposeFunction('__writeCTReferenceCheckpoint',row=>fs.appendFile(checkpoint,JSON.stringify(row)+'\n'));
  }
  page.on('pageerror',e=>log('PAGE ERROR',e.message));
- page.on('console',m=>{if(['error','warning'].includes(m.type())||m.text().startsWith('STANCE '))log('CONSOLE',m.type(),m.text().slice(0,800))});
+ page.on('console',m=>{if(['error','warning'].includes(m.type())||m.text().startsWith('STANCE ')||m.text().startsWith('SOFT CONTACT STANCE '))log('CONSOLE',m.type(),m.text().slice(0,800))});
  page.on('requestfailed',r=>log('REQUEST FAILED',r.url(),r.failure()?.errorText));
  page.on('crash',()=>log('PAGE CRASHED'));
  // Seed the same IndexedDB key used by the app, before any model initialization.

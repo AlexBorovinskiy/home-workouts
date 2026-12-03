@@ -351,13 +351,23 @@ export function verifyContactStudy(report, nominal, visualTrack) {
     diagnostics[pose.id] = result;
   }
 
-  const fitPose = verifyPairedContacts(regions, fit.comparison);
+  const profile = report.calibration.morphologiesMm?.[fit.comparison.morphology];
+  if (report.calibration.morphologiesMm) {
+    assert(profile, "Fitted pose must identify a fixed registered morphology");
+    assert.equal(fit.comparison.morphology, fit.comparison.diagnostics.morphology);
+  }
+  const patches = profile ? regions.map(region => ({...region, thickness: profile[region.region]/1000})) : regions;
+  const fitPose = verifyPairedContacts(patches, fit.comparison);
+  for (const motion of fit.motion?.poses ?? []) {
+    if (profile) assert.equal(motion.morphology, fit.comparison.morphology, "Morphology changed during motion");
+    verifyPairedContacts(patches, motion, fitPose);
+  }
   diagnostics[fit.comparison.id] = fitPose;
   for (const pose of [...replay, fit.comparison]) {
     verifySensitivity(regions, pose, diagnostics[pose.id], thresholds);
   }
   verifyFitSupport(fit.comparison, thresholds);
-  verifyMotion(regions, fit, report.calibration);
+  verifyMotion(patches, fit, report.calibration);
   const selected = fit.trials.filter(trial => trial.passed);
   for (const trial of fit.trials) {
     assert(Object.values(trial.gates).every(value => typeof value === "boolean"),
