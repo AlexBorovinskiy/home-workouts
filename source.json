@@ -1,0 +1,57 @@
+{
+  "sourceCommit": "a95cfbb52624b94b3d7b365146665fa5660944e3",
+  "workflowRun": "https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47162396779",
+  "frozenAnkleReport": {
+    "previewCommit": "7b956e408c9ce01cf30112cc9e72bc20fc07a2c7",
+    "sha256": "2eca974587b006453ea9c5ce29d0081a0c5936b42684428acefa3da1b3de56b3"
+  },
+  "donorStance": {
+    "previewCommit": "98ad7a6740a0426716cf8b7e65f95a59229377c3",
+    "sha256": "b4ce6ee5eba0a35b364777c80a9ad8fc7b9004fc27b8020f39ad0b8d16a05c88"
+  },
+  "ctReportSha256": "130c1221c12a5b7e11152a743bd89048124d1eac006a668960161d88cdb8922a",
+  "trackSha256": "3ad867c883b9e204d2612fe5b0e8061a47fc35e32deb63e060b43b9acf30e6fa",
+  "htmlSha256": "e0d2b051537015a19a0f986f1b2cff87e5d74da9c550fc7c7b0740f0d0a3d559",
+  "nativeMeshes": [
+    {
+      "id": "TIBIA_RIGHT.stl",
+      "triangles": 153136,
+      "positionsSha256": "cd6de060469c62fd8e71b2f5a04a543f43a6f2bb9a2c3af929a96e0d2bee2d4d"
+    },
+    {
+      "id": "FIBULA_RIGHT.stl",
+      "triangles": 57344,
+      "positionsSha256": "83e466dbcfb060e70f2fa7f182e6b109fb5ed6f6113a1cca22327b7109e82946"
+    },
+    {
+      "id": "TALUS_RIGHT.stl",
+      "triangles": 24408,
+      "positionsSha256": "197d1c836840ce05509076de42f5b19ffe0ecfe939fca6e45703ff01251a1a49"
+    },
+    {
+      "id": "CALCANEUS_RIGHT.stl",
+      "triangles": 37552,
+      "positionsSha256": "38ff24f84d6b9ced3497ffadc405e9d506d18b5caf77fddd2c2c295be7bc9cad"
+    },
+    {
+      "id": "TIBIA_LEFT.stl",
+      "triangles": 155956,
+      "positionsSha256": "c7e879eae3b91f8d5fc53b14be8339eaea1a40e2b1c788581bba9f2f29235efa"
+    },
+    {
+      "id": "FIBULA_LEFT.stl",
+      "triangles": 59108,
+      "positionsSha256": "2e18a823fe4deea3a617f3f96a40ec5783c8a41f6627b43c075bbb2775b59705"
+    },
+    {
+      "id": "TALUS_LEFT.stl",
+      "triangles": 24772,
+      "positionsSha256": "de76749d08d2629896c8536b184d8d09d998b2ccbb6f65b5b8179fd02c7ca28d"
+    },
+    {
+      "id": "CALCANEUS_LEFT.stl",
+      "triangles": 37620,
+      "positionsSha256": "b947550935e6fe14982892ba946241776033d9330bb9ff37bb1c16c27cff4a33"
+    }
+  ]
+}
