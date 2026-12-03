@@ -1,0 +1,49 @@
+{
+  "referenceSequence": "pronation",
+  "sampledDegrees": [
+    -25,
+    100
+  ],
+  "sides": {
+    "r": {
+      "samples": 126,
+      "neutralConnectedDeg": [
+        -25,
+        100
+      ],
+      "firstFailure": {
+        "extension": null,
+        "flexion": null
+      },
+      "largestAnchorErrorMm": 2.281672496420498e-14,
+      "returnError": 0,
+      "seatingThresholdMm": 30.595593633801908,
+      "capturedAnglesDeg": [
+        -25,
+        0,
+        45,
+        100
+      ]
+    },
+    "l": {
+      "samples": 126,
+      "neutralConnectedDeg": [
+        -25,
+        100
+      ],
+      "firstFailure": {
+        "extension": null,
+        "flexion": null
+      },
+      "largestAnchorErrorMm": 2.7809732887839817e-14,
+      "returnError": 0,
+      "seatingThresholdMm": 30.64221290754893,
+      "capturedAnglesDeg": [
+        -25,
+        0,
+        45,
+        100
+      ]
+    }
+  }
+}
