@@ -129,7 +129,7 @@ const input=${embedded};
 const byId=id=>document.getElementById(id);
 const side=byId('side'),pose=byId('pose'),view=byId('view');
 const fmt=x=>x.toFixed(2).replace('.',',');
-const labels={linkedAttachment:'суставная связь',exactPlantedFoot:'неподвижность стопы',boneClearance:'пересечение кости с полом',fixedSoftSupport:'мягкая опора',meshIntersections:'пересечение сеток','outside original joint range':'достигнут исходный предел сустава'};
+const labels={standingReference:'совпадение с исходной стойкой',linkedAttachment:'суставная связь',exactPlantedFoot:'неподвижность стопы',boneClearance:'пересечение кости с полом',fixedSoftSupport:'мягкая опора',meshIntersections:'пересечение сеток','outside original joint range':'достигнут исходный предел сустава'};
 for(const [id,entry]of Object.entries(input.views))view.add(new Option(entry.label,id));
 view.value='side';
 function syncPoses(){
