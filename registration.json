@@ -1,0 +1,541 @@
+{
+  "source": {
+    "repository": "BoneHub/visible-human-3d-models",
+    "revision": "9cdfccfc74a42ea657c2adf055513e6371239f49",
+    "license": "cc-by-4.0",
+    "imageDatasetPath": "visible_human_3d_models/CT/Image/01_Male.nii.gz",
+    "imageSha256": "2ad6bb4129aa529e0d8d0f059694fccb4d996867cff3cfdf3c1cf1f4250fc776",
+    "datasetCitation": "BoneHub Educational Atlas, Visible Human Male, CC BY 4.0"
+  },
+  "originalShape": [
+    520,
+    552,
+    1873
+  ],
+  "originalVoxelToRasMm": [
+    [
+      -0.9375,
+      0.0,
+      0.0,
+      -0.0
+    ],
+    [
+      0.0,
+      -0.9375,
+      0.0,
+      -0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "originalVoxelAxisCodes": [
+    "L",
+    "P",
+    "S"
+  ],
+  "originalVoxelSpacingMm": [
+    0.9375,
+    0.9375,
+    1.0
+  ],
+  "headerSpatialUnit": "mm",
+  "coordinateConventions": {
+    "STL-world-RAS-mm": {
+      "matrix": [
+        [
+          -1.0666666666666667,
+          -0.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          -1.0666666666666667,
+          -0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "equivalentConventions": [],
+      "sideOrderRAS": false,
+      "meshChecks": {
+        "CALCANEUS_RIGHT": {
+          "validSampleBounds": false,
+          "passed": false
+        },
+        "METATARSAL_1_RIGHT": {
+          "validSampleBounds": false,
+          "passed": false
+        },
+        "METATARSAL_5_RIGHT": {
+          "validSampleBounds": false,
+          "passed": false
+        },
+        "CALCANEUS_LEFT": {
+          "validSampleBounds": false,
+          "passed": false
+        },
+        "METATARSAL_1_LEFT": {
+          "validSampleBounds": false,
+          "passed": false
+        },
+        "METATARSAL_5_LEFT": {
+          "validSampleBounds": false,
+          "passed": false
+        }
+      },
+      "passed": false
+    },
+    "STL-world-LPS-mm": {
+      "matrix": [
+        [
+          1.0666666666666667,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0666666666666667,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "equivalentConventions": [
+        "STL-volume-axis-mm"
+      ],
+      "sideOrderRAS": true,
+      "meshChecks": {
+        "CALCANEUS_RIGHT": {
+          "validSampleBounds": true,
+          "samples": 640,
+          "corticalEdgeFraction": 0.959375,
+          "medianInnerOuterContrastHu": 539.580322265625,
+          "medianAbsoluteCorticalEdgeOffsetMm": 0.25,
+          "passed": true
+        },
+        "METATARSAL_1_RIGHT": {
+          "validSampleBounds": true,
+          "samples": 640,
+          "corticalEdgeFraction": 0.928125,
+          "medianInnerOuterContrastHu": 736.323974609375,
+          "medianAbsoluteCorticalEdgeOffsetMm": 0.25,
+          "passed": true
+        },
+        "METATARSAL_5_RIGHT": {
+          "validSampleBounds": true,
+          "samples": 640,
+          "corticalEdgeFraction": 0.98125,
+          "medianInnerOuterContrastHu": 691.681884765625,
+          "medianAbsoluteCorticalEdgeOffsetMm": 0.25,
+          "passed": true
+        },
+        "CALCANEUS_LEFT": {
+          "validSampleBounds": true,
+          "samples": 640,
+          "corticalEdgeFraction": 0.9734375,
+          "medianInnerOuterContrastHu": 556.47900390625,
+          "medianAbsoluteCorticalEdgeOffsetMm": 0.25,
+          "passed": true
+        },
+        "METATARSAL_1_LEFT": {
+          "validSampleBounds": true,
+          "samples": 640,
+          "corticalEdgeFraction": 0.91875,
+          "medianInnerOuterContrastHu": 696.9114990234375,
+          "medianAbsoluteCorticalEdgeOffsetMm": 0.25,
+          "passed": true
+        },
+        "METATARSAL_5_LEFT": {
+          "validSampleBounds": true,
+          "samples": 640,
+          "corticalEdgeFraction": 0.96875,
+          "medianInnerOuterContrastHu": 700.7493286132812,
+          "medianAbsoluteCorticalEdgeOffsetMm": 0.25,
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  },
+  "method": "Six-bone CT cortical checkpoint at unadjusted STL poses. Coordinates are in the donor frame.",
+  "status": "verified-native-cortical-alignment",
+  "selectedConvention": "STL-world-LPS-mm",
+  "crops": {
+    "RIGHT": {
+      "file": "foot_right.nii.gz",
+      "sha256": "97dd78ab59a3c79d9eccd97deca1200106625b369fec3d1eacc1844bbfa7f397",
+      "registrationView": "foot_right_registration.jpg",
+      "originalVoxelStart": [
+        23,
+        117,
+        0
+      ],
+      "originalVoxelStopExclusive": [
+        162,
+        385,
+        185
+      ],
+      "requestedMarginMm": 24,
+      "touchesImageBoundary": true,
+      "shape": [
+        139,
+        268,
+        185
+      ],
+      "voxelToRasMm": [
+        [
+          -0.9375,
+          0.0,
+          0.0,
+          -21.5625
+        ],
+        [
+          0.0,
+          -0.9375,
+          0.0,
+          -109.6875
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stlMmToCropVoxel": [
+        [
+          1.0666666666666667,
+          0.0,
+          0.0,
+          -23.0
+        ],
+        [
+          0.0,
+          1.0666666666666667,
+          0.0,
+          -117.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSources": {
+        "CALCANEUS": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/CALCANEUS_RIGHT.stl",
+          "sha256": "c49cd1a34d877bee9c0a70fe50e3c396bb3e019d78fd001fce13d4823588afb1"
+        },
+        "CUBOID": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/CUBOID_RIGHT.stl",
+          "sha256": "02130047b92b5d404c0fb33acc8fbb9dca4414c6996829d0727f239f2e712852"
+        },
+        "INTERMEDIATE_CUNEIFORM": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/INTERMEDIATE_CUNEIFORM_RIGHT.stl",
+          "sha256": "872e04754d514d3366cbaab437fd2641c941fdd882278d01334ead7aa225c730"
+        },
+        "LATERAL_CUNEIFORM": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/LATERAL_CUNEIFORM_RIGHT.stl",
+          "sha256": "97b2bbadb60b0424ced950babdb67454d2538683dfe796e3dc960d6114251a12"
+        },
+        "MEDIAL_CUNEIFORM": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/MEDIAL_CUNEIFORM_RIGHT.stl",
+          "sha256": "a35f3ef514c473e17c41c9541f5ecf7c426b6a8b9c6d7e51aecdbaf828deb658"
+        },
+        "NAVICULAR": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/NAVICULAR_RIGHT.stl",
+          "sha256": "e2f5b3d43e52b4e3ff21e0e3935a020d0af4375ab4205c72aa0c8134dff33bc2"
+        },
+        "TALUS": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/TALUS_RIGHT.stl",
+          "sha256": "94c4b4b16c430b06d9832b09d295810179a37880b33515d71a15c1ac7322dff3"
+        },
+        "METATARSAL_1": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/METATARSAL_1_RIGHT.stl",
+          "sha256": "863a2284c372af701e6f7cafa5186f300727e5528620c1d488138e578ba54d00"
+        },
+        "METATARSAL_2": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/METATARSAL_2_RIGHT.stl",
+          "sha256": "5b0e2194c30124dcf6f89514e250055cdc312547357b63255d14c914e385e118"
+        },
+        "METATARSAL_3": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/METATARSAL_3_RIGHT.stl",
+          "sha256": "9523028eafe68602b6dc20d7144e95dcf93265379efb42a3af93bd32ac1ed9bf"
+        },
+        "METATARSAL_4": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/METATARSAL_4_RIGHT.stl",
+          "sha256": "c9b2f01bcf7785524717a1db39dd345cc2c2b3cfd948e94922088d796a6245f4"
+        },
+        "METATARSAL_5": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/METATARSAL_5_RIGHT.stl",
+          "sha256": "6bb41c453926405ec6d07e13953654aeae2d48bb673f39b19e7bae0b1fdacd7a"
+        },
+        "PHALANGE_FOOT_1": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/PHALANGE_FOOT_1_RIGHT.stl",
+          "sha256": "6e2f533c3aae436a8f2fec9980eef4531a0c97d8c51807169e8ebc1c813eb7ab"
+        },
+        "PHALANGE_FOOT_2": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/PHALANGE_FOOT_2_RIGHT.stl",
+          "sha256": "4b1f054b22da6e2a487a03532fb874a7ab0e895681d958c92677c9e563cb8d2f"
+        },
+        "PHALANGE_FOOT_3": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/PHALANGE_FOOT_3_RIGHT.stl",
+          "sha256": "0b80bb21548fbb17ee56e3645eece42c0077f72d482c249dbe9d7c0fcc25bbea"
+        },
+        "PHALANGE_FOOT_4": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/PHALANGE_FOOT_4_RIGHT.stl",
+          "sha256": "69259b5a00f869da3e05d12d1bd6b523ff5c51f6da6046926326a76bcd0d8ddd"
+        },
+        "PHALANGE_FOOT_5": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/PHALANGE_FOOT_5_RIGHT.stl",
+          "sha256": "5a5b23ab641befc34f55cf066bde434eba5529cf6684c10878ed2967b21a3f0c"
+        }
+      }
+    },
+    "LEFT": {
+      "file": "foot_left.nii.gz",
+      "sha256": "630799f5cd95517a3244cb69232087df6d5f6378fc1872544cfd6d09231ecff9",
+      "registrationView": "foot_left_registration.jpg",
+      "originalVoxelStart": [
+        377,
+        93,
+        0
+      ],
+      "originalVoxelStopExclusive": [
+        515,
+        381,
+        186
+      ],
+      "requestedMarginMm": 24,
+      "touchesImageBoundary": true,
+      "shape": [
+        138,
+        288,
+        186
+      ],
+      "voxelToRasMm": [
+        [
+          -0.9375,
+          0.0,
+          0.0,
+          -353.4375
+        ],
+        [
+          0.0,
+          -0.9375,
+          0.0,
+          -87.1875
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "stlMmToCropVoxel": [
+        [
+          1.0666666666666667,
+          0.0,
+          0.0,
+          -377.0
+        ],
+        [
+          0.0,
+          1.0666666666666667,
+          0.0,
+          -93.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSources": {
+        "CALCANEUS": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/CALCANEUS_LEFT.stl",
+          "sha256": "d5c031f6f1f0fec47ccaaa1a07cfbb2b5167178eedf5d03a9e28ab58182f1df2"
+        },
+        "CUBOID": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/CUBOID_LEFT.stl",
+          "sha256": "4b21d73057241923177f162e74fa899f2183878d8e5eacd674dae03a4e770f0c"
+        },
+        "INTERMEDIATE_CUNEIFORM": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/INTERMEDIATE_CUNEIFORM_LEFT.stl",
+          "sha256": "c4c0a173439179edf31f303177554c5b0f0069b9f9ffbb3d88cbe0e715d96b87"
+        },
+        "LATERAL_CUNEIFORM": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/LATERAL_CUNEIFORM_LEFT.stl",
+          "sha256": "c8439fc735d77c4b050914f2567a17c2efc7eedaf02673d7070d77f83fbac0be"
+        },
+        "MEDIAL_CUNEIFORM": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/MEDIAL_CUNEIFORM_LEFT.stl",
+          "sha256": "e4ec5526df626569ae8b82b9bcec2c8d84b310a5ae37219e87a5ef6d71ddf948"
+        },
+        "NAVICULAR": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/NAVICULAR_LEFT.stl",
+          "sha256": "10a85c7823c37fc81a715d0a2194185108f649897ed735fde6c81c4348e0193d"
+        },
+        "TALUS": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/TALUS_LEFT.stl",
+          "sha256": "14a82c161a41c912329cc4af77f98b24ec5f29e0bc63ac314acaa51a9cc4b48f"
+        },
+        "METATARSAL_1": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/METATARSAL_1_LEFT.stl",
+          "sha256": "4810097881282d5d194d256df2a8140c764ed65fad0a9f4047ee5393d607974c"
+        },
+        "METATARSAL_2": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/METATARSAL_2_LEFT.stl",
+          "sha256": "d6d603a3321d2fcaba9a2a8fb9f09816f0811b060f21a055e5e3367a45e16ace"
+        },
+        "METATARSAL_3": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/METATARSAL_3_LEFT.stl",
+          "sha256": "3dfe5f99c8703b3edc24b26ece4df322d2194ac612a9a97f2624af450988e677"
+        },
+        "METATARSAL_4": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/METATARSAL_4_LEFT.stl",
+          "sha256": "c17afa641d8c3d5aa2a7cbcba0ce0d12862fb1a75340c8ae8db4d9015ca28961"
+        },
+        "METATARSAL_5": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/METATARSAL_5_LEFT.stl",
+          "sha256": "5683ce2e75d235735d5dd822afc57ab31d2fc452e84c9d74827384b0620e945c"
+        },
+        "PHALANGE_FOOT_1": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/PHALANGE_FOOT_1_LEFT.stl",
+          "sha256": "f17f4711d833ffc29daa4505cdeea4037ff44e862aad336c567ea10f5e894610"
+        },
+        "PHALANGE_FOOT_2": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/PHALANGE_FOOT_2_LEFT.stl",
+          "sha256": "f5a7bd718b721515fb8d2b5d60a93673b881a6114c16358aa1a9a828cb1644c0"
+        },
+        "PHALANGE_FOOT_3": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/PHALANGE_FOOT_3_LEFT.stl",
+          "sha256": "47d74321cff7223574047560e6c7f6ebb1d76d8bbf315f052c8ac6e275ec7950"
+        },
+        "PHALANGE_FOOT_4": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/PHALANGE_FOOT_4_LEFT.stl",
+          "sha256": "1c8311a262719560f9e25085556dea0e1f938eecd79c0d2c65602644268755ab"
+        },
+        "PHALANGE_FOOT_5": {
+          "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/PHALANGE_FOOT_5_LEFT.stl",
+          "sha256": "10d80ce802e5acf5dfe9c760a1ab024f560444c69deda0a3d7a2e0b957984fc4"
+        }
+      }
+    }
+  },
+  "stlMmToOriginalVoxel": [
+    [
+      1.0666666666666667,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0666666666666667,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "stlMmToNiftiRasMm": [
+    [
+      -1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "workflowSourceCommit": "d916cefee08c4389ed916eac57522243bcffcf35",
+  "workflowRun": "https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47047944579"
+}
