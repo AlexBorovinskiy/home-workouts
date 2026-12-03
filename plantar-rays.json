@@ -1,0 +1,3528 @@
+{
+  "kind": "preliminary-ct-bone-to-air-rays",
+  "scope": "Single donor acquisition with unknown loading. Air threshold is an estimate of the skin boundary. Manual anatomical review is pending. No rig calibration or applied force inferred.",
+  "source": {
+    "repository": "BoneHub/visible-human-3d-models",
+    "revision": "9cdfccfc74a42ea657c2adf055513e6371239f49",
+    "license": "cc-by-4.0",
+    "imageDatasetPath": "visible_human_3d_models/CT/Image/01_Male.nii.gz",
+    "imageSha256": "2ad6bb4129aa529e0d8d0f059694fccb4d996867cff3cfdf3c1cf1f4250fc776",
+    "datasetCitation": "BoneHub Educational Atlas, Visible Human Male, CC BY 4.0"
+  },
+  "cropRun": "47047674131",
+  "patchRelease": "3d331ad07d204045381f5e3b96334b278df00db7",
+  "patchSourceCommit": "9f5d2725bbf7ec26b0677a171e5fc01b3f488846",
+  "patchSha256": "e8867d74c05354fd6b894cea3dfc66e724b2c7fa87bddbb191d83985fc3b3216",
+  "voxelSpacingMm": [
+    0.9375,
+    0.9375,
+    1.0
+  ],
+  "voxelCoordinates": "Donor STL native LPS millimetres.",
+  "primaryAirThresholdHu": -500,
+  "airThresholdsHu": [
+    -650,
+    -500,
+    -350
+  ],
+  "airPersistenceMm": 2.5,
+  "rayPitchMm": 0.25,
+  "meshResidualLimitMm": 0.15,
+  "regions": {
+    "r-heel": {
+      "side": "RIGHT",
+      "bone": "CALCANEUS",
+      "nativeMesh": {
+        "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/CALCANEUS_RIGHT.stl",
+        "sha256": "c49cd1a34d877bee9c0a70fe50e3c396bb3e019d78fd001fce13d4823588afb1"
+      },
+      "cropSha256": "97dd78ab59a3c79d9eccd97deca1200106625b369fec3d1eacc1844bbfa7f397",
+      "registration": {
+        "patchVertices": 537,
+        "patchTriangles": 980,
+        "nativeTriangleVertexCount": 112656,
+        "maxResidualMm": 0.000016895814634762008,
+        "rmsResidualMm": 0.000009701712167175459,
+        "medianResidualMm": 0.000008828891142332408,
+        "matchingFaceFraction": 1.0,
+        "qualified": true,
+        "vertexCountMatches": true
+      },
+      "directionLps": [
+        0.1747522801336928,
+        0.33192986075672787,
+        -0.9269758400983785
+      ],
+      "summary": {
+        "areaSampledMm2": 302.06365891909223,
+        "rays": 36,
+        "usableRays": 0,
+        "thickness": null,
+        "thresholdSensitivity": {
+          "-650": null,
+          "-500": null,
+          "-350": null
+        },
+        "rayValidityCounts": {
+          "no-sustained-air-within-ray": 36
+        }
+      },
+      "rays": [
+        {
+          "bonePointLpsMm": [
+            94.66944618214168,
+            311.32395480932945,
+            94.80427582131085
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            95.76002796279457,
+            312.68147307666993,
+            94.54075221965923
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            98.61868487599666,
+            313.5307522874062,
+            94.93286764497594
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            91.35012008833928,
+            315.64890984117926,
+            94.40790621913334
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            91.68273126364042,
+            316.5515733977857,
+            94.35959373361773
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            91.04967881688843,
+            317.461881348161,
+            94.34502521298747
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            90.20558391340589,
+            318.44696621848175,
+            94.26327641243293
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            90.79113073032426,
+            319.69788109175187,
+            94.43273623958727
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            89.84456574571334,
+            320.238768875505,
+            94.37592281288357
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            90.82043339179815,
+            321.34236939877076,
+            94.91625258812863
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            87.15365247656409,
+            322.488711957742,
+            94.88934786865087
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            99.04704146786523,
+            312.30949695703947,
+            95.18263951852764
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            101.00911513729106,
+            314.7408349555464,
+            95.93553367847338
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            98.61464796160607,
+            317.2063414287336,
+            95.37444136838859
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            97.0519844883638,
+            319.83280440627016,
+            95.51464164808361
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            90.64530226490635,
+            321.6970454912715,
+            95.05729911187468
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            90.31233173003524,
+            323.36338574857655,
+            96.05318112436942
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            87.31356099157212,
+            324.4927701081632,
+            96.25184539812403
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            102.11695133580687,
+            316.0791482427278,
+            96.70341421073998
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            99.67591127952875,
+            320.0389691204146,
+            96.57940400902883
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            99.21817266976481,
+            321.69657369437823,
+            96.81721480674301
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            89.51191900136006,
+            324.1098686808577,
+            96.48831790219154
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            88.45781449013447,
+            324.4519410984615,
+            96.51104386622939
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            101.71612294287709,
+            318.84275030644426,
+            97.20391430095808
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            102.4415023116204,
+            320.6373431700872,
+            97.8997944838948
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            99.74217451761542,
+            324.13904392070793,
+            97.81461573603065
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            97.24969881752298,
+            325.3095132448188,
+            97.59796353780644
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            93.91177042281092,
+            325.9285534901625,
+            97.63732522072482
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            103.18417184378904,
+            320.89415325564534,
+            98.29491186590906
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            100.8651628030211,
+            325.07726964914906,
+            98.94212891402799
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            87.08909673010669,
+            326.34203237623535,
+            98.05343185174044
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            99.1897054809427,
+            326.32638615373224,
+            98.96612712901909
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            88.43997789681194,
+            327.17222169632976,
+            99.0092371105954
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            96.41440813409959,
+            327.64744832119214,
+            99.21043365335711
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            96.25587442735556,
+            328.25818721793024,
+            99.97751343060014
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            97.55991249602864,
+            328.3850581187444,
+            100.60732515880228
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        }
+      ],
+      "reviewImage": "r-heel-ray-review.jpg"
+    },
+    "r-mt1": {
+      "side": "RIGHT",
+      "bone": "METATARSAL_1",
+      "nativeMesh": {
+        "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/METATARSAL_1_RIGHT.stl",
+        "sha256": "863a2284c372af701e6f7cafa5186f300727e5528620c1d488138e578ba54d00"
+      },
+      "cropSha256": "97dd78ab59a3c79d9eccd97deca1200106625b369fec3d1eacc1844bbfa7f397",
+      "registration": {
+        "patchVertices": 241,
+        "patchTriangles": 420,
+        "nativeTriangleVertexCount": 47616,
+        "maxResidualMm": 0.000015061492657836881,
+        "rmsResidualMm": 0.0000069350612806613236,
+        "medianResidualMm": 0.0000053571344492865155,
+        "matchingFaceFraction": 1.0,
+        "qualified": true,
+        "vertexCountMatches": true
+      },
+      "directionLps": [
+        0.1750591417459067,
+        -0.01910941222541974,
+        -0.9843724535233529
+      ],
+      "summary": {
+        "areaSampledMm2": 135.84367009029214,
+        "rays": 36,
+        "usableRays": 0,
+        "thickness": null,
+        "thresholdSensitivity": {
+          "-650": null,
+          "-500": null,
+          "-350": null
+        },
+        "rayValidityCounts": {
+          "no-sustained-air-within-ray": 36
+        }
+      },
+      "rays": [
+        {
+          "bonePointLpsMm": [
+            108.35505870477841,
+            184.6203578384362,
+            37.690202930990786
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            113.90855004529621,
+            184.7629653666463,
+            37.81741307069356
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            111.05600355359564,
+            184.89381432815992,
+            37.61824619222654
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            106.78861548238561,
+            186.1601289794704,
+            37.90949724073001
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            110.33365892249748,
+            186.2670374918803,
+            37.4343959465051
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            115.39437137073502,
+            185.69334301566016,
+            37.88739126729864
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            109.08296335287287,
+            187.40411415969413,
+            37.39169583114237
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            113.71779557152888,
+            186.77688248222034,
+            37.591697648116345
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            107.268359529473,
+            188.44089932514322,
+            37.45297462752788
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            111.79699825833586,
+            187.82614129329204,
+            37.51672479105047
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            106.62790806338239,
+            189.13683921756098,
+            37.5205786749579
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            111.15703875111379,
+            188.88405563086462,
+            37.59766199164701
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            114.81584733008965,
+            188.1223980183535,
+            37.78317613618553
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            109.42488959012779,
+            189.79077237395472,
+            37.56337937059039
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            107.84119257315218,
+            190.7063176919268,
+            37.578715628491466
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            108.78200215792111,
+            191.42311472959705,
+            37.85474341486257
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            112.25903127616655,
+            182.10872925598585,
+            38.66102856214979
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            109.99054564328988,
+            183.32709672570687,
+            37.98602912282468
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            115.37626137749623,
+            183.5875949275637,
+            38.482001091854514
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            111.91145542666989,
+            183.521188294987,
+            38.022684645559295
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            116.87332319764232,
+            184.3129947095535,
+            38.748200672124305
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            115.93466721340965,
+            186.179468653755,
+            38.010242648854934
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            117.013104064846,
+            186.9711945040563,
+            38.407424664698084
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            117.6165480245883,
+            188.42438621953542,
+            38.797181281528054
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            116.08877208582508,
+            189.39449593390657,
+            38.32255339082569
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            113.01823548523996,
+            189.8648792558004,
+            37.93331533850746
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            117.38006517863116,
+            190.13433405600586,
+            39.15205942895142
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            114.96620158926491,
+            190.71277141040298,
+            38.46179512376875
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            110.78060707604105,
+            191.59866817539168,
+            38.1916151944217
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            114.44357511754436,
+            191.35947955210403,
+            38.60491119619978
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            113.35519189551843,
+            192.51457264084178,
+            38.97781179353425
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            113.87894665528538,
+            181.13995511171973,
+            39.38298710955826
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            118.01887215868928,
+            184.42304701925326,
+            39.303492321971234
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            118.09890395678998,
+            189.09616032361933,
+            39.2459700271039
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            116.54824845631143,
+            191.8581901245705,
+            39.650775355325585
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            116.89666817381826,
+            181.9422725125001,
+            39.86832028658753
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        }
+      ],
+      "reviewImage": "r-mt1-ray-review.jpg"
+    },
+    "r-mt5": {
+      "side": "RIGHT",
+      "bone": "METATARSAL_5",
+      "nativeMesh": {
+        "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_RIGHT/METATARSAL_5_RIGHT.stl",
+        "sha256": "6bb41c453926405ec6d07e13953654aeae2d48bb673f39b19e7bae0b1fdacd7a"
+      },
+      "cropSha256": "97dd78ab59a3c79d9eccd97deca1200106625b369fec3d1eacc1844bbfa7f397",
+      "registration": {
+        "patchVertices": 279,
+        "patchTriangles": 484,
+        "nativeTriangleVertexCount": 32496,
+        "maxResidualMm": 0.000013163267738034492,
+        "rmsResidualMm": 0.000006666166334016369,
+        "medianResidualMm": 0.000005449262077004087,
+        "matchingFaceFraction": 1.0,
+        "qualified": true,
+        "vertexCountMatches": true
+      },
+      "directionLps": [
+        0.10624484801970173,
+        0.2502723302885295,
+        -0.9623283186944153
+      ],
+      "summary": {
+        "areaSampledMm2": 139.49423437642898,
+        "rays": 36,
+        "usableRays": 0,
+        "thickness": null,
+        "thresholdSensitivity": {
+          "-650": null,
+          "-500": null,
+          "-350": null
+        },
+        "rayValidityCounts": {
+          "no-sustained-air-before-crop-boundary": 36
+        }
+      },
+      "rays": [
+        {
+          "bonePointLpsMm": [
+            56.54626077336887,
+            214.13387846713692,
+            18.876950951869436
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            57.05434079514586,
+            212.01518801387402,
+            19.919996111359133
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            56.71055135237846,
+            212.3739185442302,
+            19.58105540391956
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            54.85063229612815,
+            213.26490194865704,
+            19.098479069313164
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            59.0357562093538,
+            213.32498669367465,
+            20.27469736268803
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            58.465173606349275,
+            214.1460935793262,
+            19.59584617709839
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            53.891453690942456,
+            215.48648720604558,
+            19.25009825514622
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            52.47107780760966,
+            215.94742174804878,
+            19.701337584255846
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            56.07536253290586,
+            215.97108005929965,
+            19.04246327965098
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            53.21915563916227,
+            216.795114791819,
+            19.536899764865556
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            56.43294896796772,
+            217.22960559252044,
+            19.28133595629471
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            54.67643264115796,
+            218.44828628711173,
+            19.508985373761863
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            53.66325848987616,
+            218.57541941333818,
+            19.715123293550104
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            54.40496214634349,
+            219.78182081060547,
+            19.908282539631088
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            56.93813119362242,
+            220.20308087279378,
+            19.912196622040735
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            60.08410189183617,
+            215.52813429420578,
+            20.458533220481797
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            51.018133573540915,
+            217.68303120348386,
+            20.9667866337572
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            51.531670904655876,
+            218.11989555619604,
+            20.735028209501046
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            60.03846050057372,
+            217.76971387769163,
+            20.652531365386125
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            59.12897807044676,
+            219.34932839221753,
+            20.442502496967343
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            58.6390615417897,
+            220.21022370100616,
+            20.424908791327425
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            54.04948120947216,
+            220.72595731761598,
+            20.716498499654463
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            54.59071400250839,
+            221.15154200290522,
+            20.80230427827211
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            56.36125374998475,
+            222.24158128326863,
+            21.150240473448775
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            60.710946123413734,
+            217.82215377895312,
+            21.180553587025436
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            52.31463512979689,
+            219.95017583522568,
+            21.22692188821774
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            60.373208054236265,
+            220.4924361208876,
+            21.643626324734345
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            59.33729459923019,
+            222.2537795744417,
+            21.60473010378573
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            57.54886671031114,
+            222.90546060943672,
+            21.72952849473212
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            62.08209589587376,
+            216.4380080225368,
+            22.511372945589944
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            61.78285440910987,
+            218.3729168111925,
+            22.455328524407445
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            51.82981835171124,
+            220.73185282454025,
+            22.264514505647202
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            61.04700271866743,
+            221.91863130264932,
+            22.80629542314695
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            55.242726605397756,
+            223.2137085588319,
+            22.641922216320015
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            61.84477986546437,
+            219.8654581519441,
+            23.05129313996467
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            53.28488771726767,
+            222.8219634834851,
+            23.199268662494184
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        }
+      ],
+      "reviewImage": "r-mt5-ray-review.jpg"
+    },
+    "l-heel": {
+      "side": "LEFT",
+      "bone": "CALCANEUS",
+      "nativeMesh": {
+        "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/CALCANEUS_LEFT.stl",
+        "sha256": "d5c031f6f1f0fec47ccaaa1a07cfbb2b5167178eedf5d03a9e28ab58182f1df2"
+      },
+      "cropSha256": "630799f5cd95517a3244cb69232087df6d5f6378fc1872544cfd6d09231ecff9",
+      "registration": {
+        "patchVertices": 533,
+        "patchTriangles": 962,
+        "nativeTriangleVertexCount": 112860,
+        "maxResidualMm": 0.00002119600572994319,
+        "rmsResidualMm": 0.000012475844685596808,
+        "medianResidualMm": 0.000012094881755342318,
+        "matchingFaceFraction": 1.0,
+        "qualified": true,
+        "vertexCountMatches": true
+      },
+      "directionLps": [
+        -0.17686845016163757,
+        0.29848676962067977,
+        -0.9378822952262356
+      ],
+      "summary": {
+        "areaSampledMm2": 301.6797117109491,
+        "rays": 36,
+        "usableRays": 0,
+        "thickness": null,
+        "thresholdSensitivity": {
+          "-650": null,
+          "-500": null,
+          "-350": null
+        },
+        "rayValidityCounts": {
+          "no-sustained-air-within-ray": 36
+        }
+      },
+      "rays": [
+        {
+          "bonePointLpsMm": [
+            401.28368395595487,
+            311.00960856632184,
+            91.80573609494462
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            403.71495164897556,
+            312.26112401021106,
+            91.43530180157168
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            398.7087913651451,
+            313.3043389466463,
+            91.71127475303133
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            402.7620749407447,
+            314.41026037929385,
+            91.54547055695487
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            402.54297220512524,
+            315.669967460402,
+            91.74569674598153
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            396.8306471437252,
+            306.3892417141865,
+            92.82595210342049
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            394.10704739044627,
+            308.32828437605167,
+            92.46321315660528
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            395.47947891754325,
+            308.7220371677811,
+            92.29901555756283
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            396.8708113119018,
+            309.55296015629733,
+            92.15704351356854
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            398.8634451296068,
+            310.8363652336075,
+            91.95988558858002
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            393.93127147864175,
+            312.7233767562689,
+            92.57801844765031
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            395.82313375387366,
+            314.8604253130566,
+            92.56145945498682
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            396.5551037125228,
+            316.4614258442392,
+            92.96977445142642
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            398.0712516463643,
+            317.178181896359,
+            93.0165018243422
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            403.5908057778825,
+            317.88683220016054,
+            92.4581360933015
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            391.9840371665911,
+            306.88711402454425,
+            93.01802196388331
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            390.0550747188862,
+            310.65523579288373,
+            93.73365178502681
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            390.70685174361836,
+            314.0810683752014,
+            93.93689103504603
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            392.07530131817884,
+            316.4338440379662,
+            93.95219440539182
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            397.92589660165504,
+            317.7793245891599,
+            93.3619763368868
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            399.8114525939995,
+            319.12528591595947,
+            93.79832105316046
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            388.724086259221,
+            309.767505599699,
+            94.23108856451637
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            389.67028312532204,
+            314.7938991334288,
+            94.57651960702664
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            392.51994753852443,
+            317.6735925960029,
+            94.2910136265881
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            395.8238166261076,
+            319.2885693483886,
+            94.49515014565935
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            401.4323661332787,
+            320.15395660626314,
+            94.17744836381343
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            388.4667837024615,
+            316.05279393180956,
+            95.5537447414181
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            392.39198055849204,
+            319.2111605622292,
+            95.08426303016157
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            399.3569053139692,
+            320.8574628730291,
+            95.19675569501105
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            402.5395595376962,
+            321.45287064432137,
+            95.22405927945626
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            389.18607423695755,
+            319.0617620889913,
+            96.41244155256825
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            394.5317352371202,
+            321.8891331182931,
+            96.4555199758866
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            399.1227545086748,
+            322.87114739578357,
+            96.90169225477968
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            393.54340947513685,
+            322.70135073541826,
+            97.4476647526424
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            397.6677469812111,
+            323.6362233944418,
+            97.68667098647464
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            395.2332112942121,
+            324.5033155334977,
+            98.77949155163607
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        }
+      ],
+      "reviewImage": "l-heel-ray-review.jpg"
+    },
+    "l-mt1": {
+      "side": "LEFT",
+      "bone": "METATARSAL_1",
+      "nativeMesh": {
+        "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/METATARSAL_1_LEFT.stl",
+        "sha256": "4810097881282d5d194d256df2a8140c764ed65fad0a9f4047ee5393d607974c"
+      },
+      "cropSha256": "630799f5cd95517a3244cb69232087df6d5f6378fc1872544cfd6d09231ecff9",
+      "registration": {
+        "patchVertices": 256,
+        "patchTriangles": 445,
+        "nativeTriangleVertexCount": 47628,
+        "maxResidualMm": 0.000020236389408787575,
+        "rmsResidualMm": 0.000010740156421737546,
+        "medianResidualMm": 0.000009840098705065003,
+        "matchingFaceFraction": 1.0,
+        "qualified": true,
+        "vertexCountMatches": true
+      },
+      "directionLps": [
+        -0.20891641313877485,
+        -0.0566456543495499,
+        -0.9762915559219695
+      ],
+      "summary": {
+        "areaSampledMm2": 139.49876137093202,
+        "rays": 36,
+        "usableRays": 0,
+        "thickness": null,
+        "thresholdSensitivity": {
+          "-650": null,
+          "-500": null,
+          "-350": null
+        },
+        "rayValidityCounts": {
+          "no-sustained-air-within-ray": 36
+        }
+      },
+      "rays": [
+        {
+          "bonePointLpsMm": [
+            394.8309070124674,
+            177.56347301427786,
+            44.92779051274056
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            393.96332858874183,
+            173.28980389922393,
+            45.683698832362
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            392.3371468778918,
+            173.96344315961124,
+            45.647784466045515
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            391.5911713281969,
+            175.12052697830603,
+            45.665266536187644
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            396.0869465769122,
+            174.9378848321379,
+            45.82425548699677
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            394.51639720121216,
+            175.86104084190367,
+            45.1098975810376
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            392.32655487289924,
+            177.02224114187726,
+            45.531848067494934
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            391.94524453636575,
+            177.38669819576987,
+            45.7138670072991
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            392.5150588809525,
+            178.1204065163862,
+            45.69216407387876
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            396.91417107574085,
+            178.2866045326183,
+            45.6411562608004
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            396.24838568373775,
+            179.55951417561354,
+            45.37817330963039
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            394.0685806184508,
+            170.1591336013506,
+            46.91564507271059
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            393.96154945986063,
+            170.91267673134692,
+            46.546877283931636
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            389.8431043165756,
+            172.02444844961127,
+            46.549914071939284
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            393.99616128445,
+            171.9978356341778,
+            46.09678855289383
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            389.47988169473444,
+            172.7413500088129,
+            46.42139371947552
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            387.63921183272333,
+            173.6316244545578,
+            46.62494378096409
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            386.4892029591062,
+            175.25257682775,
+            46.88942242972015
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            390.36661121770305,
+            174.54118395222892,
+            45.99377558521508
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            389.8028632856253,
+            175.41452429209346,
+            46.09239779104746
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            390.2768091325392,
+            176.67229327188986,
+            46.05317876294637
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            387.8236842121557,
+            178.22010765335054,
+            46.93049882885187
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            388.90356728250856,
+            178.97709580078444,
+            46.845206266007565
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            393.90120691993,
+            179.88894119040884,
+            45.7739616990803
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            394.2308293137601,
+            180.57608473328645,
+            45.90472920080286
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            387.597718976157,
+            169.84273285175212,
+            47.85420697020375
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            393.15911379604745,
+            169.11872200531823,
+            47.47147272708828
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            391.21362872520524,
+            169.73371756967464,
+            47.254228286075275
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            387.9202716779212,
+            170.7072927211693,
+            47.35077157235458
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            386.51527768242903,
+            171.63798651811356,
+            47.503143402011005
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            386.5153304016201,
+            174.07578205652098,
+            46.93078829279055
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            385.70849593594045,
+            176.00077325478193,
+            47.681023142833766
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            387.4583027470986,
+            178.03246274714584,
+            47.03563315155347
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            388.55898191072754,
+            179.11287056635132,
+            47.01688908495148
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            390.1841622091996,
+            180.8195183074137,
+            47.22347162713909
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            391.15949043943,
+            168.3812012282399,
+            48.0494028674801
+          ],
+          "status": "no-sustained-air-within-ray",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        }
+      ],
+      "reviewImage": "l-mt1-ray-review.jpg"
+    },
+    "l-mt5": {
+      "side": "LEFT",
+      "bone": "METATARSAL_5",
+      "nativeMesh": {
+        "path": "visible_human_3d_models/CT/Mesh/01_Male/FOOT_LEFT/METATARSAL_5_LEFT.stl",
+        "sha256": "5683ce2e75d235735d5dd822afc57ab31d2fc452e84c9d74827384b0620e945c"
+      },
+      "cropSha256": "630799f5cd95517a3244cb69232087df6d5f6378fc1872544cfd6d09231ecff9",
+      "registration": {
+        "patchVertices": 267,
+        "patchTriangles": 468,
+        "nativeTriangleVertexCount": 31908,
+        "maxResidualMm": 0.000021363533996202104,
+        "rmsResidualMm": 0.00001094441048778587,
+        "medianResidualMm": 0.000010252146731397828,
+        "matchingFaceFraction": 1.0,
+        "qualified": true,
+        "vertexCountMatches": true
+      },
+      "directionLps": [
+        -0.1156715372996752,
+        0.18109349746338516,
+        -0.9766397701482409
+      ],
+      "summary": {
+        "areaSampledMm2": 138.11175789527988,
+        "rays": 36,
+        "usableRays": 0,
+        "thickness": null,
+        "thresholdSensitivity": {
+          "-650": null,
+          "-500": null,
+          "-350": null
+        },
+        "rayValidityCounts": {
+          "no-sustained-air-before-crop-boundary": 36
+        }
+      },
+      "rays": [
+        {
+          "bonePointLpsMm": [
+            447.0473759686578,
+            205.44045846943908,
+            24.86462849229226
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            446.7940089443388,
+            206.263744260851,
+            24.54076312566051
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            444.96450483102694,
+            206.76177293863293,
+            24.477376234888006
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            442.26363308759403,
+            208.1010308236681,
+            24.74518707908014
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            446.809670921999,
+            207.77925062811366,
+            24.364043227564647
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            444.09443718405635,
+            208.51554471150615,
+            24.33327135490791
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            448.1961409058072,
+            208.2055721573978,
+            24.661170576078817
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            444.68906598616513,
+            209.3150328466139,
+            24.274311048837706
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            441.40895435627806,
+            210.38856748929567,
+            24.84248959099248
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            445.7880807581566,
+            209.96397680331657,
+            24.32307435638589
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            442.4493066726146,
+            211.30899080537495,
+            24.593265360071705
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            446.3378032866872,
+            211.67326868881327,
+            24.61319759771584
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            444.7013890735947,
+            212.4198539516615,
+            24.51939232502211
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            443.95434578725036,
+            213.11906316050613,
+            24.675651921442245
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            444.28501184974175,
+            213.782743458585,
+            24.880317351100157
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            449.02077696061355,
+            208.09851245168483,
+            25.039702266702513
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            440.65547052112174,
+            209.516075174338,
+            25.177324671183598
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            440.5560836292407,
+            209.8788040684842,
+            25.25345100066577
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            448.3485246383058,
+            211.73376578783444,
+            25.178286962527203
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            448.1328457916719,
+            212.23324659110594,
+            25.270367276309106
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            446.486422361431,
+            213.63509627923463,
+            25.227552668129277
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            442.46273666805934,
+            214.42126866009926,
+            25.36725338421348
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            447.4301149387766,
+            213.80097067905723,
+            25.71134057341328
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            444.2589865841675,
+            214.67750383558496,
+            25.283829678916177
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            439.06500818572033,
+            209.16412316562912,
+            26.803069916448873
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            439.4653503108249,
+            211.1016152087744,
+            26.278657045855233
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            439.9194113982922,
+            213.61017752111078,
+            26.434493539692383
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            440.1025321765899,
+            214.37079009558178,
+            26.464238101960262
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            440.42657736118605,
+            215.39534314853861,
+            26.529938131621083
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            440.8694090863869,
+            215.74234174559717,
+            26.461779966862686
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            446.58499026964057,
+            215.86994701894682,
+            26.921088625075058
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            438.8464383529444,
+            210.40266357710647,
+            26.962302636127966
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            439.25620998217664,
+            213.52332270834603,
+            27.053614819804125
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            439.36395891012074,
+            215.51325583112174,
+            27.383898635259083
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            444.2381805228259,
+            217.05751884198474,
+            27.29830050722296
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        },
+        {
+          "bonePointLpsMm": [
+            447.72657245367657,
+            216.11075893462305,
+            27.882814894041086
+          ],
+          "status": "no-sustained-air-before-crop-boundary",
+          "thicknessMm": null,
+          "skinPointLpsMm": null,
+          "byAirThresholdMm": {
+            "-650": null,
+            "-500": null,
+            "-350": null
+          }
+        }
+      ],
+      "reviewImage": "l-mt5-ray-review.jpg"
+    }
+  },
+  "status": "native-patch-rays-sampled",
+  "workflowSourceCommit": "347344804ea4ea79429ed7ea4fc1ff022fc52187",
+  "workflowRun": "https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47068610430"
+}
