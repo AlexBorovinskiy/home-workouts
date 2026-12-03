@@ -34,6 +34,7 @@ jobs:
           npx --yes esbuild@0.25.0 qa/ct-ankle-atlas-ui.mjs --bundle --format=iife --minify --outfile="$RUNNER_TEMP/atlas-ui.js"
           node qa/build-ct-ankle-atlas.mjs qa-results/ankle "$RUNNER_TEMP/ankle-control.json" "$RUNNER_TEMP/ankle-standing.json" "$RUNNER_TEMP/atlas-ui.js"
           cp opensim-lab/vendor/THREE-MIT-LICENSE.txt qa-results/ankle/
+          cp qa/ct-ankle-atlas-attribution.txt qa-results/ankle/CT-SOURCE.txt
           node qa/check-ct-ankle-atlas.mjs qa-results/ankle
       - name: Upload the checked offline viewer, matrices and screenshots
         uses: actions/upload-artifact@v4
@@ -45,6 +46,7 @@ jobs:
             !qa-results/ankle/ct-ankle-atlas-data.json
             qa-results/ankle/*.png
             qa-results/ankle/*LICENSE.txt
+            qa-results/ankle/CT-SOURCE.txt
           if-no-files-found: error
       - name: Retain diagnostics on failure
         if: failure()
