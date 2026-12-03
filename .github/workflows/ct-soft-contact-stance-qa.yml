@@ -32,7 +32,8 @@ jobs:
         run: |
           node qa/verify-ct-soft-contact.mjs qa-results/soft-contact-stance/soft-contact-stance.json \
             .qa-cache/soft-contact-stance/nominal-stance.json \
-            .qa-cache/soft-contact-stance/visual-squat-track.json
+            .qa-cache/soft-contact-stance/visual-squat-track.json \
+            .qa-cache/soft-contact-stance/plantar-rays.json
       - name: Pin source and report checksums
         run: |
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

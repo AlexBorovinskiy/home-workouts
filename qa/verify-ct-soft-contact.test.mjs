@@ -64,3 +64,15 @@ test("independent replay rejects a fabricated penetration diagnostic", () => {
   original.modes.unloaded[0].soft.penetrationMm = 0;
   assert.throws(() => verifyPairedContacts(regions, original), /penetration depth/);
 });
+
+test("a thickness outside the population interval requires its exact donor-profile value", () => {
+  const {regions, matrices, evaluate} = fixture();
+  const mt1 = regions.find(region => region.id === "r-mt1");
+  mt1.thickness = .02046;
+  const pose = evaluate(matrices);
+  const donor = Object.fromEntries(regions.map(({id, thickness}) => [id, thickness*1000]));
+  assert.throws(() => verifyPairedContacts(regions, pose), /thickness outside sensitivity interval/);
+  assert.throws(() => verifyPairedContacts(regions, pose, null, {...donor, "r-mt1": 20}),
+    /r-mt1 fixed donor thickness/);
+  assert.doesNotThrow(() => verifyPairedContacts(regions, pose, null, donor));
+});

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
 
@@ -89,7 +90,7 @@ function verifyPatchGeometry(region) {
   }
 }
 
-export function verifyPairedContacts(regions, pose, standing = null) {
+export function verifyPairedContacts(regions, pose, standing = null, donorThicknessMm = null) {
   assert(Number.isFinite(pose.floorY), `${pose.id} floor in metres`);
   assert.equal(pose.meshKeys.length, pose.matrices.length, `${pose.id} mesh count`);
   const matrices = new Map(pose.meshKeys.map((key, index) => [key, pose.matrices[index]]));
@@ -97,7 +98,7 @@ export function verifyPairedContacts(regions, pose, standing = null) {
   assert.equal(regions.length, 6, "Expected heel, MT1 and MT5 on each side");
   assert.equal(new Set(regions.map(region => region.id)).size, 6, "Duplicate regions");
   const seen = new Set();
-  for (const {region: role, side, bone, thickness, maxCompression, normal, vertices} of regions) {
+  for (const {id, region: role, side, bone, thickness, maxCompression, normal, vertices} of regions) {
     const pad = padLimits[role];
     assert(pad && ["r", "l"].includes(side), `Unknown plantar region ${side}/${role}`);
     const [library, , , boneSide, name] = JSON.parse(bone);
@@ -107,8 +108,12 @@ export function verifyPairedContacts(regions, pose, standing = null) {
     assert.equal(name, `${pad.bone}_${sideName}.stl`,
       "The skin thickness must be referenced to the named bone, without adding sesamoid thickness");
     seen.add(`${side}/${role}`);
-    assert(thickness*1000 >= pad.thicknessMm[0] - epsilonM &&
-      thickness*1000 <= pad.thicknessMm[2] + epsilonM, `${side}/${role} thickness outside sensitivity interval`);
+    if (donorThicknessMm) {
+      assertClose(thickness*1000, donorThicknessMm[id], `${id} fixed donor thickness`);
+    } else {
+      assert(thickness*1000 >= pad.thicknessMm[0] - epsilonM &&
+        thickness*1000 <= pad.thicknessMm[2] + epsilonM, `${side}/${role} thickness outside sensitivity interval`);
+    }
     assertClose(maxCompression, pad.maxCompression, `${side}/${role} compression cap`);
     assert.equal(normal.length, 3, `${side}/${role} normal dimension`);
     assertClose(Math.hypot(...normal), 1, `${side}/${role} normal length`);
@@ -336,7 +341,62 @@ function verifyMotion(regions, fit, calibration) {
   }
 }
 
-export function verifyContactStudy(report, nominal, visualTrack) {
+function verifyDonorThickness(report, donorInput) {
+  const control = report.controls?.donorPlantarRays;
+  assert(control?.jsonSha256 && donorInput, "Donor profile requires its pinned native-ray JSON");
+  assert.equal(createHash("sha256").update(donorInput).digest("hex"), control.jsonSha256,
+    "Donor profile native-ray JSON digest");
+  const donors = JSON.parse(donorInput);
+  assert.equal(donors.workflowSourceCommit, control.sourceCommit, "Donor native-ray source commit");
+  assert.equal(donors.status, "native-patch-rays-sampled");
+  assert(donors.scope.includes("unknown loading"));
+  const published = report.calibration.morphologiesMm?.["vhm-donor-median"];
+  assert(published, "Missing fixed donor profile");
+  const medians = {};
+  for (const {id} of report.regions) {
+    const nativeRegion = donors.regions[id]?.summary;
+    const median = nativeRegion?.thickness?.medianMm;
+    assert(nativeRegion?.usableRays > 0 && Number.isFinite(median) && median > 0, `Invalid donor ray median ${id}`);
+    assertClose(published[id], median, `${id} published donor median`);
+    medians[id] = median;
+  }
+  return medians;
+}
+
+function verifyReserveStudy(fit, calibration) {
+  const study = fit.reserveStudy;
+  if (!study) return;
+  const maximum = calibration.talocruralRanges;
+  const reserve = trial => Math.min(...["r", "l"].map(side => maximum[side][1] - trial.parameters[side][4]));
+  for (const trial of fit.trials) {
+    for (const side of ["r", "l"]) {
+      const ankle = trial.parameters[side][4];
+      assertClose(trial.jointGates[side].ankleReserveDeg, maximum[side][1] - ankle, `${trial.id} ${side} reserve`);
+      assert(ankle >= maximum[side][0] - epsilonM &&
+        maximum[side][1] - ankle >= trial.reserveSeedDeg - epsilonM, `${trial.id} ${side} requested reserve`);
+      const subtalar = trial.parameters[side][5];
+      const [min, max] = calibration.nominalRanges[side];
+      assert(subtalar >= min - epsilonM && subtalar <= max + epsilonM, `${trial.id} ${side} original subtalar range`);
+    }
+  }
+  const expected = [0, 2, 4, 6].map(requestedDeg => {
+    const rows = fit.trials.filter(trial => trial.reserveSeedDeg === requestedDeg);
+    return {requestedDeg, checked: rows.length, qualified: rows.filter(trial => trial.passed).length};
+  });
+  assert.deepEqual(study.targets, expected, "Reserve trial counts");
+  if (study.bestQualified) {
+    const qualified = fit.trials.filter(trial => trial.passed);
+    const best = qualified.find(trial => trial.id === study.bestQualified.id);
+    assert(best, "Best reserve requires a qualified trial");
+    const largestReserve = Math.max(...qualified.map(reserve));
+    assertClose(study.bestQualified.minimumAnkleReserveDeg, reserve(best), "Best trial actual reserve");
+    assertClose(reserve(best), largestReserve, "Largest verified bilateral reserve");
+  } else {
+    assert(!fit.trials.some(trial => trial.passed), "Missing best reserve for a qualified trial");
+  }
+}
+
+export function verifyContactStudy(report, nominal, visualTrack, donorInput) {
   const {regions, replay, fit} = report;
   const thresholds = report.calibration.supportThresholds;
   for (const region of regions) verifyPatchGeometry(region);
@@ -372,10 +432,14 @@ export function verifyContactStudy(report, nominal, visualTrack) {
   const patches = profile ? regions.map(region => ({
     ...region,thickness:(profile[region.id]??profile[region.region])/1000
   })) : regions;
-  const fitPose = verifyPairedContacts(patches, fit.comparison);
+  const donorThicknessMm = report.calibration.donorShapeSensitivity ? verifyDonorThickness(report, donorInput) : null;
+  if (donorThicknessMm) {
+    assert.equal(fit.comparison.morphology, "vhm-donor-median");
+  }
+  const fitPose = verifyPairedContacts(patches, fit.comparison, null, donorThicknessMm);
   for (const motion of fit.motion?.poses ?? []) {
     if (profile) assert.equal(motion.morphology, fit.comparison.morphology, "Morphology changed during motion");
-    verifyPairedContacts(patches, motion, fitPose);
+    verifyPairedContacts(patches, motion, fitPose, donorThicknessMm);
   }
   diagnostics[fit.comparison.id] = fitPose;
   for (const pose of [...replay, fit.comparison]) {
@@ -383,6 +447,7 @@ export function verifyContactStudy(report, nominal, visualTrack) {
   }
   verifyFitSupport(fit.comparison, thresholds);
   verifyMotion(patches, fit, report.calibration);
+  verifyReserveStudy(fit, report.calibration);
   const selected = fit.trials.filter(trial => trial.passed);
   for (const trial of fit.trials) {
     assert(Object.values(trial.gates).every(value => typeof value === "boolean"),
@@ -407,7 +472,9 @@ export function verifyContactStudy(report, nominal, visualTrack) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const files = process.argv.slice(2);
-  assert.equal(files.length, 3, "Usage: node qa/verify-ct-soft-contact.mjs SOFT-STANCE.json NOMINAL-STANCE.json VISUAL-TRACK.json");
-  const inputs = files.map(file => JSON.parse(readFileSync(file, "utf8")));
-  console.log(JSON.stringify(verifyContactStudy(...inputs), null, 2));
+  assert(files.length === 3 || files.length === 4,
+    "Usage: node qa/verify-ct-soft-contact.mjs SOFT-STANCE.json NOMINAL-STANCE.json VISUAL-TRACK.json [DONOR-RAYS.json]");
+  const inputs = files.slice(0, 3).map(file => JSON.parse(readFileSync(file, "utf8")));
+  const donorInput = files[3] && readFileSync(files[3]);
+  console.log(JSON.stringify(verifyContactStudy(...inputs, donorInput), null, 2));
 }
