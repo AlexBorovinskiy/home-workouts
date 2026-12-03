@@ -278,6 +278,13 @@ donor-specific tissue thickness are unknown.
 | SOFT-CONTACT-VISUAL · TRAINER | READY · deep demo source `901bfc65c728240894309b5c454948df5b79568a`, [working deep cycle](https://github.com/AlexBorovinskiy/home-workouts/raw/f3a0694a55a4380742a4ca317df8c3c4feabed3c/visual-squat.zip), [coupled stance views](https://github.com/AlexBorovinskiy/home-workouts/raw/ce46f315fe2471a7bdf5346a370e48c21c47085a/nominal-stance.zip) | Review the older stance and the current working cycle as visual controls. Record visible heel/forefoot lift and knee tracking with the side, viewpoint and time. |
 | SOFT-FOOT-DONOR-SKIN · ANATOMY | READY · crop source `1e1ffedd7a12cb7b022ca4ac1e488891ca8c8ea2`, [bilateral VHM foot crops with native affines and registered cortical views](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47047674131/artifacts/15691532305), archive SHA256 `a08604e4f169b3985c02774ec5b4d5341f07a81d153db062cef1b82ba680fdbe` | Measure skin boundaries along local plantar rays at the heel tuberosity and distal MT1/MT5. Export each sampled ray in donor millimetres, its bone-to-skin distance, and separate estimates for voxel, registration and segmentation uncertainty. Use the same envelope for the MT1 and unsegmented sesamoid region. Treat the scan as one acquired pose with unknown loading. |
 
+The six cortical alignment checks select STL world LPS millimetres.
+Native CT spacing is 0.9375 × 0.9375 × 1.0 mm. The small review files are
+available individually at preview `4061442825c69106b69de1cbaa0cf63d07c8511c`.
+[Native and crop affines](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4061442825c69106b69de1cbaa0cf63d07c8511c/registration.json)
+· [left CT views](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4061442825c69106b69de1cbaa0cf63d07c8511c/foot_left_registration.jpg)
+· [right CT views](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4061442825c69106b69de1cbaa0cf63d07c8511c/foot_right_registration.jpg).
+
 ### Joint refinement assignments
 
 Use the [accepted deep-squat baseline](https://github.com/AlexBorovinskiy/home-workouts/raw/d36a77e01b696c22538233cab4ff6832b93f3593/visual-squat.zip)
