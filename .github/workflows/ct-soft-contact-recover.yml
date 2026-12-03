@@ -1,0 +1,93 @@
+name: Recover captured CT soft-contact demos
+on:
+  push:
+    branches: ['codex/soft-contact-stance-variants']
+    paths: ['.github/workflows/ct-soft-contact-recover.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/codex/soft-contact-stance-variants'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      actions: read
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - run: 47046657343
+            source: 5291b8c1c94bb864135d3dc1ead2dab7056eb2e2
+            preview: soft-contact-stance
+          - run: 47047787345
+            source: 9f5d2725bbf7ec26b0677a171e5fc01b3f488846
+            preview: soft-contact-stance-variants
+    env:
+      CAPTURE_RUN: ${{ matrix.run }}
+      CAPTURE_SOURCE: ${{ matrix.source }}
+      PREVIEW_NAME: ${{ matrix.preview }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the original capture source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CAPTURE_RUN" --jq .head_sha)" = "$CAPTURE_SOURCE"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ct-soft-contact-diagnostics
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: recovered
+      - name: Verify the saved comparison in an isolated browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install chromium
+          node qa/check-ct-soft-contact-player.mjs recovered/soft-contact-stance
+      - name: Record the immutable result and publish the comparison
+        run: |
+          folder="$GITHUB_WORKSPACE/recovered/soft-contact-stance"
+          runs="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs"
+          python3 qa/pin-ct-soft-contact-preview.py "$folder" \
+            --source "$CAPTURE_SOURCE" --geometry-run "$runs/$CAPTURE_RUN" \
+            --presentation-source "$GITHUB_SHA" --presentation-run "$runs/$GITHUB_RUN_ID"
+          (
+            cd "$folder"
+            python3 -m zipfile -c "$RUNNER_TEMP/soft-contact-stance.zip" *.jpg *.json *.html
+            selected="$(jq -er .fit.comparison.id soft-contact-stance.json)"
+            cp "$selected-compressed-sole.jpg" "$RUNNER_TEMP/stance-sole.jpg"
+            cp "$selected-compressed-plantar.jpg" "$RUNNER_TEMP/stance-plantar.jpg"
+          )
+          preview_ref="refs/heads/preview/$PREVIEW_NAME"
+          if git ls-remote --exit-code origin "$preview_ref" >/dev/null; then
+            git fetch --no-tags origin "$preview_ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan soft-contact-preview
+          else
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/soft-contact-stance.zip" .
+          cp "$RUNNER_TEMP/"{stance-sole,stance-plantar}.jpg .
+          cp "$folder/"{summary,source,plantar-regions}.json .
+          grep -q '^{' summary.json
+          cat > README.md <<EOF_README
+          # CT soft-contact stance
+
+          Open soft-contact-stance.html from the extracted ZIP to compare CT bones with the unloaded and compressed envelope.
+
+          [Original CT capture]($runs/$CAPTURE_RUN) · [independent browser retest]($runs/$GITHUB_RUN_ID)
+
+          CT source: $CAPTURE_SOURCE. Presentation source: $GITHUB_SHA.
+          EOF_README
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md summary.json source.json plantar-regions.json soft-contact-stance.zip stance-sole.jpg stance-plantar.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish recovered CT capture from $CAPTURE_SOURCE"
+            git push origin "HEAD:$preview_ref"
+          fi

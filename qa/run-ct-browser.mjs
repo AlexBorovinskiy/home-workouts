@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { loadCTReference } from './ct-reference-input.mjs';
 import {createSoftContactPlayer} from './ct-soft-contact-player.mjs';
+import {checkSoftContactPlayer} from './check-ct-soft-contact-player.mjs';
 import {loadPelvisPixelPicks} from './ct-pelvis-pixel-picks.mjs';
 import {createReferencePlaybackPage, createVisualSquatPlaybackPage, referencePlaybackPrefix,
  referencePlaybackViews, visualSquatPlaybackPrefix,visualSquatComparisonFiles} from './ct-reference-playback.mjs';
@@ -172,36 +173,8 @@ async function saveSoftContactStance(){
  if(files.size)throw Error('Missing soft-contact views '+[...files].join(', '));
  const player=path.join(directory,'soft-contact-stance.html');
  await fs.writeFile(player,createSoftContactPlayer(report));
- const viewer=await browser.newPage({viewport:{width:1170,height:940}});
- try{
-  const playerUrl=origin+'/__soft_contact_demo/';
-  await viewer.route(playerUrl+'*',route=>{
-   const filename=new URL(route.request().url()).pathname.split('/').at(-1);
-   if(!filename)return route.fulfill({path:player});
-   return /^[a-z0-9-]+\.jpg$/.test(filename)?
-    route.fulfill({path:path.join(directory,filename)}):route.abort();
-  });
-  await viewer.goto(playerUrl);
-  const pictureCheck=()=>viewer.waitForFunction(()=>['bone','shell'].every(id=>{
-   const img=document.getElementById(id);return img.complete&&img.naturalWidth>0;
-  }));
-  await pictureCheck();
-  await viewer.locator('#view').selectOption('sole');
-  await viewer.locator('#mode').selectOption('unloaded');
-  await pictureCheck();
-  if(!/unloaded-sole\.jpg$/.test(await viewer.locator('#shell').getAttribute('src'))||
-      await viewer.locator('#values tr').count()!==6)throw Error('Incomplete soft-contact comparison controls');
-  await viewer.locator('#play').click();
-  await viewer.waitForFunction(()=>document.getElementById('pose').value==='squat-mid-descent');
-  await viewer.locator('#play').click();
-  await viewer.locator('#pose').selectOption('squat-bottom');
-  await viewer.locator('#view').selectOption('side');
-  await pictureCheck();
-  await viewer.screenshot({path:path.join(directory,'browser-preview.jpg'),type:'jpeg'});
-  await viewer.setViewportSize({width:390,height:844});
-  if(await viewer.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth))
-   throw Error('Soft-contact demo overflows the mobile viewport');
- }finally{await viewer.close();}
+ await page.close();
+ await checkSoftContactPlayer(browser,directory);
  log('SOFT CONTACT: exported', {poses:report.replay.length,views:report.views.length});
 }
 async function saveVisualSquat(){

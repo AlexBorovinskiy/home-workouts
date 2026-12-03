@@ -28,43 +28,10 @@ jobs:
           node qa/run-ct-browser.mjs
       - name: Pin source and report checksums
         run: |
-          python3 - <<'PY'
-          import hashlib
-          import json
-          import os
-          from pathlib import Path
-
-          folder = Path("qa-results/soft-contact-stance")
-          payload = (folder / "soft-contact-stance.json").read_bytes()
-          report = json.loads(payload)
-          source = {
-              "repository": os.environ["GITHUB_REPOSITORY"],
-              "sourceCommit": os.environ["GITHUB_SHA"],
-              "workflowRun": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"]
-                  + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
-              "fhsArchiveSha256": hashlib.sha256(Path(".qa-cache/fhs.zip").read_bytes()).hexdigest(),
-              "reportSha256": hashlib.sha256(payload).hexdigest(),
-              "controls": report["controls"],
-          }
-          fit = report["fit"]
-          motion = fit.get("motion", {})
-          summary = {
-              "status": fit["status"],
-              "registeredPatches": len(report["regions"]),
-              "replayedPoses": [row["id"] for row in report["replay"]],
-              "trials": {name: {"checked": sum(trial["calibrationModel"] == name for trial in fit["trials"]),
-                                  "passed": sum(trial["calibrationModel"] == name and trial["passed"] for trial in fit["trials"])}
-                         for name in sorted({trial["calibrationModel"] for trial in fit["trials"]})},
-              "selected": fit["selected"],
-              "morphology": fit["comparison"]["morphology"],
-              "motionComparisons": fit["motionComparisons"],
-              "comparison": {k: fit["comparison"]["diagnostics"][k] for k in ("id", "support", "jointGates", "gates")},
-              "motion": {k: motion[k] for k in ("status", "peakKneeDeg", "depthMm", "returnedToStanding") if k in motion},
-              "renderedViews": len(report["views"]),
-          }
-          for name, result in [("source", source), ("summary", summary)]:
-              (folder / f"{name}.json").write_text(json.dumps(result, indent=2) + "\n")
-          PY
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          python3 qa/pin-ct-soft-contact-preview.py qa-results/soft-contact-stance \
+            --source "$GITHUB_SHA" --geometry-run "$run_url" \
+            --presentation-source "$GITHUB_SHA" --presentation-run "$run_url" --fhs-archive .qa-cache/fhs.zip
       - name: Upload soft-contact browser demo and report
         uses: actions/upload-artifact@v4
         with:
@@ -122,7 +89,7 @@ jobs:
             exit 1
           fi
           cp "$RUNNER_TEMP/soft-contact-stance.zip" soft-contact-stance.zip
-          cp "$RUNNER_TEMP/ct-soft-contact-browser/"{summary,source}.json .
+          cp "$RUNNER_TEMP/ct-soft-contact-browser/"{summary,source,plantar-regions}.json .
           cat > README.md <<EOF_README
           # CT soft-contact stance
 
@@ -134,7 +101,7 @@ jobs:
           EOF_README
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md summary.json source.json soft-contact-stance.zip
+          git add README.md summary.json source.json plantar-regions.json soft-contact-stance.zip
           if ! git diff --cached --quiet; then
             git commit -m "Publish CT soft-contact stance from $GITHUB_SHA"
             git push origin "HEAD:$preview_ref"
