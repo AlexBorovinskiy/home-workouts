@@ -321,6 +321,31 @@ of depth. The alternate fixed 16/18/7.4 mm morphology reached 11.25° and
 | SOFT-CONTACT-RETURN · DEV/COORD | READY · capture source `9f5d2725bbf7ec26b0677a171e5fc01b3f488846`, [48 trials and matrix archive](https://github.com/AlexBorovinskiy/home-workouts/raw/3d331ad07d204045381f5e3b96334b278df00db7/soft-contact-stance.zip) | Use the exact `medial-thick-sampled-stance-12` start. Investigate return contact stability, record the first failed gate and test a trajectory with a fixed contact floor and the original angular gates. |
 | SOFT-CONTACT-CT-QA · QA | READY · capture source `9f5d2725bbf7ec26b0677a171e5fc01b3f488846`, [paired CT archive](https://github.com/AlexBorovinskiy/home-workouts/raw/3d331ad07d204045381f5e3b96334b278df00db7/soft-contact-stance.zip) | Independently replay the pinned matrices, verify the full-foot bone clearance and the signed shell gaps, and recompute the support hull and return closure. Keep sampled and original subtalar results distinct. |
 
+### Preliminary donor bone-to-skin measurements
+
+Source `0fdda5ee73f374bae9e3945771c1c9a57529d11a` confirmed matching
+triangles in the six full-resolution native donor meshes before sampling
+36 rays per patch. The largest numerical coordinate residue was
+0.000022 mm. The scan voxel spacing is about 1 mm. At the primary native
+intensity threshold the right heel/MT1/MT5 medians were 19.15/20.46/12.16 mm
+and the left medians were 18.34/21.07/11.88 mm. MT1 includes the space
+occupied by any unsegmented sesamoid. Acquisition loading is unknown.
+[Measurement report and threshold sensitivity](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/597560ccfc1b06842d0b9575e79016ee74d9ccd6/plantar-rays.json)
+· [annotated MT1 image](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/597560ccfc1b06842d0b9575e79016ee74d9ccd6/r-mt1-ray-review.jpg).
+
+Using these medians as a separate shape sensitivity with unchanged region
+normals and compression bounds reduced the minimum common-floor residual
+for frozen `tangent-21` from 6.91 to 2.16 mm. At the original floor the
+moderately compressed shell still penetrated by up to 16.73 mm. The
+common-floor refit and the fixed-floor replay use identical bone matrices.
+The estimated shape is tied to one donor acquisition.
+
+| Assignment | Status and immutable inputs | Deliverable |
+|---|---|---|
+| SOFT-FOOT-DONOR-SKIN · ANATOMY | READY · source `0fdda5ee73f374bae9e3945771c1c9a57529d11a`, [216 rays and six annotated MPRs](https://github.com/AlexBorovinskiy/home-workouts/tree/597560ccfc1b06842d0b9575e79016ee74d9ccd6), report SHA256 `80fff6878dec17317f5146e0d3a7c8827a706999bbf873b73ba42c59c6c71a08` | Check the skin endpoints and uncertainty visually. Identify the interval of any interposed sesamoid at MT1 and state which part of the measured distance can be represented as compressible tissue. |
+| SOFT-DONOR-SHAPE · DEV/COORD | READY · source `0fdda5ee73f374bae9e3945771c1c9a57529d11a`, [ray report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/597560ccfc1b06842d0b9575e79016ee74d9ccd6/plantar-rays.json), [paired CT controls](https://github.com/AlexBorovinskiy/home-workouts/raw/3d331ad07d204045381f5e3b96334b278df00db7/soft-contact-stance.zip) | Replay the separate donor-shape scenario using one fixed side-specific profile. Compare floor movement, heel and forefoot support, and motion reserve under the original joint bounds. |
+| SOFT-DONOR-RAYS-QA · QA | READY · source `0fdda5ee73f374bae9e3945771c1c9a57529d11a`, [ray profiles and MPRs](https://github.com/AlexBorovinskiy/home-workouts/tree/597560ccfc1b06842d0b9575e79016ee74d9ccd6) | Recompute sustained crossings at native intensities 350, 500 and 650 and verify the CT affine, left/right IDs, units and status of outliers. |
+
 ### Joint refinement assignments
 
 Use the [accepted deep-squat baseline](https://github.com/AlexBorovinskiy/home-workouts/raw/d36a77e01b696c22538233cab4ff6832b93f3593/visual-squat.zip)
