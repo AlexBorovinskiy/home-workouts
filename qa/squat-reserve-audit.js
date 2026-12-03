@@ -2,7 +2,7 @@
 window.__squatReserveAudit=async(reference=null)=>{
  const {applySquatRoot,hipMotion,pelvisRotationTargets}=await import("/qa/ct-pelvis-motion.mjs");
  const model=rigModel,ref=headData.sequences.find(s=>s.id===model.reference).frames[0];
- if(reference?.visualSquat||reference?.ankleModule||reference?.nominalStance||reference?.softContactStance){
+ if(reference?.visualSquat||reference?.ankleModule||reference?.nominalStance||reference?.softContactStance||reference?.plantedLeg){
   const guard=()=>{if(model!==rigModel||!rigActive())throw Error("Integrated rig changed during visual setup")};
   guard();
   axisModel=await axisFit(model,guard);
@@ -222,7 +222,8 @@ window.__squatReserveAudit=async(reference=null)=>{
     for(const [a,b] of pairs)if(collisionHit(gs.get(a),gs.get(b),ws.get(a),ws.get(b)))return a+"–"+b;
     return null;
    }
-   for(let d=lo-1;d>=extension.targetLo;d--){
+   const extensionTarget=reference?.plantedLeg?lo:extension.targetLo;
+   for(let d=lo-1;d>=extensionTarget;d--){
     const prev=extended.get(d+1),prior=extended.get(d+2),proposals=[prev.clone()];
     if(prior)proposals.push(prev.clone().multiplyScalar(2).sub(prior));
     for(const step of [.125,.25,.5])for(const v of directions)proposals.push(prev.clone().addScaledVector(v,step));
@@ -582,6 +583,111 @@ window.__squatReserveAudit=async(reference=null)=>{
 
  let groundCandidates=[];
  try{
+  if(reference?.plantedLeg){
+   const {buildPlantedCtLegTrack,plantedLegSeed,scanPlantedCtLeg}=await import("/qa/ct-planted-leg-audit.mjs");
+   const {renderPlantedCtLegGallery}=await import("/qa/ct-planted-leg-view.mjs");
+   const {applySoftContactMorphology,contactMatricesFromTrack,contactModes,softContactThresholds}=
+    await import("/qa/ct-soft-contact-stance.mjs");
+   const {visualSquatMeshKey}=await import("/qa/ct-visual-squat-orbit.mjs");
+   const seed=reference.plantedLeg,comparison=seed.fit?.comparison,trial=comparison?.diagnostics;
+   if(seed.rigReference!==model.reference||seed.fit.selected!==plantedLegSeed.id||trial?.id!==plantedLegSeed.id||
+      trial.calibrationModel!=="nominal"||!trial.passed||comparison.morphology!=="vhm-donor-median")
+    throw Error("Pinned original-range donor stance does not match the CT rig");
+   const posed=()=>poseVector([0,0,0,...sideNames.flatMap(side=>{
+    const p=trial.parameters[side];return [...p.slice(0,3),p[4],p[5]];
+   })],trial.knees,trial.leanDeg).r;
+   const planted=posed(),plantedFloor=comparison.floorY;
+   const archived=new Map(comparison.meshKeys.map((key,i)=>[key,comparison.matrices[i]]));
+   const regions=applySoftContactMorphology(seed.regions,comparison.morphology,seed.calibration.morphologiesMm);
+   const out={schema:"ct-planted-leg-v1",rigReference:model.reference,source:plantedLegSeed,
+    frame:"Column-major local-to-world CT matrices in metres, +X anterior, +Y superior, +Z right.",
+    planeYM:plantedFloor,method:"Single side externally held at the verified planted foot. Invert the calibrated subtalar and talocrural transforms to place the shin, keep the calibrated knee hinge angle fixed and tether the patella. No pelvis, whole-body balance, or local force solve.",
+    referenceTerms:{donorZero:"0° in the registered donor joint profile",standingZero:"Pinned planted pose; axis angle retains its donor-based value",range:"Original tested angle envelopes, not physiological ROM."},
+    registration:lowerCTReport,sides:{}};
+   for(const side of sideNames){
+    const c=contexts[side],fit=axisModel.sides[side],p=trial.parameters[side];
+    const kindEntries=[...c.os].map(([name,o])=>({name,o,key:visualSquatMeshKey(o)})).sort((a,b)=>a.key.localeCompare(b.key));
+    const meshKeys=kindEntries.map(row=>row.key);
+    const plantedMatrices=kindEntries.map(({key,o})=>{
+     const matrix=world(o,planted),expected=archived.get(key);
+     if(!expected||matError(matrix,new THREE.Matrix4().fromArray(expected))>1e-10)
+      throw Error("Planted donor control matrix mismatch "+key);
+     return matrix;
+    });
+    const footSet=new Set(c.footMeshes.map(({o})=>o));
+    const fixedIndices=kindEntries.flatMap(({o},i)=>footSet.has(o)?[i]:[]);
+    let minBone=Infinity;
+    for (const i of fixedIndices){
+     const positions=kindEntries[i].o.geometry.getAttribute("position");
+     const m=plantedMatrices[i].elements;
+     for(let j=0;j<positions.count;j++) minBone=Math.min(minBone,
+      m[1]*positions.getX(j)+m[5]*positions.getY(j)+m[9]*positions.getZ(j)+m[13]);
+    }
+    const rigidBoneGapMm=(minBone-plantedFloor)*1000;
+    const sideRegions=regions.filter(row=>row.side===side);
+    const modes=contactModes(sideRegions,contactMatricesFromTrack(sideRegions,meshKeys,plantedMatrices.map(m=>m.toArray())),
+     plantedFloor,trial.compression);
+    const gaps=modes.compressed.map(row=>({id:row.id,region:row.region,gapMm:row.soft.minGapMm,
+     penetrationMm:row.soft.penetrationMm,compression:row.compression,remainingThicknessMm:row.thicknessMm}));
+    const active=gaps.filter(row=>Math.abs(row.gapMm)<=seed.calibration.activePatchThresholdMm);
+    const softSupport=active.some(row=>row.region==="heel")&&active.some(row=>row.region!=="heel")&&
+     gaps.every(row=>row.gapMm<=softContactThresholds.gapMm&&row.penetrationMm<=softContactThresholds.penetrationMm);
+    const kneeDelta=axisAround(fit.geom.center,fit.ctAxis,p[3]*rad);
+    const standingKnee=fit.geom.center.clone().applyMatrix4(planted.moves.get("femur_"+side));
+    const [heel,medial,lateral]=c.contact(planted);
+    const forward=medial.clone().lerp(lateral,.5).sub(heel).setY(0).normalize();
+    const tendon=tetherProfile[side];
+    const tendonLength=r=>vec(tendon.tub).applyMatrix4(r.moves.get("tibia_"+side))
+     .distanceTo(vec(tendon.inf).applyMatrix4(r.moves.get("patella_"+side)));
+    const standingTendon=tendonLength(planted);
+    const motors=["femur","tibia","talus","calcn"].map(name=>name+"_"+side);
+    const inspectPose=(solution,angle)=>{
+     const r=posed();
+     r.moves.set(motors[0],solution.femur);
+     r.moves.set(motors[1],solution.tibia);
+     r.moves.set("patella_"+side,tetherPatella(side,r,axisModel,p[3]*rad));
+     c.applyLower(r,angle,p[5]);
+     const matrices=kindEntries.map(({o})=>world(o,r));
+     const matrixError=Math.max(...fixedIndices.map(i=>matError(matrices[i],plantedMatrices[i])));
+     const fitError=Math.max(matError(r.moves.get(motors[2]),solution.talus),matError(r.moves.get(motors[3]),solution.calcaneus),
+      matError(relative(r,motors[0],motors[1]),kneeDelta));
+     const knee=fit.geom.center.clone().applyMatrix4(solution.femur);
+     const kneeAttachmentMm=knee.distanceTo(fit.geom.center.clone().applyMatrix4(solution.tibia))*1000;
+     const tendonChangeMm=Math.abs(tendonLength(r)-standingTendon)*1000;
+     const hits=new Set(c.hitList(r));
+     for(const [a,b] of [["TIBIA","TALUS"],["FIBULA","TALUS"],["FEMUR","PATELLA"]]){
+      if(collisionHit(c.gs.get(a),c.gs.get(b),world(c.os.get(a),r),world(c.os.get(b),r)))hits.add(a+"–"+b);
+     }
+     if(matrixError<=1e-10)for(const i of fixedIndices)matrices[i]=plantedMatrices[i];
+     return {gates:{linkedAttachment:fitError<=1e-10&&kneeAttachmentMm<=1e-6&&tendonChangeMm<=1e-6,
+       exactPlantedFoot:matrixError<=1e-10, boneClearance:rigidBoneGapMm>=-softContactThresholds.penetrationMm,
+       fixedSoftSupport:softSupport, meshIntersections:hits.size===0},
+      linkedMatrixError:fitError,prePinFootMatrixError:matrixError,kneeAttachmentMm,tendonChangeMm,intersectionPairs:[...hits],
+      kneeCenterM:knee.toArray(),kneeForwardMm:knee.clone().sub(standingKnee).dot(forward)*1000,
+      kneeDisplacementMm:knee.distanceTo(standingKnee)*1000,
+      ankleAxis:{centerM:c.ac.clone().applyMatrix4(solution.tibia).toArray(),direction:c.ax.clone().transformDirection(solution.tibia).toArray()},
+      subtalarAxis:{centerM:c.k.center.clone().applyMatrix4(solution.talus).toArray(),direction:c.k.axis.clone().transformDirection(solution.talus).toArray()},
+      kneeAxis:{centerM:knee.toArray(),direction:fit.ctAxis.clone().transformDirection(solution.femur).toArray()},
+      jointMatrices:Object.fromEntries(motors.map(body=>[body,r.moves.get(body).toArray()])),
+      matrices:matrices.map(m=>m.toArray())};
+    };
+    const tested=scanPlantedCtLeg(THREE,{side,plantedCalcaneus:planted.moves.get(motors[3]),
+     ankleDeg:p[4],subtalarDeg:p[5],kneeDelta,inspect:inspectPose});
+    const track=buildPlantedCtLegTrack(model.reference,meshKeys,tested.samples,p[4]);
+    out.sides[side]={...tested,meshKeys,footMeshKeys:fixedIndices.map(i=>meshKeys[i]),track,heldKneeDeg:p[3],
+     support:{rigidBoneGapMm,rigidBoneContact:rigidBoneGapMm<=seed.calibration.activePatchThresholdMm,
+      fixedSoftSupport:softSupport,activePatchIds:active.map(row=>row.id),gaps}};
+    const savedLinks=jointRoot.visible;
+    jointRoot.visible=false;
+    try{
+     const gallery=renderPlantedCtLegGallery({THREE,scene,camera,orbit,meshes,reportImage,
+      side,trackRows:out.sides[side],floorY:plantedFloor,regions:sideRegions,modes});
+     out.sides[side].views=gallery.views;
+     pictures.push(...gallery.pictures);
+    }finally{jointRoot.visible=savedLinks;}
+   }
+   return {plantedLeg:out,pictures};
+  }
   if(reference?.ankleModule){
    const {auditCtAnkle}=await import("/qa/ct-ankle-audit.mjs");
    const colors={TIBIA:0xbca8f7,FIBULA:0x8fd4f5,TALUS:0xf5ba65,CALCANEUS:0xa6deb3},originalColors=new Map();

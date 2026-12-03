@@ -1,0 +1,93 @@
+name: Fixed-foot CT leg joint lab
+on:
+  push:
+    branches: ['codex/joint-first-planted-leg']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ct-planted-leg-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  planted:
+    if: github.ref == 'refs/heads/codex/joint-first-planted-leg'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ct-browser
+      - name: Fetch and verify the qualified donor standing matrices
+        run: |
+          zip=.qa-cache/planted-leg-stance.zip
+          curl --fail --location --retry 3 'https://github.com/AlexBorovinskiy/home-workouts/raw/98ad7a6740a0426716cf8b7e65f95a59229377c3/soft-contact-stance.zip' -o "$zip"
+          printf '%s  %s\n' 95e7aff2adfc56e753519a0dda68d05146a0bbca1767001408633c5ae8728408 "$zip" | sha256sum --check
+          unzip -p "$zip" soft-contact-stance.json > .qa-cache/planted-leg-stance.json
+          printf '%s  %s\n' ee74c8eafec4e9f164af524ae53896fa63ee977140339f6c14e10d9ee7726073 .qa-cache/planted-leg-stance.json | sha256sum --check
+      - name: Hold each foot and solve the linked CT leg
+        env:
+          CT_PLANTED_LEG: '1'
+        run: node qa/run-ct-browser.mjs
+      - name: Verify the matrices and comparison gallery
+        run: node qa/check-ct-planted-leg.mjs
+      - name: Record source and geometry hashes
+        run: |
+          cd qa-results/planted-leg
+          report=$(sha256sum planted-leg.json | cut -d' ' -f1)
+          jq -n --arg source "$GITHUB_SHA" --arg digest "$report" --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{sourceCommit:$source,reportSha256:$digest,workflowRun:$run}' > source.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ct-planted-leg
+          path: qa-results/planted-leg/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ct-planted-leg-diagnostics
+          path: qa-results/
+          if-no-files-found: warn
+  publish:
+    needs: planted
+    if: github.ref == 'refs/heads/codex/joint-first-planted-leg'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ct-planted-leg
+          path: ${{ runner.temp }}/ct-planted-leg
+      - name: Publish the checked planted leg
+        run: |
+          folder="$RUNNER_TEMP/ct-planted-leg"
+          test "$(jq -r .sourceCommit "$folder/source.json")" = "$GITHUB_SHA"
+          test -s "$folder/summary.json"
+          (
+            cd "$folder"
+            printf '%s  %s\n' "$(jq -r .reportSha256 source.json)" planted-leg.json | sha256sum --check
+            python3 -m zipfile -c "$RUNNER_TEMP/ct-planted-leg.zip" *.json *.html *.jpg
+          )
+          ref=refs/heads/preview/ct-planted-leg
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --no-tags origin "$ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan ct-planted-leg-preview
+          else
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/ct-planted-leg.zip" .
+          cp "$folder/"{summary,source}.json .
+          cp "$folder/browser-preview.jpg" .
+          printf '# Fixed-foot CT leg joint lab\n\nOpen planted-leg.html from the extracted CT package. The report retains the checked signed angles, collision pairs and exact plantar matrices. Use either per-side track in the existing CT rig pose player for orbit.\n\nSource: %s\n' "$GITHUB_SHA" > README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md summary.json source.json browser-preview.jpg ct-planted-leg.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish checked CT planted leg from $GITHUB_SHA"
+            git push origin "HEAD:$ref"
+          fi

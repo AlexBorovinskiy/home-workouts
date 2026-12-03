@@ -32,7 +32,7 @@ export function softContactPoseLabel(id) {
   return captions[id] ?? (id.startsWith('motion-') ? 'Пробное движение · кадр '+Number(id.slice(7)) : id);
 }
 
-function patchGeometry(THREE,row,triangles) {
+export function createSoftContactPatchGeometry(THREE,row,triangles) {
   const {boneVerticesM:bone,surfaceVerticesM:surface}=row;
   const count=bone.length;
   const indices=triangles.flatMap(triangle=>triangle.map(i=>i+count));
@@ -88,7 +88,7 @@ export function renderSoftContactComparison({THREE,scene,camera,orbit,meshes,rep
         for (const [mode,{color,label}] of Object.entries(softContactModes)) {
           const material=new THREE.MeshBasicMaterial({color,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false});
           const pads=color?pose.modes[mode].map(row=>
-            new THREE.Mesh(patchGeometry(THREE,row,trianglesByRegion.get(row.id)),material)):[];
+            new THREE.Mesh(createSoftContactPatchGeometry(THREE,row,trianglesByRegion.get(row.id)),material)):[];
           if (pads.length) scene.add(...pads);
           try {
             for (const [view,{direction,close}] of Object.entries(softContactViews)) {

@@ -6,6 +6,18 @@ const rad = Math.PI / 180;
 const degrees = radians => radians / rad;
 const angleStepDeg = .25;
 
+// All matrices move the same registered reference geometry. Hold the
+// calcaneus in world space and solve the adjacent rigid segments upstream.
+export function solveFixedFootCtLeg(THREE, {side, plantedCalcaneus, ankleDeg, subtalarDeg, kneeDelta}) {
+  const ankle = ctTalocruralMotion(THREE, side, ankleDeg);
+  const subtalar = ctCalibratedSubtalarMotion(THREE, side, subtalarDeg);
+  if (!ankle || !subtalar) return null;
+  const talus = plantedCalcaneus.clone().multiply(subtalar.clone().invert());
+  const tibia = talus.clone().multiply(ankle.delta.clone().invert());
+  const femur = tibia.clone().multiply(kneeDelta.clone().invert());
+  return {calcaneus: plantedCalcaneus.clone(), talus, tibia, femur, ankle, subtalar};
+}
+
 // With one joint fixed, the quaternion dot product for the remaining hinge is
 // a sinusoid in half the hinge angle. Compare both bounds and its exact peak.
 function closestHingeAngle(rotation, axis, [min, max]) {

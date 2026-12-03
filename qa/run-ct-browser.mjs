@@ -8,6 +8,7 @@ import { loadCTReference } from './ct-reference-input.mjs';
 import {createSoftContactPlayer} from './ct-soft-contact-player.mjs';
 import {checkSoftContactPlayer} from './check-ct-soft-contact-player.mjs';
 import {donorThicknessProfile} from './ct-soft-contact-donor.mjs';
+import {createPlantedLegGallery} from './ct-planted-leg-view.mjs';
 import {loadPelvisPixelPicks} from './ct-pelvis-pixel-picks.mjs';
 import {createReferencePlaybackPage, createVisualSquatPlaybackPage, referencePlaybackPrefix,
  referencePlaybackViews, visualSquatPlaybackPrefix,visualSquatComparisonFiles} from './ct-reference-playback.mjs';
@@ -26,7 +27,8 @@ const visualRequested=process.env.CT_VISUAL_SQUAT==='1'||Boolean(visualTrackFile
 const ankleRequested=process.env.CT_ANKLE_MODULE==='1';
 const nominalStanceRequested=process.env.CT_NOMINAL_STANCE==='1';
 const softContactRequested=process.env.CT_SOFT_CONTACT_STANCE==='1';
-if([visualRequested,ankleRequested,nominalStanceRequested,softContactRequested,Boolean(retargetInput)].filter(Boolean).length>1)
+const plantedLegRequested=process.env.CT_PLANTED_LEG==='1';
+if([visualRequested,ankleRequested,nominalStanceRequested,softContactRequested,plantedLegRequested,Boolean(retargetInput)].filter(Boolean).length>1)
  throw Error('Choose a single CT audit mode');
 const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
 if(pixelConfig&&!retargetInput?.smoke)throw Error('CT pelvis pixel picks require REFERENCE_CT_SMOKE=1');
@@ -99,6 +101,27 @@ async function saveCtAnkle(){
  log('CT ANKLE',summary);
  if(process.env.GITHUB_STEP_SUMMARY)
   console.log('::notice title=Isolated CT ankle::'+actionMessage(JSON.stringify(summary)));
+}
+async function savePlantedCtLeg(){
+ const folder=path.join(output,'planted-leg');
+ await fs.mkdir(folder,{recursive:true});
+ const seed=JSON.parse(await fs.readFile('.qa-cache/planted-leg-stance.json','utf8'));
+ const {plantedLeg,pictures}=await page.evaluate(plantedLeg=>window.__squatReserveAudit({plantedLeg}),seed);
+ if(!plantedLeg?.sides?.r||!plantedLeg.sides.l||!pictures?.length)throw Error('Missing bilateral fixed-foot evidence');
+ await fs.writeFile(path.join(folder,'planted-leg.json'),JSON.stringify(plantedLeg,null,2));
+ for(const {name,data} of pictures){
+  if(!/^planted-[rl]-(standing|plantar|dorsal|blocked)-(front|side|oblique|plantar)\.jpg$/.test(name)||
+     typeof data!=='string'||data.length<1000)throw Error('Invalid fixed-foot render '+name);
+  await fs.writeFile(path.join(folder,name),Buffer.from(data,'base64'));
+ }
+ await fs.writeFile(path.join(folder,'planted-leg.html'),createPlantedLegGallery(plantedLeg));
+ for(const side of ['r','l']){
+  const {track,acceptedRangeDeg,standingAnkleDeg,firstBlocked}=plantedLeg.sides[side];
+  if(track)await fs.writeFile(path.join(folder,`planted-leg-${side}-track.json`),JSON.stringify(track));
+  log('PLANTED LEG',side,{standingAnkleDeg,acceptedRangeDeg,
+   firstBlocked:Object.fromEntries(Object.entries(firstBlocked).map(([direction,row])=>
+    [direction,row&&{angleDeg:row.angleDeg,reason:row.firstFailure,pairs:row.intersectionPairs}]))});
+ }
 }
 async function saveNominalStance(){
  const folder=path.join(output,'nominal-stance');
@@ -297,6 +320,10 @@ async function runBrowserQA(){
  monitor=setInterval(async()=>{try{const s=JSON.stringify(await snapshot());if(s!==previous){previous=s;log('PROGRESS',s)}}catch{}},20000);
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatch');return !!window.__unifiedSurfaceQA?.rigReport&&b&&!b.disabled},{},{timeout:20*60*1000,polling:2000});
  log('RIG READY',await snapshot());
+ if(plantedLegRequested){
+  await savePlantedCtLeg();
+  return;
+ }
  if(softContactRequested){
   await saveSoftContactStance();
   return;
