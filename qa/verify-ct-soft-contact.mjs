@@ -321,6 +321,19 @@ function verifyMotion(regions, fit, calibration) {
     assertClose(frames.at(-1).kneeExcursionDeg, 0, "Round trip knee closure");
     verifyOriginalMatrices({id: "round trip", ...frames.at(-1).track}, frames[0].track);
   }
+  if (motion.returnMethod === "checked-kinematic-retrace") {
+    const firstAscent = frames.findIndex(frame => frame.phase === "ascent");
+    const descent = frames.slice(0, firstAscent - 1).reverse();
+    const ascent = frames.slice(firstAscent);
+    assert.equal(ascent.length, descent.length, "Retraced ascent sample count");
+    for (const [i, frame] of ascent.entries()) {
+      const source = descent[i];
+      assertClose(frame.kneeExcursionDeg, source.kneeExcursionDeg, "Retraced knee excursion");
+      verifyOriginalMatrices({id: "return step " + i, ...frame.track}, source.track);
+      assert.deepEqual(frame.regionChecks.map(region => region.compression),
+        source.regionChecks.map(region => region.compression), "Retraced plantar compression");
+    }
+  }
 }
 
 export function verifyContactStudy(report, nominal, visualTrack) {

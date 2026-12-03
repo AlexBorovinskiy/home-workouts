@@ -50,7 +50,7 @@ def main():
         "morphology": chosen.get("morphology", "nominal"),
         "motionComparisons": fit.get("motionComparisons", []),
         "comparison": {k: chosen["diagnostics"][k] for k in ("id", "support", "jointGates", "gates")},
-        "motion": {k: motion[k] for k in ("status", "peakKneeDeg", "depthMm", "returnedToStanding") if k in motion},
+        "motion": {k: motion[k] for k in ("status", "peakKneeDeg", "depthMm", "returnedToStanding", "returnMethod") if k in motion},
         "renderedViews": len(report["views"]),
     }
     regions = {

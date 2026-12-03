@@ -19,6 +19,8 @@ export function createSoftContactPlayer(report) {
     views:Object.fromEntries(Object.entries(softContactViews).map(([id,{label}])=>[id,label])),
     modes:Object.fromEntries(Object.entries(softContactModes).map(([id,{label}])=>[id,label])),
     files:views.map(({poseId,mode,view,file})=>({poseId,mode,view,file})),poses,
+    motionReturned:fit.motion?.returnedToStanding === true,
+    motionMethod:fit.motion?.returnMethod ?? null,
   };
   return `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,7 +43,9 @@ figure{margin:0;background:#0d1421;border:1px solid var(--line);border-radius:10
 <label>Поза<select id="pose"></select></label>
 <label>Ракурс<select id="view"></select></label>
 <label>Правая панель<select id="mode"></select></label>
-<button type="button" id="play">Показать фазы приседа</button></div>
+<button type="button" id="play">Показать фазы приседа</button>
+<button type="button" id="motion" hidden>Показать пробный цикл</button></div>
+<p id="motion-note" class="note" hidden></p>
 <div class="pair">
 <figure><figcaption>Кость</figcaption><img id="bone" alt="КТ-кости и пол"></figure>
 <figure><figcaption id="shell-label"></figcaption><img id="shell" alt="КТ-кости, мягкая опора и пол"></figure>
@@ -53,15 +57,19 @@ figure{margin:0;background:#0d1421;border:1px solid var(--line);border-radius:10
 </main><script>
 const data=${escapeJson(options)};
 const get=id=>document.getElementById(id);
-const pose=get('pose'),view=get('view'),mode=get('mode'),play=get('play');
+const pose=get('pose'),view=get('view'),mode=get('mode'),play=get('play'),motion=get('motion');
 for(const row of data.poses)pose.add(new Option(row.label,row.id));
 for(const [id,label] of Object.entries(data.views))view.add(new Option(label,id));
 for(const [id,label] of Object.entries(data.modes))if(id!=='bone')mode.add(new Option(label,id));
 mode.value='compressed';view.value='plantar';
 pose.value=data.poses.some(row=>row.id==='soft-stance')?'soft-stance':data.poses[0].id;
 const fmt=v=>typeof v==='number'&&Number.isFinite(v)?(Math.abs(v)<.005?0:v).toFixed(2).replace('.',','):'—';
-let timer=null;
-function stop(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='Показать фазы приседа';}
+let timer=null,playingButton=null;
+function stop(){
+ if(timer!==null)clearTimeout(timer);
+ timer=null;playingButton=null;
+ play.textContent='Показать фазы приседа';motion.textContent='Показать пробный цикл';
+}
 function show(){
  const entry=data.poses.find(row=>row.id===pose.value);
  for(const opt of view.options)opt.disabled=!data.files.some(file=>file.poseId===pose.value&&file.view===opt.value);
@@ -80,14 +88,30 @@ function show(){
  get('values').replaceChildren(...rows);
 }
 pose.onchange=()=>{stop();show();};view.onchange=mode.onchange=show;
-const phases=data.poses.filter(row=>row.id.startsWith('squat-'));
-play.disabled=phases.length<2;
-play.onclick=()=>{
- if(timer!==null){stop();return;}
+function start(button,sequence,delay,loop){
+ if(playingButton===button){stop();return;}
+ stop();playingButton=button;button.textContent='Пауза';
  let index=0;
- function advance(){pose.value=phases[index].id;show();index=(index+1)%phases.length;}
- advance();timer=setInterval(advance,850);play.textContent='Пауза';
-};
+ function advance(){
+  const {id}=sequence[index];pose.value=id;show();
+  index+=1;
+  if(index===sequence.length){
+   if(!loop){stop();return;}
+   index=0;
+  }
+  timer=setTimeout(advance,id==='motion-peak'?delay*2:delay);
+ }
+ advance();
+}
+const phases=data.poses.filter(row=>row.id.startsWith('squat-'));
+const samples=data.poses.filter(row=>row.id.startsWith('motion-'));
+play.disabled=phases.length<2;play.onclick=()=>start(play,phases,850,true);
+if(data.motionReturned&&samples.length>2){
+ motion.hidden=false;motion.onclick=()=>{view.value='side';start(motion,samples,230,false);};
+ const note=get('motion-note');note.hidden=false;note.textContent=data.motionMethod==='checked-kinematic-retrace'?
+  'Пробный подъём повторяет в обратном порядке заново проверенные позы спуска.' :
+  'В пробном цикле показаны проверенные опорные кадры спуска и подъёма.';
+}
 show();
 </script></body></html>`;
 }

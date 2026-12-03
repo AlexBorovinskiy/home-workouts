@@ -184,6 +184,8 @@ export async function runSoftContactMotion({selected, regions, getContact, conte
       let progress = 0;
       let peakKneeDeg = 0;
       let returnedToStanding = false;
+      let descentEnd = 1;
+      const kneeAt = excursion => Object.fromEntries(sides.map(side => [side, pose.knee[side] + excursion]));
       for (const phase of ['descent', 'ascent']) {
         const direction = phase === 'descent' ? 1 : -1;
         const goal = direction === 1 ? targetKneeDeg : 0;
@@ -194,7 +196,7 @@ export async function runSoftContactMotion({selected, regions, getContact, conte
           for (const step of [...new Set([fullStep, Math.min(fullStep, 1.25)])]) {
             const target = progress + direction * step;
             compression = softCompressionAtProgress(regions, standingCompression, profile, target / targetKneeDeg);
-            const knee = Object.fromEntries(sides.map(side => [side, pose.knee[side] + target]));
+            const knee = kneeAt(target);
             const seed = previous.variables.slice();
             seed[0] -= direction * 2 * step;
             seed[1] -= direction * step;
@@ -230,9 +232,29 @@ export async function runSoftContactMotion({selected, regions, getContact, conte
           if (phase === 'descent') peakKneeDeg = progress;
           await new Promise(resolve => setTimeout(resolve, 0));
         }
+        if (phase === 'descent') descentEnd = states.length;
+      }
+      let returnMethod = returnedToStanding ? 'independent-ascent' : null;
+      if (!returnedToStanding && descentEnd > 1) {
+        const retraced = states.slice(0, descentEnd);
+        // Check the forward poses afresh in ascent order, including the
+        // standing endpoint. Identical increments preserve the descent step bounds.
+        for (const {variables, kneeExcursionDeg} of retraced.slice(0,-1).reverse()) {
+          compression = softCompressionAtProgress(regions, standingCompression, profile, kneeExcursionDeg / targetKneeDeg);
+          const p = kneeExcursionDeg === 0 ? pose : poseVector(variables.slice(0,13), kneeAt(kneeExcursionDeg), variables[13]);
+          const checked = evaluate(p, retraced.at(-1), -1, fixedPolygon);
+          attempts.push({phase:'retrace', targetKneeDeg:kneeExcursionDeg, gates:checked.gates, accepted:checked.accepted});
+          if (!checked.accepted) break;
+          retraced.push({rig:p.r, ...checked, variables, phase:'ascent', kneeExcursionDeg});
+        }
+        if (retraced.at(-1).kneeExcursionDeg === 0) {
+          states.splice(0, states.length, ...retraced);
+          returnedToStanding = true;
+          returnMethod = 'checked-kinematic-retrace';
+        }
       }
       const depthMm = Math.max(...states.map(frame => frame.depthMm));
-      trials.push({profile, peakKneeDeg, depthMm, returnedToStanding, attempts, states});
+      trials.push({profile, peakKneeDeg, depthMm, returnedToStanding, returnMethod, attempts, states});
       if (returnedToStanding && peakKneeDeg >= targetKneeDeg - 1e-8) break;
     }
     const sorted = trials.slice().sort((a, b) => Number(b.returnedToStanding) - Number(a.returnedToStanding) ||
@@ -244,7 +266,8 @@ export async function runSoftContactMotion({selected, regions, getContact, conte
       best.returnedToStanding ? 'shallow-round-trip' : 'partial-continuation',
       targetKneeDeg, profile: best.profile, peakKneeDeg: best.peakKneeDeg, depthMm: best.depthMm,
       activeSupportToleranceMm: activeSupportToleranceM * 1000,
-      returnedToStanding: best.returnedToStanding, frames, trials: trials.map(({states, ...trial}) => trial)};
+      returnedToStanding: best.returnedToStanding, returnMethod:best.returnMethod,
+      frames, trials: trials.map(({states, ...trial}) => trial)};
   } finally {
     for (const side of sides) Object.assign(contexts[side], original[side]);
   }

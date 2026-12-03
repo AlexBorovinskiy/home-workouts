@@ -29,7 +29,7 @@ const captions = {
 };
 
 export function softContactPoseLabel(id) {
-  return captions[id] ?? id;
+  return captions[id] ?? (id.startsWith('motion-') ? 'Пробное движение · кадр '+Number(id.slice(7)) : id);
 }
 
 function patchGeometry(THREE,row,triangles) {
@@ -93,7 +93,7 @@ export function renderSoftContactComparison({THREE,scene,camera,orbit,meshes,rep
           try {
             for (const [view,{direction,close}] of Object.entries(softContactViews)) {
               // Additional continuation frames use a single full-body comparison camera.
-              if (pose.id.startsWith('motion-')&&view!=='side') continue;
+              if (pose.id.startsWith('motion-')&&view!=='side'&&!(pose.id==='motion-peak'&&(view==='plantar'||view==='oblique'))) continue;
               const target=center.clone();
               target.y=pose.floorY+(close ? .075 : .88);
               const distance=close?Math.max(.69,.49/camera.aspect):Math.max(3,2/camera.aspect);

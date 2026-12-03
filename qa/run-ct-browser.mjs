@@ -497,7 +497,7 @@ try {
 }
 finally{
  clearInterval(monitor);
- if(page){try{await fs.writeFile(path.join(output,'status.json'),JSON.stringify(await snapshot(),null,2));await page.screenshot({path:path.join(output,'final-page.png'),fullPage:false,timeout:20000})}catch(e){log('Final snapshot failed',String(e))}}
+ if(page&&!page.isClosed()){try{await fs.writeFile(path.join(output,'status.json'),JSON.stringify(await snapshot(),null,2));await page.screenshot({path:path.join(output,'final-page.png'),fullPage:false,timeout:20000})}catch(e){log('Final snapshot failed',String(e))}}
  await fs.writeFile(path.join(output,'browser.log'),logs.join('\n'));
  await browser?.close();server.kill();
 }

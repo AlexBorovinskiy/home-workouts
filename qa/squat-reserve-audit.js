@@ -716,7 +716,7 @@ window.__squatReserveAudit=async(reference=null)=>{
    });
    window.__visualSquatCapturing=true;
    try{
-    $("#sequence").value=model.reference;choose();$("#region").value="all";$("#links").checked=false;
+    $("#sequence").value=model.reference;choose();$("#region").value="all";$("#links").checked=false;visibility();
     const replay=[
      buildPose("nominal-tangent-21",nominalTrial.floorY,capture(fromTrial(nominalTrial).r),oldDiagnostics(nominalTrial,"reconstructed from pinned joint vectors"),{sensitivity:true}),
      buildPose("coupled-tangent-12",coupledTrial.floorY,nominalStance.tracks.candidate,oldDiagnostics(coupledTrial,"exact pinned bone matrices"),{sensitivity:true})
@@ -828,6 +828,7 @@ window.__squatReserveAudit=async(reference=null)=>{
      {compression:shown.row.compression,sensitivity:true,morphology:shown.row.morphology});
     const fitReport={trials:fitRows.map(({row})=>row),selected:selected?.row.id??null,comparison:pose,
      motionComparisons:motionTrials.map(({candidate,motion})=>({stance:candidate.row.id,status:motion.status,
+      returnMethod:motion.returnMethod??null,
       returnedToStanding:motion.returnedToStanding??false,peakKneeDeg:motion.peakKneeDeg??0,depthMm:motion.depthMm??0})),
      status:selected?"qualified-soft-contact-stance":"diagnostic-candidate"};
     const motionPoses=[];
@@ -836,9 +837,10 @@ window.__squatReserveAudit=async(reference=null)=>{
      fitReport.motion=motionTrials.find(trial=>trial.candidate===selected).motion;
      const {frames,peakKneeDeg,returnedToStanding}=fitReport.motion;
      if(peakKneeDeg>0){
-      const samples=[["motion-standing",frames[0]],["motion-peak",frames.find(f=>f.kneeExcursionDeg===peakKneeDeg)]];
-      if(returnedToStanding)samples.push(["motion-return",frames.at(-1)]);
-      for(const [id,frame] of samples){
+      const peak=frames.findIndex(f=>f.kneeExcursionDeg===peakKneeDeg);
+      for(const [index,frame] of frames.entries()){
+       const id=index===0?"motion-standing":index===peak?"motion-peak":
+        returnedToStanding&&index===frames.length-1?"motion-return":"motion-"+String(index).padStart(3,"0");
        const {track,...diagnostics}=frame;
        const compression=Object.fromEntries(frame.regionChecks.map(r=>[r.id,r.compression]));
        motionPoses.push(buildPose(id,floorY,track,diagnostics,{compression,standing:pose.modes,morphology:selected.row.morphology}));

@@ -35,6 +35,12 @@ export async function checkSoftContactPlayer(browser,directory) {
     await page.locator('#view').selectOption('side');
     await imagesLoaded();
     await page.screenshot({path:path.join(directory,'browser-preview.jpg'),type:'jpeg'});
+    const motion=page.getByRole('button',{name:'Показать пробный цикл'});
+    if(await motion.isVisible()){
+      await motion.press('Space');
+      await page.waitForFunction(()=>document.getElementById('pose').value==='motion-return');
+      await imagesLoaded();
+    }
     await page.setViewportSize({width:390,height:844});
     if(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth))
       throw Error('Soft-contact demo overflows the mobile viewport');
