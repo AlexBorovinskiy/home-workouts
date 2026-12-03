@@ -229,6 +229,54 @@ with SHA256 `fed55fbbc60503c9cb645b54336aff69c871fb409b064176e0980e1b26b6e9bf`.
 | STANCE-COUPLED-BOUNDS · DEV/COORD | READY · source `19db18a5addeea09289f7dac03b9d560c47e36fd`, [paired report](https://github.com/AlexBorovinskiy/home-workouts/raw/73b7e19556894f9acca2a7e175079d9e8b27eb6d/nominal-stance.zip) | Check pairs in the already sampled subtalar stance continuation with the existing talocrural profile on a separate branch. Export verified joint-angle pairs and try a standing solve from them before starting the partial cycle. |
 | STANCE-REPLAY-QA · QA | READY · source `19db18a5addeea09289f7dac03b9d560c47e36fd`, [paired CT views and matrices](https://github.com/AlexBorovinskiy/home-workouts/raw/73b7e19556894f9acca2a7e175079d9e8b27eb6d/nominal-stance.zip) | Independently recompute the 48 contact deviations from their reported floor and the six points per trial. Replay the pictured baseline and candidate matrices and verify the tangent-normal change and existing ankle limits. |
 
+### Coupled ankle and subtalar standing study
+
+Source `aa16e34bb4790a4839b41218c9a177d134084110` adds a 1° CT collision
+grid from 8° talocrural to the existing upper limits. It uses the interval
+between each side's previously sampled subtalar standing limit and −15°.
+Each sample records the actual intersecting distal mesh pairs. The separate
+standing fit evaluates both legs, patellae, hip envelopes and foot contacts
+at the resulting angles, including candidates between grid points. The
+reserve variants are 6°, 3° and 0° from the existing talocrural limits.
+
+The [paired CT archive](https://github.com/AlexBorovinskiy/home-workouts/raw/ce46f315fe2471a7bdf5346a370e48c21c47085a/nominal-stance.zip)
+has SHA256 `26087e3e9f8ab6b5057f2bf0c8b02d46b27a64514b96446286b0dacccd09efb0`.
+Eight of 24 sampled-stance fits passed geometry and the balance proxy.
+`coupled-tangent-12` gives 2.30 mm maximum bone-point residual over a
+425.16 mm stance, +8.66 mm balance margin and 0° talocrural reserve on
+each side. Its subtalar angles were −22.95° right and −33.84° left in
+the historical sampled extension. Under the original bounds, the
+smallest tangency residual was 8.52 mm (`tangent-21` and `tangent-22`).
+The ranked tangency choice was `tangent-23` at 8.59 mm. These are
+static comparisons.
+
+A separate kinematic replay with the fixed feet of the published `f3a0694`
+stance found a near-upright equal-knee closure up to about 4.75° in its
+searched continuation. That replay used the observed subtalar intervals
+right −23…−15° and left −35…−26°, with the original talocrural limits.
+At 5° the near-upright hip span was about 1.34 mm short. This describes the
+tested route from the published stance. It provides a control for a future
+partial motion fit from a new stance.
+
+### SOFT-CONTACT-STANCE pilot
+
+The [owner's approved pilot](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7368232689)
+uses bilateral VHM CT calcaneal and MT1/MT5 plantar regions, separate
+from the FHS torso source. Freeze the displayed bone matrices for the
+bone, unloaded and compressed cases and keep the original collision
+and angle limits for the new fit. Display the support shell and floor
+at the same scale as the CT bones. Tissue dimensions come from
+[population data and the anatomy handoff](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7346127658).
+Compression is a bounded geometric approximation. Local forces and
+donor-specific tissue thickness are unknown.
+
+| Assignment | Status and immutable inputs | Deliverable |
+|---|---|---|
+| SOFT-FOOT-PATCH-REGISTRATION · ANATOMY | READY · rig source `aa16e34bb4790a4839b41218c9a177d134084110`, [CT views and registered bone points](https://github.com/AlexBorovinskiy/home-workouts/raw/ce46f315fe2471a7bdf5346a370e48c21c47085a/nominal-stance.zip) | Review bilateral heel tuberosity and distal MT1/MT5 surface regions using the posed CT views and mesh IDs. Mark sesamoid handling and estimate registration uncertainty. In parallel find a downloadable, license-confirmed VHM donor foot CT crop with affine. |
+| SOFT-CONTACT-COMPLIANCE · DEV/COORD | READY · prototype `c85a79e48a55b07ce60ab4cfbc649c393f506728`, [reference stance archive](https://github.com/AlexBorovinskiy/home-workouts/raw/ce46f315fe2471a7bdf5346a370e48c21c47085a/nominal-stance.zip) | Independently derive a bounded compression schedule and a deformation-only slip test from the pinned stance and prototype. Use heel 12–20 mm and MT1 15 mm / MT5 10.4 mm ±3 mm. Export the test and document assumptions about shear and the contact floor. |
+| SOFT-CONTACT-REPLAY · QA | READY · prototype `c85a79e48a55b07ce60ab4cfbc649c393f506728`, [synthetic fixture](https://github.com/AlexBorovinskiy/home-workouts/blob/c85a79e48a55b07ce60ab4cfbc649c393f506728/experiments/soft-contact/synthetic-results.json), [pinned CT poses](https://github.com/AlexBorovinskiy/home-workouts/raw/f3a0694a55a4380742a4ca317df8c3c4feabed3c/visual-squat.zip) | Recompute signed gaps under identical matrices. Add controls for finite contact, 3 mm floor penetration, real horizontal slip and forefoot lift. Separate rigid movement from contact drift and record flags the support model must preserve. |
+| SOFT-CONTACT-VISUAL · TRAINER | READY · deep demo source `901bfc65c728240894309b5c454948df5b79568a`, [working deep cycle](https://github.com/AlexBorovinskiy/home-workouts/raw/f3a0694a55a4380742a4ca317df8c3c4feabed3c/visual-squat.zip), [coupled stance views](https://github.com/AlexBorovinskiy/home-workouts/raw/ce46f315fe2471a7bdf5346a370e48c21c47085a/nominal-stance.zip) | Review the older stance and the current working cycle as visual controls. Record visible heel/forefoot lift and knee tracking with the side, viewpoint and time. |
+
 ### Joint refinement assignments
 
 Use the [accepted deep-squat baseline](https://github.com/AlexBorovinskiy/home-workouts/raw/d36a77e01b696c22538233cab4ff6832b93f3593/visual-squat.zip)
