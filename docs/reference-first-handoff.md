@@ -371,6 +371,31 @@ contains 144 views, the browser player and the exact matrices. ZIP SHA256
 |---|---|---|
 | SOFT-CONTACT-RETRACE-QA · QA | READY · capture source `d267e99f9a362419ba132118651a21fbdf645ad2`, [11 pose matrices, player and checks](https://github.com/AlexBorovinskiy/home-workouts/raw/940bca4fe1386ff9aa6f3a98ad6eaae0cf945e02/soft-contact-stance.zip) | Verify the three independent joints and loaded contact at each retained pose. Confirm the exact reversed matrix and compression pairs and state which checks remain to establish intermediate continuity. |
 
+### Standing within the original joint ranges
+
+The [strict trial archive](https://github.com/AlexBorovinskiy/home-workouts/raw/42d38dae932939a59e410a65951e3af1292abfc8/soft-contact-stance.zip)
+is from source `31987532ac76aa65e2fd0fb63e1ba3423d56da59`, ZIP SHA256
+`a544b50fdf14279510e631b979ff0ce799d494e8b916f928c3545683218bd5fb`.
+The support optimizer explicitly fitted heel and forefoot contact under
+the original width and angular limits. Six of 24 trials passed, covering
+three distinct fitted poses. The narrowest passing pose was 398.86 mm.
+The [browser run](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47068823291)
+exported 126 matched views.
+
+The selected `medial-thick-nominal-strict-22` pose has width 425.89 mm,
+active support at both heels and at least one forefoot patch per side,
+and +14.95 mm static support margin. All checked bones clear the floor by
+at least 3.94 mm. The five-pose kinematic round trip reaches 3.75° of
+added knee flexion and 2.19 mm of pelvis drop. Its maximum surface drift
+is 0.74 mm, with no numerical shell penetration or checked bone
+intersection. Standing talocrural reserve is 0.14° right and 0.001° left.
+This result uses the original talocrural and subtalar limits.
+
+| Assignment | Status and immutable inputs | Deliverable |
+|---|---|---|
+| SOFT-CONTACT-STRICT-QA · QA | READY · source `31987532ac76aa65e2fd0fb63e1ba3423d56da59`, [strict archive](https://github.com/AlexBorovinskiy/home-workouts/raw/42d38dae932939a59e410a65951e3af1292abfc8/soft-contact-stance.zip) | Independently recompute the original range checks, distinct accepted fits, contact hull and zero-penetration return. |
+| SOFT-CONTACT-RESERVE · DEV/COORD | READY · source `31987532ac76aa65e2fd0fb63e1ba3423d56da59`, [strict starting fits](https://github.com/AlexBorovinskiy/home-workouts/raw/42d38dae932939a59e410a65951e3af1292abfc8/soft-contact-stance.zip) and [donor ray report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/597560ccfc1b06842d0b9575e79016ee74d9ccd6/plantar-rays.json) | Use the 399 mm and wider qualified starts to compare achievable talocrural reserve with the fixed donor-shape sensitivity. Keep actual support and the original angle limits explicit. |
+
 ### Joint refinement assignments
 
 Use the [accepted deep-squat baseline](https://github.com/AlexBorovinskiy/home-workouts/raw/d36a77e01b696c22538233cab4ff6832b93f3593/visual-squat.zip)
