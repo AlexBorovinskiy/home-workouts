@@ -73,6 +73,20 @@ test('qualified contact can drive a shallow round trip while preserving the orig
   assert.deepEqual(input.contexts, originals);
 });
 
+test('a failed independent ascent can use an exactly retraced, rechecked return', async () => {
+  const input = fixture();
+  const solveDescent = input.solveMotion;
+  input.solveMotion = (knee, seed, previous, _balance, _initial, _target, _step, direction) =>
+    direction < 0 ? null : solveDescent(knee, seed, previous);
+  const motion = await runSoftContactMotion(input);
+  assert.equal(motion.returnedToStanding, true);
+  assert.equal(motion.returnMethod, 'checked-kinematic-retrace');
+  assert.deepEqual(motion.frames.map(frame => frame.kneeExcursionDeg), [0, 2.5, 5, 2.5, 0]);
+  assert.deepEqual(motion.frames[3].variables, motion.frames[1].variables);
+  assert.deepEqual(motion.frames[3].regionChecks, motion.frames[1].regionChecks);
+  assert(motion.trials[0].attempts.every(row => row.phase !== 'retrace' || row.accepted));
+});
+
 test('retries classify drift, floor penetration, and patella crossing before accepting motion', async () => {
   for (const [fixtureOptions, gate] of [[{driftMm: 6}, 'support'],
     [{availableLiftMm: -2.5, soleDropMm: 4}, 'softFloor'], [{patellaAt: .1}, 'joints'],
