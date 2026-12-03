@@ -1,0 +1,49 @@
+{
+  "referenceSequence": "pronation",
+  "profileRangeDeg": [
+    0,
+    130
+  ],
+  "sides": {
+    "r": {
+      "samples": 131,
+      "clearSamplesDeg": [
+        [
+          0,
+          130
+        ]
+      ],
+      "firstFailure": null,
+      "largestHingeErrorMm": 1.4833660915169987e-13,
+      "largestTendonErrorMm": 2.7755575615628914e-13,
+      "returnError": 0,
+      "donorZeroError": 1.1102230246251565e-16,
+      "capturedAnglesDeg": [
+        0,
+        45,
+        90,
+        130
+      ]
+    },
+    "l": {
+      "samples": 131,
+      "clearSamplesDeg": [
+        [
+          0,
+          130
+        ]
+      ],
+      "firstFailure": null,
+      "largestHingeErrorMm": 1.6333137786506706e-13,
+      "largestTendonErrorMm": 2.3592239273284576e-13,
+      "returnError": 0,
+      "donorZeroError": 1.1102230246251565e-16,
+      "capturedAnglesDeg": [
+        0,
+        45,
+        90,
+        130
+      ]
+    }
+  }
+}
