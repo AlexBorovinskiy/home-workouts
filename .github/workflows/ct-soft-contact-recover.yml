@@ -1,54 +1,59 @@
-name: Recover captured CT soft-contact demos
+name: Verify the captured CT donor profile
 on:
   push:
-    branches: ['codex/soft-contact-stance-variants']
-    paths: ['.github/workflows/ct-soft-contact-recover.yml']
+    branches: ['codex/soft-contact-stance-donor-recovery']
 permissions:
   contents: read
 jobs:
   recover:
-    if: github.ref == 'refs/heads/codex/soft-contact-stance-variants'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
       actions: read
       contents: write
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - run: 47046657343
-            source: 5291b8c1c94bb864135d3dc1ead2dab7056eb2e2
-            preview: soft-contact-stance
-          - run: 47047787345
-            source: 9f5d2725bbf7ec26b0677a171e5fc01b3f488846
-            preview: soft-contact-stance-variants
     env:
-      CAPTURE_RUN: ${{ matrix.run }}
-      CAPTURE_SOURCE: ${{ matrix.source }}
-      PREVIEW_NAME: ${{ matrix.preview }}
+      CAPTURE_RUN: '47071290608'
+      CAPTURE_SOURCE: '525d817fe9785ebff98dcfebfcce4da46b2842eb'
+      CT_SOFT_CONTACT_STANCE_DONOR: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify the original capture source
+      - name: Confirm the captured source and fetch its pinned controls
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CAPTURE_RUN" --jq .head_sha)" = "$CAPTURE_SOURCE"
+          python3 qa/fetch-ct-soft-contact-controls.py
       - uses: actions/download-artifact@v4
         with:
           name: ct-soft-contact-diagnostics
-          run-id: ${{ matrix.run }}
+          run-id: '47071290608'
           github-token: ${{ github.token }}
           path: recovered
-      - name: Verify the saved comparison in an isolated browser
+      - name: Reproduce the original assertion and independently verify the capture
+        run: |
+          inputs=.qa-cache/soft-contact-stance
+          folder=recovered/soft-contact-stance
+          test -s "$folder/soft-contact-stance.json"
+          git show "$CAPTURE_SOURCE:qa/verify-ct-soft-contact.mjs" > "$RUNNER_TEMP/original-verifier.mjs"
+          if ! node "$RUNNER_TEMP/original-verifier.mjs" "$folder/soft-contact-stance.json" \
+            "$inputs/nominal-stance.json" "$inputs/visual-squat-track.json" > "$folder/original-verifier.log" 2>&1; then
+            sed -n '1,12p' "$folder/original-verifier.log"
+          fi
+          node --test qa/*.test.mjs experiments/soft-contact/contact.test.mjs
+          node qa/verify-ct-soft-contact.mjs "$folder/soft-contact-stance.json" \
+            "$inputs/nominal-stance.json" "$inputs/visual-squat-track.json" "$inputs/plantar-rays.json" \
+            > "$folder/independent-verification.json"
+      - name: Retest the captured comparison in the browser
         run: |
           npm install --no-save --no-package-lock playwright@1.51.1
           npx playwright install chromium
           node qa/check-ct-soft-contact-player.mjs recovered/soft-contact-stance
-      - name: Record the immutable result and publish the comparison
+      - name: Pin and publish the verified donor comparison
         run: |
           folder="$GITHUB_WORKSPACE/recovered/soft-contact-stance"
           runs="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs"
@@ -57,37 +62,40 @@ jobs:
             --presentation-source "$GITHUB_SHA" --presentation-run "$runs/$GITHUB_RUN_ID"
           (
             cd "$folder"
-            python3 -m zipfile -c "$RUNNER_TEMP/soft-contact-stance.zip" *.jpg *.json *.html
-            selected="$(jq -er .fit.comparison.id soft-contact-stance.json)"
-            cp "$selected-compressed-sole.jpg" "$RUNNER_TEMP/stance-sole.jpg"
-            cp "$selected-compressed-plantar.jpg" "$RUNNER_TEMP/stance-plantar.jpg"
+            python3 -m zipfile -c "$RUNNER_TEMP/soft-contact-stance.zip" *.jpg *.json *.html *.log
+            pose="$(jq -er .fit.comparison.id soft-contact-stance.json)"
+            cp "$pose-compressed-sole.jpg" "$RUNNER_TEMP/stance-sole.jpg"
+            cp "$pose-compressed-plantar.jpg" "$RUNNER_TEMP/stance-plantar.jpg"
           )
-          preview_ref="refs/heads/preview/$PREVIEW_NAME"
-          if git ls-remote --exit-code origin "$preview_ref" >/dev/null; then
-            git fetch --no-tags origin "$preview_ref"
+          ref=refs/heads/preview/soft-contact-stance-donor
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --no-tags origin "$ref"
             git switch --detach FETCH_HEAD
           elif [ "$?" = 2 ]; then
-            git switch --orphan soft-contact-preview
+            git switch --orphan soft-contact-donor-preview
           else
             exit 1
           fi
           cp "$RUNNER_TEMP/soft-contact-stance.zip" .
           cp "$RUNNER_TEMP/"{stance-sole,stance-plantar}.jpg .
-          cp "$folder/"{summary,source,plantar-regions}.json .
-          grep -q '^{' summary.json
+          cp "$folder/"{summary,source,plantar-regions,independent-verification}.json .
+          cp "$folder/original-verifier.log" .
           cat > README.md <<EOF_README
-          # CT soft-contact stance
+          # Original-range donor-shape sensitivity
 
-          Open soft-contact-stance.html from the extracted ZIP to compare CT bones with the unloaded and compressed envelope.
+          Open soft-contact-stance.html from the extracted archive to compare
+          bones and contact envelopes in the actual CT capture. The donor
+          profile uses fixed, side-specific bone-to-skin medians measured in
+          one acquisition under unknown loading.
 
-          [Original CT capture]($runs/$CAPTURE_RUN) · [independent browser retest]($runs/$GITHUB_RUN_ID)
+          [Original CT capture]($runs/$CAPTURE_RUN) · [independent verification]($runs/$GITHUB_RUN_ID)
 
-          CT source: $CAPTURE_SOURCE. Presentation source: $GITHUB_SHA.
+          CT source: $CAPTURE_SOURCE. Verification source: $GITHUB_SHA.
           EOF_README
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md summary.json source.json plantar-regions.json soft-contact-stance.zip stance-sole.jpg stance-plantar.jpg
+          git add README.md summary.json source.json plantar-regions.json independent-verification.json original-verifier.log soft-contact-stance.zip stance-sole.jpg stance-plantar.jpg
           if ! git diff --cached --quiet; then
-            git commit -m "Publish recovered CT capture from $CAPTURE_SOURCE"
-            git push origin "HEAD:$preview_ref"
+            git commit -m "Publish independently verified donor CT capture from $CAPTURE_SOURCE"
+            git push origin "HEAD:$ref"
           fi
