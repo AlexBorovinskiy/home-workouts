@@ -21,6 +21,24 @@ and +Z anatomical right. The tested angle domain describes these CT meshes.
 [Pinned report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.json)
 · [before/after player](https://github.com/AlexBorovinskiy/home-workouts/raw/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.zip).
 
+The [offline 3D atlas](https://github.com/AlexBorovinskiy/home-workouts/raw/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ct-ankle-atlas.zip)
+at source `a95cfbb52624b94b3d7b365146665fa5660944e3` embeds all eight
+original tibia, fibula, talus and calcaneus triangle buffers and their
+tested poses. It supports free orbit, fixed cameras, angle scrub, play,
+pause, donor-zero reset and both axis overlays. ZIP SHA256
+`74f00e1b7b58754ff89b7d597fc3044ed71ecbe8a704373c5ae6f5d9d0d5f9d3`.
+[Matrix export](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ct-ankle-atlas-track.json)
+· [right talocrural view](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ankle-atlas-right.png)
+· [left subtalar view](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ankle-atlas-left-subtalar.png).
+
+Consumers use the declared mesh order and registered donor reference.
+Every pose carries a local-to-world matrix for each named mesh.
+Preserve the fixed parent and transport downstream axes with the parent
+transform when combining joints. The open-chain atlas reads the calibrated
+ankle and subtalar stages from the existing rig. Knee consumers can use
+`ctKneePose` with a femur, hinge pivot and direction, or `ctPatellarTether`
+when the tibia is already placed.
+
 The isolated zero is the donor registration. The separately verified
 standing probe used +21° right and +19° left and preserved 2° talocrural
 reserve on both sides. A lower-leg linking test must use explicit contact
@@ -29,10 +47,23 @@ assumptions, the original angle gates and a recorded first failure.
 
 | Assignment | Status and immutable inputs | Deliverable |
 |---|---|---|
-| JOINT-ATLAS-IMPORT · DEV/COORD | READY · live exporter source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [frozen eight-mesh report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.json) | Validate and document the exact browser data contract for reusing a frame in the next linked leg view. Check mesh IDs, coordinate axes and preservation of the known parent. Coordinate interface changes with CODEX before implementing. |
-| JOINT-AXIS-LANDMARKS · ANATOMY | READY · source `73727d6a93ef095c3954d8459b0cea17c11a3bfb`, [isolated axes and reference poses](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.json), [donor crop geometry](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4061442825c69106b69de1cbaa0cf63d07c8511c/registration.json) | Inspect the CT pivot and direction for both joints on each side. Record evidence or residual uncertainty and identify how the talar axis is transported when the talus moves. Distinguish donor, standing and physiological reference. |
-| JOINT-OPEN-CHAIN-QA · QA | READY · source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [frozen open-chain archive](https://github.com/AlexBorovinskiy/home-workouts/raw/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.zip) | Verify both endpoints, donor zero, angle signs, fixed parent transforms and the old hinge-only negative controls. Check the first offline atlas when published for orbit, side change, play, pause and reset. |
+| JOINT-ATLAS-IMPORT · DEV/COORD | READY · live exporter source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [exact matrix export](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ct-ankle-atlas-track.json) | Validate the browser data contract for reusing a frame in the next linked leg view. Check mesh IDs, coordinate axes and preservation of the known parent. Coordinate interface changes with CODEX before implementing. |
+| JOINT-AXIS-LANDMARKS · ANATOMY | READY · source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [right CT axis view](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ankle-atlas-right.png), [left CT axis view](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ankle-atlas-left-subtalar.png), [donor crop geometry](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4061442825c69106b69de1cbaa0cf63d07c8511c/registration.json) | Inspect both pivots and directions on each side. Record evidence and uncertainty. Check how the subtalar axis is transported when the talus moves, and distinguish donor, standing and physiological reference. |
+| JOINT-OPEN-CHAIN-QA · QA | READY · source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [offline atlas and CT checks](https://github.com/AlexBorovinskiy/home-workouts/raw/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ct-ankle-atlas.zip), [hinge-only control](https://github.com/AlexBorovinskiy/home-workouts/raw/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.zip) | Verify endpoints, donor zero, angle signs, fixed parent transforms and negative controls. Check browser orbit, side change, play, pause and reset. |
 | JOINT-PLANTED-VISUAL · TRAINER | READY · source `31987532ac76aa65e2fd0fb63e1ba3423d56da59`, [ankle controls](https://github.com/AlexBorovinskiy/home-workouts/raw/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.zip), [verified standing close-up](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/2dc580e19c090990f101b30ca5f82d8f918f1a20/stance-closeups.jpg) | Define visible acceptance cues for the isolated ankle and fixed-foot shank movement. Check direction of the shank, constant heel/forefoot placement and stable alignment in actual side and front poses. |
+
+### Isolated knee and hip
+
+- The reusable knee and patella transforms at
+  `2269c81675155d438023bb89f8a445e31508b85a` preserve the hinge and patellar
+  tendon length. All 131 angles per side between 0° and 130° passed the
+  four sampled CT surface-pair checks. The donor endpoint closes exactly.
+  [Knee package](https://github.com/AlexBorovinskiy/home-workouts/raw/cb860438a6498595b1bd66e86429b87ef08df60e/ct-knee.zip).
+- The hip sweep at `a24e0cfdddbe4b581c241d97d99b0bb50bea3572` kept the
+  pelvis fixed. All 126 signed samples per side between −25° and 100°
+  passed the existing seating gate. The largest head-relative intersection
+  radii were 26.47 mm right and 26.31 mm left within the allowed seated
+  head region. [Hip package](https://github.com/AlexBorovinskiy/home-workouts/raw/169b76f07659ab42af49269371012bfa35414e73/ct-hip.zip).
 
 ### Completed donor reserve comparison
 
