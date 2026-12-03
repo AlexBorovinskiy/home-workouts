@@ -1,7 +1,7 @@
 # CT soft-contact stance
 
-Open soft-contact-stance.html from the extracted ZIP to compare CT bones with the unloaded and compressed envelope.
+Unpack soft-contact-stance.zip and open soft-contact-stance.html in a browser. The demo switches between fixed CT poses, bone and two soft-contact modes with the same cameras.
 
-[Original CT capture](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47047787345) · [independent browser retest](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47066997103)
+The report includes the six registered mesh patches, signed clearances and original rig checks. See summary.json for the coupled stance and shallow-motion result.
 
-CT source: 9f5d2725bbf7ec26b0677a171e5fc01b3f488846. Presentation source: b80018f5955aeddbe7008c9976c4f0b39bebc6c5.
+Source: d267e99f9a362419ba132118651a21fbdf645ad2 . Workflow: https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47067879388

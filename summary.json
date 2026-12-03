@@ -19,28 +19,30 @@
       "passed": 8
     }
   },
-  "selected": "nominal-sampled-stance-10",
-  "morphology": "nominal",
+  "selected": "medial-thick-sampled-stance-12",
+  "morphology": "medial-thick",
   "motionComparisons": [
     {
       "stance": "medial-thick-sampled-stance-12",
-      "status": "partial-continuation",
-      "returnedToStanding": false,
+      "status": "shallow-round-trip",
+      "returnMethod": "checked-kinematic-retrace",
+      "returnedToStanding": true,
       "peakKneeDeg": 11.25,
       "depthMm": 10.35962251799917
     },
     {
       "stance": "nominal-sampled-stance-10",
       "status": "shallow-round-trip",
+      "returnMethod": "checked-kinematic-retrace",
       "returnedToStanding": true,
-      "peakKneeDeg": 2.5,
-      "depthMm": 1.4465178786254655
+      "peakKneeDeg": 5,
+      "depthMm": 3.523708100068827
     }
   ],
   "comparison": {
-    "id": "nominal-sampled-stance-10",
+    "id": "medial-thick-sampled-stance-12",
     "support": {
-      "maxGapMm": 0.03330924610700503,
+      "maxGapMm": 0.019618029373558166,
       "maxPenetrationMm": 1.1102230246251565e-13,
       "maxDriftMm": 0,
       "supportPass": true
@@ -76,9 +78,10 @@
   },
   "motion": {
     "status": "shallow-round-trip",
-    "peakKneeDeg": 2.5,
-    "depthMm": 1.4465178786254655,
-    "returnedToStanding": true
+    "peakKneeDeg": 11.25,
+    "depthMm": 10.35962251799917,
+    "returnedToStanding": true,
+    "returnMethod": "checked-kinematic-retrace"
   },
-  "renderedViews": 114
+  "renderedViews": 144
 }
