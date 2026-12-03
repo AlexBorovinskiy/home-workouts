@@ -1,0 +1,102 @@
+name: Isolated CT hip flexion and extension
+on:
+  push:
+    branches: ['codex/joint-first-hip']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ct-hip-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  hip:
+    if: github.ref == 'refs/heads/codex/joint-first-hip'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ct-browser
+      - name: Capture the registered CT hips in Chromium
+        env:
+          CT_HIP_MODULE: '1'
+        run: node qa/run-ct-browser.mjs
+      - name: Independently verify matrices and hip seating
+        run: node qa/check-ct-hip-study.mjs qa-results/hip
+      - name: Record the exact capture source
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          folder = Path("qa-results/hip")
+          source = {
+              "sourceCommit": os.environ["GITHUB_SHA"],
+              "workflowRun": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"]
+                  + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+              "fhsArchiveSha256": hashlib.sha256(Path(".qa-cache/fhs.zip").read_bytes()).hexdigest(),
+              "reportSha256": hashlib.sha256((folder / "ct-hip.json").read_bytes()).hexdigest()
+          }
+          (folder / "source.json").write_text(json.dumps(source, indent=2) + "\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isolated-ct-hip
+          path: qa-results/hip/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ct-hip-diagnostics
+          path: qa-results/
+          if-no-files-found: warn
+  publish:
+    needs: hip
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: isolated-ct-hip
+          path: ${{ runner.temp }}/ct-hip
+      - name: Publish the checked CT matrices and views
+        run: |
+          folder="$RUNNER_TEMP/ct-hip"
+          test "$(jq -er .sourceCommit "$folder/source.json")" = "$GITHUB_SHA"
+          test "$(sha256sum "$folder/ct-hip.json" | cut -d' ' -f1)" = "$(jq -er .reportSha256 "$folder/source.json")"
+          (cd "$folder" && python3 -m zipfile -c "$RUNNER_TEMP/ct-hip.zip" *.json *.jpg)
+          ref=refs/heads/preview/ct-hip
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --no-tags origin "$ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan ct-hip-preview
+          else
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/ct-hip.zip" .
+          cp "$folder/"{summary,source}.json .
+          cp "$folder/"hip-{r,l}-p045-{front,side,oblique}.jpg .
+          cat > README.md <<EOF_README
+          # Isolated CT hip flexion and extension
+
+          The download contains right and left condylar-axis flexion samples on
+          the existing donor skeleton with a fixed femur. It records bone
+          matrices, tendon anchors, first flagged mesh pair and matched views.
+          Reported clear intervals describe the sampled engineering geometry.
+
+          Geometry source: $GITHUB_SHA.
+          EOF_README
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md summary.json source.json ct-hip.zip hip-{r,l}-p045-{front,side,oblique}.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish isolated CT knee QA from $GITHUB_SHA"
+            git push origin "HEAD:$ref"
+          fi

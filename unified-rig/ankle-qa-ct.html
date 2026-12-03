@@ -1159,8 +1159,73 @@ function hipLimitQuery(ref,side,BVH){
    const blocked=unresolved||opposite||(maxRadius!==null&&maxRadius>radius);
    const out={allowed:!blocked,maxRadiusMm:maxRadius,triangleHits:lines.hits,opposite,unresolved,reason:unresolved?"unresolved-intersection":opposite?"opposite-pelvis":blocked?"outside-head-radius":null};cache.set(key,out);return out;
   }
-  return {classify,dispose:()=>{for(const g of gs){g.boundsTree=null;g.dispose()}},queries:()=>cache.size};
+  return {classify,seatingThresholdMm:radius,dispose:()=>{for(const g of gs){g.boundsTree=null;g.dispose()}},queries:()=>cache.size};
  }catch(e){for(const g of gs){g.boundsTree=null;g.dispose()}throw e}
+}
+async function auditIsolatedCtHip(model,ref){
+ const guard=()=>{if(model!==rigModel||!rigActive())throw Error("КТ-риг изменился при проверке бедра")};
+ guard();const {MeshBVH}=await import("https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.5/build/index.module.js");
+ const {auditCtHip}=await import("../qa/ct-hip-audit.mjs");collisionSelfTest(MeshBVH);guard();
+ const queries=[],paint=new Map();
+ const links=$("#links").checked,previousGroup=$("#region").value;
+ window.__visualSquatCapturing=true;
+ try{
+  $("#sequence").value=model.reference;choose();
+  $("#region").value="all";$("#links").checked=false;visibility();
+  const rest=rigDeltaModel(model,ref,true);
+  return await auditCtHip(THREE,{referenceSequence:model.reference,
+   async makeSide(side){
+    guard();
+    const short=side.toUpperCase(),other=side==="r"?"L":"R";
+    const objects={pelvis:collisionMesh("pelvis",short),opposite:collisionMesh("pelvis",other),
+     femur:collisionMesh("femur_"+side)};
+    const meshBase=Object.fromEntries(Object.entries(objects).map(([kind,o])=>[kind,
+     ctFrame(ref,o.userData.body).multiply(new THREE.Matrix4().makeScale(...o.userData.scale))]));
+    const registration={};
+    for(const [kind,o] of Object.entries(objects)){
+     const positions=o.geometry.getAttribute("position").array;
+     const digest=await crypto.subtle.digest("SHA-256",positions);
+     registration[kind]={file:o.userData.file,body:o.userData.body,group:o.userData.group,
+      positionsSha256:Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join(""),
+      positionCount:o.geometry.getAttribute("position").count,restToWorld:collisionWorld(o,ref,ref,rest).toArray()};
+    }
+    const query=hipLimitQuery(ref,side,MeshBVH);queries.push(query);
+    return {side,objects,meshBase,meshes:registration,pelvis:rest.moves.get("pelvis"),
+     center:vec(hipCenterProfile[side]),query,seatingThresholdMm:query.seatingThresholdMm};
+   },
+   capture(geometry,row,view){
+    guard();
+    const {side,objects,center,pelvis}=geometry;
+    const visible=new Set(Object.values(objects));
+    for(const o of meshes)o.visible=visible.has(o);
+    for(const [kind,o] of Object.entries(objects)){
+     if(!paint.has(o))paint.set(o,o.material.color.clone());
+     o.material.color.setHex(kind==="femur"?0xa8c6f4:0xba9fe7);
+     new THREE.Matrix4().fromArray(row.world[kind]).decompose(o.position,o.quaternion,o.scale);
+    }
+    const pivot=center.clone().applyMatrix4(pelvis),out=side==="r"?1:-1;
+    const target=pivot.clone().add(new THREE.Vector3(0,-.08,-out*.06));
+    const directions={front:[1,.025,0],side:[.02,.04,out],oblique:[1,.15,out]};
+    orbit.target.copy(target);camera.position.copy(target).addScaledVector(vec(directions[view]).normalize(),1.18);
+    camera.lookAt(target);camera.updateMatrixWorld();
+    const direction=new THREE.Vector3(0,0,1).transformDirection(pelvis);
+    const marker=new THREE.ArrowHelper(direction,pivot.clone().addScaledVector(direction,-.06),.12,0x75edaf,.018,.010);
+    scene.add(marker);
+    try{
+     const signed=(row.angleDeg<0?"m":"p")+String(Math.abs(row.angleDeg)).padStart(3,"0");
+     const filename="hip-"+side+"-"+signed+"-"+view+".jpg";
+     return reportImage(filename,(side==="r"?"Правое":"Левое")+" бедро · "+row.angleDeg+"° · "+
+      (row.allowed?"Проверка посадки пройдена":"Ограничение посадки"));
+    }finally{
+     scene.remove(marker);marker.dispose();
+    }
+   }});
+ }finally{
+  delete window.__visualSquatCapturing;
+  for(const query of queries)query.dispose();
+  for(const [o,color] of paint)o.material.color.copy(color);
+  $("#region").value=previousGroup;$("#links").checked=links;visibility();fit();
+ }
 }
 async function hipLimitPrepare(model,ref){
  const {MeshBVH}=await import("https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.5/build/index.module.js");collisionSelfTest(MeshBVH);

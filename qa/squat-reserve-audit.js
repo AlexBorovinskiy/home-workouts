@@ -2,6 +2,7 @@
 window.__squatReserveAudit=async(reference=null)=>{
  const {applySquatRoot,hipMotion,pelvisRotationTargets}=await import("/qa/ct-pelvis-motion.mjs");
  const model=rigModel,ref=headData.sequences.find(s=>s.id===model.reference).frames[0];
+ if(reference?.hipModule)return auditIsolatedCtHip(model,ref);
  if(reference?.visualSquat||reference?.ankleModule||reference?.nominalStance||reference?.softContactStance){
   const guard=()=>{if(model!==rigModel||!rigActive())throw Error("Integrated rig changed during visual setup")};
   guard();
