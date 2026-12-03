@@ -23,9 +23,10 @@ const retargetInput=await loadRetargetInput();
 const visualTrackFile=process.env.CT_VISUAL_SQUAT_TRACK;
 const visualRequested=process.env.CT_VISUAL_SQUAT==='1'||Boolean(visualTrackFile);
 const ankleRequested=process.env.CT_ANKLE_MODULE==='1';
+const kneeRequested=process.env.CT_KNEE_MODULE==='1';
 const nominalStanceRequested=process.env.CT_NOMINAL_STANCE==='1';
 const softContactRequested=process.env.CT_SOFT_CONTACT_STANCE==='1';
-if([visualRequested,ankleRequested,nominalStanceRequested,softContactRequested,Boolean(retargetInput)].filter(Boolean).length>1)
+if([visualRequested,ankleRequested,kneeRequested,nominalStanceRequested,softContactRequested,Boolean(retargetInput)].filter(Boolean).length>1)
  throw Error('Choose a single CT audit mode');
 const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
 if(pixelConfig&&!retargetInput?.smoke)throw Error('CT pelvis pixel picks require REFERENCE_CT_SMOKE=1');
@@ -98,6 +99,25 @@ async function saveCtAnkle(){
  log('CT ANKLE',summary);
  if(process.env.GITHUB_STEP_SUMMARY)
   console.log('::notice title=Isolated CT ankle::'+actionMessage(JSON.stringify(summary)));
+}
+async function saveCtKnee(){
+ const {ctKnee,pictures}=await page.evaluate(()=>window.__squatReserveAudit({kneeModule:true}));
+ if(ctKnee?.schema!=='ct-isolated-knee-v1'||!Array.isArray(pictures))throw Error('Missing isolated CT knee study');
+ const folder=path.join(output,'knee');
+ await fs.mkdir(folder,{recursive:true});
+ await fs.writeFile(path.join(folder,'ct-knee.json'),JSON.stringify(ctKnee,null,2));
+ const expected=new Set(Object.entries(ctKnee.sides).flatMap(([side,row])=>row.capturedAnglesDeg.flatMap(deg=>
+  ['front','side','oblique'].map(view=>'knee-'+side+'-'+String(deg).padStart(3,'0')+'-'+view+'.jpg'))));
+ for(const {name,data} of pictures){
+  const image=Buffer.from(data,'base64');
+  if(!expected.delete(name)||image[0]!==0xff||image[1]!==0xd8||image.at(-2)!==0xff||image.at(-1)!==0xd9)
+   throw Error('Invalid CT knee image '+name);
+  await fs.writeFile(path.join(folder,name),image);
+ }
+ if(expected.size)throw Error('Missing CT knee captures '+[...expected].join(', '));
+ log('CT KNEE',Object.fromEntries(Object.entries(ctKnee.sides).map(([side,row])=>[side,{
+  samples:row.samples.length,clearSamplesDeg:row.clearSamplesDeg,firstFailure:row.firstFailure,returnError:row.returnError,
+ }])));
 }
 async function saveNominalStance(){
  const folder=path.join(output,'nominal-stance');
@@ -291,6 +311,10 @@ async function runBrowserQA(){
  }
  if(nominalStanceRequested){
   await saveNominalStance();
+  return;
+ }
+ if(kneeRequested){
+  await saveCtKnee();
   return;
  }
  if(ankleRequested){

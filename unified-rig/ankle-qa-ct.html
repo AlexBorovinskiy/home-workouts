@@ -13,6 +13,7 @@
 import * as THREE from "three";
 import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 import {STLLoader} from "three/addons/loaders/STLLoader.js";
+import {ctKneePatellaSource, ctKneeTibia, ctPatellarTether} from "../qa/ct-knee-motion.mjs";
 const $=s=>document.querySelector(s),stage=$("#stage"),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.003,30);
 const pelvisLandmarkMode=new URLSearchParams(location.search).has("pelvis-landmarks");
 const renderer=new THREE.WebGLRenderer({canvas:$("#canvas"),antialias:true,powerPreference:"low-power"});renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.setClearColor(0x0b1220);scene.add(new THREE.HemisphereLight(0xf4f7ff,0x43516b,2.3));const light=new THREE.DirectionalLight(0xfff0db,2.4);light.position.set(3,5,3);scene.add(light);
@@ -1931,23 +1932,15 @@ function axisTwist(r,side,axis){
  if(t>Math.PI)t-=2*Math.PI;if(t< -Math.PI)t+=2*Math.PI;return t;
 }
 function axisAround(c,a,t){return new THREE.Matrix4().makeTranslation(...c.toArray()).multiply(new THREE.Matrix4().makeRotationAxis(a,t)).multiply(new THREE.Matrix4().makeTranslation(...c.clone().negate().toArray()))}
-// Frozen from accepted GitHub QA run 45898035697, patella-tether.json.
-const tetherProfile={"r":{"tub":[0.05314154910338986,-0.5128970040593189,0.15078469777354686],"inf":[0.07170525653769776,-0.4503999594196363,0.13974557289405493],"beta":[0,4,10,14,18,22,26,30,36,42,46,50,54,58,62,66,70,74,78,82,86,90,94,100,106,112,116],"phi":[0,4,6,10,14,18,22,24,26,28,30,32,36,40,44,48,52,56,58,62,66,70,74,76,78,80,82]},"l":{"tub":[0.04564809120806807,-0.5071383750064776,-0.14321629615920115],"inf":[0.06438352269374002,-0.44565026753929204,-0.13756893394629724],"beta":[0,4,10,16,20,24,28,32,36,40,44,48,52,56,58,62,66,70,74,78,82,86,90,96,100,106,112],"phi":[0,4,6,6,8,12,16,20,24,28,32,36,38,42,48,52,56,58,62,64,68,72,74,76,78,80,82]}};
 function tetherPatella(side,r,fit,t){
- const a=fit.sides[side],f=r.moves.get("femur_"+side),tib=r.moves.get("tibia_"+side),lm=tetherProfile[side];
- const deg=t*180/Math.PI;
- if(deg< -1e-6||deg>130+1e-6)throw Error("Колено вне проверенного диапазона 0–130°: "+deg.toFixed(2));
- const k=Math.max(0,Math.min(26,deg/5)),i=Math.min(25,Math.floor(k)),w=k-i;
- const beta=(lm.beta[i]*(1-w)+lm.beta[i+1]*w)*Math.PI/180,phi=(lm.phi[i]*(1-w)+lm.phi[i+1]*w)*Math.PI/180;
- const tub=vec(lm.tub),inf=vec(lm.inf),tendon=inf.clone().sub(tub);
- const target=tub.clone().applyMatrix4(tib).add(tendon.clone().applyAxisAngle(a.ctAxis,beta).transformDirection(f).multiplyScalar(tendon.length()));
- const p=f.clone().multiply(axisAround(inf,a.ctAxis,phi));
- return p.premultiply(new THREE.Matrix4().makeTranslation(...target.sub(inf.clone().applyMatrix4(p)).toArray()));
+ return ctPatellarTether(THREE,{side,angleRad:t,femur:r.moves.get("femur_"+side),
+  tibia:r.moves.get("tibia_"+side),axis:fit.sides[side].ctAxis}).patella;
 }
 function axisApply(model,r,fit){
  for(const side of ["r","l"]){
   const a=fit.sides[side],c=a.geom.center,f=r.moves.get("femur_"+side),tib=r.moves.get("tibia_"+side),t=axisTwist(r,side,a.sourceAxis);
-  const nt=f.clone().multiply(axisAround(c,a.ctAxis,t)),delta=nt.clone().multiply(tib.clone().invert());
+  const nt=ctKneeTibia(THREE,{angleRad:t,femur:f,pivot:c,axis:a.ctAxis});
+  const delta=nt.clone().multiply(tib.clone().invert());
   for(const body of ["tibia_"+side,"talus_"+side,"calcn_"+side,"toes_"+side]){
    const m=r.moves.get(body);if(m)m.premultiply(delta);
    const j=model.order.find(x=>x.child===body);if(j&&r.joints.has(j.joint)){
@@ -1960,7 +1953,7 @@ function axisApply(model,r,fit){
 }
 async function axisFit(model,guard){
  const ref=headData.sequences.find(s=>s.id===model.reference).frames[0],frames=headData.sequences.flatMap(s=>s.frames.map(f=>({f,seq:s.id})));
- const fit={sides:{},method:"independent 1-DOF condylar centerline hinge; signed source flexion; tethered patella profile from QA run 7; no secondary knee translations or rotations",patellaProfile:"qa-run-45898035697"};
+ const fit={sides:{},method:"independent 1-DOF condylar centerline hinge; signed source flexion; tethered patella profile from QA run 7; no secondary knee translations or rotations",patellaProfile:ctKneePatellaSource};
  for(const side of ["r","l"]){
   guard();$("#axisStatus").textContent="Сечения мыщелков: "+side;await new Promise(r=>setTimeout(r,0));
   const geom=kneeCondyles(collisionMesh("femur_"+side),collisionMesh("patella_"+side),ref,model,side),ctAxis=geom.fits[1].center.clone().sub(geom.fits[0].center).normalize();
@@ -1975,6 +1968,87 @@ async function axisFit(model,guard){
  let err=0;for(const [body,m] of neutral.moves)for(let i=0;i<16;i++)err=Math.max(err,Math.abs(m.elements[i]-before.get(body).elements[i]));
  if(err>1e-6)throw Error("Изменение исходной позы "+err);fit.neutralError=err;
  return fit;
+}
+async function auditIsolatedCtKnee(model,ref){
+ const guard=()=>{if(model!==rigModel||!rigActive())throw Error("КТ-риг изменился при проверке колена")};
+ guard();const fitResult=await axisFit(model,guard);
+ const {MeshBVH}=await import("https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.5/build/index.module.js");
+ const {auditCtKnee}=await import("../qa/ct-knee-audit.mjs");
+ collisionSelfTest(MeshBVH);guard();
+ const pairs=[["femur","tibia"],["femur","patella"],["tibia","patella"],["femur","fibula"]];
+ const colors={femur:0xbca8f7,tibia:0xa7bef8,patella:0xf7ba6f,fibula:0x9be0ca};
+ const trees=new Map(),paint=new Map();
+ const links=$("#links").checked,previousGroup=$("#region").value;
+ window.__visualSquatCapturing=true;
+ try{
+  $("#sequence").value=model.reference;choose();
+  $("#region").value="all";$("#links").checked=false;visibility();
+  const rest=rigDeltaModel(model,ref,true);
+  return await auditCtKnee(THREE,{referenceSequence:model.reference,
+   async makeSide(side){
+    guard();
+    const {geom,ctAxis,axisDifferenceDeg,maxFlexDeg}=fitResult.sides[side];
+    const objects={
+     femur:collisionMesh("femur_"+side),
+     tibia:collisionMesh("tibia_"+side,undefined,"TIBIA_"),
+     patella:collisionMesh("patella_"+side),
+     fibula:collisionMesh("tibia_"+side,undefined,"FIBULA_")
+    };
+    const base=Object.fromEntries(Object.entries(objects).map(([kind,o])=>[kind,
+     ctFrame(ref,o.userData.body).multiply(new THREE.Matrix4().makeScale(...o.userData.scale))]));
+    const registration={};
+    for(const [kind,o] of Object.entries(objects)){
+     trees.set(o,collisionTree(o,MeshBVH));
+     const positions=o.geometry.getAttribute("position").array;
+     const digest=await crypto.subtle.digest("SHA-256",positions);
+     registration[kind]={file:o.userData.file,body:o.userData.body,group:o.userData.group,
+      positionsSha256:Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join(""),
+      positionCount:o.geometry.getAttribute("position").count,restToWorld:collisionWorld(o,ref,ref,rest).toArray()};
+    }
+    return {side,objects,base,meshes:registration,femur:rest.moves.get("femur_"+side),
+     pivot:geom.center,axis:ctAxis,axisDifferenceDeg,sourceMaxFlexDeg:maxFlexDeg};
+   },
+   measure(geometry,pose){
+    guard();
+    const {objects,base,femur}=geometry;
+    const movements={femur,tibia:pose.tibia,patella:pose.patella,fibula:pose.tibia};
+    const world=Object.fromEntries(Object.entries(base).map(([kind,b])=>[kind,movements[kind].clone().multiply(b)]));
+    const hits=pairs.filter(([a,b])=>collisionHit(trees.get(objects[a]),trees.get(objects[b]),world[a],world[b]))
+     .map(pair=>pair.join("–"));
+    return {world:Object.fromEntries(Object.entries(world).map(([kind,matrix])=>[kind,matrix.toArray()])),hits};
+   },
+   capture(geometry,row,view){
+    guard();
+    const {side,objects,pivot,axis,femur}=geometry;
+    const visible=new Set(Object.values(objects));
+    for(const o of meshes)o.visible=visible.has(o);
+    for(const [kind,o] of Object.entries(objects)){
+     if(!paint.has(o))paint.set(o,o.material.color.clone());
+     o.material.color.setHex(colors[kind]);
+     new THREE.Matrix4().fromArray(row.world[kind]).decompose(o.position,o.quaternion,o.scale);
+    }
+    const center=pivot.clone().applyMatrix4(femur),out=side==="r"?1:-1;
+    const directions={front:[1,.025,0],side:[.02,.04,out],oblique:[1,.15,out]};
+    orbit.target.copy(center);
+    camera.position.copy(center).addScaledVector(vec(directions[view]).normalize(),1.42);
+    camera.lookAt(center);camera.updateMatrixWorld();
+    const direction=axis.clone().transformDirection(femur);
+    const marker=new THREE.ArrowHelper(direction,center.clone().addScaledVector(direction,-.07),.14,0x75edaf,.022,.012);
+    scene.add(marker);
+    try{
+     const filename="knee-"+side+"-"+String(row.angleDeg).padStart(3,"0")+"-"+view+".jpg";
+     return reportImage(filename,(side==="r"?"Правое":"Левое")+" колено · "+row.angleDeg+"° · "+
+      (row.hits.length?"Есть пересечение":"Проверенные пары свободны"));
+    }finally{
+     scene.remove(marker);marker.dispose();
+    }
+   }});
+ }finally{
+  delete window.__visualSquatCapturing;
+  for(const g of trees.values()){g.boundsTree=null;g.dispose()}
+  for(const [o,color] of paint)o.material.color.copy(color);
+  $("#region").value=previousGroup;$("#links").checked=links;visibility();fit();
+ }
 }
 async function axisBuildAndTest(model,guard){
  const ref=headData.sequences.find(s=>s.id===model.reference).frames[0],frames=headData.sequences.flatMap(s=>s.frames.map(f=>({f,seq:s.id})));
