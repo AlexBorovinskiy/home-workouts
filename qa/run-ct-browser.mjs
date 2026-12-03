@@ -4,7 +4,6 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
-import {pathToFileURL} from 'node:url';
 import { loadCTReference } from './ct-reference-input.mjs';
 import {createSoftContactPlayer} from './ct-soft-contact-player.mjs';
 import {loadPelvisPixelPicks} from './ct-pelvis-pixel-picks.mjs';
@@ -175,7 +174,14 @@ async function saveSoftContactStance(){
  await fs.writeFile(player,createSoftContactPlayer(report));
  const viewer=await browser.newPage({viewport:{width:1170,height:940}});
  try{
-  await viewer.goto(pathToFileURL(player).href);
+  const playerUrl=origin+'/__soft_contact_demo/';
+  await viewer.route(playerUrl+'*',route=>{
+   const filename=new URL(route.request().url()).pathname.split('/').at(-1);
+   if(!filename)return route.fulfill({path:player});
+   return /^[a-z0-9-]+\.jpg$/.test(filename)?
+    route.fulfill({path:path.join(directory,filename)}):route.abort();
+  });
+  await viewer.goto(playerUrl);
   const pictureCheck=()=>viewer.waitForFunction(()=>['bone','shell'].every(id=>{
    const img=document.getElementById(id);return img.complete&&img.naturalWidth>0;
   }));
@@ -192,6 +198,9 @@ async function saveSoftContactStance(){
   await viewer.locator('#view').selectOption('side');
   await pictureCheck();
   await viewer.screenshot({path:path.join(directory,'browser-preview.jpg'),type:'jpeg'});
+  await viewer.setViewportSize({width:390,height:844});
+  if(await viewer.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth))
+   throw Error('Soft-contact demo overflows the mobile viewport');
  }finally{await viewer.close();}
  log('SOFT CONTACT: exported', {poses:report.replay.length,views:report.views.length});
 }

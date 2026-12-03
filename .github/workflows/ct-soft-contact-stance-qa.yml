@@ -57,7 +57,7 @@ jobs:
                          for name in sorted({trial["calibrationModel"] for trial in fit["trials"]})},
               "selected": fit["selected"],
               "comparison": {k: fit["comparison"]["diagnostics"][k] for k in ("id", "support", "jointGates", "gates")},
-              "motion": {k: motion[k] for k in ("status", "peakKneeDeg", "maxDepthMm") if k in motion},
+              "motion": {k: motion[k] for k in ("status", "peakKneeDeg", "depthMm", "returnedToStanding") if k in motion},
               "renderedViews": len(report["views"]),
           }
           for name, result in [("source", source), ("summary", summary)]:

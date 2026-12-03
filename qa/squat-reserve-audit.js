@@ -804,7 +804,7 @@ window.__squatReserveAudit=async(reference=null)=>{
      }
      fitReport.motion.poses=motionPoses;
     }
-    const {pictures,views}=await renderSoftContactComparison({THREE,scene,camera,orbit,meshes,reportImage,poses:[...replay,pose,...motionPoses],
+    const {pictures,views}=await renderSoftContactComparison({THREE,scene,camera,orbit,meshes,reportImage,regions,poses:[...replay,pose,...motionPoses],
      restore:()=>{rigDeltaModel=original;apply(0);visibility();fit();}});
     return {pictures,softContactStance:{kind:"paired CT plantar soft-contact sensitivity and stance fit",version:1,
      rigReference:model.reference,source,registration:lowerCTReport,regions,replay,fit:fitReport,views,

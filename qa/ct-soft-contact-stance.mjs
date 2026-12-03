@@ -22,7 +22,7 @@ export function registerSoftContactRegion({THREE, side, region, mesh, meshKey, r
   const spec = softContactRegions[region];
   const scale = new THREE.Vector3().fromArray(mesh.userData.scale);
   if (scale.toArray().some(x => !Number.isFinite(x) || x <= 0)) throw new Error('Invalid CT mesh scale ' + meshKey);
-  const restMatrix = rawRestMatrix.clone().scale(scale.clone().reciprocal());
+  const restMatrix = rawRestMatrix.clone().scale(new THREE.Vector3(1/scale.x, 1/scale.y, 1/scale.z));
   const restNormalMatrix = new THREE.Matrix3().getNormalMatrix(restMatrix);
   const position = mesh.geometry.getAttribute('position'), index = mesh.geometry.index;
   const cap = [];

@@ -28,7 +28,7 @@ export function createSoftContactPlayer(report) {
 *{box-sizing:border-box}body{margin:0}main{width:min(1360px,100%);margin:auto;padding:clamp(16px,3vw,42px)}
 h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.15;margin:0 0 .45rem}p{margin:.4rem 0 1rem;color:var(--muted)}
 a{color:#8ed8f9}.toolbar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:end;margin:1.2rem 0}
-label{display:grid;gap:.25rem;color:var(--muted);max-width:100%}select,button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.43rem .62rem;max-width:100%}
+label{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;color:var(--muted);max-width:100%}select,button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.43rem .62rem;max-width:100%;min-width:0}
 :focus-visible{outline:2px solid #8ed8f9;outline-offset:3px}button{cursor:pointer}button:disabled{opacity:.5}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 figure{margin:0;background:#0d1421;border:1px solid var(--line);border-radius:10px;overflow:hidden}figcaption{padding:.5rem .85rem;color:var(--muted);background:var(--panel)}picture,img{display:block;width:100%}
 .panel{overflow:auto;margin-top:1rem}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;font-weight:bold;margin-bottom:.35rem}thead th{color:var(--muted);font-weight:500}th,td{text-align:right;border-bottom:1px solid var(--line);padding:.35rem .65rem;white-space:nowrap}th:first-child{text-align:left}td.bad{color:#ffb3a5}
