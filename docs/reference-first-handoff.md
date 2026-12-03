@@ -285,6 +285,42 @@ available individually at preview `4061442825c69106b69de1cbaa0cf63d07c8511c`.
 · [left CT views](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4061442825c69106b69de1cbaa0cf63d07c8511c/foot_left_registration.jpg)
 · [right CT views](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4061442825c69106b69de1cbaa0cf63d07c8511c/foot_right_registration.jpg).
 
+### SOFT-CONTACT-STANCE CT results
+
+The [comparison archive](https://github.com/AlexBorovinskiy/home-workouts/raw/3d331ad07d204045381f5e3b96334b278df00db7/soft-contact-stance.zip)
+contains 114 matched views and the interactive player. Its SHA256 is
+`fe50cf94f81376f5aba759566fd5d866d7a92b7c88f83155cf355a418783a472`.
+Geometry source `9f5d2725bbf7ec26b0677a171e5fc01b3f488846`
+ran in [CT capture](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47047787345).
+The report and JPEGs were recovered from that run and the player was retested
+in isolation in [browser recovery](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47066997103).
+[Parsed native patches and transforms](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/3d331ad07d204045381f5e3b96334b278df00db7/plantar-regions.json)
+· [plantar close-up](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/3d331ad07d204045381f5e3b96334b278df00db7/stance-plantar.jpg)
+· [sole close-up](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/3d331ad07d204045381f5e3b96334b278df00db7/stance-sole.jpg).
+
+On the frozen `tangent-21` comparison, the nominal envelope still requires
+a 6.91 mm residual even after a common floor refit. At the original floor
+the moderate envelope penetrates up to 15.73 mm. On the frozen deep
+demo the moderate envelope penetrates 7.92 mm at all four inspected phases
+with zero patch drift. The original maximum depth remains 498.34 mm and
+69 of 97 frames exceed talocrural diagnostic limits.
+
+The new fit passed 8/24 trials in the historical sampled subtalar interval
+and 0/24 in the original interval. At `nominal-sampled-stance-10` the width
+is 360.93 mm, the balance proxy margin on the active shell is +19.62 mm,
+and shell clearance reaches at most 0.033 mm with no material penetration.
+The closest actual foot bone vertices sit 4.39 mm right and 5.25 mm left
+above the floor. The talocrural angles are at their original +23°/+21°
+limits. The exact return closed at 2.5° of added knee flexion and 1.45 mm
+of depth. The alternate fixed 16/18/7.4 mm morphology reached 11.25° and
+10.36 mm on descent, with the independent ascent unresolved.
+
+| Assignment | Status and immutable inputs | Deliverable |
+|---|---|---|
+| SOFT-FOOT-PATCH-REGISTRATION · ANATOMY | READY · capture source `9f5d2725bbf7ec26b0677a171e5fc01b3f488846`, [patch coordinates](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/3d331ad07d204045381f5e3b96334b278df00db7/plantar-regions.json), [sole image](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/3d331ad07d204045381f5e3b96334b278df00db7/stance-sole.jpg) | Verify patch placement on the donor CT crops. Compare the measured skin boundary along multiple rays. Quantify uncertainty for each heel and distal MT1/MT5 region. |
+| SOFT-CONTACT-RETURN · DEV/COORD | READY · capture source `9f5d2725bbf7ec26b0677a171e5fc01b3f488846`, [48 trials and matrix archive](https://github.com/AlexBorovinskiy/home-workouts/raw/3d331ad07d204045381f5e3b96334b278df00db7/soft-contact-stance.zip) | Use the exact `medial-thick-sampled-stance-12` start. Investigate return contact stability, record the first failed gate and test a trajectory with a fixed contact floor and the original angular gates. |
+| SOFT-CONTACT-CT-QA · QA | READY · capture source `9f5d2725bbf7ec26b0677a171e5fc01b3f488846`, [paired CT archive](https://github.com/AlexBorovinskiy/home-workouts/raw/3d331ad07d204045381f5e3b96334b278df00db7/soft-contact-stance.zip) | Independently replay the pinned matrices, verify the full-foot bone clearance and the signed shell gaps, and recompute the support hull and return closure. Keep sampled and original subtalar results distinct. |
+
 ### Joint refinement assignments
 
 Use the [accepted deep-squat baseline](https://github.com/AlexBorovinskiy/home-workouts/raw/d36a77e01b696c22538233cab4ff6832b93f3593/visual-squat.zip)
