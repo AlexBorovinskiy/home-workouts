@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 from zipfile import ZipFile
@@ -28,7 +29,16 @@ CONTROLS = {
 def main():
     directory = Path(".qa-cache/soft-contact-stance")
     directory.mkdir(parents=True, exist_ok=True)
-    for control in CONTROLS.values():
+    controls = dict(CONTROLS)
+    if os.environ.get("CT_SOFT_CONTACT_STANCE_STRICT") == "1":
+        controls["stanceVariants"] = {
+            "previewCommit": "3d331ad07d204045381f5e3b96334b278df00db7",
+            "sourceCommit": "9f5d2725bbf7ec26b0677a171e5fc01b3f488846",
+            "zipSha256": "fe50cf94f81376f5aba759566fd5d866d7a92b7c88f83155cf355a418783a472",
+            "archive": "soft-contact-stance.zip",
+            "files": ["soft-contact-stance.json"],
+        }
+    for control in controls.values():
         target = directory / control["archive"]
         if not target.is_file():
             temporary = target.with_suffix(".part")
@@ -45,7 +55,7 @@ def main():
         with ZipFile(target) as archive:
             for name in control["files"]:
                 (directory / name).write_bytes(archive.read(name))
-    (directory / "controls.json").write_text(json.dumps(CONTROLS, indent=2) + "\n")
+    (directory / "controls.json").write_text(json.dumps(controls, indent=2) + "\n")
 
 
 if __name__ == "__main__":

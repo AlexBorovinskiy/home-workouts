@@ -448,9 +448,10 @@ window.__squatReserveAudit=async(reference=null)=>{
   const forward=sideNames.map((s,i)=>{const h=pts[3*i],mid=pts[3*i+1].clone().add(pts[3*i+2]).multiplyScalar(.5);return Math.atan2(mid.z-h.z,mid.x-h.x)/rad});
   const balancePenalty=b.proxies.map(x=>Math.max(0,12-x.marginMm)*1.5);
   const stanceSign=Math.sign(contexts.r.heel.z-contexts.l.heel.z);
-  const crossed=Math.max(0,160-(R.z-L.z)*stanceSign*1000);
+  const signedWidthMm=(R.z-L.z)*stanceSign*1000,crossed=Math.max(0,160-signedWidthMm);
+  const signedYawDeg=forward.map((angle,i)=>angle*stanceSign*(i===0?1:-1));
   const errors=[...supportErrors.map(gap=>gap*(cfg.flatWeight??2)),...balancePenalty,
-    ...(cfg.padFitResidual?.(soft,b)??[]),
+    ...(cfg.padFitResidual?.(soft,b,{signedWidthMm,signedYawDeg})??[]),
     .12*b.nominal.apFromSupportCenterMm,.15*b.nominal.mlFromSupportCenterMm,
     (cfg.widthWeight??.25)*(width-widthGoal),.6*(R.x-L.x)*1000,2*crossed,
     (cfg.widthCapWeight??0)*Math.max(0,width-(cfg.widthCapMm??470)),
@@ -464,7 +465,7 @@ window.__squatReserveAudit=async(reference=null)=>{
   const bounds=[...sideNames.flatMap(s=>[...contexts[s].limits.slice(0,3),[contexts[s].range[0],contexts[s].range[1]-(cfg.reserve??0)],cfg.subtalarRangeBySide?.[s]??contexts[s].subRange]),[0,15],[0,15],[0,10]],n=bounds.length;
   const project=v=>v.map((x,i)=>clamp(x,...bounds[i])),score=w=>w.errors.reduce((s,x)=>s+x*x,0);
   let v=project(seed),w=stanceResidual(v,widthGoal,yawGoal,cfg),lambda=.1,iterations=0;
-  for(;iterations<120;iterations++){
+  for(;iterations<(cfg.maxIterations??120);iterations++){
    const J=Array.from({length:w.errors.length},()=>Array(n).fill(0));
    for(let k=0;k<n;k++){
     const lo=Math.max(bounds[k][0],v[k]-.15),hi=Math.min(bounds[k][1],v[k]+.15);
@@ -620,8 +621,9 @@ window.__squatReserveAudit=async(reference=null)=>{
     applySoftContactMorphology,softContactMorphologies}=await import("/qa/ct-soft-contact-stance.mjs");
    const {captureVisualSquatMeshTransforms,visualSquatMeshKey}=await import("/qa/ct-visual-squat-orbit.mjs");
    const {runSoftContactMotion}=await import("/qa/ct-soft-contact-motion.mjs");
+   const {strictStanceStarts,tightenedSubtalarRanges,strictStanceResidual}=await import("/qa/ct-soft-contact-strict.mjs");
    const {renderSoftContactComparison}=await import("/qa/ct-soft-contact-view.mjs");
-   const {nominalStance,visualSquat,visualTrack}=reference.softContactStance;
+   const {nominalStance,visualSquat,visualTrack,strictStance}=reference.softContactStance;
    const source={
     prototype:"c85a79e48a55b07ce60ab4cfbc649c393f506728",
     nominalPreview:"ce46f315fe2471a7bdf5346a370e48c21c47085a",
@@ -735,27 +737,45 @@ window.__squatReserveAudit=async(reference=null)=>{
     }
     const fitRows=[];
     const settings=[6,3,0].flatMap(reserve=>[1.1,1.25].flatMap(widthScale=>[16,24].map(yaw=>({reserve,widthScale,yaw}))));
-    const configurations=morphologyIds.flatMap(morphology=>[
+    const configurations=strictStance?strictStanceStarts(strictStance).map(({seed:seedTrial,pads,method})=>({
+     morphology:seedTrial.morphology,calibrationModel:"nominal",ranges:nominalRanges,seedTrial,pads,method
+    })):morphologyIds.flatMap(morphology=>[
      {morphology,calibrationModel:"nominal",ranges:nominalRanges,seedTrial:nominalTrial},
      {morphology,calibrationModel:"sampled-stance",ranges:historicalRanges,seedTrial:coupledTrial}
     ]);
-    for(const {morphology,calibrationModel,ranges,seedTrial} of configurations){
+    for(const {morphology,calibrationModel,ranges,seedTrial,pads,method} of configurations){
      const patches=patchProfiles[morphology],preferredCompression=moderateCompression(patches);
      const supportFit=rig=>fitBoundedSoftContact(patches,contactMatrices(rig),undefined,{preferredCompression});
-     const padFitResidual=(soft,b)=>{
+     const padFitResidual=(soft,b,geometry)=>{
       // Predict balance on the actual low points. The final gate independently
       // uses the vertices touching the floor, excluding any unsupported pad.
-      const polygon=hull(soft.contactPointsM.map(vec));
+      const polygon=hull(soft.contactPointsM.filter((_,i)=>!pads||pads.includes(soft.intervals[i].id)).map(vec));
+      if(pads){
+       const activeMarginMm=polygon.length>=3 ? Math.min(...b.proxies.map(({point})=>margin(polygon,vec(point)))) : -100;
+       return strictStanceResidual({soft,geometry,pads,contactMarginMm:.25,widthRangeMm,activeMarginMm,
+        originalMarginMm:b.worstMarginMm});
+      }
       return b.proxies.map(({point})=>3*Math.max(0,5-(polygon.length>=3?margin(polygon,vec(point)):-25)));
      };
-     for(const [index,{reserve,widthScale,yaw}] of settings.entries()){
-      const seed=[...sideNames.flatMap(s=>{
+     const search=method?[{reserve:0,widthScale:clamp(seedTrial.widthMm/shoulderWidthMm,1.10,1.26),
+      yaw:clamp((Math.abs(seedTrial.yawDeg.r)+Math.abs(seedTrial.yawDeg.l))/2,10,26)}]:settings;
+     for(const [index,{reserve,widthScale,yaw}] of search.entries()){
+      let seed=[...sideNames.flatMap(s=>{
        const p=seedTrial.parameters[s];return [...p.slice(0,3),p[4],p[5]];
       }),seedTrial.knees.r,seedTrial.knees.l,seedTrial.leanDeg];
       if(yaw===16&&widthScale===1.25)for(const i of [10,11])seed[i]=Math.max(4,seed[i]);
       const widthGoal=widthScale*shoulderWidthMm;
-      const fitted=fitStance(seed,widthGoal,yaw,{reserve,subtalarRangeBySide:ranges,supportFit,padFitResidual,
-       flatWeight:25,widthWeight:.7,widthCapWeight:2,widthCapMm:widthRangeMm[1]-3,yawWeight:1.75,forwardWeight:.18});
+      let fitted;
+      const continuation=[];
+      const stageRanges=method?tightenedSubtalarRanges(nominalRanges,historicalRanges,method):[ranges];
+      for(const [stage,subtalarRangeBySide] of stageRanges.entries()){
+       fitted=fitStance(seed,widthGoal,yaw,{reserve,subtalarRangeBySide,supportFit,padFitResidual,
+        flatWeight:method?4:25,widthWeight:method ? .35 : .7,widthCapWeight:2,widthCapMm:widthRangeMm[1]-3,
+        yawWeight:method ? .5 : 1.75,forwardWeight:.18,maxIterations:stage===stageRanges.length-1?120:75});
+       seed=fitted.v;
+       if(method)continuation.push({subtalarRangeBySide,score:fitted.score,iterations:fitted.iterations,
+        widthMm:fitted.w.width,floorY:fitted.w.y,shellResidualMm:fitted.w.soft.residualMm,parameters:fitted.w.p.legs});
+      }
       const {p,soft,width,forward,pts}=fitted.w,rig=p.r;
       floorY=soft.floorY;
       for(const [i,s] of sideNames.entries())contexts[s].targets=pts.slice(i*3,i*3+3).map(v=>v.clone().setY(floorY));
@@ -782,10 +802,12 @@ window.__squatReserveAudit=async(reference=null)=>{
        geometry:patellaHits.length===0&&checks.crossHits.length===0&&Object.values(jointGates).every(g=>
         g.ankleAllowed&&g.subtalarAllowed&&g.hipAllowed&&!g.meshHits.length&&!g.distalMeshHits.length)
       };
-      const row={id:morphology+"-"+calibrationModel+"-"+(index+1),morphology,calibrationModel,reserveSeedDeg:reserve,parameters:p.legs,
+      const id=method?morphology+"-nominal-strict-"+(fitRows.length+1):morphology+"-"+calibrationModel+"-"+(index+1);
+      const row={id,morphology,calibrationModel,reserveSeedDeg:reserve,parameters:p.legs,
        knees:p.knee,leanDeg:p.lean,floorY,widthMm:width,signedWidthMm,yawDeg:{r:forward[0],l:forward[1]},
        support,active,checks,jointGates,patellaHits,fullBoneFloor,compression:soft.compression,floorIntervals:soft.intervals,
-       score:fitted.score,gates,passed:Object.values(gates).every(Boolean)};
+       score:fitted.score,gates,passed:Object.values(gates).every(Boolean),
+       ...(method?{method,targetPads:pads,sourceTrialId:seedTrial.id,continuation}:{})};
       fitRows.push({p,row,ranges,patches});
       console.log("SOFT CONTACT STANCE "+JSON.stringify({id:row.id,reserve,passed:row.passed,support,activeMargin:active.worstMarginMm,gates,parameters:p.legs}));
       await new Promise(resolve=>setTimeout(resolve,0));

@@ -154,9 +154,11 @@ async function saveSoftContactStance(){
  const input=async filename=>JSON.parse(await fs.readFile(path.join(inputs,filename),'utf8'));
  const [nominalStance,visualSquat,visualTrack,controls]=await Promise.all(
   ['nominal-stance.json','visual-squat.json','visual-squat-track.json','controls.json'].map(input));
+ const strictStance=process.env.CT_SOFT_CONTACT_STANCE_STRICT==='1' ?
+  (await input('soft-contact-stance.json')).fit.trials : null;
  log('SOFT CONTACT: evaluate CT poses');
  const {softContactStance:report,pictures}=await page.evaluate(softContactStance=>
-  window.__squatReserveAudit({softContactStance}),{nominalStance,visualSquat,visualTrack});
+  window.__squatReserveAudit({softContactStance}),{nominalStance,visualSquat,visualTrack,strictStance});
  if(report?.regions?.length!==6||!Array.isArray(report.replay)||report.replay.length<6)
   throw Error('Missing bilateral soft-contact replay');
  report.controls=controls;
