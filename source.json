@@ -1,0 +1,44 @@
+{
+  "repository": "AlexBorovinskiy/home-workouts",
+  "sourceCommit": "525d817fe9785ebff98dcfebfcce4da46b2842eb",
+  "workflowRun": "https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47071290608",
+  "presentationSourceCommit": "d18b215b3d85b57ea17c69296f209acd8e3d2394",
+  "presentationWorkflowRun": "https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47160639573",
+  "reportSha256": "ee74c8eafec4e9f164af524ae53896fa63ee977140339f6c14e10d9ee7726073",
+  "controls": {
+    "nominalStance": {
+      "previewCommit": "ce46f315fe2471a7bdf5346a370e48c21c47085a",
+      "sourceCommit": "aa16e34bb4790a4839b41218c9a177d134084110",
+      "zipSha256": "26087e3e9f8ab6b5057f2bf0c8b02d46b27a64514b96446286b0dacccd09efb0",
+      "archive": "nominal-stance.zip",
+      "files": [
+        "nominal-stance.json"
+      ]
+    },
+    "visualSquat": {
+      "previewCommit": "f3a0694a55a4380742a4ca317df8c3c4feabed3c",
+      "sourceCommit": "901bfc65c728240894309b5c454948df5b79568a",
+      "zipSha256": "68628e4375b652d63b61b45120974e5b25179e5efbfe159e677d965d2efe015e",
+      "archive": "visual-squat.zip",
+      "files": [
+        "visual-squat.json",
+        "visual-squat-track.json"
+      ]
+    },
+    "donorStrictSeeds": {
+      "previewCommit": "42d38dae932939a59e410a65951e3af1292abfc8",
+      "sourceCommit": "31987532ac76aa65e2fd0fb63e1ba3423d56da59",
+      "zipSha256": "a544b50fdf14279510e631b979ff0ce799d494e8b916f928c3545683218bd5fb",
+      "archive": "strict-stance-seeds.zip",
+      "files": [
+        "soft-contact-stance.json"
+      ]
+    },
+    "donorPlantarRays": {
+      "previewCommit": "597560ccfc1b06842d0b9575e79016ee74d9ccd6",
+      "sourceCommit": "0fdda5ee73f374bae9e3945771c1c9a57529d11a",
+      "jsonSha256": "80fff6878dec17317f5146e0d3a7c8827a706999bbf873b73ba42c59c6c71a08",
+      "file": "plantar-rays.json"
+    }
+  }
+}

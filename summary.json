@@ -1,0 +1,129 @@
+{
+  "status": "qualified-soft-contact-stance",
+  "registeredPatches": 6,
+  "replayedPoses": [
+    "nominal-tangent-21",
+    "coupled-tangent-12",
+    "squat-standing",
+    "squat-mid-descent",
+    "squat-bottom",
+    "squat-mid-ascent"
+  ],
+  "trials": {
+    "nominal": {
+      "checked": 24,
+      "passed": 4
+    }
+  },
+  "selected": "vhm-donor-median-nominal-12",
+  "morphology": "vhm-donor-median",
+  "motionComparisons": [
+    {
+      "stance": "vhm-donor-median-nominal-12",
+      "status": "shallow-round-trip",
+      "sourceTrialId": "medial-thick-nominal-strict-14",
+      "stanceWidthMm": 426.22580587929417,
+      "stanceMinAnkleReserveDeg": 2,
+      "returnMethod": "independent-ascent",
+      "returnedToStanding": true,
+      "peakKneeDeg": 6.25,
+      "depthMm": 2.1989788077476073
+    },
+    {
+      "stance": "vhm-donor-median-nominal-18",
+      "status": "shallow-round-trip",
+      "sourceTrialId": "medial-thick-nominal-strict-22",
+      "stanceWidthMm": 425.8182353538378,
+      "stanceMinAnkleReserveDeg": 0,
+      "returnMethod": "independent-ascent",
+      "returnedToStanding": true,
+      "peakKneeDeg": 2.5,
+      "depthMm": 1.448988422369468
+    },
+    {
+      "stance": "vhm-donor-median-nominal-2",
+      "status": "shallow-round-trip",
+      "sourceTrialId": "medial-thick-nominal-strict-10",
+      "stanceWidthMm": 416.4452792377071,
+      "stanceMinAnkleReserveDeg": 0,
+      "returnMethod": "checked-kinematic-retrace",
+      "returnedToStanding": true,
+      "peakKneeDeg": 3.75,
+      "depthMm": 2.224178740405348
+    }
+  ],
+  "comparison": {
+    "id": "vhm-donor-median-nominal-12",
+    "support": {
+      "maxGapMm": 3.90854183768663,
+      "maxPenetrationMm": 0,
+      "maxDriftMm": 0,
+      "supportPass": true
+    },
+    "jointGates": {
+      "r": {
+        "ankleAllowed": true,
+        "subtalarAllowed": true,
+        "hipAllowed": true,
+        "meshHits": [],
+        "distalMeshHits": [],
+        "ankleReserveDeg": 2
+      },
+      "l": {
+        "ankleAllowed": true,
+        "subtalarAllowed": true,
+        "hipAllowed": true,
+        "meshHits": [],
+        "distalMeshHits": [],
+        "ankleReserveDeg": 2
+      }
+    },
+    "gates": {
+      "supportProximity": true,
+      "boneFloor": true,
+      "bilateralSupport": true,
+      "activeBalance": true,
+      "originalBalance": true,
+      "width": true,
+      "heading": true,
+      "geometry": true
+    }
+  },
+  "motion": {
+    "status": "shallow-round-trip",
+    "peakKneeDeg": 6.25,
+    "depthMm": 2.1989788077476073,
+    "returnedToStanding": true,
+    "returnMethod": "independent-ascent"
+  },
+  "renderedViews": 132,
+  "reserveStudy": {
+    "bestQualified": {
+      "id": "vhm-donor-median-nominal-12",
+      "widthMm": 426.22580587929417,
+      "minimumAnkleReserveDeg": 2
+    },
+    "targets": [
+      {
+        "requestedDeg": 0,
+        "checked": 6,
+        "qualified": 3
+      },
+      {
+        "requestedDeg": 2,
+        "checked": 6,
+        "qualified": 1
+      },
+      {
+        "requestedDeg": 4,
+        "checked": 6,
+        "qualified": 0
+      },
+      {
+        "requestedDeg": 6,
+        "checked": 6,
+        "qualified": 0
+      }
+    ]
+  }
+}
