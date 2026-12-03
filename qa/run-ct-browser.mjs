@@ -4,7 +4,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
+import {pathToFileURL} from 'node:url';
 import { loadCTReference } from './ct-reference-input.mjs';
+import {createSoftContactPlayer} from './ct-soft-contact-player.mjs';
 import {loadPelvisPixelPicks} from './ct-pelvis-pixel-picks.mjs';
 import {createReferencePlaybackPage, createVisualSquatPlaybackPage, referencePlaybackPrefix,
  referencePlaybackViews, visualSquatPlaybackPrefix,visualSquatComparisonFiles} from './ct-reference-playback.mjs';
@@ -22,8 +24,9 @@ const visualTrackFile=process.env.CT_VISUAL_SQUAT_TRACK;
 const visualRequested=process.env.CT_VISUAL_SQUAT==='1'||Boolean(visualTrackFile);
 const ankleRequested=process.env.CT_ANKLE_MODULE==='1';
 const nominalStanceRequested=process.env.CT_NOMINAL_STANCE==='1';
-if([visualRequested,ankleRequested,nominalStanceRequested,Boolean(retargetInput)].filter(Boolean).length>1)
- throw Error('Run isolated ankle, visual squat, nominal stance and reference QA separately');
+const softContactRequested=process.env.CT_SOFT_CONTACT_STANCE==='1';
+if([visualRequested,ankleRequested,nominalStanceRequested,softContactRequested,Boolean(retargetInput)].filter(Boolean).length>1)
+ throw Error('Choose a single CT audit mode');
 const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
 if(pixelConfig&&!retargetInput?.smoke)throw Error('CT pelvis pixel picks require REFERENCE_CT_SMOKE=1');
 const requireComplete=process.env.REFERENCE_CT_REQUIRE_COMPLETE==='1';
@@ -144,6 +147,54 @@ async function saveNominalStance(){
  const missing=expected.filter(name=>!written.has(name));
  if(missing.length)throw Error('Missing nominal-stance comparison JPEGs: '+missing.join(', '));
 }
+async function saveSoftContactStance(){
+ const directory=path.join(output,'soft-contact-stance');
+ await fs.mkdir(directory,{recursive:true});
+ const inputs=path.resolve('.qa-cache/soft-contact-stance');
+ const input=async filename=>JSON.parse(await fs.readFile(path.join(inputs,filename),'utf8'));
+ const [nominalStance,visualSquat,visualTrack,controls]=await Promise.all(
+  ['nominal-stance.json','visual-squat.json','visual-squat-track.json','controls.json'].map(input));
+ log('SOFT CONTACT: evaluate CT poses');
+ const {softContactStance:report,pictures}=await page.evaluate(softContactStance=>
+  window.__squatReserveAudit({softContactStance}),{nominalStance,visualSquat,visualTrack});
+ if(report?.regions?.length!==6||!Array.isArray(report.replay)||report.replay.length<6)
+  throw Error('Missing bilateral soft-contact replay');
+ report.controls=controls;
+ await fs.writeFile(path.join(directory,'soft-contact-stance.json'),JSON.stringify(report,null,2));
+ const files=new Set(report.views.map(view=>view.file));
+ if(files.size!==report.views.length||files.size===0)throw Error('Invalid soft-contact view manifest');
+ for(const {name,data} of pictures){
+  if(!files.delete(name)||!/^[a-z0-9-]+\.jpg$/.test(name)||typeof data!=='string')throw Error('Invalid soft-contact picture '+name);
+  const image=Buffer.from(data,'base64');
+  if(image[0]!==0xff||image[1]!==0xd8||image.at(-2)!==0xff||image.at(-1)!==0xd9)
+   throw Error('Invalid soft-contact JPEG '+name);
+  await fs.writeFile(path.join(directory,name),image);
+ }
+ if(files.size)throw Error('Missing soft-contact views '+[...files].join(', '));
+ const player=path.join(directory,'soft-contact-stance.html');
+ await fs.writeFile(player,createSoftContactPlayer(report));
+ const viewer=await browser.newPage({viewport:{width:1170,height:940}});
+ try{
+  await viewer.goto(pathToFileURL(player).href);
+  const pictureCheck=()=>viewer.waitForFunction(()=>['bone','shell'].every(id=>{
+   const img=document.getElementById(id);return img.complete&&img.naturalWidth>0;
+  }));
+  await pictureCheck();
+  await viewer.locator('#view').selectOption('sole');
+  await viewer.locator('#mode').selectOption('unloaded');
+  await pictureCheck();
+  if(!/unloaded-sole\.jpg$/.test(await viewer.locator('#shell').getAttribute('src'))||
+      await viewer.locator('#values tr').count()!==6)throw Error('Incomplete soft-contact comparison controls');
+  await viewer.locator('#play').click();
+  await viewer.waitForFunction(()=>document.getElementById('pose').value==='squat-mid-descent');
+  await viewer.locator('#play').click();
+  await viewer.locator('#pose').selectOption('squat-bottom');
+  await viewer.locator('#view').selectOption('side');
+  await pictureCheck();
+  await viewer.screenshot({path:path.join(directory,'browser-preview.jpg'),type:'jpeg'});
+ }finally{await viewer.close();}
+ log('SOFT CONTACT: exported', {poses:report.replay.length,views:report.views.length});
+}
 async function saveVisualSquat(){
  const visualDir=path.join(output,'visual-squat');
  await fs.mkdir(visualDir,{recursive:true});
@@ -252,6 +303,10 @@ async function runBrowserQA(){
  monitor=setInterval(async()=>{try{const s=JSON.stringify(await snapshot());if(s!==previous){previous=s;log('PROGRESS',s)}}catch{}},20000);
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatch');return !!window.__unifiedSurfaceQA?.rigReport&&b&&!b.disabled},{},{timeout:20*60*1000,polling:2000});
  log('RIG READY',await snapshot());
+ if(softContactRequested){
+  await saveSoftContactStance();
+  return;
+ }
  if(nominalStanceRequested){
   await saveNominalStance();
   return;

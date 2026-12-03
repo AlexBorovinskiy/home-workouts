@@ -1,0 +1,139 @@
+name: CT soft-contact stance
+on:
+  push:
+    branches: ['codex/soft-contact-stance']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ct-soft-contact-stance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/codex/soft-contact-stance'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ct-browser
+      - name: Fetch and verify the two pinned CT controls
+        run: python3 qa/fetch-ct-soft-contact-controls.py
+      - name: Replay and render the CT soft-contact pilot
+        env:
+          CT_SOFT_CONTACT_STANCE: '1'
+        run: |
+          node --test experiments/soft-contact/contact.test.mjs
+          node qa/run-ct-browser.mjs
+      - name: Pin source and report checksums
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          folder = Path("qa-results/soft-contact-stance")
+          payload = (folder / "soft-contact-stance.json").read_bytes()
+          report = json.loads(payload)
+          source = {
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "sourceCommit": os.environ["GITHUB_SHA"],
+              "workflowRun": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"]
+                  + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+              "fhsArchiveSha256": hashlib.sha256(Path(".qa-cache/fhs.zip").read_bytes()).hexdigest(),
+              "reportSha256": hashlib.sha256(payload).hexdigest(),
+              "controls": report["controls"],
+          }
+          fit = report["fit"]
+          motion = fit.get("motion", {})
+          summary = {
+              "status": fit["status"],
+              "registeredPatches": len(report["regions"]),
+              "replayedPoses": [row["id"] for row in report["replay"]],
+              "trials": {name: {"checked": sum(trial["calibrationModel"] == name for trial in fit["trials"]),
+                                  "passed": sum(trial["calibrationModel"] == name and trial["passed"] for trial in fit["trials"])}
+                         for name in sorted({trial["calibrationModel"] for trial in fit["trials"]})},
+              "selected": fit["selected"],
+              "comparison": {k: fit["comparison"]["diagnostics"][k] for k in ("id", "support", "jointGates", "gates")},
+              "motion": {k: motion[k] for k in ("status", "peakKneeDeg", "maxDepthMm") if k in motion},
+              "renderedViews": len(report["views"]),
+          }
+          for name, result in [("source", source), ("summary", summary)]:
+              (folder / f"{name}.json").write_text(json.dumps(result, indent=2) + "\n")
+          PY
+      - name: Upload soft-contact browser demo and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ct-soft-contact-browser
+          path: qa-results/soft-contact-stance/
+          if-no-files-found: error
+      - name: Upload diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ct-soft-contact-diagnostics
+          path: qa-results/
+          if-no-files-found: warn
+  publish:
+    needs: pilot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ct-soft-contact-browser
+          path: ${{ runner.temp }}/ct-soft-contact-browser
+      - name: Publish the verified source metadata and browser ZIP
+        run: |
+          cd "$RUNNER_TEMP/ct-soft-contact-browser"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+
+          source = json.loads(Path("source.json").read_text())
+          if source["sourceCommit"] != os.environ["GITHUB_SHA"]:
+              raise SystemExit("Soft-contact source commit does not match the workflow.")
+          if hashlib.sha256(Path("soft-contact-stance.json").read_bytes()).hexdigest() != source["reportSha256"]:
+              raise SystemExit("Soft-contact report checksum mismatch.")
+          with ZipFile(Path(os.environ["RUNNER_TEMP"]) / "soft-contact-stance.zip",
+                       "w", compression=ZIP_DEFLATED) as archive:
+              for file in sorted(Path(".").iterdir()):
+                  if file.is_file():
+                      archive.write(file, file.name)
+          PY
+          cd "$GITHUB_WORKSPACE"
+          preview_ref=refs/heads/preview/soft-contact-stance
+          if git ls-remote --exit-code origin "$preview_ref" >/dev/null; then
+            git fetch --no-tags origin "$preview_ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan soft-contact-preview
+          else
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/soft-contact-stance.zip" soft-contact-stance.zip
+          cp "$RUNNER_TEMP/ct-soft-contact-browser/"{summary,source}.json .
+          cat > README.md <<EOF_README
+          # CT soft-contact stance
+
+          Unpack soft-contact-stance.zip and open soft-contact-stance.html in a browser. The demo switches between fixed CT poses, bone and two soft-contact modes with the same cameras.
+
+          The report includes the six registered mesh patches, signed clearances and original rig checks. See summary.json for the coupled stance and shallow-motion result.
+
+          Source: $GITHUB_SHA . Workflow: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+          EOF_README
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md summary.json source.json soft-contact-stance.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish CT soft-contact stance from $GITHUB_SHA"
+            git push origin "HEAD:$preview_ref"
+          fi
