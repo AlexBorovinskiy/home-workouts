@@ -1,6 +1,6 @@
 {
-  "kind": "preliminary-ct-bone-to-air-rays",
-  "scope": "Single donor acquisition with unknown loading. Air threshold is an estimate of the skin boundary. Manual anatomical review is pending. No rig calibration or applied force inferred.",
+  "kind": "preliminary-ct-bone-to-exterior-rays",
+  "scope": "Single donor acquisition with unknown loading. The transition to low native intensity estimates the skin boundary and remains subject to manual anatomical review. No rig calibration or applied force inferred.",
   "source": {
     "repository": "BoneHub/visible-human-3d-models",
     "revision": "9cdfccfc74a42ea657c2adf055513e6371239f49",
@@ -19,13 +19,19 @@
     1.0
   ],
   "voxelCoordinates": "Donor STL native LPS millimetres.",
-  "primaryAirThresholdHu": -500,
-  "airThresholdsHu": [
-    -650,
-    -500,
-    -350
-  ],
-  "airPersistenceMm": 2.5,
+  "intensityCalibration": {
+    "units": "native voxel intensity; no HU conversion",
+    "baselinePreview": "384654e4c3e5fc21020c2d415ece71f612bab093",
+    "observations": "The original 216 profiles show exterior intensities mostly under 150 and near-mesh soft-tissue medians around 950–1050. Both crops were observed before choosing a common intensity cutoff.",
+    "primaryExteriorThreshold": 500,
+    "exteriorThresholdSensitivity": [
+      350,
+      500,
+      650
+    ],
+    "minimumCorticalIntensity": 1100
+  },
+  "exteriorPersistenceMm": 2.5,
   "rayPitchMm": 0.25,
   "nativeIntensityOffsetsMm": [
     -3.0,
@@ -239,7 +245,7 @@
       "summary": {
         "areaSampledMm2": 302.06365891909223,
         "rays": 36,
-        "usableRays": 0,
+        "usableRays": 36,
         "nativeIntensityAtOffsetsMm": {
           "-2.0": {
             "0": 1377.32666015625,
@@ -489,14 +495,30 @@
             "100": 32.84318542480469
           }
         },
-        "thickness": null,
+        "thickness": {
+          "p10Mm": 18.143191896378994,
+          "medianMm": 19.15173564851284,
+          "p90Mm": 20.7324347961694
+        },
         "thresholdSensitivity": {
-          "-650": null,
-          "-500": null,
-          "-350": null
+          "350": {
+            "p10Mm": 18.525408934801817,
+            "medianMm": 19.455282792448997,
+            "p90Mm": 21.236561477184296
+          },
+          "500": {
+            "p10Mm": 18.143191896378994,
+            "medianMm": 19.15173564851284,
+            "p90Mm": 20.7324347961694
+          },
+          "650": {
+            "p10Mm": 17.84392761811614,
+            "medianMm": 18.863983068615198,
+            "p90Mm": 20.384612184017897
+          }
         },
         "rayValidityCounts": {
-          "no-sustained-air-within-ray": 36
+          "sampled": 36
         }
       },
       "rays": [
@@ -506,13 +528,17 @@
             311.32395480932945,
             94.80427582131085
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.487289413809776,
+          "skinPointLpsMm": [
+            98.5991512812312,
+            318.7881576532516,
+            73.95910182540916
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 22.815789349377155,
+            "500": 22.487289413809776,
+            "650": 22.187836349010468
           },
           "nativeIntensity": [
             1331.64,
@@ -676,13 +702,17 @@
             312.68147307666993,
             94.54075221965923
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.403469130396843,
+          "skinPointLpsMm": [
+            99.50033299610253,
+            319.7859236048335,
+            74.7002534414899
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.703539967536926,
+            "500": 21.403469130396843,
+            "650": 21.11899407953024
           },
           "nativeIntensity": [
             1441.46,
@@ -846,13 +876,17 @@
             313.5307522874062,
             94.93286764497594
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.206003591418266,
+          "skinPointLpsMm": [
+            102.1497300759866,
+            320.2377282459556,
+            76.20239049079014
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.52613557688892,
+            "500": 20.206003591418266,
+            "650": 19.95817320048809
           },
           "nativeIntensity": [
             1543.54,
@@ -1016,13 +1050,17 @@
             315.64890984117926,
             94.40790621913334
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.260543295182288,
+          "skinPointLpsMm": [
+            95.06544850605349,
+            322.7059190167615,
+            74.69989623713379
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.5973247513175,
+            "500": 21.260543295182288,
+            "650": 20.945311665534973
           },
           "nativeIntensity": [
             1219.51,
@@ -1186,13 +1224,17 @@
             316.5515733977857,
             94.35959373361773
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.697105169296265,
+          "skinPointLpsMm": [
+            95.29959758414178,
+            323.4215606346976,
+            75.17387728170483
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.14503964781761,
+            "500": 20.697105169296265,
+            "650": 20.31988040357828
           },
           "nativeIntensity": [
             1260.75,
@@ -1356,13 +1398,17 @@
             317.461881348161,
             94.34502521298747
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.465939939022064,
+          "skinPointLpsMm": [
+            94.62614848631175,
+            324.25513794237617,
+            75.37359334460953
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.871001981198788,
+            "500": 20.465939939022064,
+            "650": 20.099784776568413
           },
           "nativeIntensity": [
             1328.86,
@@ -1526,13 +1572,17 @@
             318.44696621848175,
             94.26327641243293
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.2420834004879,
+          "skinPointLpsMm": [
+            93.74293414229753,
+            325.1659181430318,
+            75.49935414692422
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.577767848968506,
+            "500": 20.2420834004879,
+            "650": 19.907902359962463
           },
           "nativeIntensity": [
             1344.55,
@@ -1696,13 +1746,17 @@
             319.69788109175187,
             94.43273623958727
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.689640387892723,
+          "skinPointLpsMm": [
+            94.23194028312096,
+            326.23346068405516,
+            76.18091529978545
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.026953265070915,
+            "500": 19.689640387892723,
+            "650": 19.399478554725647
           },
           "nativeIntensity": [
             1327.59,
@@ -1866,13 +1920,17 @@
             320.238768875505,
             94.37592281288357
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.446511045098305,
+          "skinPointLpsMm": [
+            93.2428878914893,
+            326.69364657890867,
+            76.34947689987118
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.767377274110913,
+            "500": 19.446511045098305,
+            "650": 19.14359402656555
           },
           "nativeIntensity": [
             1357.06,
@@ -2036,13 +2094,17 @@
             321.34236939877076,
             94.91625258812863
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.191183626651764,
+          "skinPointLpsMm": [
+            94.17413648901993,
+            327.71249630772206,
+            77.12648902333086
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.54343941807747,
+            "500": 19.191183626651764,
+            "650": 18.908381804823875
           },
           "nativeIntensity": [
             1324.61,
@@ -2206,13 +2268,17 @@
             322.488711957742,
             94.88934786865087
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.846536181867123,
+          "skinPointLpsMm": [
+            90.44712764696752,
+            328.7444400883358,
+            77.41906415852011
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.12003407627344,
+            "500": 18.846536181867123,
+            "650": 18.577643878757954
           },
           "nativeIntensity": [
             1363.89,
@@ -2376,13 +2442,17 @@
             312.30949695703947,
             95.18263951852764
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.767764423042536,
+          "skinPointLpsMm": [
+            102.6762556540713,
+            319.2029381102085,
+            75.93142364551257
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.32808330655098,
+            "500": 20.767764423042536,
+            "650": 20.449343964457512
           },
           "nativeIntensity": [
             1549.69,
@@ -2546,13 +2616,17 @@
             314.7408349555464,
             95.93553367847338
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.250869231647812,
+          "skinPointLpsMm": [
+            104.54800071021076,
+            321.46270315980996,
+            77.16346715974424
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.63074593245983,
+            "500": 20.250869231647812,
+            "650": 19.947919458150864
           },
           "nativeIntensity": [
             1640.45,
@@ -2716,13 +2790,17 @@
             317.2063414287336,
             95.37444136838859
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.519188387319446,
+          "skinPointLpsMm": [
+            102.02567063864925,
+            323.6853429122209,
+            77.28062531501463
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.90439823269844,
+            "500": 19.519188387319446,
+            "650": 19.204917520284653
           },
           "nativeIntensity": [
             1639.47,
@@ -2886,13 +2964,17 @@
             319.83280440627016,
             95.51464164808361
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.859211184084415,
+          "skinPointLpsMm": [
+            100.34767464430539,
+            326.092739748585,
+            78.03260851712423
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.30499980971217,
+            "500": 18.859211184084415,
+            "650": 18.53844364359975
           },
           "nativeIntensity": [
             1488.03,
@@ -3056,13 +3138,17 @@
             321.6970454912715,
             95.05729911187468
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.136093363165855,
+          "skinPointLpsMm": [
+            93.9893782129708,
+            328.0488862967349,
+            77.318602890353
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.40689353644848,
+            "500": 19.136093363165855,
+            "650": 18.871498338878155
           },
           "nativeIntensity": [
             1325.93,
@@ -3226,13 +3312,17 @@
             323.36338574857655,
             96.05318112436942
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.129603639245033,
+          "skinPointLpsMm": [
+            93.6552735840471,
+            329.71307242088255,
+            78.32050072013125
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.416974872350693,
+            "500": 19.129603639245033,
+            "650": 18.84865114092827
           },
           "nativeIntensity": [
             1287.99,
@@ -3396,13 +3486,17 @@
             324.4927701081632,
             96.25184539812403
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.04257419332862,
+          "skinPointLpsMm": [
+            90.64129425147131,
+            330.81356910860444,
+            78.59983918762754
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.34098842740059,
+            "500": 19.04257419332862,
+            "650": 18.759409362450242
           },
           "nativeIntensity": [
             1359.89,
@@ -3566,13 +3660,17 @@
             316.0791482427278,
             96.70341421073998
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.946195617318153,
+          "skinPointLpsMm": [
+            105.60259449992589,
+            322.6998861766107,
+            78.21377277160988
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.36715468019247,
+            "500": 19.946195617318153,
+            "650": 19.59202054142952
           },
           "nativeIntensity": [
             1913.09,
@@ -3736,13 +3834,17 @@
             320.0389691204146,
             96.57940400902883
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.59482654929161,
+          "skinPointLpsMm": [
+            102.92539961770798,
+            326.2111473077165,
+            79.3424490470156
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.957029223442078,
+            "500": 18.59482654929161,
+            "650": 18.26272114366293
           },
           "nativeIntensity": [
             1853.9,
@@ -3906,13 +4008,17 @@
             321.69657369437823,
             96.81721480674301
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.18707813322544,
+          "skinPointLpsMm": [
+            102.39640604251558,
+            327.7334080067115,
+            79.95823277526151
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.612532012164593,
+            "500": 18.18707813322544,
+            "650": 17.866349421441555
           },
           "nativeIntensity": [
             1796.07,
@@ -4076,13 +4182,17 @@
             324.1098686808577,
             96.48831790219154
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.210116028785706,
+          "skinPointLpsMm": [
+            92.86893057902316,
+            330.4862798194131,
+            78.68100445802058
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.513988439925015,
+            "500": 19.210116028785706,
+            "650": 18.921401247382164
           },
           "nativeIntensity": [
             1353.05,
@@ -4246,13 +4356,17 @@
             324.4519410984615,
             96.51104386622939
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.167377933859825,
+          "skinPointLpsMm": [
+            91.8073574882607,
+            330.81416618711916,
+            78.74334760350655
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.493590712547302,
+            "500": 19.167377933859825,
+            "650": 18.85646779835224
           },
           "nativeIntensity": [
             1327.11,
@@ -4416,13 +4530,17 @@
             318.84275030644426,
             97.20391430095808
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.900843292474747,
+          "skinPointLpsMm": [
+            105.01908840468667,
+            325.11650458870014,
+            79.6832892113485
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.32167738676071,
+            "500": 18.900843292474747,
+            "650": 18.536650963127613
           },
           "nativeIntensity": [
             1908.41,
@@ -4586,13 +4704,17 @@
             320.6373431700872,
             97.8997944838948
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.549755610525608,
+          "skinPointLpsMm": [
+            105.68311440048251,
+            326.7945609669603,
+            80.7046191932082
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.965698152780533,
+            "500": 18.549755610525608,
+            "650": 18.183583423495293
           },
           "nativeIntensity": [
             1836.53,
@@ -4756,13 +4878,17 @@
             324.13904392070793,
             97.81461573603065
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 17.954222485423088,
+          "skinPointLpsMm": [
+            102.87971583497072,
+            330.09858649028973,
+            81.17148526429239
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.30854518711567,
+            "500": 17.954222485423088,
+            "650": 17.665781438350677
           },
           "nativeIntensity": [
             1740.45,
@@ -4926,13 +5052,17 @@
             325.3095132448188,
             97.59796353780644
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.078809812664986,
+          "skinPointLpsMm": [
+            100.40901205438956,
+            331.310410068584,
+            80.8393436237325
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.43828585743904,
+            "500": 18.078809812664986,
+            "650": 17.761835765093565
           },
           "nativeIntensity": [
             1601.14,
@@ -5096,13 +5226,17 @@
             325.9285534901625,
             97.63732522072482
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.56493339687586,
+          "skinPointLpsMm": [
+            97.15603486444512,
+            332.09080924754545,
+            80.42808048878538
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.872902929782867,
+            "500": 18.56493339687586,
+            "650": 18.27933363802731
           },
           "nativeIntensity": [
             1585.95,
@@ -5266,13 +5400,17 @@
             320.89415325564534,
             98.29491186590906
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.47599346935749,
+          "skinPointLpsMm": [
+            106.41289383029448,
+            327.0268871952714,
+            81.16811229799924
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.836730979382992,
+            "500": 18.47599346935749,
+            "650": 18.205273404717445
           },
           "nativeIntensity": [
             1774.61,
@@ -5436,13 +5574,17 @@
             325.07726964914906,
             98.94212891402799
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.08224169909954,
+          "skinPointLpsMm": [
+            104.02507576986727,
+            331.07930561850065,
+            82.18032772414327
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.409499272704124,
+            "500": 18.08224169909954,
+            "650": 17.808334842324257
           },
           "nativeIntensity": [
             1763.68,
@@ -5606,13 +5748,17 @@
             326.34203237623535,
             98.05343185174044
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.494875833392143,
+          "skinPointLpsMm": [
+            90.4958707329152,
+            332.8129637970829,
+            79.98215294846818
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.859689198434353,
+            "500": 19.494875833392143,
+            "650": 19.234920486807823
           },
           "nativeIntensity": [
             1418.76,
@@ -5776,13 +5922,17 @@
             326.32638615373224,
             98.96612712901909
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.099305659532547,
+          "skinPointLpsMm": [
+            102.35260041378267,
+            332.3340861610943,
+            82.18850806007657
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.421891063451767,
+            "500": 18.099305659532547,
+            "650": 17.821505814790726
           },
           "nativeIntensity": [
             1608.19,
@@ -5946,13 +6096,17 @@
             327.17222169632976,
             99.0092371105954
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.700037330389023,
+          "skinPointLpsMm": [
+            91.88260433901628,
+            333.71125234430815,
+            80.74777845628861
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.012916015461087,
+            "500": 19.700037330389023,
+            "650": 19.405518412590027
           },
           "nativeIntensity": [
             1403.72,
@@ -6116,13 +6270,17 @@
             327.64744832119214,
             99.21043365335711
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.31399791687727,
+          "skinPointLpsMm": [
+            99.61482102843759,
+            333.72641109964025,
+            82.23380004879985
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.633491218090057,
+            "500": 18.31399791687727,
+            "650": 18.032305270433426
           },
           "nativeIntensity": [
             1632.11,
@@ -6286,13 +6444,17 @@
             328.25818721793024,
             99.97751343060014
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.625271663069725,
+          "skinPointLpsMm": [
+            99.51068311858646,
+            334.4404710476092,
+            82.71233658366556
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.944600254297256,
+            "500": 18.625271663069725,
+            "650": 18.318758480250835
           },
           "nativeIntensity": [
             1582.18,
@@ -6456,13 +6618,17 @@
             328.3850581187444,
             100.60732515880228
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.695354014635086,
+          "skinPointLpsMm": [
+            100.82696823799272,
+            334.59060437361995,
+            83.27718366514932
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.977329030632973,
+            "500": 18.695354014635086,
+            "650": 18.40783229470253
           },
           "nativeIntensity": [
             1619.39,
@@ -6650,7 +6816,7 @@
       "summary": {
         "areaSampledMm2": 135.84367009029214,
         "rays": 36,
-        "usableRays": 0,
+        "usableRays": 36,
         "nativeIntensityAtOffsetsMm": {
           "-2.0": {
             "0": 1437.302978515625,
@@ -6900,14 +7066,30 @@
             "100": 40.260250091552734
           }
         },
-        "thickness": null,
+        "thickness": {
+          "p10Mm": 19.144782043993473,
+          "medianMm": 20.457657728344202,
+          "p90Mm": 22.10133171454072
+        },
         "thresholdSensitivity": {
-          "-650": null,
-          "-500": null,
-          "-350": null
+          "350": {
+            "p10Mm": 19.409095250070095,
+            "medianMm": 20.74959927238524,
+            "p90Mm": 22.444086089730263
+          },
+          "500": {
+            "p10Mm": 19.144782043993473,
+            "medianMm": 20.457657728344202,
+            "p90Mm": 22.10133171454072
+          },
+          "650": {
+            "p10Mm": 18.88626542687416,
+            "medianMm": 20.183538930490613,
+            "p90Mm": 21.790653962641954
+          }
         },
         "rayValidityCounts": {
-          "no-sustained-air-within-ray": 36
+          "sampled": 36
         }
       },
       "rays": [
@@ -6917,13 +7099,17 @@
             184.6203578384362,
             37.690202930990786
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.452258437871933,
+          "skinPointLpsMm": [
+            112.28553179716957,
+            184.19130837655524,
+            15.58881820536239
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 22.725883945822716,
+            "500": 22.452258437871933,
+            "650": 22.179491624236107
           },
           "nativeIntensity": [
             1602.88,
@@ -7087,13 +7273,17 @@
             184.7629653666463,
             37.81741307069356
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.372134499251842,
+          "skinPointLpsMm": [
+            117.47487842626741,
+            184.37366585058842,
+            17.763645050157283
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.67861595749855,
+            "500": 20.372134499251842,
+            "650": 20.05921360477805
           },
           "nativeIntensity": [
             1554.64,
@@ -7257,13 +7447,17 @@
             184.89381432815992,
             37.61824619222654
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.39756666123867,
+          "skinPointLpsMm": [
+            114.80184320876292,
+            184.4849194062094,
+            16.555070998473536
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.646155953407288,
+            "500": 21.39756666123867,
+            "650": 21.156333684921265
           },
           "nativeIntensity": [
             1486.06,
@@ -7427,13 +7621,17 @@
             186.1601289794704,
             37.90949724073001
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.987844228744507,
+          "skinPointLpsMm": [
+            110.81284776365821,
+            185.72084478792956,
+            15.280896616068134
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 23.23278571665287,
+            "500": 22.987844228744507,
+            "650": 22.743378162384033
           },
           "nativeIntensity": [
             1462.05,
@@ -7597,13 +7795,17 @@
             186.2670374918803,
             37.4343959465051
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.270299119874835,
+          "skinPointLpsMm": [
+            114.05721923110148,
+            185.86057457784062,
+            16.496499414698295
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.4931208640337,
+            "500": 21.270299119874835,
+            "650": 21.048745684325695
           },
           "nativeIntensity": [
             1486.94,
@@ -7767,13 +7969,17 @@
             185.69334301566016,
             37.88739126729864
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.60801761597395,
+          "skinPointLpsMm": [
+            118.82693410592603,
+            185.31864532411322,
+            18.585798857933238
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.872950978577137,
+            "500": 19.60801761597395,
+            "650": 19.346299536526203
           },
           "nativeIntensity": [
             1682.61,
@@ -7937,13 +8143,17 @@
             187.40411415969413,
             37.39169583114237
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.421744793653488,
+          "skinPointLpsMm": [
+            112.8330356111497,
+            186.99475720784446,
+            16.304720349862578
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.653137922286987,
+            "500": 21.421744793653488,
+            "650": 21.196302756667137
           },
           "nativeIntensity": [
             1576.51,
@@ -8107,13 +8317,17 @@
             186.77688248222034,
             37.591697648116345
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.997480019927025,
+          "skinPointLpsMm": [
+            117.21853726089823,
+            186.39474239304997,
+            17.90672917661655
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.322066135704517,
+            "500": 19.997480019927025,
+            "650": 19.68403860926628
           },
           "nativeIntensity": [
             1326.07,
@@ -8277,13 +8491,17 @@
             188.44089932514322,
             37.45297462752788
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.012360450811684,
+          "skinPointLpsMm": [
+            111.12182445779364,
+            188.02025605523414,
+            15.784613362721963
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 22.352109163999557,
+            "500": 22.012360450811684,
+            "650": 21.68108956515789
           },
           "nativeIntensity": [
             1533.13,
@@ -8447,13 +8665,17 @@
             187.82614129329204,
             37.51672479105047
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.54318095743656,
+          "skinPointLpsMm": [
+            115.39326988547556,
+            187.433573179955,
+            17.294583348804423
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.81069852784276,
+            "500": 20.54318095743656,
+            "650": 20.30273127183318
           },
           "nativeIntensity": [
             1378.9,
@@ -8617,13 +8839,17 @@
             189.13683921756098,
             37.5205786749579
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.154001459479332,
+          "skinPointLpsMm": [
+            110.50616854511641,
+            188.71348927122924,
+            15.712789902930293
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 22.46549591422081,
+            "500": 22.154001459479332,
+            "650": 21.835534743964672
           },
           "nativeIntensity": [
             1449.42,
@@ -8787,13 +9013,17 @@
             188.88405563086462,
             37.59766199164701
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.658654913306236,
+          "skinPointLpsMm": [
+            114.77352514986204,
+            188.48928087810356,
+            17.26185116814348
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.940608739852905,
+            "500": 20.658654913306236,
+            "650": 20.40622092783451
           },
           "nativeIntensity": [
             1472.74,
@@ -8957,13 +9187,17 @@
             188.1223980183535,
             37.78317613618553
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.509293152950704,
+          "skinPointLpsMm": [
+            118.2311274455145,
+            187.7495868932672,
+            18.578765368709096
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.761627480387688,
+            "500": 19.509293152950704,
+            "650": 19.26518828049302
           },
           "nativeIntensity": [
             1433.89,
@@ -9127,13 +9361,17 @@
             189.79077237395472,
             37.56337937059039
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.147862195968628,
+          "skinPointLpsMm": [
+            113.12701619591476,
+            189.38664915756559,
+            16.74600637397099
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.417531073093414,
+            "500": 21.147862195968628,
+            "650": 20.858502089977264
           },
           "nativeIntensity": [
             1609.84,
@@ -9297,13 +9535,17 @@
             190.7063176919268,
             37.578715628491466
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.413683965802193,
+          "skinPointLpsMm": [
+            111.5898537098236,
+            190.29711477775945,
+            16.49967500410108
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.631362602114677,
+            "500": 21.413683965802193,
+            "650": 21.19777964055538
           },
           "nativeIntensity": [
             1498.47,
@@ -9467,13 +9709,17 @@
             191.42311472959705,
             37.85474341486257
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.18357363343239,
+          "skinPointLpsMm": [
+            112.49038037730101,
+            191.01830908862826,
+            17.00221706292812
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.523079574108124,
+            "500": 21.18357363343239,
+            "650": 20.88605871796608
           },
           "nativeIntensity": [
             1657.08,
@@ -9637,13 +9883,17 @@
             182.10872925598585,
             38.66102856214979
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.083667524158955,
+          "skinPointLpsMm": [
+            116.12497915954778,
+            181.68672334981758,
+            16.92247457859945
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 22.528396252542734,
+            "500": 22.083667524158955,
+            "650": 21.745773181319237
           },
           "nativeIntensity": [
             1743.48,
@@ -9807,13 +10057,17 @@
             183.32709672570687,
             37.98602912282468
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.118995904922485,
+          "skinPointLpsMm": [
+            113.86267808268683,
+            182.90441571494733,
+            16.21269885442314
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 22.422676265239716,
+            "500": 22.118995904922485,
+            "650": 21.873558923602104
           },
           "nativeIntensity": [
             1617.37,
@@ -9977,13 +10231,17 @@
             183.5875949275637,
             38.482001091854514
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.324185729026794,
+          "skinPointLpsMm": [
+            118.93419588790407,
+            183.19921168432174,
+            18.475432519908093
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.582378804683685,
+            "500": 20.324185729026794,
+            "650": 20.064346589148045
           },
           "nativeIntensity": [
             1757.85,
@@ -10147,13 +10405,17 @@
             183.521188294987,
             38.022684645559295
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.610089726746082,
+          "skinPointLpsMm": [
+            115.6944991872861,
+            183.10823218217033,
+            16.750307600382452
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.96538320183754,
+            "500": 21.610089726746082,
+            "650": 21.26674876920879
           },
           "nativeIntensity": [
             1603.57,
@@ -10317,13 +10579,17 @@
             184.3129947095535,
             38.748200672124305
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.719838827848434,
+          "skinPointLpsMm": [
+            120.32546125821308,
+            183.9361601803733,
+            19.336534542070062
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.988098427653313,
+            "500": 19.719838827848434,
+            "650": 19.454075545072556
           },
           "nativeIntensity": [
             1774.65,
@@ -10487,13 +10753,17 @@
             186.179468653755,
             38.010242648854934
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.395121097564697,
+          "skinPointLpsMm": [
+            119.32996046680725,
+            185.80883928953972,
+            18.91821970766263
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.721139401197433,
+            "500": 19.395121097564697,
+            "650": 19.07744710892439
           },
           "nativeIntensity": [
             1765.72,
@@ -10657,13 +10927,17 @@
             186.9711945040563,
             38.407424664698084
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.130377858877182,
+          "skinPointLpsMm": [
+            120.36205159409595,
+            186.60562422752298,
+            19.576007674926327
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.40495164692402,
+            "500": 19.130377858877182,
+            "650": 18.86438997089863
           },
           "nativeIntensity": [
             1910.9,
@@ -10827,13 +11101,17 @@
             188.42438621953542,
             38.797181281528054
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.88882713019848,
+          "skinPointLpsMm": [
+            120.92320989058764,
+            188.06343183544976,
+            20.203540175196107
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.19387313723564,
+            "500": 18.88882713019848,
+            "650": 18.630057647824287
           },
           "nativeIntensity": [
             1961.89,
@@ -10997,13 +11275,17 @@
             189.39449593390657,
             38.32255339082569
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.159186229109764,
+          "skinPointLpsMm": [
+            119.44276278364303,
+            189.02837514635092,
+            19.462778234966073
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.41323885321617,
+            "500": 19.159186229109764,
+            "650": 18.908140882849693
           },
           "nativeIntensity": [
             1674.86,
@@ -11167,13 +11449,17 @@
             189.8648792558004,
             37.93331533850746
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.06541233509779,
+          "skinPointLpsMm": [
+            116.5308693473999,
+            189.48144102001598,
+            18.181476167249503
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.38151854276657,
+            "500": 20.06541233509779,
+            "650": 19.802088152617216
           },
           "nativeIntensity": [
             1371.42,
@@ -11337,13 +11623,17 @@
             190.13433405600586,
             39.15205942895142
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.085570588707924,
+          "skinPointLpsMm": [
+            120.72116878562129,
+            189.76962002006888,
+            20.364749481651856
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.343968987464905,
+            "500": 19.085570588707924,
+            "650": 18.8321925252676
           },
           "nativeIntensity": [
             1833.3,
@@ -11507,13 +11797,17 @@
             190.71277141040298,
             38.46179512376875
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.53229247778654,
+          "skinPointLpsMm": [
+            118.38550794675625,
+            190.3395207817375,
+            19.234744454474285
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.809106897562742,
+            "500": 19.53229247778654,
+            "650": 19.2800569254905
           },
           "nativeIntensity": [
             1530.8,
@@ -11677,13 +11971,17 @@
             191.59866817539168,
             38.1916151944217
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.903080374002457,
+          "skinPointLpsMm": [
+            114.43988238615962,
+            191.19922259574378,
+            17.615198680469057
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.16175091266632,
+            "500": 20.903080374002457,
+            "650": 20.649269357323647
           },
           "nativeIntensity": [
             1566.33,
@@ -11847,13 +12145,17 @@
             191.35947955210403,
             38.60491119619978
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.748207554221153,
+          "skinPointLpsMm": [
+            117.90067938300635,
+            190.98210291323727,
+            19.165319673362692
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.054996695369482,
+            "500": 19.748207554221153,
+            "650": 19.49040001630783
           },
           "nativeIntensity": [
             1542.9,
@@ -12017,13 +12319,17 @@
             192.51457264084178,
             38.97781179353425
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.359290055930614,
+          "skinPointLpsMm": [
+            116.91927173926561,
+            192.1255185745461,
+            18.93668748918423
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.68850001692772,
+            "500": 20.359290055930614,
+            "650": 20.056821778416634
           },
           "nativeIntensity": [
             1498.51,
@@ -12187,13 +12493,17 @@
             181.13995511171973,
             39.38298710955826
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.04963168874383,
+          "skinPointLpsMm": [
+            117.73893625453022,
+            180.71859961036085,
+            17.677937064823222
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 22.382395699620247,
+            "500": 22.04963168874383,
+            "650": 21.728840589523315
           },
           "nativeIntensity": [
             1755.94,
@@ -12357,13 +12667,17 @@
             184.42304701925326,
             39.303492321971234
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.57785753160715,
+          "skinPointLpsMm": [
+            121.44615509539607,
+            184.04892566919125,
+            20.03158866885245
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.936982542276382,
+            "500": 19.57785753160715,
+            "650": 19.26632284373045
           },
           "nativeIntensity": [
             1831.62,
@@ -12527,13 +12841,17 @@
             189.09616032361933,
             39.2459700271039
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.979986146092415,
+          "skinPointLpsMm": [
+            121.42152404187412,
+            188.7334639443209,
+            20.562594496635665
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.255821879487485,
+            "500": 18.979986146092415,
+            "650": 18.70764198899269
           },
           "nativeIntensity": [
             1927.63,
@@ -12697,13 +13015,17 @@
             191.8581901245705,
             39.650775355325585
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.627946481108665,
+          "skinPointLpsMm": [
+            119.9842999215289,
+            191.48311160412453,
+            20.329565520091588
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.879255533218384,
+            "500": 19.627946481108665,
+            "650": 19.386257365345955
           },
           "nativeIntensity": [
             1657.29,
@@ -12867,13 +13189,17 @@
             181.9422725125001,
             39.86832028658753
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.870778255164623,
+          "skinPointLpsMm": [
+            120.55028870273651,
+            181.54344420735683,
+            19.32370108860929
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.152015641331673,
+            "500": 20.870778255164623,
+            "650": 20.603776641190052
           },
           "nativeIntensity": [
             1767.2,
@@ -13061,7 +13387,7 @@
       "summary": {
         "areaSampledMm2": 139.49423437642898,
         "rays": 36,
-        "usableRays": 0,
+        "usableRays": 36,
         "nativeIntensityAtOffsetsMm": {
           "-2.0": {
             "0": 1204.194091796875,
@@ -13251,14 +13577,30 @@
           "32.0": null,
           "34.0": null
         },
-        "thickness": null,
+        "thickness": {
+          "p10Mm": 11.337701849639416,
+          "medianMm": 12.164677381515503,
+          "p90Mm": 13.374800738005433
+        },
         "thresholdSensitivity": {
-          "-650": null,
-          "-500": null,
-          "-350": null
+          "350": {
+            "p10Mm": 11.730704382061958,
+            "medianMm": 12.607627134770155,
+            "p90Mm": 13.851477703079581
+          },
+          "500": {
+            "p10Mm": 11.337701849639416,
+            "medianMm": 12.164677381515503,
+            "p90Mm": 13.374800738005433
+          },
+          "650": {
+            "p10Mm": 11.053478442132473,
+            "medianMm": 11.86550585925579,
+            "p90Mm": 13.090676680207253
+          }
         },
         "rayValidityCounts": {
-          "no-sustained-air-before-crop-boundary": 36
+          "sampled": 36
         }
       },
       "rays": [
@@ -13268,13 +13610,17 @@
             214.13387846713692,
             18.876950951869436
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.72020335495472,
+          "skinPointLpsMm": [
+            57.79147199757603,
+            217.0671210722369,
+            7.5982673625392145
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.143400892615318,
+            "500": 11.72020335495472,
+            "650": 11.317642986774445
           },
           "nativeIntensity": [
             1429.23,
@@ -13438,13 +13784,17 @@
             212.01518801387402,
             19.919996111359133
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 13.211747169494629,
+          "skinPointLpsMm": [
+            58.45802086524354,
+            215.32172276516633,
+            7.2059576707236666
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.55453235283494,
+            "500": 13.211747169494629,
+            "650": 12.917571187019348
           },
           "nativeIntensity": [
             1491.59,
@@ -13608,13 +13958,17 @@
             212.3739185442302,
             19.58105540391956
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.823604047298431,
+          "skinPointLpsMm": [
+            58.07299321544851,
+            215.583311811845,
+            7.240538081479961
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.173401534557343,
+            "500": 12.823604047298431,
+            "650": 12.515531527809799
           },
           "nativeIntensity": [
             1573.99,
@@ -13778,13 +14132,17 @@
             213.26490194865704,
             19.098479069313164
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.095361612737179,
+          "skinPointLpsMm": [
+            56.13570215241674,
+            216.2920362851592,
+            7.458770064526824
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.571046389639378,
+            "500": 12.095361612737179,
+            "650": 11.660050451755524
           },
           "nativeIntensity": [
             1508.09,
@@ -13948,13 +14306,17 @@
             213.32498669367465,
             20.27469736268803
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 13.222830176353455,
+          "skinPointLpsMm": [
+            60.4406137918308,
+            216.63429521492012,
+            7.549993430696032
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.547633361071348,
+            "500": 13.222830176353455,
+            "650": 12.90531711280346
           },
           "nativeIntensity": [
             1186.85,
@@ -14118,13 +14480,17 @@
             214.1460935793262,
             19.59584617709839
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.385931193828583,
+          "skinPointLpsMm": [
+            59.78111498362008,
+            217.24594944199904,
+            7.676513835876619
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.788421165198088,
+            "500": 12.385931193828583,
+            "650": 12.002990670735016
           },
           "nativeIntensity": [
             1278.66,
@@ -14288,13 +14654,17 @@
             215.48648720604558,
             19.25009825514622
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.482148379087448,
+          "skinPointLpsMm": [
+            55.111372800418266,
+            218.36015123759847,
+            8.200501710499191
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.739482954144478,
+            "500": 11.482148379087448,
+            "650": 11.271100338548422
           },
           "nativeIntensity": [
             1415.07,
@@ -14458,13 +14828,17 @@
             215.94742174804878,
             19.701337584255846
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.793152518570423,
+          "skinPointLpsMm": [
+            53.72403950461834,
+            218.89892151031944,
+            8.352452948953163
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.018025781959295,
+            "500": 11.793152518570423,
+            "650": 11.57731968909502
           },
           "nativeIntensity": [
             1343.05,
@@ -14628,13 +15002,17 @@
             215.97108005929965,
             19.04246327965098
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.345322281122208,
+          "skinPointLpsMm": [
+            57.28074457439822,
+            218.81050030447048,
+            8.12453836381236
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.744451314210892,
+            "500": 11.345322281122208,
+            "650": 11.107791677117348
           },
           "nativeIntensity": [
             1346.3,
@@ -14798,13 +15176,17 @@
             216.795114791819,
             19.536899764865556
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.601414799690247,
+          "skinPointLpsMm": [
+            54.451746191368876,
+            219.69862790838133,
+            8.372529766203135
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.838955953717232,
+            "500": 11.601414799690247,
+            "650": 11.374423794448376
           },
           "nativeIntensity": [
             1300.94,
@@ -14968,13 +15350,17 @@
             217.22960559252044,
             19.28133595629471
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.41740369796753,
+          "skinPointLpsMm": [
+            57.64598928863786,
+            220.08706582185565,
+            8.29404505177422
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.667267918586731,
+            "500": 11.41740369796753,
+            "650": 11.183248460292816
           },
           "nativeIntensity": [
             1250.94,
@@ -15138,13 +15524,17 @@
             218.44828628711173,
             19.508985373761863
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.330081418156624,
+          "skinPointLpsMm": [
+            55.880195419480856,
+            221.28389216599254,
+            8.605727171956364
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.681650042533875,
+            "500": 11.330081418156624,
+            "650": 10.999165207147598
           },
           "nativeIntensity": [
             1195.51,
@@ -15308,13 +15698,17 @@
             218.57541941333818,
             19.715123293550104
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.311212159693241,
+          "skinPointLpsMm": [
+            54.86501650670137,
+            221.40630283893256,
+            8.83002351351668
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.789402157068253,
+            "500": 11.311212159693241,
+            "650": 10.955669596791267
           },
           "nativeIntensity": [
             1250.01,
@@ -15478,13 +15872,17 @@
             219.78182081060547,
             19.908282539631088
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.226717919111252,
+          "skinPointLpsMm": [
+            55.59774308541953,
+            222.59155766571342,
+            9.104493960076292
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.721925809979439,
+            "500": 11.226717919111252,
+            "650": 10.988299995660782
           },
           "nativeIntensity": [
             1234.25,
@@ -15648,13 +16046,17 @@
             220.20308087279378,
             19.912196622040735
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.236286208033562,
+          "skinPointLpsMm": [
+            58.131928714100816,
+            223.0152124058672,
+            9.099200207094551
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.703822895884514,
+            "500": 11.236286208033562,
+            "650": 10.995230868458748
           },
           "nativeIntensity": [
             1172.98,
@@ -15818,13 +16220,17 @@
             215.52813429420578,
             20.458533220481797
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.815721772611141,
+          "skinPointLpsMm": [
+            61.44570630383002,
+            218.73555484656663,
+            8.125601234189507
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.151957094669342,
+            "500": 12.815721772611141,
+            "650": 12.556496404111385
           },
           "nativeIntensity": [
             1188.58,
@@ -15988,13 +16394,17 @@
             217.68303120348386,
             20.9667866337572
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.160367041826248,
+          "skinPointLpsMm": [
+            52.310109921763534,
+            220.72643460020555,
+            9.264521063689566
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.403696194291115,
+            "500": 12.160367041826248,
+            "650": 11.94926056265831
           },
           "nativeIntensity": [
             1386.31,
@@ -16158,13 +16568,17 @@
             218.11989555619604,
             20.735028209501046
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.933442324399948,
+          "skinPointLpsMm": [
+            52.79953767076363,
+            221.10650597508737,
+            9.25113872122447
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.17206634581089,
+            "500": 11.933442324399948,
+            "650": 11.723401010036469
           },
           "nativeIntensity": [
             1336.46,
@@ -16328,13 +16742,17 @@
             217.76971387769163,
             20.652531365386125
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.588562682271004,
+          "skinPointLpsMm": [
+            61.375930429538094,
+            220.92028279516683,
+            8.538201004577012
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.91603048145771,
+            "500": 12.588562682271004,
+            "650": 12.276458881795406
           },
           "nativeIntensity": [
             1174.96,
@@ -16498,13 +16916,17 @@
             219.34932839221753,
             20.442502496967343
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.976430863142014,
+          "skinPointLpsMm": [
+            60.40141214731975,
+            222.34669765287555,
+            8.917243920479985
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.469288617372513,
+            "500": 11.976430863142014,
+            "650": 11.654463946819305
           },
           "nativeIntensity": [
             1186.85,
@@ -16668,13 +17090,17 @@
             220.21022370100616,
             20.424908791327425
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.72253593802452,
+          "skinPointLpsMm": [
+            59.884520590930606,
+            223.1440500871066,
+            9.143980491253428
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.153244227170944,
+            "500": 11.72253593802452,
+            "650": 11.472230583429337
           },
           "nativeIntensity": [
             1200.18,
@@ -16838,13 +17264,17 @@
             220.72595731761598,
             20.716498499654463
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.929609894752502,
+          "skinPointLpsMm": [
+            55.31694079967447,
+            223.71160858540878,
+            9.236297066957027
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.247472330927849,
+            "500": 11.929609894752502,
+            "650": 11.673326522111893
           },
           "nativeIntensity": [
             1374.11,
@@ -17008,13 +17438,17 @@
             221.15154200290522,
             20.80230427827211
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.968296155333519,
+          "skinPointLpsMm": [
+            55.86228380858658,
+            224.14687537128378,
+            9.28487396147317
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.26124227233231,
+            "500": 11.968296155333519,
+            "650": 11.695339798927307
           },
           "nativeIntensity": [
             1343.64,
@@ -17178,13 +17612,17 @@
             222.24158128326863,
             21.150240473448775
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.980856642127037,
+          "skinPointLpsMm": [
+            57.63415804307337,
+            225.24005819394657,
+            9.620722844511846
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.373820133507252,
+            "500": 11.980856642127037,
+            "650": 11.612021423876286
           },
           "nativeIntensity": [
             1331.86,
@@ -17348,13 +17786,17 @@
             217.82215377895312,
             21.180553587025436
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 13.047824416309595,
+          "skinPointLpsMm": [
+            62.0972102455123,
+            221.0876632008185,
+            8.624262653858283
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.415574967861176,
+            "500": 13.047824416309595,
+            "650": 12.697566017508507
           },
           "nativeIntensity": [
             1179.77,
@@ -17518,13 +17960,17 @@
             219.95017583522568,
             21.22692188821774
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.361815847456455,
+          "skinPointLpsMm": [
+            53.628014375757445,
+            223.04399629396627,
+            9.330796427724989
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.66491325199604,
+            "500": 12.361815847456455,
+            "650": 12.091338589787483
           },
           "nativeIntensity": [
             1408.42,
@@ -17688,13 +18134,17 @@
             220.4924361208876,
             21.643626324734345
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.729336813092232,
+          "skinPointLpsMm": [
+            61.725634509334846,
+            223.67823690812776,
+            9.393825031296371
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.076204016804695,
+            "500": 12.729336813092232,
+            "650": 12.416642427444458
           },
           "nativeIntensity": [
             1229.18,
@@ -17858,13 +18308,17 @@
             222.2537795744417,
             21.60473010378573
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.217299550771713,
+          "skinPointLpsMm": [
+            60.6353197332131,
+            225.31143160284634,
+            9.847676768105552
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.711188852787018,
+            "500": 12.217299550771713,
+            "650": 11.852882623672485
           },
           "nativeIntensity": [
             1286.39,
@@ -18028,13 +18482,17 @@
             222.90546060943672,
             21.72952849473212
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.168987721204758,
+          "skinPointLpsMm": [
+            58.84175896130415,
+            225.95102152367514,
+            10.018967000772161
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.644207879900932,
+            "500": 12.168987721204758,
+            "650": 11.878129094839096
           },
           "nativeIntensity": [
             1318.6,
@@ -18198,13 +18656,17 @@
             216.4380080225368,
             22.511372945589944
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 14.597411252558231,
+          "skinPointLpsMm": [
+            63.6329956358829,
+            220.09133615289454,
+            8.463870717624642
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 14.907365754246712,
+            "500": 14.597411252558231,
+            "650": 14.295539159327745
           },
           "nativeIntensity": [
             1179.43,
@@ -18368,13 +18830,17 @@
             218.3729168111925,
             22.455328524407445
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 13.948396697640419,
+          "skinPointLpsMm": [
+            63.26479969636919,
+            221.86381455649982,
+            9.032391381884407
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 14.45385554432869,
+            "500": 13.948396697640419,
+            "650": 13.661221668124199
           },
           "nativeIntensity": [
             1218.42,
@@ -18538,13 +19004,17 @@
             220.73185282454025,
             22.264514505647202
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 13.01513307634741,
+          "skinPointLpsMm": [
+            53.21260918736396,
+            223.98918050857304,
+            9.739683374701727
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.691987827420235,
+            "500": 13.01513307634741,
+            "650": 12.583081990480423
           },
           "nativeIntensity": [
             1436.86,
@@ -18708,13 +19178,17 @@
             221.91863130264932,
             22.80629542314695
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 13.251338802394457,
+          "skinPointLpsMm": [
+            62.454889195785405,
+            225.23507474416738,
+            10.054156832988625
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.801060315221548,
+            "500": 13.251338802394457,
+            "650": 12.979170590639114
           },
           "nativeIntensity": [
             1332.58,
@@ -18878,13 +19352,17 @@
             223.2137085588319,
             22.641922216320015
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.985805809497833,
+          "skinPointLpsMm": [
+            56.62240157004121,
+            226.46369643944925,
+            10.145313544773796
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.369233101606369,
+            "500": 12.985805809497833,
+            "650": 12.708944007754326
           },
           "nativeIntensity": [
             1414.24,
@@ -19048,13 +19526,17 @@
             219.8654581519441,
             23.05129313996467
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 14.109888508915901,
+          "skinPointLpsMm": [
+            63.34388282566907,
+            223.39677282918183,
+            9.472947854213981
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 14.435901761054993,
+            "500": 14.109888508915901,
+            "650": 13.798863887786865
           },
           "nativeIntensity": [
             1245.17,
@@ -19218,13 +19700,17 @@
             222.8219634834851,
             23.199268662494184
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 13.49826267361641,
+          "skinPointLpsMm": [
+            54.71900858355606,
+            226.20020513765775,
+            10.209508238497323
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.901895090937614,
+            "500": 13.49826267361641,
+            "650": 13.20218276977539
           },
           "nativeIntensity": [
             1498.11,
@@ -19412,7 +19898,7 @@
       "summary": {
         "areaSampledMm2": 301.6797117109491,
         "rays": 36,
-        "usableRays": 0,
+        "usableRays": 36,
         "nativeIntensityAtOffsetsMm": {
           "-2.0": {
             "0": 1337.2052001953125,
@@ -19662,14 +20148,30 @@
             "100": 33.27324676513672
           }
         },
-        "thickness": null,
+        "thickness": {
+          "p10Mm": 17.83781311288476,
+          "medianMm": 18.335792422294617,
+          "p90Mm": 19.98322176374495
+        },
         "thresholdSensitivity": {
-          "-650": null,
-          "-500": null,
-          "-350": null
+          "350": {
+            "p10Mm": 18.12220625579357,
+            "medianMm": 18.623729843646288,
+            "p90Mm": 20.20049995230511
+          },
+          "500": {
+            "p10Mm": 17.83781311288476,
+            "medianMm": 18.335792422294617,
+            "p90Mm": 19.98322176374495
+          },
+          "650": {
+            "p10Mm": 17.60752061754465,
+            "medianMm": 18.0975648984313,
+            "p90Mm": 19.757339887320995
+          }
         },
         "rayValidityCounts": {
-          "no-sustained-air-within-ray": 36
+          "sampled": 36
         }
       },
       "rays": [
@@ -19679,13 +20181,17 @@
             311.00960856632184,
             91.80573609494462
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.539936639368534,
+          "skinPointLpsMm": [
+            397.82768564629316,
+            316.84202113239974,
+            73.47957547103844
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.749588012695312,
+            "500": 19.539936639368534,
+            "650": 19.333727650344372
           },
           "nativeIntensity": [
             1293.66,
@@ -19849,13 +20355,17 @@
             312.26112401021106,
             91.43530180157168
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.04978020861745,
+          "skinPointLpsMm": [
+            400.3456465475576,
+            317.9472313666652,
+            73.56885021595824
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.41922390460968,
+            "500": 19.04978020861745,
+            "650": 18.717850267887115
           },
           "nativeIntensity": [
             1302.47,
@@ -20019,13 +20529,17 @@
             313.3043389466463,
             91.71127475303133
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.463344171643257,
+          "skinPointLpsMm": [
+            395.4432082967056,
+            318.8154029048349,
+            74.39483114377862
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.663704857230186,
+            "500": 18.463344171643257,
+            "650": 18.267438082024455
           },
           "nativeIntensity": [
             1352.27,
@@ -20189,13 +20703,17 @@
             314.41026037929385,
             91.54547055695487
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.3734368160367,
+          "skinPointLpsMm": [
+            399.51239364694953,
+            319.8944881813423,
+            74.31334946473615
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.621845103800297,
+            "500": 18.3734368160367,
+            "650": 18.149014994502068
           },
           "nativeIntensity": [
             1329.5,
@@ -20359,13 +20877,17 @@
             315.669967460402,
             91.74569674598153
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.22048555314541,
+          "skinPointLpsMm": [
+            399.3203431641479,
+            321.10854133408066,
+            74.65702593526105
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.621583253145218,
+            "500": 18.22048555314541,
+            "650": 17.886559307575226
           },
           "nativeIntensity": [
             1333.32,
@@ -20529,13 +21051,17 @@
             306.3892417141865,
             92.82595210342049
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.556563399732113,
+          "skinPointLpsMm": [
+            393.01797118440345,
+            312.8235906874959,
+            72.60843294488987
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.7924735955894,
+            "500": 21.556563399732113,
+            "650": 21.32683700323105
           },
           "nativeIntensity": [
             1266.43,
@@ -20699,13 +21225,17 @@
             308.32828437605167,
             92.46321315660528
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.048921681940556,
+          "skinPointLpsMm": [
+            390.5610256851494,
+            314.31262224327213,
+            73.65968447273583
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.297349262982607,
+            "500": 20.048921681940556,
+            "650": 19.812832325696945
           },
           "nativeIntensity": [
             1314.4,
@@ -20869,13 +21399,17 @@
             308.7220371677811,
             92.29901555756283
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.048608411103487,
+          "skinPointLpsMm": [
+            391.9335126199738,
+            314.70628152780137,
+            73.49578068486508
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.263468370772898,
+            "500": 20.048608411103487,
+            "650": 19.835201248526573
           },
           "nativeIntensity": [
             1325.19,
@@ -21039,13 +21573,17 @@
             309.55296015629733,
             92.15704351356854
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.917835116386414,
+          "skinPointLpsMm": [
+            393.34797468429144,
+            315.49817041802487,
+            73.47645859867433
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.13753153383732,
+            "500": 19.917835116386414,
+            "650": 19.701847448945045
           },
           "nativeIntensity": [
             1329.46,
@@ -21209,13 +21747,17 @@
             310.8363652336075,
             91.95988558858002
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.60807516425848,
+          "skinPointLpsMm": [
+            395.39539526465154,
+            316.68911624786654,
+            73.56981904855674
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.825126707553864,
+            "500": 19.60807516425848,
+            "650": 19.39596013724804
           },
           "nativeIntensity": [
             1248.98,
@@ -21379,13 +21921,17 @@
             312.7233767562689,
             92.57801844765031
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.669490665197372,
+          "skinPointLpsMm": [
+            390.6292275993811,
+            318.2959727153871,
+            75.06823369187022
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.964942261576653,
+            "500": 18.669490665197372,
+            "650": 18.41928455233574
           },
           "nativeIntensity": [
             1410.0,
@@ -21549,13 +22095,17 @@
             314.8604253130566,
             92.56145945498682
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.21722473204136,
+          "skinPointLpsMm": [
+            392.60108144927125,
+            320.2980258747776,
+            75.47584691064773
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.46072955429554,
+            "500": 18.21722473204136,
+            "650": 17.982731372117996
           },
           "nativeIntensity": [
             1365.88,
@@ -21719,13 +22269,17 @@
             316.4614258442392,
             92.96977445142642
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 17.877794668078423,
+          "skinPointLpsMm": [
+            393.3930858772718,
+            321.79771102265573,
+            76.20250735454567
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.155292689800262,
+            "500": 17.877794668078423,
+            "650": 17.652302652597427
           },
           "nativeIntensity": [
             1353.16,
@@ -21889,13 +22443,17 @@
             317.178181896359,
             93.0165018243422
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 17.83293079584837,
+          "skinPointLpsMm": [
+            394.9171688146629,
+            322.5010758024809,
+            76.29131175892131
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.062969483435154,
+            "500": 17.83293079584837,
+            "650": 17.623076923191547
           },
           "nativeIntensity": [
             1329.14,
@@ -22059,13 +22617,17 @@
             317.88683220016054,
             92.4581360933015
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.078992165625095,
+          "skinPointLpsMm": [
+            400.393202453064,
+            323.28317216967554,
+            75.50216942562791
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.450254023075104,
+            "500": 18.078992165625095,
+            "650": 17.745216831564903
           },
           "nativeIntensity": [
             1366.78,
@@ -22229,13 +22791,17 @@
             306.88711402454425,
             93.01802196388331
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.322918720543385,
+          "skinPointLpsMm": [
+            388.38955402972766,
+            312.95323638270287,
+            73.95751630856385
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.633370265364647,
+            "500": 20.322918720543385,
+            "650": 20.043780598789454
           },
           "nativeIntensity": [
             1493.2,
@@ -22399,13 +22965,17 @@
             310.65523579288373,
             93.73365178502681
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.37999276816845,
+          "skinPointLpsMm": [
+            386.62736543383653,
+            316.43990722952645,
+            75.55749968614913
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.657553300261497,
+            "500": 19.37999276816845,
+            "650": 19.120075285434723
           },
           "nativeIntensity": [
             1761.37,
@@ -22569,13 +23139,17 @@
             314.0810683752014,
             93.93689103504603
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.354863740503788,
+          "skinPointLpsMm": [
+            387.4604554409074,
+            319.55975235993213,
+            76.72218930153753
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.62561458349228,
+            "500": 18.354863740503788,
+            "650": 18.100459665060043
           },
           "nativeIntensity": [
             1798.48,
@@ -22739,13 +23313,17 @@
             316.4338440379662,
             93.95219440539182
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 17.76514834538102,
+          "skinPointLpsMm": [
+            388.93320706343974,
+            321.7365057794111,
+            77.2905763001913
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 17.967913925647736,
+            "500": 17.76514834538102,
+            "650": 17.56716214865446
           },
           "nativeIntensity": [
             1658.68,
@@ -22909,13 +23487,17 @@
             317.7793245891599,
             93.3619763368868
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 17.909442976117134,
+          "skinPointLpsMm": [
+            394.758281179211,
+            323.1250563688069,
+            76.56502685222267
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.172464311122894,
+            "500": 17.909442976117134,
+            "650": 17.664780259132385
           },
           "nativeIntensity": [
             1347.54,
@@ -23079,13 +23661,17 @@
             319.12528591595947,
             93.79832105316046
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 17.84269542992115,
+          "skinPointLpsMm": [
+            396.6556427066032,
+            324.4510944361623,
+            77.06397291032334
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.235951721668243,
+            "500": 17.84269542992115,
+            "650": 17.591964311897755
           },
           "nativeIntensity": [
             1390.38,
@@ -23249,13 +23835,17 @@
             309.767505599699,
             94.23108856451637
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.592764921486378,
+          "skinPointLpsMm": [
+            385.2587442931764,
+            315.61568670905086,
+            75.85538123012465
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.898567751049995,
+            "500": 19.592764921486378,
+            "650": 19.31876800954342
           },
           "nativeIntensity": [
             1807.49,
@@ -23419,13 +24009,17 @@
             314.7938991334288,
             94.57651960702664
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.305205430835485,
+          "skinPointLpsMm": [
+            386.43266981087976,
+            320.2577607697218,
+            77.4083915229669
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.520014310255647,
+            "500": 18.305205430835485,
+            "650": 18.09467013180256
           },
           "nativeIntensity": [
             1776.67,
@@ -23589,13 +24183,17 @@
             317.6735925960029,
             94.2910136265881
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 17.800794418901205,
+          "skinPointLpsMm": [
+            389.37154861800747,
+            322.98689421878254,
+            77.59596370013867
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.08911982178688,
+            "500": 17.800794418901205,
+            "650": 17.54883463680744
           },
           "nativeIntensity": [
             1634.76,
@@ -23759,13 +24357,17 @@
             319.2885693483886,
             94.49515014565935
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 17.94534359872341,
+          "skinPointLpsMm": [
+            392.64985151618333,
+            324.6450169889047,
+            77.6645301026652
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.24516749382019,
+            "500": 17.94534359872341,
+            "650": 17.67312377691269
           },
           "nativeIntensity": [
             1507.93,
@@ -23929,13 +24531,17 @@
             320.15395660626314,
             94.17744836381343
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 17.98242811858654,
+          "skinPointLpsMm": [
+            398.2518419418013,
+            325.5214734853161,
+            77.31204740621268
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.27267037332058,
+            "500": 17.98242811858654,
+            "650": 17.71452783048153
           },
           "nativeIntensity": [
             1358.68,
@@ -24099,13 +24705,17 @@
             316.05279393180956,
             95.5537447414181
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.29718166217208,
+          "skinPointLpsMm": [
+            385.23058953954717,
+            321.51426057931405,
+            78.39314200792876
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.534871336072683,
+            "500": 18.29718166217208,
+            "650": 18.074363477528095
           },
           "nativeIntensity": [
             1629.78,
@@ -24269,13 +24879,17 @@
             319.2111605622292,
             95.08426303016157
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 17.818382769823074,
+          "skinPointLpsMm": [
+            389.2404708136066,
+            324.5297120750585,
+            78.3727173007803
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.074736677110195,
+            "500": 17.818382769823074,
+            "650": 17.58499151468277
           },
           "nativeIntensity": [
             1606.26,
@@ -24439,13 +25053,17 @@
             320.8574628730291,
             95.19675569501105
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.21823041141033,
+          "skinPointLpsMm": [
+            396.13467513641547,
+            326.29536361673615,
+            78.11019994179712
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.611991241574287,
+            "500": 18.21823041141033,
+            "650": 17.968210950493813
           },
           "nativeIntensity": [
             1450.43,
@@ -24609,13 +25227,17 @@
             321.45287064432137,
             95.22405927945626
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.316721104085445,
+          "skinPointLpsMm": [
+            399.2999094639737,
+            326.9201695567228,
+            78.04513084933777
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.664814859628677,
+            "500": 18.316721104085445,
+            "650": 18.03964337706566
           },
           "nativeIntensity": [
             1440.2,
@@ -24779,13 +25401,17 @@
             319.0617620889913,
             96.41244155256825
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.175586447119713,
+          "skinPointLpsMm": [
+            385.97138643127664,
+            324.4869341735535,
+            79.36588081846075
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.46576477587223,
+            "500": 18.175586447119713,
+            "650": 17.908296287059784
           },
           "nativeIntensity": [
             1684.19,
@@ -24949,13 +25575,17 @@
             321.8891331182931,
             96.4555199758866
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.25439356220886,
+          "skinPointLpsMm": [
+            391.30310893913173,
+            327.33782808406136,
+            79.33504744379914
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.538091402500868,
+            "500": 18.25439356220886,
+            "650": 17.999469429254532
           },
           "nativeIntensity": [
             1665.64,
@@ -25119,13 +25749,17 @@
             322.87114739578357,
             96.90169225477968
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.79651790484786,
+          "skinPointLpsMm": [
+            395.79824351840887,
+            328.4816593053189,
+            79.27277089991993
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.098342552781105,
+            "500": 18.79651790484786,
+            "650": 18.54226354509592
           },
           "nativeIntensity": [
             1506.92,
@@ -25289,13 +25923,17 @@
             322.70135073541826,
             97.4476647526424
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.440797209739685,
+          "skinPointLpsMm": [
+            390.2818142529051,
+            328.2056847237835,
+            80.15236753977018
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 18.772048007696867,
+            "500": 18.440797209739685,
+            "650": 18.181551963090897
           },
           "nativeIntensity": [
             1612.78,
@@ -25459,13 +26097,17 @@
             323.6362233944418,
             97.68667098647464
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.833604000508785,
+          "skinPointLpsMm": [
+            394.3366766306831,
+            329.2578050128688,
+            80.02296723909545
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.25031711027259,
+            "500": 18.833604000508785,
+            "650": 18.5550368539989
           },
           "nativeIntensity": [
             1589.34,
@@ -25629,13 +26271,17 @@
             324.5033155334977,
             98.77949155163607
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 18.902650073170662,
+          "skinPointLpsMm": [
+            391.88992887182263,
+            330.1455064911085,
+            81.0510307151524
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 19.23758989572525,
+            "500": 18.902650073170662,
+            "650": 18.651736050844193
           },
           "nativeIntensity": [
             1673.86,
@@ -25823,7 +26469,7 @@
       "summary": {
         "areaSampledMm2": 139.49876137093202,
         "rays": 36,
-        "usableRays": 0,
+        "usableRays": 36,
         "nativeIntensityAtOffsetsMm": {
           "-2.0": {
             "0": 1366.919677734375,
@@ -26073,14 +26719,30 @@
             "100": 31.863161087036133
           }
         },
-        "thickness": null,
+        "thickness": {
+          "p10Mm": 19.986088126897812,
+          "medianMm": 21.07347897440195,
+          "p90Mm": 22.453651167452335
+        },
         "thresholdSensitivity": {
-          "-650": null,
-          "-500": null,
-          "-350": null
+          "350": {
+            "p10Mm": 20.383032027631998,
+            "medianMm": 21.46142967045307,
+            "p90Mm": 22.803997367620468
+          },
+          "500": {
+            "p10Mm": 19.986088126897812,
+            "medianMm": 21.07347897440195,
+            "p90Mm": 22.453651167452335
+          },
+          "650": {
+            "p10Mm": 19.60361423715949,
+            "medianMm": 20.728547900915146,
+            "p90Mm": 22.123531132936478
+          }
         },
         "rayValidityCounts": {
-          "no-sustained-air-within-ray": 36
+          "sampled": 36
         }
       },
       "rays": [
@@ -26090,13 +26752,17 @@
             177.56347301427786,
             44.92779051274056
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.9019907861948,
+          "skinPointLpsMm": [
+            390.4641380699558,
+            176.3794660689856,
+            24.521353406219763
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.17349261045456,
+            "500": 20.9019907861948,
+            "650": 20.63641905784607
           },
           "nativeIntensity": [
             1457.03,
@@ -26260,13 +26926,17 @@
             173.28980389922393,
             45.683698832362
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.612155474722385,
+          "skinPointLpsMm": [
+            389.4481945867653,
+            172.06556921045407,
+            24.58393393711777
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.89667834341526,
+            "500": 21.612155474722385,
+            "650": 21.331577144563198
           },
           "nativeIntensity": [
             1502.08,
@@ -26430,13 +27100,17 @@
             173.96344315961124,
             45.647784466045515
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.057338062673807,
+          "skinPointLpsMm": [
+            387.9379233395874,
+            172.7706364661914,
+            25.089683125262795
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.440677523612976,
+            "500": 21.057338062673807,
+            "650": 20.721698209643364
           },
           "nativeIntensity": [
             1456.52,
@@ -26600,13 +27274,17 @@
             175.12052697830603,
             45.665266536187644
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.961776807904243,
+          "skinPointLpsMm": [
+            387.211912104474,
+            173.9331334146931,
+            25.200460841509756
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.368302173912525,
+            "500": 20.961776807904243,
+            "650": 20.585839845240116
           },
           "nativeIntensity": [
             1570.55,
@@ -26770,13 +27448,17 @@
             174.9378848321379,
             45.82425548699677
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.430645167827606,
+          "skinPointLpsMm": [
+            391.4008166440611,
+            173.66728625912376,
+            23.92540601576475
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 22.7909429743886,
+            "500": 22.430645167827606,
+            "650": 22.111649975180626
           },
           "nativeIntensity": [
             1421.49,
@@ -26940,13 +27622,17 @@
             175.86104084190367,
             45.1098975810376
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.123960234224796,
+          "skinPointLpsMm": [
+            390.1032551977918,
+            174.66446029198215,
+            24.486753576732465
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.373823061585426,
+            "500": 21.123960234224796,
+            "650": 20.874234214425087
           },
           "nativeIntensity": [
             1455.25,
@@ -27110,13 +27796,17 @@
             177.02224114187726,
             45.531848067494934
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.058220986276865,
+          "skinPointLpsMm": [
+            387.9271468773626,
+            175.8293844346722,
+            24.972884735854024
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.445937931537628,
+            "500": 21.058220986276865,
+            "650": 20.664738282561302
           },
           "nativeIntensity": [
             1640.18,
@@ -27280,13 +27970,17 @@
             177.38669819576987,
             45.7138670072991
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.085333973169327,
+          "skinPointLpsMm": [
+            387.54017219285805,
+            176.19230565568088,
+            25.128433495499255
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.491941452026367,
+            "500": 21.085333973169327,
+            "650": 20.691591203212738
           },
           "nativeIntensity": [
             1642.87,
@@ -27450,13 +28144,17 @@
             178.1204065163862,
             45.69216407387876
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.125193372368813,
+          "skinPointLpsMm": [
+            388.10165925473416,
+            176.9237561145476,
+            25.067816167216332
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.535086654126644,
+            "500": 21.125193372368813,
+            "650": 20.73799231648445
           },
           "nativeIntensity": [
             1652.71,
@@ -27620,13 +28318,17 @@
             178.2866045326183,
             45.6411562608004
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.010190410539508,
+          "skinPointLpsMm": [
+            392.3158810426695,
+            177.0398228944551,
+            24.15279321875597
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 22.347038619220257,
+            "500": 22.010190410539508,
+            "650": 21.744719684123993
           },
           "nativeIntensity": [
             1342.45,
@@ -27790,13 +28492,17 @@
             179.55951417561354,
             45.37817330963039
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.387280985713005,
+          "skinPointLpsMm": [
+            391.7802316534115,
+            178.34801764942014,
+            24.497951479148288
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.644407019019127,
+            "500": 21.387280985713005,
+            "650": 21.134837850928307
           },
           "nativeIntensity": [
             1386.63,
@@ -27960,13 +28666,17 @@
             170.1591336013506,
             46.91564507271059
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.842709630727768,
+          "skinPointLpsMm": [
+            389.29636365602863,
+            168.86519336720124,
+            24.61450054585362
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 23.20320926606655,
+            "500": 22.842709630727768,
+            "650": 22.4854856133461
           },
           "nativeIntensity": [
             1516.78,
@@ -28130,13 +28840,17 @@
             170.91267673134692,
             46.546877283931636
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.476657167077065,
+          "skinPointLpsMm": [
+            389.26580686516496,
+            169.63947177852734,
+            24.603106686361283
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 22.817051760852337,
+            "500": 22.476657167077065,
+            "650": 22.13541229069233
           },
           "nativeIntensity": [
             1486.46,
@@ -28300,13 +29014,17 @@
             172.02444844961127,
             46.549914071939284
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.53254260122776,
+          "skinPointLpsMm": [
+            385.3446027505692,
+            170.80472348415518,
+            25.527874552830543
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.87748335301876,
+            "500": 21.53254260122776,
+            "650": 21.179227873682976
           },
           "nativeIntensity": [
             1453.52,
@@ -28470,13 +29188,17 @@
             171.9978356341778,
             46.09678855289383
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.045787569135427,
+          "skinPointLpsMm": [
+            389.39043442068686,
+            170.74903757167294,
+            24.573672305497386
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 22.354352645576,
+            "500": 22.045787569135427,
+            "650": 21.738527834415436
           },
           "nativeIntensity": [
             1489.5,
@@ -28640,13 +29362,17 @@
             172.7413500088129,
             46.42139371947552
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.223281800746918,
+          "skinPointLpsMm": [
+            385.04598978588893,
+            171.5391433237647,
+            25.70128290845389
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.579280450940132,
+            "500": 21.223281800746918,
+            "650": 20.855271846055984
           },
           "nativeIntensity": [
             1471.38,
@@ -28810,13 +29536,17 @@
             173.6316244545578,
             46.62494378096409
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.39797130227089,
+          "skinPointLpsMm": [
+            383.3777408329452,
+            172.4761680227373,
+            26.71057664061836
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.740375205874443,
+            "500": 20.39797130227089,
+            "650": 20.044888019561768
           },
           "nativeIntensity": [
             1671.37,
@@ -28980,13 +29710,17 @@
             175.25257682775,
             46.88942242972015
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.746396139264107,
+          "skinPointLpsMm": [
+            382.3638567052738,
+            174.13402929739595,
+            27.611182619066422
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.132794454693794,
+            "500": 19.746396139264107,
+            "650": 19.355144031345844
           },
           "nativeIntensity": [
             1852.73,
@@ -29150,13 +29884,17 @@
             174.54118395222892,
             45.99377558521508
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.963303565979004,
+          "skinPointLpsMm": [
+            385.9870330291594,
+            173.3537039044058,
+            25.52747932952087
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.327900372445583,
+            "500": 20.963303565979004,
+            "650": 20.601259112358093
           },
           "nativeIntensity": [
             1472.5,
@@ -29320,13 +30058,17 @@
             175.41452429209346,
             46.09239779104746
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.746646717190742,
+          "skinPointLpsMm": [
+            385.46854826881247,
+            174.23931691323924,
+            25.83762178735789
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.115586891770363,
+            "500": 20.746646717190742,
+            "650": 20.326136253774166
           },
           "nativeIntensity": [
             1461.79,
@@ -29490,13 +30232,17 @@
             176.67229327188986,
             46.05317876294637
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.77694651298225,
+          "skinPointLpsMm": [
+            385.93616399107077,
+            175.49536954127638,
+            25.768821324479386
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.140452578663826,
+            "500": 20.77694651298225,
+            "650": 20.389953151345253
           },
           "nativeIntensity": [
             1539.52,
@@ -29660,13 +30406,17 @@
             178.22010765335054,
             46.93049882885187
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.993605956435204,
+          "skinPointLpsMm": [
+            383.6466917700272,
+            177.0875567611412,
+            27.410910161152987
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.42086647450924,
+            "500": 19.993605956435204,
+            "650": 19.57761961966753
           },
           "nativeIntensity": [
             1594.6,
@@ -29830,13 +30580,17 @@
             178.97709580078444,
             46.845206266007565
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.590092480182648,
+          "skinPointLpsMm": [
+            384.60195901535315,
+            177.81075653912674,
+            26.743272841952805
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.981205463409424,
+            "500": 20.590092480182648,
+            "650": 20.177828535437584
           },
           "nativeIntensity": [
             1603.13,
@@ -30000,13 +30754,17 @@
             179.88894119040884,
             45.7739616990803
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.07223141938448,
+          "skinPointLpsMm": [
+            389.498871914962,
+            178.69529085305265,
+            25.20132009990162
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.476921409368515,
+            "500": 21.07223141938448,
+            "650": 20.744098767638206
           },
           "nativeIntensity": [
             1623.68,
@@ -30170,13 +30928,17 @@
             180.57608473328645,
             45.90472920080286
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.074726529419422,
+          "skinPointLpsMm": [
+            389.82797303935325,
+            179.38229305878966,
+            25.329651646765967
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.407246217131615,
+            "500": 21.074726529419422,
+            "650": 20.77781258150935
           },
           "nativeIntensity": [
             1578.35,
@@ -30340,13 +31102,17 @@
             169.84273285175212,
             47.85420697020375
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.27278107404709,
+          "skinPointLpsMm": [
+            383.1534858566807,
+            168.637722247978,
+            27.085770436634892
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.702433794736862,
+            "500": 21.27278107404709,
+            "650": 20.9224251806736
           },
           "nativeIntensity": [
             1812.96,
@@ -30510,13 +31276,17 @@
             169.11872200531823,
             47.47147272708828
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.88437932729721,
+          "skinPointLpsMm": [
+            388.3781913500814,
+            167.82242136394018,
+            25.129646427332737
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 23.298819422721863,
+            "500": 22.88437932729721,
+            "650": 22.55793548002839
           },
           "nativeIntensity": [
             1589.3,
@@ -30680,13 +31450,17 @@
             169.73371756967464,
             47.254228286075275
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.257090226747096,
+          "skinPointLpsMm": [
+            386.5637572681272,
+            168.4729501298636,
+            25.524819038308692
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 22.574713073670864,
+            "500": 22.257090226747096,
+            "650": 21.943219795823097
           },
           "nativeIntensity": [
             1512.57,
@@ -30850,13 +31624,17 @@
             170.7072927211693,
             47.35077157235458
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.12384819984436,
+          "skinPointLpsMm": [
+            383.50715308032176,
+            169.51071851750854,
+            26.727736946269037
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.513079383410513,
+            "500": 21.12384819984436,
+            "650": 20.735397592186928
           },
           "nativeIntensity": [
             1706.05,
@@ -31020,13 +31798,17 @@
             171.63798651811356,
             47.503143402011005
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.602704480290413,
+          "skinPointLpsMm": [
+            382.21103456144857,
+            170.4709328414571,
+            27.388896988747746
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.941534027457237,
+            "500": 20.602704480290413,
+            "650": 20.26765188202262
           },
           "nativeIntensity": [
             1874.67,
@@ -31190,13 +31972,17 @@
             174.07578205652098,
             46.93078829279055
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.97857029736042,
+          "skinPointLpsMm": [
+            382.3414791554547,
+            172.94408286905852,
+            27.425878812084104
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.345197580754757,
+            "500": 19.97857029736042,
+            "650": 19.62960885465145
           },
           "nativeIntensity": [
             1887.37,
@@ -31360,13 +32146,17 @@
             176.00077325478193,
             47.681023142833766
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.79642479866743,
+          "skinPointLpsMm": [
+            381.57269787403135,
+            174.87939181827977,
+            28.35394077445048
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.24053829908371,
+            "500": 19.79642479866743,
+            "650": 19.362899661064148
           },
           "nativeIntensity": [
             1820.56,
@@ -31530,13 +32320,17 @@
             178.03246274714584,
             47.03563315155347
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 19.861388251185417,
+          "skinPointLpsMm": [
+            383.30893275370437,
+            176.90740141336698,
+            27.645127513033334
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.2980101890862,
+            "500": 19.861388251185417,
+            "650": 19.433850839734077
           },
           "nativeIntensity": [
             1582.89,
@@ -31700,13 +32494,17 @@
             179.11287056635132,
             47.01688908495148
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 20.543574154376984,
+          "skinPointLpsMm": [
+            384.26709208534464,
+            177.94916636569815,
+            26.960371109576414
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 20.949006363749504,
+            "500": 20.543574154376984,
+            "650": 20.10887421667576
           },
           "nativeIntensity": [
             1573.95,
@@ -31870,13 +32668,17 @@
             180.8195183074137,
             47.22347162713909
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 21.062063854187727,
+          "skinPointLpsMm": [
+            385.78395137548284,
+            179.62644391844123,
+            26.660756536006282
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 21.503014183137566,
+            "500": 21.062063854187727,
+            "650": 20.608591303229332
           },
           "nativeIntensity": [
             1738.78,
@@ -32040,13 +32842,17 @@
             168.3812012282399,
             48.0494028674801
           ],
-          "status": "no-sustained-air-within-ray",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 22.745906114578247,
+          "skinPointLpsMm": [
+            386.40749732038097,
+            167.0927444926062,
+            25.84276679602346
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 23.119559168815613,
+            "500": 22.745906114578247,
+            "650": 22.339792042970657
           },
           "nativeIntensity": [
             1707.43,
@@ -32234,7 +33040,7 @@
       "summary": {
         "areaSampledMm2": 138.11175789527988,
         "rays": 36,
-        "usableRays": 0,
+        "usableRays": 36,
         "nativeIntensityAtOffsetsMm": {
           "-2.0": {
             "0": 1181.0087890625,
@@ -32448,14 +33254,30 @@
           "32.0": null,
           "34.0": null
         },
-        "thickness": null,
+        "thickness": {
+          "p10Mm": 11.252358433790505,
+          "medianMm": 11.875611696392298,
+          "p90Mm": 12.854107167571783
+        },
         "thresholdSensitivity": {
-          "-650": null,
-          "-500": null,
-          "-350": null
+          "350": {
+            "p10Mm": 11.566212863661349,
+            "medianMm": 12.164054289460182,
+            "p90Mm": 13.168624632060528
+          },
+          "500": {
+            "p10Mm": 11.252358433790505,
+            "medianMm": 11.875611696392298,
+            "p90Mm": 12.854107167571783
+          },
+          "650": {
+            "p10Mm": 10.920662477612495,
+            "medianMm": 11.57940490776673,
+            "p90Mm": 12.567399747669697
+          }
         },
         "rayValidityCounts": {
-          "no-sustained-air-before-crop-boundary": 36
+          "sampled": 36
         }
       },
       "rays": [
@@ -32465,13 +33287,17 @@
             205.44045846943908,
             24.86462849229226
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.56063236668706,
+          "skinPointLpsMm": [
+            445.594468313347,
+            207.71510731507425,
+            12.597415384774454
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.819584056735039,
+            "500": 12.56063236668706,
+            "650": 12.30283971130848
           },
           "nativeIntensity": [
             1544.21,
@@ -32635,13 +33461,17 @@
             206.263744260851,
             24.54076312566051
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.133673593401909,
+          "skinPointLpsMm": [
+            445.39048826669756,
+            208.46107364895929,
+            12.69053493634669
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.414460241794586,
+            "500": 12.133673593401909,
+            "650": 11.841488182544708
           },
           "nativeIntensity": [
             1581.43,
@@ -32805,13 +33635,17 @@
             206.76177293863293,
             24.477376234888006
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.145782694220543,
+          "skinPointLpsMm": [
+            443.5595834750787,
+            208.96129520615958,
+            12.615321816133973
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.437027171254158,
+            "500": 12.145782694220543,
+            "650": 11.86019092053175
           },
           "nativeIntensity": [
             1411.25,
@@ -32975,13 +33809,17 @@
             208.1010308236681,
             24.74518707908014
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.392592564225197,
+          "skinPointLpsMm": [
+            440.8301628545616,
+            210.3452487537624,
+            12.642088325614443
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.165641248226166,
+            "500": 12.392592564225197,
+            "650": 11.847962468862534
           },
           "nativeIntensity": [
             1220.96,
@@ -33145,13 +33983,17 @@
             207.77925062811366,
             24.364043227564647
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.641669511795044,
+          "skinPointLpsMm": [
+            445.4630611128349,
+            209.8874812763175,
+            12.994325791423352
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.990159645676613,
+            "500": 11.641669511795044,
+            "650": 11.363886445760727
           },
           "nativeIntensity": [
             1414.75,
@@ -33315,13 +34157,17 @@
             208.51554471150615,
             24.33327135490791
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.730974942445755,
+          "skinPointLpsMm": [
+            442.73749727843966,
+            210.639947992489,
+            12.876334683502915
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.140602737665176,
+            "500": 11.730974942445755,
+            "650": 11.399820744991302
           },
           "nativeIntensity": [
             1273.97,
@@ -33485,13 +34331,17 @@
             208.2055721573978,
             24.661170576078817
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.698557808995247,
+          "skinPointLpsMm": [
+            446.84295073985163,
+            210.32410490630633,
+            13.23589376643579
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.947797328233719,
+            "500": 11.698557808995247,
+            "650": 11.479697912931442
           },
           "nativeIntensity": [
             1359.88,
@@ -33655,13 +34505,17 @@
             209.3150328466139,
             24.274311048837706
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.534670036286116,
+          "skinPointLpsMm": [
+            443.3548329708234,
+            211.40388658557106,
+            13.009093555863434
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.893256768584251,
+            "500": 11.534670036286116,
+            "650": 11.259225342422724
           },
           "nativeIntensity": [
             1281.55,
@@ -33825,13 +34679,17 @@
             210.38856748929567,
             24.84248959099248
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.77642336115241,
+          "skinPointLpsMm": [
+            440.04675736220173,
+            212.52120118337626,
+            13.341166186388214
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.069305554032326,
+            "500": 11.77642336115241,
+            "650": 11.51273109484464
           },
           "nativeIntensity": [
             1215.41,
@@ -33995,13 +34853,17 @@
             209.96397680331657,
             24.32307435638589
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.457898437976837,
+          "skinPointLpsMm": [
+            444.46272803161224,
+            212.03892770503006,
+            13.132835059538305
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.788245420902967,
+            "500": 11.457898437976837,
+            "650": 11.186126098036766
           },
           "nativeIntensity": [
             1282.54,
@@ -34165,13 +35027,17 @@
             211.30899080537495,
             24.593265360071705
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.408554822206497,
+          "skinPointLpsMm": [
+            441.12966159796235,
+            213.37500589913108,
+            13.451217000788347
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.689615324139595,
+            "500": 11.408554822206497,
+            "650": 11.129462212324142
           },
           "nativeIntensity": [
             1200.17,
@@ -34335,13 +35201,17 @@
             211.67326868881327,
             24.61319759771584
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.278157511726022,
+          "skinPointLpsMm": [
+            445.0332414693979,
+            213.71566967755467,
+            13.598500437768081
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.652041107416153,
+            "500": 11.278157511726022,
+            "650": 10.908315062522888
           },
           "nativeIntensity": [
             1194.12,
@@ -34505,13 +35375,17 @@
             212.4198539516615,
             24.51939232502211
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.091071918606758,
+          "skinPointLpsMm": [
+            443.4184677344682,
+            214.42837495601995,
+            13.687410395736396
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.40816517174244,
+            "500": 11.091071918606758,
+            "650": 10.772396029904485
           },
           "nativeIntensity": [
             1190.08,
@@ -34675,13 +35549,17 @@
             213.11906316050613,
             24.675651921442245
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.049834247678518,
+          "skinPointLpsMm": [
+            442.6761944729148,
+            215.12011629080894,
+            13.883944341613336
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.390431806445122,
+            "500": 11.049834247678518,
+            "650": 10.731773614883423
           },
           "nativeIntensity": [
             1189.25,
@@ -34845,13 +35723,17 @@
             213.782743458585,
             24.880317351100157
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.094057016074657,
+          "skinPointLpsMm": [
+            443.00174521980216,
+            215.79180504468417,
+            14.045420056909524
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.434041365981102,
+            "500": 11.094057016074657,
+            "650": 10.787801127880812
           },
           "nativeIntensity": [
             1197.94,
@@ -35015,13 +35897,17 @@
             208.09851245168483,
             25.039702266702513
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.968622595071793,
+          "skinPointLpsMm": [
+            447.63634798568194,
+            210.26595217724568,
+            13.350669446460556
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.183128699660301,
+            "500": 11.968622595071793,
+            "650": 11.756327475886792
           },
           "nativeIntensity": [
             1351.8,
@@ -35185,13 +36071,17 @@
             209.516075174338,
             25.177324671183598
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.208758473396301,
+          "skinPointLpsMm": [
+            439.24326465998354,
+            211.72700194597107,
+            13.253765601930446
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.489742189645767,
+            "500": 12.208758473396301,
+            "650": 11.953360170125961
           },
           "nativeIntensity": [
             1249.64,
@@ -35355,13 +36245,17 @@
             209.8788040684842,
             25.25345100066577
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.205059319734573,
+          "skinPointLpsMm": [
+            439.14430565489323,
+            212.08906094744302,
+            13.33350467199455
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.465443581342697,
+            "500": 12.205059319734573,
+            "650": 11.94751524925232
           },
           "nativeIntensity": [
             1244.93,
@@ -35525,13 +36419,17 @@
             211.73376578783444,
             25.178286962527203
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.31090522930026,
+          "skinPointLpsMm": [
+            447.04017484218167,
+            213.78209717528532,
+            14.131607079214861
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.70069731771946,
+            "500": 11.31090522930026,
+            "650": 11.05616732686758
           },
           "nativeIntensity": [
             1252.41,
@@ -35695,13 +36593,17 @@
             212.23324659110594,
             25.270367276309106
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.378749012947083,
+          "skinPointLpsMm": [
+            446.81664840079713,
+            214.29386404661858,
+            14.157428455729944
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.766400430351496,
+            "500": 11.378749012947083,
+            "650": 11.101375848054886
           },
           "nativeIntensity": [
             1253.81,
@@ -35865,13 +36767,17 @@
             213.63509627923463,
             25.227552668129277
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.431517258286476,
+          "skinPointLpsMm": [
+            445.1641211864972,
+            215.70526972085077,
+            14.063078280550725
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.796565774828196,
+            "500": 11.431517258286476,
+            "650": 11.057283166795969
           },
           "nativeIntensity": [
             1233.53,
@@ -36035,13 +36941,17 @@
             214.42126866009926,
             25.36725338421348
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.31955187022686,
+          "skinPointLpsMm": [
+            441.15338670168677,
+            216.47116589799685,
+            14.31212884749403
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.60726611316204,
+            "500": 11.31955187022686,
+            "650": 11.05381403118372
           },
           "nativeIntensity": [
             1187.26,
@@ -36205,13 +37115,17 @@
             213.80097067905723,
             25.71134057341328
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.62135013192892,
+          "skinPointLpsMm": [
+            446.08585550351864,
+            215.9055216196948,
+            14.361467851753991
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.038054753094912,
+            "500": 11.62135013192892,
+            "650": 11.213830187916756
           },
           "nativeIntensity": [
             1310.21,
@@ -36375,13 +37289,17 @@
             214.67750383558496,
             25.283829678916177
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.226559355854988,
+          "skinPointLpsMm": [
+            442.96039320488967,
+            216.71056073381703,
+            14.31952533005838
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 11.525159614160657,
+            "500": 11.226559355854988,
+            "650": 10.933009892702103
           },
           "nativeIntensity": [
             1252.09,
@@ -36545,13 +37463,17 @@
             209.16412316562912,
             26.803069916448873
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 13.897808015346527,
+          "skinPointLpsMm": [
+            437.45742736748946,
+            211.6809258262029,
+            13.229917890776461
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 14.528657341375947,
+            "500": 13.897808015346527,
+            "650": 13.538329545408487
           },
           "nativeIntensity": [
             1154.69,
@@ -36715,13 +37637,17 @@
             211.1016152087744,
             26.278657045855233
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.81508382409811,
+          "skinPointLpsMm": [
+            437.9830098642673,
+            213.42234355876678,
+            13.762936525457615
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.17160801589489,
+            "500": 12.81508382409811,
+            "650": 12.479987099766731
           },
           "nativeIntensity": [
             1239.47,
@@ -36885,13 +37811,17 @@
             213.61017752111078,
             26.434493539692383
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.356317907571793,
+          "skinPointLpsMm": [
+            438.4901371105599,
+            215.84782634676242,
+            14.366822058562875
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.598866067826748,
+            "500": 12.356317907571793,
+            "650": 12.121100969612598
           },
           "nativeIntensity": [
             1230.41,
@@ -37055,13 +37985,17 @@
             214.37079009558178,
             26.464238101960262
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.222207874059677,
+          "skinPointLpsMm": [
+            438.6887706026012,
+            216.58415246621976,
+            14.5275438131346
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.476260229945183,
+            "500": 12.222207874059677,
+            "650": 11.972986444830894
           },
           "nativeIntensity": [
             1248.4,
@@ -37225,13 +38159,17 @@
             215.39534314853861,
             26.529938131621083
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.951530799269676,
+          "skinPointLpsMm": [
+            439.04412542055013,
+            217.55968766101972,
+            14.857597838902725
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.270701440051198,
+            "500": 11.951530799269676,
+            "650": 11.64607872068882
           },
           "nativeIntensity": [
             1292.93,
@@ -37395,13 +38333,17 @@
             215.74234174559717,
             26.461779966862686
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 11.79969259351492,
+          "skinPointLpsMm": [
+            439.5045205044314,
+            217.8791893463496,
+            14.937730904512375
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.144979879260063,
+            "500": 11.79969259351492,
+            "650": 11.501830429770052
           },
           "nativeIntensity": [
             1308.97,
@@ -37565,13 +38507,17 @@
             215.86994701894682,
             26.921088625075058
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.552120462059975,
+          "skinPointLpsMm": [
+            445.1330671994234,
+            218.143054414003,
+            14.662188582135773
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.893335431814194,
+            "500": 12.552120462059975,
+            "650": 12.19366928935051
           },
           "nativeIntensity": [
             1526.41,
@@ -37735,13 +38681,17 @@
             210.40266357710647,
             26.962302636127966
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 13.576268911361694,
+          "skinPointLpsMm": [
+            437.2760504571734,
+            212.86123759676838,
+            13.703178487064973
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.983669698238373,
+            "500": 13.576268911361694,
+            "650": 13.204345539212227
           },
           "nativeIntensity": [
             1231.92,
@@ -37905,13 +38855,17 @@
             213.52332270834603,
             27.053614819804125
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.893130511045456,
+          "skinPointLpsMm": [
+            437.76484175535865,
+            215.85818480584314,
+            14.461670801005418
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.136249884963036,
+            "500": 12.893130511045456,
+            "650": 12.654812395572662
           },
           "nativeIntensity": [
             1219.59,
@@ -38075,13 +39029,17 @@
             215.51325583112174,
             27.383898635259083
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.540330208837986,
+          "skinPointLpsMm": [
+            437.9133996366189,
+            217.78422808798595,
+            15.136513422516511
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.857085451483727,
+            "500": 12.540330208837986,
+            "650": 12.28041111677885
           },
           "nativeIntensity": [
             1354.13,
@@ -38245,13 +39203,17 @@
             217.05751884198474,
             27.29830050722296
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 12.351109497249126,
+          "skinPointLpsMm": [
+            442.8095086999225,
+            219.2942244583948,
+            15.23571576675382
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 12.689697042107582,
+            "500": 12.351109497249126,
+            "650": 12.046710692346096
           },
           "nativeIntensity": [
             1379.66,
@@ -38415,13 +39377,17 @@
             216.11075893462305,
             27.882814894041086
           ],
-          "status": "no-sustained-air-before-crop-boundary",
-          "thicknessMm": null,
-          "skinPointLpsMm": null,
-          "byAirThresholdMm": {
-            "-650": null,
-            "-500": null,
-            "-350": null
+          "status": "sampled",
+          "thicknessMm": 13.264594237320125,
+          "skinPointLpsMm": [
+            446.19223644658933,
+            218.51289069749203,
+            14.928084626995078
+          ],
+          "byExteriorThresholdNativeMm": {
+            "350": 13.664626464247704,
+            "500": 13.264594237320125,
+            "650": 12.705718114972115
           },
           "nativeIntensity": [
             1511.17,
@@ -38584,6 +39550,6 @@
     }
   },
   "status": "native-patch-rays-sampled",
-  "workflowSourceCommit": "492da1dd4d5bd23653f370fa394c11e1a640caba",
-  "workflowRun": "https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47068975251"
+  "workflowSourceCommit": "0fdda5ee73f374bae9e3945771c1c9a57529d11a",
+  "workflowRun": "https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47069375660"
 }
