@@ -1,0 +1,69 @@
+{
+  "status": "qualified-soft-contact-stance",
+  "registeredPatches": 6,
+  "replayedPoses": [
+    "nominal-tangent-21",
+    "coupled-tangent-12",
+    "squat-standing",
+    "squat-mid-descent",
+    "squat-bottom",
+    "squat-mid-ascent"
+  ],
+  "trials": {
+    "nominal": {
+      "checked": 12,
+      "passed": 0
+    },
+    "sampled-stance": {
+      "checked": 12,
+      "passed": 4
+    }
+  },
+  "selected": "sampled-stance-10",
+  "morphology": "nominal",
+  "motionComparisons": [],
+  "comparison": {
+    "id": "sampled-stance-10",
+    "support": {
+      "maxGapMm": 0.03330924610700503,
+      "maxPenetrationMm": 1.1102230246251565e-13,
+      "maxDriftMm": 0,
+      "supportPass": true
+    },
+    "jointGates": {
+      "r": {
+        "ankleAllowed": true,
+        "subtalarAllowed": true,
+        "hipAllowed": true,
+        "meshHits": [],
+        "distalMeshHits": [],
+        "ankleReserveDeg": 0
+      },
+      "l": {
+        "ankleAllowed": true,
+        "subtalarAllowed": true,
+        "hipAllowed": true,
+        "meshHits": [],
+        "distalMeshHits": [],
+        "ankleReserveDeg": 0
+      }
+    },
+    "gates": {
+      "supportProximity": true,
+      "boneFloor": true,
+      "bilateralSupport": true,
+      "activeBalance": true,
+      "originalBalance": true,
+      "width": true,
+      "heading": true,
+      "geometry": true
+    }
+  },
+  "motion": {
+    "status": "shallow-round-trip",
+    "peakKneeDeg": 2.5,
+    "depthMm": 1.4465178786254655,
+    "returnedToStanding": true
+  },
+  "renderedViews": 114
+}
