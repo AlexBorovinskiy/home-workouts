@@ -184,6 +184,51 @@ with SHA256 `68628e4375b652d63b61b45120974e5b25179e5efbfe159e677d965d2efe015e`.
 | NOMINAL-STANCE · DEV/COORD and ANATOMY | READY · source `901bfc65c728240894309b5c454948df5b79568a`, [provisional technique passport](https://github.com/AlexBorovinskiy/home-workouts/blob/6ab47d1cb936af8b9593aeacc7cb7758f09fab9c/docs/exercise-technique/bodyweight-squat.md), [pinned motion and comparison](https://github.com/AlexBorovinskiy/home-workouts/raw/f3a0694a55a4380742a4ca317df8c3c4feabed3c/visual-squat.zip) | On a separate branch, solve planted standing under the original talocrural and subtalar bounds using the heel and forefoot landmarks. Record signed yaw, stance width, contact geometry and both hip and knee attachments. Begin partial-depth motion from the first surface-verified stance. |
 | TRAINER-ONSET · TRAINER | READY · source `901bfc65c728240894309b5c454948df5b79568a`, [paired browser archive](https://github.com/AlexBorovinskiy/home-workouts/raw/f3a0694a55a4380742a4ca317df8c3c4feabed3c/visual-squat.zip) | Review whole-cycle technique in front, side and oblique views, and compare the left onset at 0.333 s. Record any visible heel lift, knee tracking issue or abrupt trunk change with its timestamp and view. |
 
+### Standing search within the nominal ankle ranges
+
+`codex/nominal-stance` runs the separate CT standing study under the original
+talocrural and subtalar bounds. The measured AC-center span of 328.73 mm is a
+proxy for shoulder width. Search targets use 1.0, 1.15 and 1.3 times this span,
+10° and 20° toe-out, seeds of +5°/−5° and +10°/−10° at the ankle/subtalar
+joints, and ankle reserve settings of 6° and 0°. The ground-contact check
+uses the pre-existing 5 mm landmark tolerance. Camera and per-mesh matrices
+are included for replay. The delivered VISUAL-FIRST animation and the measured
+track continue to use their existing inputs.
+
+In the first 24 fits, all exceeded the support landmark tolerance. Fourteen
+had a nonnegative worst balance-proxy margin. The closest pictured trial
+used a 404.77 mm stance and had a 9.62 mm support deviation with no checked
+mesh crossings. Altering the lowest-point fraction in the same three donor
+regions from 5% to 25% changed the transverse normal projection by less
+than half a degree on either side. The initial result pins both the joint
+angles and the footprint used for the side-by-side views.
+[Initial source](https://github.com/AlexBorovinskiy/home-workouts/commit/c590c652daefb3085fd157a93536caaf6aea0393)
+[Initial report and views](https://github.com/AlexBorovinskiy/home-workouts/raw/58f7bda886c0bc82e65676b19bacac26ff83fa62/nominal-stance.zip)
+
+The paired surface test independently finds a common tangent on the
+sampled posterior calcaneus and first and fifth metatarsal head regions.
+It changes the registered bone-plane normal by 1.91° right and 1.19° left.
+Across the 24 original landmark fits and 24 tangent fits, every candidate
+still exceeded the 5 mm support threshold. Fourteen candidates in each
+group passed the balance proxy. The pictured tangent candidate has
+427.27 mm heel spacing and 8.59 mm maximum contact deviation. Its checked
+hip and lower-limb mesh pairs are clear and its worst balance margin is
+10.75 mm. The minimum deviation among all tangent candidates was 8.52 mm.
+The data contain the selected surface vertices, both rendered pose tracks,
+and the camera positions used in the comparison. The support models are
+bone geometry approximations.
+
+[Paired source at `19db18a`](https://github.com/AlexBorovinskiy/home-workouts/commit/19db18a5addeea09289f7dac03b9d560c47e36fd)
+[ZIP and paired report](https://github.com/AlexBorovinskiy/home-workouts/raw/73b7e19556894f9acca2a7e175079d9e8b27eb6d/nominal-stance.zip)
+with SHA256 `fed55fbbc60503c9cb645b54336aff69c871fb409b064176e0980e1b26b6e9bf`.
+[CT geometry workflow](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46875633399)
+
+| ID and assignee | State and exact input | Deliverable |
+| --- | --- | --- |
+| STANCE-CONTACTS · ANATOMY | READY · source `19db18a5addeea09289f7dac03b9d560c47e36fd`, [paired CT views and coordinates](https://github.com/AlexBorovinskiy/home-workouts/raw/73b7e19556894f9acca2a7e175079d9e8b27eb6d/nominal-stance.zip) | Verify the three tangent vertices on each side and identify whether actual CT plantar surface evidence supports a different contact plane. Record points, view and uncertainty. |
+| STANCE-COUPLED-BOUNDS · DEV/COORD | READY · source `19db18a5addeea09289f7dac03b9d560c47e36fd`, [paired report](https://github.com/AlexBorovinskiy/home-workouts/raw/73b7e19556894f9acca2a7e175079d9e8b27eb6d/nominal-stance.zip) | Check pairs in the already sampled subtalar stance continuation with the existing talocrural profile on a separate branch. Export verified joint-angle pairs and try a standing solve from them before starting the partial cycle. |
+| STANCE-REPLAY-QA · QA | READY · source `19db18a5addeea09289f7dac03b9d560c47e36fd`, [paired CT views and matrices](https://github.com/AlexBorovinskiy/home-workouts/raw/73b7e19556894f9acca2a7e175079d9e8b27eb6d/nominal-stance.zip) | Independently recompute the 48 contact deviations from their reported floor and the six points per trial. Replay the pictured baseline and candidate matrices and verify the tangent-normal change and existing ankle limits. |
+
 ### Joint refinement assignments
 
 Use the [accepted deep-squat baseline](https://github.com/AlexBorovinskiy/home-workouts/raw/d36a77e01b696c22538233cab4ff6832b93f3593/visual-squat.zip)
