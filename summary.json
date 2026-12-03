@@ -1,0 +1,65 @@
+{
+  "source": {
+    "source": "525d817fe9785ebff98dcfebfcce4da46b2842eb",
+    "preview": "98ad7a6740a0426716cf8b7e65f95a59229377c3",
+    "verification": "d18b215b3d85b57ea17c69296f209acd8e3d2394",
+    "id": "vhm-donor-median-nominal-12"
+  },
+  "sides": {
+    "r": {
+      "standingAnkleDeg": 21,
+      "standingSubtalarDeg": -14.136454926646456,
+      "acceptedRangeDeg": [
+        15,
+        23
+      ],
+      "acceptedSamples": 33,
+      "plantarKneeForwardMm": -43.27035679965945,
+      "dorsalKneeForwardMm": 14.5357783411435,
+      "rigidBoneGapMm": 6.636159225583915,
+      "activePatchIds": [
+        "r-heel",
+        "r-mt1",
+        "r-mt5"
+      ],
+      "firstBlocked": {
+        "plantar": null,
+        "dorsal": {
+          "angleDeg": 23.25,
+          "reason": "outside original joint range",
+          "pairs": []
+        }
+      }
+    },
+    "l": {
+      "standingAnkleDeg": 19,
+      "standingSubtalarDeg": -15,
+      "acceptedRangeDeg": [
+        13,
+        21
+      ],
+      "acceptedSamples": 33,
+      "plantarKneeForwardMm": -42.5503054986845,
+      "dorsalKneeForwardMm": 14.532675964142976,
+      "rigidBoneGapMm": 6.333387270664237,
+      "activePatchIds": [
+        "l-heel",
+        "l-mt5"
+      ],
+      "firstBlocked": {
+        "plantar": null,
+        "dorsal": {
+          "angleDeg": 21.25,
+          "reason": "outside original joint range",
+          "pairs": []
+        }
+      }
+    }
+  },
+  "browser": [
+    "side selection",
+    "oblique view",
+    "matched capture",
+    "mobile viewport"
+  ]
+}
