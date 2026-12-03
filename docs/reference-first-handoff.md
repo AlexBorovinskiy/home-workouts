@@ -1,6 +1,60 @@
-# VISUAL-FIRST handoff
+# JOINT-FIRST / CHAIN-FIRST handoff
 
-## Target
+## Current lower-limb pilot
+
+The [owner's approved pilot](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7377660622)
+starts with usable isolated joints on the registered CT rig. VISUAL-FIRST
+guides their presentation. Progress from isolated ankle and subtalar
+motion to a linked leg with the foot fixed, then both legs and pelvis.
+The [498.34 mm full cycle](https://github.com/AlexBorovinskiy/home-workouts/raw/f3a0694a55a4380742a4ca317df8c3c4feabed3c/visual-squat.zip)
+is the immutable regression and visual control. Prior assignment tables
+preserve the earlier claims and results. The table here governs current
+work. REFERENCE-FIRST retains the measured acceptance gates.
+
+The existing isolated ankle control uses source
+`73727d6a93ef095c3954d8459b0cea17c11a3bfb` and 532 poses on a 0.25° grid.
+The calibrated six-pair check found zero intersections over its open-chain
+grid. Talocrural ranges are −25…+23° right and −16…+21° left. Subtalar
+ranges are −15…+9° right and −15…+8° left. Positive talocrural angle means
+dorsiflexion in the rig. The matrices use metres, +X anterior, +Y superior
+and +Z anatomical right. The tested angle domain describes these CT meshes.
+[Pinned report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.json)
+· [before/after player](https://github.com/AlexBorovinskiy/home-workouts/raw/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.zip).
+
+The isolated zero is the donor registration. The separately verified
+standing probe used +21° right and +19° left and preserved 2° talocrural
+reserve on both sides. A lower-leg linking test must use explicit contact
+assumptions, the original angle gates and a recorded first failure.
+[Standing control](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/98ad7a6740a0426716cf8b7e65f95a59229377c3/summary.json).
+
+| Assignment | Status and immutable inputs | Deliverable |
+|---|---|---|
+| JOINT-ATLAS-IMPORT · DEV/COORD | READY · live exporter source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [frozen eight-mesh report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.json) | Validate and document the exact browser data contract for reusing a frame in the next linked leg view. Check mesh IDs, coordinate axes and preservation of the known parent. Coordinate interface changes with CODEX before implementing. |
+| JOINT-AXIS-LANDMARKS · ANATOMY | READY · source `73727d6a93ef095c3954d8459b0cea17c11a3bfb`, [isolated axes and reference poses](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.json), [donor crop geometry](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4061442825c69106b69de1cbaa0cf63d07c8511c/registration.json) | Inspect the CT pivot and direction for both joints on each side. Record evidence or residual uncertainty and identify how the talar axis is transported when the talus moves. Distinguish donor, standing and physiological reference. |
+| JOINT-OPEN-CHAIN-QA · QA | READY · source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [frozen open-chain archive](https://github.com/AlexBorovinskiy/home-workouts/raw/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.zip) | Verify both endpoints, donor zero, angle signs, fixed parent transforms and the old hinge-only negative controls. Check the first offline atlas when published for orbit, side change, play, pause and reset. |
+| JOINT-PLANTED-VISUAL · TRAINER | READY · source `31987532ac76aa65e2fd0fb63e1ba3423d56da59`, [ankle controls](https://github.com/AlexBorovinskiy/home-workouts/raw/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.zip), [verified standing close-up](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/2dc580e19c090990f101b30ca5f82d8f918f1a20/stance-closeups.jpg) | Define visible acceptance cues for the isolated ankle and fixed-foot shank movement. Check direction of the shank, constant heel/forefoot placement and stable alignment in actual side and front poses. |
+
+### Completed donor reserve comparison
+
+The final donor-shape sensitivity has 4 qualified trials out of 24 under
+the original limits. One of six 2° bilateral reserve trials passed.
+None of the 4° or 6° trials passed. From the 2° start, separate descent and
+ascent solves returned to the exact standing matrices at 6.25° added knee
+flexion and 2.20 mm pelvis drop. Across the seven checked poses the
+maximum shell drift was 0.55 mm, bone clearance was at least 6.33 mm, and
+the minimum active support proxy margin was +6.85 mm. The compression
+profile was fixed and the scan's acquisition loading is unknown.
+
+Geometry source `525d817fe9785ebff98dcfebfcce4da46b2842eb` captured the
+actual CT matrices. The population-envelope validator rejected the donor
+MT1 input at 20.46 mm. The [corrected independent check](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47160639573)
+used the exact pinned donor CT medians and reproduced all support,
+angular and closure gates. ZIP SHA256
+`95e7aff2adfc56e753519a0dda68d05146a0bbca1767001408633c5ae8728408`.
+[Interactive archive](https://github.com/AlexBorovinskiy/home-workouts/raw/98ad7a6740a0426716cf8b7e65f95a59229377c3/soft-contact-stance.zip)
+· [summary](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/98ad7a6740a0426716cf8b7e65f95a59229377c3/summary.json).
+
+## Prior visual control target
 
 Deliver a complete, visually credible standing-to-standing squat on the
 existing 182 cm CT trainer rig. The standalone browser package shows front,
@@ -14,7 +68,7 @@ original acceptance gates.
 Integrate on `codex/reference-first` and publish only the derived browser
 preview on `preview/visual-squat`. The owner reviews any merge to `main`.
 
-## Active VISUAL-FIRST assignments
+## Prior VISUAL-FIRST assignments
 
 | ID and assignee | State | Deliverable and acceptance |
 | --- | --- | --- |
