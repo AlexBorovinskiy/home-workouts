@@ -1,0 +1,39 @@
+{
+  "repository": "AlexBorovinskiy/home-workouts",
+  "sourceCommit": "31987532ac76aa65e2fd0fb63e1ba3423d56da59",
+  "workflowRun": "https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47068823291",
+  "presentationSourceCommit": "31987532ac76aa65e2fd0fb63e1ba3423d56da59",
+  "presentationWorkflowRun": "https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47068823291",
+  "reportSha256": "71b2b2381644f751c910dd4834afe076dcb78f67a87dd60bff23c8b54955bd6a",
+  "controls": {
+    "nominalStance": {
+      "previewCommit": "ce46f315fe2471a7bdf5346a370e48c21c47085a",
+      "sourceCommit": "aa16e34bb4790a4839b41218c9a177d134084110",
+      "zipSha256": "26087e3e9f8ab6b5057f2bf0c8b02d46b27a64514b96446286b0dacccd09efb0",
+      "archive": "nominal-stance.zip",
+      "files": [
+        "nominal-stance.json"
+      ]
+    },
+    "visualSquat": {
+      "previewCommit": "f3a0694a55a4380742a4ca317df8c3c4feabed3c",
+      "sourceCommit": "901bfc65c728240894309b5c454948df5b79568a",
+      "zipSha256": "68628e4375b652d63b61b45120974e5b25179e5efbfe159e677d965d2efe015e",
+      "archive": "visual-squat.zip",
+      "files": [
+        "visual-squat.json",
+        "visual-squat-track.json"
+      ]
+    },
+    "stanceVariants": {
+      "previewCommit": "3d331ad07d204045381f5e3b96334b278df00db7",
+      "sourceCommit": "9f5d2725bbf7ec26b0677a171e5fc01b3f488846",
+      "zipSha256": "fe50cf94f81376f5aba759566fd5d866d7a92b7c88f83155cf355a418783a472",
+      "archive": "soft-contact-stance.zip",
+      "files": [
+        "soft-contact-stance.json"
+      ]
+    }
+  },
+  "fhsArchiveSha256": "03558c089ac51edb3f11d68ded575b5d090590b1ba51c5e631e3aa22950095da"
+}
