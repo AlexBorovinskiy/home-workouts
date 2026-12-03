@@ -42,3 +42,66 @@ jobs:
           path: ${{ runner.temp }}/vhm-feet/registration.json
           if-no-files-found: ignore
           retention-days: 7
+
+  publish-registration:
+    needs: extract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: vhm-male-foot-crops
+          path: ${{ runner.temp }}/vhm-feet
+      - name: Recheck crop digests and publish the standalone registration evidence
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          folder = Path(os.environ["RUNNER_TEMP"]) / "vhm-feet"
+          report_path = folder / "registration.json"
+          report = json.loads(report_path.read_bytes())
+          if report["status"] != "verified-native-cortical-alignment" or set(report["crops"]) != {"LEFT", "RIGHT"}:
+              raise SystemExit("Native CT alignment is incomplete")
+          for crop in report["crops"].values():
+              with (folder / crop["file"]).open("rb") as stream:
+                  digest = hashlib.file_digest(stream, "sha256").hexdigest()
+              if digest != crop["sha256"]:
+                  raise SystemExit("Foot-only CT volume checksum mismatch")
+          report["workflowSourceCommit"] = os.environ["GITHUB_SHA"]
+          report["workflowRun"] = f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}'
+          report_path.write_text(json.dumps(report, indent=2) + "\n")
+          PY
+          preview_ref=refs/heads/preview/vhm-foot-crop
+          if git ls-remote --exit-code origin "$preview_ref" >/dev/null; then
+            git fetch --no-tags origin "$preview_ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan vhm-foot-crop-preview
+          else
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/vhm-feet/registration.json" .
+          cp "$RUNNER_TEMP/vhm-feet/foot_left_registration.jpg" .
+          cp "$RUNNER_TEMP/vhm-feet/foot_right_registration.jpg" .
+          cat > README.md <<EOF_README
+          # Visible Human Male CT foot crops
+
+          The registration JSON records the original NIfTI affine, source-to-voxel map, crop affines and all mesh and volume hashes. The JPEGs show selected source mesh points on native CT slices.
+
+          The two foot-only NIfTI crops are in the [workflow artifact]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). The donor volumes are not stored in Git.
+
+          Source [BoneHub Educational Atlas](https://huggingface.co/datasets/BoneHub/visible-human-3d-models), CC BY 4.0. Coordinates are in the donor frame. The cortical alignment check provides no independent tissue segmentation or thickness measurement.
+          EOF_README
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md registration.json foot_left_registration.jpg foot_right_registration.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish donor foot registration from $GITHUB_SHA"
+            git push origin "HEAD:$preview_ref"
+          fi
