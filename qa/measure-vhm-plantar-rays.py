@@ -116,6 +116,14 @@ def quantiles(values):
     return {"p10Mm": float(lo), "medianMm": float(median), "p90Mm": float(hi)}
 
 
+def describe_intensity(values):
+    values = np.asarray(values)
+    if not values.size:
+        return None
+    percentiles = (0, 1, 5, 10, 25, 50, 75, 90, 95, 99, 100)
+    return {str(p): float(v) for p, v in zip(percentiles, np.percentile(values, percentiles))}
+
+
 def draw_review(data, mesh_to_crop, direction, sample, region_id, outfile):
     anchor = np.asarray(sample["bonePointLpsMm"])
     axis = np.cross(direction, [1., 0, 0])
@@ -128,7 +136,9 @@ def draw_review(data, mesh_to_crop, direction, sample, region_id, outfile):
     plane = anchor + horizontal[None, :, None]*axis + distance[:, None, None]*direction
     gray = sample_ct(data, mesh_to_crop, plane)
     image = Image.new("RGB", (width, height+75), "#111927")
-    scaled = (np.nan_to_num(gray, nan=-1050).clip(-850, 450) + 850)*(255/1300)
+    finite = gray[np.isfinite(gray)]
+    low, high = np.percentile(finite, [5, 98])
+    scaled = (np.nan_to_num(gray, nan=low).clip(low, high) - low)*(255/max(high-low, 1))
     image.paste(Image.fromarray(scaled.astype(np.uint8)).convert("RGB"), (0, 45))
     draw = ImageDraw.Draw(image)
     draw.text((10, 9), f"{region_id} | donor CT outward ray", fill="#edf6ff")
@@ -142,7 +152,7 @@ def draw_review(data, mesh_to_crop, direction, sample, region_id, outfile):
     if depth is not None:
         draw.ellipse((x-4, end-4, x+4, end+4), outline="#65e5ff", width=2)
         draw.text((x+12, end-4), f"{depth:.1f} mm (one ray)", fill="#65e5ff")
-    draw.text((10, height+53), "Preliminary border estimate. Voxel spacing ~1 mm.", fill="#b9c9dd")
+    draw.text((10, height+53), f"Native window {low:.0f}–{high:.0f}. Voxel spacing ~1 mm.", fill="#b9c9dd")
     image.save(outfile, quality=91)
 
 
@@ -158,11 +168,16 @@ def analyze(data, mesh_to_crop, points, faces, direction):
             "bonePointLpsMm": anchor.tolist(), "status": status, "thicknessMm": primary,
             "skinPointLpsMm": (anchor + primary*direction).tolist() if primary is not None else None,
             "byAirThresholdMm": {key: value for key, (value, _) in measured.items()},
+            "nativeIntensity": [round(float(value), 2) if np.isfinite(value) else None for value in profile],
         })
     usable = [row for row in rows if row["thicknessMm"] is not None]
     nominal = quantiles([row["thicknessMm"] for row in usable])
     summary = {
         "areaSampledMm2": area, "rays": len(rows), "usableRays": len(usable),
+        "nativeIntensityAtOffsetsMm": {
+            str(offset): describe_intensity(profiles[:, i][np.isfinite(profiles[:, i])])
+            for i, offset in enumerate(OFFSET_MM) if offset % 2 == 0
+        },
         "thickness": nominal,
         "thresholdSensitivity": {str(t): quantiles([
             row["byAirThresholdMm"][str(t)] for row in rows if row["byAirThresholdMm"][str(t)] is not None
@@ -217,6 +232,8 @@ def main():
         "voxelSpacingMm": crops["originalVoxelSpacingMm"], "voxelCoordinates": "Donor STL native LPS millimetres.",
         "primaryAirThresholdHu": PRIMARY_AIR_HU, "airThresholdsHu": AIR_THRESHOLDS_HU,
         "airPersistenceMm": AIR_MIN_RUN_MM, "rayPitchMm": float(OFFSET_MM[1] - OFFSET_MM[0]),
+        "nativeIntensityOffsetsMm": OFFSET_MM.tolist(),
+        "cropNativeIntensity": {side: describe_intensity(data[::3, ::3, ::3]) for side, (data, _, _) in bilateral.items()},
         "meshResidualLimitMm": MAX_MESH_RESIDUAL_MM, "regions": {},
     }
     for region in patches["regions"]:
