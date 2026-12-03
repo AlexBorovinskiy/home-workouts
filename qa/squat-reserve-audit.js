@@ -622,8 +622,9 @@ window.__squatReserveAudit=async(reference=null)=>{
    const {captureVisualSquatMeshTransforms,visualSquatMeshKey}=await import("/qa/ct-visual-squat-orbit.mjs");
    const {runSoftContactMotion}=await import("/qa/ct-soft-contact-motion.mjs");
    const {strictStanceStarts,tightenedSubtalarRanges,strictStanceResidual}=await import("/qa/ct-soft-contact-strict.mjs");
+   const {donorMorphologyId,donorStanceStarts,donorMotionStarts}=await import("/qa/ct-soft-contact-donor.mjs");
    const {renderSoftContactComparison}=await import("/qa/ct-soft-contact-view.mjs");
-   const {nominalStance,visualSquat,visualTrack,strictStance}=reference.softContactStance;
+   const {nominalStance,visualSquat,visualTrack,strictStance,donorStance}=reference.softContactStance;
    const source={
     prototype:"c85a79e48a55b07ce60ab4cfbc649c393f506728",
     nominalPreview:"ce46f315fe2471a7bdf5346a370e48c21c47085a",
@@ -669,8 +670,10 @@ window.__squatReserveAudit=async(reference=null)=>{
    };
    const contactMatrices=rig=>Object.fromEntries(regions.map(({bone})=>
     [bone,world(patchMeshes.get(bone),rig).multiply(restMatrixByKey.get(bone)).toArray()]));
-   const morphologyIds=Object.keys(softContactMorphologies);
-   const patchProfiles=Object.fromEntries(morphologyIds.map(id=>[id,applySoftContactMorphology(regions,id)]));
+   const morphologies=donorStance ?
+    {...softContactMorphologies,[donorMorphologyId]:donorStance.thicknessMm} : softContactMorphologies;
+   const morphologyIds=Object.keys(morphologies);
+   const patchProfiles=Object.fromEntries(morphologyIds.map(id=>[id,applySoftContactMorphology(regions,id,morphologies)]));
    const buildPose=(id,ground,track,diagnostics,{standing=null,compression=moderateCompression(regions),sensitivity=false,morphology="nominal"}={})=>{
     const {meshKeys,matrices}=track,regionContactMatrices=contactMatricesFromTrack(regions,meshKeys,matrices);
     const modes=contactModes(patchProfiles[morphology],regionContactMatrices,ground,compression,standing);
@@ -737,13 +740,16 @@ window.__squatReserveAudit=async(reference=null)=>{
     }
     const fitRows=[];
     const settings=[6,3,0].flatMap(reserve=>[1.1,1.25].flatMap(widthScale=>[16,24].map(yaw=>({reserve,widthScale,yaw}))));
-    const configurations=strictStance?strictStanceStarts(strictStance).map(({seed:seedTrial,pads,method})=>({
+    const configurations=donorStance?donorStanceStarts(donorStance.trials).map(({seed:seedTrial,pads,reserve:reserveGoal})=>({
+     morphology:donorMorphologyId,calibrationModel:"nominal",ranges:nominalRanges,seedTrial,pads,
+     method:"donor-reference-shape",reserveGoal
+    })):strictStance?strictStanceStarts(strictStance).map(({seed:seedTrial,pads,method})=>({
      morphology:seedTrial.morphology,calibrationModel:"nominal",ranges:nominalRanges,seedTrial,pads,method
     })):morphologyIds.flatMap(morphology=>[
      {morphology,calibrationModel:"nominal",ranges:nominalRanges,seedTrial:nominalTrial},
      {morphology,calibrationModel:"sampled-stance",ranges:historicalRanges,seedTrial:coupledTrial}
     ]);
-    for(const {morphology,calibrationModel,ranges,seedTrial,pads,method} of configurations){
+    for(const {morphology,calibrationModel,ranges,seedTrial,pads,method,reserveGoal} of configurations){
      const patches=patchProfiles[morphology],preferredCompression=moderateCompression(patches);
      const supportFit=rig=>fitBoundedSoftContact(patches,contactMatrices(rig),undefined,{preferredCompression});
      const padFitResidual=(soft,b,geometry)=>{
@@ -757,17 +763,19 @@ window.__squatReserveAudit=async(reference=null)=>{
       }
       return b.proxies.map(({point})=>3*Math.max(0,5-(polygon.length>=3?margin(polygon,vec(point)):-25)));
      };
-     const search=method?[{reserve:0,widthScale:clamp(seedTrial.widthMm/shoulderWidthMm,1.10,1.26),
+     const search=method?[{reserve:reserveGoal??0,widthScale:clamp(seedTrial.widthMm/shoulderWidthMm,1.10,donorStance?1.295:1.26),
       yaw:clamp((Math.abs(seedTrial.yawDeg.r)+Math.abs(seedTrial.yawDeg.l))/2,10,26)}]:settings;
      for(const [index,{reserve,widthScale,yaw}] of search.entries()){
       let seed=[...sideNames.flatMap(s=>{
        const p=seedTrial.parameters[s];return [...p.slice(0,3),p[4],p[5]];
       }),seedTrial.knees.r,seedTrial.knees.l,seedTrial.leanDeg];
       if(yaw===16&&widthScale===1.25)for(const i of [10,11])seed[i]=Math.max(4,seed[i]);
+      if(donorStance&&reserve>=4)for(const i of [10,11])seed[i]=Math.max(3,seed[i]);
       const widthGoal=widthScale*shoulderWidthMm;
       let fitted;
       const continuation=[];
-      const stageRanges=method?tightenedSubtalarRanges(nominalRanges,historicalRanges,method):[ranges];
+      const stageRanges=method&&!donorStance?
+       tightenedSubtalarRanges(nominalRanges,historicalRanges,method):[ranges];
       for(const [stage,subtalarRangeBySide] of stageRanges.entries()){
        fitted=fitStance(seed,widthGoal,yaw,{reserve,subtalarRangeBySide,supportFit,padFitResidual,
         flatWeight:method?4:25,widthWeight:method ? .35 : .7,widthCapWeight:2,widthCapMm:widthRangeMm[1]-3,
@@ -802,7 +810,9 @@ window.__squatReserveAudit=async(reference=null)=>{
        geometry:patellaHits.length===0&&checks.crossHits.length===0&&Object.values(jointGates).every(g=>
         g.ankleAllowed&&g.subtalarAllowed&&g.hipAllowed&&!g.meshHits.length&&!g.distalMeshHits.length)
       };
-      const id=method?morphology+"-nominal-strict-"+(fitRows.length+1):morphology+"-"+calibrationModel+"-"+(index+1);
+      const id=method ?
+       morphology+"-nominal-"+(donorStance?"":"strict-")+(fitRows.length+1) :
+       morphology+"-"+calibrationModel+"-"+(index+1);
       const row={id,morphology,calibrationModel,reserveSeedDeg:reserve,parameters:p.legs,
        knees:p.knee,leanDeg:p.lean,floorY,widthMm:width,signedWidthMm,yawDeg:{r:forward[0],l:forward[1]},
        support,active,checks,jointGates,patellaHits,fullBoneFloor,compression:soft.compression,floorIntervals:soft.intervals,
@@ -813,21 +823,30 @@ window.__squatReserveAudit=async(reference=null)=>{
       await new Promise(resolve=>setTimeout(resolve,0));
      }
     }
+    const jointReserve=trial=>Math.min(...Object.values(trial.row.jointGates).map(g=>g.ankleReserveDeg));
     const rank=(a,b)=>Number(b.row.passed)-Number(a.row.passed)||
      Object.values(a.row.gates).filter(x=>!x).length-Object.values(b.row.gates).filter(x=>!x).length||
-     Math.min(...Object.values(b.row.jointGates).map(g=>g.ankleReserveDeg))-
-     Math.min(...Object.values(a.row.jointGates).map(g=>g.ankleReserveDeg))||a.row.score-b.row.score;
+     jointReserve(b)-jointReserve(a)||a.row.score-b.row.score;
     const sorted=fitRows.slice().sort(rank);
     const qualified=sorted.filter(x=>x.row.passed);
     const favored=qualified.find(x=>x.row.calibrationModel==="nominal"&&x.row.morphology==="nominal")??
      qualified.find(x=>x.row.calibrationModel==="nominal")??qualified[0];
+    const reserveStudy=donorStance?{
+     bestQualified:qualified[0]?{id:qualified[0].row.id,widthMm:qualified[0].row.widthMm,
+      minimumAnkleReserveDeg:jointReserve(qualified[0])}:null,
+     targets:[0,2,4,6].map(target=>{
+      const samples=fitRows.filter(x=>x.row.reserveSeedDeg===target);
+      return {requestedDeg:target,checked:samples.length,qualified:samples.filter(x=>x.row.passed).length};
+     })
+    }:null;
     const starts=new Map();
     for(const trial of [favored,...qualified].filter(Boolean)){
      const key=trial.row.morphology+"/"+trial.row.calibrationModel;
      if(!starts.has(key))starts.set(key,trial);
     }
     const motionTrials=[];
-    for(const candidate of starts.values()){
+    const motionStarts=donorStance?donorMotionStarts(qualified):[...starts.values()];
+    for(const candidate of motionStarts){
      floorY=candidate.row.floorY;
      for(const side of sideNames)contexts[side].targets=baselineTargets[side];
      const motion=await runSoftContactMotion({
@@ -837,7 +856,8 @@ window.__squatReserveAudit=async(reference=null)=>{
       boneFloor:rig=>Math.min(...sideNames.map(side=>boneFloor(side,rig,floorY).minGapMm))
      });
      motionTrials.push({candidate,motion});
-     if(candidate.row.calibrationModel==="nominal"&&motion.returnedToStanding&&motion.peakKneeDeg>=motion.targetKneeDeg)break;
+     if(!donorStance&&candidate.row.calibrationModel==="nominal"&&motion.returnedToStanding&&
+        motion.peakKneeDeg>=motion.targetKneeDeg)break;
     }
     const bestMotion=motionTrials.slice().sort((a,b)=>
      Number(Boolean(b.motion.returnedToStanding))-Number(Boolean(a.motion.returnedToStanding))||
@@ -849,7 +869,9 @@ window.__squatReserveAudit=async(reference=null)=>{
     const pose=buildPose(selected?"soft-stance":"soft-stance-candidate",shown.row.floorY,capture(shown.p.r),shown.row,
      {compression:shown.row.compression,sensitivity:true,morphology:shown.row.morphology});
     const fitReport={trials:fitRows.map(({row})=>row),selected:selected?.row.id??null,comparison:pose,
+     ...(reserveStudy?{reserveStudy}:{}),
      motionComparisons:motionTrials.map(({candidate,motion})=>({stance:candidate.row.id,status:motion.status,
+      sourceTrialId:candidate.row.sourceTrialId??null,stanceWidthMm:candidate.row.widthMm,stanceMinAnkleReserveDeg:jointReserve(candidate),
       returnMethod:motion.returnMethod??null,
       returnedToStanding:motion.returnedToStanding??false,peakKneeDeg:motion.peakKneeDeg??0,depthMm:motion.depthMm??0})),
      status:selected?"qualified-soft-contact-stance":"diagnostic-candidate"};
@@ -877,7 +899,9 @@ window.__squatReserveAudit=async(reference=null)=>{
       axes:ctReport.axes,commonTranslationM:ctReport.commonTranslationM,source:ctReport.source}},regions,replay,fit:fitReport,views,
      calibration:{units:"metres; positive gap is above floor, column-major local-to-world",nominalRanges,historicalRanges,
       talocruralRanges:Object.fromEntries(sideNames.map(s=>[s,contexts[s].range])),widthRangeMm,
-      supportThresholds:softContactThresholds,activePatchThresholdMm:.25,morphologiesMm:softContactMorphologies,
+      supportThresholds:softContactThresholds,activePatchThresholdMm:.25,morphologiesMm:morphologies,
+      ...(donorStance?{donorShapeSensitivity:{...donorStance.provenance,startingReservesDeg:[0,2,4,6],
+       referenceThickness:"Side-specific bone-to-skin medians from one CT acquisition. Reused as a fixed geometric reference across the sensitivity run. Reference loading and compressibility were not measured."}}:{}),
       footRegistration:"BoneHub Visible Human Male CT. Plantar cap from original triangle vertices sharing validated rig matrices. Positions SHA256 describes the parsed mesh buffer.",
       pressureModel:"Uniform extrusion along each registered patch normal, thickness t0*(1-c); no loads or donor soft segmentation inferred.",
       sensitivity:"Three population-informed thickness profiles and 16 heel/forefoot compression pairs per pose. Displayed replay compression fixed at heel 0.4 and forefoot 0.3 across all poses.",

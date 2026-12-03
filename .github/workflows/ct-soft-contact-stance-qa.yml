@@ -1,18 +1,18 @@
-name: CT soft-contact strict stance
+name: CT soft-contact donor-shape stance
 on:
   push:
-    branches: ['codex/soft-contact-stance-strict']
+    branches: ['codex/soft-contact-stance-donor']
   workflow_dispatch:
 permissions:
   contents: read
 env:
-  CT_SOFT_CONTACT_STANCE_STRICT: '1'
+  CT_SOFT_CONTACT_STANCE_DONOR: '1'
 concurrency:
   group: ct-soft-contact-stance-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   pilot:
-    if: github.ref == 'refs/heads/codex/soft-contact-stance-strict'
+    if: github.ref == 'refs/heads/codex/soft-contact-stance-donor'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -86,7 +86,7 @@ jobs:
                       archive.write(file, file.name)
           PY
           cd "$GITHUB_WORKSPACE"
-          preview_ref=refs/heads/preview/soft-contact-stance-strict
+          preview_ref=refs/heads/preview/soft-contact-stance-donor
           if git ls-remote --exit-code origin "$preview_ref" >/dev/null; then
             git fetch --no-tags origin "$preview_ref"
             git switch --detach FETCH_HEAD

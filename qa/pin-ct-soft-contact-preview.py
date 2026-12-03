@@ -53,6 +53,8 @@ def main():
         "motion": {k: motion[k] for k in ("status", "peakKneeDeg", "depthMm", "returnedToStanding", "returnMethod") if k in motion},
         "renderedViews": len(report["views"]),
     }
+    if "reserveStudy" in fit:
+        summary["reserveStudy"] = fit["reserveStudy"]
     regions = {
         "sourceCommit": args.source,
         "reportSha256": report_sha,

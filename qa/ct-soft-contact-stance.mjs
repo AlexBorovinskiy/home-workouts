@@ -11,10 +11,14 @@ export const softContactMorphologies = Object.freeze({
   'medial-thick': Object.freeze({heel: 16, mt1: 18, mt5: 7.4}),
 });
 
-export function applySoftContactMorphology(regions, id) {
-  const profile = softContactMorphologies[id];
+export function applySoftContactMorphology(regions, id, morphologies = softContactMorphologies) {
+  const profile = morphologies[id];
   if (!profile) throw new Error('Unknown plantar morphology ' + id);
-  return regions.map(region => ({...region, thickness: profile[region.region] * .001}));
+  return regions.map(region => {
+    const thicknessMm = profile[region.id] ?? profile[region.region];
+    if (!Number.isFinite(thicknessMm) || thicknessMm <= 0) throw Error('Missing plantar thickness for ' + region.id);
+    return {...region, thickness: thicknessMm * .001};
+  });
 }
 
 export const softContactThresholds = Object.freeze({gapMm: 5, penetrationMm: .02});

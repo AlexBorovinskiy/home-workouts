@@ -7,6 +7,7 @@ import http from 'node:http';
 import { loadCTReference } from './ct-reference-input.mjs';
 import {createSoftContactPlayer} from './ct-soft-contact-player.mjs';
 import {checkSoftContactPlayer} from './check-ct-soft-contact-player.mjs';
+import {donorThicknessProfile} from './ct-soft-contact-donor.mjs';
 import {loadPelvisPixelPicks} from './ct-pelvis-pixel-picks.mjs';
 import {createReferencePlaybackPage, createVisualSquatPlaybackPage, referencePlaybackPrefix,
  referencePlaybackViews, visualSquatPlaybackPrefix,visualSquatComparisonFiles} from './ct-reference-playback.mjs';
@@ -156,9 +157,18 @@ async function saveSoftContactStance(){
   ['nominal-stance.json','visual-squat.json','visual-squat-track.json','controls.json'].map(input));
  const strictStance=process.env.CT_SOFT_CONTACT_STANCE_STRICT==='1' ?
   (await input('soft-contact-stance.json')).fit.trials : null;
+ let donorStance;
+ if(process.env.CT_SOFT_CONTACT_STANCE_DONOR==='1'){
+  const [rays,seeds]=await Promise.all([input('plantar-rays.json'),input('strict-stance-seeds.json')]);
+  if(rays.workflowSourceCommit!==controls.donorPlantarRays.sourceCommit)
+   throw Error('Wrong native donor measurement source');
+  donorStance={thicknessMm:donorThicknessProfile(rays),trials:seeds.fit.trials,
+   provenance:{...controls.donorPlantarRays,scope:rays.scope,patchRelease:rays.patchRelease,
+    mt1:"Bone-to-skin distance includes the sesamoid path. No separate sesamoid height is added."}};
+ }
  log('SOFT CONTACT: evaluate CT poses');
  const {softContactStance:report,pictures}=await page.evaluate(softContactStance=>
-  window.__squatReserveAudit({softContactStance}),{nominalStance,visualSquat,visualTrack,strictStance});
+  window.__squatReserveAudit({softContactStance}),{nominalStance,visualSquat,visualTrack,strictStance,donorStance});
  if(report?.regions?.length!==6||!Array.isArray(report.replay)||report.replay.length<6)
   throw Error('Missing bilateral soft-contact replay');
  report.controls=controls;

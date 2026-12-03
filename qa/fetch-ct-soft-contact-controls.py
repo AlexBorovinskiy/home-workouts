@@ -24,6 +24,36 @@ CONTROLS = {
         "files": ["visual-squat.json", "visual-squat-track.json"],
     },
 }
+DONOR_STANCE_CONTROL = {
+    "previewCommit": "42d38dae932939a59e410a65951e3af1292abfc8",
+    "sourceCommit": "31987532ac76aa65e2fd0fb63e1ba3423d56da59",
+    "zipSha256": "a544b50fdf14279510e631b979ff0ce799d494e8b916f928c3545683218bd5fb",
+    "archive": "strict-stance-seeds.zip",
+    "files": ["soft-contact-stance.json"],
+}
+DONOR_RAY_CONTROL = {
+    "previewCommit": "597560ccfc1b06842d0b9575e79016ee74d9ccd6",
+    "sourceCommit": "0fdda5ee73f374bae9e3945771c1c9a57529d11a",
+    "jsonSha256": "80fff6878dec17317f5146e0d3a7c8827a706999bbf873b73ba42c59c6c71a08",
+    "file": "plantar-rays.json",
+}
+
+
+def fetch(directory, commit, remote_name, digest, local_name=None):
+    target = directory / (local_name or remote_name)
+    if not target.is_file():
+        temporary = target.with_suffix(".part")
+        subprocess.run([
+            "curl", "--fail", "--silent", "--show-error", "--location", "--retry", "3",
+            "--max-time", "120", REPOSITORY + commit + "/" + remote_name,
+            "--output", str(temporary),
+        ], check=True)
+        if hashlib.sha256(temporary.read_bytes()).hexdigest() != digest:
+            raise SystemExit(f"Checksum mismatch: {temporary}")
+        temporary.replace(target)
+    if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+        raise SystemExit(f"Checksum mismatch: {target}")
+    return target
 
 
 def main():
@@ -38,23 +68,19 @@ def main():
             "archive": "soft-contact-stance.zip",
             "files": ["soft-contact-stance.json"],
         }
-    for control in controls.values():
-        target = directory / control["archive"]
-        if not target.is_file():
-            temporary = target.with_suffix(".part")
-            subprocess.run([
-                "curl", "--fail", "--silent", "--show-error", "--location", "--retry", "3",
-                "--max-time", "120", REPOSITORY + control["previewCommit"] + "/" + target.name,
-                "--output", str(temporary),
-            ], check=True)
-            if hashlib.sha256(temporary.read_bytes()).hexdigest() != control["zipSha256"]:
-                raise SystemExit(f"Checksum mismatch: {temporary}")
-            temporary.replace(target)
-        if hashlib.sha256(target.read_bytes()).hexdigest() != control["zipSha256"]:
-            raise SystemExit(f"Checksum mismatch: {target}")
+    donor = os.environ.get("CT_SOFT_CONTACT_STANCE_DONOR") == "1"
+    if donor:
+        controls["donorStrictSeeds"] = DONOR_STANCE_CONTROL
+    for label, control in controls.items():
+        remote_name = "soft-contact-stance.zip" if label == "donorStrictSeeds" else control["archive"]
+        target = fetch(directory, control["previewCommit"], remote_name, control["zipSha256"], control["archive"])
         with ZipFile(target) as archive:
             for name in control["files"]:
-                (directory / name).write_bytes(archive.read(name))
+                local_name = "strict-stance-seeds.json" if label == "donorStrictSeeds" else name
+                (directory / local_name).write_bytes(archive.read(name))
+    if donor:
+        fetch(directory, DONOR_RAY_CONTROL["previewCommit"], DONOR_RAY_CONTROL["file"], DONOR_RAY_CONTROL["jsonSha256"])
+        controls["donorPlantarRays"] = DONOR_RAY_CONTROL
     (directory / "controls.json").write_text(json.dumps(controls, indent=2) + "\n")
 
 
