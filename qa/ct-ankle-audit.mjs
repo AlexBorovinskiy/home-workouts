@@ -1,5 +1,6 @@
 import {ctAnkleRangeReport} from './ct-ankle-motion.mjs';
 import {createVisualAnkleContactCheck} from './ct-visual-squat-contacts.mjs';
+import {ankleAtlasFrame,captureCtAnkleAtlasMeshes} from './ct-ankle-atlas-capture.mjs';
 
 const bones = ['TIBIA', 'FIBULA', 'TALUS', 'CALCANEUS'];
 const pairs = bones.flatMap((name, i) => bones.slice(i+1).map(other => [name, other]));
@@ -24,9 +25,15 @@ export function ankleImageName(side, joint, view, version, index) {
 }
 
 export async function auditCtAnkle({
-  THREE, contexts, neutral, referenceSequence, makePose, world, collisionHit, depthLines, closeup,
+  THREE, contexts, neutral, referenceSequence, makePose, world, collisionHit, depthLines, closeup, captureAtlas,
 }) {
   const pictures = [], report = {referenceSequence, stepDeg:.25, sides:{}};
+  const atlas = captureAtlas ? {
+    version:1,
+    referenceSequence,
+    coordinates:"Metres; +X anterior, +Y superior, +Z right; column-major local-to-world",
+    sides:{},
+  } : null;
   const axisDeviation = (a,b) => Math.acos(Math.min(1,Math.max(-1,a.clone().normalize().dot(b.clone().normalize()))))*180/Math.PI;
 
   for (const side of Object.keys(sides)) {
@@ -57,10 +64,16 @@ export async function auditCtAnkle({
       motions:{},
     };
     report.sides[side]=row;
+    if(atlas)atlas.sides[side]={
+      axes:{ankle:{pivotM:row.talocrural.pivotM,axis:row.talocrural.calibratedAxis},
+        subtalar:{pivotM:row.subtalar.pivotM,axis:row.subtalar.axis}},
+      motions:{},
+    };
 
     for (const joint of Object.keys(jointLabel)) {
       const sub = joint === 'subtalar', range = sub ? c.extension.originalRange : c.range;
       const pose = (a, version) => c.applyLower(makePose(),sub?0:a,sub?a:0,null,version==='after');
+      const frames=[];
       const dense = angles(range,.25).map(angle=>{
         const before=pose(angle,'before'),after=pose(angle,'after');
         const unchanged = sub ? ['TIBIA','FIBULA','TALUS'] : ['TIBIA'];
@@ -69,13 +82,14 @@ export async function auditCtAnkle({
           const calcnFromTalus = rig => rig.moves.get('talus_'+side).clone().invert().multiply(rig.moves.get('calcn_'+side));
           independenceError=Math.max(independenceError,error(calcnFromTalus(neutral),calcnFromTalus(after)));
         }
+        if(atlas)frames.push({angle,matrices:ankleAtlasFrame(c,world,after)});
         return {angle,before:hitPairs(getWorld(before)).map(pair=>pair.join('–')),
           after:hitPairs(getWorld(after)).map(pair=>pair.join('–')),independenceError};
       });
       const zero=pose(0,'after');
       const neutralError=Math.max(...bones.map(name=>error(standingWorld(name),getWorld(zero)(name))));
       const rendered=[];
-      for (const [i,angle] of angles(range,4).entries()) {
+      for (const [i,angle] of (closeup?angles(range,4):[]).entries()) {
         const check=dense.find(sample=>sample.angle===angle);
         rendered.push(check);
         for (const version of Object.keys(versions)) {
@@ -106,7 +120,15 @@ export async function auditCtAnkle({
         afterHitFrames:dense.filter(item=>item.after.length).length,
         dense, rendered,
       };
+      if(atlas)atlas.sides[side].motions[joint]={
+        range:[...range],
+        frames:frames.map((frame,index)=>({...frame,intersections:dense[index].after})),
+      };
     }
   }
-  return {ctAnkle:report,pictures};
+  if(atlas){
+    const nativeMeshes=await captureCtAnkleAtlasMeshes(contexts);
+    for(const [side,meshes] of Object.entries(nativeMeshes))atlas.sides[side].meshes=meshes;
+  }
+  return {ctAnkle:report,pictures,...(atlas?{atlas}:{})};
 }

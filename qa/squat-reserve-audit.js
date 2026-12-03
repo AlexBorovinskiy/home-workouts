@@ -598,8 +598,9 @@ window.__squatReserveAudit=async(reference=null)=>{
    try{
     $("#sequence").value=model.reference;choose();$("#region").value="all";$("#links").checked=false;
     const audit=await auditCtAnkle({THREE,contexts,neutral,referenceSequence:model.reference,makePose:()=>original(model,ref),
-     world,collisionHit,depthLines,closeup});
+     world,collisionHit,depthLines,closeup:reference.jointAtlas?null:closeup,captureAtlas:reference.jointAtlas});
     audit.ctAnkle.registration=lowerCTReport;
+    if(audit.atlas)audit.atlas.registration=lowerCTReport;
     return audit;
    }finally{
     delete window.__visualSquatCapturing;

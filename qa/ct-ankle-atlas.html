@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лаборатория голеностопа · КТ-риг</title>
+<style>
+  :root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#0b111c;color:#e9f0fa;--muted:#a4b7ce;--line:#35445d;--panel:#151e2f}
+  *{box-sizing:border-box}body{margin:0}main{max-width:1260px;margin:auto;padding:clamp(16px,3vw,40px)}
+  h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.15;margin:0 0 .45rem}p{margin:.4rem 0 1rem;color:var(--muted)}
+  .layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(285px,1fr);gap:18px;margin-top:1.4rem}
+  .stage{position:relative;min-width:0;height:clamp(410px,65vh,690px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a1321}
+  canvas{display:block;width:100%;height:100%;touch-action:none}.caption{position:absolute;left:1rem;top:.9rem;pointer-events:none;color:#c5d8ef}
+  #error{position:absolute;inset:auto 1rem 1rem;padding:.7rem;background:#412326;border-radius:8px;color:#ffd2c5}
+  .panel{border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--panel);min-width:0}
+  .panel p{font-size:.92rem}.regions{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}
+  label{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;color:var(--muted)}
+  button,select{min-width:0;max-width:100%;font:inherit;color:inherit;background:#202e44;border:1px solid #536984;border-radius:8px;min-height:42px;padding:.4rem .58rem}
+  button{cursor:pointer}button[aria-pressed=true]{color:#102234;background:#a5d6fb}
+  label.toggle{display:flex;align-items:center;gap:.45rem;margin-top:.75rem}input[type=range]{width:100%;margin:.5rem 0 0;accent-color:#a5d6fb}
+  input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #acd9fb;outline-offset:3px}
+  .angles{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;gap:8px;color:var(--muted)}
+  output#angle{display:block;font-size:1.75rem;color:#e9f0fa;margin-top:.65rem;font-variant-numeric:tabular-nums}
+  .buttons,.legend{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem}
+  .legend{font-size:.9rem;color:var(--muted);gap:.4rem .8rem}.legend span::before{content:"";display:inline-block;width:.68rem;height:.68rem;margin-right:.35rem;border-radius:50%;background:var(--sample)}
+  dl{margin:.9rem 0 .15rem;display:grid;grid-template-columns:1fr auto;gap:.4rem .8rem}
+  dt{color:var(--muted);font-size:.88rem}dd{margin:0;font-variant-numeric:tabular-nums}
+  @media(max-width:820px){.layout{grid-template-columns:1fr;gap:12px}.stage{height:clamp(330px,52vh,500px)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Лаборатория голеностопа</h1>
+<p>Изолированное движение на КТ-сетках. Перетащите модель для поворота камеры, используйте колесо или жест для приближения.</p>
+<div class="layout">
+  <section class="stage" aria-label="Интерактивная модель сустава">
+    <canvas id="model" aria-label="Трёхмерная модель большеберцовой, малоберцовой, таранной и пяточной костей"></canvas>
+    <div class="caption" id="caption"></div>
+    <p id="error" role="status" hidden></p>
+  </section>
+  <section class="panel" aria-label="Управление движением">
+    <div class="regions">
+     <label>Сторона<select id="side"><option value="r">Правая</option><option value="l">Левая</option></select></label>
+     <label>Сустав<select id="joint"><option value="ankle">Голеностопный</option><option value="subtalar">Подтаранный</option></select></label>
+    </div>
+    <output id="angle" for="seek"></output>
+    <input id="seek" type="range" aria-label="Угол сустава" step="1" min="0">
+    <div class="angles"><span id="min"></span><span id="max"></span></div>
+    <div class="buttons"><button type="button" id="play">Воспроизвести</button><button type="button" id="reset">К 0°</button></div>
+    <div class="buttons" aria-label="Ракурс">
+     <button type="button" data-view="front" aria-pressed="false">Спереди</button>
+     <button type="button" data-view="side" aria-pressed="false">Сбоку</button>
+     <button type="button" data-view="oblique" aria-pressed="true">Три четверти</button>
+    </div>
+    <label class="toggle"><input id="axes" type="checkbox" checked>Оси и центры суставов</label>
+    <dl><dt>Проверено поз</dt><dd id="samples"></dd><dt>Пересечения в 6 парах</dt><dd id="hits"></dd><dt>Контроль простого шарнира</dt><dd id="control"></dd></dl>
+    <p id="neutral"></p>
+    <p>Проверенный диапазон относится к геометрии КТ-рига. Физиологическая амплитуда требует отдельного измерения.</p>
+  </section>
+</div>
+<div class="legend" aria-label="Цвета костей и осей">
+  <span style="--sample:#bca8f7">Большеберцовая</span><span style="--sample:#8fd4f5">Малоберцовая</span>
+  <span style="--sample:#f5ba65">Таранная</span><span style="--sample:#a6deb3">Пяточная</span>
+  <span style="--sample:#f9dd79">Ось голеностопа</span><span style="--sample:#65e8c1">Подтаранная ось</span>
+</div>
+</main>
+<script type="application/json" id="atlas-data"><!--ATLAS_JSON--></script>
+<script><!--ATLAS_SCRIPT--></script>
+</body>
+</html>

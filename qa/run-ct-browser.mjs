@@ -20,7 +20,8 @@ async function loadRetargetInput() {
 const retargetInput=await loadRetargetInput();
 const visualTrackFile=process.env.CT_VISUAL_SQUAT_TRACK;
 const visualRequested=process.env.CT_VISUAL_SQUAT==='1'||Boolean(visualTrackFile);
-const ankleRequested=process.env.CT_ANKLE_MODULE==='1';
+const ankleAtlasRequested=process.env.CT_JOINT_ANKLE_ATLAS==='1';
+const ankleRequested=process.env.CT_ANKLE_MODULE==='1'||ankleAtlasRequested;
 if((visualRequested||ankleRequested)&&retargetInput||visualRequested&&ankleRequested)
  throw Error('Run isolated ankle, visual squat and reference QA separately');
 const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
@@ -75,11 +76,19 @@ async function waitServer(){
  throw Error('Local HTTP server failed');
 }
 async function saveCtAnkle(){
- const {ctAnkle,pictures}=await page.evaluate(()=>window.__squatReserveAudit({ankleModule:true}));
+ const {ctAnkle,pictures,atlas}=await page.evaluate(jointAtlas=>window.__squatReserveAudit({ankleModule:true,jointAtlas}),ankleAtlasRequested);
  if(!ctAnkle?.sides?.l||!ctAnkle?.sides?.r||!Array.isArray(pictures))throw Error('No bilateral CT ankle replay');
  const folder=path.join(output,'ankle');
  await fs.mkdir(folder,{recursive:true});
  await fs.writeFile(path.join(folder,'ct-ankle.json'),JSON.stringify(ctAnkle,null,2));
+ if(ankleAtlasRequested){
+  if(!atlas?.sides?.r||!atlas?.sides?.l)throw Error('Missing native CT atlas payload');
+  await fs.writeFile(path.join(folder,'ct-ankle-atlas-data.json'),JSON.stringify(atlas));
+  log('CT ANKLE ATLAS',Object.fromEntries(Object.entries(atlas.sides).map(([side,{meshes,motions}])=>[
+   side,{meshes:meshes.length,samples:Object.fromEntries(Object.entries(motions).map(([joint,m])=>[joint,m.frames.length]))}]
+  )));
+  return;
+ }
  for(const {name,data} of pictures){
   if(typeof data!=='string'||data.length<1000||!/^ankle-[rl]-(ankle|subtalar)-(side|front)-(before|after)-[0-9]{3}\.jpg$/.test(name))
    throw Error('Invalid CT ankle frame '+name);

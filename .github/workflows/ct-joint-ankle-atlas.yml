@@ -1,0 +1,108 @@
+name: CT joint-first ankle atlas
+on:
+  push:
+    branches: ['codex/joint-first-ankle-atlas']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ct-joint-ankle-atlas-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  atlas:
+    if: github.ref == 'refs/heads/codex/joint-first-ankle-atlas'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ct-browser
+      - name: Fetch the pinned isolated-ankle and donor stance controls
+        run: |
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.json' -o "$RUNNER_TEMP/ankle-control.json"
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/98ad7a6740a0426716cf8b7e65f95a59229377c3/summary.json' -o "$RUNNER_TEMP/ankle-standing.json"
+          printf '%s  %s\n' \
+            2eca974587b006453ea9c5ce29d0081a0c5936b42684428acefa3da1b3de56b3 "$RUNNER_TEMP/ankle-control.json" \
+            b4ce6ee5eba0a35b364777c80a9ad8fc7b9004fc27b8020f39ad0b8d16a05c88 "$RUNNER_TEMP/ankle-standing.json" | sha256sum -c
+      - name: Export the native CT meshes and calibrated pose matrices
+        env:
+          CT_JOINT_ANKLE_ATLAS: '1'
+        run: node qa/run-ct-browser.mjs
+      - name: Verify the geometry and build the offline 3D atlas
+        run: |
+          npx --yes esbuild@0.25.0 qa/ct-ankle-atlas-ui.mjs --bundle --format=iife --minify --outfile="$RUNNER_TEMP/atlas-ui.js"
+          node qa/build-ct-ankle-atlas.mjs qa-results/ankle "$RUNNER_TEMP/ankle-control.json" "$RUNNER_TEMP/ankle-standing.json" "$RUNNER_TEMP/atlas-ui.js"
+          cp opensim-lab/vendor/THREE-MIT-LICENSE.txt qa-results/ankle/
+          node qa/check-ct-ankle-atlas.mjs qa-results/ankle
+      - name: Upload the checked offline viewer, matrices and screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: ct-joint-ankle-atlas
+          path: |
+            qa-results/ankle/*.html
+            qa-results/ankle/*.json
+            !qa-results/ankle/ct-ankle-atlas-data.json
+            qa-results/ankle/*.png
+            qa-results/ankle/*LICENSE.txt
+          if-no-files-found: error
+      - name: Retain diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ct-joint-ankle-atlas-diagnostics
+          path: qa-results/
+          if-no-files-found: warn
+  publish:
+    needs: atlas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ct-joint-ankle-atlas
+          path: ${{ runner.temp }}/ct-joint-ankle-atlas
+      - name: Publish the checked ankle atlas
+        run: |
+          bundle="$RUNNER_TEMP/ct-joint-ankle-atlas"
+          test "$(jq -er .sourceCommit "$bundle/source.json")" = "$GITHUB_SHA"
+          test "$(jq -er .htmlSha256 "$bundle/source.json")" = "$(sha256sum "$bundle/ct-ankle-atlas.html" | cut -d' ' -f1)"
+          test "$(jq -er .trackSha256 "$bundle/source.json")" = "$(sha256sum "$bundle/ct-ankle-atlas-track.json" | cut -d' ' -f1)"
+          test -s "$bundle/browser-check.json"
+          (cd "$bundle" && python3 -m zipfile -c "$RUNNER_TEMP/ct-ankle-atlas.zip" *.html *.json *.png *.txt)
+          ref=refs/heads/preview/ct-joint-ankle-atlas
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --no-tags origin "$ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan joint-ankle-atlas-preview
+          else
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/ct-ankle-atlas.zip" .
+          cp "$bundle/"{source,browser-check,ct-ankle-atlas-track}.json .
+          cp "$bundle/"ankle-atlas-*.png .
+          cat > README.md <<EOF_README
+          # CT ankle lab
+
+          Download and extract ct-ankle-atlas.zip, then open ct-ankle-atlas.html
+          in a WebGL-enabled browser. The file embeds the original registered
+          bone triangle buffers and works offline.
+
+          The atlas shows isolated talocrural and subtalar motion at exactly
+          the tested angular samples. The native mesh checks and parent
+          transforms are recorded in the archive. 0° is the CT donor reference.
+          The planted stance comparison is separately pinned in source.json.
+
+          CT source: $GITHUB_SHA. [Workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)
+          EOF_README
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md ct-ankle-atlas.zip source.json browser-check.json ct-ankle-atlas-track.json ankle-atlas-*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish CT ankle atlas from $GITHUB_SHA"
+            git push origin "HEAD:$ref"
+          fi
