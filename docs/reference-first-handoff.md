@@ -21,15 +21,15 @@ and +Z anatomical right. The tested angle domain describes these CT meshes.
 [Pinned report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.json)
 · [before/after player](https://github.com/AlexBorovinskiy/home-workouts/raw/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.zip).
 
-The [offline 3D atlas](https://github.com/AlexBorovinskiy/home-workouts/raw/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ct-ankle-atlas.zip)
+The [offline 3D atlas](https://github.com/AlexBorovinskiy/home-workouts/raw/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ct-ankle-atlas.zip)
 at source `a95cfbb52624b94b3d7b365146665fa5660944e3` embeds all eight
 original tibia, fibula, talus and calcaneus triangle buffers and their
 tested poses. It supports free orbit, fixed cameras, angle scrub, play,
 pause, donor-zero reset and both axis overlays. ZIP SHA256
-`74f00e1b7b58754ff89b7d597fc3044ed71ecbe8a704373c5ae6f5d9d0d5f9d3`.
-[Matrix export](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ct-ankle-atlas-track.json)
-· [right talocrural view](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ankle-atlas-right.png)
-· [left subtalar view](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ankle-atlas-left-subtalar.png).
+`f14ab3a97cd7adf035d8177727397bee6e1907ad86f68e03a3699db92f3fd2ba`.
+[Matrix export](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ct-ankle-atlas-track.json)
+· [right talocrural view](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ankle-atlas-right.png)
+· [left subtalar view](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ankle-atlas-left-subtalar.png).
 
 Consumers use the declared mesh order and registered donor reference.
 Every pose carries a local-to-world matrix for each named mesh.
@@ -47,9 +47,9 @@ assumptions, the original angle gates and a recorded first failure.
 
 | Assignment | Status and immutable inputs | Deliverable |
 |---|---|---|
-| JOINT-ATLAS-IMPORT · DEV/COORD | READY · live exporter source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [exact matrix export](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ct-ankle-atlas-track.json) | Validate the browser data contract for reusing a frame in the next linked leg view. Check mesh IDs, coordinate axes and preservation of the known parent. Coordinate interface changes with CODEX before implementing. |
-| JOINT-AXIS-LANDMARKS · ANATOMY | READY · source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [right CT axis view](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ankle-atlas-right.png), [left CT axis view](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ankle-atlas-left-subtalar.png), [donor crop geometry](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4061442825c69106b69de1cbaa0cf63d07c8511c/registration.json) | Inspect both pivots and directions on each side. Record evidence and uncertainty. Check how the subtalar axis is transported when the talus moves, and distinguish donor, standing and physiological reference. |
-| JOINT-OPEN-CHAIN-QA · QA | READY · source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [offline atlas and CT checks](https://github.com/AlexBorovinskiy/home-workouts/raw/c4ffb332210b3f689aa0d8aecdf3b53549f2a034/ct-ankle-atlas.zip), [hinge-only control](https://github.com/AlexBorovinskiy/home-workouts/raw/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.zip) | Verify endpoints, donor zero, angle signs, fixed parent transforms and negative controls. Check browser orbit, side change, play, pause and reset. |
+| JOINT-ATLAS-IMPORT · DEV/COORD | READY · live exporter source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [exact matrix export](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ct-ankle-atlas-track.json) | Validate the browser data contract for reusing a frame in the next linked leg view. Check mesh IDs, coordinate axes and preservation of the known parent. Coordinate interface changes with CODEX before implementing. |
+| JOINT-AXIS-LANDMARKS · ANATOMY | READY · source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [right CT axis view](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ankle-atlas-right.png), [left CT axis view](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ankle-atlas-left-subtalar.png), [donor crop geometry](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4061442825c69106b69de1cbaa0cf63d07c8511c/registration.json) | Inspect both pivots and directions on each side. Record evidence and uncertainty. Check how the subtalar axis is transported when the talus moves, and distinguish donor, standing and physiological reference. |
+| JOINT-OPEN-CHAIN-QA · QA | READY · source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [offline atlas and CT checks](https://github.com/AlexBorovinskiy/home-workouts/raw/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ct-ankle-atlas.zip), [hinge-only control](https://github.com/AlexBorovinskiy/home-workouts/raw/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.zip) | Verify endpoints, donor zero, angle signs, fixed parent transforms and negative controls. Check browser orbit, side change, play, pause and reset. |
 | JOINT-PLANTED-VISUAL · TRAINER | READY · source `31987532ac76aa65e2fd0fb63e1ba3423d56da59`, [ankle controls](https://github.com/AlexBorovinskiy/home-workouts/raw/7b956e408c9ce01cf30112cc9e72bc20fc07a2c7/ct-ankle.zip), [verified standing close-up](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/2dc580e19c090990f101b30ca5f82d8f918f1a20/stance-closeups.jpg) | Define visible acceptance cues for the isolated ankle and fixed-foot shank movement. Check direction of the shank, constant heel/forefoot placement and stable alignment in actual side and front poses. |
 
 ### Isolated knee and hip
@@ -64,6 +64,30 @@ assumptions, the original angle gates and a recorded first failure.
   passed the existing seating gate. The largest head-relative intersection
   radii were 26.47 mm right and 26.31 mm left within the allowed seated
   head region. [Hip package](https://github.com/AlexBorovinskiy/home-workouts/raw/169b76f07659ab42af49269371012bfa35414e73/ct-hip.zip).
+
+### First linked leg with the foot fixed
+
+Source `a828007424baf8227e976cbc937e46d95647f9f5` solves the tibia and femur
+from the pinned calcaneus, the calibrated talocrural and subtalar stages
+and the held knee relation. It reproduces the archived standing mesh
+matrices, including the patella. The report records linked joint
+transforms, tendon length, mesh intersections and the first rejected
+sample. The two 65-pose diagnostic replays close exactly and preserve
+all 16 original foot mesh matrices per side.
+
+Each leg passed 33 sampled poses on a 0.25° grid. The right sweep spans
++15…+23°, the left +13…+21°. Moving forward 2° from the pinned stance
+advances the right and left knee centres by 14.54 and 14.53 mm. The first
+forward rejection on each side is the original talocrural upper bound.
+Minimum bone clearance from the archived floor is 6.64 mm right and
+6.33 mm left. The fixed donor envelope supplies the heel and forefoot
+contact in this setup. The mounted leg has a held knee angle and a
+separately bounded range. Pelvis and full-body balance are subsequent
+integration stages.
+
+[Planted-leg gallery and tracks](https://github.com/AlexBorovinskiy/home-workouts/raw/218f7106279de09a1da2959bcf465fea34c8ed8b/ct-planted-leg.zip)
+· [checked summary](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/218f7106279de09a1da2959bcf465fea34c8ed8b/summary.json).
+ZIP SHA256 `43c565166676d0c5ca49ff49a55aa9158c72091c4f5a2643b5d7e0e357c7f254`.
 
 ### Completed donor reserve comparison
 
