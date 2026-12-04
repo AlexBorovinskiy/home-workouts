@@ -8,7 +8,10 @@ window.__squatReserveAudit=async(reference=null)=>{
   axisModel=await axisFit(model,guard);
   $("#kneeAxis").checked=true;$("#kneeFix").checked=false;
  }
- if(!model?.hipLimit||!axisModel||!$("#hipLimitFix").checked||!$("#kneeAxis").checked)throw Error("Integrated rig inactive");
+ if(!model?.hipLimit||!$("#hipLimitFix").checked)throw Error("Integrated rig inactive");
+ if(reference?.ctBilateralSurface){
+  if(!rigActive())throw Error("Integrated CT rig inactive");
+ }else if(!axisModel||!$("#kneeAxis").checked)throw Error("Calibrated knee axis inactive");
  const {MeshBVH}=await import("https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.5/build/index.module.js");collisionSelfTest(MeshBVH);depthSelfTest(MeshBVH);
  if(reference?.ctBilateralSurface){
   const {auditCtBilateralSurfaces}=await import("/qa/ct-bilateral-articulation-surface.mjs");
