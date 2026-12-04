@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as M from './ct-ankle-anatomical.mjs';
+
+// Minimal Matrix4/Vector3 stand-ins so the test runs without three.js.
+class V { constructor(x=0,y=0,z=0){this.x=x;this.y=y;this.z=z}
+  clone(){return new V(this.x,this.y,this.z)} toArray(){return [this.x,this.y,this.z]}
+  normalize(){const l=Math.hypot(this.x,this.y,this.z);this.x/=l;this.y/=l;this.z/=l;return this}
+  applyMatrix4(m){const e=m.e,x=this.x,y=this.y,z=this.z;this.x=e[0]*x+e[4]*y+e[8]*z+e[12];this.y=e[1]*x+e[5]*y+e[9]*z+e[13];this.z=e[2]*x+e[6]*y+e[10]*z+e[14];return this} }
+class Mx { constructor(){this.e=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}
+  makeTranslation(x,y,z){this.e=[1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1];return this}
+  makeRotationAxis(a,t){const c=Math.cos(t),s=Math.sin(t),u=1-c,{x,y,z}=a;
+    this.e=[u*x*x+c,u*x*y+s*z,u*x*z-s*y,0, u*x*y-s*z,u*y*y+c,u*y*z+s*x,0, u*x*z+s*y,u*y*z-s*x,u*z*z+c,0, 0,0,0,1];return this}
+  multiply(m){const a=this.e,b=m.e,r=new Array(16).fill(0);
+    for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)r[j*4+i]+=a[k*4+i]*b[j*4+k];this.e=r;return this} }
+const THREE={Vector3:V,Matrix4:Mx};
+
+for (const side of ['r','l']) {
+  test(`${side}: donor zero is identity`, () => {
+    const z = M.anatomicalAnkleProfile(side).donorZeroClinicalDeg;
+    const m = M.anatomicalTalocruralMotion(THREE, side, z, {toleranceKey:'0'});
+    assert.ok(Math.abs(m.rotationDeg) < 1e-3);
+    m.delta.e.forEach((v,i)=>assert.ok(Math.abs(v-[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1][i])<1e-4));
+  });
+  test(`${side}: axis point is fixed and mapping is monotonic`, () => {
+    const p = M.anatomicalAnkleProfile(side);
+    const m = M.anatomicalTalocruralMotion(THREE, side, 0, {toleranceKey:'0'});
+    const c = new V(...p.centre).applyMatrix4(m.delta);
+    c.toArray().forEach((v,i)=>assert.ok(Math.abs(v-p.centre[i])<1e-12));
+    const t = p.rotationToClinical; for (let i=1;i<t.length;i++) assert.ok(t[i][1]>t[i-1][1]);
+    assert.ok(Math.abs(M.rotationToClinical(side, M.clinicalToRotation(side, 5)) - 5) < 1e-9);
+  });
+  test(`${side}: envelope and standing`, () => {
+    const [lo,hi] = M.anatomicalAnkleRange(side,'0');
+    assert.equal(M.anatomicalTalocruralMotion(THREE, side, hi+1), null);
+    assert.ok(M.anatomicalTalocruralMotion(THREE, side, hi+1, {clamp:true}).clinicalDeg === hi);
+    const st = M.anatomicalStanding(side);
+    assert.ok(st.clinicalDeg > lo && st.clinicalDeg < hi);
+    assert.ok(Math.abs(st.subtalarDeg) < 5, 'standing subtalar near neutral');
+  });
+}
