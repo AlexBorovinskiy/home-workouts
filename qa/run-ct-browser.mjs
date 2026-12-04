@@ -29,7 +29,8 @@ const nominalStanceRequested=process.env.CT_NOMINAL_STANCE==='1';
 const softContactRequested=process.env.CT_SOFT_CONTACT_STANCE==='1';
 const plantedLegRequested=process.env.CT_PLANTED_LEG==='1';
 const bilateralSurfaceRequested=process.env.CT_BILATERAL_SURFACE==='1';
-if([visualRequested,ankleRequested,nominalStanceRequested,softContactRequested,plantedLegRequested,bilateralSurfaceRequested,Boolean(retargetInput)].filter(Boolean).length>1)
+const axialTrackFile=process.env.CT_BILATERAL_AXIAL_TRACK;
+if([visualRequested,ankleRequested,nominalStanceRequested,softContactRequested,plantedLegRequested,bilateralSurfaceRequested,Boolean(axialTrackFile),Boolean(retargetInput)].filter(Boolean).length>1)
  throw Error('Choose a single CT audit mode');
 const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
 if(pixelConfig&&!retargetInput?.smoke)throw Error('CT pelvis pixel picks require REFERENCE_CT_SMOKE=1');
@@ -284,11 +285,11 @@ async function saveVisualSquat(){
  if(process.env.GITHUB_STEP_SUMMARY)
   console.log('::notice title=VISUAL-FIRST CT squat::'+actionMessage(JSON.stringify(visualSummary)));
 }
-async function checkVisualOrbit(){
- const track=JSON.parse(await fs.readFile(visualTrackFile,'utf8'));
+async function checkVisualOrbit(trackFile=visualTrackFile){
+ const track=JSON.parse(await fs.readFile(trackFile,'utf8'));
  const controls=page.locator('#visual-squat-controls');
  await page.bringToFront();
- await controls.locator('[data-file]').setInputFiles(path.resolve(visualTrackFile));
+ await controls.locator('[data-file]').setInputFiles(path.resolve(trackFile));
  const previewState=()=>page.evaluate(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState());
  await page.waitForFunction(()=>window.__unifiedSurfaceQA.getVisualSquatPreviewState().active,null,{timeout:60000});
  await page.locator('header [data-view="front"]').evaluate(button=>button.click());
@@ -312,6 +313,24 @@ async function checkVisualOrbit(){
  const checked=['live CT file load','live CT preset and drag orbit','live CT playback through the final frame'];
  await fs.writeFile(path.join(output,'native-check.json'),JSON.stringify({checked,frameCount:track.frames.length},null,2));
  if(process.env.GITHUB_STEP_SUMMARY)console.log('::notice title=VISUAL-FIRST live orbit::'+checked.join(', '));
+}
+async function saveBilateralAxialTrack(){
+ const folder=path.join(output,'bilateral-axial');
+ await fs.mkdir(folder,{recursive:true});
+ const track=JSON.parse(await fs.readFile(axialTrackFile,'utf8'));
+ const {report,pictures,views}=await page.evaluate(axial=>window.__squatReserveAudit({axial}),track);
+ if(report.schema!=='ct-bilateral-axial-surface-v1'||report.tracks.rigid.length!==track.frames.length||
+    views.length!==track.frames.length*4||pictures.length!==views.length)throw Error('Incomplete axial CT replay');
+ const names=new Set(views.map(view=>view.file));
+ for(const {name,data} of pictures){
+  if(!names.delete(name)||!/^axial-[0-9]{3}-(front|side|oblique|lumbar)\.jpg$/.test(name)||
+     typeof data!=='string'||data.length<1000)throw Error('Invalid axial CT render '+name);
+  await fs.writeFile(path.join(folder,name),Buffer.from(data,'base64'));
+ }
+ if(names.size)throw Error('Missing axial CT views');
+ await fs.writeFile(path.join(folder,'axial-surface.json'),JSON.stringify({...report,views},null,2));
+ await checkVisualOrbit(axialTrackFile);
+ await fs.copyFile(path.join(output,'native-check.json'),path.join(folder,'native-check.json'));
 }
 async function runBrowserQA(){
  await waitServer();
@@ -343,7 +362,7 @@ async function runBrowserQA(){
  log('FHS seeded');
  const auditSource=await fs.readFile(new URL('./squat-reserve-audit.js',import.meta.url),'utf8');
  const rigURL=origin+'/unified-rig/ankle-qa-ct.html';
- const auditFlags=[retargetInput?.smoke?'pelvis-landmarks':'',visualRequested?'visual-squat':''].filter(Boolean);
+ const auditFlags=[retargetInput?.smoke?'pelvis-landmarks':'',visualRequested||axialTrackFile?'visual-squat':''].filter(Boolean);
  const auditURL=auditFlags.length?rigURL+'?'+auditFlags.join('&'):rigURL;
  await page.route(auditURL,async route=>{const html=await fs.readFile(path.resolve('unified-rig/ankle-qa-ct.html'),'utf8');if(!html.includes('</script></body></html>'))throw Error('Audit injection target missing');await route.fulfill({status:200,contentType:'text/html',body:html.replace('</script></body></html>',auditSource+'\n</script></body></html>')})});
  await page.goto(auditURL,{waitUntil:'domcontentloaded',timeout:120000});
@@ -351,6 +370,10 @@ async function runBrowserQA(){
  monitor=setInterval(async()=>{try{const s=JSON.stringify(await snapshot());if(s!==previous){previous=s;log('PROGRESS',s)}}catch{}},20000);
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatch');return !!window.__unifiedSurfaceQA?.rigReport&&b&&!b.disabled},{},{timeout:20*60*1000,polling:2000});
  log('RIG READY',await snapshot());
+ if(axialTrackFile){
+  await saveBilateralAxialTrack();
+  return;
+ }
  if(bilateralSurfaceRequested){
   await saveBilateralSurface();
   return;

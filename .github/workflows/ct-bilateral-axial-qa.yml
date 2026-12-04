@@ -1,0 +1,130 @@
+name: Fixed-foot CT axial chain
+on:
+  push:
+    branches: ['codex/joint-first-axial-chain']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ct-bilateral-axial-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  axial:
+    if: github.ref == 'refs/heads/codex/joint-first-axial-chain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium and run joint tests
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install chromium
+          node --test qa/*.test.mjs
+      - uses: actions/cache@v4
+        with:
+          path: .qa-cache/fhs.zip
+          key: fhs-zenodo-18259702-4x-v1
+      - name: Prepare the FHS registration input
+        run: |
+          mkdir -p .qa-cache qa-results/bilateral-axial
+          if ! test -s .qa-cache/fhs.zip; then
+            curl --fail --location --retry 2 --connect-timeout 20 --max-time 180 'https://zenodo.org/records/18259702/files/FHS_dataset_4.x.zip?download=1' -o .qa-cache/fhs.zip.part
+            mv .qa-cache/fhs.zip.part .qa-cache/fhs.zip
+          fi
+          python3 -m zipfile -t .qa-cache/fhs.zip
+      - name: Reproduce the pinned full-body motion and support report
+        run: |
+          base='https://github.com/AlexBorovinskiy/home-workouts/raw'
+          fetch_bundle() {
+            local revision="$1" file="$2"
+            curl --silent --show-error --fail --location --retry 3 "$base/$revision/$file.zip" -o ".qa-cache/$file.zip"
+          }
+          unpack() {
+            local bundle="$1" file="$2" digest="$3"
+            unzip -p ".qa-cache/$bundle.zip" "$file.json" > ".qa-cache/$file.json"
+            printf '%s  %s\n' "$digest" ".qa-cache/$file.json" | sha256sum --check
+          }
+          fetch_bundle 43de134bd29e5d02819a404cb70bdde22d0a6c9e bilateral-ct-surfaces
+          fetch_bundle 98ad7a6740a0426716cf8b7e65f95a59229377c3 soft-contact-stance
+          fetch_bundle b7469b65947ae04da4583be544c36be53e134c72 ct-planted-leg
+          fetch_bundle 169b76f07659ab42af49269371012bfa35414e73 ct-hip
+          unpack bilateral-ct-surfaces bilateral-track cd5ebcdb712aff8c9f42a2f430b57ed15d25c01723cca4b1369aebacbadf4122
+          unpack bilateral-ct-surfaces bilateral-articulation fe45bb9867e01ff0fe72f7c48e8665a3c920e9e960b0d939e340cd252a84b91b
+          unpack soft-contact-stance soft-contact-stance ee74c8eafec4e9f164af524ae53896fa63ee977140339f6c14e10d9ee7726073
+          unpack ct-planted-leg planted-leg a9494b6e5fcde7b2ba7013f134d940492ca27f9d360467a2a6bf3aa68fa7a341
+          unpack ct-hip ct-hip 99ac7d7d833c44c13928aac85d27ff9295f8c6a5bcc0a31202019290ab5d2cbc
+          folder=qa-results/bilateral-axial
+          node qa/build-ct-bilateral-axial-track.mjs .qa-cache/{bilateral-track,bilateral-articulation,soft-contact-stance}.json > "$folder/ct-bilateral-axial-track.json"
+          printf '%s  %s\n' 461f115e40c6066153e9171d3c9138d8641121de6adcaa41edd646352a89c701 "$folder/ct-bilateral-axial-track.json" | sha256sum --check
+          node qa/probe-ct-bilateral-support.mjs .qa-cache/{bilateral-track,bilateral-articulation,planted-leg,ct-hip,soft-contact-stance}.json "$folder/ct-bilateral-axial-track.json" > "$folder/bilateral-axial-support.json"
+          printf '%s  %s\n' 01a244d5b3e280889ecce2d03ad75561f212896088bbdac8cbb50e71c29c82d5 "$folder/bilateral-axial-support.json" | sha256sum --check
+      - name: Audit registered axial surfaces and check scene playback
+        env:
+          CT_BILATERAL_AXIAL_TRACK: qa-results/bilateral-axial/ct-bilateral-axial-track.json
+        run: node qa/run-ct-browser.mjs
+      - name: Verify the axial surface report and record source
+        run: |
+          cd qa-results/bilateral-axial
+          jq -e '(.registrations | length)==9 and (.tracks.rigid | length)==17 and (.views|length)==68 and .pairTestsPerFrame==9' axial-surface.json
+          jq -e '.frameCount==17 and (.checked|length)==3' native-check.json
+          report=$(sha256sum axial-surface.json | cut -d' ' -f1)
+          jq -n --arg source "$GITHUB_SHA" --arg digest "$report" --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{sourceCommit:$source,reportSha256:$digest,workflowRun:$run}' > source.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bilateral-axial-ct
+          path: qa-results/bilateral-axial/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: bilateral-axial-diagnostics
+          path: qa-results/
+          if-no-files-found: warn
+  publish:
+    needs: axial
+    if: github.ref == 'refs/heads/codex/joint-first-axial-chain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bilateral-axial-ct
+          path: ${{ runner.temp }}/bilateral-axial-ct
+      - name: Publish the checked spine and support replay
+        run: |
+          folder="$RUNNER_TEMP/bilateral-axial-ct"
+          test "$(jq -r .sourceCommit "$folder/source.json")" = "$GITHUB_SHA"
+          (
+            cd "$folder"
+            printf '%s  %s\n' "$(jq -r .reportSha256 source.json)" axial-surface.json | sha256sum --check
+            python3 -m zipfile -c "$RUNNER_TEMP/bilateral-axial-ct.zip" ./*.json ./*.jpg
+          )
+          ref=refs/heads/preview/ct-bilateral-axial
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --no-tags origin "$ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan ct-bilateral-axial-preview
+          else
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/bilateral-axial-ct.zip" .
+          cp "$folder/"{source,axial-surface,native-check,bilateral-axial-support,ct-bilateral-axial-track}.json .
+          cp "$folder"/axial-{000,004,008,016}-*.jpg .
+          printf '# Fixed-foot CT axial chain\n\nRegistered CT replay with both feet fixed and the whole upper body in its archived standing relation to the pelvis. Includes sampled axial surface checks and geometric support proxies.\n\nSource: %s\n' "$GITHUB_SHA" > README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md ./*.json ./*.jpg bilateral-axial-ct.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish registered axial CT replay from $GITHUB_SHA"
+            git push origin "HEAD:$ref"
+          fi

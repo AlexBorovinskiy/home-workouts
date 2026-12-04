@@ -9,10 +9,23 @@ window.__squatReserveAudit=async(reference=null)=>{
   $("#kneeAxis").checked=true;$("#kneeFix").checked=false;
  }
  if(!model?.hipLimit||!$("#hipLimitFix").checked)throw Error("Integrated rig inactive");
- if(reference?.ctBilateralSurface){
+ if(reference?.ctBilateralSurface||reference?.axial){
   if(!rigActive())throw Error("Integrated CT rig inactive");
  }else if(!axisModel||!$("#kneeAxis").checked)throw Error("Calibrated knee axis inactive");
  const {MeshBVH}=await import("https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.5/build/index.module.js");collisionSelfTest(MeshBVH);depthSelfTest(MeshBVH);
+ if(reference?.axial){
+  const {auditCtBilateralAxialSurfaces}=await import("/qa/ct-bilateral-axial-surface.mjs");
+  const {renderCtBilateralAxialTrack}=await import("/qa/ct-bilateral-axial-view.mjs");
+  const track=reference.axial;
+  if(track.rigReference!==model.reference)throw Error("Axial CT reference mismatch");
+  const report=await auditCtBilateralAxialSurfaces({THREE,meshes,tracks:{rigid:track},
+   buildTree:o=>collisionTree(o,MeshBVH),testPair:collisionHit,locateDepth:depthLines});
+  const savedLinks=jointRoot.visible;
+  jointRoot.visible=false;
+  try{
+   return {report,...renderCtBilateralAxialTrack({THREE,scene,camera,orbit,meshes,reportImage,track})};
+  }finally{jointRoot.visible=savedLinks;}
+ }
  if(reference?.ctBilateralSurface){
   const {auditCtBilateralSurfaces}=await import("/qa/ct-bilateral-articulation-surface.mjs");
   const {renderCtBilateralReview}=await import("/qa/ct-bilateral-articulation-view.mjs");
