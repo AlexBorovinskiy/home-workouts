@@ -1,0 +1,84 @@
+name: Orthogonal donor CT ankle axis slices
+on:
+  push:
+    branches: ['codex/joint-first-ankle-axis-views']
+    paths:
+      - 'qa/render-ct-ankle-donor-axis-slices.py'
+      - '.github/workflows/ct-joint-ankle-donor-axis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  slices:
+    if: github.ref == 'refs/heads/codex/joint-first-ankle-axis-views'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CT sampling dependencies
+        run: python -m pip install 'nibabel==5.3.2' 'numpy==2.2.6' 'scipy==1.15.3' 'Pillow==11.3.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: vhm-male-foot-crops
+          run-id: 47047674131
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/vhm-feet
+      - name: Render pinned native CT cross sections and mesh contours
+        run: |
+          curl -fsSL --retry 2 --max-time 60 'https://github.com/AlexBorovinskiy/home-workouts/raw/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ct-ankle-atlas.zip' -o "$RUNNER_TEMP/atlas.zip"
+          curl -fsSL --retry 2 --max-time 60 'https://github.com/AlexBorovinskiy/home-workouts/raw/98ad7a6740a0426716cf8b7e65f95a59229377c3/soft-contact-stance.zip' -o "$RUNNER_TEMP/stance.zip"
+          curl -fsSL --retry 2 --max-time 60 'https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4061442825c69106b69de1cbaa0cf63d07c8511c/registration.json' -o "$RUNNER_TEMP/crop.json"
+          python qa/render-ct-ankle-donor-axis-slices.py "$RUNNER_TEMP/atlas.zip" "$RUNNER_TEMP/stance.zip" "$RUNNER_TEMP/crop.json" "$RUNNER_TEMP/vhm-feet" "$RUNNER_TEMP/ankle-axis-slices"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ct-joint-ankle-donor-axis
+          path: ${{ runner.temp }}/ankle-axis-slices/
+          if-no-files-found: error
+  publish:
+    needs: slices
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ct-joint-ankle-donor-axis
+          path: ${{ runner.temp }}/ankle-axis-slices
+      - name: Publish figures and registration evidence
+        run: |
+          folder="$RUNNER_TEMP/ankle-axis-slices"
+          python3 -m zipfile -t "$folder/ct-ankle-donor-axis-slices.zip"
+          ref=refs/heads/preview/ct-joint-ankle-donor-axis-slices
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --no-tags origin "$ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan joint-ankle-donor-axis-slices-preview
+          else
+            exit 1
+          fi
+          cp "$folder/"{donor-axis-slices-r.png,donor-axis-slices-l.png,ct-ankle-donor-axis-slices.zip,source.json} .
+          cat > README.md <<EOF_README
+          # Original donor CT slices through the ankle and subtalar centers
+
+          Each sheet shows orthogonal reslices of the original acquisition at the registered donor zero. Colored outlines intersect the real tibia, fibula, talus and calcaneus meshes with the slice plane. The dashed line projects the declared three-dimensional joint axis into the slice. Source and camera transforms are recorded in the archive.
+
+          CT source [BoneHub Educational Atlas, Visible Human Male CT](https://huggingface.co/datasets/BoneHub/visible-human-3d-models), CC BY 4.0. The output shows rotated/resliced data and poses the native mesh registration at zero.
+
+          Rendering source $GITHUB_SHA. [Workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)
+          EOF_README
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md source.json donor-axis-slices-r.png donor-axis-slices-l.png ct-ankle-donor-axis-slices.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish registered donor-zero CT ankle slices from $GITHUB_SHA"
+            git push origin "HEAD:$ref"
+          fi
