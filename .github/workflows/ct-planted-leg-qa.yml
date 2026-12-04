@@ -17,7 +17,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup-ct-browser
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium and verify the joint code
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install chromium
+          node --test qa/*.test.mjs
+      - uses: actions/cache@v4
+        with:
+          path: .qa-cache/fhs.zip
+          key: fhs-zenodo-18259702-4x-v1
+      - name: Prepare the FHS registration input
+        run: |
+          mkdir -p .qa-cache qa-results
+          if ! test -s .qa-cache/fhs.zip; then
+            curl --fail --location --retry 2 --connect-timeout 20 --max-time 180 'https://zenodo.org/records/18259702/files/FHS_dataset_4.x.zip?download=1' -o .qa-cache/fhs.zip.part
+            mv .qa-cache/fhs.zip.part .qa-cache/fhs.zip
+          fi
+          python3 -m zipfile -t .qa-cache/fhs.zip
       - name: Fetch and verify the qualified donor standing matrices
         run: |
           zip=.qa-cache/planted-leg-stance.zip
