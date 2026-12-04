@@ -28,4 +28,7 @@ python3 analysis/build_sym.py
 python3 analysis/symmetric_check.py
 python3 analysis/symmetric_pelvis_check.py
 python3 analysis/render_sym.py
+# v4: bilateral heels-down squat on the symmetric model
+python3 analysis/run_squat.py
+python3 analysis/render_squat.py
 node --test module/ct-ankle-anatomical.test.mjs
