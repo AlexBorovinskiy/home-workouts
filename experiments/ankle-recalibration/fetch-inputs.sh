@@ -17,9 +17,9 @@ SUMS
 )
 python3 analysis/prepare_data.py
 # Foot bones registered by tools/fetch_foot_meshes.py (data branch, pinned commit)
-DATA=557384ace32d80106676445c6f312d8a837d384b
+DATA=b1b581763ff0e81d5fd57ceab7972d336b751d5d
 git cat-file -e "$DATA^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$DATA"
-mkdir -p data/foot && git -C "$(git rev-parse --show-toplevel)" archive "$DATA" | tar -x -C data/foot
+mkdir -p data/foot data/vhm && git -C "$(git rev-parse --show-toplevel)" archive "$DATA" | tar -x -C data/foot && cp data/foot/*_world.npy data/foot/manifest-world.json data/vhm/
 python3 - <<'PY'
 import hashlib,json,numpy as np
 m=json.load(open('data/foot/manifest.json'))
@@ -28,3 +28,9 @@ for s,v in m['sides'].items():
         q=np.load('data/foot/'+f['file']); assert hashlib.sha256(q.astype('<f4').tobytes()).hexdigest()==f['positionsSha256'],f['file']
 print('foot meshes verified')
 PY
+# Isolated hip and knee reports (rest matrices, hip centres) used by the symmetric model
+for c in 169b76f07659ab42af49269371012bfa35414e73 cb860438a6498595b1bd66e86429b87ef08df60e; do
+  git cat-file -e "$c^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$c"
+done
+git show 169b76f07659ab42af49269371012bfa35414e73:ct-hip.zip > data/ct-hip.zip && python3 -m zipfile -e data/ct-hip.zip data/ct-hip-x && cp data/ct-hip-x/ct-hip.json data/
+git show cb860438a6498595b1bd66e86429b87ef08df60e:ct-knee.zip > data/ct-knee.zip && python3 -m zipfile -e data/ct-knee.zip data/ct-knee-x && cp data/ct-knee-x/ct-knee.json data/

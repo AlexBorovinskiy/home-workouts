@@ -1134,5 +1134,76 @@
     "midtarsalDeg": -8.278
    }
   }
+ },
+ "symmetric": {
+  "status": "experimental: left leg = reflected right leg; donor pelvis and sacrum unchanged",
+  "pelvicPlaneReference": {
+   "normal": [
+    0.008250562051652956,
+    0.016652203230476795,
+    0.9998273012642747
+   ],
+   "offsetM": 0.0017839798241840574,
+   "mirrorResidualMedianMm": 1.036106813690603
+  },
+  "standingToSymmetricFrame": [
+   0.9999659611736847,
+   -6.870095030853944e-05,
+   0.008250562051652956,
+   0.0,
+   -6.870095030853944e-05,
+   0.9998613400905899,
+   0.016652203230476795,
+   0.0,
+   -0.008250562051652956,
+   -0.016652203230476795,
+   0.9998273012642747,
+   0.0,
+   0.0,
+   0.0035425256340284594,
+   -0.0017839798241840574,
+   1.0
+  ],
+  "rule": "In the symmetric frame the mirror is S = diag(1,1,-1). Left local buffers = S*p_right with reversed triangle winding; left poses = S*M_right*S; left joint pivot = S*c, axis = -S*a (same angle sign = same anatomical motion).",
+  "hipSeating": {
+   "left": {
+    "minGapMm": 1.2291224511821415,
+    "penetratingVerts": 0
+   },
+   "right": {
+    "minGapMm": 0.2513841681570257,
+    "penetratingVerts": 0
+   },
+   "headToAcetabulumMm": {
+    "r": 1.4110320504772913,
+    "l": 1.0516648593021878
+   }
+  },
+  "closedChainLimit": {
+   "r_mortise0.0": {
+    "shankForwardDeg": 14.711,
+    "shankSideDeg": 3.083,
+    "subtalarDeg": -1.504,
+    "midtarsalDeg": 15.125
+   },
+   "r_mortise1.0": {
+    "shankForwardDeg": 16.586,
+    "shankSideDeg": 3.333,
+    "subtalarDeg": -2.727,
+    "midtarsalDeg": 17.812
+   },
+   "l_mortise0.0": {
+    "shankForwardDeg": 14.711,
+    "shankSideDeg": -3.083,
+    "subtalarDeg": -1.504,
+    "midtarsalDeg": -15.125
+   },
+   "l_mortise1.0": {
+    "shankForwardDeg": 16.586,
+    "shankSideDeg": -3.333,
+    "subtalarDeg": -2.727,
+    "midtarsalDeg": -17.812
+   }
+  }
  }
 }

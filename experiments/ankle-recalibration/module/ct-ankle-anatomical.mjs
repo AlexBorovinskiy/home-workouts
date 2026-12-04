@@ -115,3 +115,29 @@ export function anatomicalFootChain(THREE, side, {talocruralRotationDeg, subtala
   const forefoot = calcaneus.clone().multiply(anatomicalMidtarsalMotion(THREE, side, midtarsalDeg));
   return {talus, calcaneus, forefoot, fibula: S};
 }
+
+// ---- v3: symmetric lower limbs (experimental) ----
+// Mirror a right-side triangle soup (x,y,z per vertex, 3 vertices per triangle) into the left side:
+// negate z in the local frame and swap the 2nd and 3rd vertex of every triangle so normals stay outward.
+export function mirrorPositionsRightToLeft(positions) {
+  const out = new Float32Array(positions.length);
+  for (let t = 0; t < positions.length; t += 9) {
+    const v = [0, 6, 3];                  // vertex order 0,2,1
+    for (let k = 0; k < 3; k++) {
+      const src = t + v[k], dst = t + 3 * k;
+      out[dst] = positions[src]; out[dst + 1] = positions[src + 1]; out[dst + 2] = -positions[src + 2];
+    }
+  }
+  return out;
+}
+
+// Pose of the mirrored bone in the symmetric frame: S * M_right * S (column-major arrays).
+export function mirrorPoseRightToLeft(m) {
+  const s = [1, 1, -1, 1], out = new Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) out[c * 4 + r] = s[r] * m[c * 4 + r] * s[c];
+  return out;
+}
+
+// Mirrored joint (pivot, axis) keeping the same angle sign for the same anatomical motion.
+export const mirrorJoint = ({pivot, axis}) => ({pivot: [pivot[0], pivot[1], -pivot[2]], axis: [-axis[0], -axis[1], axis[2]]});
+export const symmetricModel = () => profile.symmetric;

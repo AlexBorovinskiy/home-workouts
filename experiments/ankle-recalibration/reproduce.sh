@@ -22,4 +22,10 @@ fi
 python3 analysis/chain4.py r 6 & python3 analysis/chain4.py l 6 & wait
 MORTISE_MM=1.0 python3 analysis/chain4.py r 6 & MORTISE_MM=1.0 python3 analysis/chain4.py l 6 & wait
 python3 analysis/mortise.py
+# v3: symmetric lower limbs from the right side
+python3 analysis/symplane.py
+python3 analysis/build_sym.py
+python3 analysis/symmetric_check.py
+python3 analysis/symmetric_pelvis_check.py
+python3 analysis/render_sym.py
 node --test module/ct-ankle-anatomical.test.mjs

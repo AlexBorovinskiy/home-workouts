@@ -61,3 +61,23 @@ for (const side of ['r','l']) {
     assert.ok(Math.abs(Math.hypot(s1.e[12],s1.e[13],s1.e[14]) - 0.001) < 1e-9);
   });
 }
+
+test('v3: mirrored buffers keep outward normals and mirrored poses stay proper', () => {
+  // a right-handed triangle with normal +z, offset from the origin along +z
+  const p = new Float32Array([0,0,1, 1,0,1, 0,1,1]);
+  const q = M.mirrorPositionsRightToLeft(p);
+  const n = (a) => { const u=[a[3]-a[0],a[4]-a[1],a[5]-a[2]], v=[a[6]-a[0],a[7]-a[1],a[8]-a[2]];
+    return [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]; };
+  assert.ok(n(p)[2] > 0 && n(q)[2] < 0, 'normal follows the reflected surface outward (z flips)');
+  assert.ok(q.every((v,i)=>i%3!==2 || v<=0));
+  const c=Math.cos(.3), s=Math.sin(.3);
+  const R=[c,s,0,0, -s,c,0,0, 0,0,1,0, .1,.2,.3,1];
+  const L=M.mirrorPoseRightToLeft(R);
+  const det3=m=>m[0]*(m[5]*m[10]-m[9]*m[6])-m[4]*(m[1]*m[10]-m[9]*m[2])+m[8]*(m[1]*m[6]-m[5]*m[2]);
+  assert.ok(Math.abs(det3(L)-1)<1e-12);
+  assert.deepEqual(L.slice(12,15).map(x=>+x.toFixed(9)),[.1,.2,-.3]);
+  const j=M.mirrorJoint({pivot:[1,2,3],axis:[.6,.5,.8]});
+  assert.deepEqual(j,{pivot:[1,2,-3],axis:[-.6,-.5,.8]});
+  const sym=M.symmetricModel(); assert.ok(sym.hipSeating.left.penetratingVerts===0);
+  assert.equal(sym.closedChainLimit['r_mortise0.0'].shankForwardDeg, sym.closedChainLimit['l_mortise0.0'].shankForwardDeg);
+});
