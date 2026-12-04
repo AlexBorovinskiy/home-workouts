@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru" data-view="ct-donor-ankle-serial">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Серийные донорские КТ-срезы</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#101a28;color:#edf5fd}
+body{margin:0}main{max-width:49rem;margin:auto;padding:1.25rem}
+h1{line-height:1.15;font-size:clamp(1.7rem,5vw,2.4rem);margin:.4rem 0 0}
+p,small,output{color:#bed0e5}select,input{font:inherit;color:inherit;max-width:100%}
+select{background:#1b2b40;padding:.45rem;border:1px solid #547395;border-radius:.35rem}
+.controls{display:flex;flex-wrap:wrap;gap:.8rem;margin:1rem 0;align-items:end}
+.controls label{display:grid;min-width:0;gap:.25rem}
+label.check{display:flex;align-items:center;gap:.4rem}
+.figure{position:relative;width:min(100%,36rem);aspect-ratio:1;background:#263752;cursor:crosshair}
+figure{margin:0}.figure img{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#marker{position:absolute;width:.75rem;height:.75rem;margin:-.375rem 0 0 -.375rem;border:2px solid #fff;border-radius:100%;pointer-events:none}
+.legend{display:flex;gap:.5rem .85rem;flex-wrap:wrap}.legend span::before{content:'● ';color:var(--swatch)}
+button{border:1px solid #547395;background:#1b2b40;color:inherit;border-radius:.35rem;font:inherit;padding:.45rem}
+</style>
+<main>
+<h1>Серийные донорские КТ-срезы</h1>
+<p id="side"></p>
+<div class="controls">
+<label>Серия<select id="stack"></select></label>
+<label>Срез<input type="range" min="0" id="slice"></label>
+<button id="center" type="button">Центральный срез</button>
+<label class="check"><input type="checkbox" id="contour" checked>Контуры костей</label>
+</div>
+<figure>
+<div class="figure" id="figure" title="Щёлкните по точке, чтобы получить координаты LPS">
+<img id="scan" alt="Реконструкция исходного донорского КТ-среза">
+<img id="overlay" alt="">
+<span id="marker" hidden></span>
+</div>
+<figcaption><output id="detail" aria-live="polite"></output></figcaption>
+</figure>
+<p><output id="pick" aria-live="polite">Щёлкните по срезу для просмотра координат LPS.</output></p>
+<p class="legend"><span style="--swatch:#bca8f7">Большеберцовая</span><span style="--swatch:#8fd4f5">Малоберцовая</span><span style="--swatch:#f5ba65">Таранная</span><span style="--swatch:#a6deb3">Пяточная</span></p>
+<small>Тёмно-синим показана область за пределами исходного КТ-кропа. Шаг срезов 1 мм. Контуры отображают пересечения зарегистрированных костных сеток с плоскостью среза. Локализация ориентиров требует анатомического просмотра.</small>
+</main>
+<script type="application/json" id="section-data">{{SECTION_DATA}}</script>
+<script>
+const data=JSON.parse(document.getElementById('section-data').textContent);
+const byId=id=>document.getElementById(id);
+const stack=byId('stack'),slice=byId('slice'),figure=byId('figure'),marker=byId('marker');
+const currentStack=()=>data.stacks[stack.selectedIndex];
+const currentSlice=()=>currentStack().samples[Number(slice.value)];
+const number=(value,digits=1)=>value.toLocaleString('ru-RU',{maximumFractionDigits:digits});
+byId('side').textContent=data.label+' · исходное положение донора';
+for(const row of data.stacks) stack.add(new Option(row.label,row.id));
+function draw(){
+ const selected=currentStack(),row=currentSlice();
+ byId('scan').src=row.scan;
+ byId('overlay').src=row.contours;
+ const description=row.id+' · '+number(row.offsetMm,0)+' мм · поле '+selected.imageWidthMm+' мм · в КТ-кропе '+number(100*row.coveredPixels/row.pixels)+'%';
+ byId('detail').textContent=description;
+ slice.setAttribute('aria-valuetext',description);
+ marker.hidden=true;
+ byId('pick').textContent='Щёлкните по срезу для просмотра координат LPS.';
+}
+function reset(){
+ const frames=currentStack().samples;
+ slice.max=frames.length-1;
+ slice.value=frames.findIndex(frame=>frame.offsetMm===0);
+ draw();
+}
+stack.onchange=reset;
+slice.oninput=draw;
+byId('center').onclick=reset;
+byId('contour').onchange=event=>{byId('overlay').hidden=!event.target.checked;};
+figure.onclick=event=>{
+ const selected=currentStack(),row=currentSlice(),bounds=figure.getBoundingClientRect();
+ const pixel=coordinate=>Math.max(0,Math.min(selected.size-1,Math.floor(coordinate*selected.size)));
+ const x=pixel((event.clientX-bounds.left)/bounds.width);
+ const y=pixel((event.clientY-bounds.top)/bounds.height);
+ marker.style.left=100*(x+.5)/selected.size+'%';
+ marker.style.top=100*(y+.5)/selected.size+'%';
+ marker.hidden=false;
+ const point=row.firstPixelLpsMm.map((value,i)=>value+selected.pixelSpacingMm*(x*selected.horizontalLps[i]-y*selected.verticalLps[i]));
+ const crop=data.lpsMmToCropVoxel.slice(0,3).map(axis=>point.reduce((sum,value,i)=>sum+axis[i]*value,axis[3]));
+ const covered=crop.every((value,i)=>value>=0&&value<=data.cropShape[i]-1);
+ byId('pick').textContent=row.id+' · LPS ('+point.map(value=>number(value,3)).join(', ')+') мм · '+(covered?'в пределах КТ-кропа':'за пределами КТ-кропа');
+};
+reset();
+</script>
+</html>

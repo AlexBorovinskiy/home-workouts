@@ -1,0 +1,99 @@
+name: Serial oblique donor CT ankle slices
+on:
+  push:
+    branches: ['codex/joint-first-ankle-serial-ct']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ct-joint-ankle-serial
+  cancel-in-progress: true
+jobs:
+  slices:
+    if: github.ref == 'refs/heads/codex/joint-first-ankle-serial-ct'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CT sampling dependencies
+        run: python -m pip install 'nibabel==5.3.2' 'numpy==2.2.6' 'scipy==1.15.3' 'Pillow==11.3.0'
+      - uses: actions/download-artifact@v4
+        with:
+          name: vhm-male-foot-crops
+          run-id: 47047674131
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/vhm-feet
+      - name: Render pinned original donor series and verify input hashes
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          curl -fsSL --retry 2 --max-time 60 'https://github.com/AlexBorovinskiy/home-workouts/raw/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ct-ankle-atlas.zip' -o "$RUNNER_TEMP/atlas.zip"
+          curl -fsSL --retry 2 --max-time 60 'https://github.com/AlexBorovinskiy/home-workouts/raw/98ad7a6740a0426716cf8b7e65f95a59229377c3/soft-contact-stance.zip' -o "$RUNNER_TEMP/stance.zip"
+          curl -fsSL --retry 2 --max-time 60 'https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4061442825c69106b69de1cbaa0cf63d07c8511c/registration.json' -o "$RUNNER_TEMP/crop.json"
+          python qa/render-ct-ankle-serial-slices.py "$RUNNER_TEMP/atlas.zip" "$RUNNER_TEMP/stance.zip" "$RUNNER_TEMP/crop.json" "$RUNNER_TEMP/vhm-feet" "$RUNNER_TEMP/ankle-serial"
+          jq -n --arg source "$GITHUB_SHA" --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" '{sourceCommit:$source,workflowRun:$run}' > "$RUNNER_TEMP/ankle-serial/source.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ct-joint-ankle-serial
+          path: |
+            ${{ runner.temp }}/ankle-serial/*.zip
+            ${{ runner.temp }}/ankle-serial/*.png
+            ${{ runner.temp }}/ankle-serial/*.json
+          if-no-files-found: error
+  publish:
+    needs: slices
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ct-joint-ankle-serial
+          path: ${{ runner.temp }}/ankle-serial
+      - name: Publish bilateral serial sections
+        run: |
+          folder="$RUNNER_TEMP/ankle-serial"
+          test "$(jq -r .sourceCommit "$folder/source.json")" = "$GITHUB_SHA"
+          test "$(jq -r .sides.r.sampleCount "$folder/summary.json")" = 293
+          test "$(jq -r .sides.l.sampleCount "$folder/summary.json")" = 293
+          for side in r l; do
+            digest=$(jq -r ".sides.$side.archiveSha256" "$folder/summary.json")
+            printf '%s  %s\n' "$digest" "$folder/ct-ankle-serial-$side.zip" | sha256sum --check
+            python3 -m zipfile -t "$folder/ct-ankle-serial-$side.zip"
+          done
+          ref=refs/heads/preview/ct-joint-ankle-serial-slices
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --no-tags origin "$ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan joint-ankle-serial-preview
+          else
+            exit 1
+          fi
+          cp "$folder/"{serial-r.png,serial-l.png,ct-ankle-serial-r.zip,ct-ankle-serial-l.zip,summary.json,source.json} .
+          cat > README.md <<EOF_README
+          # Original donor serial ankle and subtalar CT sections
+
+          Extract either archive and open its index.html in your browser. The stacks include original-donor CT intensities resliced on the five LPS grids prescribed by Anatomy, explicit crop masks, switchable bone contours and a coordinate picker. In each stack native-signal.npz includes float32 resampled intensity, native support coverage and signed offsets. The source manifest defines the precise pixel-to-LPS map.
+
+          Review the serial slices in anatomical context before naming landmarks or evaluating functional axes. See the [anatomical prescription](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7409359879).
+
+          CT source [BoneHub Educational Atlas, Visible Human Male CT](https://huggingface.co/datasets/BoneHub/visible-human-3d-models), CC BY 4.0. The output reslices actual donor voxels and overlays the registered donor-zero mesh contours.
+
+          Rendering source $GITHUB_SHA. [Workflow run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)
+          EOF_README
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md source.json summary.json serial-r.png serial-l.png ct-ankle-serial-r.zip ct-ankle-serial-l.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish registered donor CT serial ankle slices from $GITHUB_SHA"
+            git push origin "HEAD:$ref"
+          fi
