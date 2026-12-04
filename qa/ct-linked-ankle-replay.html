@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Движение голени при фиксированной стопе</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#0b111c;color:#e9f0fa;--muted:#aabbd0;--line:#35445d;--panel:#151e2f}
+*{box-sizing:border-box}body{margin:0}main{max-width:1220px;margin:auto;padding:clamp(16px,3vw,36px)}
+h1{font-size:clamp(1.65rem,4vw,2.7rem);line-height:1.15;margin:0 0 .45rem}p,small{color:var(--muted)}p{margin:.45rem 0 1rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(285px,1fr);gap:16px;margin-top:1.25rem}
+.stage{position:relative;min-width:0;height:clamp(420px,68vh,685px);background:#0a1321;overflow:hidden}
+.stage,.panel{border:1px solid var(--line);border-radius:14px}.panel{padding:1rem;background:var(--panel)}
+canvas{display:block;width:100%;height:100%;touch-action:none}.caption{position:absolute;inset:1rem auto auto 1rem;pointer-events:none;color:#c5d8ef}
+#error{position:absolute;inset:auto 1rem 1rem;background:#412326;padding:.7rem;border-radius:8px;color:#ffd2c5}
+label{display:grid;gap:.24rem;color:var(--muted)}button,select{max-width:100%;min-height:42px;font:inherit;color:inherit;background:#203047;border:1px solid #536984;border-radius:8px;padding:.4rem .58rem}
+button{cursor:pointer}button[aria-pressed=true]{color:#102234;background:#a5d6fb}
+:focus-visible{outline:2px solid #acd9fb;outline-offset:3px}input[type=range]{width:100%;margin:.3rem 0 0;accent-color:#a5d6fb}
+.output{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin-top:.7rem;font-variant-numeric:tabular-nums}output{font-size:1.8rem}
+.controls,.legend{display:flex;flex-wrap:wrap;gap:.48rem;margin:.75rem 0}.legend{gap:.44rem .85rem;color:var(--muted);font-size:.92rem}
+.legend span::before{content:"";display:inline-block;width:.6rem;height:.6rem;margin-right:.35rem;border-radius:50%;background:var(--sample)}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:.48rem .7rem;margin:1.1rem 0 0}dt{color:var(--muted)}dd{margin:0}a{color:#abd9ff}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.stage{height:clamp(345px,53vh,515px)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Движение голени при фиксированной стопе</h1>
+<p>Четыре исходные КТ-сетки на каждой стороне. Перетаскивайте модель для поворота камеры.</p>
+<div class="layout">
+  <section class="stage" aria-label="Интерактивная модель сустава">
+    <canvas id="model" aria-label="Большеберцовая, малоберцовая, таранная и пяточная кости"></canvas>
+    <div class="caption" id="caption"></div>
+    <p id="error" role="status" hidden></p>
+  </section>
+  <section class="panel" aria-label="Управление движением">
+    <label>Сторона<select id="side"><option value="r">Правая</option><option value="l">Левая</option></select></label>
+    <div class="output"><output id="angle" for="seek"></output><small id="frame"></small></div>
+    <input id="seek" type="range" aria-label="Кадр пробы" min="0" step="1" value="0">
+    <div class="controls">
+      <button type="button" id="play">Воспроизвести</button><button type="button" id="reset">К стойке</button>
+      <button type="button" data-offset="0.5">+0,5°</button><button type="button" data-offset="1">+1°</button>
+    </div>
+    <div class="controls" aria-label="Ракурс">
+      <button type="button" data-view="front" aria-pressed="false">Спереди</button>
+      <button type="button" data-view="side" aria-pressed="false">Сбоку</button>
+      <button type="button" data-view="oblique" aria-pressed="true">Три четверти</button>
+      <button type="button" data-view="ankle" aria-pressed="false">Голеностоп крупно</button>
+    </div>
+    <dl><dt>Проверенный диапазон</dt><dd id="range"></dd><dt>Активные опорные зоны оболочки</dt><dd id="contact"></dd></dl>
+  </section>
+</div>
+<div class="legend" aria-label="Цвета костей">
+  <span style="--sample:#bca8f7">Большеберцовая</span><span style="--sample:#8fd4f5">Малоберцовая</span>
+  <span style="--sample:#f5ba65">Таранная</span><span style="--sample:#a6deb3">Пяточная</span>
+</div>
+<p>Кинематическая проба с фиксированной стопой и удерживаемым углом колена. Ракурсы всей ноги и зон контакта доступны в <a href="https://github.com/AlexBorovinskiy/home-workouts/tree/b7469b65947ae04da4583be544c36be53e134c72">галерее КТ-кадров</a>.</p>
+<small>Сетки BoneHub Visible Human Male CT, <a href="https://doi.org/10.57967/hf/10464">Alavi &amp; Asseln</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Исходная геометрия зарегистрирована в КТ-риге с переводом единиц и жёсткими преобразованиями. Three.js распространяется по лицензии MIT.</small>
+</main>
+<script type="application/json" id="replay-data"><!--REPLAY_JSON--></script>
+<script><!--REPLAY_SCRIPT--></script>
+</body>
+</html>
