@@ -78,7 +78,7 @@ assumptions, the original angle gates and a recorded first failure.
 | JOINT-FRAME-REBASE · DEV/COORD | READY · source `a95cfbb52624b94b3d7b365146665fa5660944e3`, [exact ankle matrices](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ct-ankle-atlas-track.json) and [linked-leg track source](https://github.com/AlexBorovinskiy/home-workouts/commit/a828007424baf8227e976cbc937e46d95647f9f5) | Implement the approved parent rebase as a small reusable utility on a separate branch. Verify the pinned parent and relative transform with both sides, mesh IDs, zero restoration and missing or duplicate IDs. Integrate with the existing viewer contract and leave the linked solve owned by CODEX. |
 | JOINT-AXIS-LANDMARKS · ANATOMY | READY · donor sections source `f4096ac374bd7717277d00a9ffd3c64ff9934972`, [right sections](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/627c04c5243ba5695f3cdf878546434b2d76a387/donor-axis-slices-r.png), [left sections](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/627c04c5243ba5695f3cdf878546434b2d76a387/donor-axis-slices-l.png), [posed orthographic views](https://github.com/AlexBorovinskiy/home-workouts/tree/0fef7f2c88da19d916335f5b7e44a85e5de554b7) | Review the donor-zero landmarks on the CT sections. Use the posed views for transported axes. Identify the visible joint surfaces and state the remaining uncertainty in facet-level axis localization. |
 | JOINT-OPEN-CHAIN-QA · QA | READY · independent checker source `b66082ab0dbd15e75741b0f082a4c29ee06c1c74`, [offline checker](https://github.com/AlexBorovinskiy/home-workouts/raw/7a97dc8308c1fa66e6768a1014694e8e3fc46b4d/ct-ankle-mesh-qa.zip), [direct six-pair result](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/7a97dc8308c1fa66e6768a1014694e8e3fc46b4d/result.json), [pinned atlas](https://github.com/AlexBorovinskiy/home-workouts/raw/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ct-ankle-atlas.zip) | Use the offline checker on the eight exact buffers. Check the positive, negative and reflected matrix controls. Audit the fixed-foot closure and first rejected forward sample separately. |
-| JOINT-PLANTED-VISUAL · TRAINER | READY · linked source `a828007424baf8227e976cbc937e46d95647f9f5`, [direct views on both sides](https://github.com/AlexBorovinskiy/home-workouts/tree/b506b78c40e4527ab8d9052942fecd1169970f0b), [side comparison](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/b506b78c40e4527ab8d9052942fecd1169970f0b/planted-side-comparison.jpg) | Inspect the actual standing and +2° poses using the matched front, side and oblique views. Check shank direction, complete foot and relative knee alignment. Follow up on the +0.5°/+1° matches when the direct set is published. |
+| JOINT-PLANTED-VISUAL · TRAINER | READY · linked source `33819c595080c460e5f968d0f5a1870c2ee13741`, [matched images and replay](https://github.com/AlexBorovinskiy/home-workouts/tree/b7469b65947ae04da4583be544c36be53e134c72), [exact phase and contact metadata](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/b7469b65947ae04da4583be544c36be53e134c72/planted-leg-review.json), [completed endpoint review](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7401715052) | Review the standing, +0.5°, +1° and return phases in matching front, side and oblique views. Run the linked playback. Check shank direction, knee tracking and visible support, including the inactive left MT1 marker. Record the view and phase of any discontinuity. |
 
 ### Isolated knee and hip
 
@@ -119,9 +119,19 @@ integration stages.
 · [all direct views](https://github.com/AlexBorovinskiy/home-workouts/tree/b506b78c40e4527ab8d9052942fecd1169970f0b).
 ZIP SHA256 `43c565166676d0c5ca49ff49a55aa9158c72091c4f5a2643b5d7e0e357c7f254`.
 
+The matched follow-up at `33819c595080c460e5f968d0f5a1870c2ee13741`
+adds standing, +0.5°, +1° and return from four matched views on both
+sides. Archive replay verification confirmed unchanged matrices for all
+16 foot meshes per leg and exact standing-to-return closure in these
+frames. The right shell has active heel, MT1 and MT5 contact. The left
+has heel and MT5 contact. The markers describe shell contact status.
+[Matched gallery and replays](https://github.com/AlexBorovinskiy/home-workouts/raw/b7469b65947ae04da4583be544c36be53e134c72/ct-planted-leg.zip)
+· [direct views](https://github.com/AlexBorovinskiy/home-workouts/tree/b7469b65947ae04da4583be544c36be53e134c72).
+ZIP SHA256 `d872d77f06988ca044a7cfe3f2a68752ee6d3aa12ddeac14122aeb7241cef8bc`.
+
 ### Shared pelvis attachment preflight
 
-The [next-stage solver](https://github.com/AlexBorovinskiy/home-workouts/commit/d4641efea8f2f1208d996481f28d4776aa53a601)
+The [next-stage solver](https://github.com/AlexBorovinskiy/home-workouts/commit/4513aa3d142cedf5e92b96c0fc4b98f5c2db6bad)
 uses the recorded femur transforms and posed knee axes of both linked
 legs, with the donor hip centres from the verified isolated hip report.
 With both ankles advanced by 1° and the two knee angles held, the hip
