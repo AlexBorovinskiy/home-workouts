@@ -14,6 +14,7 @@ select{background:#1b2b40;padding:.45rem;border:1px solid #547395;border-radius:
 label.check{display:flex;align-items:center;gap:.4rem}
 .figure{position:relative;width:min(100%,36rem);aspect-ratio:1;background:#263752;cursor:crosshair}
 figure{margin:0}.figure img{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.figure img[hidden]{display:none}
 #marker{position:absolute;width:.75rem;height:.75rem;margin:-.375rem 0 0 -.375rem;border:2px solid #fff;border-radius:100%;pointer-events:none}
 .legend{display:flex;gap:.5rem .85rem;flex-wrap:wrap}.legend span::before{content:'● ';color:var(--swatch)}
 button{border:1px solid #547395;background:#1b2b40;color:inherit;border-radius:.35rem;font:inherit;padding:.45rem}
@@ -37,7 +38,7 @@ button{border:1px solid #547395;background:#1b2b40;color:inherit;border-radius:.
 </figure>
 <p><output id="pick" aria-live="polite">Щёлкните по срезу для просмотра координат LPS.</output></p>
 <p class="legend"><span style="--swatch:#bca8f7">Большеберцовая</span><span style="--swatch:#8fd4f5">Малоберцовая</span><span style="--swatch:#f5ba65">Таранная</span><span style="--swatch:#a6deb3">Пяточная</span></p>
-<small>Тёмно-синим показана область за пределами исходного КТ-кропа. Шаг срезов 1 мм. Контуры отображают пересечения зарегистрированных костных сеток с плоскостью среза. Локализация ориентиров требует анатомического просмотра.</small>
+<small>Тёмно-синим показана область за пределами исходного КТ-кропа. Шаг срезов 1 мм. Контуры отображают пересечения зарегистрированных костных сеток с плоскостью среза. Локализация ориентиров требует анатомического просмотра. Исходная КТ · <a href="https://huggingface.co/datasets/BoneHub/visible-human-3d-models">BoneHub Visible Human Male</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small>
 </main>
 <script type="application/json" id="section-data">{{SECTION_DATA}}</script>
 <script>
