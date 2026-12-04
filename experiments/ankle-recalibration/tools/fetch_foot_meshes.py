@@ -20,11 +20,25 @@ def stl(b):
 def kabsch(P,Q):
     cp,cq=P.mean(0),Q.mean(0); H=(P-cp).T@(Q-cq); U,S,Vt=np.linalg.svd(H); d=np.sign(np.linalg.det(Vt.T@U.T))
     R=Vt.T@np.diag([1,1,d])@U.T; return R,cq-R@cp
+API='https://huggingface.co/api/datasets/BoneHub/visible-human-3d-models/tree/main/visible_human_3d_models/CT/Mesh/01_Male?recursive=1'
+def listing():
+    out={};url=API
+    while url:
+        r=urllib.request.urlopen(url,timeout=120); items=json.loads(r.read())
+        for it in items:
+            if it.get('type')=='file': out[it['path'].rsplit('/',1)[-1].upper()]=it['path']
+        link=r.headers.get('Link','') or ''
+        url=link.split(';')[0].strip('<> ') if 'rel="next"' in link else None
+    return out
+PATHS=listing(); print('listed',len(PATHS),'files')
+ROOT='https://huggingface.co/datasets/BoneHub/visible-human-3d-models/resolve/main/'
 man={'source':BASE,'license':'CC BY 4.0','frame':'calcaneus body-local metres (rig calcn_* body)','sides':{}}
 for side,S in (('r','RIGHT'),('l','LEFT')):
     raw={}
     for b in BONES:
-        url=BASE+f'LOWER_EXTREMITY_{S}/{b}_{S}.stl?download=true'
+        key=f'{b}_{S}.STL'
+        if key not in PATHS: raise SystemExit('missing '+key+' candidates: '+', '.join(k for k in PATHS if b.split('_')[0] in k)[:400])
+        url=ROOT+PATHS[key]+'?download=true'
         data=urllib.request.urlopen(url,timeout=120).read()
         raw[b]=(stl(data),hashlib.sha256(data).hexdigest())
     loc={'TALUS':np.load(os.path.join(D,f'talus_{side}.npy')).astype(float),'CALCANEUS':np.load(os.path.join(D,f'calcaneus_{side}.npy')).astype(float)}
