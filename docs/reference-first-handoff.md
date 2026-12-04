@@ -119,6 +119,23 @@ integration stages.
 · [all direct views](https://github.com/AlexBorovinskiy/home-workouts/tree/b506b78c40e4527ab8d9052942fecd1169970f0b).
 ZIP SHA256 `43c565166676d0c5ca49ff49a55aa9158c72091c4f5a2643b5d7e0e357c7f254`.
 
+### Shared pelvis attachment preflight
+
+The [next-stage solver](https://github.com/AlexBorovinskiy/home-workouts/commit/d4641efea8f2f1208d996481f28d4776aa53a601)
+uses the recorded femur transforms and posed knee axes of both linked
+legs, with the donor hip centres from the verified isolated hip report.
+With both ankles advanced by 1° and the two knee angles held, the hip
+span grows by 3.52 mm. The tested solver closed a common rigid pelvis in
+that pair by adding 1.13° of symmetric knee flexion. It also closed the
+0.5°, 1.5° and 2° sampled pairs with the feet and the accepted tibial
+poses held. All five computed anchor residuals are below 0.0001 mm.
+These are numerical attachments. Patellar motion, CT surfaces, pelvis
+orientation and whole-body support still need the coupled replay.
+
+The CLI `qa/probe-ct-bilateral-hip-anchors.mjs` accepts the planted-leg,
+hip and knee JSON reports from the pinned archives above. JSON output
+SHA256 `d422181fbdb61788b2ff75a82c5a4cf5f46591be369ba55ac97f999f4bf013ba`.
+
 ### Completed donor reserve comparison
 
 The final donor-shape sensitivity has 4 qualified trials out of 24 under
