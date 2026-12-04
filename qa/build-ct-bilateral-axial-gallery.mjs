@@ -37,7 +37,7 @@ const frames = await Promise.all(surface.tracks.rigid.map(async (row, index) => 
     return [view, jpeg.toString('base64')];
   }));
   return {
-    angle: row.ankleAdvanceDeg, shellMarginMm: proof.worstCompressedShellMarginMm,
+    t: row.t, angle: row.ankleAdvanceDeg, shellMarginMm: proof.worstCompressedShellMarginMm,
     addedCrossings: row.relativeToStanding.added, images: Object.fromEntries(images),
   };
 }));
@@ -90,18 +90,20 @@ function draw(next){
  crossings.textContent=frame.addedCrossings.length?'Новые пересечения · '+frame.addedCrossings.join(', '):'';
 }
 function pause(){
- clearInterval(timer);
+ clearTimeout(timer);
  timer=undefined;
  play.textContent='Воспроизвести';
+}
+function schedule(){
+ const next=data.frames[index+1];
+ if(!next){pause();return;}
+ timer=setTimeout(()=>{draw(index+1);schedule();},1000*(next.t-data.frames[index].t));
 }
 function toggle(){
  if(timer!==undefined){pause();return;}
  if(index===data.frames.length-1)draw(0);
  play.textContent='Пауза';
- timer=setInterval(()=>{
-  draw(index+1);
-  if(index===data.frames.length-1)pause();
- },185);
+ schedule();
 }
 view.onchange=()=>draw(index);
 pose.oninput=()=>{pause();draw(Number(pose.value));};
