@@ -79,6 +79,9 @@ assumptions, the original angle gates and a recorded first failure.
 | JOINT-AXIS-LANDMARKS · ANATOMY | READY · donor sections source `f4096ac374bd7717277d00a9ffd3c64ff9934972`, [right sections](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/627c04c5243ba5695f3cdf878546434b2d76a387/donor-axis-slices-r.png), [left sections](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/627c04c5243ba5695f3cdf878546434b2d76a387/donor-axis-slices-l.png), [posed orthographic views](https://github.com/AlexBorovinskiy/home-workouts/tree/0fef7f2c88da19d916335f5b7e44a85e5de554b7) | Review the donor-zero landmarks on the CT sections. Use the posed views for transported axes. Identify the visible joint surfaces and state the remaining uncertainty in facet-level axis localization. |
 | JOINT-OPEN-CHAIN-QA · QA | READY · independent checker source `b66082ab0dbd15e75741b0f082a4c29ee06c1c74`, [offline checker](https://github.com/AlexBorovinskiy/home-workouts/raw/7a97dc8308c1fa66e6768a1014694e8e3fc46b4d/ct-ankle-mesh-qa.zip), [direct six-pair result](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/7a97dc8308c1fa66e6768a1014694e8e3fc46b4d/result.json), [pinned atlas](https://github.com/AlexBorovinskiy/home-workouts/raw/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ct-ankle-atlas.zip) | Use the offline checker on the eight exact buffers. Check the positive, negative and reflected matrix controls. Audit the fixed-foot closure and first rejected forward sample separately. |
 | JOINT-PLANTED-VISUAL · TRAINER | READY · linked source `33819c595080c460e5f968d0f5a1870c2ee13741`, [matched images and replay](https://github.com/AlexBorovinskiy/home-workouts/tree/b7469b65947ae04da4583be544c36be53e134c72), [exact phase and contact metadata](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/b7469b65947ae04da4583be544c36be53e134c72/planted-leg-review.json), [completed endpoint review](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7401715052) | Review the standing, +0.5°, +1° and return phases in matching front, side and oblique views. Run the linked playback. Check shank direction, knee tracking and visible support, including the inactive left MT1 marker. Record the view and phase of any discontinuity. |
+| JOINT-BILATERAL-ATTACHMENTS · QA | READY · source `6106a0d08b20557a8c0f8d3992781728f64fa7c5`, [pinned 9-pose report and inputs](https://github.com/AlexBorovinskiy/home-workouts/tree/724b8751ca5dcb994755de454fc039028593ed40) | Replay the report using the three pinned input archives. Compare the 16 fixed foot matrices and the two shank meshes per side, the two hip attachments and patellar tendon lengths. Record the first divergence by angle, side and mesh key. Surface gates are covered by the separate registered-scene audit. |
+| JOINT-AXIS-LANDMARKS follow-up · ANATOMY | READY · source `f4096ac374bd7717277d00a9ffd3c64ff9934972`, [donor volume sections and affine](https://github.com/AlexBorovinskiy/home-workouts/tree/627c04c5243ba5695f3cdf878546434b2d76a387), [completed donor review](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7402543815) | Specify the bilateral serial oblique planes needed to trace the posterior and middle talocalcaneal facets and mark both malleoli. Return the plane equations or landmarks in donor LPS millimetres, the target visible structures and uncertainty. Keep the approved axes while this remains a localization study. |
+| FORMA-GEOMETRY-PILOT · DEV/COORD | READY after the claimed JOINT-FRAME-REBASE delivery · [owner scope](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7407507816), [upstream v0.4.5 source](https://github.com/wrong-nebula/forma/commit/afa9ca56b33616542f741b6ebda256ad27cc92d1), [offline release](https://github.com/wrong-nebula/forma/releases/tag/v0.4.5), [pinned CT atlas](https://github.com/AlexBorovinskiy/home-workouts/raw/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ct-ankle-atlas.zip) | Run the owner-approved offline comparison in `agent/forma-geometry-pilot`, under `experiments/forma-geometry/`. Pin the binary checksum and verify isolation before execution. Start with synthetic topology and signed intersection controls. Then compare exact CT buffers against the independent BVH checker, recording unit conversion, mismatches and actual timings. |
 
 ### Isolated knee and hip
 
@@ -145,6 +148,17 @@ orientation and whole-body support still need the coupled replay.
 The CLI `qa/probe-ct-bilateral-hip-anchors.mjs` accepts the planted-leg,
 hip and knee JSON reports from the pinned archives above. JSON output
 SHA256 `d422181fbdb61788b2ff75a82c5a4cf5f46591be369ba55ac97f999f4bf013ba`.
+
+The [nine-pose articulation replay](https://github.com/AlexBorovinskiy/home-workouts/tree/724b8751ca5dcb994755de454fc039028593ed40)
+adds both calibrated patellar tethers to the 0.25° sample grid. Both legs
+retain the fixed foot matrices and the archived tibia and fibula poses.
+The maximum patellar tendon length residual is below 0.0001 mm in the
+replayed calculation. At +2° shank advance the hip-centre midpoint is
+12.45 mm forward, 1.14 mm higher and 2.71 mm right of standing. This
+paired shank diagnostic represents the onset of a chain test. Its
+kinematics and the checks on actual CT surfaces have separate evidence.
+Source `6106a0d08b20557a8c0f8d3992781728f64fa7c5`, report SHA256
+`fe45bb9867e01ff0fe72f7c48e8665a3c920e9e960b0d939e340cd252a84b91b`.
 
 ### Completed donor reserve comparison
 
