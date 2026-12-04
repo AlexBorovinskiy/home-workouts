@@ -41,7 +41,8 @@ const frames = await Promise.all(surface.tracks.rigid.map(async (row, index) => 
     addedCrossings: row.relativeToStanding.added, images: Object.fromEntries(images),
   };
 }));
-const data = JSON.stringify({frames, views: [...views]}).replaceAll('<', '\\u003c');
+const baseline = surface.baseline.filter(pair => pair.hit).map(pair => pair.pair);
+const data = JSON.stringify({frames, views: [...views], baseline}).replaceAll('<', '\\u003c');
 
 await writeFile(join(folder, 'ct-bilateral-axial.html'), `<!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -67,6 +68,7 @@ img{display:block;width:100%;height:auto;border-radius:.5rem}output{color:#d2e4f
 <img id="image" alt="Исходная КТ-геометрия в выбранном кадре">
 <p><output id="status" aria-live="polite"></output></p>
 <p id="crossings" hidden></p>
+<details id="standing-crossings" hidden><summary id="standing-summary"></summary><p id="standing-pairs"></p></details>
 </main>
 <script>
 const data=${data};
@@ -75,6 +77,11 @@ const view=get('view'),pose=get('pose'),play=get('play'),image=get('image');
 const status=get('status'),crossings=get('crossings');
 const format=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
 let index=0, timer;
+if(data.baseline.length){
+ get('standing-crossings').hidden=false;
+ get('standing-summary').textContent='Пересечения в исходной стойке · '+data.baseline.length+' пар';
+ get('standing-pairs').textContent=data.baseline.join(' · ');
+}
 pose.max=data.frames.length-1;
 for(const [id,label] of data.views)view.add(new Option(label,id));
 view.value='oblique';
