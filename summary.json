@@ -1,0 +1,82 @@
+{
+  "prescription": "https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7409359879",
+  "scope": "Actual donor CT reslices. Anatomical landmark localization awaits review.",
+  "sides": {
+    "r": {
+      "archive": "ct-ankle-serial-r.zip",
+      "archiveSha256": "7e90ad902e803e6e9282953ce9d5f94cf57ed214abfd22c2c251232fd2cfd1c0",
+      "sideManifestSha256": "19c48baef5af4dddea5fcb9e9a05750ef6c00805f17146401a5a4f1130299e78",
+      "sampleCount": 293,
+      "stacks": [
+        {
+          "id": "sub-cross",
+          "centerFieldFullyAcquired": true,
+          "croppedSamples": 0,
+          "minAcquiredFraction": 1.0
+        },
+        {
+          "id": "sub-long",
+          "centerFieldFullyAcquired": true,
+          "croppedSamples": 0,
+          "minAcquiredFraction": 1.0
+        },
+        {
+          "id": "ank-coronal",
+          "centerFieldFullyAcquired": false,
+          "croppedSamples": 51,
+          "minAcquiredFraction": 0.92945
+        },
+        {
+          "id": "ank-cross",
+          "centerFieldFullyAcquired": false,
+          "croppedSamples": 81,
+          "minAcquiredFraction": 0.925
+        },
+        {
+          "id": "ank-axial",
+          "centerFieldFullyAcquired": true,
+          "croppedSamples": 0,
+          "minAcquiredFraction": 1.0
+        }
+      ]
+    },
+    "l": {
+      "archive": "ct-ankle-serial-l.zip",
+      "archiveSha256": "edf47187eae2655245aaecfec73929bffddf120a755cfb7efcd1107714951309",
+      "sideManifestSha256": "3d5f1926da450ce8e674383ea36a15c3a3c9175e308758b5ef0dfbe5d9befc47",
+      "sampleCount": 293,
+      "stacks": [
+        {
+          "id": "sub-cross",
+          "centerFieldFullyAcquired": true,
+          "croppedSamples": 0,
+          "minAcquiredFraction": 1.0
+        },
+        {
+          "id": "sub-long",
+          "centerFieldFullyAcquired": true,
+          "croppedSamples": 0,
+          "minAcquiredFraction": 1.0
+        },
+        {
+          "id": "ank-coronal",
+          "centerFieldFullyAcquired": false,
+          "croppedSamples": 51,
+          "minAcquiredFraction": 0.9104
+        },
+        {
+          "id": "ank-cross",
+          "centerFieldFullyAcquired": false,
+          "croppedSamples": 81,
+          "minAcquiredFraction": 0.865
+        },
+        {
+          "id": "ank-axial",
+          "centerFieldFullyAcquired": true,
+          "croppedSamples": 0,
+          "minAcquiredFraction": 1.0
+        }
+      ]
+    }
+  }
+}
