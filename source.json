@@ -1,0 +1,640 @@
+{
+  "inputs": {
+    "atlasPreview": "89238d8e1c87b0c94fe23db3c7b277b44e0b4265",
+    "atlasSha256": "f14ab3a97cd7adf035d8177727397bee6e1907ad86f68e03a3699db92f3fd2ba",
+    "atlasSource": "a95cfbb52624b94b3d7b365146665fa5660944e3",
+    "donorPosePreview": "98ad7a6740a0426716cf8b7e65f95a59229377c3",
+    "donorPoseSha256": "95e7aff2adfc56e753519a0dda68d05146a0bbca1767001408633c5ae8728408",
+    "donorPoseSource": "525d817fe9785ebff98dcfebfcce4da46b2842eb",
+    "cropPreview": "4061442825c69106b69de1cbaa0cf63d07c8511c",
+    "cropMetadataSha256": "061a61e818818ee1df5f13540a1cf79b1ead6f55ad693972a6935aa5d99e2091",
+    "donorVolume": {
+      "repository": "BoneHub/visible-human-3d-models",
+      "revision": "9cdfccfc74a42ea657c2adf055513e6371239f49",
+      "license": "cc-by-4.0",
+      "imageDatasetPath": "visible_human_3d_models/CT/Image/01_Male.nii.gz",
+      "imageSha256": "2ad6bb4129aa529e0d8d0f059694fccb4d996867cff3cfdf3c1cf1f4250fc776",
+      "datasetCitation": "BoneHub Educational Atlas, Visible Human Male, CC BY 4.0"
+    }
+  },
+  "volumeState": "Original donor CT acquisition",
+  "meshState": "Atlas donor zero for both isolated motions",
+  "voxelSpacingMm": [
+    0.9375,
+    0.9375,
+    1.0
+  ],
+  "viewWidthMm": 72.0,
+  "displayNativeIntensityWindow": [
+    300,
+    1800
+  ],
+  "rigMetresToDonorLpsMm": [
+    [
+      0.0,
+      0.0,
+      -1000.0,
+      257.2359964251518
+    ],
+    [
+      -998.6295347545738,
+      -52.33595624294383,
+      0.0,
+      246.77861340606626
+    ],
+    [
+      -52.33595624294383,
+      998.6295347545738,
+      0.0,
+      1022.245003526145
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "sides": {
+    "r": {
+      "cropFilename": "foot_right.nii.gz",
+      "cropSha256": "97dd78ab59a3c79d9eccd97deca1200106625b369fec3d1eacc1844bbfa7f397",
+      "rigMetresToCropVoxel": [
+        [
+          0.0,
+          0.0,
+          -1066.6666666666667,
+          251.3850628534953
+        ],
+        [
+          -1065.2048370715454,
+          -55.825019992473415,
+          0.0,
+          146.2305209664707
+        ],
+        [
+          -52.33595624294383,
+          998.6295347545738,
+          0.0,
+          1022.245003526145
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "slices": [
+        {
+          "axis": "ankle",
+          "view": "front",
+          "pivotRigM": [
+            0.020554501261560307,
+            -0.8813377929524339,
+            0.1811617337046643
+          ],
+          "pivotCropVoxel": [
+            58.145880235186695,
+            173.5364667107555,
+            141.03931390981245
+          ],
+          "axisDirectionRig": [
+            -0.07300393947146874,
+            0.003013063093515664,
+            0.9973271009415321
+          ],
+          "file": "r-ankle-front.png",
+          "screenHorizontal": [
+            0,
+            0,
+            -1
+          ],
+          "screenVertical": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "observedFraction": 1.0,
+          "meshContourSegments": {
+            "TIBIA": 238,
+            "FIBULA": 0,
+            "TALUS": 321,
+            "CALCANEUS": 238
+          },
+          "projectedAxisMagnitude": 0.9973316523712894
+        },
+        {
+          "axis": "ankle",
+          "view": "side",
+          "pivotRigM": [
+            0.020554501261560307,
+            -0.8813377929524339,
+            0.1811617337046643
+          ],
+          "pivotCropVoxel": [
+            58.145880235186695,
+            173.5364667107555,
+            141.03931390981245
+          ],
+          "axisDirectionRig": [
+            -0.07300393947146874,
+            0.003013063093515664,
+            0.9973271009415321
+          ],
+          "file": "r-ankle-side.png",
+          "screenHorizontal": [
+            1,
+            0,
+            0
+          ],
+          "screenVertical": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "observedFraction": 1.0,
+          "meshContourSegments": {
+            "TIBIA": 186,
+            "FIBULA": 0,
+            "TALUS": 427,
+            "CALCANEUS": 210
+          },
+          "projectedAxisMagnitude": 0.07306609150323683
+        },
+        {
+          "axis": "ankle",
+          "view": "inferior",
+          "pivotRigM": [
+            0.020554501261560307,
+            -0.8813377929524339,
+            0.1811617337046643
+          ],
+          "pivotCropVoxel": [
+            58.145880235186695,
+            173.5364667107555,
+            141.03931390981245
+          ],
+          "axisDirectionRig": [
+            -0.07300393947146874,
+            0.003013063093515664,
+            0.9973271009415321
+          ],
+          "file": "r-ankle-inferior.png",
+          "screenHorizontal": [
+            0,
+            0,
+            -1
+          ],
+          "screenVertical": [
+            1,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "observedFraction": 1.0,
+          "meshContourSegments": {
+            "TIBIA": 0,
+            "FIBULA": 141,
+            "TALUS": 400,
+            "CALCANEUS": 22
+          },
+          "projectedAxisMagnitude": 0.9999954607150948
+        },
+        {
+          "axis": "subtalar",
+          "view": "front",
+          "pivotRigM": [
+            0.016795294870927298,
+            -0.8940215801785336,
+            0.17807933499738032
+          ],
+          "pivotCropVoxel": [
+            61.43377218962294,
+            178.24886421708533,
+            128.56965103445486
+          ],
+          "axisDirectionRig": [
+            0.9242488232085176,
+            0.23761927988117615,
+            0.2988330480827406
+          ],
+          "file": "r-subtalar-front.png",
+          "screenHorizontal": [
+            0,
+            0,
+            -1
+          ],
+          "screenVertical": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "observedFraction": 1.0,
+          "meshContourSegments": {
+            "TIBIA": 160,
+            "FIBULA": 0,
+            "TALUS": 328,
+            "CALCANEUS": 315
+          },
+          "projectedAxisMagnitude": 0.3817906662003018
+        },
+        {
+          "axis": "subtalar",
+          "view": "side",
+          "pivotRigM": [
+            0.016795294870927298,
+            -0.8940215801785336,
+            0.17807933499738032
+          ],
+          "pivotCropVoxel": [
+            61.43377218962294,
+            178.24886421708533,
+            128.56965103445486
+          ],
+          "axisDirectionRig": [
+            0.9242488232085176,
+            0.23761927988117615,
+            0.2988330480827406
+          ],
+          "file": "r-subtalar-side.png",
+          "screenHorizontal": [
+            1,
+            0,
+            0
+          ],
+          "screenVertical": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "observedFraction": 1.0,
+          "meshContourSegments": {
+            "TIBIA": 138,
+            "FIBULA": 0,
+            "TALUS": 386,
+            "CALCANEUS": 342
+          },
+          "projectedAxisMagnitude": 0.9543054067611576
+        },
+        {
+          "axis": "subtalar",
+          "view": "inferior",
+          "pivotRigM": [
+            0.016795294870927298,
+            -0.8940215801785336,
+            0.17807933499738032
+          ],
+          "pivotCropVoxel": [
+            61.43377218962294,
+            178.24886421708533,
+            128.56965103445486
+          ],
+          "axisDirectionRig": [
+            0.9242488232085176,
+            0.23761927988117615,
+            0.2988330480827406
+          ],
+          "file": "r-subtalar-inferior.png",
+          "screenHorizontal": [
+            0,
+            0,
+            -1
+          ],
+          "screenVertical": [
+            1,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "observedFraction": 1.0,
+          "meshContourSegments": {
+            "TIBIA": 0,
+            "FIBULA": 0,
+            "TALUS": 364,
+            "CALCANEUS": 372
+          },
+          "projectedAxisMagnitude": 0.9713583673540632
+        }
+      ]
+    },
+    "l": {
+      "cropFilename": "foot_left.nii.gz",
+      "cropSha256": "630799f5cd95517a3244cb69232087df6d5f6378fc1872544cfd6d09231ecff9",
+      "rigMetresToCropVoxel": [
+        [
+          0.0,
+          0.0,
+          -1066.6666666666667,
+          -102.6149371465047
+        ],
+        [
+          -1065.2048370715454,
+          -55.825019992473415,
+          0.0,
+          170.2305209664707
+        ],
+        [
+          -52.33595624294383,
+          998.6295347545738,
+          0.0,
+          1022.245003526145
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "slices": [
+        {
+          "axis": "ankle",
+          "view": "front",
+          "pivotRigM": [
+            0.020724203617134812,
+            -0.8781332523874819,
+            -0.15838618451728453
+          ],
+          "pivotCropVoxel": [
+            66.33032633859881,
+            197.17680539962996,
+            144.23058122823693
+          ],
+          "axisDirectionRig": [
+            0.1253637128503148,
+            0.12093161017279162,
+            0.9847128947878158
+          ],
+          "file": "l-ankle-front.png",
+          "screenHorizontal": [
+            0,
+            0,
+            -1
+          ],
+          "screenVertical": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "observedFraction": 1.0,
+          "meshContourSegments": {
+            "TIBIA": 248,
+            "FIBULA": 0,
+            "TALUS": 330,
+            "CALCANEUS": 218
+          },
+          "projectedAxisMagnitude": 0.9921108504095618
+        },
+        {
+          "axis": "ankle",
+          "view": "side",
+          "pivotRigM": [
+            0.020724203617134812,
+            -0.8781332523874819,
+            -0.15838618451728453
+          ],
+          "pivotCropVoxel": [
+            66.33032633859881,
+            197.17680539962996,
+            144.23058122823693
+          ],
+          "axisDirectionRig": [
+            0.1253637128503148,
+            0.12093161017279162,
+            0.9847128947878158
+          ],
+          "file": "l-ankle-side.png",
+          "screenHorizontal": [
+            -1,
+            0,
+            0
+          ],
+          "screenVertical": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "observedFraction": 1.0,
+          "meshContourSegments": {
+            "TIBIA": 219,
+            "FIBULA": 0,
+            "TALUS": 435,
+            "CALCANEUS": 222
+          },
+          "projectedAxisMagnitude": 0.1741852888122307
+        },
+        {
+          "axis": "ankle",
+          "view": "inferior",
+          "pivotRigM": [
+            0.020724203617134812,
+            -0.8781332523874819,
+            -0.15838618451728453
+          ],
+          "pivotCropVoxel": [
+            66.33032633859881,
+            197.17680539962996,
+            144.23058122823693
+          ],
+          "axisDirectionRig": [
+            0.1253637128503148,
+            0.12093161017279162,
+            0.9847128947878158
+          ],
+          "file": "l-ankle-inferior.png",
+          "screenHorizontal": [
+            0,
+            0,
+            -1
+          ],
+          "screenVertical": [
+            1,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "observedFraction": 1.0,
+          "meshContourSegments": {
+            "TIBIA": 50,
+            "FIBULA": 178,
+            "TALUS": 417,
+            "CALCANEUS": 0
+          },
+          "projectedAxisMagnitude": 0.992660841204596
+        },
+        {
+          "axis": "subtalar",
+          "view": "front",
+          "pivotRigM": [
+            0.01861779243187843,
+            -0.8945416922251377,
+            -0.15897227778696565
+          ],
+          "pivotCropVoxel": [
+            66.95549249292534,
+            200.33656626500908,
+            127.95486963073154
+          ],
+          "axisDirectionRig": [
+            -0.872063040142498,
+            -0.30692493611884386,
+            0.3811864866517013
+          ],
+          "file": "l-subtalar-front.png",
+          "screenHorizontal": [
+            0,
+            0,
+            -1
+          ],
+          "screenVertical": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "observedFraction": 1.0,
+          "meshContourSegments": {
+            "TIBIA": 151,
+            "FIBULA": 0,
+            "TALUS": 330,
+            "CALCANEUS": 335
+          },
+          "projectedAxisMagnitude": 0.48939355739264084
+        },
+        {
+          "axis": "subtalar",
+          "view": "side",
+          "pivotRigM": [
+            0.01861779243187843,
+            -0.8945416922251377,
+            -0.15897227778696565
+          ],
+          "pivotCropVoxel": [
+            66.95549249292534,
+            200.33656626500908,
+            127.95486963073154
+          ],
+          "axisDirectionRig": [
+            -0.872063040142498,
+            -0.30692493611884386,
+            0.3811864866517013
+          ],
+          "file": "l-subtalar-side.png",
+          "screenHorizontal": [
+            -1,
+            0,
+            0
+          ],
+          "screenVertical": [
+            0,
+            1,
+            0
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "observedFraction": 1.0,
+          "meshContourSegments": {
+            "TIBIA": 129,
+            "FIBULA": 0,
+            "TALUS": 435,
+            "CALCANEUS": 360
+          },
+          "projectedAxisMagnitude": 0.9244981678695381
+        },
+        {
+          "axis": "subtalar",
+          "view": "inferior",
+          "pivotRigM": [
+            0.01861779243187843,
+            -0.8945416922251377,
+            -0.15897227778696565
+          ],
+          "pivotCropVoxel": [
+            66.95549249292534,
+            200.33656626500908,
+            127.95486963073154
+          ],
+          "axisDirectionRig": [
+            -0.872063040142498,
+            -0.30692493611884386,
+            0.3811864866517013
+          ],
+          "file": "l-subtalar-inferior.png",
+          "screenHorizontal": [
+            0,
+            0,
+            -1
+          ],
+          "screenVertical": [
+            1,
+            0,
+            0
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "observedFraction": 1.0,
+          "meshContourSegments": {
+            "TIBIA": 0,
+            "FIBULA": 0,
+            "TALUS": 358,
+            "CALCANEUS": 384
+          },
+          "projectedAxisMagnitude": 0.951733725150288
+        }
+      ]
+    }
+  }
+}
