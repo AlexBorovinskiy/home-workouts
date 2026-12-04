@@ -1,0 +1,159 @@
+{
+  "kind": "CT ankle atlas surface intersection replay",
+  "atlas": {
+    "previewCommit": "89238d8e1c87b0c94fe23db3c7b277b44e0b4265",
+    "sourceCommit": "a95cfbb52624b94b3d7b365146665fa5660944e3",
+    "htmlSha256": "e0d2b051537015a19a0f986f1b2cff87e5d74da9c550fc7c7b0740f0d0a3d559"
+  },
+  "coordinates": "Metres; +X anterior, +Y superior, +Z right; column-major local-to-world",
+  "stepDeg": 0.25,
+  "method": "Fresh BVHs and triangle intersection casts in both direction orders on the embedded meshes",
+  "dependencies": {
+    "three": "0.186.1",
+    "three-mesh-bvh": "0.9.5"
+  },
+  "scope": "Six pairs of four CT bone meshes per side at each isolated sampled pose. A surface intersection test supplies discrete geometric evidence. Other bones, intermediate poses, load-bearing contact and physiological ranges require separate evaluation.",
+  "controls": {
+    "disjointBoxes": "clear",
+    "intersectingBoxes": "hit in both orders",
+    "reflectedPose": "rejected"
+  },
+  "sides": {
+    "r": {
+      "meshes": [
+        {
+          "id": "TIBIA_RIGHT.stl",
+          "triangles": 153136,
+          "positionsSha256": "cd6de060469c62fd8e71b2f5a04a543f43a6f2bb9a2c3af929a96e0d2bee2d4d"
+        },
+        {
+          "id": "FIBULA_RIGHT.stl",
+          "triangles": 57344,
+          "positionsSha256": "83e466dbcfb060e70f2fa7f182e6b109fb5ed6f6113a1cca22327b7109e82946"
+        },
+        {
+          "id": "TALUS_RIGHT.stl",
+          "triangles": 24408,
+          "positionsSha256": "197d1c836840ce05509076de42f5b19ffe0ecfe939fca6e45703ff01251a1a49"
+        },
+        {
+          "id": "CALCANEUS_RIGHT.stl",
+          "triangles": 37552,
+          "positionsSha256": "38ff24f84d6b9ced3497ffadc405e9d506d18b5caf77fddd2c2c295be7bc9cad"
+        }
+      ],
+      "motions": {
+        "ankle": {
+          "rangeDeg": [
+            -25,
+            23
+          ],
+          "frames": 193,
+          "pairTests": 1158,
+          "directedCasts": 2316,
+          "hitsByPair": {
+            "TIBIA–FIBULA": 0,
+            "TIBIA–TALUS": 0,
+            "TIBIA–CALCANEUS": 0,
+            "FIBULA–TALUS": 0,
+            "FIBULA–CALCANEUS": 0,
+            "TALUS–CALCANEUS": 0
+          },
+          "framesWithHits": 0,
+          "discrepancies": []
+        },
+        "subtalar": {
+          "rangeDeg": [
+            -15,
+            9
+          ],
+          "frames": 97,
+          "pairTests": 582,
+          "directedCasts": 1164,
+          "hitsByPair": {
+            "TIBIA–FIBULA": 0,
+            "TIBIA–TALUS": 0,
+            "TIBIA–CALCANEUS": 0,
+            "FIBULA–TALUS": 0,
+            "FIBULA–CALCANEUS": 0,
+            "TALUS–CALCANEUS": 0
+          },
+          "framesWithHits": 0,
+          "discrepancies": []
+        }
+      }
+    },
+    "l": {
+      "meshes": [
+        {
+          "id": "TIBIA_LEFT.stl",
+          "triangles": 155956,
+          "positionsSha256": "c7e879eae3b91f8d5fc53b14be8339eaea1a40e2b1c788581bba9f2f29235efa"
+        },
+        {
+          "id": "FIBULA_LEFT.stl",
+          "triangles": 59108,
+          "positionsSha256": "2e18a823fe4deea3a617f3f96a40ec5783c8a41f6627b43c075bbb2775b59705"
+        },
+        {
+          "id": "TALUS_LEFT.stl",
+          "triangles": 24772,
+          "positionsSha256": "de76749d08d2629896c8536b184d8d09d998b2ccbb6f65b5b8179fd02c7ca28d"
+        },
+        {
+          "id": "CALCANEUS_LEFT.stl",
+          "triangles": 37620,
+          "positionsSha256": "b947550935e6fe14982892ba946241776033d9330bb9ff37bb1c16c27cff4a33"
+        }
+      ],
+      "motions": {
+        "ankle": {
+          "rangeDeg": [
+            -16,
+            21
+          ],
+          "frames": 149,
+          "pairTests": 894,
+          "directedCasts": 1788,
+          "hitsByPair": {
+            "TIBIA–FIBULA": 0,
+            "TIBIA–TALUS": 0,
+            "TIBIA–CALCANEUS": 0,
+            "FIBULA–TALUS": 0,
+            "FIBULA–CALCANEUS": 0,
+            "TALUS–CALCANEUS": 0
+          },
+          "framesWithHits": 0,
+          "discrepancies": []
+        },
+        "subtalar": {
+          "rangeDeg": [
+            -15,
+            8
+          ],
+          "frames": 93,
+          "pairTests": 558,
+          "directedCasts": 1116,
+          "hitsByPair": {
+            "TIBIA–FIBULA": 0,
+            "TIBIA–TALUS": 0,
+            "TIBIA–CALCANEUS": 0,
+            "FIBULA–TALUS": 0,
+            "FIBULA–CALCANEUS": 0,
+            "TALUS–CALCANEUS": 0
+          },
+          "framesWithHits": 0,
+          "discrepancies": []
+        }
+      }
+    }
+  },
+  "totals": {
+    "meshes": 8,
+    "frames": 532,
+    "pairTests": 3192,
+    "directedCasts": 6384,
+    "framesWithHits": 0,
+    "discrepancies": 0
+  }
+}

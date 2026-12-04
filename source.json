@@ -1,0 +1,18 @@
+{
+  "sourceCommit": "b66082ab0dbd15e75741b0f082a4c29ee06c1c74",
+  "atlasPreviewCommit": "89238d8e1c87b0c94fe23db3c7b277b44e0b4265",
+  "atlasHtmlSha256": "e0d2b051537015a19a0f986f1b2cff87e5d74da9c550fc7c7b0740f0d0a3d559",
+  "verifiedRuntime": "Node.js v24.22.3",
+  "dependencies": {
+    "three": "0.186.1",
+    "three-mesh-bvh": "0.9.5",
+    "esbuild": "0.25.0"
+  },
+  "filesSha256": {
+    "README.md": "f18bf791e70e38a34b9b026a3d42e525bd37affa3b61b0aba5c45f3f9eaf2bfe",
+    "verify-ct-ankle-atlas-collisions.mjs": "2a73248c86f4bdc18c6a18788afdd71c79a81c62ca3c20417d551810e849c8bf",
+    "result.json": "d381ae3f4eaf5443fcb269b1a504d96125b8a740e2fd043751cb058ba72b3d4e",
+    "THREE-MIT-LICENSE.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+    "THREE-MESH-BVH-MIT-LICENSE.txt": "b106ef6198a9862ed2b5b873e944ecf3583c631a84a7462d400ecc1910ce7fee"
+  }
+}
