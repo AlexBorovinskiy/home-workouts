@@ -10,7 +10,7 @@ derived from one donor scan.
 
 [Exact source package and verification](https://github.com/AlexBorovinskiy/home-workouts/raw/98ad7a6740a0426716cf8b7e65f95a59229377c3/soft-contact-stance.zip)
 
-[Donor mesh attribution and source](https://huggingface.co/datasets/BoneHub/full-body-stl).
+[Donor mesh attribution and source](https://huggingface.co/datasets/BoneHub/visible-human-3d-models).
 The visible registered bone geometry is derived from the BoneHub Visible
 Human Male CT segmentation under CC BY 4.0. These comparisons crop and
 annotate posed renders.
