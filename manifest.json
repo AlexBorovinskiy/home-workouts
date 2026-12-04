@@ -1,0 +1,327 @@
+{
+ "source": "https://huggingface.co/datasets/BoneHub/visible-human-3d-models/resolve/main/visible_human_3d_models/CT/Mesh/01_Male/",
+ "license": "CC BY 4.0",
+ "frame": "calcaneus body-local metres (rig calcn_* body)",
+ "sides": {
+  "r": {
+   "fit": {
+    "TALUS": {
+     "R": [
+      [
+       2.0008997904575884e-06,
+       -0.9986291790585714,
+       -0.05234274284751072
+      ],
+      [
+       -1.9634368470498525e-07,
+       -0.052342742848006545,
+       0.9986291790605304
+      ],
+      [
+       -0.999999999997979,
+       -1.987879748478365e-06,
+       -3.0080711613544414e-07
+      ]
+     ],
+     "t": [
+      0.31335622650276285,
+      -0.1479084920837185,
+      0.18023965252700558
+     ],
+     "maxResidualMm": 1.8325666451950323e-05,
+     "rmsResidualMm": 9.492213377904148e-06
+    },
+    "CALCANEUS": {
+     "R": [
+      [
+       2.0011046137028128e-06,
+       -0.998629178874905,
+       -0.05234274635160349
+      ],
+      [
+       -2.0055888517413536e-07,
+       -0.05234274635210806,
+       0.9986291788768636
+      ],
+      [
+       -0.9999999999979773,
+       -1.987863654710122e-06,
+       -3.0502726585469765e-07
+      ]
+     ],
+     "t": [
+      0.36212595738267606,
+      -0.10595816077795858,
+      0.17231974222087032
+     ],
+     "maxResidualMm": 2.0183941571736208e-05,
+     "rmsResidualMm": 9.678839333966202e-06
+    }
+   },
+   "files": {
+    "TALUS": {
+     "file": "talus_r.npy",
+     "stlSha256": "94c4b4b16c430b06d9832b09d295810179a37880b33515d71a15c1ac7322dff3",
+     "vertices": 73224,
+     "positionsSha256": "d379adc352f072a57b88428a7efb11e9a587f822926dbcc42fb039becfadf0d5"
+    },
+    "CALCANEUS": {
+     "file": "calcaneus_r.npy",
+     "stlSha256": "c49cd1a34d877bee9c0a70fe50e3c396bb3e019d78fd001fce13d4823588afb1",
+     "vertices": 112656,
+     "positionsSha256": "d200c183615b199c014300aeeb4388b1908737a72f63973728d8891cd76f9af8"
+    },
+    "NAVICULAR": {
+     "file": "navicular_r.npy",
+     "stlSha256": "e2f5b3d43e52b4e3ff21e0e3935a020d0af4375ab4205c72aa0c8134dff33bc2",
+     "vertices": 29988,
+     "positionsSha256": "673ea8c50026113bd64ccc6431d4d6c0d0d2a8e073d90fd18624294082d47539"
+    },
+    "CUBOID": {
+     "file": "cuboid_r.npy",
+     "stlSha256": "02130047b92b5d404c0fb33acc8fbb9dca4414c6996829d0727f239f2e712852",
+     "vertices": 32544,
+     "positionsSha256": "535778e2d3b7bb574a2294279a9579eace8cabcc193f87913054676718c2b76e"
+    },
+    "MEDIAL_CUNEIFORM": {
+     "file": "medial_cuneiform_r.npy",
+     "stlSha256": "a35f3ef514c473e17c41c9541f5ecf7c426b6a8b9c6d7e51aecdbaf828deb658",
+     "vertices": 27852,
+     "positionsSha256": "9e391cb53a2d6568114757acd1315fa63e12f411ed9d665b74524434ad98a2c7"
+    },
+    "INTERMEDIATE_CUNEIFORM": {
+     "file": "intermediate_cuneiform_r.npy",
+     "stlSha256": "872e04754d514d3366cbaab437fd2641c941fdd882278d01334ead7aa225c730",
+     "vertices": 13920,
+     "positionsSha256": "c0b0d80866fbd0ededb04fb0e8e9193c61728448b66d51e315a6d7fdc9fc7515"
+    },
+    "LATERAL_CUNEIFORM": {
+     "file": "lateral_cuneiform_r.npy",
+     "stlSha256": "97b2bbadb60b0424ced950babdb67454d2538683dfe796e3dc960d6114251a12",
+     "vertices": 19476,
+     "positionsSha256": "ba8b312666d5af3f97ab3ce8d627e346e61f3bece4350c3739b14a49bf3af367"
+    },
+    "METATARSAL_1": {
+     "file": "metatarsal_1_r.npy",
+     "stlSha256": "863a2284c372af701e6f7cafa5186f300727e5528620c1d488138e578ba54d00",
+     "vertices": 47616,
+     "positionsSha256": "b16b8897778515bbdc6977c7509f03481ea81964316d950ba1ceb18ded0daec1"
+    },
+    "METATARSAL_2": {
+     "file": "metatarsal_2_r.npy",
+     "stlSha256": "5b0e2194c30124dcf6f89514e250055cdc312547357b63255d14c914e385e118",
+     "vertices": 31812,
+     "positionsSha256": "7955948e41161f416d3cb4a1b0df5d033d6aadaf564e946f8d9f92b23c7991c0"
+    },
+    "METATARSAL_3": {
+     "file": "metatarsal_3_r.npy",
+     "stlSha256": "9523028eafe68602b6dc20d7144e95dcf93265379efb42a3af93bd32ac1ed9bf",
+     "vertices": 30660,
+     "positionsSha256": "1bc7f42e903b858477b1a67e38a552644fb2ad6fa94d39140752d917711f6fa5"
+    },
+    "METATARSAL_4": {
+     "file": "metatarsal_4_r.npy",
+     "stlSha256": "c9b2f01bcf7785524717a1db39dd345cc2c2b3cfd948e94922088d796a6245f4",
+     "vertices": 29568,
+     "positionsSha256": "b353d2e8fe23bc4a21951a0c372c89e4258d755cb8ba4d83a2566258f559d318"
+    },
+    "METATARSAL_5": {
+     "file": "metatarsal_5_r.npy",
+     "stlSha256": "6bb41c453926405ec6d07e13953654aeae2d48bb673f39b19e7bae0b1fdacd7a",
+     "vertices": 32496,
+     "positionsSha256": "e3a24934234aa0a79d74a7305d894e6835f0c220d0f245688e6603ceb783c984"
+    },
+    "PHALANGE_FOOT_1": {
+     "file": "phalange_foot_1_r.npy",
+     "stlSha256": "6e2f533c3aae436a8f2fec9980eef4531a0c97d8c51807169e8ebc1c813eb7ab",
+     "vertices": 24264,
+     "positionsSha256": "ab0af1d7af0787d96af07ce5f9b0bc44310ce77c93c17742d3bf22391dd23ff8"
+    },
+    "PHALANGE_FOOT_2": {
+     "file": "phalange_foot_2_r.npy",
+     "stlSha256": "4b1f054b22da6e2a487a03532fb874a7ab0e895681d958c92677c9e563cb8d2f",
+     "vertices": 15612,
+     "positionsSha256": "e7d0152ae721f922d3d57635c5f57098b6cb1cc581e2c39e65097af9b4f12d98"
+    },
+    "PHALANGE_FOOT_3": {
+     "file": "phalange_foot_3_r.npy",
+     "stlSha256": "0b80bb21548fbb17ee56e3645eece42c0077f72d482c249dbe9d7c0fcc25bbea",
+     "vertices": 13344,
+     "positionsSha256": "0cd75cae3efdc95ba55a5bc3cdafbec33ada91c12fa5eefd5074352f3be643b9"
+    },
+    "PHALANGE_FOOT_4": {
+     "file": "phalange_foot_4_r.npy",
+     "stlSha256": "69259b5a00f869da3e05d12d1bd6b523ff5c51f6da6046926326a76bcd0d8ddd",
+     "vertices": 12144,
+     "positionsSha256": "c2c968847d2b2c2742116857f25975d87e575876a5d6a235fe966bbfc11417f3"
+    },
+    "PHALANGE_FOOT_5": {
+     "file": "phalange_foot_5_r.npy",
+     "stlSha256": "5a5b23ab641befc34f55cf066bde434eba5529cf6684c10878ed2967b21a3f0c",
+     "vertices": 10860,
+     "positionsSha256": "1f0d5599bc5d8ad3f6d96551ff8e67ec00aa64fd88f667283e549a268984fcfb"
+    }
+   }
+  },
+  "l": {
+   "fit": {
+    "TALUS": {
+     "R": [
+      [
+       -1.993118470739405e-06,
+       -0.9986291792587402,
+       -0.052342739028843045
+      ],
+      [
+       2.0288907009598837e-07,
+       -0.052342739029350265,
+       0.9986291792606826
+      ],
+      [
+       -0.9999999999979928,
+       1.979766492835893e-06,
+       3.069362253422996e-07
+      ]
+     ],
+     "t": [
+      0.31335725197576114,
+      -0.14790859689720184,
+      0.33423234159251347
+     ],
+     "maxResidualMm": 2.465994424047437e-05,
+     "rmsResidualMm": 1.2669850454393283e-05
+    },
+    "CALCANEUS": {
+     "R": [
+      [
+       -2.00346093444038e-06,
+       -0.998629178838129,
+       -0.05234274705315838
+      ],
+      [
+       2.0109526033267857e-07,
+       -0.05234274705366464,
+       0.9986291788400913
+      ],
+      [
+       -0.999999999997973,
+       1.9901886699354656e-06,
+       3.0568624394701143e-07
+      ]
+     ],
+     "t": [
+      0.3621269878908604,
+      -0.10595826397021246,
+      0.3421522499447298
+     ],
+     "maxResidualMm": 2.516487141520931e-05,
+     "rmsResidualMm": 1.2782220519711973e-05
+    }
+   },
+   "files": {
+    "TALUS": {
+     "file": "talus_l.npy",
+     "stlSha256": "14a82c161a41c912329cc4af77f98b24ec5f29e0bc63ac314acaa51a9cc4b48f",
+     "vertices": 74316,
+     "positionsSha256": "00116a97863628da20440eac22367db71fae1b32b84d88d6c48738b0b86163a6"
+    },
+    "CALCANEUS": {
+     "file": "calcaneus_l.npy",
+     "stlSha256": "d5c031f6f1f0fec47ccaaa1a07cfbb2b5167178eedf5d03a9e28ab58182f1df2",
+     "vertices": 112860,
+     "positionsSha256": "eafde92166a1391b090f75dfbe0f3adf25b1320b06c1eae270444dc187f0f717"
+    },
+    "NAVICULAR": {
+     "file": "navicular_l.npy",
+     "stlSha256": "10a85c7823c37fc81a715d0a2194185108f649897ed735fde6c81c4348e0193d",
+     "vertices": 31584,
+     "positionsSha256": "7bc36a7a91da00f714d2583b40c946a5ff10dc8ebf755a7c2ef709fd5c6a2404"
+    },
+    "CUBOID": {
+     "file": "cuboid_l.npy",
+     "stlSha256": "4b21d73057241923177f162e74fa899f2183878d8e5eacd674dae03a4e770f0c",
+     "vertices": 33000,
+     "positionsSha256": "7dc3d95943784f7a5cfcaabf88f8014f2df392f08006d9362e91eb39c4a3c7d4"
+    },
+    "MEDIAL_CUNEIFORM": {
+     "file": "medial_cuneiform_l.npy",
+     "stlSha256": "e4ec5526df626569ae8b82b9bcec2c8d84b310a5ae37219e87a5ef6d71ddf948",
+     "vertices": 27924,
+     "positionsSha256": "21c6e69e62842ecbe2443dee9f39b08aaa95104ee2c21d6709b6cacadfb3594c"
+    },
+    "INTERMEDIATE_CUNEIFORM": {
+     "file": "intermediate_cuneiform_l.npy",
+     "stlSha256": "c4c0a173439179edf31f303177554c5b0f0069b9f9ffbb3d88cbe0e715d96b87",
+     "vertices": 14592,
+     "positionsSha256": "a1396e38bd949fd43dd91669ac514decb33b658dafe28a34d59332b2878393a5"
+    },
+    "LATERAL_CUNEIFORM": {
+     "file": "lateral_cuneiform_l.npy",
+     "stlSha256": "c8439fc735d77c4b050914f2567a17c2efc7eedaf02673d7070d77f83fbac0be",
+     "vertices": 20004,
+     "positionsSha256": "13ee3053e6c7a72ff98d80b3ba7ab0ea8ec3e405ed367fad496fd1e1058e7ca5"
+    },
+    "METATARSAL_1": {
+     "file": "metatarsal_1_l.npy",
+     "stlSha256": "4810097881282d5d194d256df2a8140c764ed65fad0a9f4047ee5393d607974c",
+     "vertices": 47628,
+     "positionsSha256": "18bdfd6cf235a6f1badfa4010240940f433a7841d6f7aefd629b690bb4ed84f0"
+    },
+    "METATARSAL_2": {
+     "file": "metatarsal_2_l.npy",
+     "stlSha256": "d6d603a3321d2fcaba9a2a8fb9f09816f0811b060f21a055e5e3367a45e16ace",
+     "vertices": 34404,
+     "positionsSha256": "c482fcbf7fa33a75438dec3ac4ef079d39fd42bafc389c24137268d967c7d32b"
+    },
+    "METATARSAL_3": {
+     "file": "metatarsal_3_l.npy",
+     "stlSha256": "3dfe5f99c8703b3edc24b26ece4df322d2194ac612a9a97f2624af450988e677",
+     "vertices": 32136,
+     "positionsSha256": "2177200aeb4b577567f2fd4a4ede35359ef4629f2687b0fc193e0c67c90971df"
+    },
+    "METATARSAL_4": {
+     "file": "metatarsal_4_l.npy",
+     "stlSha256": "c17afa641d8c3d5aa2a7cbcba0ce0d12862fb1a75340c8ae8db4d9015ca28961",
+     "vertices": 31308,
+     "positionsSha256": "58c7d8d1a0df65e8fd46ff8c0f0c01ac3fb3465eb7149b44f1324bc818cd90f5"
+    },
+    "METATARSAL_5": {
+     "file": "metatarsal_5_l.npy",
+     "stlSha256": "5683ce2e75d235735d5dd822afc57ab31d2fc452e84c9d74827384b0620e945c",
+     "vertices": 31908,
+     "positionsSha256": "a0ba7243d93978fe84eae7bd2102b1a38835e747c2082f5289d2397b5db1208e"
+    },
+    "PHALANGE_FOOT_1": {
+     "file": "phalange_foot_1_l.npy",
+     "stlSha256": "f17f4711d833ffc29daa4505cdeea4037ff44e862aad336c567ea10f5e894610",
+     "vertices": 28692,
+     "positionsSha256": "a294ec06d8fa543691764e4805d22b0a81da98aff593dc9b8f7749e702912d30"
+    },
+    "PHALANGE_FOOT_2": {
+     "file": "phalange_foot_2_l.npy",
+     "stlSha256": "f5a7bd718b721515fb8d2b5d60a93673b881a6114c16358aa1a9a828cb1644c0",
+     "vertices": 16644,
+     "positionsSha256": "8c5be2927c2b66b5ed3b6a1fbf295c5b745174c883c532c6825262b32ec202f6"
+    },
+    "PHALANGE_FOOT_3": {
+     "file": "phalange_foot_3_l.npy",
+     "stlSha256": "47d74321cff7223574047560e6c7f6ebb1d76d8bbf315f052c8ac6e275ec7950",
+     "vertices": 15060,
+     "positionsSha256": "fbb76aadbe9861034e93ef65fa658ff8f1e50e4c5636331382f6480e25ca294d"
+    },
+    "PHALANGE_FOOT_4": {
+     "file": "phalange_foot_4_l.npy",
+     "stlSha256": "1c8311a262719560f9e25085556dea0e1f938eecd79c0d2c65602644268755ab",
+     "vertices": 13440,
+     "positionsSha256": "52d78c67a005995e512ad1b0b669c19ac133eaa9af9937f67572051726ec9ad7"
+    },
+    "PHALANGE_FOOT_5": {
+     "file": "phalange_foot_5_l.npy",
+     "stlSha256": "10d80ce802e5acf5dfe9c760a1ab024f560444c69deda0a3d7a2e0b957984fc4",
+     "vertices": 10980,
+     "positionsSha256": "1aec45b527f3a572465bcdcd01017ec5b4a85b043800f8bde2e2252d08467816"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "source": "https://huggingface.co/datasets/BoneHub/visible-human-3d-models/resolve/main/",
+ "license": "CC BY 4.0",
+ "frame": "rig reference world (donor zero), metres",
+ "donorToReference": [
+  [
+   0.0,
+   -0.9986295347545738,
+   -0.05233595624294383,
+   0.2999405816671911
+  ],
+  [
+   0.0,
+   -0.05233595624294383,
+   0.9986295347545738,
+   -1.0079286575635877
+  ],
+  [
+   -1.0,
+   0.0,
+   0.0,
+   0.2572359964251518
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "files": {
+  "FEMUR_RIGHT.STL": {
+   "file": "femur_right_world.npy",
+   "path": "visible_human_3d_models/CT/Mesh/01_Male/LOWER_EXTREMITY_RIGHT/FEMUR_RIGHT.stl",
+   "stlSha256": "a69956bf5caa6fb04529c64e8ea507ff9ee77c0d51d1fae3de60661410d55661",
+   "vertices": 652212,
+   "rigLocalSha256Expected": "8f6d38fc4761d5fc09dc9ab8af9e360065930acbe93589d802abc96a0c6d1a43",
+   "rigLocalSha256Computed": "8790ca39ef0e7bc9be6f7147d01a738697b5967d3469d6510705ac4f60c3e8fb",
+   "rigPositionCountExpected": 652212,
+   "positionCount": 1956636
+  },
+  "FEMUR_LEFT.STL": {
+   "file": "femur_left_world.npy",
+   "path": "visible_human_3d_models/CT/Mesh/01_Male/LOWER_EXTREMITY_LEFT/FEMUR_LEFT.stl",
+   "stlSha256": "b20aaef389d7548e17646ce91416bc8537d51bd6b7da22dda2fc77175f073902",
+   "vertices": 656472,
+   "rigLocalSha256Expected": "e7e015940e20fdbc5f5cae57305fcc67359c6f0673c2c32d3a9d75b0166f6f7f",
+   "rigLocalSha256Computed": "59eb588f544fb09e5efff385fa91499d0dca6159ce38615b82d9da3cd291e5f8",
+   "rigPositionCountExpected": 656472,
+   "positionCount": 1969416
+  },
+  "PATELLA_RIGHT.STL": {
+   "file": "patella_right_world.npy",
+   "path": "visible_human_3d_models/CT/Mesh/01_Male/LOWER_EXTREMITY_RIGHT/PATELLA_RIGHT.stl",
+   "stlSha256": "78bdfb420100a05b8adb7e7e856d29b2170b326265b3d9f70a9ec78510eef9ad",
+   "vertices": 44952,
+   "rigLocalSha256Expected": "c99d8b561282b2b5eb6f614ceae56c20c98c334cd9bcdfe8add35d8e5cc7f0ea",
+   "rigLocalSha256Computed": "24b3348bed1c05bf09234b72a7236f469628b68c1d01de61c13936e07b56eeb9",
+   "rigPositionCountExpected": 44952,
+   "positionCount": 134856
+  },
+  "PATELLA_LEFT.STL": {
+   "file": "patella_left_world.npy",
+   "path": "visible_human_3d_models/CT/Mesh/01_Male/LOWER_EXTREMITY_LEFT/PATELLA_LEFT.stl",
+   "stlSha256": "60ee654432ece9a38269d3b90a96816ee48ce39dc7bdedc2ba424e5a72ad6461",
+   "vertices": 43908,
+   "rigLocalSha256Expected": "c47ebac1a269e541273164d30d83ec06db66321cc0df08aa411156c98aecdb0d",
+   "rigLocalSha256Computed": "f2a1adec13a912339a545f6e58e6a548c5a1892b7773f94e5ab3f00c4c3daddd",
+   "rigPositionCountExpected": 43908,
+   "positionCount": 131724
+  },
+  "HIP_RIGHT.STL": {
+   "file": "hip_right_world.npy",
+   "path": "visible_human_3d_models/CT/Mesh/01_Male/LOWER_EXTREMITY_RIGHT/HIP_RIGHT.stl",
+   "stlSha256": "9f4d7253b0aad2ab861f09c963f19db5c91f74ebb0df56d2a08aade56dd2473d",
+   "vertices": 605496,
+   "rigLocalSha256Expected": "b632ad973beca89142a3a8e30589db5d8567957cc973ec36d719368911ca3cc4",
+   "rigLocalSha256Computed": "e930a7c55b2f2d9d8b3fba40889c57978cdcd79241e4209d9e47004d98a9d763",
+   "rigPositionCountExpected": 605496,
+   "positionCount": 1816488
+  },
+  "HIP_LEFT.STL": {
+   "file": "hip_left_world.npy",
+   "path": "visible_human_3d_models/CT/Mesh/01_Male/LOWER_EXTREMITY_LEFT/HIP_LEFT.stl",
+   "stlSha256": "91f9995e457846aeaa1791cbcb7cc4b7d3657f5f4da677a3454fa8da2f4b5d18",
+   "vertices": 612516,
+   "rigLocalSha256Expected": "7cae6c9e1503df0efdd6a527f671608ebc3f849f93b38acc44f0f2d059adc786",
+   "rigLocalSha256Computed": "8e3e1f75a061bd32f50bff8ad1c273fb3385a3415c192bf47142c2bd7601993c",
+   "rigPositionCountExpected": 612516,
+   "positionCount": 1837548
+  },
+  "SACRUM.STL": {
+   "file": "sacrum_world.npy",
+   "path": "visible_human_3d_models/CT/Mesh/01_Male/SPINAL_COLUMN/SACRUM.stl",
+   "stlSha256": "4116fafe69784fc314d97b14eb1ae6b5fb69c56bdc046064f0c78c2f5350fbc8",
+   "vertices": 423444
+  },
+  "SACRUM_COCCYX.STL": {
+   "missing": true
+  }
+ }
+}
