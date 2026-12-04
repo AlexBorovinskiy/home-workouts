@@ -109,11 +109,15 @@ async function savePlantedCtLeg(){
  const {plantedLeg,pictures}=await page.evaluate(plantedLeg=>window.__squatReserveAudit({plantedLeg}),seed);
  if(!plantedLeg?.sides?.r||!plantedLeg.sides.l||!pictures?.length)throw Error('Missing bilateral fixed-foot evidence');
  await fs.writeFile(path.join(folder,'planted-leg.json'),JSON.stringify(plantedLeg,null,2));
+ const views=Object.values(plantedLeg.sides).flatMap(side=>side.views.map(view=>view.file));
+ const remaining=new Set(views);
+ if(remaining.size!==views.length)throw Error('Duplicate fixed-foot views');
  for(const {name,data} of pictures){
-  if(!/^planted-[rl]-(standing|plantar|dorsal|blocked)-(front|side|oblique|plantar)\.jpg$/.test(name)||
+  if(!remaining.delete(name)||!/^planted-[rl]-[a-z-]+\.jpg$/.test(name)||
      typeof data!=='string'||data.length<1000)throw Error('Invalid fixed-foot render '+name);
   await fs.writeFile(path.join(folder,name),Buffer.from(data,'base64'));
  }
+ if(remaining.size)throw Error('Missing fixed-foot renders '+[...remaining].join(', '));
  await fs.writeFile(path.join(folder,'planted-leg.html'),createPlantedLegGallery(plantedLeg));
  for(const side of ['r','l']){
   const {track,acceptedRangeDeg,standingAnkleDeg,firstBlocked}=plantedLeg.sides[side];
