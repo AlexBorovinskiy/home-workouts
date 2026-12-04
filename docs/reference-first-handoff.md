@@ -166,7 +166,17 @@ kinematics and the checks on actual CT surfaces have separate evidence.
 Source `6106a0d08b20557a8c0f8d3992781728f64fa7c5`, report SHA256
 `fe45bb9867e01ff0fe72f7c48e8665a3c920e9e960b0d939e340cd252a84b91b`.
 
+An independent offline check placed the eight exact CT ankle meshes
+using the bilateral track. All 252 actual pairs across the nine poses
+were clear in both cast directions. This evidence covers both tibiae,
+fibulae, tali and calcanei, including cross-foot pairs.
+[Offline checker and exact report](https://github.com/AlexBorovinskiy/home-workouts/tree/3a0cf9e139c76f16158bf40810a4b6b434d29af8).
+
 ### Completed donor reserve comparison
+
+[Matched plantar close-ups](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/b6433657b8c73ed759e2320ea649bb499024961a/soft-contact-comparison.jpg)
+and the [sampled seven-pose comparison](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/b6433657b8c73ed759e2320ea649bb499024961a/soft-contact-comparison.webp)
+show the same poses with bones, unloaded tissue and compressed tissue.
 
 The final donor-shape sensitivity has 4 qualified trials out of 24 under
 the original limits. One of six 2° bilateral reserve trials passed.
