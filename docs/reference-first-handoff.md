@@ -82,7 +82,8 @@ assumptions, the original angle gates and a recorded first failure.
 | JOINT-BILATERAL-ATTACHMENTS · QA | READY · source `6106a0d08b20557a8c0f8d3992781728f64fa7c5`, [pinned 9-pose report and inputs](https://github.com/AlexBorovinskiy/home-workouts/tree/724b8751ca5dcb994755de454fc039028593ed40) | Replay the report using the three pinned input archives. Compare the 16 fixed foot matrices and the two shank meshes per side, the two hip attachments and patellar tendon lengths. Record the first divergence by angle, side and mesh key. Surface gates are covered by the separate registered-scene audit. |
 | JOINT-BILATERAL-SURFACE · QA | READY · source `148e0d1bd6dbb2aaa94b28b77461c85a7eab19bb`, [exact 44-mesh track and surface audit](https://github.com/AlexBorovinskiy/home-workouts/raw/43de134bd29e5d02819a404cb70bdde22d0a6c9e/bilateral-ct-surfaces.zip), [offline ankle audit](https://github.com/AlexBorovinskiy/home-workouts/tree/3a0cf9e139c76f16158bf40810a4b6b434d29af8) | Review the pair inventory, hip-head seating region, foot invariance and 17-frame closure. Confirm the two-side report with the repeatable ankle replay and distinguish the eight-mesh independent coverage from the full registered workflow. |
 | JOINT-BILATERAL-VISUAL · TRAINER | READY after the one-leg visual review · source `148e0d1bd6dbb2aaa94b28b77461c85a7eab19bb`, [offline gallery](https://github.com/AlexBorovinskiy/home-workouts/raw/e40b9f8a2a331b135dcac3642220499f4b3efdb3/ct-bilateral-gallery.zip), [matched close-ups](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/e40b9f8a2a331b135dcac3642220499f4b3efdb3/bilateral-comparison.jpg) | Inspect progress and return with the same camera. Review frontal knee tracking and both hip and knee close-ups for abrupt relative motion. Record the angle and camera of any visible movement fault. |
-| JOINT-AXIS-LANDMARKS follow-up · ANATOMY | READY · source `f4096ac374bd7717277d00a9ffd3c64ff9934972`, [donor volume sections and affine](https://github.com/AlexBorovinskiy/home-workouts/tree/627c04c5243ba5695f3cdf878546434b2d76a387), [completed donor review](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7402543815) | Specify the bilateral serial oblique planes needed to trace the posterior and middle talocalcaneal facets and mark both malleoli. Return the plane equations or landmarks in donor LPS millimetres, the target visible structures and uncertainty. Keep the approved axes while this remains a localization study. |
+| JOINT-AXIS-LANDMARKS serial localization · ANATOMY | READY · source `2f1f92ce5b54cdd083056b697e46cd1376362c42`, [right CT stack](https://github.com/AlexBorovinskiy/home-workouts/raw/4523eacd7e344d5c31ef796ec7a30f3cf1450e27/ct-ankle-serial-r.zip), [left CT stack](https://github.com/AlexBorovinskiy/home-workouts/raw/4523eacd7e344d5c31ef796ec7a30f3cf1450e27/ct-ankle-serial-l.zip), [plane prescription](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7409359879) | Mark the tibial and fibular malleolar tips, posterior and middle talocalcaneal facet contours, and separate articular centroids. Return donor LPS coordinates in millimetres, side, series and slice IDs, corresponding neighboring-slice evidence and uncertainty. Keep the current engineering axes while evaluating localization. |
+| JOINT-AXIAL-SUPPORT · QA | READY · source `5fc972b21f34a0963c6bfd7389525b8c4888f114`, [exact 160-mesh track](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/6309a8e16901ff50dd711ded0eb6657ea7ecd2bf/ct-bilateral-axial-track.json), [support replay and pinned inputs](https://github.com/AlexBorovinskiy/home-workouts/tree/52199d678d89051b2c9e8a18f9bcd51f0bd9ba6e) | Recompute both support contours and the three original mass proxies. Check exact preservation of fixed feet and signed margins at standing, +1°, +2° and return. Reproduce the changed-foot and rearward-head controls. Report the first failing frame and contact IDs if any. |
 | FORMA-GEOMETRY-PILOT · DEV/COORD | READY after the claimed JOINT-FRAME-REBASE delivery · [owner scope](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7407507816), [upstream v0.4.5 source](https://github.com/wrong-nebula/forma/commit/afa9ca56b33616542f741b6ebda256ad27cc92d1), [offline release](https://github.com/wrong-nebula/forma/releases/tag/v0.4.5), [pinned CT atlas](https://github.com/AlexBorovinskiy/home-workouts/raw/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/ct-ankle-atlas.zip) | Run the owner-approved offline comparison in `agent/forma-geometry-pilot`, under `experiments/forma-geometry/`. Pin the binary checksum and verify isolation before execution. Start with synthetic topology and signed intersection controls. Then compare exact CT buffers against the independent BVH checker, recording unit conversion, mismatches and actual timings. |
 
 ### Isolated knee and hip
@@ -185,6 +186,25 @@ left. The exact 44-mesh, 17-frame replay ends at the starting matrices.
 The paired knee and hip result covers this fixed-foot motion from
 0° to +2° shank advance. Pose balance and upper-body coupling belong to
 subsequent integration.
+
+### Axial-chain attachment and support
+
+The [160-mesh track](https://github.com/AlexBorovinskiy/home-workouts/tree/6309a8e16901ff50dd711ded0eb6657ea7ecd2bf)
+adds the sacrum, vertebrae, thorax, head and arms. It retains the full
+standing upper-body relation to the pelvis throughout the 17-frame
+diagnostic and preserves the exact lower-body track. The three existing
+quasi-static mass proxies stay inside both standing support contours.
+The minimum margins are 3.54 mm for the landmark polygon and 6.98 mm
+for the compressed plantar polygon. These projections use the archived
+contact envelope. They do not measure pressure, force or dynamic balance.
+[Support replay and comparison plot](https://github.com/AlexBorovinskiy/home-workouts/tree/52199d678d89051b2c9e8a18f9bcd51f0bd9ba6e).
+
+The [586 serial donor sections](https://github.com/AlexBorovinskiy/home-workouts/tree/4523eacd7e344d5c31ef796ec7a30f3cf1450e27)
+follow the prescribed ANATOMY planes on both sides. The subtalar and
+axial stacks are fully covered. A masked superior crop edge appears on
+the two malleolar oblique stacks while their central bony targets stay
+inside the native crops. Each offline viewer provides registered contour
+overlays, acquisition masks and donor LPS coordinate picking.
 
 ### Completed donor reserve comparison
 
