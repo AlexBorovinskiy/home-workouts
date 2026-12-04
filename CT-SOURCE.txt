@@ -1,0 +1,8 @@
+CT meshes: BoneHub Educational Atlas, Visible Human Male CT dataset.
+https://huggingface.co/datasets/BoneHub/visible-human-3d-models
+Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+The triangle positions are expressed in the registered CT rig coordinates.
+The atlas adds procedural joint transforms, axis overlays and an offline
+viewer. The exact mesh IDs and registered-buffer hashes are in source.json.
