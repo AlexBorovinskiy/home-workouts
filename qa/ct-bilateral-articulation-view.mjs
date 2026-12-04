@@ -36,7 +36,11 @@ function identifyMeshes(meshes, candidate) {
 export function renderCtBilateralReview({THREE, scene, camera, orbit, meshes, reportImage, candidate, samples}) {
   const selected = identifyMeshes(meshes, candidate);
   const audited = new Map(samples.map(sample => [sample.ankleAdvanceDeg, sample]));
-  const frames = candidate.samples.filter(sample => sample.closed && audited.has(sample.ankleAdvanceDeg));
+  if (audited.size !== samples.length || audited.size !== candidate.samples.length ||
+      candidate.samples.some(sample => !audited.has(sample.ankleAdvanceDeg))) {
+    throw Error('Bilateral review requires one audit result per candidate sample');
+  }
+  const frames = candidate.samples.filter(sample => sample.closed);
   if (frames[0]?.ankleAdvanceDeg !== 0 || !Number.isFinite(candidate.planeYM)) {
     throw Error('Missing the registered standing pose or floor for bilateral review');
   }
@@ -124,8 +128,9 @@ export function renderCtBilateralReview({THREE, scene, camera, orbit, meshes, re
     else window.__visualSquatCapturing = savedCapture;
   }
 
-  const firstRejected = frames.findIndex(sample => !audited.get(sample.ankleAdvanceDeg).accepted);
-  const usable = firstRejected < 0 ? frames : frames.slice(0, firstRejected);
+  const firstRejected = candidate.samples.findIndex(sample =>
+    !sample.closed || audited.get(sample.ankleAdvanceDeg).accepted !== true);
+  const usable = firstRejected < 0 ? frames : candidate.samples.slice(0, firstRejected);
   const roundTrip = [...usable, ...usable.slice(0, -1).reverse()];
   const track = roundTrip.length > 1 ? {
     version: 1, rigReference: candidate.rigReference, meshKeys, floorY: candidate.planeYM,
