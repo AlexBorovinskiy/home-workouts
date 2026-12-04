@@ -25,9 +25,13 @@ export function fitFixedFootHipAnchors({hipsM, legs, maxAddedKneeDeg}) {
   if(!Number.isFinite(span)||span<toleranceM)throw Error('Invalid donor hip span');
   const placements=sides.map(side=>{
     const {femurMatrix,kneeAxis}=legs[side];
-    if(femurMatrix.length!==16||!femurMatrix.every(Number.isFinite))throw Error('Invalid femur matrix');
+    if(femurMatrix.length!==16||!femurMatrix.every(Number.isFinite)||
+      [3,7,11].some(index=>Math.abs(femurMatrix[index])>1e-8)||Math.abs(femurMatrix[15]-1)>1e-8)
+      throw Error('Invalid femur matrix');
     const center=new Vector3(...kneeAxis.centerM),direction=new Vector3(...kneeAxis.direction);
-    if(!center.toArray().every(Number.isFinite)||Math.abs(direction.length()-1)>1e-8)throw Error('Invalid posed knee axis');
+    const axisLength=direction.length();
+    if(!center.toArray().every(Number.isFinite)||!Number.isFinite(axisLength)||Math.abs(axisLength-1)>1e-8)
+      throw Error('Invalid posed knee axis');
     return {femur:new Matrix4().fromArray(femurMatrix),center,direction};
   });
   const measure=kneeDeg=>{

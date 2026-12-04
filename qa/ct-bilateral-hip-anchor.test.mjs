@@ -44,3 +44,12 @@ test('a neutral pair retains both unchanged placements and common pelvis',()=>{
   assert.equal(result.addedKneeDeg,0);
   assert.deepEqual(result.pelvisMatrix,new Matrix4().toArray());
 });
+
+test('invalid posed axes and projective matrices cannot report closure',()=>{
+  const axis=example(0,0);
+  axis.legs.r.kneeAxis.direction[1]=Infinity;
+  assert.throws(()=>fitFixedFootHipAnchors(axis),/Invalid posed knee axis/);
+  const perspective=example(0,0);
+  perspective.legs.r.femurMatrix[15]=0;
+  assert.throws(()=>fitFixedFootHipAnchors(perspective),/Invalid femur matrix/);
+});
