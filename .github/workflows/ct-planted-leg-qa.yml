@@ -81,12 +81,20 @@ jobs:
             exit 1
           fi
           cp "$RUNNER_TEMP/ct-planted-leg.zip" .
-          cp "$folder/"{summary,source}.json .
+          cp "$folder/"{summary,source,planted-leg-review}.json .
           cp "$folder/browser-preview.jpg" .
+          for phase in standing forward-half forward-one return; do
+            for side in r l; do
+              for view in front side oblique plantar; do
+                image="planted-$side-$phase-$view.jpg"
+                if test -f "$folder/$image"; then cp "$folder/$image" .; fi
+              done
+            done
+          done
           printf '# Fixed-foot CT leg joint lab\n\nOpen planted-leg.html from the extracted CT package. The report retains the checked signed angles, collision pairs and exact plantar matrices. Use either per-side track in the existing CT rig pose player for orbit.\n\nSource: %s\n' "$GITHUB_SHA" > README.md
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md summary.json source.json browser-preview.jpg ct-planted-leg.zip
+          git add README.md summary.json source.json browser-preview.jpg ct-planted-leg.zip planted-leg-review.json planted-*.jpg
           if ! git diff --cached --quiet; then
             git commit -m "Publish checked CT planted leg from $GITHUB_SHA"
             git push origin "HEAD:$ref"

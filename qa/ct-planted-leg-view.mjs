@@ -1,7 +1,11 @@
 import {createSoftContactPatchGeometry} from './ct-soft-contact-view.mjs';
 import {visualSquatMeshKey} from './ct-visual-squat-orbit.mjs';
 
-const poses = {standing:'Стойка', plantar:'Движение назад', dorsal:'Движение вперёд', blocked:'Первый геометрический отказ'};
+const poses = {
+  standing:'Стойка', 'forward-half':'Вперёд на 0,5°', 'forward-one':'Вперёд на 1°',
+  return:'Возврат в стойку', plantar:'Движение назад', dorsal:'Передняя граница',
+  blocked:'Первый отказ',
+};
 const views = {
   front:{label:'Спереди', direction:[1,.025,0]},
   side:{label:'Сбоку', direction:[0,.035,1]},
@@ -30,9 +34,13 @@ export function renderPlantedCtLegGallery({THREE,scene,camera,orbit,meshes,repor
   const pictures=[],gallery=[];
   const lowest=samples.find(row=>row.accepted),highest=samples.findLast(row=>row.accepted);
   const standing=samples.find(row=>row.angleDeg===standingAnkleDeg);
-  const wanted=[['standing',standing],['plantar',lowest],['dorsal',highest],
+  const forward=(offset)=>samples.find(row=>row.accepted&&row.angleDeg===standingAnkleDeg+offset);
+  const closed=trackRows.track?.frames.at(-1);
+  const returned=standing?.accepted&&closed?.angleDeg===standingAnkleDeg?
+    {...standing,matrices:closed.matrices}:null;
+  const wanted=[['standing',standing],['forward-half',forward(.5)],['forward-one',forward(1)],
+    ['return',returned],['plantar',lowest],['dorsal',highest],
     ['blocked',samples.find(row=>!row.accepted&&row.angleDeg>standingAnkleDeg&&row.matrices)]];
-  const chosen=new Set();
   const sole=modes.bone.flatMap(row=>row.boneVerticesM);
   const center=new THREE.Vector3(0,floorY,0);
   for(const [x,,z] of sole){center.x+=x/sole.length;center.z+=z/sole.length;}
@@ -47,8 +55,7 @@ export function renderPlantedCtLegGallery({THREE,scene,camera,orbit,meshes,repor
   try{
     for(const mesh of meshes)mesh.visible=false;
     for(const [poseId,row] of wanted){
-      if(!row?.matrices||chosen.has(row.angleDeg))continue;
-      chosen.add(row.angleDeg);
+      if(!row?.matrices)continue;
       selected.forEach((mesh,i)=>{
         mesh.visible=true;
         new THREE.Matrix4().fromArray(row.matrices[i]).decompose(mesh.position,mesh.quaternion,mesh.scale);
@@ -69,7 +76,7 @@ export function renderPlantedCtLegGallery({THREE,scene,camera,orbit,meshes,repor
           const name='planted-'+side+'-'+poseId+'-'+view+'.jpg';
           const suffix=' · '+row.angleDeg.toFixed(2)+'°';
           pictures.push(reportImage(name,(side==='r'?'Правая':'Левая')+' · '+poses[poseId]+' · '+views[view].label+suffix));
-          gallery.push({pose:poseId,view,file:name,angleDeg:row.angleDeg,accepted:row.accepted});
+          gallery.push({pose:poseId,view,file:name,angleDeg:row.angleDeg,offsetFromStandingDeg:row.angleDeg-standingAnkleDeg,accepted:row.accepted});
         }
       }finally{
         for(const object of axes){scene.remove(object);object.geometry.dispose();object.material.dispose();}

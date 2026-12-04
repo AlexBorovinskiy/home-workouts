@@ -19,6 +19,7 @@ function same(actual,expected,label){
 assert.equal(report.schema,'ct-planted-leg-v1');
 assert.equal(report.planeYM,seed.fit.comparison.floorY);
 const summary={source:report.source,sides:{}};
+const review={source:report.source,rigReference:report.rigReference,floorYM:report.planeYM,sides:{}};
 for(const side of ['r','l']){
   const row=report.sides[side];
   const standing=row.samples.find(sample=>sample.angleDeg===row.standingAnkleDeg);
@@ -70,6 +71,20 @@ for(const side of ['r','l']){
     const image=await fs.readFile(path.join(directory,file));
     assert(image[0]===0xff&&image[1]===0xd8&&image.at(-2)===0xff&&image.at(-1)===0xd9);
   }
+  const snapshots=[];
+  for(const [pose,offset] of [['standing',0],['forward-half',.5],['forward-one',1],['return',0]]){
+    const snapshot=accepted.find(sample=>sample.angleDeg===row.standingAnkleDeg+offset);
+    if(!snapshot||(pose==='return'&&!row.track))continue;
+    const views=row.views.filter(view=>view.pose===pose);
+    assert.deepEqual(views.map(view=>view.view),['front','side','oblique','plantar']);
+    assert(views.every(view=>view.angleDeg===snapshot.angleDeg&&view.offsetFromStandingDeg===offset));
+    const matrices=pose==='return'?row.track.frames.at(-1).matrices:snapshot.matrices;
+    assert.deepEqual(matrices,snapshot.matrices);
+    snapshots.push({pose,offsetFromStandingDeg:offset,angleDeg:snapshot.angleDeg,kneeCenterM:snapshot.kneeCenterM,
+      kneeForwardMm:snapshot.kneeForwardMm,ankleReserveDeg:snapshot.ankleReserveDeg,intersectionPairs:snapshot.intersectionPairs,
+      matrices,views});
+  }
+  review.sides[side]={meshKeys:row.meshKeys,footMeshKeys:row.footMeshKeys,support:row.support,snapshots};
   summary.sides[side]={standingAnkleDeg:row.standingAnkleDeg,standingSubtalarDeg:row.standingSubtalarDeg,
     acceptedRangeDeg:row.acceptedRangeDeg,acceptedSamples:accepted.length,
     plantarKneeForwardMm:accepted[0].kneeForwardMm,dorsalKneeForwardMm:accepted.at(-1).kneeForwardMm,
@@ -93,6 +108,11 @@ try{
   await loaded();
   assert.match(await page.locator('#image').getAttribute('src'),/^planted-l-standing-oblique/);
   const options=await page.locator('#pose option').evaluateAll(nodes=>nodes.map(node=>node.value));
+  if(options.includes('forward-half')){
+    await page.locator('#pose').selectOption('forward-half');
+    await loaded();
+    assert.match(await page.locator('#image').getAttribute('src'),/^planted-l-forward-half-oblique/);
+  }
   if(options.includes('dorsal')){
     await page.locator('#pose').selectOption('dorsal');
     await loaded();
@@ -104,4 +124,5 @@ try{
   summary.browser=['side selection','oblique view','matched capture','mobile viewport'];
 }finally{await browser.close();}
 await fs.writeFile(path.join(directory,'summary.json'),JSON.stringify(summary,null,2)+'\n');
+await fs.writeFile(path.join(directory,'planted-leg-review.json'),JSON.stringify(review,null,2)+'\n');
 console.log(JSON.stringify(summary,null,2));
