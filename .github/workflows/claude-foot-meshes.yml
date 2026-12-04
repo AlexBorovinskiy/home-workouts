@@ -2,7 +2,7 @@ name: Claude foot meshes (data branch)
 on:
   push:
     branches: ['claude/ankle-recalibration']
-    paths: ['experiments/ankle-recalibration/tools/fetch_foot_meshes.py', '.github/workflows/claude-foot-meshes.yml']
+    paths: ['experiments/ankle-recalibration/tools/fetch_foot_meshes.py', 'experiments/ankle-recalibration/tools/fetch_vhm_world.py', '.github/workflows/claude-foot-meshes.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,6 +25,14 @@ jobs:
       - name: Download and register foot bones
         working-directory: experiments/ankle-recalibration
         run: python3 tools/fetch_foot_meshes.py data foot-meshes
+      - name: Hip and knee reports for local hash comparison
+        run: |
+          git fetch --no-tags --depth=1 origin 169b76f07659ab42af49269371012bfa35414e73 cb860438a6498595b1bd66e86429b87ef08df60e
+          git show 169b76f07659ab42af49269371012bfa35414e73:ct-hip.zip > /tmp/hip.zip && unzip -o -q /tmp/hip.zip ct-hip.json -d /tmp
+          git show cb860438a6498595b1bd66e86429b87ef08df60e:ct-knee.zip > /tmp/knee.zip && unzip -o -q /tmp/knee.zip ct-knee.json -d /tmp
+      - name: Femur, patella, pelvis and sacrum in the rig reference frame
+        working-directory: experiments/ankle-recalibration
+        run: python3 tools/fetch_vhm_world.py data foot-meshes /tmp/ct-hip.json /tmp/ct-knee.json
       - name: Publish to claude/ankle-recalibration-data
         run: |
           src="$GITHUB_SHA"
