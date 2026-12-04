@@ -1,0 +1,1535 @@
+{
+  "schema": "ct-bilateral-surface-v1",
+  "rigReference": "pronation",
+  "scope": "Exact registered CT surfaces at sampled fixed-foot poses. Hip head seating uses the existing gate. Soft tissue compression and whole-body balance are outside the surface sweep.",
+  "inputsSha256": {
+    "planted": "a9494b6e5fcde7b2ba7013f134d940492ca27f9d360467a2a6bf3aa68fa7a341",
+    "hip": "99ac7d7d833c44c13928aac85d27ff9295f8c6a5bcc0a31202019290ab5d2cbc",
+    "knee": "7fcacc9b0aaebb137390912db7d271d368662bdd2ac13ab1d29abe5ecab42406"
+  },
+  "registrations": {
+    "r": {
+      "femur": {
+        "positionCount": 652212,
+        "positionsSha256": "8f6d38fc4761d5fc09dc9ab8af9e360065930acbe93589d802abc96a0c6d1a43",
+        "restTransformError": 1.3877787807814457e-17
+      },
+      "tibia": {
+        "positionCount": 459408,
+        "positionsSha256": "cd6de060469c62fd8e71b2f5a04a543f43a6f2bb9a2c3af929a96e0d2bee2d4d",
+        "restTransformError": 5.551115123125783e-17
+      },
+      "patella": {
+        "positionCount": 44952,
+        "positionsSha256": "c99d8b561282b2b5eb6f614ceae56c20c98c334cd9bcdfe8add35d8e5cc7f0ea",
+        "restTransformError": 1.1102230246251565e-16
+      },
+      "fibula": {
+        "positionCount": 172032,
+        "positionsSha256": "83e466dbcfb060e70f2fa7f182e6b109fb5ed6f6113a1cca22327b7109e82946",
+        "restTransformError": 5.551115123125783e-17
+      },
+      "pelvis": {
+        "positionCount": 605496,
+        "positionsSha256": "b632ad973beca89142a3a8e30589db5d8567957cc973ec36d719368911ca3cc4",
+        "restTransformError": 1.3877787807814457e-17
+      }
+    },
+    "l": {
+      "femur": {
+        "positionCount": 656472,
+        "positionsSha256": "e7e015940e20fdbc5f5cae57305fcc67359c6f0673c2c32d3a9d75b0166f6f7f",
+        "restTransformError": 1.3877787807814457e-17
+      },
+      "tibia": {
+        "positionCount": 467868,
+        "positionsSha256": "c7e879eae3b91f8d5fc53b14be8339eaea1a40e2b1c788581bba9f2f29235efa",
+        "restTransformError": 5.551115123125783e-17
+      },
+      "patella": {
+        "positionCount": 43908,
+        "positionsSha256": "c47ebac1a269e541273164d30d83ec06db66321cc0df08aa411156c98aecdb0d",
+        "restTransformError": 1.1102230246251565e-16
+      },
+      "fibula": {
+        "positionCount": 177324,
+        "positionsSha256": "2e18a823fe4deea3a617f3f96a40ec5783c8a41f6627b43c075bbb2775b59705",
+        "restTransformError": 5.551115123125783e-17
+      },
+      "pelvis": {
+        "positionCount": 612516,
+        "positionsSha256": "7cae6c9e1503df0efdd6a527f671608ebc3f849f93b38acc44f0f2d059adc786",
+        "restTransformError": 1.3877787807814457e-17
+      }
+    }
+  },
+  "pairTestsPerSample": {
+    "right": 105,
+    "left": 105,
+    "crossSide": 441,
+    "hipSeating": 2
+  },
+  "sidePairs": {
+    "r": [
+      [
+        "TIBIA",
+        "CALCANEUS"
+      ],
+      [
+        "TIBIA",
+        "CUBOID"
+      ],
+      [
+        "TIBIA",
+        "INTERMEDIATE_CUNEIFORM"
+      ],
+      [
+        "TIBIA",
+        "LATERAL_CUNEIFORM"
+      ],
+      [
+        "TIBIA",
+        "MEDIAL_CUNEIFORM"
+      ],
+      [
+        "TIBIA",
+        "METATARSAL_1"
+      ],
+      [
+        "TIBIA",
+        "METATARSAL_2"
+      ],
+      [
+        "TIBIA",
+        "METATARSAL_3"
+      ],
+      [
+        "TIBIA",
+        "METATARSAL_4"
+      ],
+      [
+        "TIBIA",
+        "METATARSAL_5"
+      ],
+      [
+        "TIBIA",
+        "NAVICULAR"
+      ],
+      [
+        "TIBIA",
+        "PHALANGE_FOOT_1"
+      ],
+      [
+        "TIBIA",
+        "PHALANGE_FOOT_2"
+      ],
+      [
+        "TIBIA",
+        "PHALANGE_FOOT_3"
+      ],
+      [
+        "TIBIA",
+        "PHALANGE_FOOT_4"
+      ],
+      [
+        "TIBIA",
+        "PHALANGE_FOOT_5"
+      ],
+      [
+        "FIBULA",
+        "CALCANEUS"
+      ],
+      [
+        "FIBULA",
+        "CUBOID"
+      ],
+      [
+        "FIBULA",
+        "INTERMEDIATE_CUNEIFORM"
+      ],
+      [
+        "FIBULA",
+        "LATERAL_CUNEIFORM"
+      ],
+      [
+        "FIBULA",
+        "MEDIAL_CUNEIFORM"
+      ],
+      [
+        "FIBULA",
+        "METATARSAL_1"
+      ],
+      [
+        "FIBULA",
+        "METATARSAL_2"
+      ],
+      [
+        "FIBULA",
+        "METATARSAL_3"
+      ],
+      [
+        "FIBULA",
+        "METATARSAL_4"
+      ],
+      [
+        "FIBULA",
+        "METATARSAL_5"
+      ],
+      [
+        "FIBULA",
+        "NAVICULAR"
+      ],
+      [
+        "FIBULA",
+        "PHALANGE_FOOT_1"
+      ],
+      [
+        "FIBULA",
+        "PHALANGE_FOOT_2"
+      ],
+      [
+        "FIBULA",
+        "PHALANGE_FOOT_3"
+      ],
+      [
+        "FIBULA",
+        "PHALANGE_FOOT_4"
+      ],
+      [
+        "FIBULA",
+        "PHALANGE_FOOT_5"
+      ],
+      [
+        "TALUS",
+        "CALCANEUS"
+      ],
+      [
+        "TALUS",
+        "CUBOID"
+      ],
+      [
+        "TALUS",
+        "INTERMEDIATE_CUNEIFORM"
+      ],
+      [
+        "TALUS",
+        "LATERAL_CUNEIFORM"
+      ],
+      [
+        "TALUS",
+        "MEDIAL_CUNEIFORM"
+      ],
+      [
+        "TALUS",
+        "METATARSAL_1"
+      ],
+      [
+        "TALUS",
+        "METATARSAL_2"
+      ],
+      [
+        "TALUS",
+        "METATARSAL_3"
+      ],
+      [
+        "TALUS",
+        "METATARSAL_4"
+      ],
+      [
+        "TALUS",
+        "METATARSAL_5"
+      ],
+      [
+        "TALUS",
+        "NAVICULAR"
+      ],
+      [
+        "TALUS",
+        "PHALANGE_FOOT_1"
+      ],
+      [
+        "TALUS",
+        "PHALANGE_FOOT_2"
+      ],
+      [
+        "TALUS",
+        "PHALANGE_FOOT_3"
+      ],
+      [
+        "TALUS",
+        "PHALANGE_FOOT_4"
+      ],
+      [
+        "TALUS",
+        "PHALANGE_FOOT_5"
+      ],
+      [
+        "CALCANEUS",
+        "CUBOID"
+      ],
+      [
+        "CALCANEUS",
+        "INTERMEDIATE_CUNEIFORM"
+      ],
+      [
+        "CALCANEUS",
+        "LATERAL_CUNEIFORM"
+      ],
+      [
+        "CALCANEUS",
+        "MEDIAL_CUNEIFORM"
+      ],
+      [
+        "CALCANEUS",
+        "METATARSAL_1"
+      ],
+      [
+        "CALCANEUS",
+        "METATARSAL_2"
+      ],
+      [
+        "CALCANEUS",
+        "METATARSAL_3"
+      ],
+      [
+        "CALCANEUS",
+        "METATARSAL_4"
+      ],
+      [
+        "CALCANEUS",
+        "METATARSAL_5"
+      ],
+      [
+        "CALCANEUS",
+        "NAVICULAR"
+      ],
+      [
+        "CALCANEUS",
+        "PHALANGE_FOOT_1"
+      ],
+      [
+        "CALCANEUS",
+        "PHALANGE_FOOT_2"
+      ],
+      [
+        "CALCANEUS",
+        "PHALANGE_FOOT_3"
+      ],
+      [
+        "CALCANEUS",
+        "PHALANGE_FOOT_4"
+      ],
+      [
+        "CALCANEUS",
+        "PHALANGE_FOOT_5"
+      ],
+      [
+        "TIBIA",
+        "FIBULA"
+      ],
+      [
+        "FEMUR",
+        "CALCANEUS"
+      ],
+      [
+        "FEMUR",
+        "CUBOID"
+      ],
+      [
+        "FEMUR",
+        "INTERMEDIATE_CUNEIFORM"
+      ],
+      [
+        "FEMUR",
+        "LATERAL_CUNEIFORM"
+      ],
+      [
+        "FEMUR",
+        "MEDIAL_CUNEIFORM"
+      ],
+      [
+        "FEMUR",
+        "METATARSAL_1"
+      ],
+      [
+        "FEMUR",
+        "METATARSAL_2"
+      ],
+      [
+        "FEMUR",
+        "METATARSAL_3"
+      ],
+      [
+        "FEMUR",
+        "METATARSAL_4"
+      ],
+      [
+        "FEMUR",
+        "METATARSAL_5"
+      ],
+      [
+        "FEMUR",
+        "NAVICULAR"
+      ],
+      [
+        "FEMUR",
+        "TALUS"
+      ],
+      [
+        "FEMUR",
+        "FIBULA"
+      ],
+      [
+        "FEMUR",
+        "TIBIA"
+      ],
+      [
+        "FEMUR",
+        "PHALANGE_FOOT_1"
+      ],
+      [
+        "FEMUR",
+        "PHALANGE_FOOT_2"
+      ],
+      [
+        "FEMUR",
+        "PHALANGE_FOOT_3"
+      ],
+      [
+        "FEMUR",
+        "PHALANGE_FOOT_4"
+      ],
+      [
+        "FEMUR",
+        "PHALANGE_FOOT_5"
+      ],
+      [
+        "PATELLA",
+        "CALCANEUS"
+      ],
+      [
+        "PATELLA",
+        "CUBOID"
+      ],
+      [
+        "PATELLA",
+        "INTERMEDIATE_CUNEIFORM"
+      ],
+      [
+        "PATELLA",
+        "LATERAL_CUNEIFORM"
+      ],
+      [
+        "PATELLA",
+        "MEDIAL_CUNEIFORM"
+      ],
+      [
+        "PATELLA",
+        "METATARSAL_1"
+      ],
+      [
+        "PATELLA",
+        "METATARSAL_2"
+      ],
+      [
+        "PATELLA",
+        "METATARSAL_3"
+      ],
+      [
+        "PATELLA",
+        "METATARSAL_4"
+      ],
+      [
+        "PATELLA",
+        "METATARSAL_5"
+      ],
+      [
+        "PATELLA",
+        "NAVICULAR"
+      ],
+      [
+        "PATELLA",
+        "TALUS"
+      ],
+      [
+        "PATELLA",
+        "FIBULA"
+      ],
+      [
+        "PATELLA",
+        "TIBIA"
+      ],
+      [
+        "PATELLA",
+        "PHALANGE_FOOT_1"
+      ],
+      [
+        "PATELLA",
+        "PHALANGE_FOOT_2"
+      ],
+      [
+        "PATELLA",
+        "PHALANGE_FOOT_3"
+      ],
+      [
+        "PATELLA",
+        "PHALANGE_FOOT_4"
+      ],
+      [
+        "PATELLA",
+        "PHALANGE_FOOT_5"
+      ],
+      [
+        "TIBIA",
+        "TALUS"
+      ],
+      [
+        "FIBULA",
+        "TALUS"
+      ],
+      [
+        "FEMUR",
+        "PATELLA"
+      ]
+    ],
+    "l": [
+      [
+        "TIBIA",
+        "CALCANEUS"
+      ],
+      [
+        "TIBIA",
+        "CUBOID"
+      ],
+      [
+        "TIBIA",
+        "INTERMEDIATE_CUNEIFORM"
+      ],
+      [
+        "TIBIA",
+        "LATERAL_CUNEIFORM"
+      ],
+      [
+        "TIBIA",
+        "MEDIAL_CUNEIFORM"
+      ],
+      [
+        "TIBIA",
+        "METATARSAL_1"
+      ],
+      [
+        "TIBIA",
+        "METATARSAL_2"
+      ],
+      [
+        "TIBIA",
+        "METATARSAL_3"
+      ],
+      [
+        "TIBIA",
+        "METATARSAL_4"
+      ],
+      [
+        "TIBIA",
+        "METATARSAL_5"
+      ],
+      [
+        "TIBIA",
+        "NAVICULAR"
+      ],
+      [
+        "TIBIA",
+        "PHALANGE_FOOT_1"
+      ],
+      [
+        "TIBIA",
+        "PHALANGE_FOOT_2"
+      ],
+      [
+        "TIBIA",
+        "PHALANGE_FOOT_3"
+      ],
+      [
+        "TIBIA",
+        "PHALANGE_FOOT_4"
+      ],
+      [
+        "TIBIA",
+        "PHALANGE_FOOT_5"
+      ],
+      [
+        "FIBULA",
+        "CALCANEUS"
+      ],
+      [
+        "FIBULA",
+        "CUBOID"
+      ],
+      [
+        "FIBULA",
+        "INTERMEDIATE_CUNEIFORM"
+      ],
+      [
+        "FIBULA",
+        "LATERAL_CUNEIFORM"
+      ],
+      [
+        "FIBULA",
+        "MEDIAL_CUNEIFORM"
+      ],
+      [
+        "FIBULA",
+        "METATARSAL_1"
+      ],
+      [
+        "FIBULA",
+        "METATARSAL_2"
+      ],
+      [
+        "FIBULA",
+        "METATARSAL_3"
+      ],
+      [
+        "FIBULA",
+        "METATARSAL_4"
+      ],
+      [
+        "FIBULA",
+        "METATARSAL_5"
+      ],
+      [
+        "FIBULA",
+        "NAVICULAR"
+      ],
+      [
+        "FIBULA",
+        "PHALANGE_FOOT_1"
+      ],
+      [
+        "FIBULA",
+        "PHALANGE_FOOT_2"
+      ],
+      [
+        "FIBULA",
+        "PHALANGE_FOOT_3"
+      ],
+      [
+        "FIBULA",
+        "PHALANGE_FOOT_4"
+      ],
+      [
+        "FIBULA",
+        "PHALANGE_FOOT_5"
+      ],
+      [
+        "TALUS",
+        "CALCANEUS"
+      ],
+      [
+        "TALUS",
+        "CUBOID"
+      ],
+      [
+        "TALUS",
+        "INTERMEDIATE_CUNEIFORM"
+      ],
+      [
+        "TALUS",
+        "LATERAL_CUNEIFORM"
+      ],
+      [
+        "TALUS",
+        "MEDIAL_CUNEIFORM"
+      ],
+      [
+        "TALUS",
+        "METATARSAL_1"
+      ],
+      [
+        "TALUS",
+        "METATARSAL_2"
+      ],
+      [
+        "TALUS",
+        "METATARSAL_3"
+      ],
+      [
+        "TALUS",
+        "METATARSAL_4"
+      ],
+      [
+        "TALUS",
+        "METATARSAL_5"
+      ],
+      [
+        "TALUS",
+        "NAVICULAR"
+      ],
+      [
+        "TALUS",
+        "PHALANGE_FOOT_1"
+      ],
+      [
+        "TALUS",
+        "PHALANGE_FOOT_2"
+      ],
+      [
+        "TALUS",
+        "PHALANGE_FOOT_3"
+      ],
+      [
+        "TALUS",
+        "PHALANGE_FOOT_4"
+      ],
+      [
+        "TALUS",
+        "PHALANGE_FOOT_5"
+      ],
+      [
+        "CALCANEUS",
+        "CUBOID"
+      ],
+      [
+        "CALCANEUS",
+        "INTERMEDIATE_CUNEIFORM"
+      ],
+      [
+        "CALCANEUS",
+        "LATERAL_CUNEIFORM"
+      ],
+      [
+        "CALCANEUS",
+        "MEDIAL_CUNEIFORM"
+      ],
+      [
+        "CALCANEUS",
+        "METATARSAL_1"
+      ],
+      [
+        "CALCANEUS",
+        "METATARSAL_2"
+      ],
+      [
+        "CALCANEUS",
+        "METATARSAL_3"
+      ],
+      [
+        "CALCANEUS",
+        "METATARSAL_4"
+      ],
+      [
+        "CALCANEUS",
+        "METATARSAL_5"
+      ],
+      [
+        "CALCANEUS",
+        "NAVICULAR"
+      ],
+      [
+        "CALCANEUS",
+        "PHALANGE_FOOT_1"
+      ],
+      [
+        "CALCANEUS",
+        "PHALANGE_FOOT_2"
+      ],
+      [
+        "CALCANEUS",
+        "PHALANGE_FOOT_3"
+      ],
+      [
+        "CALCANEUS",
+        "PHALANGE_FOOT_4"
+      ],
+      [
+        "CALCANEUS",
+        "PHALANGE_FOOT_5"
+      ],
+      [
+        "TIBIA",
+        "FIBULA"
+      ],
+      [
+        "FEMUR",
+        "CALCANEUS"
+      ],
+      [
+        "FEMUR",
+        "CUBOID"
+      ],
+      [
+        "FEMUR",
+        "INTERMEDIATE_CUNEIFORM"
+      ],
+      [
+        "FEMUR",
+        "LATERAL_CUNEIFORM"
+      ],
+      [
+        "FEMUR",
+        "MEDIAL_CUNEIFORM"
+      ],
+      [
+        "FEMUR",
+        "METATARSAL_1"
+      ],
+      [
+        "FEMUR",
+        "METATARSAL_2"
+      ],
+      [
+        "FEMUR",
+        "METATARSAL_3"
+      ],
+      [
+        "FEMUR",
+        "METATARSAL_4"
+      ],
+      [
+        "FEMUR",
+        "METATARSAL_5"
+      ],
+      [
+        "FEMUR",
+        "NAVICULAR"
+      ],
+      [
+        "FEMUR",
+        "TALUS"
+      ],
+      [
+        "FEMUR",
+        "FIBULA"
+      ],
+      [
+        "FEMUR",
+        "TIBIA"
+      ],
+      [
+        "FEMUR",
+        "PHALANGE_FOOT_1"
+      ],
+      [
+        "FEMUR",
+        "PHALANGE_FOOT_2"
+      ],
+      [
+        "FEMUR",
+        "PHALANGE_FOOT_3"
+      ],
+      [
+        "FEMUR",
+        "PHALANGE_FOOT_4"
+      ],
+      [
+        "FEMUR",
+        "PHALANGE_FOOT_5"
+      ],
+      [
+        "PATELLA",
+        "CALCANEUS"
+      ],
+      [
+        "PATELLA",
+        "CUBOID"
+      ],
+      [
+        "PATELLA",
+        "INTERMEDIATE_CUNEIFORM"
+      ],
+      [
+        "PATELLA",
+        "LATERAL_CUNEIFORM"
+      ],
+      [
+        "PATELLA",
+        "MEDIAL_CUNEIFORM"
+      ],
+      [
+        "PATELLA",
+        "METATARSAL_1"
+      ],
+      [
+        "PATELLA",
+        "METATARSAL_2"
+      ],
+      [
+        "PATELLA",
+        "METATARSAL_3"
+      ],
+      [
+        "PATELLA",
+        "METATARSAL_4"
+      ],
+      [
+        "PATELLA",
+        "METATARSAL_5"
+      ],
+      [
+        "PATELLA",
+        "NAVICULAR"
+      ],
+      [
+        "PATELLA",
+        "TALUS"
+      ],
+      [
+        "PATELLA",
+        "FIBULA"
+      ],
+      [
+        "PATELLA",
+        "TIBIA"
+      ],
+      [
+        "PATELLA",
+        "PHALANGE_FOOT_1"
+      ],
+      [
+        "PATELLA",
+        "PHALANGE_FOOT_2"
+      ],
+      [
+        "PATELLA",
+        "PHALANGE_FOOT_3"
+      ],
+      [
+        "PATELLA",
+        "PHALANGE_FOOT_4"
+      ],
+      [
+        "PATELLA",
+        "PHALANGE_FOOT_5"
+      ],
+      [
+        "TIBIA",
+        "TALUS"
+      ],
+      [
+        "FIBULA",
+        "TALUS"
+      ],
+      [
+        "FEMUR",
+        "PATELLA"
+      ]
+    ]
+  },
+  "samples": [
+    {
+      "ankleAdvanceDeg": 0,
+      "accepted": true,
+      "legs": {
+        "r": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.636159225583915,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": null,
+            "triangleHits": 0,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        },
+        "l": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.333387270664237,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": 26.216402347055357,
+            "triangleHits": 220,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        }
+      },
+      "crossSideIntersections": []
+    },
+    {
+      "ankleAdvanceDeg": 0.25,
+      "accepted": true,
+      "legs": {
+        "r": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.636159225583915,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": null,
+            "triangleHits": 0,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        },
+        "l": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.333387270664237,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": 26.21500430785768,
+            "triangleHits": 218,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        }
+      },
+      "crossSideIntersections": []
+    },
+    {
+      "ankleAdvanceDeg": 0.5,
+      "accepted": true,
+      "legs": {
+        "r": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.636159225583915,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": null,
+            "triangleHits": 0,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        },
+        "l": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.333387270664237,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": 26.213652043934673,
+            "triangleHits": 216,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        }
+      },
+      "crossSideIntersections": []
+    },
+    {
+      "ankleAdvanceDeg": 0.75,
+      "accepted": true,
+      "legs": {
+        "r": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.636159225583915,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": null,
+            "triangleHits": 0,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        },
+        "l": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.333387270664237,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": 26.212346117071608,
+            "triangleHits": 215,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        }
+      },
+      "crossSideIntersections": []
+    },
+    {
+      "ankleAdvanceDeg": 1,
+      "accepted": true,
+      "legs": {
+        "r": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.636159225583915,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": null,
+            "triangleHits": 0,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        },
+        "l": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.333387270664237,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": 26.211087078557426,
+            "triangleHits": 208,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        }
+      },
+      "crossSideIntersections": []
+    },
+    {
+      "ankleAdvanceDeg": 1.25,
+      "accepted": true,
+      "legs": {
+        "r": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.636159225583915,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": null,
+            "triangleHits": 0,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        },
+        "l": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.333387270664237,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": 26.208669095466647,
+            "triangleHits": 206,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        }
+      },
+      "crossSideIntersections": []
+    },
+    {
+      "ankleAdvanceDeg": 1.5,
+      "accepted": true,
+      "legs": {
+        "r": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.636159225583915,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": null,
+            "triangleHits": 0,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        },
+        "l": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.333387270664237,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": 26.206309728367362,
+            "triangleHits": 211,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        }
+      },
+      "crossSideIntersections": []
+    },
+    {
+      "ankleAdvanceDeg": 1.75,
+      "accepted": true,
+      "legs": {
+        "r": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.636159225583915,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": null,
+            "triangleHits": 0,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        },
+        "l": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.333387270664237,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": 26.204008544476068,
+            "triangleHits": 210,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        }
+      },
+      "crossSideIntersections": []
+    },
+    {
+      "ankleAdvanceDeg": 2,
+      "accepted": true,
+      "legs": {
+        "r": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.636159225583915,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": null,
+            "triangleHits": 0,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        },
+        "l": {
+          "intersections": [],
+          "footMatrixError": 0,
+          "groundGapMm": 6.333387270664237,
+          "hip": {
+            "allowed": true,
+            "maxRadiusMm": 26.201765087710562,
+            "triangleHits": 212,
+            "opposite": false,
+            "unresolved": false,
+            "reason": null
+          }
+        }
+      },
+      "crossSideIntersections": []
+    }
+  ],
+  "firstRejected": null,
+  "gallery": [
+    {
+      "file": "bilateral-000-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "ankleAdvanceDeg": 0,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-000-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "ankleAdvanceDeg": 0,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-000-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "ankleAdvanceDeg": 0,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-000-hips.jpg",
+      "view": "hips",
+      "label": "Тазобедренные суставы",
+      "ankleAdvanceDeg": 0,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-000-knees.jpg",
+      "view": "knees",
+      "label": "Колени и надколенники",
+      "ankleAdvanceDeg": 0,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-025-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "ankleAdvanceDeg": 0.25,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-025-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "ankleAdvanceDeg": 0.25,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-025-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "ankleAdvanceDeg": 0.25,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-025-hips.jpg",
+      "view": "hips",
+      "label": "Тазобедренные суставы",
+      "ankleAdvanceDeg": 0.25,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-025-knees.jpg",
+      "view": "knees",
+      "label": "Колени и надколенники",
+      "ankleAdvanceDeg": 0.25,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-050-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "ankleAdvanceDeg": 0.5,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-050-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "ankleAdvanceDeg": 0.5,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-050-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "ankleAdvanceDeg": 0.5,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-050-hips.jpg",
+      "view": "hips",
+      "label": "Тазобедренные суставы",
+      "ankleAdvanceDeg": 0.5,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-050-knees.jpg",
+      "view": "knees",
+      "label": "Колени и надколенники",
+      "ankleAdvanceDeg": 0.5,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-075-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "ankleAdvanceDeg": 0.75,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-075-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "ankleAdvanceDeg": 0.75,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-075-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "ankleAdvanceDeg": 0.75,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-075-hips.jpg",
+      "view": "hips",
+      "label": "Тазобедренные суставы",
+      "ankleAdvanceDeg": 0.75,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-075-knees.jpg",
+      "view": "knees",
+      "label": "Колени и надколенники",
+      "ankleAdvanceDeg": 0.75,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-100-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "ankleAdvanceDeg": 1,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-100-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "ankleAdvanceDeg": 1,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-100-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "ankleAdvanceDeg": 1,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-100-hips.jpg",
+      "view": "hips",
+      "label": "Тазобедренные суставы",
+      "ankleAdvanceDeg": 1,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-100-knees.jpg",
+      "view": "knees",
+      "label": "Колени и надколенники",
+      "ankleAdvanceDeg": 1,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-125-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "ankleAdvanceDeg": 1.25,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-125-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "ankleAdvanceDeg": 1.25,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-125-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "ankleAdvanceDeg": 1.25,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-125-hips.jpg",
+      "view": "hips",
+      "label": "Тазобедренные суставы",
+      "ankleAdvanceDeg": 1.25,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-125-knees.jpg",
+      "view": "knees",
+      "label": "Колени и надколенники",
+      "ankleAdvanceDeg": 1.25,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-150-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "ankleAdvanceDeg": 1.5,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-150-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "ankleAdvanceDeg": 1.5,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-150-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "ankleAdvanceDeg": 1.5,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-150-hips.jpg",
+      "view": "hips",
+      "label": "Тазобедренные суставы",
+      "ankleAdvanceDeg": 1.5,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-150-knees.jpg",
+      "view": "knees",
+      "label": "Колени и надколенники",
+      "ankleAdvanceDeg": 1.5,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-175-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "ankleAdvanceDeg": 1.75,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-175-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "ankleAdvanceDeg": 1.75,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-175-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "ankleAdvanceDeg": 1.75,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-175-hips.jpg",
+      "view": "hips",
+      "label": "Тазобедренные суставы",
+      "ankleAdvanceDeg": 1.75,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-175-knees.jpg",
+      "view": "knees",
+      "label": "Колени и надколенники",
+      "ankleAdvanceDeg": 1.75,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-200-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "ankleAdvanceDeg": 2,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-200-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "ankleAdvanceDeg": 2,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-200-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "ankleAdvanceDeg": 2,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-200-hips.jpg",
+      "view": "hips",
+      "label": "Тазобедренные суставы",
+      "ankleAdvanceDeg": 2,
+      "accepted": true
+    },
+    {
+      "file": "bilateral-200-knees.jpg",
+      "view": "knees",
+      "label": "Колени и надколенники",
+      "ankleAdvanceDeg": 2,
+      "accepted": true
+    }
+  ]
+}
