@@ -1,0 +1,101 @@
+{
+  "scope": "Eight authentic ankle CT meshes at each of nine bilateral articulation poses. Other leg, hip and pelvis surfaces and balance are outside the subset.",
+  "candidateSha256": "fe45bb9867e01ff0fe72f7c48e8665a3c920e9e960b0d939e340cd252a84b91b",
+  "atlasSha256": "e0d2b051537015a19a0f986f1b2cff87e5d74da9c550fc7c7b0740f0d0a3d559",
+  "meshes": [
+    {
+      "id": "TIBIA_RIGHT.stl",
+      "sha256": "cd6de060469c62fd8e71b2f5a04a543f43a6f2bb9a2c3af929a96e0d2bee2d4d"
+    },
+    {
+      "id": "FIBULA_RIGHT.stl",
+      "sha256": "83e466dbcfb060e70f2fa7f182e6b109fb5ed6f6113a1cca22327b7109e82946"
+    },
+    {
+      "id": "TALUS_RIGHT.stl",
+      "sha256": "197d1c836840ce05509076de42f5b19ffe0ecfe939fca6e45703ff01251a1a49"
+    },
+    {
+      "id": "CALCANEUS_RIGHT.stl",
+      "sha256": "38ff24f84d6b9ced3497ffadc405e9d506d18b5caf77fddd2c2c295be7bc9cad"
+    },
+    {
+      "id": "TIBIA_LEFT.stl",
+      "sha256": "c7e879eae3b91f8d5fc53b14be8339eaea1a40e2b1c788581bba9f2f29235efa"
+    },
+    {
+      "id": "FIBULA_LEFT.stl",
+      "sha256": "2e18a823fe4deea3a617f3f96a40ec5783c8a41f6627b43c075bbb2775b59705"
+    },
+    {
+      "id": "TALUS_LEFT.stl",
+      "sha256": "de76749d08d2629896c8536b184d8d09d998b2ccbb6f65b5b8179fd02c7ca28d"
+    },
+    {
+      "id": "CALCANEUS_LEFT.stl",
+      "sha256": "b947550935e6fe14982892ba946241776033d9330bb9ff37bb1c16c27cff4a33"
+    }
+  ],
+  "samples": [
+    {
+      "ankleAdvanceDeg": 0,
+      "pairs": 28,
+      "hits": [],
+      "discrepancies": []
+    },
+    {
+      "ankleAdvanceDeg": 0.25,
+      "pairs": 28,
+      "hits": [],
+      "discrepancies": []
+    },
+    {
+      "ankleAdvanceDeg": 0.5,
+      "pairs": 28,
+      "hits": [],
+      "discrepancies": []
+    },
+    {
+      "ankleAdvanceDeg": 0.75,
+      "pairs": 28,
+      "hits": [],
+      "discrepancies": []
+    },
+    {
+      "ankleAdvanceDeg": 1,
+      "pairs": 28,
+      "hits": [],
+      "discrepancies": []
+    },
+    {
+      "ankleAdvanceDeg": 1.25,
+      "pairs": 28,
+      "hits": [],
+      "discrepancies": []
+    },
+    {
+      "ankleAdvanceDeg": 1.5,
+      "pairs": 28,
+      "hits": [],
+      "discrepancies": []
+    },
+    {
+      "ankleAdvanceDeg": 1.75,
+      "pairs": 28,
+      "hits": [],
+      "discrepancies": []
+    },
+    {
+      "ankleAdvanceDeg": 2,
+      "pairs": 28,
+      "hits": [],
+      "discrepancies": []
+    }
+  ],
+  "totals": {
+    "pairs": 252,
+    "directed": 504,
+    "hits": 0,
+    "discrepancies": 0
+  }
+}
