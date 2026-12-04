@@ -1,0 +1,75 @@
+{
+  "r": {
+    "nativeMeshes": [
+      "TIBIA_RIGHT.stl",
+      "FIBULA_RIGHT.stl",
+      "TALUS_RIGHT.stl",
+      "CALCANEUS_RIGHT.stl"
+    ],
+    "sampledFrames": 65,
+    "phases": {
+      "standing": {
+        "index": 0,
+        "angleDeg": 21
+      },
+      "half": {
+        "index": 50,
+        "angleDeg": 21.5
+      },
+      "one": {
+        "index": 52,
+        "angleDeg": 22
+      },
+      "return": {
+        "index": 64,
+        "angleDeg": 21
+      }
+    },
+    "maximumTalarCoefficientDifference": 6.661338147750939e-16,
+    "exactCalcaneus": true,
+    "closedPlayback": true
+  },
+  "l": {
+    "nativeMeshes": [
+      "TIBIA_LEFT.stl",
+      "FIBULA_LEFT.stl",
+      "TALUS_LEFT.stl",
+      "CALCANEUS_LEFT.stl"
+    ],
+    "sampledFrames": 65,
+    "phases": {
+      "standing": {
+        "index": 0,
+        "angleDeg": 19
+      },
+      "half": {
+        "index": 50,
+        "angleDeg": 19.5
+      },
+      "one": {
+        "index": 52,
+        "angleDeg": 20
+      },
+      "return": {
+        "index": 64,
+        "angleDeg": 19
+      }
+    },
+    "maximumTalarCoefficientDifference": 4.440892098500626e-16,
+    "exactCalcaneus": true,
+    "closedPlayback": true
+  },
+  "views": [
+    "front",
+    "side",
+    "oblique",
+    "ankle",
+    "orbit"
+  ],
+  "checkedViewportWidths": [
+    1100,
+    390
+  ],
+  "externalRequests": 0,
+  "errors": []
+}
