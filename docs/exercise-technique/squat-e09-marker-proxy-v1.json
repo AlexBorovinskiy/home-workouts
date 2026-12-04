@@ -1,0 +1,130 @@
+{
+  "schema": "trainer-squat-marker-proxy-v1",
+  "sourceCommit": "35782c2c6372fc060d300413dde1180dd4ffd68c",
+  "sourceBlob": "b71792b1ed5ce39bc96c612e21a7f2acb08bec20",
+  "sourcePath": "reference-data/ui-prmd/e09/m01_s02_e09_positions.txt",
+  "leadHead": "064a5ec0af5776bb1a5caec099452268c11b3ac7",
+  "markerMapSource": "opensim-lab/check_e09_marker_fit.py at leadHead; zero-based LLFC28 LLMAL30 LCAL31 LTOE32 RLFC34 RLMAL36 RCAL37 RTOE38 pelvis23:27",
+  "method": "Z up, mm, 100 Hz; fixed per-foot horizontal heel-to-toe direction from frame 0; atan2(dot(knee lateral marker minus ankle lateral marker, forward), vertical component); not joint-centre or clinical angle. Global forward mean toes minus mean heels projected horizontally. Bottom minimum mean pelvis marker Z. Intermediate frames temporal midpoints, not equal-depth phases.",
+  "limitations": [
+    "Surface marker proxies, not joint centers; arm posture not verified; no force plate or confirmed flat-foot contact; raw SHA256 not recomputed in JS; no COM or hip/knee/trunk angle validation.",
+    "Comparison to rig limits is indicative only; different landmark definitions and contact assumptions."
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "t": 0,
+      "pelvisDropMm": 0,
+      "L": {
+        "shankMarkerInclinationDeg": 8.091173426811448,
+        "globalShankMarkerInclinationDeg": 9.329730806894544,
+        "heelDisplacementMm": 0,
+        "toeDisplacementMm": 0,
+        "toeOutMagnitudeDeg": 24.479782584452405
+      },
+      "R": {
+        "shankMarkerInclinationDeg": 9.663550087423785,
+        "globalShankMarkerInclinationDeg": 10.323884813197834,
+        "heelDisplacementMm": 0,
+        "toeDisplacementMm": 0,
+        "toeOutMagnitudeDeg": 23.747461268051204
+      }
+    },
+    {
+      "frame": 58,
+      "t": 0.58,
+      "pelvisDropMm": 261.9614999999999,
+      "L": {
+        "shankMarkerInclinationDeg": 28.536884872923107,
+        "globalShankMarkerInclinationDeg": 27.897478685529776,
+        "heelDisplacementMm": 17.8052176678636,
+        "toeDisplacementMm": 2.7242296911235995,
+        "toeOutMagnitudeDeg": 24.479782584452405
+      },
+      "R": {
+        "shankMarkerInclinationDeg": 28.924835452615753,
+        "globalShankMarkerInclinationDeg": 27.16119998662907,
+        "heelDisplacementMm": 13.299172195666914,
+        "toeDisplacementMm": 0.9489735296624489,
+        "toeOutMagnitudeDeg": 23.747461268051204
+      }
+    },
+    {
+      "frame": 116,
+      "t": 1.16,
+      "pelvisDropMm": 719.19175,
+      "L": {
+        "shankMarkerInclinationDeg": 35.475604842669796,
+        "globalShankMarkerInclinationDeg": 32.36879796507822,
+        "heelDisplacementMm": 20.645224360369678,
+        "toeDisplacementMm": 4.2374214671187715,
+        "toeOutMagnitudeDeg": 24.479782584452405
+      },
+      "R": {
+        "shankMarkerInclinationDeg": 37.217327646453406,
+        "globalShankMarkerInclinationDeg": 34.13454269430894,
+        "heelDisplacementMm": 23.12200808515556,
+        "toeDisplacementMm": 1.120092964891918,
+        "toeOutMagnitudeDeg": 23.747461268051204
+      }
+    },
+    {
+      "frame": 174,
+      "t": 1.74,
+      "pelvisDropMm": 236.24325,
+      "L": {
+        "shankMarkerInclinationDeg": 22.226345425992083,
+        "globalShankMarkerInclinationDeg": 21.70278774154929,
+        "heelDisplacementMm": 9.689533729751973,
+        "toeDisplacementMm": 1.3354828490100399,
+        "toeOutMagnitudeDeg": 24.479782584452405
+      },
+      "R": {
+        "shankMarkerInclinationDeg": 25.170157525214275,
+        "globalShankMarkerInclinationDeg": 23.620346452644714,
+        "heelDisplacementMm": 9.494885939283318,
+        "toeDisplacementMm": 0.9639150584984117,
+        "toeOutMagnitudeDeg": 23.747461268051204
+      }
+    },
+    {
+      "frame": 232,
+      "t": 2.32,
+      "pelvisDropMm": -2.3675000000000637,
+      "L": {
+        "shankMarkerInclinationDeg": 6.928120910392799,
+        "globalShankMarkerInclinationDeg": 8.293702413471019,
+        "heelDisplacementMm": 1.2516168423283363,
+        "toeDisplacementMm": 1.2816529366408167,
+        "toeOutMagnitudeDeg": 24.479782584452405
+      },
+      "R": {
+        "shankMarkerInclinationDeg": 8.014181521050556,
+        "globalShankMarkerInclinationDeg": 8.585436690349495,
+        "heelDisplacementMm": 0.7557174339659642,
+        "toeDisplacementMm": 1.7082998097523456,
+        "toeOutMagnitudeDeg": 23.747461268051204
+      }
+    }
+  ],
+  "peaks": {
+    "L": 35.52356916513318,
+    "R": 37.23729675943312
+  },
+  "heelStanceWidthMm": 336.23522258470695,
+  "comparisonReportedLimits": {
+    "old": {
+      "L": -5.3,
+      "R": -5.1
+    },
+    "claudeV2": {
+      "L": 3.8,
+      "R": 14.3
+    },
+    "symmetricV3": {
+      "L": 14.7,
+      "R": 14.7
+    }
+  },
+  "comparisonSource": "issue #3 comments 7420243407, 7421143625; author results not independently reproduced"
+}
