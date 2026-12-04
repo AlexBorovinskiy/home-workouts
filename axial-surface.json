@@ -1,0 +1,4252 @@
+{
+  "schema": "ct-bilateral-axial-surface-v1",
+  "rigReference": "pronation",
+  "scope": "Selected registered CT axial surfaces. Crossings at archived standing are recorded separately. No clinical limit or continuous-motion certification.",
+  "pairTestsPerFrame": 9,
+  "directedCastsPerFrame": 18,
+  "registrations": {
+    "sacrum": {
+      "key": "[\"CTNeck\",\"fhs\",\"sacrum\",null,null,\"mesh\"]",
+      "positionCount": 423444,
+      "positionsSha256": "233a5a745995a5a928e2842aa9e3723c08ea12329548e3b48b1743bc0798d921"
+    },
+    "lumbar5": {
+      "key": "[\"CTNeck\",\"fhs\",\"lumbar5\",null,null,\"mesh\"]",
+      "positionCount": 152160,
+      "positionsSha256": "bb5217bdccd517a5a09e059ce4ddd928083c640378f373d2555f2a2c0a7810e2"
+    },
+    "lumbar4": {
+      "key": "[\"CTNeck\",\"fhs\",\"lumbar4\",null,null,\"mesh\"]",
+      "positionCount": 155244,
+      "positionsSha256": "c65b7272bbdebcd5c4f4c0338a2deab0930d9de2cb9a24495e3e7a29e1a94cfb"
+    },
+    "lumbar3": {
+      "key": "[\"CTNeck\",\"fhs\",\"lumbar3\",null,null,\"mesh\"]",
+      "positionCount": 156468,
+      "positionsSha256": "d589919bf57cbc202fbd5f7e54fa04771a711426a40414bcdc8554f98819e255"
+    },
+    "lumbar2": {
+      "key": "[\"CTNeck\",\"fhs\",\"lumbar2\",null,null,\"mesh\"]",
+      "positionCount": 144168,
+      "positionsSha256": "e42c336854e42958f3a45e2031db7d68a5f99b489f8393be156ca8ca615ed4c5"
+    },
+    "lumbar1": {
+      "key": "[\"CTNeck\",\"fhs\",\"lumbar1\",null,null,\"mesh\"]",
+      "positionCount": 131544,
+      "positionsSha256": "6db2b07d055f8821282ca0b2f83e4defec22b22d6bc2912d1e04359ef8baef7c"
+    },
+    "thoracic12": {
+      "key": "[\"CTNeck\",\"fhs\",\"thoracic12\",null,null,\"mesh\"]",
+      "positionCount": 107688,
+      "positionsSha256": "1998f9a08e064087bde4b0faff594dc323f6899b5cb4ac47b72497e03c94108b"
+    },
+    "pelvis_r": {
+      "key": "[\"CTPelvis\",\"fhs\",\"pelvis\",\"R\",\"HIP_RIGHT.stl\",\"mesh\"]",
+      "positionCount": 605496,
+      "positionsSha256": "b632ad973beca89142a3a8e30589db5d8567957cc973ec36d719368911ca3cc4"
+    },
+    "pelvis_l": {
+      "key": "[\"CTPelvis\",\"fhs\",\"pelvis\",\"L\",\"HIP_LEFT.stl\",\"mesh\"]",
+      "positionCount": 612516,
+      "positionsSha256": "7cae6c9e1503df0efdd6a527f671608ebc3f849f93b38acc44f0f2d059adc786"
+    }
+  },
+  "baseline": [
+    {
+      "pair": "sacrum–lumbar5",
+      "bones": [
+        "sacrum",
+        "lumbar5"
+      ],
+      "joint": "intervertebral",
+      "hit": true,
+      "directionDisagrees": false,
+      "maxRelativeMatrixErrorFromStanding": 0,
+      "triangleHits": 65,
+      "segmentCount": 65,
+      "coplanarOrDegenerate": 0,
+      "truncated": false,
+      "segmentBoundsWorldMm": {
+        "min": [
+          -19.602705867446847,
+          94.96744317297131,
+          -21.355827472681835
+        ],
+        "max": [
+          -19.26647313052955,
+          100.46892904091224,
+          -19.28208588321756
+        ]
+      }
+    },
+    {
+      "pair": "lumbar5–lumbar4",
+      "bones": [
+        "lumbar5",
+        "lumbar4"
+      ],
+      "joint": "intervertebral",
+      "hit": true,
+      "directionDisagrees": false,
+      "maxRelativeMatrixErrorFromStanding": 0,
+      "triangleHits": 46,
+      "segmentCount": 46,
+      "coplanarOrDegenerate": 0,
+      "truncated": false,
+      "segmentBoundsWorldMm": {
+        "min": [
+          -5.927394287605702,
+          120.06946695701953,
+          -19.19010409413111
+        ],
+        "max": [
+          -0.6439956491842268,
+          131.38089350930775,
+          18.56501249168845
+        ]
+      }
+    },
+    {
+      "pair": "lumbar4–lumbar3",
+      "bones": [
+        "lumbar4",
+        "lumbar3"
+      ],
+      "joint": "intervertebral",
+      "hit": true,
+      "directionDisagrees": false,
+      "maxRelativeMatrixErrorFromStanding": 0,
+      "triangleHits": 121,
+      "segmentCount": 121,
+      "coplanarOrDegenerate": 0,
+      "truncated": false,
+      "segmentBoundsWorldMm": {
+        "min": [
+          -10.544155453721578,
+          159.90947252786015,
+          -19.084521546530695
+        ],
+        "max": [
+          -5.612686569222317,
+          166.18453835079845,
+          14.917945248849724
+        ]
+      }
+    },
+    {
+      "pair": "lumbar3–lumbar2",
+      "bones": [
+        "lumbar3",
+        "lumbar2"
+      ],
+      "joint": "intervertebral",
+      "hit": true,
+      "directionDisagrees": false,
+      "maxRelativeMatrixErrorFromStanding": 0,
+      "triangleHits": 196,
+      "segmentCount": 196,
+      "coplanarOrDegenerate": 0,
+      "truncated": false,
+      "segmentBoundsWorldMm": {
+        "min": [
+          -15.277946667314877,
+          192.65752853837614,
+          -16.23302363585605
+        ],
+        "max": [
+          -7.030565870924155,
+          203.26043007539909,
+          12.81927889270704
+        ]
+      }
+    },
+    {
+      "pair": "lumbar2–lumbar1",
+      "bones": [
+        "lumbar2",
+        "lumbar1"
+      ],
+      "joint": "intervertebral",
+      "hit": true,
+      "directionDisagrees": false,
+      "maxRelativeMatrixErrorFromStanding": 0,
+      "triangleHits": 189,
+      "segmentCount": 189,
+      "coplanarOrDegenerate": 0,
+      "truncated": false,
+      "segmentBoundsWorldMm": {
+        "min": [
+          -22.28323781624398,
+          233.6927433478039,
+          -14.825126078220679
+        ],
+        "max": [
+          -15.924941651238395,
+          243.57657164587746,
+          15.164701632484208
+        ]
+      }
+    },
+    {
+      "pair": "lumbar1–thoracic12",
+      "bones": [
+        "lumbar1",
+        "thoracic12"
+      ],
+      "joint": "intervertebral",
+      "hit": true,
+      "directionDisagrees": false,
+      "maxRelativeMatrixErrorFromStanding": 0,
+      "triangleHits": 126,
+      "segmentCount": 126,
+      "coplanarOrDegenerate": 0,
+      "truncated": false,
+      "segmentBoundsWorldMm": {
+        "min": [
+          -20.214912943742025,
+          271.1496648245554,
+          -12.999211155204462
+        ],
+        "max": [
+          -15.369217766423658,
+          280.19021119076695,
+          16.394798425486254
+        ]
+      }
+    },
+    {
+      "pair": "sacrum–pelvis_r",
+      "bones": [
+        "sacrum",
+        "pelvis_r"
+      ],
+      "joint": "sacroiliac",
+      "hit": false,
+      "directionDisagrees": false,
+      "maxRelativeMatrixErrorFromStanding": 0
+    },
+    {
+      "pair": "sacrum–pelvis_l",
+      "bones": [
+        "sacrum",
+        "pelvis_l"
+      ],
+      "joint": "sacroiliac",
+      "hit": false,
+      "directionDisagrees": false,
+      "maxRelativeMatrixErrorFromStanding": 0
+    },
+    {
+      "pair": "pelvis_r–pelvis_l",
+      "bones": [
+        "pelvis_r",
+        "pelvis_l"
+      ],
+      "joint": "pubic-symphysis",
+      "hit": false,
+      "directionDisagrees": false,
+      "maxRelativeMatrixErrorFromStanding": 0
+    }
+  ],
+  "tracks": {
+    "rigid": [
+      {
+        "t": 0,
+        "ankleAdvanceDeg": 0,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -19.602705867446847,
+                94.96744317297131,
+                -21.355827472681835
+              ],
+              "max": [
+                -19.26647313052955,
+                100.46892904091224,
+                -19.28208588321756
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -5.927394287605702,
+                120.06946695701953,
+                -19.19010409413111
+              ],
+              "max": [
+                -0.6439956491842268,
+                131.38089350930775,
+                18.56501249168845
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -10.544155453721578,
+                159.90947252786015,
+                -19.084521546530695
+              ],
+              "max": [
+                -5.612686569222317,
+                166.18453835079845,
+                14.917945248849724
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -15.277946667314877,
+                192.65752853837614,
+                -16.23302363585605
+              ],
+              "max": [
+                -7.030565870924155,
+                203.26043007539909,
+                12.81927889270704
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -22.28323781624398,
+                233.6927433478039,
+                -14.825126078220679
+              ],
+              "max": [
+                -15.924941651238395,
+                243.57657164587746,
+                15.164701632484208
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -20.214912943742025,
+                271.1496648245554,
+                -12.999211155204462
+              ],
+              "max": [
+                -15.369217766423658,
+                280.19021119076695,
+                16.394798425486254
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 0.15,
+        "ankleAdvanceDeg": 0.25,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -17.98884063345646,
+                95.1373658708538,
+                -21.04670078035382
+              ],
+              "max": [
+                -17.653101295511203,
+                100.63890793569489,
+                -18.97312613134683
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -4.3302612827002,
+                120.24024627009815,
+                -18.879875732857602
+              ],
+              "max": [
+                0.9684934858700629,
+                131.56166333351035,
+                18.87081691721311
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.7755575615628914e-17,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -8.945557633855739,
+                160.0891067588138,
+                -18.78908397990526
+              ],
+              "max": [
+                -4.014304370410049,
+                166.3642914773957,
+                15.213588133550276
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -13.666919779598379,
+                192.82899249183066,
+                -15.949474317763116
+              ],
+              "max": [
+                -5.419573930048424,
+                203.4315611935319,
+                13.101993960158497
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -20.685068821026242,
+                233.87214598146667,
+                -14.555433709995956
+              ],
+              "max": [
+                -14.314628871383183,
+                243.74805339662447,
+                15.4338988873022
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -18.617841759546423,
+                271.32878117987514,
+                -12.739886635165083
+              ],
+              "max": [
+                -13.770760657035218,
+                280.3702756416782,
+                16.65341712808758
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 0.3,
+        "ankleAdvanceDeg": 0.5,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -16.38560457660186,
+                95.29813977500123,
+                -20.737175744012433
+              ],
+              "max": [
+                -16.050356770090772,
+                100.79973827628413,
+                -18.663771088360043
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -2.743698739130763,
+                120.40188644692935,
+                -18.569350315211416
+              ],
+              "max": [
+                2.570356214683279,
+                131.73340887545692,
+                19.176879090279716
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -7.357532998469821,
+                160.25970097451054,
+                -18.49347681970236
+              ],
+              "max": [
+                -2.4264953537410405,
+                166.53500568923945,
+                15.509379794339416
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -12.076456892827041,
+                192.99131909611782,
+                -15.665949762999231
+              ],
+              "max": [
+                -3.8191981687776337,
+                203.59354980841297,
+                13.384754805124237
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -19.097465515815536,
+                234.04249915044005,
+                -14.285817006299709
+              ],
+              "max": [
+                -12.714925893525491,
+                243.91039320069603,
+                15.703027617416504
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -17.031330551336232,
+                271.49884224370066,
+                -12.480750910139902
+              ],
+              "max": [
+                -12.182869646339363,
+                280.54129481234446,
+                16.911839185364155
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 0.44999999999999996,
+        "ankleAdvanceDeg": 0.75,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -14.793222208297847,
+                95.44972893699145,
+                -20.427252730596365
+              ],
+              "max": [
+                -14.458464030938423,
+                100.95138409603076,
+                -18.35402111147456
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -1.1679301013099095,
+                120.55435144126373,
+                -18.258528234494733
+              ],
+              "max": [
+                4.161368181147505,
+                131.896093395875,
+                19.483198871949586
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -5.780305042661058,
+                160.4212184288828,
+                -18.197699506608682
+              ],
+              "max": [
+                -0.8494829882090237,
+                166.69664421884133,
+                15.805320758765465
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -10.498644543957985,
+                193.14447205710414,
+                -15.382410642354321
+              ],
+              "max": [
+                -2.2296627638492343,
+                203.74635961215398,
+                13.667562786064371
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -17.520651287670642,
+                234.2037659100779,
+                -14.016273743235985
+              ],
+              "max": [
+                -11.126056806943744,
+                244.0635546130429,
+                15.972090049146408
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -15.455602576756226,
+                271.6598109961969,
+                -12.221801079966868
+              ],
+              "max": [
+                -10.605768073390122,
+                280.70323159160006,
+                17.170067519479314
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 0.6,
+        "ankleAdvanceDeg": 1,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -13.21192329245531,
+                95.59209582635008,
+                -20.116932091080972
+              ],
+              "max": [
+                -12.877652807620542,
+                101.09380784610563,
+                -18.04387654162635
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                0.39681592334665783,
+                120.6976036227823,
+                -17.94740985608779
+              ],
+              "max": [
+                5.741299775589267,
+                132.04967855964364,
+                19.78977615487613
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -4.214102525001199,
+                160.57362078122156,
+                -17.901751440983535
+              ],
+              "max": [
+                0.7165039936731614,
+                166.84916870377464,
+                16.10141159699969
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -8.931856913692936,
+                193.28841349529637,
+                -15.098823129774393
+              ],
+              "max": [
+                -0.6511971493154343,
+                203.88995271200804,
+                13.950419313936363
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -15.95485479050552,
+                234.35590772110285,
+                -13.746801632284912
+              ],
+              "max": [
+                -9.54825096060375,
+                244.20749960311804,
+                16.24108847238056
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -13.890886362421757,
+                271.81164882267825,
+                -11.963034168404597
+              ],
+              "max": [
+                -9.039684545007733,
+                280.85604727235466,
+                17.428105129333982
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.7755575615628914e-17
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.7755575615628914e-17
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 0.75,
+        "ankleAdvanceDeg": 1.25,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -11.654778742470533,
+                95.72240606040921,
+                -19.847162892440817
+              ],
+              "max": [
+                -11.32121315827797,
+                101.22416883958282,
+                -17.774245387801454
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                1.9298203303080679,
+                120.82872914977163,
+                -17.672729351800108
+              ],
+              "max": [
+                7.2965046439058945,
+                132.1900558206709,
+                20.05954932766772
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -2.678881475355048,
+                160.7129316838784,
+                -17.642316636129053
+              ],
+              "max": [
+                2.2514147455354703,
+                166.98859157152054,
+                16.361482721893655
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 5.551115123125783e-17,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -7.395680487180992,
+                193.4201438231082,
+                -14.851070606971453
+              ],
+              "max": [
+                0.9020550506649433,
+                204.02136352357076,
+                14.19689922509194
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -14.420028802765744,
+                234.49496520503772,
+                -13.513143721409996
+              ],
+              "max": [
+                -7.995841906903688,
+                244.3392172905939,
+                16.47353659329781
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -12.35753058784382,
+                271.9504372502639,
+                -11.739265590434345
+              ],
+              "max": [
+                -7.504345491529403,
+                280.99570678018387,
+                17.65090455392503
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 0.8999999999999999,
+        "ankleAdvanceDeg": 1.5,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -10.109955312130062,
+                95.8427591762438,
+                -19.57721381434828
+              ],
+              "max": [
+                -9.777093095967777,
+                101.34457339807848,
+                -17.504439300407387
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                3.4505492134987454,
+                120.94991426731349,
+                -17.39801298103623
+              ],
+              "max": [
+                8.83938692443016,
+                132.32068135295134,
+                20.329288730368503
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 4.163336342344337e-17,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -1.1559362868275234,
+                160.84246672336164,
+                -17.383063166084252
+              ],
+              "max": [
+                3.7740485627960063,
+                167.11824065834685,
+                16.621340232592303
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.7755575615628914e-17,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -5.871777304784789,
+                193.54194069943486,
+                -14.603727210884518
+              ],
+              "max": [
+                2.4429963420676826,
+                204.14283314048484,
+                14.442987997755566
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -12.897467941609001,
+                234.6242355904618,
+                -13.280079321792883
+              ],
+              "max": [
+                -6.455735335933036,
+                244.46099695896024,
+                16.705398055502393
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -10.836434670856903,
+                272.07943094098164,
+                -11.516277266280078
+              ],
+              "max": [
+                -5.9812725686838455,
+                281.1255885022057,
+                17.87290850003286
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 1.05,
+        "ankleAdvanceDeg": 1.75,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -8.577725562845293,
+                95.95310189477561,
+                -19.307084676233163
+              ],
+              "max": [
+                -8.245565123408378,
+                101.45496821708383,
+                -17.234458092754224
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 4.440892098500626e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                4.958731665460514,
+                121.06110561746344,
+                -17.12326082358875
+              ],
+              "max": [
+                10.369674330922482,
+                132.4415011004383,
+                20.598994535402507
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                0.3544621261660913,
+                160.9621717838082,
+                -17.12399010334438
+              ],
+              "max": [
+                5.284134572734238,
+                167.23806182492564,
+                16.88098496291536
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -4.360418187907237,
+                193.65375040063287,
+                -14.356915571587207
+              ],
+              "max": [
+                3.971354860339588,
+                204.25430779493735,
+                14.688687362769372
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -11.387442799648449,
+                234.74366442560958,
+                -13.047605796257661
+              ],
+              "max": [
+                -4.928202882624612,
+                244.57278463482768,
+                16.936675511242033
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -9.327868923993371,
+                272.19857532733744,
+                -11.294065894078814
+              ],
+              "max": [
+                -4.470736225669604,
+                281.2456377593078,
+                18.09412027797035
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.7755575615628914e-17
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.7755575615628914e-17
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 1.2,
+        "ankleAdvanceDeg": 2,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -7.058370748136811,
+                96.05337839005605,
+                -19.036775173821084
+              ],
+              "max": [
+                -6.726910436179997,
+                101.55529744478429,
+                -16.96430145406781
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                6.454088065335425,
+                121.1622472915882,
+                -16.84847281732656
+              ],
+              "max": [
+                11.88708588366886,
+                132.55245844193774,
+                20.868667060363915
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                1.8520341356578625,
+                161.07199018419269,
+                -16.8650963654235
+              ],
+              "max": [
+                6.7813931891029835,
+                167.3479983660747,
+                17.140417904625988
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -2.861882673024195,
+                193.75551664715405,
+                -14.110487921409828
+              ],
+              "max": [
+                5.486850041450365,
+                204.35573116329817,
+                14.933999218921285
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -9.89023268827125,
+                234.8531946898562,
+                -12.81572032594912
+              ],
+              "max": [
+                -3.413524885247522,
+                244.67452378619313,
+                17.1673717922117
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -7.83211238184859,
+                272.3078132707574,
+                -11.07262797704467
+              ],
+              "max": [
+                -2.9730156313104787,
+                281.3557972995876,
+                18.314543393229116
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 1.3499999999999999,
+        "ankleAdvanceDeg": 1.75,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -8.577725562845293,
+                95.95310189477561,
+                -19.307084676233163
+              ],
+              "max": [
+                -8.245565123408378,
+                101.45496821708383,
+                -17.234458092754224
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 4.440892098500626e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                4.958731665460514,
+                121.06110561746344,
+                -17.12326082358875
+              ],
+              "max": [
+                10.369674330922482,
+                132.4415011004383,
+                20.598994535402507
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                0.3544621261660913,
+                160.9621717838082,
+                -17.12399010334438
+              ],
+              "max": [
+                5.284134572734238,
+                167.23806182492564,
+                16.88098496291536
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -4.360418187907237,
+                193.65375040063287,
+                -14.356915571587207
+              ],
+              "max": [
+                3.971354860339588,
+                204.25430779493735,
+                14.688687362769372
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -11.387442799648449,
+                234.74366442560958,
+                -13.047605796257661
+              ],
+              "max": [
+                -4.928202882624612,
+                244.57278463482768,
+                16.936675511242033
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -9.327868923993371,
+                272.19857532733744,
+                -11.294065894078814
+              ],
+              "max": [
+                -4.470736225669604,
+                281.2456377593078,
+                18.09412027797035
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.7755575615628914e-17
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.7755575615628914e-17
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 1.5,
+        "ankleAdvanceDeg": 1.5,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -10.109955312130062,
+                95.8427591762438,
+                -19.57721381434828
+              ],
+              "max": [
+                -9.777093095967777,
+                101.34457339807848,
+                -17.504439300407387
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                3.4505492134987454,
+                120.94991426731349,
+                -17.39801298103623
+              ],
+              "max": [
+                8.83938692443016,
+                132.32068135295134,
+                20.329288730368503
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 4.163336342344337e-17,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -1.1559362868275234,
+                160.84246672336164,
+                -17.383063166084252
+              ],
+              "max": [
+                3.7740485627960063,
+                167.11824065834685,
+                16.621340232592303
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.7755575615628914e-17,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -5.871777304784789,
+                193.54194069943486,
+                -14.603727210884518
+              ],
+              "max": [
+                2.4429963420676826,
+                204.14283314048484,
+                14.442987997755566
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -12.897467941609001,
+                234.6242355904618,
+                -13.280079321792883
+              ],
+              "max": [
+                -6.455735335933036,
+                244.46099695896024,
+                16.705398055502393
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -10.836434670856903,
+                272.07943094098164,
+                -11.516277266280078
+              ],
+              "max": [
+                -5.9812725686838455,
+                281.1255885022057,
+                17.87290850003286
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 1.65,
+        "ankleAdvanceDeg": 1.25,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -11.654778742470533,
+                95.72240606040921,
+                -19.847162892440817
+              ],
+              "max": [
+                -11.32121315827797,
+                101.22416883958282,
+                -17.774245387801454
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                1.9298203303080679,
+                120.82872914977163,
+                -17.672729351800108
+              ],
+              "max": [
+                7.2965046439058945,
+                132.1900558206709,
+                20.05954932766772
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -2.678881475355048,
+                160.7129316838784,
+                -17.642316636129053
+              ],
+              "max": [
+                2.2514147455354703,
+                166.98859157152054,
+                16.361482721893655
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 5.551115123125783e-17,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -7.395680487180992,
+                193.4201438231082,
+                -14.851070606971453
+              ],
+              "max": [
+                0.9020550506649433,
+                204.02136352357076,
+                14.19689922509194
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -14.420028802765744,
+                234.49496520503772,
+                -13.513143721409996
+              ],
+              "max": [
+                -7.995841906903688,
+                244.3392172905939,
+                16.47353659329781
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -12.35753058784382,
+                271.9504372502639,
+                -11.739265590434345
+              ],
+              "max": [
+                -7.504345491529403,
+                280.99570678018387,
+                17.65090455392503
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 1.7999999999999998,
+        "ankleAdvanceDeg": 1,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -13.21192329245531,
+                95.59209582635008,
+                -20.116932091080972
+              ],
+              "max": [
+                -12.877652807620542,
+                101.09380784610563,
+                -18.04387654162635
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                0.39681592334665783,
+                120.6976036227823,
+                -17.94740985608779
+              ],
+              "max": [
+                5.741299775589267,
+                132.04967855964364,
+                19.78977615487613
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -4.214102525001199,
+                160.57362078122156,
+                -17.901751440983535
+              ],
+              "max": [
+                0.7165039936731614,
+                166.84916870377464,
+                16.10141159699969
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -8.931856913692936,
+                193.28841349529637,
+                -15.098823129774393
+              ],
+              "max": [
+                -0.6511971493154343,
+                203.88995271200804,
+                13.950419313936363
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -15.95485479050552,
+                234.35590772110285,
+                -13.746801632284912
+              ],
+              "max": [
+                -9.54825096060375,
+                244.20749960311804,
+                16.24108847238056
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -13.890886362421757,
+                271.81164882267825,
+                -11.963034168404597
+              ],
+              "max": [
+                -9.039684545007733,
+                280.85604727235466,
+                17.428105129333982
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.7755575615628914e-17
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.7755575615628914e-17
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 1.95,
+        "ankleAdvanceDeg": 0.75,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -14.793222208297847,
+                95.44972893699145,
+                -20.427252730596365
+              ],
+              "max": [
+                -14.458464030938423,
+                100.95138409603076,
+                -18.35402111147456
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -1.1679301013099095,
+                120.55435144126373,
+                -18.258528234494733
+              ],
+              "max": [
+                4.161368181147505,
+                131.896093395875,
+                19.483198871949586
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -5.780305042661058,
+                160.4212184288828,
+                -18.197699506608682
+              ],
+              "max": [
+                -0.8494829882090237,
+                166.69664421884133,
+                15.805320758765465
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -10.498644543957985,
+                193.14447205710414,
+                -15.382410642354321
+              ],
+              "max": [
+                -2.2296627638492343,
+                203.74635961215398,
+                13.667562786064371
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -17.520651287670642,
+                234.2037659100779,
+                -14.016273743235985
+              ],
+              "max": [
+                -11.126056806943744,
+                244.0635546130429,
+                15.972090049146408
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -15.455602576756226,
+                271.6598109961969,
+                -12.221801079966868
+              ],
+              "max": [
+                -10.605768073390122,
+                280.70323159160006,
+                17.170067519479314
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 2.1,
+        "ankleAdvanceDeg": 0.5,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -16.38560457660186,
+                95.29813977500123,
+                -20.737175744012433
+              ],
+              "max": [
+                -16.050356770090772,
+                100.79973827628413,
+                -18.663771088360043
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -2.743698739130763,
+                120.40188644692935,
+                -18.569350315211416
+              ],
+              "max": [
+                2.570356214683279,
+                131.73340887545692,
+                19.176879090279716
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -7.357532998469821,
+                160.25970097451054,
+                -18.49347681970236
+              ],
+              "max": [
+                -2.4264953537410405,
+                166.53500568923945,
+                15.509379794339416
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -12.076456892827041,
+                192.99131909611782,
+                -15.665949762999231
+              ],
+              "max": [
+                -3.8191981687776337,
+                203.59354980841297,
+                13.384754805124237
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -19.097465515815536,
+                234.04249915044005,
+                -14.285817006299709
+              ],
+              "max": [
+                -12.714925893525491,
+                243.91039320069603,
+                15.703027617416504
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -17.031330551336232,
+                271.49884224370066,
+                -12.480750910139902
+              ],
+              "max": [
+                -12.182869646339363,
+                280.54129481234446,
+                16.911839185364155
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 2.25,
+        "ankleAdvanceDeg": 0.25,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -17.98884063345646,
+                95.1373658708538,
+                -21.04670078035382
+              ],
+              "max": [
+                -17.653101295511203,
+                100.63890793569489,
+                -18.97312613134683
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -4.3302612827002,
+                120.24024627009815,
+                -18.879875732857602
+              ],
+              "max": [
+                0.9684934858700629,
+                131.56166333351035,
+                18.87081691721311
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.7755575615628914e-17,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -8.945557633855739,
+                160.0891067588138,
+                -18.78908397990526
+              ],
+              "max": [
+                -4.014304370410049,
+                166.3642914773957,
+                15.213588133550276
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -13.666919779598379,
+                192.82899249183066,
+                -15.949474317763116
+              ],
+              "max": [
+                -5.419573930048424,
+                203.4315611935319,
+                13.101993960158497
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -20.685068821026242,
+                233.87214598146667,
+                -14.555433709995956
+              ],
+              "max": [
+                -14.314628871383183,
+                243.74805339662447,
+                15.4338988873022
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -18.617841759546423,
+                271.32878117987514,
+                -12.739886635165083
+              ],
+              "max": [
+                -13.770760657035218,
+                280.3702756416782,
+                16.65341712808758
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      },
+      {
+        "t": 2.4,
+        "ankleAdvanceDeg": 0,
+        "lumbarFlexDeg": 0,
+        "pairs": [
+          {
+            "pair": "sacrum–lumbar5",
+            "bones": [
+              "sacrum",
+              "lumbar5"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0,
+            "triangleHits": 65,
+            "segmentCount": 65,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -19.602705867446847,
+                94.96744317297131,
+                -21.355827472681835
+              ],
+              "max": [
+                -19.26647313052955,
+                100.46892904091224,
+                -19.28208588321756
+              ]
+            }
+          },
+          {
+            "pair": "lumbar5–lumbar4",
+            "bones": [
+              "lumbar5",
+              "lumbar4"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0,
+            "triangleHits": 46,
+            "segmentCount": 46,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -5.927394287605702,
+                120.06946695701953,
+                -19.19010409413111
+              ],
+              "max": [
+                -0.6439956491842268,
+                131.38089350930775,
+                18.56501249168845
+              ]
+            }
+          },
+          {
+            "pair": "lumbar4–lumbar3",
+            "bones": [
+              "lumbar4",
+              "lumbar3"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0,
+            "triangleHits": 121,
+            "segmentCount": 121,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -10.544155453721578,
+                159.90947252786015,
+                -19.084521546530695
+              ],
+              "max": [
+                -5.612686569222317,
+                166.18453835079845,
+                14.917945248849724
+              ]
+            }
+          },
+          {
+            "pair": "lumbar3–lumbar2",
+            "bones": [
+              "lumbar3",
+              "lumbar2"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0,
+            "triangleHits": 196,
+            "segmentCount": 196,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -15.277946667314877,
+                192.65752853837614,
+                -16.23302363585605
+              ],
+              "max": [
+                -7.030565870924155,
+                203.26043007539909,
+                12.81927889270704
+              ]
+            }
+          },
+          {
+            "pair": "lumbar2–lumbar1",
+            "bones": [
+              "lumbar2",
+              "lumbar1"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0,
+            "triangleHits": 189,
+            "segmentCount": 189,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -22.28323781624398,
+                233.6927433478039,
+                -14.825126078220679
+              ],
+              "max": [
+                -15.924941651238395,
+                243.57657164587746,
+                15.164701632484208
+              ]
+            }
+          },
+          {
+            "pair": "lumbar1–thoracic12",
+            "bones": [
+              "lumbar1",
+              "thoracic12"
+            ],
+            "joint": "intervertebral",
+            "hit": true,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0,
+            "triangleHits": 126,
+            "segmentCount": 126,
+            "coplanarOrDegenerate": 0,
+            "truncated": false,
+            "segmentBoundsWorldMm": {
+              "min": [
+                -20.214912943742025,
+                271.1496648245554,
+                -12.999211155204462
+              ],
+              "max": [
+                -15.369217766423658,
+                280.19021119076695,
+                16.394798425486254
+              ]
+            }
+          },
+          {
+            "pair": "sacrum–pelvis_r",
+            "bones": [
+              "sacrum",
+              "pelvis_r"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0
+          },
+          {
+            "pair": "sacrum–pelvis_l",
+            "bones": [
+              "sacrum",
+              "pelvis_l"
+            ],
+            "joint": "sacroiliac",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0
+          },
+          {
+            "pair": "pelvis_r–pelvis_l",
+            "bones": [
+              "pelvis_r",
+              "pelvis_l"
+            ],
+            "joint": "pubic-symphysis",
+            "hit": false,
+            "directionDisagrees": false,
+            "maxRelativeMatrixErrorFromStanding": 0
+          }
+        ],
+        "relativeToStanding": {
+          "added": [],
+          "cleared": [],
+          "changedIntersectingTriangleCounts": []
+        }
+      }
+    ]
+  },
+  "views": [
+    {
+      "file": "axial-000-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 0,
+      "ankleAdvanceDeg": 0
+    },
+    {
+      "file": "axial-000-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 0,
+      "ankleAdvanceDeg": 0
+    },
+    {
+      "file": "axial-000-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 0,
+      "ankleAdvanceDeg": 0
+    },
+    {
+      "file": "axial-000-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 0,
+      "ankleAdvanceDeg": 0
+    },
+    {
+      "file": "axial-001-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 1,
+      "ankleAdvanceDeg": 0.25
+    },
+    {
+      "file": "axial-001-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 1,
+      "ankleAdvanceDeg": 0.25
+    },
+    {
+      "file": "axial-001-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 1,
+      "ankleAdvanceDeg": 0.25
+    },
+    {
+      "file": "axial-001-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 1,
+      "ankleAdvanceDeg": 0.25
+    },
+    {
+      "file": "axial-002-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 2,
+      "ankleAdvanceDeg": 0.5
+    },
+    {
+      "file": "axial-002-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 2,
+      "ankleAdvanceDeg": 0.5
+    },
+    {
+      "file": "axial-002-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 2,
+      "ankleAdvanceDeg": 0.5
+    },
+    {
+      "file": "axial-002-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 2,
+      "ankleAdvanceDeg": 0.5
+    },
+    {
+      "file": "axial-003-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 3,
+      "ankleAdvanceDeg": 0.75
+    },
+    {
+      "file": "axial-003-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 3,
+      "ankleAdvanceDeg": 0.75
+    },
+    {
+      "file": "axial-003-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 3,
+      "ankleAdvanceDeg": 0.75
+    },
+    {
+      "file": "axial-003-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 3,
+      "ankleAdvanceDeg": 0.75
+    },
+    {
+      "file": "axial-004-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 4,
+      "ankleAdvanceDeg": 1
+    },
+    {
+      "file": "axial-004-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 4,
+      "ankleAdvanceDeg": 1
+    },
+    {
+      "file": "axial-004-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 4,
+      "ankleAdvanceDeg": 1
+    },
+    {
+      "file": "axial-004-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 4,
+      "ankleAdvanceDeg": 1
+    },
+    {
+      "file": "axial-005-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 5,
+      "ankleAdvanceDeg": 1.25
+    },
+    {
+      "file": "axial-005-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 5,
+      "ankleAdvanceDeg": 1.25
+    },
+    {
+      "file": "axial-005-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 5,
+      "ankleAdvanceDeg": 1.25
+    },
+    {
+      "file": "axial-005-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 5,
+      "ankleAdvanceDeg": 1.25
+    },
+    {
+      "file": "axial-006-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 6,
+      "ankleAdvanceDeg": 1.5
+    },
+    {
+      "file": "axial-006-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 6,
+      "ankleAdvanceDeg": 1.5
+    },
+    {
+      "file": "axial-006-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 6,
+      "ankleAdvanceDeg": 1.5
+    },
+    {
+      "file": "axial-006-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 6,
+      "ankleAdvanceDeg": 1.5
+    },
+    {
+      "file": "axial-007-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 7,
+      "ankleAdvanceDeg": 1.75
+    },
+    {
+      "file": "axial-007-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 7,
+      "ankleAdvanceDeg": 1.75
+    },
+    {
+      "file": "axial-007-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 7,
+      "ankleAdvanceDeg": 1.75
+    },
+    {
+      "file": "axial-007-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 7,
+      "ankleAdvanceDeg": 1.75
+    },
+    {
+      "file": "axial-008-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 8,
+      "ankleAdvanceDeg": 2
+    },
+    {
+      "file": "axial-008-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 8,
+      "ankleAdvanceDeg": 2
+    },
+    {
+      "file": "axial-008-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 8,
+      "ankleAdvanceDeg": 2
+    },
+    {
+      "file": "axial-008-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 8,
+      "ankleAdvanceDeg": 2
+    },
+    {
+      "file": "axial-009-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 9,
+      "ankleAdvanceDeg": 1.75
+    },
+    {
+      "file": "axial-009-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 9,
+      "ankleAdvanceDeg": 1.75
+    },
+    {
+      "file": "axial-009-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 9,
+      "ankleAdvanceDeg": 1.75
+    },
+    {
+      "file": "axial-009-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 9,
+      "ankleAdvanceDeg": 1.75
+    },
+    {
+      "file": "axial-010-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 10,
+      "ankleAdvanceDeg": 1.5
+    },
+    {
+      "file": "axial-010-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 10,
+      "ankleAdvanceDeg": 1.5
+    },
+    {
+      "file": "axial-010-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 10,
+      "ankleAdvanceDeg": 1.5
+    },
+    {
+      "file": "axial-010-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 10,
+      "ankleAdvanceDeg": 1.5
+    },
+    {
+      "file": "axial-011-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 11,
+      "ankleAdvanceDeg": 1.25
+    },
+    {
+      "file": "axial-011-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 11,
+      "ankleAdvanceDeg": 1.25
+    },
+    {
+      "file": "axial-011-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 11,
+      "ankleAdvanceDeg": 1.25
+    },
+    {
+      "file": "axial-011-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 11,
+      "ankleAdvanceDeg": 1.25
+    },
+    {
+      "file": "axial-012-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 12,
+      "ankleAdvanceDeg": 1
+    },
+    {
+      "file": "axial-012-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 12,
+      "ankleAdvanceDeg": 1
+    },
+    {
+      "file": "axial-012-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 12,
+      "ankleAdvanceDeg": 1
+    },
+    {
+      "file": "axial-012-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 12,
+      "ankleAdvanceDeg": 1
+    },
+    {
+      "file": "axial-013-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 13,
+      "ankleAdvanceDeg": 0.75
+    },
+    {
+      "file": "axial-013-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 13,
+      "ankleAdvanceDeg": 0.75
+    },
+    {
+      "file": "axial-013-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 13,
+      "ankleAdvanceDeg": 0.75
+    },
+    {
+      "file": "axial-013-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 13,
+      "ankleAdvanceDeg": 0.75
+    },
+    {
+      "file": "axial-014-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 14,
+      "ankleAdvanceDeg": 0.5
+    },
+    {
+      "file": "axial-014-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 14,
+      "ankleAdvanceDeg": 0.5
+    },
+    {
+      "file": "axial-014-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 14,
+      "ankleAdvanceDeg": 0.5
+    },
+    {
+      "file": "axial-014-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 14,
+      "ankleAdvanceDeg": 0.5
+    },
+    {
+      "file": "axial-015-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 15,
+      "ankleAdvanceDeg": 0.25
+    },
+    {
+      "file": "axial-015-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 15,
+      "ankleAdvanceDeg": 0.25
+    },
+    {
+      "file": "axial-015-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 15,
+      "ankleAdvanceDeg": 0.25
+    },
+    {
+      "file": "axial-015-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 15,
+      "ankleAdvanceDeg": 0.25
+    },
+    {
+      "file": "axial-016-front.jpg",
+      "view": "front",
+      "label": "Спереди",
+      "index": 16,
+      "ankleAdvanceDeg": 0
+    },
+    {
+      "file": "axial-016-side.jpg",
+      "view": "side",
+      "label": "Сбоку",
+      "index": 16,
+      "ankleAdvanceDeg": 0
+    },
+    {
+      "file": "axial-016-oblique.jpg",
+      "view": "oblique",
+      "label": "Три четверти",
+      "index": 16,
+      "ankleAdvanceDeg": 0
+    },
+    {
+      "file": "axial-016-lumbar.jpg",
+      "view": "lumbar",
+      "label": "Крестец и поясница",
+      "index": 16,
+      "ankleAdvanceDeg": 0
+    }
+  ]
+}

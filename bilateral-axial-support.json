@@ -1,0 +1,957 @@
+{
+  "schema": "ct-bilateral-support-v1",
+  "rigReference": "pronation",
+  "standingId": "vhm-donor-median-nominal-12",
+  "floorYM": -0.9580096366837845,
+  "activeShell": {
+    "polygonXZ": [
+      [
+        0.04877794273214571,
+        0.21835638148081454
+      ],
+      [
+        0.05693914954540115,
+        -0.19528160717523507
+      ],
+      [
+        0.058124571779399885,
+        -0.1964188727181152
+      ],
+      [
+        0.17199231024174147,
+        -0.2667013251551746
+      ],
+      [
+        0.17269906306224064,
+        -0.26632083608043156
+      ],
+      [
+        0.17333670654882155,
+        -0.2657620297933354
+      ],
+      [
+        0.20353745364651088,
+        0.24635741907943617
+      ],
+      [
+        0.1588936060914336,
+        0.3001839919000694
+      ],
+      [
+        0.1582581675943574,
+        0.30035580872355705
+      ],
+      [
+        0.15762929846792095,
+        0.30019170683437235
+      ],
+      [
+        0.04986848296540802,
+        0.22010330747578502
+      ]
+    ],
+    "activePatchIds": [
+      "r-heel",
+      "r-mt1",
+      "r-mt5",
+      "l-heel",
+      "l-mt5"
+    ],
+    "thresholdMm": 0.25,
+    "hullRebuildResidualMm": 9.606787305346845e-10
+  },
+  "landmarkPolygonXZ": [
+    [
+      0.053302028112022726,
+      0.2247414971009369
+    ],
+    [
+      0.05935081540021801,
+      -0.2014843087783572
+    ],
+    [
+      0.1737711588173849,
+      -0.2662739987030025
+    ],
+    [
+      0.20752019840266095,
+      -0.21057619018753834
+    ],
+    [
+      0.19808757313708325,
+      0.24676948821028172
+    ],
+    [
+      0.15997797623577276,
+      0.30006766045683847
+    ]
+  ],
+  "upperBody": "supplied archived-skull-relative whole-body track",
+  "scope": "Quasi-static engineering projections against a fixed archived contact envelope. Contact forces, body mass distribution, friction, dynamic balance and clinical stability are outside this calculation.",
+  "baselineErrors": [
+    {
+      "id": "lightUpper",
+      "pointResidualMm": 1.6553259739463593e-9,
+      "landmarkMarginResidualMm": 3.7702641009218496e-10,
+      "compressedMarginResidualMm": 3.771392087514869e-10
+    },
+    {
+      "id": "nominal",
+      "pointResidualMm": 1.5453294518164608e-9,
+      "landmarkMarginResidualMm": 3.525446601315707e-10,
+      "compressedMarginResidualMm": 3.526494651850953e-10
+    },
+    {
+      "id": "heavyUpper",
+      "pointResidualMm": 1.4208010758075099e-9,
+      "landmarkMarginResidualMm": 3.246949376034536e-10,
+      "compressedMarginResidualMm": 3.247890845159418e-10
+    }
+  ],
+  "samples": [
+    {
+      "t": 0,
+      "ankleAdvanceDeg": 0,
+      "headM": [
+        0.1383553999051897,
+        0.7493735332538672,
+        0.0073476433753967285
+      ],
+      "hipMidpointM": [
+        0.01223030572848795,
+        -0.02260167960691339,
+        0.00301859542939395
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.059941666239523204,
+            0.038940517238915,
+            0.006381416315070759
+          ],
+          "landmarkMarginMm": 3.540422611958135,
+          "compressedShellMarginMm": 6.980032704803207
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.06543110646230377,
+            0.09814926357857859,
+            0.006378143652042461
+          ],
+          "landmarkMarginMm": 9.02926369519802,
+          "compressedShellMarginMm": 12.46834020232717
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.07155117215596785,
+            0.16121788598254616,
+            0.006396516228744178
+          ],
+          "landmarkMarginMm": 15.148973902949425,
+          "compressedShellMarginMm": 18.58757744421299
+        }
+      ],
+      "worstLandmarkMarginMm": 3.540422611958135,
+      "worstCompressedShellMarginMm": 6.980032704803207,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 0.15,
+      "ankleAdvanceDeg": 0.25,
+      "headM": [
+        0.13995332577825395,
+        0.7495520923722163,
+        0.0075441391416119115
+      ],
+      "hipMidpointM": [
+        0.01383489804448262,
+        -0.022425086510359783,
+        0.003374393452881
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.06145779350421655,
+            0.039112758414491904,
+            0.006621585721817663
+          ],
+          "landmarkMarginMm": 5.059805249597729,
+          "compressedShellMarginMm": 8.500602648049783
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.0669564928259132,
+            0.0983221565050176,
+            0.006617531489749457
+          ],
+          "landmarkMarginMm": 10.557893408981071,
+          "compressedShellMarginMm": 13.998152025199769
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.07308578428627874,
+            0.1613914404899563,
+            0.0066343259861249
+          ],
+          "landmarkMarginMm": 16.686806061458466,
+          "compressedShellMarginMm": 20.126582108624287
+        }
+      ],
+      "worstLandmarkMarginMm": 5.059805249597729,
+      "worstCompressedShellMarginMm": 8.500602648049783,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 0.3,
+      "ankleAdvanceDeg": 0.5,
+      "headM": [
+        0.1415406842106276,
+        0.7497215665076573,
+        0.007738691001506789
+      ],
+      "hipMidpointM": [
+        0.01542888218738171,
+        -0.022257552694531738,
+        0.003730921683018973
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.06296640311948976,
+            0.03927686631511706,
+            0.006861653614758676
+          ],
+          "landmarkMarginMm": 6.5716695542370855,
+          "compressedShellMarginMm": 10.013654402194717
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.06847402163346658,
+            0.09848681106801002,
+            0.006856681441813775
+          ],
+          "landmarkMarginMm": 12.078662982223932,
+          "compressedShellMarginMm": 15.52010312834041
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.07461219915755962,
+            0.16155665141691394,
+            0.006871748115461317
+          ],
+          "landmarkMarginMm": 18.21643628579946,
+          "compressedShellMarginMm": 21.65738346254156
+        }
+      ],
+      "worstLandmarkMarginMm": 6.5716695542370855,
+      "worstCompressedShellMarginMm": 10.013654402194717,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 0.44999999999999996,
+      "ankleAdvanceDeg": 0.75,
+      "headM": [
+        0.1431172528765138,
+        0.7498819176124888,
+        0.007931306393525434
+      ],
+      "hipMidpointM": [
+        0.017012034088441173,
+        -0.022099114186641677,
+        0.004088176756061199
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.06446732557006728,
+            0.03943281302974117,
+            0.007101620166025678
+          ],
+          "landmarkMarginMm": 8.075846030110736,
+          "compressedShellMarginMm": 11.519018488343281
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.06998351745731059,
+            0.0986431982818464,
+            0.007095594211679339
+          ],
+          "landmarkMarginMm": 13.59139701491802,
+          "compressedShellMarginMm": 17.03401813210797
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.07613023543849426,
+            0.16171348869294733,
+            0.007108783905520328
+          ],
+          "landmarkMarginMm": 19.737683281201083,
+          "compressedShellMarginMm": 23.17980023535589
+        }
+      ],
+      "worstLandmarkMarginMm": 8.075846030110736,
+      "worstCompressedShellMarginMm": 11.519018488343281,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 0.6,
+      "ankleAdvanceDeg": 1,
+      "headM": [
+        0.1446828041700038,
+        0.7500331060337282,
+        0.008121993026045816
+      ],
+      "hipMidpointM": [
+        0.01858412442650037,
+        -0.021949808603995372,
+        0.004446155293149276
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.06596038749602115,
+            0.03958056951146154,
+            0.007341485613151444
+          ],
+          "landmarkMarginMm": 9.572161338115938,
+          "compressedShellMarginMm": 13.01652158498658
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.0714848008663519,
+            0.09879128797319378,
+            0.007334270583632353
+          ],
+          "landmarkMarginMm": 15.095916105164983,
+          "compressedShellMarginMm": 18.539717655795076
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.07763970763540018,
+            0.1618619210081147,
+            0.007345434742777745
+          ],
+          "landmarkMarginMm": 21.25036159233135,
+          "compressedShellMarginMm": 24.69364699682953
+        }
+      ],
+      "worstLandmarkMarginMm": 9.572161338115938,
+      "worstCompressedShellMarginMm": 13.01652158498658,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 0.75,
+      "ankleAdvanceDeg": 1.25,
+      "headM": [
+        0.14621857176439906,
+        0.7501714804304969,
+        0.008322406172852907
+      ],
+      "hipMidpointM": [
+        0.020127468632467505,
+        -0.021813232071326225,
+        0.0047661886459824734
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.06744436976659067,
+            0.03971822588360457,
+            0.007556791462717976
+          ],
+          "landmarkMarginMm": 11.059049402261728,
+          "compressedShellMarginMm": 14.50446231877095
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.0729747306863089,
+            0.09892897818043489,
+            0.007550978649268498
+          ],
+          "landmarkMarginMm": 16.58877101743185,
+          "compressedShellMarginMm": 20.033632442436154
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.0791355471216868,
+            0.1619996540397743,
+            0.007562946923453378
+          ],
+          "landmarkMarginMm": 22.7491369863742,
+          "compressedShellMarginMm": 26.193486162216928
+        }
+      ],
+      "worstLandmarkMarginMm": 11.059049402261728,
+      "worstCompressedShellMarginMm": 14.50446231877095,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 0.8999999999999999,
+      "ankleAdvanceDeg": 1.5,
+      "headM": [
+        0.14774204882881037,
+        0.7503000333982021,
+        0.008519361761745592
+      ],
+      "hipMidpointM": [
+        0.021658498427006886,
+        -0.021686473224539895,
+        0.005086983702877801
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.0689195703049635,
+            0.03984709618600613,
+            0.007771598550816396
+          ],
+          "landmarkMarginMm": 12.537149540927855,
+          "compressedShellMarginMm": 15.983613190354266
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.07445548829734486,
+            0.09905776737366892,
+            0.007766967023859683
+          ],
+          "landmarkMarginMm": 18.07244443180119,
+          "compressedShellMarginMm": 21.518362607971646
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.08062182404173518,
+            0.16212837109444544,
+            0.007779497387197314
+          ],
+          "landmarkMarginMm": 24.238337130138486,
+          "compressedShellMarginMm": 27.683745650822328
+        }
+      ],
+      "worstLandmarkMarginMm": 12.537149540927855,
+      "worstCompressedShellMarginMm": 15.983613190354266,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 1.05,
+      "ankleAdvanceDeg": 1.75,
+      "headM": [
+        0.14925296734071652,
+        0.7504187091072495,
+        0.008712865347846712
+      ],
+      "hipMidpointM": [
+        0.023176941643849154,
+        -0.02156958514947666,
+        0.005408537319140684
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.07038578448483405,
+            0.03996713990321058,
+            0.00798590661488423
+          ],
+          "landmarkMarginMm": 14.006257144685605,
+          "compressedShellMarginMm": 17.453769608068892
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.07592686192323439,
+            0.09917761340598741,
+            0.007982235868924235
+          ],
+          "landmarkMarginMm": 19.546724595662127,
+          "compressedShellMarginMm": 22.993696420571005
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.08209831949011906,
+            0.16224802838004793,
+            0.007995086763107777
+          ],
+          "landmarkMarginMm": 25.71774314916523,
+          "compressedShellMarginMm": 29.164206612225264
+        }
+      ],
+      "worstLandmarkMarginMm": 14.006257144685605,
+      "worstCompressedShellMarginMm": 17.453769608068892,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 1.2,
+      "ankleAdvanceDeg": 2,
+      "headM": [
+        0.15075105054669855,
+        0.7505274491188048,
+        0.008902922947019786
+      ],
+      "hipMidpointM": [
+        0.02468251742173514,
+        -0.0214626234825393,
+        0.005730846444229283
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.07184280132152569,
+            0.040078314675201156,
+            0.008199715559690292
+          ],
+          "landmarkMarginMm": 15.466161248749835,
+          "compressedShellMarginMm": 18.914720626414237
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.07738863316668473,
+            0.09928847220245604,
+            0.00819678553654448
+          ],
+          "landmarkMarginMm": 21.011393138707135,
+          "compressedShellMarginMm": 24.45941553238383
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.08356480767746857,
+            0.16235858009271775,
+            0.008209715895912616
+          ],
+          "landmarkMarginMm": 27.187129288804755,
+          "compressedShellMarginMm": 30.634643317654767
+        }
+      ],
+      "worstLandmarkMarginMm": 15.466161248749835,
+      "worstCompressedShellMarginMm": 18.914720626414237,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 1.3499999999999999,
+      "ankleAdvanceDeg": 1.75,
+      "headM": [
+        0.14925296734071652,
+        0.7504187091072495,
+        0.008712865347846712
+      ],
+      "hipMidpointM": [
+        0.023176941643849154,
+        -0.02156958514947666,
+        0.005408537319140684
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.07038578448483405,
+            0.03996713990321058,
+            0.00798590661488423
+          ],
+          "landmarkMarginMm": 14.006257144685605,
+          "compressedShellMarginMm": 17.453769608068892
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.07592686192323439,
+            0.09917761340598741,
+            0.007982235868924235
+          ],
+          "landmarkMarginMm": 19.546724595662127,
+          "compressedShellMarginMm": 22.993696420571005
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.08209831949011906,
+            0.16224802838004793,
+            0.007995086763107777
+          ],
+          "landmarkMarginMm": 25.71774314916523,
+          "compressedShellMarginMm": 29.164206612225264
+        }
+      ],
+      "worstLandmarkMarginMm": 14.006257144685605,
+      "worstCompressedShellMarginMm": 17.453769608068892,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 1.5,
+      "ankleAdvanceDeg": 1.5,
+      "headM": [
+        0.14774204882881037,
+        0.7503000333982021,
+        0.008519361761745592
+      ],
+      "hipMidpointM": [
+        0.021658498427006886,
+        -0.021686473224539895,
+        0.005086983702877801
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.0689195703049635,
+            0.03984709618600613,
+            0.007771598550816396
+          ],
+          "landmarkMarginMm": 12.537149540927855,
+          "compressedShellMarginMm": 15.983613190354266
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.07445548829734486,
+            0.09905776737366892,
+            0.007766967023859683
+          ],
+          "landmarkMarginMm": 18.07244443180119,
+          "compressedShellMarginMm": 21.518362607971646
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.08062182404173518,
+            0.16212837109444544,
+            0.007779497387197314
+          ],
+          "landmarkMarginMm": 24.238337130138486,
+          "compressedShellMarginMm": 27.683745650822328
+        }
+      ],
+      "worstLandmarkMarginMm": 12.537149540927855,
+      "worstCompressedShellMarginMm": 15.983613190354266,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 1.65,
+      "ankleAdvanceDeg": 1.25,
+      "headM": [
+        0.14621857176439906,
+        0.7501714804304969,
+        0.008322406172852907
+      ],
+      "hipMidpointM": [
+        0.020127468632467505,
+        -0.021813232071326225,
+        0.0047661886459824734
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.06744436976659067,
+            0.03971822588360457,
+            0.007556791462717976
+          ],
+          "landmarkMarginMm": 11.059049402261728,
+          "compressedShellMarginMm": 14.50446231877095
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.0729747306863089,
+            0.09892897818043489,
+            0.007550978649268498
+          ],
+          "landmarkMarginMm": 16.58877101743185,
+          "compressedShellMarginMm": 20.033632442436154
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.0791355471216868,
+            0.1619996540397743,
+            0.007562946923453378
+          ],
+          "landmarkMarginMm": 22.7491369863742,
+          "compressedShellMarginMm": 26.193486162216928
+        }
+      ],
+      "worstLandmarkMarginMm": 11.059049402261728,
+      "worstCompressedShellMarginMm": 14.50446231877095,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 1.7999999999999998,
+      "ankleAdvanceDeg": 1,
+      "headM": [
+        0.1446828041700038,
+        0.7500331060337282,
+        0.008121993026045816
+      ],
+      "hipMidpointM": [
+        0.01858412442650037,
+        -0.021949808603995372,
+        0.004446155293149276
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.06596038749602115,
+            0.03958056951146154,
+            0.007341485613151444
+          ],
+          "landmarkMarginMm": 9.572161338115938,
+          "compressedShellMarginMm": 13.01652158498658
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.0714848008663519,
+            0.09879128797319378,
+            0.007334270583632353
+          ],
+          "landmarkMarginMm": 15.095916105164983,
+          "compressedShellMarginMm": 18.539717655795076
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.07763970763540018,
+            0.1618619210081147,
+            0.007345434742777745
+          ],
+          "landmarkMarginMm": 21.25036159233135,
+          "compressedShellMarginMm": 24.69364699682953
+        }
+      ],
+      "worstLandmarkMarginMm": 9.572161338115938,
+      "worstCompressedShellMarginMm": 13.01652158498658,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 1.95,
+      "ankleAdvanceDeg": 0.75,
+      "headM": [
+        0.1431172528765138,
+        0.7498819176124888,
+        0.007931306393525434
+      ],
+      "hipMidpointM": [
+        0.017012034088441173,
+        -0.022099114186641677,
+        0.004088176756061199
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.06446732557006728,
+            0.03943281302974117,
+            0.007101620166025678
+          ],
+          "landmarkMarginMm": 8.075846030110736,
+          "compressedShellMarginMm": 11.519018488343281
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.06998351745731059,
+            0.0986431982818464,
+            0.007095594211679339
+          ],
+          "landmarkMarginMm": 13.59139701491802,
+          "compressedShellMarginMm": 17.03401813210797
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.07613023543849426,
+            0.16171348869294733,
+            0.007108783905520328
+          ],
+          "landmarkMarginMm": 19.737683281201083,
+          "compressedShellMarginMm": 23.17980023535589
+        }
+      ],
+      "worstLandmarkMarginMm": 8.075846030110736,
+      "worstCompressedShellMarginMm": 11.519018488343281,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 2.1,
+      "ankleAdvanceDeg": 0.5,
+      "headM": [
+        0.1415406842106276,
+        0.7497215665076573,
+        0.007738691001506789
+      ],
+      "hipMidpointM": [
+        0.01542888218738171,
+        -0.022257552694531738,
+        0.003730921683018973
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.06296640311948976,
+            0.03927686631511706,
+            0.006861653614758676
+          ],
+          "landmarkMarginMm": 6.5716695542370855,
+          "compressedShellMarginMm": 10.013654402194717
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.06847402163346658,
+            0.09848681106801002,
+            0.006856681441813775
+          ],
+          "landmarkMarginMm": 12.078662982223932,
+          "compressedShellMarginMm": 15.52010312834041
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.07461219915755962,
+            0.16155665141691394,
+            0.006871748115461317
+          ],
+          "landmarkMarginMm": 18.21643628579946,
+          "compressedShellMarginMm": 21.65738346254156
+        }
+      ],
+      "worstLandmarkMarginMm": 6.5716695542370855,
+      "worstCompressedShellMarginMm": 10.013654402194717,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 2.25,
+      "ankleAdvanceDeg": 0.25,
+      "headM": [
+        0.13995332577825395,
+        0.7495520923722163,
+        0.0075441391416119115
+      ],
+      "hipMidpointM": [
+        0.01383489804448262,
+        -0.022425086510359783,
+        0.003374393452881
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.06145779350421655,
+            0.039112758414491904,
+            0.006621585721817663
+          ],
+          "landmarkMarginMm": 5.059805249597729,
+          "compressedShellMarginMm": 8.500602648049783
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.0669564928259132,
+            0.0983221565050176,
+            0.006617531489749457
+          ],
+          "landmarkMarginMm": 10.557893408981071,
+          "compressedShellMarginMm": 13.998152025199769
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.07308578428627874,
+            0.1613914404899563,
+            0.0066343259861249
+          ],
+          "landmarkMarginMm": 16.686806061458466,
+          "compressedShellMarginMm": 20.126582108624287
+        }
+      ],
+      "worstLandmarkMarginMm": 5.059805249597729,
+      "worstCompressedShellMarginMm": 8.500602648049783,
+      "withinBothPolygons": true
+    },
+    {
+      "t": 2.4,
+      "ankleAdvanceDeg": 0,
+      "headM": [
+        0.1383553999051897,
+        0.7493735332538672,
+        0.0073476433753967285
+      ],
+      "hipMidpointM": [
+        0.01223030572848795,
+        -0.02260167960691339,
+        0.00301859542939395
+      ],
+      "proxies": [
+        {
+          "id": "lightUpper",
+          "pointM": [
+            0.059941666239523204,
+            0.038940517238915,
+            0.006381416315070759
+          ],
+          "landmarkMarginMm": 3.540422611958135,
+          "compressedShellMarginMm": 6.980032704803207
+        },
+        {
+          "id": "nominal",
+          "pointM": [
+            0.06543110646230377,
+            0.09814926357857859,
+            0.006378143652042461
+          ],
+          "landmarkMarginMm": 9.02926369519802,
+          "compressedShellMarginMm": 12.46834020232717
+        },
+        {
+          "id": "heavyUpper",
+          "pointM": [
+            0.07155117215596785,
+            0.16121788598254616,
+            0.006396516228744178
+          ],
+          "landmarkMarginMm": 15.148973902949425,
+          "compressedShellMarginMm": 18.58757744421299
+        }
+      ],
+      "worstLandmarkMarginMm": 3.540422611958135,
+      "worstCompressedShellMarginMm": 6.980032704803207,
+      "withinBothPolygons": true
+    }
+  ],
+  "minimumLandmarkMarginMm": 3.540422611958135,
+  "minimumCompressedShellMarginMm": 6.980032704803207,
+  "firstOutside": null,
+  "inputsSha256": {
+    "track": "cd5ebcdb712aff8c9f42a2f430b57ed15d25c01723cca4b1369aebacbadf4122",
+    "articulation": "fe45bb9867e01ff0fe72f7c48e8665a3c920e9e960b0d939e340cd252a84b91b",
+    "planted": "a9494b6e5fcde7b2ba7013f134d940492ca27f9d360467a2a6bf3aa68fa7a341",
+    "hip": "99ac7d7d833c44c13928aac85d27ff9295f8c6a5bcc0a31202019290ab5d2cbc",
+    "softStance": "ee74c8eafec4e9f164af524ae53896fa63ee977140339f6c14e10d9ee7726073",
+    "wholeBodyTrack": "461f115e40c6066153e9171d3c9138d8641121de6adcaa41edd646352a89c701"
+  }
+}
