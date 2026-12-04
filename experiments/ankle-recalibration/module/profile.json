@@ -538,7 +538,7 @@
     -0.8931901232900755,
     0.18407552455930165
    ],
-   "definition": "longitudinal axis: calcaneal plantar heel landmark to talar head centre; forefoot block rotates about it relative to calcaneus"
+   "definition": "longitudinal axis: calcaneal plantar heel landmark to talar head centre; forefoot block rotates about it relative to calcaneus; direction chosen mirror-consistent with the left side"
   },
   "mortiseAccommodation": {
    "maxLateralShiftMm": 1.0,
@@ -1097,16 +1097,16 @@
   },
   "midtarsal": {
    "axis": [
-    0.7936430274270724,
-    0.484566213559306,
-    -0.3678672718429683
+    -0.7936430274270724,
+    -0.484566213559306,
+    0.3678672718429683
    ],
    "centre": [
     0.04101400254414408,
     -0.8929134342165529,
     -0.16737854633397528
    ],
-   "definition": "longitudinal axis: calcaneal plantar heel landmark to talar head centre; forefoot block rotates about it relative to calcaneus"
+   "definition": "longitudinal axis: calcaneal plantar heel landmark to talar head centre; forefoot block rotates about it relative to calcaneus; direction chosen mirror-consistent with the right side (axis_L ~ -S*axis_R), so the same angle sign is the same anatomical motion"
   },
   "mortiseAccommodation": {
    "maxLateralShiftMm": 1.0,
@@ -1116,7 +1116,7 @@
   "standingV2": {
    "talocruralRotationDeg": 18.3151,
    "subtalarDeg": 6.0,
-   "midtarsalDeg": 2.1061
+   "midtarsalDeg": -2.1061
   },
   "closedChainLimit": {
    "strict": {
@@ -1124,14 +1124,14 @@
     "shankSideDeg": -0.83,
     "talocruralRotationDeg": 31.315,
     "subtalarDeg": 3.12,
-    "midtarsalDeg": -4.4
+    "midtarsalDeg": 4.4
    },
    "mortise1mm": {
     "shankForwardDeg": 8.5,
     "shankSideDeg": -1.11,
     "talocruralRotationDeg": 37.315,
     "subtalarDeg": 1.403,
-    "midtarsalDeg": -8.278
+    "midtarsalDeg": 8.278
    }
   }
  },
@@ -1196,14 +1196,17 @@
     "shankForwardDeg": 14.711,
     "shankSideDeg": -3.083,
     "subtalarDeg": -1.504,
-    "midtarsalDeg": -15.125
+    "midtarsalDeg": 15.125
    },
    "l_mortise1.0": {
     "shankForwardDeg": 16.586,
     "shankSideDeg": -3.333,
     "subtalarDeg": -2.727,
-    "midtarsalDeg": -17.812
+    "midtarsalDeg": 17.812
    }
   }
+ },
+ "conventions": {
+  "mirrorConsistency": "For every joint the left axis is approximately -S*axis_right (S = diag(1,1,-1)), so equal angles mean the same anatomical motion on both sides. Fixed after ANATOMY review (issuecomment-7421595961): the v2 midtarsal axis on the left had the opposite direction."
  }
 }

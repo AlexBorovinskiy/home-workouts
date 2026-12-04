@@ -81,3 +81,13 @@ test('v3: mirrored buffers keep outward normals and mirrored poses stay proper',
   const sym=M.symmetricModel(); assert.ok(sym.hipSeating.left.penetratingVerts===0);
   assert.equal(sym.closedChainLimit['r_mortise0.0'].shankForwardDeg, sym.closedChainLimit['l_mortise0.0'].shankForwardDeg);
 });
+
+test('axes are mirror-consistent: same angle sign = same motion on both sides (ANATOMY review)', () => {
+  const r = M.anatomicalAnkleProfile('r'), l = M.anatomicalAnkleProfile('l');
+  const mir = a => [-a[0], -a[1], a[2]];
+  const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const norm = a => Math.hypot(...a);
+  for (const [name, ar, al] of [['talocrural', r.axis, l.axis], ['subtalarV2', r.subtalarV2.axis, l.subtalarV2.axis], ['midtarsal', r.midtarsal.axis, l.midtarsal.axis]]) {
+    assert.ok(dot(mir(ar), al) / (norm(ar) * norm(al)) > 0.95, name);
+  }
+});
