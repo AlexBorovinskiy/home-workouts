@@ -13,10 +13,10 @@ D=sys.argv[1]; OUT=sys.argv[2]; os.makedirs(OUT,exist_ok=True)
 def stl(b):
     if b[:5]==b'solid' and b'facet' in b[:400]:
         v=[list(map(float,l.split()[1:4])) for l in b.decode().splitlines() if l.strip().startswith('vertex')]
-        return np.array(v,float)
+        return np.array(v,float)*0.001
     n=struct.unpack('<I',b[80:84])[0]
     a=np.frombuffer(b[84:84+50*n],dtype=np.dtype([('n','<f4',3),('v','<f4',9),('a','<u2')]))
-    return a['v'].reshape(-1,3).astype(float)
+    return a["v"].reshape(-1,3).astype(float)*0.001
 def kabsch(P,Q):
     cp,cq=P.mean(0),Q.mean(0); H=(P-cp).T@(Q-cq); U,S,Vt=np.linalg.svd(H); d=np.sign(np.linalg.det(Vt.T@U.T))
     R=Vt.T@np.diag([1,1,d])@U.T; return R,cq-R@cp
@@ -46,6 +46,7 @@ for side,S in (('r','RIGHT'),('l','LEFT')):
     for ref in ('TALUS','CALCANEUS'):
         P=raw[ref][0]; Q=loc[ref]; assert len(P)==len(Q),(ref,len(P),len(Q))
         R,t=kabsch(P,Q); res=np.linalg.norm(P@R.T+t-Q,axis=1)
+        if res.max()>1e-4: raise SystemExit(f'{side} {ref}: correspondence residual {res.max()*1000:.4f} mm, vertex order differs')
         info[ref]=dict(R=R.tolist(),t=t.tolist(),maxResidualMm=float(res.max()*1000),rmsResidualMm=float(np.sqrt((res**2).mean())*1000))
     R,t=np.array(info['CALCANEUS']['R']),np.array(info['CALCANEUS']['t'])
     files={}
