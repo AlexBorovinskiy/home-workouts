@@ -28,7 +28,8 @@ const ankleRequested=process.env.CT_ANKLE_MODULE==='1';
 const nominalStanceRequested=process.env.CT_NOMINAL_STANCE==='1';
 const softContactRequested=process.env.CT_SOFT_CONTACT_STANCE==='1';
 const plantedLegRequested=process.env.CT_PLANTED_LEG==='1';
-if([visualRequested,ankleRequested,nominalStanceRequested,softContactRequested,plantedLegRequested,Boolean(retargetInput)].filter(Boolean).length>1)
+const bilateralSurfaceRequested=process.env.CT_BILATERAL_SURFACE==='1';
+if([visualRequested,ankleRequested,nominalStanceRequested,softContactRequested,plantedLegRequested,bilateralSurfaceRequested,Boolean(retargetInput)].filter(Boolean).length>1)
  throw Error('Choose a single CT audit mode');
 const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
 if(pixelConfig&&!retargetInput?.smoke)throw Error('CT pelvis pixel picks require REFERENCE_CT_SMOKE=1');
@@ -126,6 +127,32 @@ async function savePlantedCtLeg(){
    firstBlocked:Object.fromEntries(Object.entries(firstBlocked).map(([direction,row])=>
     [direction,row&&{angleDeg:row.angleDeg,reason:row.firstFailure,pairs:row.intersectionPairs}]))});
  }
+}
+async function saveBilateralSurface(){
+ const folder=path.join(output,'bilateral-surface');
+ await fs.mkdir(folder,{recursive:true});
+ const [candidate,knee,hip]=await Promise.all(['bilateral-articulation','ct-knee','ct-hip'].map(async name=>
+  JSON.parse(await fs.readFile('.qa-cache/'+name+'.json','utf8'))));
+ const {report,pictures,gallery,track}=await page.evaluate(ctBilateralSurface=>
+  window.__squatReserveAudit({ctBilateralSurface}),{candidate,knee,hip});
+ if(report.schema!=='ct-bilateral-surface-v1'||report.samples.length!==9||pictures.length!==45||gallery.length!==45)
+  throw Error('Incomplete bilateral CT surface replay or visual evidence');
+ await fs.writeFile(path.join(folder,'bilateral-surface.json'),JSON.stringify({...report,gallery},null,2));
+ if(track)await fs.writeFile(path.join(folder,'bilateral-track.json'),JSON.stringify(track));
+ const expected=new Set(gallery.map(item=>item.file));
+ for(const {name,data} of pictures){
+  if(!expected.delete(name)||!/^bilateral-[0-9]{3}-(front|side|oblique|hips|knees)\.jpg$/.test(name)||
+     typeof data!=='string'||data.length<1000)throw Error('Invalid bilateral CT render '+name);
+  await fs.writeFile(path.join(folder,name),Buffer.from(data,'base64'));
+ }
+ if(expected.size)throw Error('Incomplete bilateral CT renders');
+ const summary={rigReference:report.rigReference,sampled:report.samples.length,
+  accepted:report.samples.filter(sample=>sample.accepted).length,
+  firstRejected:report.firstRejected,pairTestsPerSample:report.pairTestsPerSample,trackFrames:track?.frames.length??0};
+ await fs.writeFile(path.join(folder,'summary.json'),JSON.stringify(summary,null,2));
+ log('BILATERAL CT SURFACES',summary);
+ if(process.env.GITHUB_STEP_SUMMARY)
+  console.log('::notice title=Bilateral CT surfaces::'+actionMessage(JSON.stringify(summary)));
 }
 async function saveNominalStance(){
  const folder=path.join(output,'nominal-stance');
@@ -324,6 +351,10 @@ async function runBrowserQA(){
  monitor=setInterval(async()=>{try{const s=JSON.stringify(await snapshot());if(s!==previous){previous=s;log('PROGRESS',s)}}catch{}},20000);
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatch');return !!window.__unifiedSurfaceQA?.rigReport&&b&&!b.disabled},{},{timeout:20*60*1000,polling:2000});
  log('RIG READY',await snapshot());
+ if(bilateralSurfaceRequested){
+  await saveBilateralSurface();
+  return;
+ }
  if(plantedLegRequested){
   await savePlantedCtLeg();
   return;

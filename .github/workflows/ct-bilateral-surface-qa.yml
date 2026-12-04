@@ -1,0 +1,119 @@
+name: Bilateral fixed-foot CT surfaces
+on:
+  push:
+    branches: ['codex/joint-first-pelvis-surface']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ct-bilateral-surface-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  surfaces:
+    if: github.ref == 'refs/heads/codex/joint-first-pelvis-surface'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium and run joint tests
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install chromium
+          node --test qa/*.test.mjs
+      - uses: actions/cache@v4
+        with:
+          path: .qa-cache/fhs.zip
+          key: fhs-zenodo-18259702-4x-v1
+      - name: Prepare the FHS registration input
+        run: |
+          mkdir -p .qa-cache qa-results
+          if ! test -s .qa-cache/fhs.zip; then
+            curl --fail --location --retry 2 --connect-timeout 20 --max-time 180 'https://zenodo.org/records/18259702/files/FHS_dataset_4.x.zip?download=1' -o .qa-cache/fhs.zip.part
+            mv .qa-cache/fhs.zip.part .qa-cache/fhs.zip
+          fi
+          python3 -m zipfile -t .qa-cache/fhs.zip
+      - name: Verify the three source reports and reproduce the nine candidate poses
+        run: |
+          base='https://github.com/AlexBorovinskiy/home-workouts/raw'
+          fetch_report() {
+            local revision="$1" bundle="$2" name="$3" digest="$4"
+            curl --fail --location --retry 3 "$base/$revision/$bundle.zip" -o ".qa-cache/$bundle.zip"
+            unzip -p ".qa-cache/$bundle.zip" "$name.json" > ".qa-cache/$name.json"
+            printf '%s  %s\n' "$digest" ".qa-cache/$name.json" | sha256sum --check
+          }
+          fetch_report b7469b65947ae04da4583be544c36be53e134c72 ct-planted-leg planted-leg a9494b6e5fcde7b2ba7013f134d940492ca27f9d360467a2a6bf3aa68fa7a341
+          fetch_report cb860438a6498595b1bd66e86429b87ef08df60e ct-knee ct-knee 7fcacc9b0aaebb137390912db7d271d368662bdd2ac13ab1d29abe5ecab42406
+          fetch_report 169b76f07659ab42af49269371012bfa35414e73 ct-hip ct-hip 99ac7d7d833c44c13928aac85d27ff9295f8c6a5bcc0a31202019290ab5d2cbc
+          node qa/probe-ct-bilateral-articulation.mjs .qa-cache/planted-leg.json .qa-cache/ct-hip.json .qa-cache/ct-knee.json > .qa-cache/bilateral-articulation.json
+          printf '%s  %s\n' fe45bb9867e01ff0fe72f7c48e8665a3c920e9e960b0d939e340cd252a84b91b .qa-cache/bilateral-articulation.json | sha256sum --check
+      - name: Check exact registered bone surfaces and capture all poses
+        env:
+          CT_BILATERAL_SURFACE: '1'
+        run: node qa/run-ct-browser.mjs
+      - name: Verify the reviewed track and record source
+        run: |
+          folder=qa-results/bilateral-surface
+          cp .qa-cache/bilateral-articulation.json "$folder/"
+          node qa/check-ct-bilateral-surface.mjs "$folder"
+          cd "$folder"
+          report=$(sha256sum bilateral-surface.json | cut -d' ' -f1)
+          jq -n --arg source "$GITHUB_SHA" --arg digest "$report" --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{sourceCommit:$source,reportSha256:$digest,workflowRun:$run}' > source.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bilateral-ct-surfaces
+          path: qa-results/bilateral-surface/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: bilateral-ct-diagnostics
+          path: qa-results/
+          if-no-files-found: warn
+  publish:
+    needs: surfaces
+    if: github.ref == 'refs/heads/codex/joint-first-pelvis-surface'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: bilateral-ct-surfaces
+          path: ${{ runner.temp }}/bilateral-ct-surfaces
+      - name: Publish the checked surfaces and matched views
+        run: |
+          folder="$RUNNER_TEMP/bilateral-ct-surfaces"
+          test "$(jq -r .sourceCommit "$folder/source.json")" = "$GITHUB_SHA"
+          (
+            cd "$folder"
+            printf '%s  %s\n' "$(jq -r .reportSha256 source.json)" bilateral-surface.json | sha256sum --check
+            python3 -m zipfile -c "$RUNNER_TEMP/bilateral-ct-surfaces.zip" ./*.json ./*.jpg
+          )
+          ref=refs/heads/preview/ct-bilateral-surfaces
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --no-tags origin "$ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan ct-bilateral-surfaces-preview
+          else
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/bilateral-ct-surfaces.zip" .
+          cp "$folder/"{source,summary,bilateral-surface}.json .
+          cp "$folder"/bilateral-{000,050,100,200}-*.jpg .
+          printf '# Bilateral fixed-foot CT surfaces\n\nThe archive includes exact matrix replay, comparison renders and the existing hip seating diagnostics. Rejected poses are retained in the report and visibly labelled in the renders. Whole-body balance is outside this pass.\n\nSource: %s\n' "$GITHUB_SHA" > README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md source.json summary.json bilateral-surface.json bilateral-ct-surfaces.zip bilateral-*.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish paired CT surface review from $GITHUB_SHA"
+            git push origin "HEAD:$ref"
+          fi

@@ -10,6 +10,22 @@ window.__squatReserveAudit=async(reference=null)=>{
  }
  if(!model?.hipLimit||!axisModel||!$("#hipLimitFix").checked||!$("#kneeAxis").checked)throw Error("Integrated rig inactive");
  const {MeshBVH}=await import("https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.5/build/index.module.js");collisionSelfTest(MeshBVH);depthSelfTest(MeshBVH);
+ if(reference?.ctBilateralSurface){
+  const {auditCtBilateralSurfaces}=await import("/qa/ct-bilateral-articulation-surface.mjs");
+  const {renderCtBilateralReview}=await import("/qa/ct-bilateral-articulation-view.mjs");
+  const {candidate,knee,hip}=reference.ctBilateralSurface;
+  const report=await auditCtBilateralSurfaces({
+   THREE,candidate,knee,hip,meshes,reference:model.reference,
+   restToWorld:o=>ctFrame(ref,o.userData.body).multiply(new THREE.Matrix4().makeScale(...o.userData.scale)),
+   buildTree:o=>collisionTree(o,MeshBVH),testPair:collisionHit,buildHipQuery:side=>hipLimitQuery(ref,side,MeshBVH),
+  });
+  const savedLinks=jointRoot.visible;
+  jointRoot.visible=false;
+  try{
+   const {pictures,gallery,track}=renderCtBilateralReview({THREE,scene,camera,orbit,meshes,reportImage,candidate,samples:report.samples});
+   return {report,pictures,gallery,track};
+  }finally{jointRoot.visible=savedLinks;}
+ }
  const {ctAnkleProfile,ctTalocruralMotion,ctSubtalarProfile,sampleCtSubtalarGlideMm,ctSubtalarMotion,ctCalibratedSubtalarMotion,ctFibulaMotion,ctFibulaResidual}=await import("/qa/ct-ankle-motion.mjs");
  const contexts={};
  const rad=Math.PI/180,neutral=rigDeltaModel(model,ref),original=rigDeltaModel,sides={},pictures=[];
