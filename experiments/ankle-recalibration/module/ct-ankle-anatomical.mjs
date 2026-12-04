@@ -72,3 +72,46 @@ export function anatomicalSubtalarMotion(THREE, side, degrees) {
 
 // Standing solution with the original planted foot and tibia direction.
 export const anatomicalStanding = side => anatomicalAnkleProfile(side).standing;
+
+// ---- v2: subtalar (talocalcaneonavicular) and midtarsal mechanisms ----
+// Subtalar: rotation of calcaneus + forefoot block about an axis through the talar head centre,
+// chosen kinematically (talocalcaneal facets and talonavicular contact congruent). + = pronation.
+export function anatomicalSubtalarMotionV2(THREE, side, degrees) {
+  const p = anatomicalAnkleProfile(side).subtalarV2;
+  if (degrees < -p.supinationRangeDeg - 1e-9 || degrees > p.pronationRangeDeg + 1e-9) return null;
+  return about(THREE, new THREE.Vector3(...p.centre), new THREE.Vector3(...p.axis).normalize(), degrees * toRad);
+}
+
+// Midtarsal: forefoot block (navicular, cuboid, cuneiforms, metatarsals, phalanges) relative to the
+// calcaneus about the longitudinal heel-to-talar-head axis, expressed in the donor-zero calcaneus frame.
+export function anatomicalMidtarsalMotion(THREE, side, degrees) {
+  const p = anatomicalAnkleProfile(side).midtarsal;
+  return about(THREE, new THREE.Vector3(...p.centre), new THREE.Vector3(...p.axis).normalize(), degrees * toRad);
+}
+
+// Optional mortise accommodation: talus and fibula translate laterally along the talocrural axis,
+// ramping to maxLateralShiftMm over rampDegBeyondStanding of talocrural rotation beyond standing.
+export function mortiseShift(THREE, side, rotationDeg, standingRotationDeg) {
+  const p = anatomicalAnkleProfile(side), m = p.mortiseAccommodation;
+  const a = new THREE.Vector3(...p.axis).normalize();
+  const lateral = (a.z > 0) === (side === 'r') ? a : a.clone().multiplyScalar(-1);
+  const mm = Math.min(m.maxLateralShiftMm, m.maxLateralShiftMm * Math.max(0, rotationDeg - standingRotationDeg) / m.rampDegBeyondStanding);
+  return new THREE.Matrix4().makeTranslation(lateral.x * mm / 1000, lateral.y * mm / 1000, lateral.z * mm / 1000);
+}
+
+/**
+ * Reference-frame poses (tibia fixed at its donor placement) for the composed foot chain.
+ * Returns deltas to premultiply the donor-zero local-to-world matrices of:
+ * talus, calcaneus, forefoot block (all calcn-body meshes except the calcaneus, plus phalanges), fibula.
+ */
+export function anatomicalFootChain(THREE, side, {talocruralRotationDeg, subtalarDeg, midtarsalDeg, mortise = false, standingRotationDeg = null}) {
+  const p = anatomicalAnkleProfile(side);
+  const Rn = about(THREE, new THREE.Vector3(...p.centre), new THREE.Vector3(...p.axis).normalize(), talocruralRotationDeg * toRad);
+  const S = mortise ? mortiseShift(THREE, side, talocruralRotationDeg, standingRotationDeg ?? p.standingV2.talocruralRotationDeg) : new THREE.Matrix4();
+  const talus = S.clone().multiply(Rn);
+  const Rs = anatomicalSubtalarMotionV2(THREE, side, subtalarDeg);
+  if (!Rs) return null;
+  const calcaneus = talus.clone().multiply(Rs);
+  const forefoot = calcaneus.clone().multiply(anatomicalMidtarsalMotion(THREE, side, midtarsalDeg));
+  return {talus, calcaneus, forefoot, fibula: S};
+}

@@ -508,7 +508,64 @@
     60.0,
     25.1867
    ]
-  ]
+  ],
+  "subtalarV2": {
+   "axis": [
+    -0.981,
+    -0.174,
+    -0.087
+   ],
+   "centre": [
+    0.04121021704677498,
+    -0.8931901232900755,
+    0.18407552455930165
+   ],
+   "sign": "positive = pronation (calcaneus eversion/abduction relative to talus); axis through talar head centre",
+   "pronationRangeDeg": 27.0,
+   "supinationRangeDeg": 0.0,
+   "inclinationDeg": 32.2,
+   "medialDeviationDeg": 11.32,
+   "facetSeatDeviationMm": 0.82
+  },
+  "midtarsal": {
+   "axis": [
+    0.8510079759078178,
+    0.4464541424547005,
+    0.276521470461729
+   ],
+   "centre": [
+    0.04121021704677498,
+    -0.8931901232900755,
+    0.18407552455930165
+   ],
+   "definition": "longitudinal axis: calcaneal plantar heel landmark to talar head centre; forefoot block rotates about it relative to calcaneus"
+  },
+  "mortiseAccommodation": {
+   "maxLateralShiftMm": 1.0,
+   "rampDegBeyondStanding": 25,
+   "applies": "talus and fibula translate along the talocrural axis toward lateral; optional, literature-bounded syndesmotic widening"
+  },
+  "standingV2": {
+   "talocruralRotationDeg": 21.3296,
+   "subtalarDeg": 6.0,
+   "midtarsalDeg": -1.3296
+  },
+  "closedChainLimit": {
+   "strict": {
+    "shankForwardDeg": 14.32,
+    "shankSideDeg": 2.15,
+    "talocruralRotationDeg": 49.33,
+    "subtalarDeg": -1.512,
+    "midtarsalDeg": 15.154
+   },
+   "mortise1mm": {
+    "shankForwardDeg": 16.19,
+    "shankSideDeg": 2.39,
+    "talocruralRotationDeg": 52.33,
+    "subtalarDeg": -2.741,
+    "midtarsalDeg": 17.85
+   }
+  }
  },
  "l": {
   "centre": [
@@ -1019,6 +1076,63 @@
     60.0,
     28.1389
    ]
-  ]
+  ],
+  "subtalarV2": {
+   "axis": [
+    0.95,
+    0.259,
+    -0.172
+   ],
+   "centre": [
+    0.04101400254414408,
+    -0.8929134342165529,
+    -0.16737854633397528
+   ],
+   "sign": "positive = pronation (calcaneus eversion/abduction relative to talus); axis through talar head centre",
+   "pronationRangeDeg": 33.0,
+   "supinationRangeDeg": -0.0,
+   "inclinationDeg": 34.76,
+   "medialDeviationDeg": 8.7,
+   "facetSeatDeviationMm": 0.91
+  },
+  "midtarsal": {
+   "axis": [
+    0.7936430274270724,
+    0.484566213559306,
+    -0.3678672718429683
+   ],
+   "centre": [
+    0.04101400254414408,
+    -0.8929134342165529,
+    -0.16737854633397528
+   ],
+   "definition": "longitudinal axis: calcaneal plantar heel landmark to talar head centre; forefoot block rotates about it relative to calcaneus"
+  },
+  "mortiseAccommodation": {
+   "maxLateralShiftMm": 1.0,
+   "rampDegBeyondStanding": 25,
+   "applies": "talus and fibula translate along the talocrural axis toward lateral; optional, literature-bounded syndesmotic widening"
+  },
+  "standingV2": {
+   "talocruralRotationDeg": 18.3151,
+   "subtalarDeg": 6.0,
+   "midtarsalDeg": 2.1061
+  },
+  "closedChainLimit": {
+   "strict": {
+    "shankForwardDeg": 3.75,
+    "shankSideDeg": -0.83,
+    "talocruralRotationDeg": 31.315,
+    "subtalarDeg": 3.12,
+    "midtarsalDeg": -4.4
+   },
+   "mortise1mm": {
+    "shankForwardDeg": 8.5,
+    "shankSideDeg": -1.11,
+    "talocruralRotationDeg": 37.315,
+    "subtalarDeg": 1.403,
+    "midtarsalDeg": -8.278
+   }
+  }
  }
 }

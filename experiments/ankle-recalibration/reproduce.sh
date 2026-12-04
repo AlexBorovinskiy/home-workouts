@@ -12,4 +12,14 @@ python3 analysis/planted.py
 python3 analysis/planted2.py
 python3 analysis/render2.py
 python3 analysis/render_planted.py
+# v2: subtalar, midtarsal and closed chain
+if [ "${QUICK:-0}" != 1 ]; then
+  python3 analysis/subtalar_search.py r 5 & python3 analysis/subtalar_search.py l 5 & wait
+  python3 analysis/tcn_search.py r & python3 analysis/tcn_search.py l & wait
+  python3 analysis/tcn_select.py r & python3 analysis/tcn_select.py l & wait
+  python3 analysis/chopart.py r & python3 analysis/chopart.py l & wait
+fi
+python3 analysis/chain4.py r 6 & python3 analysis/chain4.py l 6 & wait
+MORTISE_MM=1.0 python3 analysis/chain4.py r 6 & MORTISE_MM=1.0 python3 analysis/chain4.py l 6 & wait
+python3 analysis/mortise.py
 node --test module/ct-ankle-anatomical.test.mjs

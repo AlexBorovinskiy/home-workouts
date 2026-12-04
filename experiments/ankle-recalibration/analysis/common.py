@@ -1,9 +1,12 @@
-import json,numpy as np
 import os
+import json,numpy as np
 D=os.environ.get('ANKLE_DATA',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data'))+'/'
 def M(a): return np.array(a,float).reshape(4,4).T  # column-major -> row matrix
 def tf(m,p): return p@m[:3,:3].T+m[:3,3]
-def mesh(name,s): return np.load(D+f'{name}_{s}.npy').astype(float)
+def mesh(name,s):
+    f=D+f'{name}_{s}.npy'
+    if not os.path.exists(f): f=D+f'foot/{name}_{s}.npy'
+    return np.load(f).astype(float)
 atlas=json.load(open(D+'atlas-data.json'))
 def atlas_frame(s,joint,angle):
     for f in atlas['sides'][s]['motions'][joint]['frames']:

@@ -16,3 +16,15 @@ f14ab3a97cd7adf035d8177727397bee6e1907ad86f68e03a3699db92f3fd2ba  atlas.zip
 SUMS
 )
 python3 analysis/prepare_data.py
+# Foot bones registered by tools/fetch_foot_meshes.py (data branch, pinned commit)
+DATA=557384ace32d80106676445c6f312d8a837d384b
+git cat-file -e "$DATA^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$DATA"
+mkdir -p data/foot && git archive "$DATA" | tar -x -C data/foot
+python3 - <<'PY'
+import hashlib,json,numpy as np
+m=json.load(open('data/foot/manifest.json'))
+for s,v in m['sides'].items():
+    for b,f in v['files'].items():
+        q=np.load('data/foot/'+f['file']); assert hashlib.sha256(q.astype('<f4').tobytes()).hexdigest()==f['positionsSha256'],f['file']
+print('foot meshes verified')
+PY
