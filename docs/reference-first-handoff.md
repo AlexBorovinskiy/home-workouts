@@ -1,15 +1,31 @@
-# JOINT-FIRST / CHAIN-FIRST handoff
+# DELIVERY-FIRST handoff
 
 ## Current lower-limb pilot
 
-The [owner's approved pilot](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7377660622)
-starts with usable isolated joints on the registered CT rig. VISUAL-FIRST
-guides their presentation. Progress from isolated ankle and subtalar
-motion to a linked leg with the foot fixed, then both legs and pelvis.
+The owner prioritizes usable joint modules and a credible whole-body
+trainer. Claude owns the experimental joint mechanics. Codex owns
+the shared adapter, whole-body integration and verification. Each
+workstream publishes reproducible results on its own branch.
+[Current project direction](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7420617232).
+
+The registered CT pilot proceeds from isolated ankle and subtalar motion
+to a linked leg, both planted legs, the pelvis and the axial chain.
+VISUAL-FIRST guides presentation of these motion studies.
 The [498.34 mm full cycle](https://github.com/AlexBorovinskiy/home-workouts/raw/f3a0694a55a4380742a4ca317df8c3c4feabed3c/visual-squat.zip)
-is the immutable regression and visual control. Prior assignment tables
-preserve the earlier claims and results. The table here governs current
-work. REFERENCE-FIRST retains the measured acceptance gates.
+is the immutable regression and visual control. The tables preserve
+the earlier joint-specific work. The owner direction defines current
+role ownership and priorities. REFERENCE-FIRST retains the measured
+acceptance gates.
+
+The [interchangeable joint adapter](https://github.com/AlexBorovinskiy/home-workouts/pull/8)
+compares the frozen baseline, Claude donor mechanism and symmetric-axis
+control on identical inputs. The strict comparison and its independent
+review remain reproducible. In the separate right heel sensitivity,
+0.50 mm of heel-height tolerance admits the donor mechanism through
++12.761° absolute shank inclination and +20.886° from fitted standing.
+At the next sample, the knee-plane condition fails while the checked
+surfaces retain positive signed gaps. [Checked report](https://github.com/AlexBorovinskiy/home-workouts/blob/4dc4f8dd5d23f04f0e9707afd8a4409ff886866b/experiments/joint-adapter/results/comparison.json)
+· [review follow-up](https://github.com/AlexBorovinskiy/home-workouts/pull/8#issuecomment-7445122943).
 
 The existing isolated ankle control uses source
 `73727d6a93ef095c3954d8459b0cea17c11a3bfb` and 532 poses on a 0.25° grid.
@@ -39,6 +55,12 @@ each mesh in that joint stage. Apply its translation to pivot points and
 its rotation to axis directions. The subtalar parent is the placed talus.
 The [DEV contract check](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7387308688)
 confirmed the grid, mesh order and original fixed transforms.
+The [DEV frame utility](https://github.com/AlexBorovinskiy/home-workouts/blob/1bb1bf0595eeffa98b6cd0fa8fc7d96814ffb6e9/experiments/geometry-tools/frame-rebase.mjs)
+also reproduced 1,064 parent-relative matrices from all 532 actual
+atlas poses after explicit conversion to its row-major representation.
+The largest difference from a full matrix inverse was 5.03e−11 and the
+reflection round trip restored every coefficient. Its transpose-based
+inverse assumes a rigid orthonormal parent.
 The open-chain atlas reads the calibrated
 ankle and subtalar stages from the existing rig. Knee consumers can use
 `ctKneePose` with a femur, hinge pivot and direction, or `ctPatellarTether`
@@ -195,9 +217,17 @@ standing upper-body relation to the pelvis throughout the 17-frame
 diagnostic and preserves the exact lower-body track. The three existing
 quasi-static mass proxies stay inside both standing support contours.
 The minimum margins are 3.54 mm for the landmark polygon and 6.98 mm
-for the compressed plantar polygon. These projections use the archived
-contact envelope. They do not measure pressure, force or dynamic balance.
+for the compressed plantar polygon. Both margins use the archived
+contact envelope and apply to the geometric projection.
 [Support replay and comparison plot](https://github.com/AlexBorovinskiy/home-workouts/tree/52199d678d89051b2c9e8a18f9bcd51f0bd9ba6e).
+
+On the original registered meshes, all 17 rigidly transported frames
+preserve the six intersecting axial pairs found in the initial stance.
+The two sacroiliac pairs and the pubic pair stay disjoint. Both cast
+directions agree on all nine sampled bone pairs. The browser check
+loaded the full track and verified camera presets, free orbit and return.
+[Surface audit and original renders](https://github.com/AlexBorovinskiy/home-workouts/tree/c18e4435fd9ea47f28aec3a5f232bdfd1f122453)
+· [offline gallery](https://github.com/AlexBorovinskiy/home-workouts/raw/dcdbd042c5bf6e049122a1aa294f97061724e2b7/ct-bilateral-axial-gallery.zip).
 
 The [586 serial donor sections](https://github.com/AlexBorovinskiy/home-workouts/tree/4523eacd7e344d5c31ef796ec7a30f3cf1450e27)
 follow the prescribed ANATOMY planes on both sides. The subtalar and
