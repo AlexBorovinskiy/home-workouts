@@ -1,0 +1,125 @@
+{
+  "schema": "trainer-squat-marker-proxy-v2",
+  "source": {
+    "repo": "jkaethee/UI-PRMD_Exercise_Model",
+    "ref": "475c66aba07731adbe1c90a15462fd30be564593",
+    "path": "Segmented Movements/Vicon/Positions/m01_s07_e09_positions.txt",
+    "blob": "f9e679647b1e49973581753131d821674b3ffe94"
+  },
+  "leadHead": "064a5ec0af5776bb1a5caec099452268c11b3ac7",
+  "method": "Same marker indices as squat-e09-marker-proxy-v1.json; Z up mm, 100 Hz, fixed frame-zero foot and global horizontal forward, atan2 projected lateral knee-minus-ankle vector vs vertical; pelvis mean markers 23–26; no clinical angles.",
+  "samples": 374,
+  "heelWidthMm": 348.0413650832326,
+  "keys": [
+    {
+      "frame": 0,
+      "t": 0,
+      "dropMm": 0,
+      "L": {
+        "shankDeg": 4.86132686915145,
+        "globalDeg": 5.281881527812302,
+        "heelMm": 0,
+        "toeMm": 0,
+        "toeOutDeg": 12.028795695538642
+      },
+      "R": {
+        "shankDeg": 5.545585650692523,
+        "globalDeg": 6.738340377463406,
+        "heelMm": 0,
+        "toeMm": 0,
+        "toeOutDeg": 12.09114530487278
+      }
+    },
+    {
+      "frame": 109,
+      "t": 1.09,
+      "dropMm": 140.3265,
+      "L": {
+        "shankDeg": 19.56524579527073,
+        "globalDeg": 19.663512654725622,
+        "heelMm": 5.228971437099302,
+        "toeMm": 2.5822077065952347,
+        "toeOutDeg": 12.028795695538642
+      },
+      "R": {
+        "shankDeg": 22.089181018009956,
+        "globalDeg": 23.1786123739974,
+        "heelMm": 2.560501896113313,
+        "toeMm": 1.988174449086443,
+        "toeOutDeg": 12.09114530487278
+      }
+    },
+    {
+      "frame": 217,
+      "t": 2.17,
+      "dropMm": 374.1182500000001,
+      "L": {
+        "shankDeg": 27.6248565434876,
+        "globalDeg": 27.204620036446816,
+        "heelMm": 5.929160459964023,
+        "toeMm": 3.432710934523826,
+        "toeOutDeg": 12.028795695538642
+      },
+      "R": {
+        "shankDeg": 29.259029090660114,
+        "globalDeg": 29.71082901392797,
+        "heelMm": 4.400438870158295,
+        "toeMm": 1.645140191594647,
+        "toeOutDeg": 12.09114530487278
+      }
+    },
+    {
+      "frame": 295,
+      "t": 2.95,
+      "dropMm": -9.772249999999985,
+      "L": {
+        "shankDeg": 6.492421141518603,
+        "globalDeg": 7.164432502759157,
+        "heelMm": 5.6206375083259,
+        "toeMm": 3.2054877335593863,
+        "toeOutDeg": 12.028795695538642
+      },
+      "R": {
+        "shankDeg": 8.48926388840537,
+        "globalDeg": 10.060263332084675,
+        "heelMm": 3.8221805621922145,
+        "toeMm": 1.2944341659581986,
+        "toeOutDeg": 12.09114530487278
+      }
+    },
+    {
+      "frame": 373,
+      "t": 3.73,
+      "dropMm": -0.8735000000000355,
+      "L": {
+        "shankDeg": 3.445999175987187,
+        "globalDeg": 3.8225324692824834,
+        "heelMm": 2.162304659385431,
+        "toeMm": 0.9852478672901959,
+        "toeOutDeg": 12.028795695538642
+      },
+      "R": {
+        "shankDeg": 4.169423061597767,
+        "globalDeg": 5.347734960261572,
+        "heelMm": 1.966148814306812,
+        "toeMm": 0.9495519785667844,
+        "toeOutDeg": 12.09114530487278
+      }
+    }
+  ],
+  "peaks": {
+    "L": {
+      "shankDeg": 27.629943422548408,
+      "maxHeelMm": 5.9529129037808035,
+      "maxToeMm": 3.7715505617716145,
+      "globalExcursionDeg": 21.927271730495814
+    },
+    "R": {
+      "shankDeg": 29.399193005420102,
+      "maxHeelMm": 4.830148047420484,
+      "maxToeMm": 2.052975294542035,
+      "globalExcursionDeg": 23.135254610911616
+    }
+  },
+  "limitations": "Surface proxies; arm posture, force, COM and clinical angles not validated. No raw SHA256 recomputation. No rig replay; comparison to reported limits only."
+}
