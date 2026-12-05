@@ -38,5 +38,9 @@ python3 analysis/run_squat_coupled.py
 # v4b: closed-chain envelope over the free subtalar/midtarsal split (slow: ~3 min per side)
 if [ "${QUICK:-0}" != 1 ]; then
   python3 analysis/envelope.py r & python3 analysis/envelope.py l & wait
+  # v4e: talocrural yaw sensitivity (slow)
+  python3 analysis/yaw_sensitivity.py r 0 5 10 15 20 25
+  TAG=_fine python3 analysis/yaw_sensitivity.py r 6 7 8 9
+  MORTISE_MM=1 TAG=_mortise python3 analysis/yaw_sensitivity.py r 0 5 8 10 15
 fi
 node --test module/ct-ankle-anatomical.test.mjs
