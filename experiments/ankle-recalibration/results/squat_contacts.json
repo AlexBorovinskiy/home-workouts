@@ -1,0 +1,343 @@
+{
+ "standing_femur_error_mm": 11.85592207080928,
+ "variants": {
+  "foot_neutral": [
+   {
+    "knee_flex": 66.19606947088565,
+    "hip_flex": 69.07419004846813,
+    "theta": 21.227457719666706,
+    "femur_tibia": 1.4104967210170833,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.2640681730159794,
+    "femur_pelvis_share0.5": 0.1330488632044637
+   },
+   {
+    "knee_flex": 70.19606947088565,
+    "hip_flex": 75.88671205357832,
+    "theta": 24.437341793741265,
+    "femur_tibia": 1.3461374372626587,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.34147474284346174,
+    "femur_pelvis_share0.5": 0.27338800266288243
+   },
+   {
+    "knee_flex": 74.19606947088565,
+    "hip_flex": 82.50453782126307,
+    "theta": 27.45448936224921,
+    "femur_tibia": 1.2681202624357115,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.4648999892449966,
+    "femur_pelvis_share0.5": 0.24837069070242515
+   },
+   {
+    "knee_flex": 78.19606947088565,
+    "hip_flex": 88.90420309224761,
+    "theta": 30.25695087641156,
+    "femur_tibia": 1.2095854661825032,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.41743382709119703,
+    "femur_pelvis_share0.5": 0.37747185325531496
+   },
+   {
+    "knee_flex": 82.19606947088565,
+    "hip_flex": 95.06038588927859,
+    "theta": 32.81946714663087,
+    "femur_tibia": 1.1352427053278151,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.3530070820819512,
+    "femur_pelvis_share0.5": 0.45786460880917895
+   },
+   {
+    "knee_flex": 86.19606947088565,
+    "hip_flex": 100.94654210718916,
+    "theta": 35.11386556101483,
+    "femur_tibia": 1.0882513496430675,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.3413810188045187,
+    "femur_pelvis_share0.5": 0.4954089220028069
+   },
+   {
+    "knee_flex": 90.19606947088565,
+    "hip_flex": 106.53609125503024,
+    "theta": 37.109867153678465,
+    "femur_tibia": 0.988421974664686,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.31836771193072877,
+    "femur_pelvis_share0.5": 0.37838868904870965
+   },
+   {
+    "knee_flex": 94.19606947088565,
+    "hip_flex": 111.8041860269821,
+    "theta": 38.77641760542794,
+    "femur_tibia": 1.0170049164089399,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.26122404177256375,
+    "femur_pelvis_share0.5": 0.26992406339561736
+   },
+   {
+    "knee_flex": 98.19606947088565,
+    "hip_flex": 116.72998948245171,
+    "theta": 40.08358416833358,
+    "femur_tibia": 0.999544396212636,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.17857771417506887,
+    "femur_pelvis_share0.5": 0.24776198255583431
+   },
+   {
+    "knee_flex": 102.19606947088565,
+    "hip_flex": 121.29919748006513,
+    "theta": 41.00492123041514,
+    "femur_tibia": 1.000188982142857,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.17566445286395121,
+    "femur_pelvis_share0.5": 0.23871950066969871
+   },
+   {
+    "knee_flex": 102.19606947088565,
+    "hip_flex": 121.29919748006513,
+    "theta": 41.00492123041514,
+    "femur_tibia": 1.000188982142857,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.17566445286395121,
+    "femur_pelvis_share0.5": 0.23871950066969871
+   }
+  ],
+  "knee_tracking": [
+   {
+    "knee_flex": 59.048398525916895,
+    "hip_flex": 63.53737866236138,
+    "theta": 19.219251841389564,
+    "femur_tibia": 1.1981506583063817,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.24137936945812133,
+    "femur_pelvis_share0.5": 0.16805058762171907
+   },
+   {
+    "knee_flex": 63.048398525916895,
+    "hip_flex": 71.31272560726993,
+    "theta": 23.1800585349771,
+    "femur_tibia": 1.1021479029603787,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.3114113035841742,
+    "femur_pelvis_share0.5": 0.23558650216003046
+   },
+   {
+    "knee_flex": 67.0483985259169,
+    "hip_flex": 78.92764049050496,
+    "theta": 26.970427834689822,
+    "femur_tibia": 1.032401569158017,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.3138582482586719,
+    "femur_pelvis_share0.5": 0.2522855524995214
+   },
+   {
+    "knee_flex": 71.0483985259169,
+    "hip_flex": 86.36000163689037,
+    "theta": 30.57180638011492,
+    "femur_tibia": 0.9462457397526098,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.36271338547120446,
+    "femur_pelvis_share0.5": 0.3215058319844167
+   },
+   {
+    "knee_flex": 75.0483985259169,
+    "hip_flex": 93.583511394048,
+    "theta": 33.960093349075656,
+    "femur_tibia": 0.914579684882626,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.3054848605086863,
+    "femur_pelvis_share0.5": 0.2658777914757118
+   },
+   {
+    "knee_flex": 79.0483985259169,
+    "hip_flex": 100.56688242330529,
+    "theta": 37.105143169536326,
+    "femur_tibia": 0.8187808009473547,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.35601123577778526,
+    "femur_pelvis_share0.5": 0.2808024216419797
+   },
+   {
+    "knee_flex": 83.0483985259169,
+    "hip_flex": 107.27350124613076,
+    "theta": 39.9704862901404,
+    "femur_tibia": 0.7425584152105246,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.33143023398599253,
+    "femur_pelvis_share0.5": 0.27965872058637353
+   },
+   {
+    "knee_flex": 87.0483985259169,
+    "hip_flex": 113.66178412157598,
+    "theta": 42.51357118732768,
+    "femur_tibia": 0.6554982837506403,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.29160761306932764,
+    "femur_pelvis_share0.5": 0.33808578792959987
+   },
+   {
+    "knee_flex": 91.0483985259169,
+    "hip_flex": 119.68657899370469,
+    "theta": 44.686941398641956,
+    "femur_tibia": 0.6658753637130501,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.2610459729626018,
+    "femur_pelvis_share0.5": 0.3215789172193947
+   },
+   {
+    "knee_flex": 93.0483985259169,
+    "hip_flex": 122.5482425690433,
+    "theta": 45.619408016255974,
+    "femur_tibia": 0.6444695493194743,
+    "femur_fibula": null,
+    "femur_pelvis_share1.0": 0.15786386540309147,
+    "femur_pelvis_share0.5": 0.27260594270850386
+   }
+  ]
+ },
+ "standing_femur_mismatch": {
+  "rotation_deg": 8.948712345596814,
+  "axis": [
+   -0.09895981834585199,
+   0.9775440214221083,
+   -0.18605010221671145
+  ],
+  "hip_centre_shift_mm": 0.6501441251661161
+ },
+ "femoral_rotation_sensitivity": {
+  "foot_neutral": {
+   "pose": {
+    "knee_flex": 100.19606947088565,
+    "theta": 40.59392775998142,
+    "hip_flex": 119.05973984016245,
+    "pelvis_drop_mm": 392.189853342816,
+    "hip_back_mm": 216.14583194076224
+   },
+   "rows": [
+    {
+     "internal_rotation_deg": -10,
+     "femur_pelvis_share1.0": 0.13583445807307237,
+     "contact_dist_from_hip_mm_share1.0": 25.712370198915405,
+     "femur_pelvis_share0.5": 0.28415488734139416,
+     "contact_dist_from_hip_mm_share0.5": 25.55536074581968
+    },
+    {
+     "internal_rotation_deg": -5,
+     "femur_pelvis_share1.0": 0.19497179283170107,
+     "contact_dist_from_hip_mm_share1.0": 25.65883905503955,
+     "femur_pelvis_share0.5": 0.3168611683371575,
+     "contact_dist_from_hip_mm_share0.5": 25.504581033106096
+    },
+    {
+     "internal_rotation_deg": 0,
+     "femur_pelvis_share1.0": 0.13333041663477418,
+     "contact_dist_from_hip_mm_share1.0": 25.74280497965271,
+     "femur_pelvis_share0.5": 0.21998181743042933,
+     "contact_dist_from_hip_mm_share0.5": 25.629754450483244
+    },
+    {
+     "internal_rotation_deg": 5,
+     "femur_pelvis_share1.0": 0.18504323819043664,
+     "contact_dist_from_hip_mm_share1.0": 25.680305281367318,
+     "femur_pelvis_share0.5": 0.10793053321464569,
+     "contact_dist_from_hip_mm_share0.5": 25.73819021980854
+    },
+    {
+     "internal_rotation_deg": 10,
+     "femur_pelvis_share1.0": -0.38760546951765834,
+     "contact_dist_from_hip_mm_share1.0": 25.778130200142613,
+     "femur_pelvis_share0.5": 0.19509228585467578,
+     "contact_dist_from_hip_mm_share0.5": 25.720858960790945
+    },
+    {
+     "internal_rotation_deg": 15,
+     "femur_pelvis_share1.0": -0.48623039806248447,
+     "contact_dist_from_hip_mm_share1.0": 25.79597139078079,
+     "femur_pelvis_share0.5": 0.2857428914251411,
+     "contact_dist_from_hip_mm_share0.5": 25.560722448490072
+    },
+    {
+     "internal_rotation_deg": 20,
+     "femur_pelvis_share1.0": 0.17498857105536975,
+     "contact_dist_from_hip_mm_share1.0": 25.732001302750692,
+     "femur_pelvis_share0.5": 0.3987881643178095,
+     "contact_dist_from_hip_mm_share0.5": 25.42386311387217
+    },
+    {
+     "internal_rotation_deg": 25,
+     "femur_pelvis_share1.0": -0.4081053785482088,
+     "contact_dist_from_hip_mm_share1.0": 28.042946084858222,
+     "femur_pelvis_share0.5": 0.47805229839419267,
+     "contact_dist_from_hip_mm_share0.5": 25.475451767997864
+    }
+   ]
+  },
+  "knee_tracking": {
+   "pose": {
+    "knee_flex": 91.0483985259169,
+    "theta": 44.686941398641956,
+    "hip_flex": 119.68657899370469,
+    "pelvis_drop_mm": 338.98796198886305,
+    "hip_back_mm": 233.67988393517817
+   },
+   "rows": [
+    {
+     "internal_rotation_deg": -10,
+     "femur_pelvis_share1.0": 0.22671568097506023,
+     "contact_dist_from_hip_mm_share1.0": 25.63654664857684,
+     "femur_pelvis_share0.5": 0.29187839933782933,
+     "contact_dist_from_hip_mm_share0.5": 25.773610589014886
+    },
+    {
+     "internal_rotation_deg": -5,
+     "femur_pelvis_share1.0": 0.22617692189965202,
+     "contact_dist_from_hip_mm_share1.0": 25.57592235512419,
+     "femur_pelvis_share0.5": 0.34921197001248516,
+     "contact_dist_from_hip_mm_share0.5": 25.709361338297313
+    },
+    {
+     "internal_rotation_deg": 0,
+     "femur_pelvis_share1.0": 0.2610459729626018,
+     "contact_dist_from_hip_mm_share1.0": 25.613365067820638,
+     "femur_pelvis_share0.5": 0.3215789172193947,
+     "contact_dist_from_hip_mm_share0.5": 26.453576532427014
+    },
+    {
+     "internal_rotation_deg": 5,
+     "femur_pelvis_share1.0": 0.11075197515164424,
+     "contact_dist_from_hip_mm_share1.0": 25.746818591323898,
+     "femur_pelvis_share0.5": 0.26801119379609495,
+     "contact_dist_from_hip_mm_share0.5": 26.45410410581648
+    },
+    {
+     "internal_rotation_deg": 10,
+     "femur_pelvis_share1.0": -0.4927727671046673,
+     "contact_dist_from_hip_mm_share1.0": 25.81905815733569,
+     "femur_pelvis_share0.5": 0.2910738737846466,
+     "contact_dist_from_hip_mm_share0.5": 26.392579212870658
+    },
+    {
+     "internal_rotation_deg": 15,
+     "femur_pelvis_share1.0": -0.6274376463044286,
+     "contact_dist_from_hip_mm_share1.0": 30.275735575360567,
+     "femur_pelvis_share0.5": 0.2891885198274571,
+     "contact_dist_from_hip_mm_share0.5": 26.44867064512394
+    },
+    {
+     "internal_rotation_deg": 20,
+     "femur_pelvis_share1.0": -1.6499269680807014,
+     "contact_dist_from_hip_mm_share1.0": 30.322415492897406,
+     "femur_pelvis_share0.5": 0.20110942295176806,
+     "contact_dist_from_hip_mm_share0.5": 26.468617927684253
+    },
+    {
+     "internal_rotation_deg": 25,
+     "femur_pelvis_share1.0": -3.1110707160075957,
+     "contact_dist_from_hip_mm_share1.0": 29.82051632268471,
+     "femur_pelvis_share0.5": -0.4846039620143329,
+     "contact_dist_from_hip_mm_share0.5": 29.83554896748014
+    }
+   ]
+  }
+ }
+}
