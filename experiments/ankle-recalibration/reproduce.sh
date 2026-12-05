@@ -31,4 +31,9 @@ python3 analysis/render_sym.py
 # v4: bilateral heels-down squat on the symmetric model
 python3 analysis/run_squat.py
 python3 analysis/render_squat.py
+python3 analysis/squat_depth.py
+# v4b: closed-chain envelope over the free subtalar/midtarsal split (slow: ~3 min per side)
+if [ "${QUICK:-0}" != 1 ]; then
+  python3 analysis/envelope.py r & python3 analysis/envelope.py l & wait
+fi
 node --test module/ct-ankle-anatomical.test.mjs

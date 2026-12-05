@@ -91,3 +91,12 @@ test('axes are mirror-consistent: same angle sign = same motion on both sides (A
     assert.ok(dot(mir(ar), al) / (norm(ar) * norm(al)) > 0.95, name);
   }
 });
+
+test('subtalar guard admits the measured contact-free supination (historical endpoint -1.504 deg)', () => {
+  for (const side of ['r', 'l']) {
+    const p = M.anatomicalAnkleProfile(side).subtalarV2;
+    assert.ok(p.supinationRangeDeg > 1.504);
+    assert.notEqual(M.anatomicalSubtalarMotionV2(THREE, side, -1.504), null);
+    assert.equal(M.anatomicalSubtalarMotionV2(THREE, side, -p.supinationRangeDeg - 0.5), null);
+  }
+});

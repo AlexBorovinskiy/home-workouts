@@ -522,10 +522,11 @@
    ],
    "sign": "positive = pronation (calcaneus eversion/abduction relative to talus); axis through talar head centre",
    "pronationRangeDeg": 27.0,
-   "supinationRangeDeg": 0.0,
+   "supinationRangeDeg": 2.86,
    "inclinationDeg": 32.2,
    "medialDeviationDeg": 11.32,
-   "facetSeatDeviationMm": 0.82
+   "facetSeatDeviationMm": 0.82,
+   "supinationSource": "results/envelope_r.json: talus-calcaneus signed gap = 0 at the v2 standing pose (previously published as 0, which contradicted the closed-chain solver)"
   },
   "midtarsal": {
    "axis": [
@@ -1090,10 +1091,11 @@
    ],
    "sign": "positive = pronation (calcaneus eversion/abduction relative to talus); axis through talar head centre",
    "pronationRangeDeg": 33.0,
-   "supinationRangeDeg": -0.0,
+   "supinationRangeDeg": 1.96,
    "inclinationDeg": 34.76,
    "medialDeviationDeg": 8.7,
-   "facetSeatDeviationMm": 0.91
+   "facetSeatDeviationMm": 0.91,
+   "supinationSource": "results/envelope_l.json: talus-calcaneus signed gap = 0 at the v2 standing pose (previously published as 0, which contradicted the closed-chain solver)"
   },
   "midtarsal": {
    "axis": [
