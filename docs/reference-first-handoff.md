@@ -250,6 +250,30 @@ procedural diagnostic of sampled bone geometry and geometric support.
 [Matched camera renders](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/1abc79c5915666c9eadfcc813e8a6318ab55c9f3/lumbar-trial-comparison.jpg)
 · [offline trial](https://github.com/AlexBorovinskiy/home-workouts/raw/504ad08d145f71fc34325f439d035761530cb5f6/bilateral-lumbar-trial.zip).
 
+#### Origin of the lumbar surface crossings
+
+An independent Node audit found the six crossings from S1 to T12 in the
+original donor STL surfaces. The browser comparison reproduced all six
+counts before and after the shared rigid registration. Across the nine
+meshes, the maximum world-space vertex residual was 0.0000091 mm. All
+seven spinal STL and scaled position hashes match the independent audit.
+[Donor audit](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/fb08509278d883e23c5da4e39f73493faa899d64/raw-axial-donor.json)
+· [browser audit](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47571344519).
+
+In the pinned standing pose, L5–S1 changes by about 10° relative to the
+registered reference. Its intersecting triangle-pair count drops from
+678 to 65. L2–L1 stays at 189 in all three stages. Both sacroiliac pairs
+and the pubic pair were free of surface crossings in all stages. These
+are CT mesh measurements. Use the matched close-ups to locate the
+crossings before evaluating a change to the lumbar coupling.
+[Offline comparison](https://github.com/AlexBorovinskiy/home-workouts/raw/f8bb5b0e3a4d556dc95911bb414e7dd0ec49ad9b/ct-axial-registration-gallery.zip)
+· [matched close-ups](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/f8bb5b0e3a4d556dc95911bb414e7dd0ec49ad9b/axial-registration-comparison.jpg).
+
+| Assignment | Status and pinned input | Deliverable |
+| --- | --- | --- |
+| AXIAL-SURFACE-REGIONS · ANATOMY | READY · `f8bb5b0e3a4d556dc95911bb414e7dd0ec49ad9b`, [matched close-ups](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/f8bb5b0e3a4d556dc95911bb414e7dd0ec49ad9b/axial-registration-comparison.jpg) | Label the identifiable L2–L1 and L5–S1 crossing regions in donor and standing views. Distinguish posterior articular processes and endplate regions. Flag any region that needs another camera. |
+| AXIAL-SURFACE-PROVENANCE · QA | READY · `1241250d76054b2a43886d36e823d0f581ad5b66`, [three-stage report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/7ef409d07f1b576627f336f648a82bcab9933b24/axial-registration.json) and [independent donor report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/fb08509278d883e23c5da4e39f73493faa899d64/raw-axial-donor.json) | Match the seven STL and position hashes, compare all three nine-pair arrays and spot-check the two labelled close-ups. Record the first discrepancy or confirm agreement. |
+
 The [586 serial donor sections](https://github.com/AlexBorovinskiy/home-workouts/tree/4523eacd7e344d5c31ef796ec7a30f3cf1450e27)
 follow the prescribed ANATOMY planes on both sides. The subtalar and
 axial stacks are fully covered. A masked superior crop edge appears on
