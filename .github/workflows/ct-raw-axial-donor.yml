@@ -1,0 +1,91 @@
+name: Raw axial donor CT audit
+
+on:
+  push:
+    branches: [codex/joint-first-raw-axial]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ct-raw-axial-donor
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/codex/joint-first-raw-axial'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: experiments/axial-donor-audit
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - run: npm ci --ignore-scripts
+      - name: Fetch one immutable BoneHub donor revision
+        run: |
+          set -euo pipefail
+          dataset=BoneHub/visible-human-3d-models
+          donor_revision=$(curl -fsSL --retry 3 --connect-timeout 20 --max-time 120 "https://huggingface.co/api/datasets/$dataset" | jq -er .sha)
+          [[ "$donor_revision" =~ ^[0-9a-f]{40}$ ]]
+          path=visible_human_3d_models/CT/Mesh/01_Male/SPINAL_COLUMN
+          mkdir -p inputs
+          printf '%s\n' "$donor_revision" > inputs/donor-revision.txt
+          for name in SACRUM VERTEBRA_L{1..5} VERTEBRA_T12; do
+            curl -fsSL --retry 3 --connect-timeout 20 --max-time 120 \
+              "https://huggingface.co/datasets/$dataset/resolve/$donor_revision/$path/$name.stl?download=true" \
+              -o "inputs/$name.stl"
+          done
+      - name: Audit all adjacent donor surfaces before registration
+        run: |
+          node raw-donor-audit.mjs inputs "$(cat inputs/donor-revision.txt)" > report.json
+          jq -e '(.bones|length)==7 and (.pairs|length)==6' report.json
+          cat report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-axial-donor-audit
+          path: experiments/axial-donor-audit/report.json
+          if-no-files-found: error
+
+  publish:
+    needs: audit
+    if: github.ref == 'refs/heads/codex/joint-first-raw-axial'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw-axial-donor-audit
+          path: ${{ runner.temp }}/raw-axial-donor
+      - name: Publish the checked donor report
+        run: |
+          folder="$RUNNER_TEMP/raw-axial-donor"
+          ref=refs/heads/preview/ct-raw-axial-donor
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --no-tags origin "$ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan ct-raw-axial-donor-preview
+          else
+            exit 1
+          fi
+          cp "$folder/report.json" raw-axial-donor.json
+          printf '# Original BoneHub axial donor pose\n\nSix adjacent pairs checked in the source STL coordinates. Report source commit `%s`.\n\n[Code](https://github.com/%s/tree/%s/experiments/axial-donor-audit) · [Run](https://github.com/%s/actions/runs/%s)\n' \
+            "$GITHUB_SHA" "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > README.md
+          sha256sum raw-axial-donor.json > SHA256SUMS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md raw-axial-donor.json SHA256SUMS
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish original donor axial audit from $GITHUB_SHA"
+            git push origin "HEAD:$ref"
+          fi
