@@ -1,0 +1,48 @@
+name: Joint adapter experiment
+on:
+  push:
+    branches: ['codex/joint-adapter']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: joint-adapter-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    if: github.ref == 'refs/heads/codex/joint-adapter'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: experiments/joint-adapter
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned comparison dependencies
+        run: |
+          npm ci --ignore-scripts
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Verify the stages and every pinned input
+        run: bash fetch-inputs.sh
+      - name: Test adapters and geometry controls
+        run: node --test ./*.test.mjs
+      - name: Reproduce Claude's published historical solver
+        run: bash run-reference.sh
+      - name: Compare all mechanisms and verify the tracked results
+        run: |
+          node harness.mjs > .inputs/comparison-ci.json
+          node check-comparison.mjs results/comparison.json .inputs/comparison-ci.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joint-adapter-comparison
+          path: experiments/joint-adapter/.inputs/comparison-ci.json
+          include-hidden-files: true
+          if-no-files-found: error
