@@ -49,5 +49,9 @@ if [ "${QUICK:-0}" != 1 ]; then
   python3 analysis/stj_reselect.py
   STJ_AXIS='[-0.866,-0.5,0.0]' TAG=_stjA python3 analysis/neutral_foot.py r -27 -22 -17 -12
   STJ_AXIS='[-0.862,-0.5,0.088]' TAG=_stjB python3 analysis/neutral_foot.py r -27 -22 -17 -12
+  B='[-0.862,-0.5,0.088]'
+  TAG=_stjB STJ_AXIS=$B OUT=_subtalar_held ROM_S=25 ROM_M=1e9 WREG=0.5 python3 analysis/rearfoot_path.py r -22
+  TAG=_stjB STJ_AXIS=$B OUT=_share python3 analysis/rearfoot_path.py r -22
+  TAG=_stjB STJ_AXIS=$B OUT=_share_s20m10 ROM_S=20 ROM_M=10 python3 analysis/rearfoot_path.py r -22
 fi
 node --test module/ct-ankle-anatomical.test.mjs
