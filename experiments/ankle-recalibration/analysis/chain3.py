@@ -1,0 +1,62 @@
+import sys,os,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+from chain import *
+CJ_CHOICE={'r':[0.75,0.588,-0.304],'l':[0.636,0.743,0.207]}
+class Chain3(Chain):
+    def __init__(s_,s):
+        super().__init__(s)
+        s_.cax=unit(np.array(CJ_CHOICE[s])); s_.ccen=s_.sc   # through talar head centre
+        A0=s_.A0
+        s_.cc=Pair('calcaneus',s,'cuboid',s,Ma0=A0[3],Mb0=A0[3]); s_.cn=Pair('calcaneus',s,'navicular',s,Ma0=A0[3],Mb0=A0[3])
+        s_.tn=Pair('talus',s,'navicular',s,Ma0=A0[2],Mb0=A0[3])
+        s_.heel_local=s_.L.lm['heel']
+    mortise_mm=0.0; rot_standing=None
+    def shift(s_,rot):
+        if not s_.mortise_mm or s_.rot_standing is None: return np.eye(4)
+        ax=s_.L.ax; lat=ax if (ax[2]>0)==(s_.s=='r') else -ax
+        sh=min(s_.mortise_mm,s_.mortise_mm*max(0.0,rot-s_.rot_standing)/25.0)/1000
+        M=np.eye(4); M[:3,3]=lat*sh; return M
+    def rel3(s_,rot,phi,psi):
+        Rn=s_.shift(rot)@rot_about(s_.L.ax,s_.L.c,rot); Rs=rot_about(s_.sax,s_.sc,phi); D=rot_about(s_.cax,s_.ccen,psi)
+        return Rn@s_.A0[2], Rn@Rs@s_.A0[3], Rn@Rs@D@s_.A0[3]
+    def fib_ref(s_,rot): return s_.shift(rot)@s_.A0[1]
+    def world3(s_,rot,phi,psi):
+        tal,cal,fore=s_.rel3(rot,phi,psi); W=s_.L.Tcal@np.linalg.inv(fore)
+        return W@s_.A0[0], W@tal, W@cal, W
+    def gaps3(s_,rot,phi,psi):
+        tal,cal,fore=s_.rel3(rot,phi,psi); Mf=s_.fib_ref(rot)
+        if s_.mortise_mm:
+            tal_=s_.J
+            g1,g2,g3,g4,_=tal_.gaps_detail(tal)
+            gt=min(g1.min(),g2.min())*1e3
+            fib=surf('fibula',s_.s); talm=surf('talus',s_.s)
+            a,_,_=signed_gap(talm,tal,fib,Mf,maskB=s_.J.mf); b,_,_=signed_gap(fib,Mf,talm,tal,maskA=s_.J.mf); gf=min(a.min(),b.min())*1e3
+        else:
+            gt,gf,_=s_.J.gap(tal)
+        return dict(tibia=gt,fibula=gf,talus_calc=s_.tc.gap(tal,cal),talus_nav=s_.tn.gap(tal,fore),
+                    calc_cuboid=s_.cc.gap(cal,fore),calc_nav=s_.cn.gap(cal,fore),calc_fibula=s_.cfib.gap(cal,Mf))
+def sweep3(C,rot0,kmax=45,step=1.0,heel_tol_mm=0.0):
+    Tt0,Ta0,Tc0,_=C.world3(rot0,0,0); k0=tf(Tt0,C.prox); h0=tf(Tc0,C.heel_local)
+    rows=[]; x=np.zeros(2)
+    for k in np.arange(0,kmax+0.01,step):
+        rot=rot0+k
+        def res(v):
+            Tt,Ta,Tc,_=C.world3(rot,v[0],v[1])
+            return [ (tf(Tt,C.prox)-k0)@C.lat*1000/10, (tf(Tc,C.heel_local)-h0)[1]*1000 ]
+        if k>0: x=least_squares(res,x,bounds=([-6,-25],[40,25])).x
+        Tt,Ta,Tc,_=C.world3(rot,*x); sf,ss=shank(C,Tt); kn=(tf(Tt,C.prox)-k0)*1000
+        g=C.gaps3(rot,*x); r=res(x)
+        rows.append(dict(k=float(k),rot=float(rot),phi=float(x[0]),psi=float(x[1]),clin=float(C.J.clinical(C.rel3(rot,*x)[0])),
+                         shank_fwd=sf,shank_side=ss,knee_fwd_mm=float(kn@C.fwd),knee_lat_mm=float(kn@C.lat),heel_dy_mm=float(r[1]),
+                         **{a:float(b) for a,b in g.items()}))
+    return rows
+KEYS=('tibia','fibula','talus_calc','talus_nav','calc_cuboid','calc_nav','calc_fibula')
+if __name__=='__main__':
+    out={}
+    for s in 'rl':
+        C=Chain3(s); rot0=standing_sagittal(C,0.0)
+        rows=sweep3(C,rot0); out[s]=dict(rot0=rot0,rows=rows)
+        for tol in (0,0.5):
+            i=limit(rows,tol,KEYS); r=rows[i]
+            print(s,'tol %.1f: +%2.0f° shank fwd %5.1f side %5.1f | STJ %5.1f Chopart %5.1f | knee fwd %4.0f lat %4.0f heel dy %.1f'%(tol,r['k'],r['shank_fwd'],r['shank_side'],r['phi'],r['psi'],r['knee_fwd_mm'],r['knee_lat_mm'],r['heel_dy_mm']),{k:round(r[k],2) for k in KEYS})
+            if i+1<len(rows): q=rows[i+1]; print('     next',{k:round(q[k],2) for k in KEYS},'phi %.1f psi %.1f'%(q['phi'],q['psi']))
+    json.dump(out,open('results/chain3_rows.json','w'))

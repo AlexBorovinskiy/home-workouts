@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Full reproduction. QUICK=1 skips the axis-family grid (about 10 min per side) and the optimiser.
+set -euo pipefail
+cd "$(dirname "$0")"
+[ -f data/atlas-data.json ] || ./fetch-inputs.sh
+python3 analysis/clinical.py | tee results/clinical.txt
+if [ "${QUICK:-0}" != 1 ]; then
+  python3 analysis/family.py r & python3 analysis/family.py l & wait
+fi
+python3 analysis/final.py
+python3 analysis/planted.py
+python3 analysis/planted2.py
+python3 analysis/render2.py
+python3 analysis/render_planted.py
+# v2: subtalar, midtarsal and closed chain
+if [ "${QUICK:-0}" != 1 ]; then
+  python3 analysis/subtalar_search.py r 5 & python3 analysis/subtalar_search.py l 5 & wait
+  python3 analysis/tcn_search.py r & python3 analysis/tcn_search.py l & wait
+  python3 analysis/tcn_select.py r & python3 analysis/tcn_select.py l & wait
+  python3 analysis/chopart.py r & python3 analysis/chopart.py l & wait
+fi
+python3 analysis/chain4.py r 6 & python3 analysis/chain4.py l 6 & wait
+MORTISE_MM=1.0 python3 analysis/chain4.py r 6 & MORTISE_MM=1.0 python3 analysis/chain4.py l 6 & wait
+python3 analysis/mortise.py
+# v3: symmetric lower limbs from the right side
+python3 analysis/symplane.py
+python3 analysis/build_sym.py
+python3 analysis/symmetric_check.py
+python3 analysis/symmetric_pelvis_check.py
+python3 analysis/render_sym.py
+# v4: bilateral heels-down squat on the symmetric model
+python3 analysis/run_squat.py
+python3 analysis/render_squat.py
+python3 analysis/squat_depth.py
+python3 analysis/squat_contacts.py
+python3 analysis/knee_axis_check.py
+python3 analysis/run_squat_coupled.py
+# v4b: closed-chain envelope over the free subtalar/midtarsal split (slow: ~3 min per side)
+if [ "${QUICK:-0}" != 1 ]; then
+  python3 analysis/envelope.py r & python3 analysis/envelope.py l & wait
+  # v4e: talocrural yaw sensitivity (slow)
+  python3 analysis/yaw_sensitivity.py r 0 5 10 15 20 25
+  TAG=_fine python3 analysis/yaw_sensitivity.py r 6 7 8 9
+  MORTISE_MM=1 TAG=_mortise python3 analysis/yaw_sensitivity.py r 0 5 8 10 15
+fi
+node --test module/ct-ankle-anatomical.test.mjs

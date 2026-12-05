@@ -1,0 +1,47 @@
+{
+ "condyles": {
+  "lateral": {
+   "centre": [
+    0.011854801372224595,
+    -0.45048130813976084,
+    0.14492708563420817
+   ],
+   "radius_mm": 21.419627483339355,
+   "points": 1254,
+   "rms_mm": 0.23580940330048925
+  },
+  "medial": {
+   "centre": [
+    0.013661815427722768,
+    -0.45940930726394347,
+    0.09823721159072168
+   ],
+   "radius_mm": 22.662080199004194,
+   "points": 1707,
+   "rms_mm": 0.4279991041674683
+  }
+ },
+ "gca": [
+  -0.037986304459785326,
+  0.18768071665851022,
+  0.9814952823462966
+ ],
+ "gca_vs_rig_axis_deg": 1.3322356663673305,
+ "gca_mid_minus_rig_centre_mm": [
+  -0.0011766872875482275,
+  0.0005256904811772323,
+  -0.0022265978573993844
+ ],
+ "rig_axis_to_femoral_mech_axis_deg": 83.69362466282548,
+ "gca_to_femoral_mech_axis_deg": 83.38469254101895,
+ "transverse_yaw_deg": {
+  "note": "angle of the axis from +Z (lateral) toward +X (anterior) in the horizontal plane; negative = lateral end posterior (external rotation)",
+  "foot_transverse": -22.736760909637518,
+  "knee_rig": -19.437875698689087,
+  "knee_gca": -18.15368918903319,
+  "talocrural_claude": -58.01965153830786,
+  "talocrural_rig": -19.129875902740515
+ },
+ "talocrural_minus_knee_deg": -38.58177583961877,
+ "talocrural_minus_foot_deg": -35.282890628670344
+}

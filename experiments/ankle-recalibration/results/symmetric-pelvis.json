@@ -1,0 +1,52 @@
+{
+ "femurPoseDet": [
+  1.0000000000098568,
+  1.000000000009857
+ ],
+ "femurMirrorResidualM": 5.551115123125783e-17,
+ "outwardNormalFraction": {
+  "femur_r": 0.715916617603768,
+  "femur_l_mirrored": 0.715916617603768
+ },
+ "femur_r-pelvis_r": {
+  "minGapMm": 0.2513841681570257,
+  "penetratingVerts": 0
+ },
+ "femur_l-pelvis_l": {
+  "minGapMm": 1.2291224511821415,
+  "penetratingVerts": 0
+ },
+ "femur_l-pelvis_r": null,
+ "femur_l-sacrum": null,
+ "head_r": {
+  "headCentre": [
+   0.013168247673640675,
+   -0.020096022893577446,
+   0.08955991323861276
+  ],
+  "headRadiusMm": 25.35916266548686,
+  "acetabulumCentre": [
+   0.013811341952059516,
+   -0.021332668961220293,
+   0.08934048739710228
+  ],
+  "acetabulumRadiusMm": 28.418270669227265,
+  "offsetMm": 1.4110320504772913
+ },
+ "head_l": {
+  "headCentre": [
+   0.01316824767363817,
+   -0.02009602289357204,
+   -0.08955991323861112
+  ],
+  "headRadiusMm": 25.35916266548645,
+  "acetabulumCentre": [
+   0.012782615470286678,
+   -0.01946389206855652,
+   -0.08881312183527645
+  ],
+  "acetabulumRadiusMm": 28.464238660081914,
+  "offsetMm": 1.0516648593021878
+ },
+ "interFemoralMinDistanceMm": 129.31218429721739
+}
