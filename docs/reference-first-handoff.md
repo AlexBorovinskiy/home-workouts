@@ -27,6 +27,14 @@ At the next sample, the knee-plane condition fails while the checked
 surfaces retain positive signed gaps. [Checked report](https://github.com/AlexBorovinskiy/home-workouts/blob/4dc4f8dd5d23f04f0e9707afd8a4409ff886866b/experiments/joint-adapter/results/comparison.json)
 · [review follow-up](https://github.com/AlexBorovinskiy/home-workouts/pull/8#issuecomment-7445122943).
 
+In the global sagittal projection, using `atan2(knee.x − ankle.x,
+knee.y − ankle.y)` and subtracting fitted standing, the admitted Claude
+donor samples give 18.93° right in the heel-sensitivity run and 10.60°
+left in the original run. The S07 training reference gives 23.14° right
+and 21.93° left for its marker-based excursion. These figures retain
+their separate landmark definitions and test conditions.
+[S07 marker calculation](https://github.com/AlexBorovinskiy/home-workouts/blob/80ee7240a0295dab0a4ef01de32d6a3de41c08a2/docs/exercise-technique/squat-s07-marker-proxy-v1.json).
+
 The existing isolated ankle control uses source
 `73727d6a93ef095c3954d8459b0cea17c11a3bfb` and 532 poses on a 0.25° grid.
 The calibrated six-pair check found zero intersections over its open-chain
@@ -228,6 +236,19 @@ directions agree on all nine sampled bone pairs. The browser check
 loaded the full track and verified camera presets, free orbit and return.
 [Surface audit and original renders](https://github.com/AlexBorovinskiy/home-workouts/tree/c18e4435fd9ea47f28aec3a5f232bdfd1f122453)
 · [offline gallery](https://github.com/AlexBorovinskiy/home-workouts/raw/dcdbd042c5bf6e049122a1aa294f97061724e2b7/ct-bilateral-axial-gallery.zip).
+
+A separate [distributed lumbar flexion trial](https://github.com/AlexBorovinskiy/home-workouts/tree/504ad08d145f71fc34325f439d035761530cb5f6)
+adds up to 2° to the same 17-frame CT replay. All 45 leg, pelvis and
+sacrum mesh matrices are exact in each matched frame. The first and
+last frames close exactly. All six initial axial crossing pairs are
+listed in the gallery. No new pair appears. At the peak, L5–L4 clears
+while the L2–L1 triangle count increases from 189 to 190. L2–L1 is the
+only pair whose count grows relative to the rigid replay, in 15 sampled
+frames. The compressed-shell projection margin remains at least 6.98 mm
+and at the peak changes from 18.91 to 24.46 mm. The trial remains a
+procedural diagnostic of sampled bone geometry and geometric support.
+[Matched camera renders](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/1abc79c5915666c9eadfcc813e8a6318ab55c9f3/lumbar-trial-comparison.jpg)
+· [offline trial](https://github.com/AlexBorovinskiy/home-workouts/raw/504ad08d145f71fc34325f439d035761530cb5f6/bilateral-lumbar-trial.zip).
 
 The [586 serial donor sections](https://github.com/AlexBorovinskiy/home-workouts/tree/4523eacd7e344d5c31ef796ec7a30f3cf1450e27)
 follow the prescribed ANATOMY planes on both sides. The subtalar and
