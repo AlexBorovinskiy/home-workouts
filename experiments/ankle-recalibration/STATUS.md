@@ -4,7 +4,7 @@ Living document, updated with every substantive commit on `claude/ankle-recalibr
 Discussion happens in Issue #3 (team log), PR #7 (my experiment, not for merge) and PR #8 (Codex adapter).
 Details and Russian narrative: `README.md`. Everything listed here is reproducible with `reproduce.sh` (CI: `.github/workflows/claude-ankle-recalibration.yml`).
 
-Last update: 2026-12-05 (v4f).
+Last update: 2026-12-05 (v4g).
 
 ## 1. Results so far
 
@@ -19,6 +19,7 @@ Last update: 2026-12-05 (v4f).
 | v4d | knee axis check; flexion ↔ tibial rotation coupling; transverse orientation of axes | rig knee axis = condylar GCA within 1.3°; v4's free tibial rotation was non-physiological (external); coupling does not fix knee drift; claude talocrural axis is 38.6° external to the knee axis (rig: ~0°; literature roughly 6–28°) → likely cause of lateral knee drift | `results/knee_axis_check.json`, `squat_coupled.json` |
 | v4e | talocrural yaw sensitivity (axis rotated δ toward the knee axis, centre refitted) | trochlea fit is best at δ≈8° (rms 0.73 vs 0.87 mm) → the v1 axis is too external; δ=5° is free: strict limit 15.6° (18.5° with mortise), knee drift 56 mm; δ≥6–8° the static **fibula** blocks (contact at standing by δ=15°), so a physiological knee path needs fibular mobility | `results/yaw_sensitivity_r*.json` |
 | v4f | fibular mobility + foot alignment diagnostics | literature-envelope fibular motion (ER 4–7°, lat 1–1.7 mm, post 1.5–3 mm) removes the fibula as limiter, but for δ≥10° the tibia blocks: the whole mortise, not the static fibula, sets the external axis. Donor CT foot is 36° internal to the ankle axis (≈ knee axis), so the relaxed supine CT foot zero is likely adducted/supinated, not a neutral standing foot. In the planted chain heel roll is the midtarsal parameter; subtalar +5° moves the knee +32 mm lateral, heel roll +5° moves it −26 mm | `results/fibula_mobility_r_d*.json`, `foot_alignment.json` |
+| v4g | explicit neutral standing foot; subtalar axis in standing | with the knee over the foot line, reducing the foot–ankle-axis transverse mismatch below 27° by subtalar + heel roll collides (calc–cuboid, talus–calc) or saturates. Cause: subtalar axis inclination in the standing world frame is only **16°/20°** (classical ≈42°); the earlier 32°/35° were in the plantarflexed donor foot frame. A flat axis tilts the leg instead of rotating it. Rig standing knee is 52 mm medial of the foot line | `results/neutral_foot_r.json`, `stj_axis_standing.json` |
 | v4c | bone contacts along the free-trunk squat | femur–tibia ≥ 0.64 mm to knee 102°; no femoral neck/rim contact to hip 122° at neutral rotation; impingement only with ≥15° internal rotation + rigid lumbar spine | `results/squat_contacts.json` |
 
 Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's recorded depth with no bony contacts. The ankle is no longer 20° short: that gap came from comparing absolute angles with different definitions.
@@ -54,6 +55,7 @@ Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's 
 ## 4. Open questions
 
 **ANATOMY**
+00. (v4g) Please confirm the target subtalar axis orientation *in standing* (inclination to the floor, deviation from the foot long axis) to use as the selection criterion.
 0. (v4d/v4e, priority) The trochlea fit itself prefers the axis about 8° more internal than v1, but the static fibula blocks it beyond about 5°. What fibular motion during dorsiflexion (rotation/translation at the syndesmosis) should the normal model allow? And what transverse-plane talocrural axis orientation should the trainer model use relative to the knee axis (tibial torsion proxy) and to the foot long axis? CT trochlea fit gives 38.6° / 35.3°; the rig has ~0°; literature values I found range ~6–28°.
 1. Is a 15.6° midtarsal (longitudinal) excursion from standing plausible at about 20° shank inclination, or should part of the foot twist go to knee axial rotation / the subtalar joint?
 2. Which femoral axial rotation should be the standing reference: the rig's, or the hinge reconstruction (9° external)?
@@ -72,7 +74,7 @@ Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's 
 
 ## 5. Next steps (my side, in order)
 
-1. ~~Knee axis check and flexion ↔ tibial rotation coupling~~ (v4d). ~~Talocrural yaw sensitivity~~ (v4e). ~~Fibular mobility~~ (v4f: helps clearance, does not fix knee drift). **Now:** define an explicit neutral standing foot (ankle-axis normal vs foot line within a normal range) by heel roll + subtalar from the donor CT zero, check congruence, then recompute the limit, knee path and squat. Frustum refit afterwards.
+1. ~~Knee axis check and flexion ↔ tibial rotation coupling~~ (v4d). ~~Talocrural yaw sensitivity~~ (v4e). ~~Fibular mobility~~ (v4f: helps clearance, does not fix knee drift). ~~Explicit neutral foot~~ (v4g: blocked by a flat subtalar axis). **Now:** re-select the subtalar axis with a standing-frame criterion (inclination 35–45°, deviation 15–25°) plus congruence, then repeat the neutral-foot solve, limit, knee path and squat.
 2. Patellofemoral tracking and contact through 100°+ knee flexion.
 3. Simple thigh–calf soft-tissue envelope (limits very deep squats).
 4. Trunk/lumbar split from TRAINER data instead of a rigid trunk.
