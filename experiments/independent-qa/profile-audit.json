@@ -1,0 +1,76 @@
+{
+  "inputCommit": "7dce225975c376000b4134233ecae04029b0ebfd",
+  "inputBlob": "f4617c14f2facd93efdccf86ea0551a65c8f74ad",
+  "inputPath": "experiments/ankle-recalibration/module/profile.json",
+  "method": "linear interpolation of exported clinical lookup; diagnostic tolerance 0.02 deg, not gate",
+  "result": {
+    "r": {
+      "samples": 111,
+      "minSlope": 0.9217999999999993,
+      "rows": [
+        {
+          "rotation": 22.1854,
+          "reported": -10.474,
+          "recomputed": -10.474405579999999,
+          "error": -0.00040557999999890626
+        },
+        {
+          "rotation": 49.18541925651317,
+          "reported": 14.75,
+          "recomputed": 14.747701222267473,
+          "error": -0.0022987777325269576
+        },
+        {
+          "rotation": 50.18541925651317,
+          "reported": 15.7,
+          "recomputed": 15.702672060780499,
+          "error": 0.002672060780499308
+        },
+        {
+          "rotation": 55.18541925651317,
+          "reported": 20.51,
+          "recomputed": 20.508418962973888,
+          "error": -0.0015810370261135631
+        }
+      ],
+      "axisNorm": 1,
+      "subtalarV2Norm": 1.0001029946960462,
+      "pass": true
+    },
+    "l": {
+      "samples": 111,
+      "minSlope": 0.9154999999999998,
+      "rows": [
+        {
+          "rotation": 18.8708,
+          "reported": -9.779,
+          "recomputed": -9.779201480000001,
+          "error": -0.00020148000000119737
+        },
+        {
+          "rotation": 31.870796810505514,
+          "reported": 2.22,
+          "recomputed": 2.2192819142767077,
+          "error": -0.0007180857232924609
+        },
+        {
+          "rotation": 34.87079681050551,
+          "reported": 4.97,
+          "recomputed": 4.9685498784230475,
+          "error": -0.0014501215769522346
+        },
+        {
+          "rotation": 39.87079681050551,
+          "reported": 9.55,
+          "recomputed": 9.546688639379894,
+          "error": -0.003311360620106285
+        }
+      ],
+      "axisNorm": 0.9999999999999999,
+      "subtalarV2Norm": 0.9995824128104697,
+      "pass": true
+    }
+  },
+  "negativeControl": true,
+  "limitations": "No independent landmark or mesh calculation. Left calcaneocuboid baseline 0.52 mm unresolved."
+}
