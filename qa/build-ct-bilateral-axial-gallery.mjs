@@ -2,23 +2,25 @@ import {createHash} from 'node:crypto';
 import {readFile, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
-const [folder] = process.argv.slice(2);
+const [folder, mode = 'rigid'] = process.argv.slice(2);
+if (!['rigid', 'flexed'].includes(mode)) throw Error('Expected rigid or flexed gallery');
+const trial = mode === 'flexed';
 if (!folder) throw Error('Pass the extracted checked axial CT archive directory');
 const read = file => readFile(join(folder, file));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const [surfaceBytes, trackBytes, support, source] = await Promise.all([
-  read('axial-surface.json'), read('ct-bilateral-axial-track.json'),
-  read('bilateral-axial-support.json').then(JSON.parse), read('source.json').then(JSON.parse),
+  read('axial-surface.json'), read(trial ? 'ct-bilateral-lumbar-track.json' : 'ct-bilateral-axial-track.json'),
+  read(trial ? 'bilateral-lumbar-support.json' : 'bilateral-axial-support.json').then(JSON.parse), read('source.json').then(JSON.parse),
 ]);
 const surface = JSON.parse(surfaceBytes);
 const track = JSON.parse(trackBytes);
 if (surface.schema !== 'ct-bilateral-axial-surface-v1' || sha256(surfaceBytes) !== source.reportSha256 ||
     sha256(trackBytes) !== support.inputsSha256.wholeBodyTrack || track.rigReference !== surface.rigReference ||
-    track.frames.length !== surface.tracks.rigid.length || track.frames.length !== support.samples.length) {
+    track.frames.length !== surface.tracks[mode]?.length || track.frames.length !== support.samples.length) {
   throw Error('The axial surface and support reports must describe the same checked track');
 }
 const views = new Map(surface.views.map(row => [row.view, row.label]));
-const frames = await Promise.all(surface.tracks.rigid.map(async (row, index) => {
+const frames = await Promise.all(surface.tracks[mode].map(async (row, index) => {
   const match = surface.views.filter(view => view.index === index);
   const proof = support.samples[index];
   if (match.length !== 4 || new Set(match.map(view => view.view)).size !== 4 ||
@@ -39,14 +41,17 @@ const frames = await Promise.all(surface.tracks.rigid.map(async (row, index) => 
   return {
     t: row.t, angle: row.ankleAdvanceDeg, shellMarginMm: proof.worstCompressedShellMarginMm,
     addedCrossings: row.relativeToStanding.added, images: Object.fromEntries(images),
+    ...(trial && {flexion: row.lumbarFlexDeg,
+      countIncreases: row.relativeToRigid.changedIntersectingTriangleCounts
+        .filter(({before, after}) => after > before).map(({pair}) => pair)}),
   };
 }));
 const baseline = surface.baseline.filter(pair => pair.hit).map(pair => pair.pair);
-const data = JSON.stringify({frames, views: [...views], baseline}).replaceAll('<', '\\u003c');
+const data = JSON.stringify({frames, views: [...views], baseline, trial}).replaceAll('<', '\\u003c');
 
 await writeFile(join(folder, 'ct-bilateral-axial.html'), `<!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>КТ-модель с фиксированной опорой</title>
+<title>${trial ? 'Пробный наклон поясницы' : 'КТ-модель с фиксированной опорой'}</title>
 <style>
 :root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#0b1220;color:#e5edf8}
 body{margin:0}main{max-width:60rem;margin:auto;padding:1.25rem}
@@ -58,8 +63,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 img{display:block;width:100%;height:auto;border-radius:.5rem}output{color:#d2e4ff}
 #crossings{color:#ffcca7}
 </style>
-<main><h1>КТ-модель с фиксированной опорой</h1>
-<p>Голени наклоняются вперёд и возвращаются в стойку. Крестец, поясница и корпус сохраняют исходное положение относительно таза. Запас опоры показывает расстояние от расчётной проекции массы до края контура сжатой подошвы.</p>
+<main><h1>${trial ? 'Пробный наклон поясницы' : 'КТ-модель с фиксированной опорой'}</h1>
+<p>${trial
+  ? 'Процедурный вариант со сгибанием поясницы до 2° при том же движении голени. Отмечены новые пересечения и увеличение числа пересекающихся треугольников относительно парных кадров контрольной записи.'
+  : 'Голени наклоняются вперёд и возвращаются в стойку. Крестец, поясница и корпус сохраняют исходное положение относительно таза. Запас опоры показывает расстояние от расчётной проекции массы до края контура сжатой подошвы.'}</p>
 <div class="controls">
 <label>Ракурс<select id="view"></select></label>
 <label>Кадр<input id="pose" type="range" min="0" value="0"></label>
@@ -92,9 +99,13 @@ function draw(next){
  image.src='data:image/jpeg;base64,'+frame.images[view.value];
  const angle='Голени +'+format.format(frame.angle)+'°';
  pose.setAttribute('aria-valuetext',angle+' · кадр '+(index+1));
- status.textContent=angle+' · запас опоры '+format.format(frame.shellMarginMm)+' мм';
- crossings.hidden=!frame.addedCrossings.length;
- crossings.textContent=frame.addedCrossings.length?'Новые пересечения · '+frame.addedCrossings.join(', '):'';
+ status.textContent=angle+(data.trial?' · поясница +'+format.format(frame.flexion)+'°':'')
+   +' · запас опоры '+format.format(frame.shellMarginMm)+' мм';
+ const issues=[];
+ if(frame.addedCrossings.length)issues.push('Новые пересечения · '+frame.addedCrossings.join(', '));
+ if(frame.countIncreases?.length)issues.push('Больше пересекающихся треугольников · '+frame.countIncreases.join(', '));
+ crossings.hidden=!issues.length;
+ crossings.textContent=issues.join(' | ');
 }
 function pause(){
  clearTimeout(timer);

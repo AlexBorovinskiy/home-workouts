@@ -53,8 +53,13 @@ export function renderCtBilateralAxialTrack({THREE, scene, camera, orbit, meshes
         camera.updateMatrixWorld();
         const file = prefix + '-' + view + '.jpg';
         const angle = frame.ankleAdvanceDeg.toFixed(2).replace('.', ',');
-        pictures.push(reportImage(file, label + ' · голени +' + angle + '° · фиксированная опора'));
-        views.push({file, view, label, index, ankleAdvanceDeg: frame.ankleAdvanceDeg});
+        const flexion = track.lumbarFlexion
+          ? ' · поясница +' + frame.lumbarFlexDeg.toFixed(2).replace('.', ',') + '° · пробный вариант'
+          : ' · фиксированная опора';
+        pictures.push(reportImage(file, label + ' · голени +' + angle + '°' + flexion));
+        views.push({file, view, label, index, ankleAdvanceDeg: frame.ankleAdvanceDeg,
+          ...track.lumbarFlexion && {lumbarFlexDeg: frame.lumbarFlexDeg}});
+
       }
     }
   } finally {

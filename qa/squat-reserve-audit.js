@@ -18,12 +18,33 @@ window.__squatReserveAudit=async(reference=null)=>{
   const {renderCtBilateralAxialTrack}=await import("/qa/ct-bilateral-axial-view.mjs");
   const track=reference.axial;
   if(track.rigReference!==model.reference)throw Error("Axial CT reference mismatch");
-  const report=await auditCtBilateralAxialSurfaces({THREE,meshes,tracks:{rigid:track},
+  const tracks={rigid:track};
+  if(reference.lumbarTrial){
+   const {buildCtBilateralLumbarTrack,ctBilateralLumbarJointOrder}=await import("/qa/ct-bilateral-lumbar-flex.mjs");
+   const {visualSquatMeshKey}=await import("/qa/ct-visual-squat-orbit.mjs");
+   const ids=new Map(track.meshKeys.map((key,i)=>[key,i]));
+   const axialGroups=new Set(["CTNeck","CTThorax","CTSkull"]);
+   const axialMeshes=meshes.filter(o=>o.isMesh&&axialGroups.has(o.userData.group)&&ids.has(visualSquatMeshKey(o)));
+   const standingAnchorsM=Object.fromEntries(ctBilateralLumbarJointOrder(model.order).map(({parent,joint})=>{
+    const candidates=axialMeshes.filter(o=>o.userData.body===parent);
+    if(candidates.length!==1)throw Error("Missing unique parent mesh for registered lumbar anchor "+joint);
+    const o=candidates[0],registered=model.anchors.get(joint)?.a;
+    if(!registered)throw Error("Missing registered lumbar joint "+joint);
+    const rest=ctFrame(ref,parent).multiply(new THREE.Matrix4().makeScale(...o.userData.scale));
+    const standing=new THREE.Matrix4().fromArray(track.frames[0].matrices[ids.get(visualSquatMeshKey(o))]);
+    const point=registered.clone().applyMatrix4(standing.multiply(rest.invert()));
+    return [joint,point.toArray()];
+   }));
+   tracks.flexed=buildCtBilateralLumbarTrack({rigidTrack:track,jointOrder:model.order,standingAnchorsM,maxFlexDeg:2});
+  }
+  const report=await auditCtBilateralAxialSurfaces({THREE,meshes,tracks,
    buildTree:o=>collisionTree(o,MeshBVH),testPair:collisionHit,locateDepth:depthLines});
   const savedLinks=jointRoot.visible;
   jointRoot.visible=false;
   try{
-   return {report,...renderCtBilateralAxialTrack({THREE,scene,camera,orbit,meshes,reportImage,track})};
+   return {report,candidate:tracks.flexed,...renderCtBilateralAxialTrack({
+    THREE,scene,camera,orbit,meshes,reportImage,track:tracks.flexed??track,
+   })};
   }finally{jointRoot.visible=savedLinks;}
  }
  if(reference?.ctBilateralSurface){

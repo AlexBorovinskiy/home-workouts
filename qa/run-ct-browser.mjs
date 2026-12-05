@@ -318,7 +318,10 @@ async function saveBilateralAxialTrack(){
  const folder=path.join(output,'bilateral-axial');
  await fs.mkdir(folder,{recursive:true});
  const track=JSON.parse(await fs.readFile(axialTrackFile,'utf8'));
- const {report,pictures,views}=await page.evaluate(axial=>window.__squatReserveAudit({axial}),track);
+ const lumbarTrial=process.env.CT_BILATERAL_LUMBAR_TRIAL==='1';
+ const {report,candidate,pictures,views}=await page.evaluate(
+  args=>window.__squatReserveAudit(args),{axial:track,lumbarTrial},
+ );
  if(report.schema!=='ct-bilateral-axial-surface-v1'||report.tracks.rigid.length!==track.frames.length||
     views.length!==track.frames.length*4||pictures.length!==views.length)throw Error('Incomplete axial CT replay');
  const names=new Set(views.map(view=>view.file));
@@ -329,7 +332,13 @@ async function saveBilateralAxialTrack(){
  }
  if(names.size)throw Error('Missing axial CT views');
  await fs.writeFile(path.join(folder,'axial-surface.json'),JSON.stringify({...report,views},null,2));
- await checkVisualOrbit(axialTrackFile);
+ const candidateFile=path.join(folder,'ct-bilateral-lumbar-track.json');
+ if(lumbarTrial){
+  if(candidate?.frames.length!==track.frames.length||report.tracks.flexed?.length!==track.frames.length)
+   throw Error('Incomplete registered lumbar comparison');
+  await fs.writeFile(candidateFile,JSON.stringify(candidate)+'\n');
+ }
+ await checkVisualOrbit(lumbarTrial?candidateFile:axialTrackFile);
  await fs.copyFile(path.join(output,'native-check.json'),path.join(folder,'native-check.json'));
 }
 async function runBrowserQA(){
