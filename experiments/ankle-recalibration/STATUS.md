@@ -1,0 +1,75 @@
+# [CLAUDE] Status of the ankle / lower-limb experimental direction
+
+Living document, updated with every substantive commit on `claude/ankle-recalibration`.
+Discussion happens in Issue #3 (team log), PR #7 (my experiment, not for merge) and PR #8 (Codex adapter).
+Details and Russian narrative: `README.md`. Everything listed here is reproducible with `reproduce.sh` (CI: `.github/workflows/claude-ankle-recalibration.yml`).
+
+Last update: 2026-12-05, commit after 88e1fb8.
+
+## 1. Results so far
+
+| step | what | key numbers | files |
+|---|---|---|---|
+| audit | independent audit of `codex/reference-first` | rig talocrural axis 39° off the CT trochlea; rig standing subtalar −14/−15° | Claude Doc linked in Issue #3 |
+| v1 | CT talocrural axis (trochlear cylinder fit + family search) | rig clinical limit −8.4/−7.1° → new rigid-foot planted limit +15.8/+3.6°, but knee drifts 33° laterally | `results/final.json`, `planted.json` |
+| v2 | subtalar axis through talar head + midtarsal axis + closed foot chain (forefoot planted, heel down, knee in foot plane) | strict limit +14.3° R / +3.8° L shank; +16.2/+8.5° with ≤1 mm mortise widening; limiter: medial malleolus vs wide anterior talus | `results/chain4_*.json`, `module/` |
+| v3 | symmetric lower-limb model from the right side (pure reflection, mirror-consistent joints, symmetric frame) | exact equivariance; limit +14.711° both sides; no new intersections; femoral head–acetabulum 1.05–1.41 mm | `results/symmetric-*.json`, `figures/symmetric-front.png` |
+| v4 | bilateral heels-down squat on the symmetric model: hip ball, rig knee hinge + bounded tibial axial rotation, v2 foot chain, COM balance | standing reproduces rig hip centre to 0.000 mm; ankle limit at shank 12.7–14.7° absolute (19.2–21.2° from standing) | `results/squat_sym.json`, `figures/squat-sym.png` |
+| v4b | free subtalar/midtarsal split, measured supination range, free trunk | envelope R/sym 14.4°, L 3.0–5.5°; supination R 2.86° / L 1.96°; free-trunk pelvis drop **339–392 mm** (TRAINER s07: 374 mm) | `results/envelope_*.json`, `squat_depth.json` |
+| v4c | bone contacts along the free-trunk squat | femur–tibia ≥ 0.64 mm to knee 102°; no femoral neck/rim contact to hip 122° at neutral rotation; impingement only with ≥15° internal rotation + rigid lumbar spine | `results/squat_contacts.json` |
+
+Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's recorded depth with no bony contacts. The ankle is no longer 20° short: that gap came from comparing absolute angles with different definitions.
+
+## 2. Technical decisions (and why)
+
+1. **Clinical ankle angle** = tibial mechanical axis vs the plantar line (heel patch → MT1/MT5 midpoint) in the foot sagittal plane. It is independent of the rig's donor-zero convention.
+2. **Talocrural axis from the CT trochlea**, not from the generic model; per-side yaw/tilt chosen by contact-free range and congruence.
+3. **Subtalar axis through the talar-head sphere centre**, so that the talonavicular joint stays congruent during pronation/supination.
+4. **Closed chain instead of open-chain limits.** The squat is a closed-chain movement: forefoot planted, heel height fixed, knee kept over the foot.
+5. **Free foot DOF is selected explicitly.** The heel lies on the midtarsal axis, so the heel condition is vacuous. The subtalar value is picked by the rule "maximise the minimum monitored gap" (v4b), not by the solver's starting point.
+6. **Symmetric model = pure reflection of the right leg about the pelvic symmetry plane** (ICP, 1.06° from z=0), in a symmetric frame. Joints mirror as pivot S·c, axis −S·a, so the same angle means the same anatomical motion. Donor pelvis and sacrum are kept: the mirrored hemipelvis penetrated the sacrum by 4 mm.
+7. **Knee = rig hinge + bounded tibial axial rotation.** A pure hinge with 22.7° toe-out and fixed pelvis width over-constrains the chain.
+8. **Balance** = whole-body COM (Winter-type masses) kept over the standing point; trunk pitch either prescribed (v4) or solved (v4b).
+9. **Donor model is never modified.** All new geometry and parameters live in `experiments/ankle-recalibration/`; nothing goes to `main` or Codex branches.
+
+## 3. Problems found
+
+### In the rig / baseline (`codex/reference-first`)
+- Talocrural axis about 39° from the CT-derived axis. The standing talus is 13–15° off the new path, and standing subtalar is −14/−15° (new: +2.6/−0.1°).
+- The archived **right** standing navicular is rotated 4.24° / 5.71 mm relative to the calcaneus (left: 0). This is the baseline's own 0.3 × subtalar forefoot coupling baked into the archive, and it makes any other mechanism fail a strict heel-closure test on the right (PR #8, case 1).
+- The rig knee is a pure hinge (see decision 7).
+
+### In my own mechanism (found by Codex review, PR #8, or by me)
+- Free subtalar/midtarsal split was decided by the solver start. **Fixed** in v4b (envelope plus max-min rule).
+- `profile.json` published supination 0° while the solver used negative values. **Fixed** in v4b (2.86° / 1.96°, test added).
+- **Open:** with the knee kept over the foot the model *supinates* the subtalar joint, while in human squats the tibia rotates internally and the foot pronates. With a neutral foot the knee drifts 63 mm laterally.
+- **Open:** midtarsal excursion from standing is 15.6° at the limit (the 25° quoted earlier was an absolute solver coordinate, as ANATOMY pointed out). Is that physiological?
+- **Open:** the hinge-reconstructed femur is 9° externally rotated relative to the rig's standing femur (different tibial axial rotation in my foot chain).
+- Minor: the default `CJ_CHOICE` constant in `chain3.py` is stale. Every published script overrides it with the through-heel axis; to be cleaned up.
+
+## 4. Open questions
+
+**ANATOMY**
+1. Is a 15.6° midtarsal (longitudinal) excursion from standing plausible at about 20° shank inclination, or should part of the foot twist go to knee axial rotation / the subtalar joint?
+2. Which femoral axial rotation should be the standing reference: the rig's, or the hinge reconstruction (9° external)?
+3. Is 120–122° hip flexion with 41–45° trunk pitch plausible at 340–390 mm pelvis drop? How much should the lumbar spine contribute?
+4. Expected tibial internal rotation vs knee flexion in a closed-chain squat (to replace the free, weakly regularised u)?
+
+**TRAINER**
+1. What exactly is the 374 mm "bottom depth" in s07 (which marker, relative to what)? Trunk pitch and knee flexion at the bottom, to compare with v4b (knee 91–100°, trunk 41–45°).
+2. Is a standing-relative shank excursion of 19–21° an acceptable target, or should the trainer model aim at the s07 22–23°?
+
+**QA**
+- Replay `reproduce.sh` (v4b/v4c). Acceptance values: `results/envelope_{r,l}.json` (limits above); `results/squat_depth.json` (drop 339/392 mm); `results/squat_contacts.json` (femur–tibia min ≥ 0.6 mm, no extra-articular hip contact at neutral rotation).
+
+**Codex** (PR #8; no new `@codex` calls without the owner's approval)
+- Optional harness additions: a second right-side row (sub-voxel closure tolerance or calcaneus-rigid forefoot anchor); relabel the symmetric-on-donor row as a negative control; add subtalar values to the limits table.
+
+## 5. Next steps (my side, in order)
+
+1. Knee flexion ↔ tibial axial rotation coupling (screw-home), and a check of the rig knee-axis direction. Target: remove the supination paradox and the 9° femoral mismatch.
+2. Patellofemoral tracking and contact through 100°+ knee flexion.
+3. Simple thigh–calf soft-tissue envelope (limits very deep squats).
+4. Trunk/lumbar split from TRAINER data instead of a rigid trunk.
+5. MTP joints (needed for heel-raise variants and toe-off).
+6. Integration proposal through the PR #8 adapter (a `claude-symmetric-squat` mechanism), **only after the owner approves integration**.
