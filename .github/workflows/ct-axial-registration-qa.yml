@@ -1,0 +1,110 @@
+name: CT axial registration comparison
+on:
+  push:
+    branches: ['codex/joint-first-axial-registration']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ct-axial-registration-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/codex/joint-first-axial-registration'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium and run joint tests
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install chromium
+          node --test qa/*.test.mjs
+      - uses: actions/cache@v4
+        with:
+          path: .qa-cache/fhs.zip
+          key: fhs-zenodo-18259702-4x-v1
+      - name: Verify the archived standing pose and prepare the FHS registration input
+        run: |
+          mkdir -p .qa-cache
+          if ! test -s .qa-cache/fhs.zip; then
+            curl --fail --location --retry 2 --connect-timeout 20 --max-time 180 'https://zenodo.org/records/18259702/files/FHS_dataset_4.x.zip?download=1' -o .qa-cache/fhs.zip.part
+            mv .qa-cache/fhs.zip.part .qa-cache/fhs.zip
+          fi
+          python3 -m zipfile -t .qa-cache/fhs.zip
+          cd .qa-cache
+          curl --silent --show-error --fail --location --retry 3 'https://github.com/AlexBorovinskiy/home-workouts/raw/c18e4435fd9ea47f28aec3a5f232bdfd1f122453/bilateral-axial-ct.zip' -o bilateral-axial-ct.zip
+          unzip -p bilateral-axial-ct.zip ct-bilateral-axial-track.json > ct-bilateral-axial-track.json
+          unzip -p bilateral-axial-ct.zip axial-surface.json > axial-surface.json
+          sha256sum --check <<'DIGESTS'
+          461f115e40c6066153e9171d3c9138d8641121de6adcaa41edd646352a89c701  ct-bilateral-axial-track.json
+          f6bd3bab3991301925ceb8d675dbab3edf6c9d58f7187e627b9b3c8ee1087c03  axial-surface.json
+          DIGESTS
+      - name: Compare original CT surfaces, registered surfaces and archived standing
+        env:
+          CT_AXIAL_REGISTRATION: '1'
+        run: node qa/run-ct-browser.mjs
+      - name: Verify the matched renders and record their source
+        run: |
+          cd qa-results/axial-registration
+          jq -e '(.registration|length)==9 and all(.registration[]; (.stlSha256|test("^[a-f0-9]{64}$")) and .maximumResidualMm < 0.01) and (.views|length)==15 and all(.stages[]; (.pairs|length)==9 and all(.pairs[]; .directionDisagrees == false and .truncated != true))' axial-registration.json
+          report=$(sha256sum axial-registration.json | cut -d' ' -f1)
+          jq -n --arg source "$GITHUB_SHA" --arg digest "$report" --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{sourceCommit:$source,reportSha256:$digest,workflowRun:$run}' > source.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ct-axial-registration
+          path: qa-results/axial-registration/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ct-axial-registration-diagnostics
+          path: qa-results/
+          if-no-files-found: warn
+  publish:
+    needs: replay
+    if: github.ref == 'refs/heads/codex/joint-first-axial-registration'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ct-axial-registration
+          path: ${{ runner.temp }}/ct-axial-registration
+      - name: Publish the checked CT comparison
+        run: |
+          folder="$RUNNER_TEMP/ct-axial-registration"
+          test "$(jq -r .sourceCommit "$folder/source.json")" = "$GITHUB_SHA"
+          (
+            cd "$folder"
+            printf '%s  %s\n' "$(jq -r .reportSha256 source.json)" axial-registration.json | sha256sum --check
+            python3 -m zipfile -c "$RUNNER_TEMP/ct-axial-registration.zip" ./*.json ./*.jpg
+          )
+          ref=refs/heads/preview/ct-axial-registration
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --no-tags origin "$ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan ct-axial-registration-preview
+          else
+            exit 1
+          fi
+          cp "$RUNNER_TEMP/ct-axial-registration.zip" .
+          cp "$folder"/*.json "$folder"/*.jpg .
+          printf '# CT axial registration comparison\n\nOriginal donor, registered CT and archived standing. Amber lines trace intersections of the original bone triangles. Source: %s\n' "$GITHUB_SHA" > README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md ./*.json ./*.jpg ct-axial-registration.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish CT axial registration comparison from $GITHUB_SHA"
+            git push origin "HEAD:$ref"
+          fi

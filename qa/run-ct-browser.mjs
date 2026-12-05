@@ -30,7 +30,8 @@ const softContactRequested=process.env.CT_SOFT_CONTACT_STANCE==='1';
 const plantedLegRequested=process.env.CT_PLANTED_LEG==='1';
 const bilateralSurfaceRequested=process.env.CT_BILATERAL_SURFACE==='1';
 const axialTrackFile=process.env.CT_BILATERAL_AXIAL_TRACK;
-if([visualRequested,ankleRequested,nominalStanceRequested,softContactRequested,plantedLegRequested,bilateralSurfaceRequested,Boolean(axialTrackFile),Boolean(retargetInput)].filter(Boolean).length>1)
+const axialRegistrationRequested=process.env.CT_AXIAL_REGISTRATION==='1';
+if([visualRequested,ankleRequested,nominalStanceRequested,softContactRequested,plantedLegRequested,bilateralSurfaceRequested,Boolean(axialTrackFile),axialRegistrationRequested,Boolean(retargetInput)].filter(Boolean).length>1)
  throw Error('Choose a single CT audit mode');
 const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
 if(pixelConfig&&!retargetInput?.smoke)throw Error('CT pelvis pixel picks require REFERENCE_CT_SMOKE=1');
@@ -341,6 +342,23 @@ async function saveBilateralAxialTrack(){
  await checkVisualOrbit(lumbarTrial?candidateFile:axialTrackFile);
  await fs.copyFile(path.join(output,'native-check.json'),path.join(folder,'native-check.json'));
 }
+async function saveAxialRegistration(){
+ const folder=path.join(output,'axial-registration');
+ await fs.mkdir(folder,{recursive:true});
+ const [standing,published]=await Promise.all(['ct-bilateral-axial-track','axial-surface'].map(async name=>
+  JSON.parse(await fs.readFile(path.join('.qa-cache',name+'.json'),'utf8'))));
+ const {report,pictures}=await page.evaluate(axialRegistration=>window.__squatReserveAudit({axialRegistration}),{standing,published});
+ if(report.schema!=='ct-axial-registration-v1'||report.views.length!==15||pictures.length!==15)
+  throw Error('Incomplete axial registration audit');
+ const names=new Set(report.views.map(view=>view.file));
+ for(const {name,data} of pictures){
+  if(!names.delete(name)||!/^registration-(donor|registered|standing)-(sagittal|posterior|oblique|l2l1|l5s1)\.jpg$/.test(name)||
+     typeof data!=='string'||data.length<1000)throw Error('Invalid axial registration render '+name);
+  await fs.writeFile(path.join(folder,name),Buffer.from(data,'base64'));
+ }
+ if(names.size)throw Error('Missing axial registration views');
+ await fs.writeFile(path.join(folder,'axial-registration.json'),JSON.stringify(report,null,2));
+}
 async function runBrowserQA(){
  await waitServer();
  browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
@@ -379,6 +397,10 @@ async function runBrowserQA(){
  monitor=setInterval(async()=>{try{const s=JSON.stringify(await snapshot());if(s!==previous){previous=s;log('PROGRESS',s)}}catch{}},20000);
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatch');return !!window.__unifiedSurfaceQA?.rigReport&&b&&!b.disabled},{},{timeout:20*60*1000,polling:2000});
  log('RIG READY',await snapshot());
+ if(axialRegistrationRequested){
+  await saveAxialRegistration();
+  return;
+ }
  if(axialTrackFile){
   await saveBilateralAxialTrack();
   return;

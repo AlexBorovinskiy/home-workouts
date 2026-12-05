@@ -8,7 +8,7 @@ const pairSpecs = [
   {bones: ['pelvis_r', 'pelvis_l'], joint: 'pubic-symphysis'},
 ];
 
-function findAxialMeshes(meshes) {
+export function findAxialMeshes(meshes) {
   function one(name, accept) {
     const matches = meshes.filter(mesh => mesh.isMesh && accept(mesh.userData));
     if (matches.length !== 1) throw Error('Missing or ambiguous registered axial mesh ' + name);
@@ -103,7 +103,7 @@ function compareHits(current, baseline) {
  * the scene's segment, triangle count, coplanarity and truncation fields.
  */
 export async function auditCtBilateralAxialSurfaces({
-  THREE, meshes, tracks, buildTree, testPair, locateDepth,
+  THREE, meshes, tracks, buildTree, testPair, locateDepth, captureSegments,
 }) {
   const entries = findAxialMeshes(meshes);
   const rigid = prepareTrack(THREE, tracks.rigid, entries);
@@ -136,6 +136,7 @@ export async function auditCtBilateralAxialSurfaces({
         const localization = hit && (forward
           ? locateDepth(treeA, treeB, relative, worldA)
           : locateDepth(treeB, treeA, worldB.clone().invert().multiply(worldA), worldB));
+        if (localization && captureSegments) captureSegments(t, a + '–' + b, localization.segments);
         return {
           pair: a + '–' + b, bones: [a, b], joint, hit, directionDisagrees: forward !== reverse,
           maxRelativeMatrixErrorFromStanding,

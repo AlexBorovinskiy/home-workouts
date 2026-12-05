@@ -9,10 +9,44 @@ window.__squatReserveAudit=async(reference=null)=>{
   $("#kneeAxis").checked=true;$("#kneeFix").checked=false;
  }
  if(!model?.hipLimit||!$("#hipLimitFix").checked)throw Error("Integrated rig inactive");
- if(reference?.ctBilateralSurface||reference?.axial){
+ if(reference?.ctBilateralSurface||reference?.axial||reference?.axialRegistration){
   if(!rigActive())throw Error("Integrated CT rig inactive");
  }else if(!axisModel||!$("#kneeAxis").checked)throw Error("Calibrated knee axis inactive");
  const {MeshBVH}=await import("https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.5/build/index.module.js");collisionSelfTest(MeshBVH);depthSelfTest(MeshBVH);
+ if(reference?.axialRegistration){
+  const {compareCtAxialRegistration}=await import("/qa/ct-axial-registration.mjs");
+  const {standing,published}=reference.axialRegistration;
+  if(ctReport?.reference!==model.reference)throw Error("Axial donor registration reference mismatch");
+  const donorToWorld=new THREE.Matrix4().makeTranslation(...ctReport.commonTranslationM)
+   .multiply(new THREE.Matrix4().fromArray(ctReport.axes));
+  async function loadDonor(mesh){
+   const {body,group,side}=mesh.userData;
+   let file,url;
+   if(group==="CTPelvis"){
+    const source=hipCTSources.find(candidate=>candidate.side===side);
+    if(!source)throw Error("Missing donor hip source "+side);
+    file=source.file;url=hipCTBase+source.dir+"/"+file+"?download=true";
+   }else{
+    const index=ctNames.indexOf(body);
+    if(index<0)throw Error("Missing donor axial source "+body);
+    file=ctFileCandidates(index)[0];url=ctBase+file+"?download=true";
+   }
+   const bytes=await ctCachedBytes(url);
+   const digest=await crypto.subtle.digest("SHA-256",bytes);
+   const stlSha256=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,"0")).join("");
+   const geometry=ctLoader.parse(bytes);
+   geometry.scale(.001,.001,.001);
+   return {mesh:new THREE.Mesh(geometry,mesh.material),source:{file,url,stlSha256}};
+  }
+  const savedLinks=jointRoot.visible;
+  jointRoot.visible=false;
+  try{
+   return await compareCtAxialRegistration({THREE,meshes,standing,published,donorToWorld,
+    reference:model.reference,loadDonor,scene,camera,orbit,reportImage,
+    registeredWorld:o=>ctFrame(ref,o.userData.body).multiply(new THREE.Matrix4().makeScale(...o.userData.scale)),
+    buildTree:o=>collisionTree(o,MeshBVH),testPair:collisionHit,locateDepth:depthLines});
+  }finally{jointRoot.visible=savedLinks;}
+ }
  if(reference?.axial){
   const {auditCtBilateralAxialSurfaces}=await import("/qa/ct-bilateral-axial-surface.mjs");
   const {renderCtBilateralAxialTrack}=await import("/qa/ct-bilateral-axial-view.mjs");
