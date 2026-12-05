@@ -1,0 +1,387 @@
+{
+  "schema": "bonehub-raw-axial-v1",
+  "source": {
+    "dataset": "BoneHub/visible-human-3d-models",
+    "revision": "9cdfccfc74a42ea657c2adf055513e6371239f49",
+    "subtree": "visible_human_3d_models/CT/Mesh/01_Male/SPINAL_COLUMN",
+    "license": "CC BY 4.0"
+  },
+  "priorLoader": "f8d9cd80f2c02fc5b5e5d49de425c3c06c47f8cc:unified-rig/ankle-qa-ct.html",
+  "frame": "Original common donor STL coordinates with uniform millimetre-to-metre conversion.",
+  "method": "All original triangles, two directed MeshBVH casts, nearest triangle-surface distance for separated pairs.",
+  "scope": "Sampled mesh geometry at the acquired donor pose.",
+  "libraries": {
+    "three": "0.186.1",
+    "meshBVH": "0.9.5"
+  },
+  "controls": {
+    "separatedTrianglePairs": 0,
+    "intersectingTrianglePairs": 15
+  },
+  "bones": [
+    {
+      "file": "SACRUM.stl",
+      "rawSTLSha256": "4116fafe69784fc314d97b14eb1ae6b5fb69c56bdc046064f0c78c2f5350fbc8",
+      "rawSTLBytes": 7057484,
+      "rawPositionSha256": "749f19b885806fcb8b9ba09ffad068657a6e0c4b24c983adf8ac0167394c710c",
+      "triangleCount": 141148,
+      "scaledPositionSha256": "cdff1e38beffa11ecaf000f5231156a081f3a5765e5821a74a2e40c3ab862beb",
+      "donorBoundsMm": {
+        "min": [
+          197.61395454406738,
+          229.3945699930191,
+          974.8657941818237
+        ],
+        "max": [
+          316.8175518512726,
+          346.1000919342041,
+          1130.244493484497
+        ]
+      }
+    },
+    {
+      "file": "VERTEBRA_L5.stl",
+      "rawSTLSha256": "f9375582f3ca7f2efe85cdf238db890edfd4e8151776969e35985ea50edc23a2",
+      "rawSTLBytes": 2536084,
+      "rawPositionSha256": "d05634b6dad37e9ec8d9e0e9d7030de4fac13857a84d6249d186e3f3c58a5920",
+      "triangleCount": 50720,
+      "scaledPositionSha256": "dc0acd5015e77f9a6a2b2ac64f1cd1bfb098d57d9b4977646148ca1fcb0a251e",
+      "donorBoundsMm": {
+        "min": [
+          210.55760979652405,
+          214.6696150302887,
+          1107.8366041183472
+        ],
+        "max": [
+          308.6601793766022,
+          303.4193813800812,
+          1153.2714366912842
+        ]
+      }
+    },
+    {
+      "file": "VERTEBRA_L4.stl",
+      "rawSTLSha256": "03e8d57856d875dfd0cab8d25b807da76eb837ea6399fdf4b39eed584c1e346a",
+      "rawSTLBytes": 2587484,
+      "rawPositionSha256": "b6c64071162b431b2da58dbd3228ff5fd611d79ee76c8a9e5573ab50efcea855",
+      "triangleCount": 51748,
+      "scaledPositionSha256": "b3bea8fb8c80f163b7038d1292965b8f8494711a8a921913312ba63a81ef1f9e",
+      "donorBoundsMm": {
+        "min": [
+          212.1526300907135,
+          215.2026891708374,
+          1136.476993560791
+        ],
+        "max": [
+          309.6591830253601,
+          304.97682094573975,
+          1188.2638931274414
+        ]
+      }
+    },
+    {
+      "file": "VERTEBRA_L3.stl",
+      "rawSTLSha256": "43bed3cb8d4289c74af2fbdf44f5b057e9505ae88abea713897c9af27a85b420",
+      "rawSTLBytes": 2607884,
+      "rawPositionSha256": "462ba8c7c26ed38a1f090eab82f3b76911fdaedafdbf48e3aef5a94ff7c33d13",
+      "triangleCount": 52156,
+      "scaledPositionSha256": "bcbb090c4f2bf6a739cdc9585f9692ddf0d774e0df64061481edc6ac1f86d5ce",
+      "donorBoundsMm": {
+        "min": [
+          211.59246563911438,
+          220.2785462141037,
+          1168.5127019882202
+        ],
+        "max": [
+          309.7361624240875,
+          311.6181194782257,
+          1227.5437116622925
+        ]
+      }
+    },
+    {
+      "file": "VERTEBRA_L2.stl",
+      "rawSTLSha256": "6f755ad863f15a9d39e074296e3f5cd596de4aa831d7e72087ce2dc4c00b708c",
+      "rawSTLBytes": 2402884,
+      "rawPositionSha256": "931f6046ec41413716c5a3e2011c9c7a58edede56d56ab04dd88e20f3b310632",
+      "triangleCount": 48056,
+      "scaledPositionSha256": "7abfebd3906f08253225da90acab1e1ccc520725b33c44eda6b193dfaa4e64ad",
+      "donorBoundsMm": {
+        "min": [
+          213.38549256324768,
+          229.3102592229843,
+          1205.6151628494263
+        ],
+        "max": [
+          303.0679523944855,
+          318.1515336036682,
+          1265.971064567566
+        ]
+      }
+    },
+    {
+      "file": "VERTEBRA_L1.stl",
+      "rawSTLSha256": "a2a2a0092ba872998dc0ccdb828a7c4549212a13c1d7e589a438a37dc1ed38e8",
+      "rawSTLBytes": 2192484,
+      "rawPositionSha256": "dc0ced73a2f5ed6a2efa8df0666f152cda442a6ae52526ac976d5b2153f47ab2",
+      "triangleCount": 43848,
+      "scaledPositionSha256": "104d5577e4fb2f3fe7c7485ea442702fb377a131b276b31d900cd63d7cad02d5",
+      "donorBoundsMm": {
+        "min": [
+          219.06468272209167,
+          238.6590838432312,
+          1240.9889698028564
+        ],
+        "max": [
+          294.7066128253937,
+          323.6066997051239,
+          1300.6997108459473
+        ]
+      }
+    },
+    {
+      "file": "VERTEBRA_T12.stl",
+      "rawSTLSha256": "0fc17af8cfe98b7ec2947ae459b44d3e619ad4dc76b0fd0d05f1362ca56bcfee",
+      "rawSTLBytes": 1794884,
+      "rawPositionSha256": "e34130acdb9fad8b21070ddde625d94679ca1ac57321efc5baa82682a5e37c00",
+      "triangleCount": 35896,
+      "scaledPositionSha256": "cbea5de59b05a2ea1968dbf51db8a4c4455b2d1b644cc51981e649b0afa3aa6f",
+      "donorBoundsMm": {
+        "min": [
+          230.24554550647736,
+          247.99415469169617,
+          1283.7613821029663
+        ],
+        "max": [
+          278.00253033638,
+          327.6960849761963,
+          1333.0246210098267
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "S1–L5",
+      "forward": {
+        "trianglePairs": 678,
+        "nonSegmentPairs": 0,
+        "segmentBoundsDonorMm": {
+          "min": [
+            233.09691148999832,
+            264.2858355484522,
+            1107.8508639845738
+          ],
+          "max": [
+            282.536088044684,
+            295.5932180734704,
+            1126.3039219715063
+          ]
+        }
+      },
+      "reverse": {
+        "trianglePairs": 678,
+        "nonSegmentPairs": 0,
+        "segmentBoundsDonorMm": {
+          "min": [
+            233.09691148999832,
+            264.2858355484522,
+            1107.8508639845738
+          ],
+          "max": [
+            282.536088044684,
+            295.5932180734704,
+            1126.3039219715063
+          ]
+        }
+      },
+      "directedCountsAgree": true,
+      "closestSurfaceMm": 0
+    },
+    {
+      "pair": "L5–L4",
+      "forward": {
+        "trianglePairs": 46,
+        "nonSegmentPairs": 0,
+        "segmentBoundsDonorMm": {
+          "min": [
+            238.67098541986803,
+            265.9953121341513,
+            1138.960861186198
+          ],
+          "max": [
+            276.4260980849173,
+            272.4981318115182,
+            1149.739681528759
+          ]
+        }
+      },
+      "reverse": {
+        "trianglePairs": 46,
+        "nonSegmentPairs": 0,
+        "segmentBoundsDonorMm": {
+          "min": [
+            238.67098541986803,
+            265.9953121341513,
+            1138.960861186198
+          ],
+          "max": [
+            276.4260980849173,
+            272.4981318115182,
+            1149.739681528759
+          ]
+        }
+      },
+      "directedCountsAgree": true,
+      "closestSurfaceMm": 0
+    },
+    {
+      "pair": "L4–L3",
+      "forward": {
+        "trianglePairs": 121,
+        "nonSegmentPairs": 0,
+        "segmentBoundsDonorMm": {
+          "min": [
+            242.3180511595973,
+            276.337851210631,
+            1177.6108841769637
+          ],
+          "max": [
+            276.3205171091275,
+            280.9488799572366,
+            1184.1269729407363
+          ]
+        }
+      },
+      "reverse": {
+        "trianglePairs": 121,
+        "nonSegmentPairs": 0,
+        "segmentBoundsDonorMm": {
+          "min": [
+            242.3180511595973,
+            276.337851210631,
+            1177.6108841769637
+          ],
+          "max": [
+            276.3205171091275,
+            280.9488799572366,
+            1184.1269729407363
+          ]
+        }
+      },
+      "directedCountsAgree": true,
+      "closestSurfaceMm": 0
+    },
+    {
+      "pair": "L3–L2",
+      "forward": {
+        "trianglePairs": 196,
+        "nonSegmentPairs": 0,
+        "segmentBoundsDonorMm": {
+          "min": [
+            244.41671761320097,
+            281.1706586042168,
+            1210.321272209131
+          ],
+          "max": [
+            273.46902005179686,
+            290.1137883143653,
+            1220.2200875088722
+          ]
+        }
+      },
+      "reverse": {
+        "trianglePairs": 196,
+        "nonSegmentPairs": 0,
+        "segmentBoundsDonorMm": {
+          "min": [
+            244.41671761320097,
+            281.1706586042168,
+            1210.321272209131
+          ],
+          "max": [
+            273.46902005179686,
+            290.1137883143653,
+            1220.2200875088722
+          ]
+        }
+      },
+      "directedCountsAgree": true,
+      "closestSurfaceMm": 0
+    },
+    {
+      "pair": "L2–L1",
+      "forward": {
+        "trianglePairs": 189,
+        "nonSegmentPairs": 0,
+        "segmentBoundsDonorMm": {
+          "min": [
+            242.07129440222408,
+            295.42492398305797,
+            1249.4650267492686
+          ],
+          "max": [
+            272.06112257145395,
+            301.6547405137104,
+            1259.7193947763178
+          ]
+        }
+      },
+      "reverse": {
+        "trianglePairs": 189,
+        "nonSegmentPairs": 0,
+        "segmentBoundsDonorMm": {
+          "min": [
+            242.07129440222408,
+            295.42492398305797,
+            1249.4650267492686
+          ],
+          "max": [
+            272.06112257145395,
+            301.6547405137104,
+            1259.7193947763178
+          ]
+        }
+      },
+      "directedCountsAgree": true,
+      "closestSurfaceMm": 0
+    },
+    {
+      "pair": "L1–T12",
+      "forward": {
+        "trianglePairs": 126,
+        "nonSegmentPairs": 0,
+        "segmentBoundsDonorMm": {
+          "min": [
+            240.84119946022767,
+            299.0528219553255,
+            1287.1932882620956
+          ],
+          "max": [
+            270.2352078289571,
+            304.7318094433924,
+            1295.7569598609948
+          ]
+        }
+      },
+      "reverse": {
+        "trianglePairs": 126,
+        "nonSegmentPairs": 0,
+        "segmentBoundsDonorMm": {
+          "min": [
+            240.84119946022767,
+            299.0528219553255,
+            1287.1932882620956
+          ],
+          "max": [
+            270.2352078289571,
+            304.7318094433924,
+            1295.7569598609948
+          ]
+        }
+      },
+      "directedCountsAgree": true,
+      "closestSurfaceMm": 0
+    }
+  ]
+}
