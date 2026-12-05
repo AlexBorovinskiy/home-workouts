@@ -19,6 +19,8 @@ def sweep_wide(C,rot0,phi0,psi0,kmax=40):
         Tt=C.world3(rot,*x)[0]; g=C.gaps3(rot,*x)
         rows.append(dict(k=float(k),phi=float(x[0]),psi=float(x[1]),shank_fwd=shank(C,Tt)[0],knee_res_mm=float(res(x)[0]*10),**{a:float(b) for a,b in g.items()}))
     return rows
+import chain as _chain
+if os.environ.get('STJ_AXIS'): _chain.STJ_CHOICE[sys.argv[1]]=json.loads(os.environ['STJ_AXIS'])
 s=sys.argv[1]; TARGETS=[float(a) for a in sys.argv[2:]] or [-27,-22,-17,-12,-7]
 L=Leg(s); C0=chain3.Chain3(s); chain3.CJ_CHOICE[s]=unit(C0.sc-tf(C0.A0[3],L.lm['heel'])).tolist(); C=chain3.Chain3(s)
 UP=np.array([0,1.0,0])
@@ -47,4 +49,4 @@ for A in TARGETS:
     out['rows'].append(rec); n20=[n for n in neutral if n['k']==20][0]
     print('A %5.1f | res %s | standing rot %.1f STJ %.1f heel-roll %.1f min gap %.2f | neutral @+20 knee lat %.0f mm | strict +%d shank %.1f (from standing %.1f) STJ %.1f limiter %s'%(
         A,np.round(r.fun,3),rot0,phi0,psi0,min(g[q] for q in KEYS),n20['knee_lat_mm'],lr['k'],lr['shank_fwd'],lr['shank_fwd']-sh_t,lr['phi'],rec['strict']['limiter']),flush=True)
-json.dump(out,open(f'results/neutral_foot_{s}.json','w'),indent=1)
+out['stj_axis']=list(map(float,C.sax)); json.dump(out,open(f'results/neutral_foot_{s}{os.environ.get("TAG","")}.json','w'),indent=1)

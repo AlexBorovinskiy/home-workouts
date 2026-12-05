@@ -46,5 +46,8 @@ if [ "${QUICK:-0}" != 1 ]; then
   MORTISE_MM=1 TAG=_mortise python3 analysis/yaw_sensitivity.py r 0 5 8 10 15
   for d in 10 15 20; do python3 analysis/fibula_mobility.py r $d; done
   python3 analysis/neutral_foot.py r -27 -24 -21 -18 -15
+  python3 analysis/stj_reselect.py
+  STJ_AXIS='[-0.866,-0.5,0.0]' TAG=_stjA python3 analysis/neutral_foot.py r -27 -22 -17 -12
+  STJ_AXIS='[-0.862,-0.5,0.088]' TAG=_stjB python3 analysis/neutral_foot.py r -27 -22 -17 -12
 fi
 node --test module/ct-ankle-anatomical.test.mjs
