@@ -1,0 +1,164 @@
+{
+  "status": "diagnostic candidate",
+  "meshCount": 160,
+  "frameCount": 17,
+  "stableMatricesPerFrame": 45,
+  "pairCount": 9,
+  "directedCasts": 612,
+  "maxFlexDeg": 2,
+  "maxAttachmentErrorMm": 8.355647268464521e-14,
+  "standingCrossings": [
+    "sacrum–lumbar5",
+    "lumbar5–lumbar4",
+    "lumbar4–lumbar3",
+    "lumbar3–lumbar2",
+    "lumbar2–lumbar1",
+    "lumbar1–thoracic12"
+  ],
+  "comparison": {
+    "added": [],
+    "cleared": [
+      {
+        "t": 1.05,
+        "pair": "lumbar5–lumbar4"
+      },
+      {
+        "t": 1.2,
+        "pair": "lumbar5–lumbar4"
+      },
+      {
+        "t": 1.3499999999999999,
+        "pair": "lumbar5–lumbar4"
+      }
+    ],
+    "increasedCountSamples": 15,
+    "firstIncrease": {
+      "t": 0.15,
+      "pair": "lumbar2–lumbar1",
+      "before": 189,
+      "after": 192,
+      "truncated": false
+    },
+    "changedCountSamples": 57,
+    "directionDisagreement": 0,
+    "truncated": 0,
+    "peak": [
+      {
+        "pair": "sacrum–lumbar5",
+        "rigidHits": 65,
+        "flexedHits": 65,
+        "segmentBoundsWorldMm": {
+          "min": [
+            -7.051045036842535,
+            96.0850024232675,
+            -19.029113226022318
+          ],
+          "max": [
+            -6.726094726399221,
+            101.54978328486955,
+            -16.972450223992688
+          ]
+        }
+      },
+      {
+        "pair": "lumbar5–lumbar4",
+        "rigidHits": 46,
+        "flexedHits": 0,
+        "segmentBoundsWorldMm": null
+      },
+      {
+        "pair": "lumbar4–lumbar3",
+        "rigidHits": 121,
+        "flexedHits": 91,
+        "segmentBoundsWorldMm": {
+          "min": [
+            2.4416294163449384,
+            161.57724414757092,
+            -16.220616403723575
+          ],
+          "max": [
+            7.32093735941395,
+            167.7217095761437,
+            17.153535407176914
+          ]
+        }
+      },
+      {
+        "pair": "lumbar3–lumbar2",
+        "rigidHits": 196,
+        "flexedHits": 148,
+        "segmentBoundsWorldMm": {
+          "min": [
+            -1.4895508805993842,
+            198.51516297577618,
+            -14.103721843127213
+          ],
+          "max": [
+            3.558666140414106,
+            205.16004979031965,
+            14.949163510534856
+          ]
+        }
+      },
+      {
+        "pair": "lumbar2–lumbar1",
+        "rigidHits": 189,
+        "flexedHits": 190,
+        "segmentBoundsWorldMm": {
+          "min": [
+            -7.51239083407293,
+            236.4486348056941,
+            -12.817700298213827
+          ],
+          "max": [
+            -0.9754015960837109,
+            245.89798794724481,
+            17.219485707994718
+          ]
+        }
+      },
+      {
+        "pair": "lumbar1–thoracic12",
+        "rigidHits": 126,
+        "flexedHits": 126,
+        "segmentBoundsWorldMm": {
+          "min": [
+            -3.9915313924061486,
+            273.7391533847511,
+            -11.05994421019063
+          ],
+          "max": [
+            0.6436205478279472,
+            282.8988996956453,
+            18.327232405696765
+          ]
+        }
+      },
+      {
+        "pair": "sacrum–pelvis_r",
+        "rigidHits": 0,
+        "flexedHits": 0,
+        "segmentBoundsWorldMm": null
+      },
+      {
+        "pair": "sacrum–pelvis_l",
+        "rigidHits": 0,
+        "flexedHits": 0,
+        "segmentBoundsWorldMm": null
+      },
+      {
+        "pair": "pelvis_r–pelvis_l",
+        "rigidHits": 0,
+        "flexedHits": 0,
+        "segmentBoundsWorldMm": null
+      }
+    ]
+  },
+  "support": {
+    "rigidMinimumCompressedMm": 6.980032704803207,
+    "flexedMinimumCompressedMm": 6.980032704803207,
+    "rigidPeakCompressedMm": 18.914720626414237,
+    "flexedPeakCompressedMm": 24.45737473138066,
+    "flexedFirstOutside": null
+  }
+}
