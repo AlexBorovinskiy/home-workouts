@@ -118,6 +118,10 @@ const mechanisms = createMechanisms(inputs.atlas);
 const symmetric = mechanisms['claude-symmetric'];
 const sameInputs = {...mechanisms, 'claude-symmetric': inDonorFrame(symmetric)};
 const comparison = {}, geometryProtocols = {};
+const rightHeelSensitivity = {
+  side: 'r', heelToleranceMm: .5, mechanisms: {},
+  scope: 'Heel-height observation sensitivity on the exact archived right forefoot. The knee closure and zero penetration thresholds stay strict.',
+};
 for (const side of sides) {
   const anatomy = inputs.sides[side];
   const geometry = createGeometryMetrics(anatomy);
@@ -135,6 +139,14 @@ for (const side of sides) {
     for (const [name, mechanism] of Object.entries(sameInputs)) {
       console.error('Identical donor inputs:', side, name);
       comparison[side].mechanisms[name] = await solveClosedChain({mechanism, side, anatomy, geometry});
+    }
+    if (side === rightHeelSensitivity.side) {
+      for (const [name, mechanism] of Object.entries(sameInputs)) {
+        console.error('Right heel sensitivity:', name);
+        rightHeelSensitivity.mechanisms[name] = await solveClosedChain({
+          mechanism, side, anatomy, geometry, heelToleranceMm: rightHeelSensitivity.heelToleranceMm,
+        });
+      }
     }
   } finally { geometry.dispose(); }
 }
@@ -179,11 +191,12 @@ console.log(JSON.stringify({
     clinical: 'ANATOMY signed shank inclination plus pitch of the heel-to-mid-metatarsal line in its sagittal plane.',
     geometry: 'Signed nearest-vertex gap and independent BVH triangle-pair count, evaluated on the same poses.',
     strictLimit: 'Last contiguous pose from fitted standing at 1 degree input steps with closed geometric constraints and all signed gaps >= 0.',
+    symmetricOnDonor: 'Negative control for transferring mirrored-right axes to the original donor bones, especially the unmatched left geometry.',
     symmetry: 'Right-derived mirrored anatomy in a separate control. Both meshes and poses are reflected.',
   },
   trainerMarkerProxyPeakDeg: {r: 37.24, l: 35.52,
     source: 'https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7422625289',
     scope: 'Marker-proxy values, distinct from these joint-centre angles.'},
-  geometryProtocols, comparison, symmetry: {...symmetry, runs: mirroredRuns,
+  geometryProtocols, comparison, rightHeelSensitivity, symmetry: {...symmetry, runs: mirroredRuns,
     additionalPoseGrid: {sampledPerSide: mirrorGrid.r.length, maximumGridGapDifferenceMm, sides: mirrorGrid}}, historical,
 }, null, 2));

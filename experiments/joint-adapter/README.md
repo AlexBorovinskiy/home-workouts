@@ -17,8 +17,8 @@ geometric closure and had nonnegative signed gaps in all seven tested pairs.
 | Mechanism | Right donor side | Left donor side |
 |---|---|---|
 | Baseline | No admitted starting pose. Minimum signed gap −0.326 mm with 0 triangle crossings | −8.314° shank at 0° advance. At +1°, the knee shifts 1.685 mm laterally |
-| Claude donor | No admitted starting pose. Right heel height residual −0.176 mm | **+2.892°** shank at +12° advance. At +13°, talus–navicular gap −0.259 mm and 8 triangle-pair crossings |
-| Claude symmetric axes on the same donor bones | No admitted starting pose. Right heel height residual −0.176 mm | No admitted starting pose. Tibia–talus gap −2.269 mm with 805 triangle-pair crossings across all pairs |
+| Claude donor | No admitted starting pose. Right heel height residual −0.176 mm | **+2.892°** shank at +12° advance and 0° subtalar. At +13°, talus–navicular gap −0.259 mm and 8 triangle-pair crossings |
+| Negative control with symmetric axes on the original donor bones | No admitted starting pose. Right heel height residual −0.176 mm | No admitted starting pose. Tibia–talus gap −2.269 mm with 805 triangle-pair crossings across all pairs |
 
 The common run retains the exact archived forefoot matrices on each donor side.
 The closure test uses a numerical residual of 0.00001 mm for the archived heel
@@ -33,6 +33,32 @@ normal-based estimator. The independent BVH count uses the original triangles.
 Both columns of evidence are retained, including the right baseline discrepancy.
 The historical relative criterion appears separately as `fittedStandingSigned`.
 [ANATOMY definition](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7421595961)
+
+At the left Claude donor limit, the midtarsal input is +8.967°. The
+fitted starting subtalar input is +0.437° and the sampled endpoint sits
+on the 0° subtalar bound. The limit therefore describes the recorded
+subtalar and midtarsal path. Claude's later profile and envelope study
+are separate revisions. [Independent review](https://github.com/AlexBorovinskiy/home-workouts/pull/8#pullrequestreview-6201373380) · [Claude's follow-up](https://github.com/AlexBorovinskiy/home-workouts/pull/8#issuecomment-7434776746)
+
+### Right heel-height sensitivity
+
+This separate run admits an archived heel residual of up to 0.50 mm. The
+actual forefoot placement, knee closure at 0.00001 mm, and both surface
+metrics are the same as in the strict run. The tolerance is below the
+native donor CT sample spacing. [Donor CT geometry](https://github.com/AlexBorovinskiy/home-workouts/tree/627c04c5243ba5695f3cdf878546434b2d76a387)
+
+| Mechanism | Last pose at zero signed penetration with closure | Subtalar / midtarsal input | Heel residual |
+|---|---|---|---|
+| Baseline | Negative signed gap in the starting stance | −14.136° / 0° at the rejected start | <0.001 mm in magnitude |
+| Claude donor | **+12.761°** shank, +20.886° from fitted standing, at +25° talocrural advance | +0.103° / +23.509° | −0.176 mm |
+| Negative control with symmetric axes on the right donor bones | +12.758° shank at +25° talocrural advance | +0.060° / +23.442° | −0.176 mm |
+
+In the right Claude donor run, the last admitted pose has a +0.235 mm
+minimum signed gap and zero triangle crossings. At +26° advance the
+subtalar and midtarsal inputs reach 0° and +25°. The knee moves 0.318 mm
+from its fitted plane offset while the minimum signed gap is still
++0.165 mm. That sample fails the knee closure criterion. These results
+describe the frozen joint bounds and the recorded coupled path.
 
 ## Claude reference and symmetric control
 

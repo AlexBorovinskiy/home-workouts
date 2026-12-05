@@ -151,8 +151,10 @@ function samplingSteps(extent, increment) {
 
 export async function solveClosedChain({
   mechanism, side, anatomy, geometry, stepDeg = 1, maxAdvanceDeg = 45,
+  heelToleranceMm = closingToleranceMm,
 }) {
-  if (!(stepDeg > 0) || !Number.isFinite(stepDeg) || !(maxAdvanceDeg >= 0) || !Number.isFinite(maxAdvanceDeg)) {
+  if (!(stepDeg > 0) || !Number.isFinite(stepDeg) || !(maxAdvanceDeg >= 0) || !Number.isFinite(maxAdvanceDeg) ||
+      !Number.isFinite(heelToleranceMm) || heelToleranceMm < 0) {
     throw Error('Invalid closed-chain protocol');
   }
   const ranges = Object.fromEntries(jointNames.map(joint => [joint, mechanism.range(side, joint)]));
@@ -200,7 +202,7 @@ export async function solveClosedChain({
     const geometryClear = !surfaces.anySurfaceIntersection;
     const heelErrorFromArchiveMm = (heelPoint.y - chain.target.heelPoint.y) * 1000;
     const constraints = Math.abs(kneePlaneChangeMm) <= closingToleranceMm &&
-      Math.abs(heelErrorFromArchiveMm) <= closingToleranceMm;
+      Math.abs(heelErrorFromArchiveMm) <= heelToleranceMm;
     const row = {
       ankleAdvanceDeg, talocruralDeg: talocrural, subtalarDeg: correction[0], midtarsalDeg: correction[1],
       ...metrics, constraints, kneePlaneChangeMm, kneeForwardTravelMm: kneeTravel.dot(chain.forward) * 1000,
@@ -225,6 +227,6 @@ export async function solveClosedChain({
     protocol: 'bounded', side, stepDeg, shankTargetDeg: chain.target.fixedFootShankInclinationDeg,
     standingShankErrorDeg: initial.fixedFootShankInclinationDeg - chain.target.fixedFootShankInclinationDeg,
     standingHeelErrorMm: standShellShift, standingKneePlaneErrorMm: standKneeDelta,
-    ranges, closingToleranceMm, limits, failures, rows,
+    ranges, closingToleranceMm, heelToleranceMm, limits, failures, rows,
   };
 }
