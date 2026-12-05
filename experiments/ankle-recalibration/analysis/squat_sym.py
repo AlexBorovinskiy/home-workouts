@@ -1,4 +1,5 @@
-"""Bilateral heels-down squat on the symmetric model (v4, experimental).
+"""couple=c imposes tibial internal rotation of c deg per deg of knee flexion (u = -c*(flex-flex0); u>0 is tibial EXTERNAL rotation relative to the femur).
+Bilateral heels-down squat on the symmetric model (v4, experimental).
 Right leg solved; the left leg is its exact mirror (data_sym), so one solve gives both sides.
 Joints: hip = ball at the rig hip centre; knee = rig ct-knee hinge plus a bounded tibial axial
 rotation u (|u|<=20 deg, weakly regularised); ankle-foot = claude v2 chain (talocrural, subtalar,
@@ -48,12 +49,12 @@ def com_x(C,s,rot,phi,psi,theta_deg):
     th=np.radians(theta_deg); hat=s['H']+HAT_COM*np.array([np.sin(th),np.cos(th),0])
     th_c=s['H']+0.433*(s['K']-s['H']); sh_c=s['K']+0.433*(A-s['K'])
     m=MASS; return (m['hat']*hat[0]+m['thigh']*th_c[0]+m['shank']*sh_c[0])/(m['hat']+m['thigh']+m['shank'])
-def sweep_squat3(C,k_list,heel0,lat0,Hz,x0,comx0,trunk=lambda sh:sh,wu=0.02,wlat=1.0,wphi=0.0,phi0=6.0):
+def sweep_squat3(C,k_list,heel0,lat0,Hz,x0,comx0,trunk=lambda sh:sh,wu=0.02,wlat=1.0,wphi=0.0,phi0=6.0,couple=None,flex0=0.95):
     rows=[];x=np.array(x0,float)
     for k in k_list:
         def res(v):
             s=state2(C,k,*v); hl=tf(s['Tc'],C.heel_local); sh=shank(C,s['Tt'])[0]-SH0
-            return np.r_[(hl[1]-heel0)*1000,(s['H'][2]-Hz)*1000,wlat*((s['K']-hl)@C.lat-lat0)*1000,(com_x(C,s,k,v[0],v[1],trunk(sh))-comx0)*1000,wu*v[3],wphi*(v[0]-phi0)]
+            return np.r_[(hl[1]-heel0)*1000,(s['H'][2]-Hz)*1000,wlat*((s['K']-hl)@C.lat-lat0)*1000,(com_x(C,s,k,v[0],v[1],trunk(sh))-comx0)*1000,(wu*v[3] if couple is None else 10.0*(v[3]+couple*(-v[2]-flex0))),wphi*(v[0]-phi0)]
         r=least_squares(res,x,bounds=([-6,-25,-150,-20],[40,25,10,20])); x=r.x
         s=state2(C,k,*x); g=C.gaps3(k,x[0],x[1]); sh=shank(C,s['Tt'])
         rows.append(dict(rot=float(k),clin=float(C.J.clinical(C.rel3(k,x[0],x[1])[0])),stj=x[0],cj=x[1],knee=x[2],tibrot=x[3],res=float(np.abs(r.fun[[0,1,3]]).max()),kneelat=float(((s['K']-tf(s['Tc'],C.heel_local))@C.lat-lat0)*1000),

@@ -4,7 +4,7 @@ Living document, updated with every substantive commit on `claude/ankle-recalibr
 Discussion happens in Issue #3 (team log), PR #7 (my experiment, not for merge) and PR #8 (Codex adapter).
 Details and Russian narrative: `README.md`. Everything listed here is reproducible with `reproduce.sh` (CI: `.github/workflows/claude-ankle-recalibration.yml`).
 
-Last update: 2026-12-05, commit after 88e1fb8.
+Last update: 2026-12-05 (v4d).
 
 ## 1. Results so far
 
@@ -16,6 +16,7 @@ Last update: 2026-12-05, commit after 88e1fb8.
 | v3 | symmetric lower-limb model from the right side (pure reflection, mirror-consistent joints, symmetric frame) | exact equivariance; limit +14.711° both sides; no new intersections; femoral head–acetabulum 1.05–1.41 mm | `results/symmetric-*.json`, `figures/symmetric-front.png` |
 | v4 | bilateral heels-down squat on the symmetric model: hip ball, rig knee hinge + bounded tibial axial rotation, v2 foot chain, COM balance | standing reproduces rig hip centre to 0.000 mm; ankle limit at shank 12.7–14.7° absolute (19.2–21.2° from standing) | `results/squat_sym.json`, `figures/squat-sym.png` |
 | v4b | free subtalar/midtarsal split, measured supination range, free trunk | envelope R/sym 14.4°, L 3.0–5.5°; supination R 2.86° / L 1.96°; free-trunk pelvis drop **339–392 mm** (TRAINER s07: 374 mm) | `results/envelope_*.json`, `squat_depth.json` |
+| v4d | knee axis check; flexion ↔ tibial rotation coupling; transverse orientation of axes | rig knee axis = condylar GCA within 1.3°; v4's free tibial rotation was non-physiological (external); coupling does not fix knee drift; claude talocrural axis is 38.6° external to the knee axis (rig: ~0°; literature roughly 6–28°) → likely cause of lateral knee drift | `results/knee_axis_check.json`, `squat_coupled.json` |
 | v4c | bone contacts along the free-trunk squat | femur–tibia ≥ 0.64 mm to knee 102°; no femoral neck/rim contact to hip 122° at neutral rotation; impingement only with ≥15° internal rotation + rigid lumbar spine | `results/squat_contacts.json` |
 
 Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's recorded depth with no bony contacts. The ankle is no longer 20° short: that gap came from comparing absolute angles with different definitions.
@@ -42,7 +43,8 @@ Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's 
 ### In my own mechanism (found by Codex review, PR #8, or by me)
 - Free subtalar/midtarsal split was decided by the solver start. **Fixed** in v4b (envelope plus max-min rule).
 - `profile.json` published supination 0° while the solver used negative values. **Fixed** in v4b (2.86° / 1.96°, test added).
-- **Open:** with the knee kept over the foot the model *supinates* the subtalar joint, while in human squats the tibia rotates internally and the foot pronates. With a neutral foot the knee drifts 63 mm laterally.
+- **Open, cause identified (v4d):** with the knee kept over the foot the model *supinates* the subtalar joint; with a neutral foot the knee drifts 46–81 mm laterally. The knee hinge is fine (GCA within 1.3°), and physiological tibial internal rotation does not change knee position. The suspect is my talocrural axis yaw: 38.6° external to the knee axis, 35.3° external to the foot transverse axis. The rig's axis is the opposite extreme (about 0° tibial torsion).
+- v4's free tibial axial rotation converged to non-physiological *external* tibial rotation with flexion. Replaced by an explicit coupling option (`couple=c`).
 - **Open:** midtarsal excursion from standing is 15.6° at the limit (the 25° quoted earlier was an absolute solver coordinate, as ANATOMY pointed out). Is that physiological?
 - **Open:** the hinge-reconstructed femur is 9° externally rotated relative to the rig's standing femur (different tibial axial rotation in my foot chain).
 - Minor: the default `CJ_CHOICE` constant in `chain3.py` is stale. Every published script overrides it with the through-heel axis; to be cleaned up.
@@ -50,6 +52,7 @@ Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's 
 ## 4. Open questions
 
 **ANATOMY**
+0. (v4d, priority) What transverse-plane talocrural axis orientation should the trainer model use relative to the knee axis (tibial torsion proxy) and to the foot long axis? CT trochlea fit gives 38.6° / 35.3°; the rig has ~0°; literature values I found range ~6–28°.
 1. Is a 15.6° midtarsal (longitudinal) excursion from standing plausible at about 20° shank inclination, or should part of the foot twist go to knee axial rotation / the subtalar joint?
 2. Which femoral axial rotation should be the standing reference: the rig's, or the hinge reconstruction (9° external)?
 3. Is 120–122° hip flexion with 41–45° trunk pitch plausible at 340–390 mm pelvis drop? How much should the lumbar spine contribute?
@@ -67,7 +70,7 @@ Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's 
 
 ## 5. Next steps (my side, in order)
 
-1. Knee flexion ↔ tibial axial rotation coupling (screw-home), and a check of the rig knee-axis direction. Target: remove the supination paradox and the 9° femoral mismatch.
+1. ~~Knee axis check and flexion ↔ tibial rotation coupling~~ (done in v4d: the knee is not the cause). **Now:** sensitivity of the ankle limit and knee path to rotating the talocrural axis 10–25° internally while keeping trochlear congruence; refit the trochlea as a cone/frustum rather than a cylinder.
 2. Patellofemoral tracking and contact through 100°+ knee flexion.
 3. Simple thigh–calf soft-tissue envelope (limits very deep squats).
 4. Trunk/lumbar split from TRAINER data instead of a rigid trunk.
