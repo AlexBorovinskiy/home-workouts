@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {join} from 'node:path';
 
-const [url, type = 'chromium', screenshot] = process.argv.slice(2);
+const [url, type = 'chromium', screenshot, mediaBase = url] = process.argv.slice(2);
 assert(url && ['chromium', 'webkit'].includes(type), 'Pass a phone preview URL and chromium or webkit');
 const runtimeModules = process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES;
 const drivers = runtimeModules ? createRequire(import.meta.url)(join(runtimeModules, 'playwright')) : await import('playwright');
@@ -62,11 +62,12 @@ try {
   const timings = await page.evaluate(() => ({bottomTime: CT_REPLAY.frames[168].t,
     holdUntil: CT_REPLAY.frames[168].holdUntil, duration: CT_REPLAY.frames.at(-1).t}));
   assert.deepEqual(timings, {bottomTime: 2.000168, holdUntil: 2.5, duration: 4.5});
-  assert.equal(await page.locator('.phone-clips a').count(), 3);
+  const clipLinks = await page.locator('.phone-clips a').evaluateAll(links => links.map(link => link.href));
+  assert.deepEqual(clipLinks, ['side', 'front', 'oblique'].map(view => new URL(`squat-r5-${view}.mp4`, mediaBase).href));
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
   console.log(JSON.stringify({url, engine: type, profile: 'iPhone 13 viewport and touch',
     meshes: initial.meshCount, frames: initial.frameCount, triangles: initial.triangles,
-    depthMm: bottom.depthMm, exactReturn: true, drag: true, scrub: true, videoLinks: 3,
+    depthMm: bottom.depthMm, exactReturn: true, drag: true, scrub: true, videoLinks: clipLinks.length,
     externalRequests: external.length, ...timings}, null, 2));
 } finally { await browser.close(); }

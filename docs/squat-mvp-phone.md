@@ -30,5 +30,9 @@ node qa/check-squat-mvp-phone.mjs http://127.0.0.1:39072/index.html chromium
 node qa/render-squat-mvp-clips.mjs http://127.0.0.1:39072/index.html phone
 ```
 
+Для веб-публикации передайте четвёртым аргументом сборщику HTTPS-адрес
+каталога с MP4, если видео обслуживает отдельный сервер. Каталог должен
+отвечать на запросы диапазонов с типом `video/mp4`.
+
 КТ-поверхности предоставлены BoneHub по CC BY 4.0. Лицензии Three.js и
 fflate входят в комплект.

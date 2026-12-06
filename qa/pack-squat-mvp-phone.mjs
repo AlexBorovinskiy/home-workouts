@@ -4,8 +4,14 @@ import {copyFile, mkdir, readFile, stat, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {gzipSync} from 'node:zlib';
 
-const [input, output, fflateFolder] = process.argv.slice(2);
+const [input, output, fflateFolder, mediaBase] = process.argv.slice(2);
 assert(input && output && fflateFolder, 'Pass the reduced player, the publication folder and the fflate npm package folder');
+const mediaUrl = mediaBase ? new URL(mediaBase) : undefined;
+if (mediaUrl) assert(mediaUrl.protocol === 'https:' && mediaUrl.pathname.endsWith('/'), 'Use an HTTPS directory for video delivery');
+function clipHref(view) {
+  const file = `squat-r5-${view}.mp4`;
+  return mediaUrl ? new URL(file, mediaUrl).href.replaceAll('&', '&amp;') : file;
+}
 await mkdir(output, {recursive: true});
 
 const read = file => readFile(join(input, file));
@@ -68,9 +74,10 @@ const html = originalHtml.replace(assetTags, scripts.map(file => `<script defer 
   .phone-clips span{color:#c3cee2}.phone-clips a{color:#bfd2ff}
   </style>`)
   .replace('</main>', `<nav class="phone-clips" aria-label="Видео приседания">
-    <span>Видео</span><a href="squat-r5-side.mp4">Сбоку</a><a href="squat-r5-front.mp4">Спереди</a>
-    <a href="squat-r5-oblique.mp4">Три четверти</a>
-  </nav>\n</main>`);
+    <span>Видео</span><a href="${clipHref('side')}">Сбоку</a><a href="${clipHref('front')}">Спереди</a>
+    <a href="${clipHref('oblique')}">Три четверти</a>
+  </nav>\n</main>`)
+  .replace(/^[\t ]+$/gm, '');
 await write('index.html', html);
 
 const files = ['index.html', 'viewer.js', 'three-offline.js', ...scripts];
