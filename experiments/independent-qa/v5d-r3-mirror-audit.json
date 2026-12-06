@@ -1,0 +1,22 @@
+{
+  "ref": "01717f7f568d9c03990b8d25de9eb3b5b095019c",
+  "path": "experiments/ankle-recalibration/results/squat_frames_v5d_r3.json",
+  "blob": "6b5850c99be0e639ec85409c159a77dde157e106",
+  "result": {
+    "frames": 85,
+    "matrices": 1190,
+    "mirror": 0,
+    "orth": 5.829314808636354e-11,
+    "deterr": 5.0317083832851495e-11,
+    "plant": 0,
+    "closure": 0,
+    "minDt": 0.030672010085004864,
+    "comZ": 0
+  },
+  "controls": {
+    "mirror": 0.010000000000000002,
+    "plant": 0.0050000000000000044,
+    "reflection": 2.000000000050317
+  },
+  "limitations": "Matrix coefficients only; no mesh winding, heel contact, native left or anatomical validation. Native left calcaneocuboid 0.52 mm unresolved. COM excludes feet and arms. JS executed; Node CLI not run."
+}
