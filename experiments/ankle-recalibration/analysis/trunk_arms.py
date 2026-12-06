@@ -10,7 +10,7 @@ import os,sys,json
 import numpy as np
 from scipy.optimize import brentq
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.join(HERE,'..')
-F=json.load(open(os.path.join(ROOT,'results','squat_frames_v5d_r4.json')))
+FR_IN=os.environ.get('FRAMES','squat_frames_v5d_r4.json'); F=json.load(open(os.path.join(ROOT,'results',FR_IN)))
 M=dict(hat=0.678,thigh=0.100,shank=0.0465,arms=0.10); M['ht']=M['hat']-M['arms']
 SH_LEN=0.52; ARM_COM=0.32; ARM_LEN=0.62; HAT_COM=0.34
 X_HT=(M['hat']*HAT_COM-M['arms']*(SH_LEN-ARM_COM))/M['ht']      # head+trunk COM above the hip line (arms hanging gives HAT_COM)
@@ -37,9 +37,9 @@ for f in fr:
 def last(s): return max([r for r in rows if r['schedule']==s],key=lambda r:r['drop_mm'])
 summ={s:dict(bottom_trunk_pitch_deg=last(s)['trunk_pitch_deg'],legs_solve_trunk_deg=last(s)['trunk_pitch_legs_deg'],shoulder_bottom=last(s)['shoulder'],hand_bottom=last(s)['hand']) for s in ('arms_hanging','arms_forward_ramp','arms_forward_full')}
 check=max(abs(r['trunk_pitch_deg']-r['trunk_pitch_legs_deg']) for r in rows if r['schedule']=='arms_along_trunk')
-out=dict(revision=2,changes_r2=['all 337 r4 rows per schedule incl. ascent (QA MVP-06)'],source='results/squat_frames_v5d_r4.json',masses=M,lengths=dict(shoulder_above_hip_m=SH_LEN,arm_com_from_shoulder_m=ARM_COM,arm_length_m=ARM_LEN,head_trunk_com_m=X_HT),
+out=dict(revision=2,changes_r2=['all 337 r4 rows per schedule incl. ascent (QA MVP-06)'],source='results/'+FR_IN,masses=M,lengths=dict(shoulder_above_hip_m=SH_LEN,arm_com_from_shoulder_m=ARM_COM,arm_length_m=ARM_LEN,head_trunk_com_m=X_HT),
          arms_hanging_reproduces_leg_solve_deg=check,summary=summ,rows=rows)
-json.dump(out,open(os.path.join(ROOT,'results','trunk_arms_r4.json'),'w'),indent=1)
+json.dump(out,open(os.path.join(ROOT,'results',os.environ.get('OUT','trunk_arms_r4.json')),'w'),indent=1)
 print('arms along trunk vs leg solve max diff %.2e deg'%check); print('rows per schedule',len([r for r in rows if r['schedule']=='arms_forward_ramp']))
 for s,v in summ.items(): print(s,'bottom trunk %.1f deg (leg solve %.1f)'%(v['bottom_trunk_pitch_deg'],v['legs_solve_trunk_deg']),'shoulder',np.round(v['shoulder_bottom'],3),'hand',np.round(v['hand_bottom'],3))
 mid=[r for r in rows if r['schedule']=='arms_forward_ramp' and r['direction']=='descent']; i=len(mid)//2; print('ramp mid: t %.2f drop %.0f flex %.0f trunk %.1f (legs %.1f)'%(mid[i]['t'],mid[i]['drop_mm'],mid[i]['shoulder_flexion_deg'],mid[i]['trunk_pitch_deg'],mid[i]['trunk_pitch_legs_deg']))

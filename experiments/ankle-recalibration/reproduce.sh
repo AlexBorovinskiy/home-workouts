@@ -41,6 +41,9 @@ python3 analysis/export_frames.py
 if [ "${QUICK:-0}" != 1 ]; then
   STANDING_FILE=standing_v5c_knee2.json TAG=_knee2_dense K_STEP=0.25 F_STEP=0.5 A_STAND=-24 python3 analysis/squat_v5.py
   SRC=squat_v5_A-24_knee2_dense.json OUT=squat_frames_v5d_r4.json REVISION=4 python3 analysis/export_frames.py
+  HIPZ_W=10 STANDING_FILE=standing_v5c_knee2.json TAG=_knee2_dense_hz K_STEP=0.25 F_STEP=0.5 A_STAND=-24 python3 analysis/squat_v5.py
+  SRC=squat_v5_A-24_knee2_dense_hz.json OUT=squat_frames_v5d_r5.json REVISION=5 python3 analysis/export_frames.py
+  FRAMES=squat_frames_v5d_r5.json OUT=trunk_arms_r5.json python3 analysis/trunk_arms.py
 fi
 # v4b: closed-chain envelope over the free subtalar/midtarsal split (slow: ~3 min per side)
 if [ "${QUICK:-0}" != 1 ]; then
