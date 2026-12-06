@@ -35,6 +35,7 @@ Last update: 2026-12-06 (v5).
 | v5b–c | knee varus/valgus compliance; free stance | ±5–8° knee varus/valgus does not resolve v5. **Freeing the stance resolves it exactly:** the rig stance has heel centres 203 mm from the mid-plane (≈40 cm apart, hips ±90 mm), which causes the valgus tilt. With feet under the hips (≈96 mm) and toe-out ≈22°, the neutral foot (A=−24°: subtalar +10°, heel roll 0°) plus knee over the foot line plus a pure hinge knee is consistent; min gap 0.66 mm. Open: knee hyperextended 5.5° with the rig sagittal shank | `results/standing_v5b_w*.json`, `standing_v5c.json` |
 | v5 | bilateral squat, new foot mechanism, hip-width stance | whole chain physiological (calcaneal eversion 13–16°, tibial IR vs calcaneus 6–8° and vs femur ≈6°, knee drift ≤60 mm), no femoral bony contacts. A=−22°: mortise limit at shank **26.4° abs / 33.1° from standing**, knee 105°, pelvis drop **388 mm** with trunk ∥ shank (s07: 374 mm); free trunk 449 mm. A=−24°: 19.1°/25.7°, free trunk 351 mm. Open: heel roll +20–24° (midtarsal), standing knee hyperextension 5.5° | `results/squat_v5_A*.json` |
 | v5d | standing with 2° knee flexion instead of the rig shank | exact at A=−24° (shank −2.8°); squat: mortise limit 26.6° abs / 29.4° from standing, knee 96°, drop 325 mm (trunk ∥ shank), free trunk 446 mm; no femoral contacts. Hyperextension removed; heel roll still ≈+22° | `results/standing_v5c_knee2.json`, `squat_v5_A-24_knee2.json` |
+| v6 (time-boxed) | TMT twist to share heel roll | negative: τ stays ≈0–1° because the 2nd-MT axis does not pass through the heel contact, so τ lifts the heel. Heel roll stays +21.8°. **Mechanism frozen at v5d** for the whole-body squat; heel roll documented as a lumped midtarsal/heel-pad/forefoot compliance | `results/squat_v6_A-24_knee2.json` |
 | v4c | bone contacts along the free-trunk squat | femur–tibia ≥ 0.64 mm to knee 102°; no femoral neck/rim contact to hip 122° at neutral rotation; impingement only with ≥15° internal rotation + rigid lumbar spine | `results/squat_contacts.json` |
 
 Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's recorded depth with no bony contacts. The ankle is no longer 20° short: that gap came from comparing absolute angles with different definitions.
@@ -99,7 +100,8 @@ Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's 
    - COM, pelvis drop and contact margins.
 
    Codex consumes it; the v5d result is the first version.
-2. **Heel roll, time-boxed to one iteration (now):** share the heel roll with the TMT twist (`chain_tmt.py`), aiming at midtarsal ≤ 15°. Whatever the result, the mechanism version is frozen afterwards; remaining deviations are documented, not chased.
-3. **Ascent and timing:** a smooth descent/ascent time profile (0 → bottom → 0) with joint velocities, so the visual squat is continuous rather than a pose list.
+2. ~~**Heel roll, time-boxed**~~ (v6: negative; v5d frozen). Previously: share the heel roll with the TMT twist (`chain_tmt.py`), aiming at midtarsal ≤ 15°. Whatever the result, the mechanism version is frozen afterwards; remaining deviations are documented, not chased.
+3. ~~**Ascent and timing**~~ (cosine-eased descent/hold/ascent is in `squat_frames_v5d.json`). Previously: a smooth descent/ascent time profile (0 → bottom → 0) with joint velocities, so the visual squat is continuous rather than a pose list.
 4. **Trunk/pelvis coupling with the spine:** pelvis tilt and lumbar share as inputs from Codex's spine model once available (currently 100%/50% bounds).
-5. **Later:** patellofemoral tracking, MTP joints, adapter integration (only with owner approval).
+5. **Now: patella for the visual squat.** Patella kinematics (follows the femoral trochlea with constant patellar-tendon length) added to the frames file, so the knee looks right in the viewer.
+6. **Later:** MTP joints, adapter integration (only with owner approval).

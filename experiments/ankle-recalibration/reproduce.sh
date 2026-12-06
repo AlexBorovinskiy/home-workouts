@@ -61,6 +61,7 @@ if [ "${QUICK:-0}" != 1 ]; then
   A_STAND=-24 python3 analysis/squat_v5.py; A_STAND=-22 python3 analysis/squat_v5.py
   KNEE_STAND=2 A_LIST=-24,-22,-20 python3 analysis/standing_v5c.py
   STANDING_FILE=standing_v5c_knee2.json TAG=_knee2 A_STAND=-24 python3 analysis/squat_v5.py
+  STANDING_FILE=standing_v5c_knee2.json TAG=_knee2 A_STAND=-24 python3 analysis/squat_v6.py
   for d in 0 20 40 60; do TAG=_stjB STJ_AXIS=$B OUT=_couple0.5_drift$d COUPLE_C=0.5 KNEE_DRIFT_MM=$d python3 analysis/rearfoot_path.py r -22; done
 fi
 node --test module/ct-ankle-anatomical.test.mjs
