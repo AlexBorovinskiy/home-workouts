@@ -59,7 +59,7 @@ function backup(local,remote){
 }
 function validToken(){return !!token&&Date.now()<tokenExpires-30000}
 function dirty(){try{return !meta.fingerprint||snapshot(db)!==snapshot(JSON.parse(meta.fingerprint))}catch(e){return true}}
-function statusLabel(){return busy?'Отправка…':blocked?'Нужна сверка':dirty()?'Ожидает отправки':meta.at?'Синхронизировано':'Локально'}
+function statusLabel(){return busy?'Отправка…':blocked?'Нужна сверка':dirty()?(validToken()?'Ожидает отправки':'Локально · нужен вход'):meta.at?'Синхронизировано':'Локально'}
 function indicator(){
  const p=document.getElementById('cloud-mini');if(p){p.textContent='☁ '+statusLabel();p.title=status}
 }
@@ -164,7 +164,12 @@ async function synchronize(allowCreate=false){
    guard(run);
    if(snapshot(db)===before&&!activeWorkout()&&!editId){
      if(snapshot(next)!==before)applyLocal(next)
-   }else pending=true;
+   }else{
+     // Do not advance the common ancestor until this device also has the
+     // reconciled state; otherwise remote additions may look like deletions.
+     meta.fileId=id;delete meta.createId;storeMeta();pending=true;
+     note('Облачная копия проверена. На телефоне появились новые изменения — повторим сверку.');return
+   }
    meta.fileId=id;delete meta.createId;finishSync(next);
    note('Синхронизировано: '+next.sessions.length+' тренировок. '+(base?'':'Первая сверка без удаления записей.'))
  }catch(e){
@@ -212,9 +217,9 @@ const originalRenderData=renderData;
 renderData=function(){return originalRenderData().replace('<div class="card soft">',cloudPanel()+'<div class="card soft">')};
 const originalSave=save;
 save=function(){const ok=originalSave();if(ok&&!applying){pending=true;indicator();queue()}return ok};
-const mini=document.createElement('button');mini.id='cloud-mini';mini.type='button';mini.className='header-badge';mini.style.cssText='cursor:pointer;white-space:normal;max-width:100px;text-align:center';
+const mini=document.createElement('button');mini.id='cloud-mini';mini.type='button';mini.style.cssText='display:block;background:transparent;border:0;padding:2px 0;color:inherit;font:inherit;font-size:11px;text-align:left;cursor:pointer';
 mini.addEventListener('click',()=>{tab='data';view()});
-document.querySelector('.header')?.appendChild(mini);
+document.querySelector('.header-copy')?.appendChild(mini);
 document.getElementById('main').addEventListener('click',e=>{
  const button=e.target.closest('[data-cloud-action]');if(!button)return;
  const a=button.dataset.cloudAction;
