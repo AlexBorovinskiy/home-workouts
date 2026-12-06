@@ -51,8 +51,13 @@ function rotationOf(THREE, matrix) {
 // Viewer-only approximation. The CT pelvis, torso and shoulder girdle stay in
 // their assembled pose. Existing registered anchors supply the chain lengths.
 export function createVisualSquatUpper(THREE, standingAnchors, headTargetRotation,
-  standingHeadRotation = headTargetRotation) {
+  standingHeadRotation = headTargetRotation, cervicalWeights = cervicalChain.map(() => 1)) {
   const forward = new THREE.Vector3(1, 0, 0);
+  if (cervicalWeights.length !== cervicalChain.length ||
+      !cervicalWeights.every(weight => Number.isFinite(weight) && weight > 0)) {
+    throw new Error('Invalid cervical weights');
+  }
+  const totalWeight = cervicalWeights.reduce((sum, weight) => sum + weight, 0);
   const targetHead = rotationOf(THREE, headTargetRotation);
   const standingHead = rotationOf(THREE, standingHeadRotation);
   const standing = Object.fromEntries(sides.map(side => [
@@ -98,21 +103,22 @@ export function createVisualSquatUpper(THREE, standingAnchors, headTargetRotatio
     const headCorrection = desiredHead.clone().multiply(baseHead.clone().invert());
     // Spread the world-space correction through pivots from C7/T1 to C1/skull.
     // Fractional rotations about one axis compose into the full correction.
-    const increment = new THREE.Quaternion().slerp(headCorrection, 1 / cervicalChain.length);
     transforms.cervical = {};
     let accumulated = new THREE.Matrix4();
-    let cervicalAnchorError = 0;
-    for (const body of cervicalChain) {
+    let cervicalAnchorError = 0, maxCervicalAddedRotation = 0;
+    for (const [i, body] of cervicalChain.entries()) {
+      const increment = new THREE.Quaternion().slerp(headCorrection, cervicalWeights[i] / totalWeight);
       const current = anchors.cervical[body];
       const pivot = current.clone().applyMatrix4(accumulated);
       accumulated = rotationAbout(THREE, increment, pivot).multiply(accumulated);
       transforms.cervical[body] = accumulated;
       cervicalAnchorError = Math.max(cervicalAnchorError,
         current.clone().applyMatrix4(accumulated).distanceTo(pivot));
+      maxCervicalAddedRotation = Math.max(maxCervicalAddedRotation, increment.angleTo(new THREE.Quaternion()));
     }
     transforms.head = transforms.cervical.skull;
     diagnostics.cervicalAnchorErrorMm = cervicalAnchorError * 1000;
-    diagnostics.maxCervicalAddedRotationDeg = increment.angleTo(new THREE.Quaternion()) * 180 / Math.PI;
+    diagnostics.maxCervicalAddedRotationDeg = maxCervicalAddedRotation * 180 / Math.PI;
     diagnostics.headOrientationErrorDeg = rotationOf(THREE, transforms.head)
       .multiply(baseHead).angleTo(desiredHead) * 180 / Math.PI;
     return {transforms, diagnostics};

@@ -5,6 +5,7 @@ import {visualSquatMeshKey} from './ct-visual-squat-orbit.mjs';
 const sides = ['R', 'L'];
 const armLinks = ['upperarm', 'forearm', 'hand'];
 const cervicalChain = ['cerv7', 'cerv6', 'cerv5', 'cerv4', 'cerv3', 'cerv2', 'cerv1', 'skull'];
+const cervicalWeights = [4.1, 12.3, 17.1, 19.4, 14.9, 9.5, 13.7, 6.3];
 
 function uniqueBone(entries, group, body) {
   const found = entries.filter(row => row.group === group && row.body === body);
@@ -113,11 +114,12 @@ export function applyCtV5dR4Appendages({THREE, track, reference, clavicleDeg = 5
   }]));
   const headTarget = upperMove(standing).multiply(readMatrix(THREE, reference.neutralSkullMatrix));
   const solveUpper = createVisualSquatUpper(THREE, anchorsFor(upperMove(standing)),
-    headTarget, poseMatrix(standing, skull));
+    headTarget, poseMatrix(standing, skull), cervicalWeights);
 
   const frames = track.frames.map(frame => {
     const depth = THREE.MathUtils.clamp(frame.pelvisDropMm / peakDepth, 0, 1);
-    const progress = depth * depth * (3 - 2 * depth);
+    const progress = Number.isFinite(frame.shoulderFlexDeg) ? THREE.MathUtils.clamp(frame.shoulderFlexDeg / 90, 0, 1) :
+      depth * depth * (3 - 2 * depth);
     if (progress === 0) return frame;
     const move = upperMove(frame);
     const anchors = anchorsFor(move);

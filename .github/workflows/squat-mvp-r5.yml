@@ -1,0 +1,61 @@
+name: v5d r5 full skeleton MVP
+on:
+  push:
+    branches: ['codex/squat-mvp-r4']
+    paths:
+      - '.github/workflows/squat-mvp-r5.yml'
+      - 'qa/*squat-mvp*'
+      - 'qa/ct-v5d-r4-spine.mjs'
+      - 'qa/ct-v5d-r4-appendages.mjs'
+      - 'qa/ct-visual-squat-upper.mjs'
+      - 'experiments/ankle-recalibration/replay/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: squat-mvp-r5-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/codex/squat-mvp-r4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium and geometry libraries
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1 three@0.186.1 three-mesh-bvh@0.9.5
+          npx playwright install chromium
+      - name: Fetch pinned motion, standing poses and registered CT meshes
+        run: |
+          input=.qa-cache/squat-mvp-r5
+          bash qa/fetch-squat-mvp-inputs.sh "$input"
+          cd "$input"
+          base='https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c4e056de94f43eefba0e531fe9dbcca328fe675a'
+          curl --silent --show-error --fail --location --retry 3 "$base/SHA256SUMS" -o upper-assets.sha256
+          curl --silent --show-error --fail --location --retry 3 "$base/v5d-upper-assets.zip" -o v5d-upper-assets.zip
+          sha256sum --check upper-assets.sha256
+          unzip -qo v5d-upper-assets.zip
+      - name: Build the synchronized full skeleton and inspect exact CT surfaces
+        run: |
+          input=.qa-cache/squat-mvp-r5
+          output=qa-results/squat-mvp-r5
+          node --test qa/*.test.mjs
+          node qa/build-squat-mvp.mjs "$input" "$output"
+          node qa/check-squat-mvp-surfaces.mjs "$input" "$output" > "$output/surface-check.json"
+      - name: Verify the offline cycle on desktop and a mobile viewport
+        run: |
+          input=.qa-cache/squat-mvp-r5
+          output=qa-results/squat-mvp-r5
+          node qa/check-squat-mvp.mjs "$input/r5.json" "$output" "$input/trunk-ARMS.json" "$input/lumbar.json" "$output/captures" > "$output/browser-check.json"
+          jq -e '.browser.inventory.renderedMeshes==160 and .browser.transport=="file" and .browser.externalRequests==0' "$output/browser-check.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: squat-mvp-r5
+          path: qa-results/squat-mvp-r5/
+          if-no-files-found: error

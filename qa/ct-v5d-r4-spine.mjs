@@ -139,8 +139,8 @@ export function createCtV5dR4Spine({
 
 /** Build the exact r4 browser/QA track on the source frame times and hold interval. */
 export function buildCtV5dR4Spine({source, ...options}) {
-  if (source?.schema?.name !== 'claude-squat-frames/1' || source.schema.revision !== 4 ||
-      !Array.isArray(source.frames) || source.frames.length !== 337) throw Error('Expected the 337-frame Claude r4 source');
+  if (source?.schema?.name !== 'claude-squat-frames/1' || ![4, 5].includes(source.schema.revision) ||
+      !Array.isArray(source.frames) || source.frames.length !== 337) throw Error('Expected a 337-frame Claude squat source');
   const {sample, ...contract} = createCtV5dR4Spine(options);
   const frames = source.frames.map((row, i) => {
     if ((i > 0 && row.t <= source.frames[i - 1].t) ||
