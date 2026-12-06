@@ -1,0 +1,26 @@
+{
+  "artifact": "0cce18361fa9e7258fc23618ac71f047350869a9",
+  "blob": "ed7bd9667f0902e0dfd1715066f6f2a70745f263",
+  "actual": {
+    "angleError": 2.886579864025407e-15,
+    "orth": 8.881784197001252e-16,
+    "det": 7.771561172376096e-16,
+    "frames": 337,
+    "returnError": 0
+  },
+  "negativeRigid": {
+    "angleError": 1.1469468435393644,
+    "orth": 8.881784197001252e-16,
+    "det": 7.771561172376096e-16,
+    "frames": 337,
+    "returnError": 0
+  },
+  "negativeReflection": {
+    "angleError": 180.00000000001464,
+    "orth": 8.881784197001252e-16,
+    "det": 1.9999999999999993,
+    "frames": 337,
+    "returnError": 0
+  },
+  "scope": "published pelvis/lumbar diagnostic track only; not ZIP or browser"
+}
