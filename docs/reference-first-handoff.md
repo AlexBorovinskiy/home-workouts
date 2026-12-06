@@ -31,6 +31,19 @@ are inputs for subsequent integration and independent validation.
 · [checked geometry report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/25d083bb5f2052af143901eda5b03d55eb38819f/replay-report.json)
 · [browser CI](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47614768502).
 
+The [native-left transfer probe](https://github.com/AlexBorovinskiy/home-workouts/tree/0aa08375017394d2df739f6920612faacc491279)
+applies the same v5d descent motions to 20 registered left donor meshes
+using matched archival rigid frames. In the deepest pose the hip and
+knee center residuals are 4.32 mm and 9.19 mm, and the original left
+heel landmark moves 3.37 mm from standing. The distal matrices and the
+return remain exact. The bottom target centers are 3.48 mm farther
+apart than the native femur anchor length, so closing the joint chain
+requires changes to the pelvis or tibial placement along with the femur.
+The two-direction triangle audit checks ten pairs at each of 44 descent
+samples. The symmetry control has zero crossings, and the donor-left
+probe has seven affected pairs. [Interactive diagnostic](https://github.com/AlexBorovinskiy/home-workouts/raw/4db27a3dbb9e55ac2f42f37f963152b80224c56f/claude-v5d-native-left.zip)
+· [surface comparison](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/4db27a3dbb9e55ac2f42f37f963152b80224c56f/surface-comparison.json).
+
 The [interchangeable joint adapter](https://github.com/AlexBorovinskiy/home-workouts/pull/8)
 compares the frozen baseline, Claude donor mechanism and symmetric-axis
 control on identical inputs. The strict comparison and its independent
