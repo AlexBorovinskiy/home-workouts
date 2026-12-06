@@ -45,7 +45,7 @@ for phase,r,fr in keys:
         joints=dict(talocrural_rot_deg=float(rot),talocrural_clinical_deg=float(C.J.clinical(C.rel3(rot,fr['stj'],fr['heel_roll'])[0])),
                     subtalar_deg=float(fr['stj']),heel_roll_deg=float(fr['heel_roll']),knee_flex_deg=float(r['knee_flex']),tibial_rotation_deg=float(r['tibrot']),
                     hip_flex_deg=float(r['hip_flex']),patellar_flexion_deg=float(alpha),shank_inclination_deg=float(fr['shank']),calcaneal_eversion_deg=float(fr['eversion']),tibial_IR_vs_calcaneus_deg=float(fr['tibial_IR'])),
-        knee_centre_right=Kw.tolist(),com=com3(s,rot,fr['stj'],fr['heel_roll'],r['trunk']),
+        knee_centre_right=Kw.tolist(),com=[com3(s,rot,fr['stj'],fr['heel_roll'],r['trunk'])[0],com3(s,rot,fr['stj'],fr['heel_roll'],r['trunk'])[1],0.0],
         foot_min_gap_mm=float(min(g[q] for q in KEYS)),
         bones_right={k:cm(v) for k,v in bones.items()},bones_left={k:cm(S@v@S) for k,v in bones.items()}))
 # time profile: cosine ease in pelvis drop for descent, hold, mirrored ascent
@@ -56,13 +56,14 @@ tt=np.maximum.accumulate([t_of(f['pelvis_drop_mm']) for f in frames]); tt=tt+np.
 for f,t in zip(frames,tt): g=dict(f); g['t']=float(t); g['direction']='descent'; seq.append(g)
 for f,t in zip(reversed(frames[:-1]),reversed(tt[:-1])): g=dict(f); g['t']=float(T_DOWN+T_HOLD+T_UP-t*T_UP/T_DOWN); g['direction']='ascent'; seq.append(g)
 seq[len(frames)-1]['hold_until']=T_DOWN+T_HOLD
-schema=dict(name='claude-squat-frames/1',revision=2,changes_r2=['patella added','strictly increasing t (repeated transition frame removed)'],frame='symmetric world (data_sym): metres, +X anterior, +Y up, +Z right, pelvic plane z=0',
+schema=dict(name='claude-squat-frames/1',revision=3,changes_r2=['patella added','strictly increasing t (repeated transition frame removed)'],changes_r3=['com is the bilateral whole-body COM (z=0); r2 reported a right-side proxy with z = right hip z'],frame='symmetric world (data_sym): metres, +X anterior, +Y up, +Z right, pelvic plane z=0',
     matrices='4x4 local->world, column-major; right: donor-reference local buffers; left: buffers S*p (S=diag(1,1,-1), reversed winding), matrix S*M*S',
     bones=dict(tibia='TIBIA_RIGHT',fibula='FIBULA_RIGHT',talus='TALUS_RIGHT',calcaneus='CALCANEUS_RIGHT',forefoot='NAVICULAR, CUBOID, CUNEIFORMS, METATARSALS, PHALANGES (rigid block, planted)',femur='FEMUR (VHM, reference frame)',patella='PATELLA (VHM): rotation about the knee axis + radial seating, constant patellar-tendon length (analysis/patella.py)'),
     not_modelled=['soft tissue','spine/upper body (trunk is a pitch target only)'],
-    time='seconds; cosine ease of pelvis drop: descent T_DOWN, hold T_HOLD, ascent T_UP')
+    time='seconds; cosine ease of pelvis drop: descent T_DOWN, hold T_HOLD, ascent T_UP',
+    com='whole-body COM of the bilateral symmetric model (Winter-type HAT/thigh/shank masses; feet and arms not included; HAT on the pelvic mid-plane). z=0 by symmetry; x is kept over the standing support point')
 out=dict(schema=schema,mechanism=dict(version='v5d',commit_source='results/squat_v5_A-24_knee2.json',subtalar_axis=_chain.STJ_CHOICE['r'],standing=SV,coupling=SRC['coupling'],knee_drift_mm=SRC['knee_drift_mm'],
     open_issues=['heel roll +22 deg from standing (midtarsal) exceeds ~15 deg','mortise is the depth limiter','pelvis/lumbar share not yet from a spine model']),
     timing=dict(T_DOWN=T_DOWN,T_HOLD=T_HOLD,T_UP=T_UP),frames=seq)
-json.dump(out,open(os.path.join(ROOT,'results','squat_frames_v5d_r2.json'),'w'))
-print('frames',len(seq),'keyframes',len(frames),'bottom drop %.1f mm at t=%.2f s; size %.1f MB'%(Dmax,T_DOWN,os.path.getsize(os.path.join(ROOT,'results','squat_frames_v5d_r2.json'))/1e6))
+json.dump(out,open(os.path.join(ROOT,'results','squat_frames_v5d_r3.json'),'w'))
+print('frames',len(seq),'keyframes',len(frames),'bottom drop %.1f mm at t=%.2f s; size %.1f MB'%(Dmax,T_DOWN,os.path.getsize(os.path.join(ROOT,'results','squat_frames_v5d_r3.json'))/1e6))
