@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import {MeshBVH} from 'three-mesh-bvh';
 import {auditCtBilateralAxialSurfaces} from './ct-bilateral-axial-surface.mjs';
 
-const [input, output] = process.argv.slice(2);
+const [input, output, mode] = process.argv.slice(2);
 assert(input && output, 'Pass the upper asset directory and completed replay directory');
 const get = (folder, file) => readFile(join(folder, file)).then(JSON.parse);
 const [assets, rigid, flexed] = await Promise.all([get(input, 'upper-assets.json'),
@@ -63,12 +63,12 @@ function intersectionSegments(a, b, relative, world) {
   }});
   return {hits, coplanar, segments, truncated: false};
 }
-const axial = await auditCtBilateralAxialSurfaces({THREE, meshes, tracks: {rigid, flexed}, buildTree: tree,
-  testPair: overlap, locateDepth: intersectionSegments});
+const axial = mode === '--appendages-only' ? null : await auditCtBilateralAxialSurfaces({THREE, meshes,
+  tracks: {rigid, flexed}, buildTree: tree, testPair: overlap, locateDepth: intersectionSegments});
 const bottom = flexed.frames.findIndex(frame => frame.holdUntil !== undefined);
-const added = axial.tracks.flexed.flatMap((row, i) => row.relativeToRigid.added.map(pair => ({i, t: row.t, pair})));
+const added = axial?.tracks.flexed.flatMap((row, i) => row.relativeToRigid.added.map(pair => ({i, t: row.t, pair})));
 const cleared = new Map(), growing = new Map();
-for (const row of axial.tracks.flexed) {
+for (const row of axial?.tracks.flexed ?? []) {
   for (const pair of row.relativeToRigid.cleared) cleared.set(pair, 1 + (cleared.get(pair) ?? 0));
   for (const {pair, before, after} of row.relativeToRigid.changedIntersectingTriangleCounts) {
     if (after > before) growing.set(pair, 1 + (growing.get(pair) ?? 0));
@@ -92,13 +92,14 @@ const checked = pairs.map(pair => {
       const x = new THREE.Matrix4().fromArray(matrices[a.index]);
       const y = new THREE.Matrix4().fromArray(matrices[b.index]);
       const forward = overlap(a.shape, b.shape, x, y), reverse = overlap(b.shape, a.shape, y, x);
-      return {index, t, hit: forward || reverse, directionDisagrees: forward !== reverse};
+      const trianglePairs = forward ? intersectionSegments(a.shape, b.shape, x.clone().invert().multiply(y), x).hits : 0;
+      return {index, t, hit: forward || reverse, directionDisagrees: forward !== reverse, trianglePairs};
     })};
   } finally { selected.forEach(({shape}) => shape.dispose()); }
 });
 meshes.forEach(mesh => {mesh.geometry.dispose(); mesh.material.dispose();});
 const report = {scope: 'Registered bone triangles at recorded frames. Crossings describe mesh geometry.',
-  axial: {pairsPerFrame: axial.pairTestsPerFrame, posesPerVariant: flexed.frames.length, added,
+  axial: axial && {pairsPerFrame: axial.pairTestsPerFrame, posesPerVariant: flexed.frames.length, added,
     cleared: Object.fromEntries(cleared), growing: Object.fromEntries(growing),
     bottom: {index: bottom, rigid: axial.tracks.rigid[bottom].pairs, flexed: axial.tracks.flexed[bottom].pairs},
     directionDisagreements: Object.values(axial.tracks).flatMap(rows => rows.flatMap(row => row.pairs))

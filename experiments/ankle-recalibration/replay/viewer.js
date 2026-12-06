@@ -135,13 +135,15 @@
 
     const bounds = new THREE.Box3();
     const box = new THREE.Box3(), matrix = new THREE.Matrix4(), card = new THREE.Vector3();
-    for (const frame of frames) {
-      objects.forEach((mesh, i) => bounds.union(box.copy(mesh.geometry.boundingBox)
+    const poseBounds = frames.map(frame => {
+      const current = new THREE.Box3();
+      objects.forEach((mesh, i) => current.union(box.copy(mesh.geometry.boundingBox)
         .applyMatrix4(matrix.fromArray(frame.matrices[i]))));
-      if (hasGuide) for (const key of guideKeys) bounds.expandByPoint(card.fromArray(frame[key]));
-    }
+      if (hasGuide) for (const key of guideKeys) current.expandByPoint(card.fromArray(frame[key]));
+      bounds.union(current);
+      return current;
+    });
     const center = bounds.getCenter(new THREE.Vector3());
-    const sphere = bounds.getBoundingSphere(new THREE.Sphere());
     const floor = new THREE.GridHelper(2.4, 24, 0x627591, 0x3e4c67);
     floor.position.set(center.x, floorY, center.z);
     floor.material.transparent = true;
@@ -153,10 +155,11 @@
     let activeView = 'oblique';
     function setView(view) {
       activeView = view;
+      const sphere = (started === null ? poseBounds[index] : bounds).getBoundingSphere(new THREE.Sphere());
       const spread = Math.tan(camera.fov * Math.PI / 360) * Math.min(camera.aspect, 1);
       const distance = Math.min(orbit.maxDistance, sphere.radius * 1.12 / spread);
-      orbit.target.copy(center);
-      camera.position.fromArray(cameraDirections[view]).normalize().multiplyScalar(distance).add(center);
+      orbit.target.copy(sphere.center);
+      camera.position.fromArray(cameraDirections[view]).normalize().multiplyScalar(distance).add(sphere.center);
       orbit.update();
       viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
       render();
@@ -248,7 +251,7 @@
     }
     slider.max = String(frames.length - 1);
     for (const control of [slider, play, standing, bottom]) control.disabled = false;
-    const seek = i => { pause(); playbackTime = frames[i].t; show(i); };
+    const seek = i => { pause(); playbackTime = frames[i].t; show(i); if (activeView) setView(activeView); };
     slider.addEventListener('input', () => seek(Number(slider.value)));
     standing.addEventListener('click', () => seek(0));
     bottom.addEventListener('click', () => seek(bottomIndex));
@@ -256,6 +259,7 @@
       if (started !== null) return pause();
       if (index === frames.length - 1) seek(0);
       started = playbackTime - performance.now() / 1000;
+      if (activeView) setView(activeView);
       play.textContent = 'Пауза';
       animation = requestAnimationFrame(tick);
     });

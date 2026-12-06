@@ -79,7 +79,7 @@ function quaternionOf(THREE, matrix) {
 }
 
 /** Add a visual arm raise and gaze to the nominal poses without changing the source clock. */
-export function applyCtV5dR4Appendages({THREE, track, reference, clavicleDeg = 5, scapulaDeg = 15}) {
+export function applyCtV5dR4Appendages({THREE, track, reference, clavicleDeg = 5, scapulaDeg = 12, gazeDownDeg = 10}) {
   if (reference?.schema !== 'ct-v5d-r4-appendage-reference-v1' || reference.rigReference !== track.rigReference) {
     throw Error('Appendage anchors must match the archived CT registration');
   }
@@ -112,7 +112,8 @@ export function applyCtV5dR4Appendages({THREE, track, reference, clavicleDeg = 5
     sternum: readPoint(THREE, reference.girdle[side].sternumAxis).normalize(),
     clavicle: readPoint(THREE, reference.girdle[side].clavicleAxis).normalize(),
   }]));
-  const headTarget = upperMove(standing).multiply(readMatrix(THREE, reference.neutralSkullMatrix));
+  const headTarget = new THREE.Matrix4().makeRotationZ(-gazeDownDeg * Math.PI / 180)
+    .multiply(upperMove(standing)).multiply(readMatrix(THREE, reference.neutralSkullMatrix));
   const solveUpper = createVisualSquatUpper(THREE, anchorsFor(upperMove(standing)),
     headTarget, poseMatrix(standing, skull), cervicalWeights);
 
@@ -169,7 +170,7 @@ export function applyCtV5dR4Appendages({THREE, track, reference, clavicleDeg = 5
   });
 
   return {...track, frames, appendages: {
-    clavicleDeg, scapulaDeg,
+    clavicleDeg, scapulaDeg, gazeDownDeg,
     method: 'Depth-synchronised visual arm raise with fixed fitted pivots and cervical gaze correction',
     source: 'Archived standing CT/AAH attachment coordinates and native arm-raise axes',
   }};
