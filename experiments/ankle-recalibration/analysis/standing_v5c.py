@@ -28,11 +28,13 @@ def ang_tr(a,b):
     p=lambda v:(v-(v@UP)*UP)/np.linalg.norm(v-(v@UP)*UP); a,b=p(a),p(b)
     d=float(np.degrees(np.arctan2(np.cross(a,b)@UP,a@b))); return d-180 if d>90 else d+180 if d<-90 else d
 sh_t=shank(C,C.L.Ttib)[0]
+KST=os.environ.get('KNEE_STAND')   # if set: standing knee flexion (deg) replaces the rig sagittal-shank condition
+AS=[float(a) for a in os.environ.get('A_LIST','-27,-24,-22,-19,-17,-14').split(',')]
 OUT=[]
-for A in (-27,-24,-22,-19,-17,-14):
+for A in AS:
     def res(v):
         rot,phi,psi,f,dz,t=v; s=state2(C,rot,phi,psi,f,0.0); cm,Hw=com3(s,rot,phi,psi,dz,t); supw=to_world(SUP,dz,t)
-        return [shank(C,s['Tt'])[0]-sh_t, ang_tr(C.lat,s['W'][:3,:3]@C.L.ax)-A, (Hw[2]-H0[2])*1000/10,
+        return [(shank(C,s['Tt'])[0]-sh_t) if KST is None else (f+float(KST)), ang_tr(C.lat,s['W'][:3,:3]@C.L.ax)-A, (Hw[2]-H0[2])*1000/10,
                 (cm[0]-supw[0])*1000/10, ((s['K']-HEEL)@C.lat)*1000/10, 0.02*t, 0.05*max(0.0,f)]
     best=None
     for x0 in ([12,27,11.6,-1,0,0],[20,6,0,-1,0,0],[10,30,15,-3,-30,10]):
@@ -41,7 +43,7 @@ for A in (-27,-24,-22,-19,-17,-14):
     v=best.x; s=state2(C,*v[:4],0.0); g=C.gaps3(*v[:3])
     toe=float(np.degrees(np.arctan2((Ry(v[5])@C.fwd)[2],(Ry(v[5])@C.fwd)[0])))
     rec=dict(A=A,x=dict(zip(['rot','stj','heel_roll','knee_f','stance_dz_mm','extra_toe_out_deg'],map(float,v))),residual=[float(q) for q in best.fun[:5]],
-             toe_out_deg=toe,heel_z_mm=float((HEEL[2]*1000+v[4])),min_gap=float(min(g.values())),limiter=min(g,key=g.get))
+             toe_out_deg=toe,shank_sagittal=float(shank(C,s['Tt'])[0]),heel_z_mm=float((HEEL[2]*1000+v[4])),min_gap=float(min(g.values())),limiter=min(g,key=g.get))
     OUT.append(rec)
     print('A %d | rot %.1f stj %.1f roll %.1f f %.1f | stance dz %.0f mm toe-out %.1f deg (heel z %.0f mm) | res %s | min gap %.2f %s'%(A,*v[:4],v[4],toe,rec['heel_z_mm'],np.round(best.fun[:5],2),rec['min_gap'],rec['limiter']),flush=True)
-json.dump(dict(note='residuals: [shank deg, A deg, hip z cm, COM-support cm, knee-over-foot cm]; f>0 = hyperextension',rows=OUT),open(os.path.join(ROOT,'results','standing_v5c.json'),'w'),indent=1)
+json.dump(dict(note='residuals: [shank deg, A deg, hip z cm, COM-support cm, knee-over-foot cm]; f>0 = hyperextension',rows=OUT),open(os.path.join(ROOT,'results','standing_v5c%s.json'%('' if KST is None else '_knee'+KST)),'w'),indent=1)

@@ -17,7 +17,8 @@ from squat_sym import *
 from scipy.optimize import least_squares
 from scipy.spatial.transform import Rotation as Rot
 A_ST=float(os.environ.get('A_STAND','-24')); CC=float(os.environ.get('C_COUPLE','0.5')); DR=float(os.environ.get('KNEE_DRIFT_MM','60'))
-SV=[r for r in json.load(open(os.path.join(ROOT,'results','standing_v5c.json')))['rows'] if r['A']==A_ST][0]['x']
+SFILE=os.environ.get('STANDING_FILE','standing_v5c.json')
+SV=[r for r in json.load(open(os.path.join(ROOT,'results',SFILE)))['rows'] if r['A']==A_ST][0]['x']
 R4=json.load(open(os.path.join(ROOT,'results','squat_sym.json'))); cx0=R4['reference']['comx0']
 C,_,_=setup(); UP=np.array([0,1.0,0]); HEEL=tf(C.L.Tcal,C.heel_local); TAL=mesh('talus','r').reshape(-1,3).mean(0)
 dz,tt=SV['stance_dz_mm'],SV['extra_toe_out_deg']
@@ -90,4 +91,4 @@ if D2:
         T=np.eye(4); T[:3,3]=-H0; B=np.eye(4); B[:3,3]=Hw; return tf(B@Rz(-np.radians(D2['trunk']*share))@T,PEL0)
     contacts=dict(femur_tibia=gap(femw,tibw),femur_pelvis_share1=gap(femw,pel(1.0)),femur_pelvis_share05=gap(femw,pel(0.5)),pelvis_hip_offset_mm=float(np.linalg.norm(Hw0-H0)*1000))
     print('stage3 contacts mm',contacts)
-json.dump(dict(A_stand=A_ST,coupling=CC,knee_drift_mm=DR,standing=SV,stage1=stage1,stage2=stage2,deepest=D2,contacts=contacts),open(os.path.join(ROOT,'results',f'squat_v5_A{int(A_ST)}.json'),'w'),indent=1)
+json.dump(dict(standing_file=SFILE,A_stand=A_ST,coupling=CC,knee_drift_mm=DR,standing=SV,stage1=stage1,stage2=stage2,deepest=D2,contacts=contacts),open(os.path.join(ROOT,'results',f'squat_v5_A{int(A_ST)}'+os.environ.get('TAG','')+'.json'),'w'),indent=1)
