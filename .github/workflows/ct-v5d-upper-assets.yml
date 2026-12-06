@@ -1,0 +1,116 @@
+name: Frozen v5d upper body CT assets
+on:
+  push:
+    branches: ['codex/squat-mvp-r4']
+    paths:
+      - '.github/workflows/ct-v5d-upper-assets.yml'
+      - 'qa/ct-v5d-upper-assets.mjs'
+      - 'qa/ct-v5d-r4-appendages.mjs'
+      - 'qa/squat-reserve-audit.js'
+      - 'qa/run-ct-browser.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ct-v5d-upper-assets-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  assets:
+    if: github.ref == 'refs/heads/codex/squat-mvp-r4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install chromium
+      - uses: actions/cache@v4
+        with:
+          path: .qa-cache/fhs.zip
+          key: fhs-zenodo-18259702-4x-v1
+      - name: Prepare the FHS registration input and verify the archived CT pose
+        run: |
+          mkdir -p .qa-cache
+          if ! test -s .qa-cache/fhs.zip; then
+            curl --fail --location --retry 2 --connect-timeout 20 --max-time 180 'https://zenodo.org/records/18259702/files/FHS_dataset_4.x.zip?download=1' -o .qa-cache/fhs.zip.part
+            mv .qa-cache/fhs.zip.part .qa-cache/fhs.zip
+          fi
+          python3 -m zipfile -t .qa-cache/fhs.zip
+          cd .qa-cache
+          curl --silent --show-error --fail --location --retry 3 'https://github.com/AlexBorovinskiy/home-workouts/raw/c18e4435fd9ea47f28aec3a5f232bdfd1f122453/bilateral-axial-ct.zip' -o bilateral-axial-ct.zip
+          unzip -p bilateral-axial-ct.zip ct-bilateral-axial-track.json > ct-bilateral-axial-track.json
+          unzip -p bilateral-axial-ct.zip axial-surface.json > axial-surface.json
+          sha256sum --check <<'DIGESTS'
+          461f115e40c6066153e9171d3c9138d8641121de6adcaa41edd646352a89c701  ct-bilateral-axial-track.json
+          f6bd3bab3991301925ceb8d675dbab3edf6c9d58f7187e627b9b3c8ee1087c03  axial-surface.json
+          DIGESTS
+      - name: Export all registered upper body surfaces used by the archived standing pose
+        env:
+          CT_V5D_UPPER_ASSETS: '1'
+        run: node qa/run-ct-browser.mjs
+      - name: Verify the shared registration and pin the export
+        run: |
+          cd qa-results/v5d-upper-assets
+          jq -e '.schema=="ct-v5d-upper-assets-v1" and .archivedAxialRegistrationsVerified==9 and (.meshes|length)==118 and (.meshKeys|length)==118' upper-assets.json
+          jq -n --arg code "$GITHUB_SHA" --arg track 'c18e4435fd9ea47f28aec3a5f232bdfd1f122453' \
+            --arg manifest "$(sha256sum upper-assets.json | cut -d' ' -f1)" \
+            --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{sourceCommit:$code,archivedTrackCommit:$track,manifestSha256:$manifest,workflowRun:$run}' > source.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v5d-upper-assets
+          path: qa-results/v5d-upper-assets/
+          if-no-files-found: error
+  publish:
+    needs: assets
+    if: github.ref == 'refs/heads/codex/squat-mvp-r4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: v5d-upper-assets
+          path: ${{ runner.temp }}/v5d-upper-assets
+      - name: Publish the frozen upper-body asset archive
+        run: |
+          folder="$RUNNER_TEMP/v5d-upper-assets"
+          test "$(jq -r .sourceCommit "$folder/source.json")" = "$GITHUB_SHA"
+          (
+            cd "$folder"
+            printf '%s  %s\n' "$(jq -r .manifestSha256 source.json)" upper-assets.json | sha256sum --check
+            python3 -m zipfile -c "$RUNNER_TEMP/v5d-upper-assets.zip" ./*.json meshes
+          )
+          ref=refs/heads/preview/ct-v5d-upper-assets
+          if git ls-remote --exit-code origin "$ref" >/dev/null; then
+            git fetch --no-tags origin "$ref"
+            git switch --detach FETCH_HEAD
+          elif [ "$?" = 2 ]; then
+            git switch --orphan ct-v5d-upper-assets-preview
+          else
+            exit 1
+          fi
+          archive="$RUNNER_TEMP/v5d-upper-assets.zip"
+          if [[ $(stat --format=%s "$archive") -lt 95000000 ]]; then
+            cp "$archive" .
+          else
+            split -b 80000000 "$archive" v5d-upper-assets.zip.part-
+          fi
+          (cd "$RUNNER_TEMP" && sha256sum v5d-upper-assets.zip) > SHA256SUMS
+          cp "$folder"/*.json .
+          printf '# Registered upper body geometry for v5d\n\n118 original CT/AAH meshes. The manifest preserves archived keys, positions, indices and buffer SHA-256 hashes. If the ZIP is split, concatenate the ordered parts before extraction.\n\nSource: %s\n' "$GITHUB_SHA" > README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md SHA256SUMS ./*.json v5d-upper-assets.zip*
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish registered v5d upper body geometry from $GITHUB_SHA"
+            git push origin "HEAD:$ref"
+          fi

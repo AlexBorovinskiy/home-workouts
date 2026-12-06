@@ -2,6 +2,20 @@
 window.__squatReserveAudit=async(reference=null)=>{
  const {applySquatRoot,hipMotion,pelvisRotationTargets}=await import("/qa/ct-pelvis-motion.mjs");
  const model=rigModel,ref=headData.sequences.find(s=>s.id===model.reference).frames[0];
+ if(reference?.v5dUpperAssets){
+  const {standing,published}=reference.v5dUpperAssets;
+  if(!rigActive()||model.reference!==standing.rigReference)throw Error("Upper body CT reference mismatch");
+  const {exportCtV5dUpperAssets}=await import("/qa/ct-v5d-upper-assets.mjs");
+  const {captureCtV5dR4AppendageReference}=await import("/qa/ct-v5d-r4-appendages.mjs");
+  const {deriveVisualSquatGirdleAxes}=await import("/qa/ct-visual-squat-girdle.mjs");
+  $("#sequence").value=model.reference;choose();
+  const appendages=captureCtV5dR4AppendageReference(THREE,{track:standing,joints:top.joints,meshes,
+   jointPoint:joint=>rigJointPoint(joint,ref,rigLastArms,rigLastFrame),
+   acPoint:side=>model.ac.get(side).point.clone().applyMatrix4(rigLastFrame.upper).toArray(),
+   girdleAxes:deriveVisualSquatGirdleAxes(THREE,headData)});
+  const manifest=await exportCtV5dUpperAssets({meshes,standing,published,writeChunk:window.__writeCtV5dUpperChunk});
+  return {manifest,appendages};
+ }
  if(reference?.visualSquat||reference?.ankleModule||reference?.nominalStance||reference?.softContactStance||reference?.plantedLeg){
   const guard=()=>{if(model!==rigModel||!rigActive())throw Error("Integrated rig changed during visual setup")};
   guard();

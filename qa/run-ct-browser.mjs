@@ -2,6 +2,7 @@ import { chromium } from 'playwright';
 import {createCtAnklePlayer} from './ct-ankle-player.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { loadCTReference } from './ct-reference-input.mjs';
@@ -10,6 +11,7 @@ import {checkSoftContactPlayer} from './check-ct-soft-contact-player.mjs';
 import {donorThicknessProfile} from './ct-soft-contact-donor.mjs';
 import {createPlantedLegGallery} from './ct-planted-leg-view.mjs';
 import {loadPelvisPixelPicks} from './ct-pelvis-pixel-picks.mjs';
+import {upperBodyMeshKeys} from './ct-v5d-upper-assets.mjs';
 import {createReferencePlaybackPage, createVisualSquatPlaybackPage, referencePlaybackPrefix,
  referencePlaybackViews, visualSquatPlaybackPrefix,visualSquatComparisonFiles} from './ct-reference-playback.mjs';
 
@@ -31,7 +33,8 @@ const plantedLegRequested=process.env.CT_PLANTED_LEG==='1';
 const bilateralSurfaceRequested=process.env.CT_BILATERAL_SURFACE==='1';
 const axialTrackFile=process.env.CT_BILATERAL_AXIAL_TRACK;
 const axialRegistrationRequested=process.env.CT_AXIAL_REGISTRATION==='1';
-if([visualRequested,ankleRequested,nominalStanceRequested,softContactRequested,plantedLegRequested,bilateralSurfaceRequested,Boolean(axialTrackFile),axialRegistrationRequested,Boolean(retargetInput)].filter(Boolean).length>1)
+const upperAssetsRequested=process.env.CT_V5D_UPPER_ASSETS==='1';
+if([visualRequested,ankleRequested,nominalStanceRequested,softContactRequested,plantedLegRequested,bilateralSurfaceRequested,Boolean(axialTrackFile),axialRegistrationRequested,upperAssetsRequested,Boolean(retargetInput)].filter(Boolean).length>1)
  throw Error('Choose a single CT audit mode');
 const pixelConfig=process.env.CT_PELVIS_PIXEL_PICKS;
 if(pixelConfig&&!retargetInput?.smoke)throw Error('CT pelvis pixel picks require REFERENCE_CT_SMOKE=1');
@@ -359,6 +362,43 @@ async function saveAxialRegistration(){
  if(names.size)throw Error('Missing axial registration views');
  await fs.writeFile(path.join(folder,'axial-registration.json'),JSON.stringify(report,null,2));
 }
+async function saveV5dUpperAssets(){
+ const folder=path.join(output,'v5d-upper-assets');
+ await fs.mkdir(path.join(folder,'meshes'),{recursive:true});
+ const [standing,published]=await Promise.all(['ct-bilateral-axial-track','axial-surface'].map(async name=>
+  JSON.parse(await fs.readFile(path.join('.qa-cache',name+'.json'),'utf8'))));
+ const expected=upperBodyMeshKeys(standing);
+ const sizes=new Map();
+ await page.exposeFunction('__writeCtV5dUpperChunk',async({file,offset,base64})=>{
+  if(!/^meshes\/[01][0-9]{2}\.(f32|u16|u32)$/.test(file)||offset!==(sizes.get(file)??0)||
+     typeof base64!=='string'||base64.length>700000)throw Error('Invalid upper body CT chunk');
+  const bytes=Buffer.from(base64,'base64');
+  if(!bytes.length||bytes.length>512*1024)throw Error('Invalid upper body CT transfer size');
+  await fs.writeFile(path.join(folder,file),bytes,{flag:offset?'a':'w'});
+  sizes.set(file,offset+bytes.length);
+ });
+ const {manifest,appendages}=await page.evaluate(v5dUpperAssets=>window.__squatReserveAudit({v5dUpperAssets}),{standing,published});
+ if(manifest.schema!=='ct-v5d-upper-assets-v1'||manifest.rigReference!==standing.rigReference||
+    manifest.archivedAxialRegistrationsVerified!==9||manifest.meshes.length!==expected.length||
+    JSON.stringify(manifest.meshKeys)!==JSON.stringify(expected))throw Error('Unexpected registered upper body CT manifest');
+ if(appendages?.schema!=='ct-v5d-r4-appendage-reference-v1'||appendages.rigReference!==standing.rigReference)
+  throw Error('Unexpected registered upper-body attachment reference');
+ async function checkFile(file,size,digest){
+  if(sizes.get(file)!==size)throw Error('Incomplete registered CT asset '+file);
+  const bytes=await fs.readFile(path.join(folder,file));
+  if(bytes.length!==size||createHash('sha256').update(bytes).digest('hex')!==digest)throw Error('Invalid CT asset digest '+file);
+  sizes.delete(file);
+ }
+ for(const [i,row] of manifest.meshes.entries()){
+  if(row.id!==expected[i])throw Error('Unexpected upper body CT mesh order');
+  await checkFile(row.positionsFile,row.positionCount*12,row.positionsSha256);
+  if(row.indexCount)await checkFile(row.indicesFile,row.indexCount*(row.indexType==='u16'?2:4),row.indicesSha256);
+ }
+ if(sizes.size)throw Error('Unexpected CT geometry file');
+ await fs.writeFile(path.join(folder,'upper-assets.json'),JSON.stringify(manifest,null,2)+'\n');
+ await fs.writeFile(path.join(folder,'appendage-reference.json'),JSON.stringify(appendages,null,2)+'\n');
+ log('V5D UPPER ASSETS',manifest.meshes.length,'registered meshes,',manifest.archivedAxialRegistrationsVerified,'matched axial hashes');
+}
 async function runBrowserQA(){
  await waitServer();
  browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
@@ -397,6 +437,10 @@ async function runBrowserQA(){
  monitor=setInterval(async()=>{try{const s=JSON.stringify(await snapshot());if(s!==previous){previous=s;log('PROGRESS',s)}}catch{}},20000);
  await page.waitForFunction(()=>{const b=document.getElementById('depthBatch');return !!window.__unifiedSurfaceQA?.rigReport&&b&&!b.disabled},{},{timeout:20*60*1000,polling:2000});
  log('RIG READY',await snapshot());
+ if(upperAssetsRequested){
+  await saveV5dUpperAssets();
+  return;
+ }
  if(axialRegistrationRequested){
   await saveAxialRegistration();
   return;
