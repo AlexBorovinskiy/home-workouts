@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Приседание · КТ-скелет v5d r5</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;background:#0a101d;color:#eef2fa;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0}main{max-width:84rem;padding:clamp(1rem,3vw,2.4rem);margin:auto}
+header{margin-bottom:1.15rem}h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.12;margin:0 0 .4rem}
+p{margin:.4rem 0;color:#aab8cf}header p{max-width:68ch}.workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,18rem);gap:1rem}
+.panel,.viewport{min-width:0;border:1px solid #293953;border-radius:.9rem;background:#111b2d}.viewport{position:relative;overflow:hidden;height:clamp(300px,57vh,640px);background:#0d1626}
+.viewport canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.viewport canvas:active{cursor:grabbing}
+#phase{position:absolute;top:.7rem;left:.75rem;max-width:calc(100% - 1.5rem);padding:.3rem .6rem;border-radius:.42rem;background:#0b1528;color:#cedaf0;font-size:.86rem;pointer-events:none}
+.timeline,.panel{padding:.85rem 1rem}.timeline{margin-top:.7rem}.actions,.views,.scrub{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.actions{margin-bottom:.6rem}button{font:inherit;line-height:1.2;color:#dce7f8;background:#18263e;border:1px solid #344965;border-radius:.45rem;padding:.45rem .65rem;min-height:2.4rem;cursor:pointer}
+button:hover{background:#263a58}button[aria-pressed=true]{border-color:#9bb8f2;background:#223759;color:#f5f8ff}#play{background:#afc7f5;color:#111d36;border-color:#afc7f5;font-weight:650}#play:hover{background:#cadafa}
+button:focus-visible,input:focus-visible{outline:2px solid #d5e5ff;outline-offset:3px}input{accent-color:#acc8ff}button:disabled,input:disabled{opacity:.5;cursor:default}
+.scrub{gap:.65rem;flex-wrap:nowrap}.scrub input{flex:1;min-width:0}.scrub output{font-variant-numeric:tabular-nums;color:#aab8cf;white-space:nowrap;font-size:.9rem}
+aside{align-self:start}aside h2{font-size:1.05rem;margin:.75rem 0 .4rem}aside h2:first-child{margin-top:0}
+dl{margin:0}dl div{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;padding:.46rem 0;border-bottom:1px solid #293953}
+dt{color:#bbc9dd}dd{margin:0;font-size:1.1rem;white-space:nowrap;color:#e0e9fb;font-variant-numeric:tabular-nums}
+.guide{display:flex;align-items:center;gap:.5rem;margin-top:.85rem;color:#c5d3e8}.guide[hidden]{display:none}.details{font-size:.87rem}footer{margin-top:.9rem;font-size:.85rem;overflow-wrap:anywhere}
+#error{padding:.7rem;background:#4b2932;color:#ffe4e7;border-radius:.5rem}#error[hidden]{display:none}
+@media(max-width:48rem){.workbench{grid-template-columns:minmax(0,1fr)}.viewport{height:clamp(310px,50vh,470px)}}
+@media(max-width:26rem){button{padding-inline:.5rem}.timeline,.panel{padding:.72rem}}
+.timeline .views{margin:0 0 .65rem}
+  .phone-clips{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-top:1rem}
+  .phone-clips span{color:#c3cee2}.phone-clips a{color:#bfd2ff}
+  </style>
+<script defer src="three-offline.js"></script>
+<script defer src="fflate.js"></script>
+<script defer src="phone-motion.js"></script>
+<script defer src="phone-geometry.js"></script>
+<script defer src="phone-load.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <h1>Приседание · КТ-скелет v5d r5</h1>
+  <p>Расчётное движение всего скелета. Таз и корпус синхронизированы с симметричной моделью ног.</p>
+</header>
+<p id="error" role="alert" hidden></p>
+<div class="workbench">
+  <section aria-label="Воспроизведение приседания">
+    <div id="viewport" class="viewport"><output id="phase" aria-live="off"></output></div>
+    <div class="timeline panel">
+<div class="views" role="group" aria-label="Ракурс">
+      <button type="button" data-view="front" aria-pressed="false" disabled>Спереди</button>
+      <button type="button" data-view="side" aria-pressed="false" disabled>Сбоку</button>
+      <button type="button" data-view="oblique" aria-pressed="true" disabled>Три четверти</button>
+    </div>
+      <div class="actions">
+        <button id="play" type="button" disabled>Воспроизвести</button>
+        <button id="standing" type="button" disabled>Стойка</button>
+        <button id="bottom" type="button" disabled>Нижняя точка</button>
+      </div>
+      <label class="scrub"><span>Кадр</span><input id="frame" type="range" step="1" min="0" max="0" value="0" disabled><output id="counter" for="frame"></output></label>
+    </div>
+  </section>
+  <aside class="panel" aria-label="Параметры и ракурсы">
+    <h2>Параметры позы</h2>
+    <dl>
+      <div><dt>Опускание таза</dt><dd id="depth">—</dd></div>
+      <div><dt>Сгибание колена</dt><dd id="knee">—</dd></div>
+      <div id="patella-row" hidden><dt>Поворот надколенника</dt><dd id="patella-angle">—</dd></div>
+      <div><dt>Наклон корпуса</dt><dd id="trunk">—</dd></div>
+      <div><dt>Наклон таза</dt><dd id="pelvis">—</dd></div>
+      <div><dt>Сгибание поясницы</dt><dd id="lumbar">—</dd></div>
+    </dl>
+    
+    <p class="details">Перетащите модель для поворота. Колесо мыши или жест двумя пальцами меняет масштаб.</p>
+    <label class="guide" id="guide-row" hidden><input id="guide" type="checkbox" checked> Направление корпуса</label>
+    <p class="details" id="guide-note" hidden>Линии показывают направление расчётного корпуса.</p>
+    <p class="details">Сетка пола служит визуальным ориентиром.</p>
+  </aside>
+</div>
+<footer><p>КТ-поверхности BoneHub Visible Human Male · CC BY 4.0 <span id="source"></span></p></footer>
+<nav class="phone-clips" aria-label="Видео приседания">
+    <span>Видео</span><a href="squat-r5-side.mp4">Сбоку</a><a href="squat-r5-front.mp4">Спереди</a>
+    <a href="squat-r5-oblique.mp4">Три четверти</a>
+  </nav>
+</main>
+</body>
+</html>

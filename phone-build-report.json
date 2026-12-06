@@ -1,0 +1,1132 @@
+{
+  "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+  "fullBuildCommit": "31d159588acc0a7d5899058bf51626d2ece4a111",
+  "motionSha256": "6f1cfd5bd2396ba04f303d333245b72da48b193e75512eaa2810204cf6db58ed",
+  "geometrySha256": "b6dbd833abe53ab84205f38d63f8ab4d4447a0db431f533e0113dc0fd033ccf9",
+  "frames": 337,
+  "meshCount": 160,
+  "geometryCount": 139,
+  "meshoptimizer": "0.25.0",
+  "renderedTrianglesBefore": 4523022,
+  "renderedTrianglesAfter": 117058,
+  "rawMotionBytes": 13586162,
+  "rawGeometryBytes": 2113656,
+  "gzipMotionBytes": 3309053,
+  "gzipGeometryBytes": 1097229,
+  "maxSimplifierEstimatedErrorMm": 1.3019856996834278,
+  "scope": "Simplified visualization geometry. Full CT diagnostic geometry stays in the source build.",
+  "meshes": [
+    {
+      "id": "tibia",
+      "group": "lower",
+      "uses": 2,
+      "beforeTriangles": 153136,
+      "afterTriangles": 1800,
+      "simplifierEstimatedErrorMm": 0.3780717379413545
+    },
+    {
+      "id": "fibula",
+      "group": "lower",
+      "uses": 2,
+      "beforeTriangles": 57344,
+      "afterTriangles": 1800,
+      "simplifierEstimatedErrorMm": 0.24808611487969756
+    },
+    {
+      "id": "talus",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 24408,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.24047296028584242
+    },
+    {
+      "id": "calcaneus",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 37552,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.30484315357171
+    },
+    {
+      "id": "navicular",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 9996,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.39888586616143584
+    },
+    {
+      "id": "cuboid",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 10848,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.42457811650820076
+    },
+    {
+      "id": "medial_cuneiform",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 9284,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.33288696431554854
+    },
+    {
+      "id": "intermediate_cuneiform",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 4640,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.21030608331784606
+    },
+    {
+      "id": "lateral_cuneiform",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 6492,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.27391096227802336
+    },
+    {
+      "id": "metatarsal_1",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 15872,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.520111236255616
+    },
+    {
+      "id": "metatarsal_2",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 10604,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.4171787586528808
+    },
+    {
+      "id": "metatarsal_3",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 10220,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.42258709436282516
+    },
+    {
+      "id": "metatarsal_4",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 9856,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.4093923489563167
+    },
+    {
+      "id": "metatarsal_5",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 10832,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.39170964737422764
+    },
+    {
+      "id": "phalange_foot_1",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 8088,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.4142801626585424
+    },
+    {
+      "id": "phalange_foot_2",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 5204,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.3323488053865731
+    },
+    {
+      "id": "phalange_foot_3",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 4448,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.31932853744365275
+    },
+    {
+      "id": "phalange_foot_4",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 4048,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.2713747671805322
+    },
+    {
+      "id": "phalange_foot_5",
+      "group": "foot",
+      "uses": 2,
+      "beforeTriangles": 3620,
+      "afterTriangles": 300,
+      "simplifierEstimatedErrorMm": 0.2515918458811939
+    },
+    {
+      "id": "femur",
+      "group": "femur",
+      "uses": 2,
+      "beforeTriangles": 217404,
+      "afterTriangles": 2300,
+      "simplifierEstimatedErrorMm": 0.4450327542144805
+    },
+    {
+      "id": "patella",
+      "group": "patella",
+      "uses": 2,
+      "beforeTriangles": 14984,
+      "afterTriangles": 600,
+      "simplifierEstimatedErrorMm": 0.22018868185114115
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA1H\",null,\"humerus_l.vtp\",\"mesh\"]",
+      "group": "arm",
+      "uses": 1,
+      "beforeTriangles": 588,
+      "afterTriangles": 588,
+      "simplifierEstimatedErrorMm": 0
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA2R\",null,\"radius_l.vtp\",\"mesh\"]",
+      "group": "arm",
+      "uses": 1,
+      "beforeTriangles": 391,
+      "afterTriangles": 390,
+      "simplifierEstimatedErrorMm": 0
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA2U\",null,\"ulna_l.vtp\",\"mesh\"]",
+      "group": "arm",
+      "uses": 1,
+      "beforeTriangles": 398,
+      "afterTriangles": 396,
+      "simplifierEstimatedErrorMm": 0
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3C\",null,\"capitate_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 4812,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.2401471574557945
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3H\",null,\"hamate_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 5250,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.24070755171123892
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3L\",null,\"lunate_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3763,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.17848801508080214
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3O\",null,\"trapezoid_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2864,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.1433939760318026
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3P\",null,\"pisiform_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 7126,
+      "afterTriangles": 346,
+      "simplifierEstimatedErrorMm": 0.3371938073541969
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3Q\",null,\"triquetrum_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3228,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.16500837227795273
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3S\",null,\"scaphoid_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3698,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.21032649965491146
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3T\",null,\"trapezium_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 4536,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.19709770276676863
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA4M1\",null,\"1mc_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 5846,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.29138787067495286
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA4M2\",null,\"2mc_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 8456,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.3694462066050619
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA4M3\",null,\"3mc_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 8222,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.34383591264486313
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA4M4\",null,\"4mc_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 6556,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.2964454470202327
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA4M5\",null,\"5mc_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 5080,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.2835634513758123
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA5P1\",null,\"thumbprox_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3990,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.2172869717469439
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA5P2\",null,\"2proxph_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 5178,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.2439045929349959
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA5P3\",null,\"3proxph_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 5672,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.24686063989065588
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA5P4\",null,\"4proxph_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 5320,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.21558086154982448
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA5P5\",null,\"5proxph_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3824,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.18169077520724386
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA6D1\",null,\"thumbdist_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3534,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.15358178643509746
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA6M2\",null,\"2midph_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2046,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.1604112912900746
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA6M3\",null,\"3midph_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2262,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.1614017237443477
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA6M4\",null,\"4midph_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2240,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.14560500858351588
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA6M5\",null,\"5midph_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 1608,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.12164275540271774
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA7D2\",null,\"2distph_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2218,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.10350234515499324
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA7D3\",null,\"3distph_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2572,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.11660259769996628
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA7D4\",null,\"4distph_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2638,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.11374998575774953
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA7D5\",null,\"5distph_l.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3001,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.1443388609914109
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA1H\",null,\"humerus.vtp\",\"mesh\"]",
+      "group": "arm",
+      "uses": 1,
+      "beforeTriangles": 588,
+      "afterTriangles": 588,
+      "simplifierEstimatedErrorMm": 0
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA2R\",null,\"radius.vtp\",\"mesh\"]",
+      "group": "arm",
+      "uses": 1,
+      "beforeTriangles": 391,
+      "afterTriangles": 390,
+      "simplifierEstimatedErrorMm": 0
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA2U\",null,\"ulna.vtp\",\"mesh\"]",
+      "group": "arm",
+      "uses": 1,
+      "beforeTriangles": 398,
+      "afterTriangles": 396,
+      "simplifierEstimatedErrorMm": 0
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3C\",null,\"capitate.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 4812,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.25035583530552685
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3H\",null,\"hamate.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 5250,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.23337312450166792
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3L\",null,\"lunate.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3763,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.1777193829184398
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3O\",null,\"trapezoid.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2864,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.14570461644325405
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3P\",null,\"pisiform.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 7126,
+      "afterTriangles": 346,
+      "simplifierEstimatedErrorMm": 0.33979033469222486
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3Q\",null,\"triquetrum.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3228,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.16319875430781394
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3S\",null,\"scaphoid.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3698,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.21043982997070998
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3T\",null,\"trapezium.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 4536,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.19590984447859228
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA4M1\",null,\"1mc.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 5846,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.28303300496190786
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA4M2\",null,\"2mc.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 8456,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.3694477491080761
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA4M3\",null,\"3mc.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 8222,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.3318971721455455
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA4M4\",null,\"4mc.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 6556,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.2984107122756541
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA4M5\",null,\"5mc.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 5080,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.27574022533372045
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA5P1\",null,\"thumbprox.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3990,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.2156043628929183
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA5P2\",null,\"2proxph.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 5178,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.24400920665357262
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA5P3\",null,\"3proxph.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 5672,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.2463548444211483
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA5P4\",null,\"4proxph.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 5320,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.2224578202003613
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA5P5\",null,\"5proxph.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3824,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.18448363698553294
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA6D1\",null,\"thumbdist.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3534,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.15586683002766222
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA6M2\",null,\"2midph.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2046,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.15527447976637632
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA6M3\",null,\"3midph.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2262,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.16230609617196023
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA6M4\",null,\"4midph.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2240,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.14850939624011517
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA6M5\",null,\"5midph.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 1608,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.12295550550334156
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA7D2\",null,\"2distph.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2218,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.10349739750381559
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA7D3\",null,\"3distph.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2572,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.11573838128242642
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA7D4\",null,\"4distph.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 2638,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.11220480519114062
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA7D5\",null,\"5distph.vtp\",\"mesh\"]",
+      "group": "hand",
+      "uses": 1,
+      "beforeTriangles": 3001,
+      "afterTriangles": 350,
+      "simplifierEstimatedErrorMm": 0.1415233127772808
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"lumbar1\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 43848,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.5272019188851118
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"lumbar2\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 48056,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.5533616058528423
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"lumbar3\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 52156,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.6048593204468489
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"lumbar4\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 51748,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.5864665727131069
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"lumbar5\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 50720,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.5900634569115937
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"sacrum\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 141148,
+      "afterTriangles": 998,
+      "simplifierEstimatedErrorMm": 1.3019856996834278
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"thoracic1\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 25452,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.35708938958123326
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"thoracic10\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 34008,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.41945930570364
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"thoracic11\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 34240,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.43634723988361657
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"thoracic12\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 35896,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.46166570973582566
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"thoracic2\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 24172,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.3159079933539033
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"thoracic3\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 25884,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.35315335844643414
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"thoracic4\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 26520,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.35279581788927317
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"thoracic5\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 27196,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.3563223872333765
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"thoracic6\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 28288,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.35971583565697074
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"thoracic7\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 29992,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.3917489084415138
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"thoracic8\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 31200,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.4043631488457322
+    },
+    {
+      "id": "[\"CTNeck\",\"fhs\",\"thoracic9\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 32152,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.42863996350206435
+    },
+    {
+      "id": "[\"CTNeck\",\"masi\",\"cerv1\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 18952,
+      "afterTriangles": 998,
+      "simplifierEstimatedErrorMm": 0.3484940971247852
+    },
+    {
+      "id": "[\"CTNeck\",\"masi\",\"cerv2\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 20364,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.36343111423775554
+    },
+    {
+      "id": "[\"CTNeck\",\"masi\",\"cerv3\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 16588,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.3161557833664119
+    },
+    {
+      "id": "[\"CTNeck\",\"masi\",\"cerv4\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 17092,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.3278807271271944
+    },
+    {
+      "id": "[\"CTNeck\",\"masi\",\"cerv5\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 17044,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.32858995837159455
+    },
+    {
+      "id": "[\"CTNeck\",\"masi\",\"cerv6\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 20056,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.3736969956662506
+    },
+    {
+      "id": "[\"CTNeck\",\"masi\",\"cerv7\",null,null,\"mesh\"]",
+      "group": "spine",
+      "uses": 1,
+      "beforeTriangles": 22172,
+      "afterTriangles": 1000,
+      "simplifierEstimatedErrorMm": 0.3551412664819509
+    },
+    {
+      "id": "[\"CTPelvis\",\"fhs\",\"pelvis\",\"L\",\"HIP_LEFT.stl\",\"mesh\"]",
+      "group": "pelvis",
+      "uses": 1,
+      "beforeTriangles": 204172,
+      "afterTriangles": 2400,
+      "simplifierEstimatedErrorMm": 0.44325695489533246
+    },
+    {
+      "id": "[\"CTPelvis\",\"fhs\",\"pelvis\",\"R\",\"HIP_RIGHT.stl\",\"mesh\"]",
+      "group": "pelvis",
+      "uses": 1,
+      "beforeTriangles": 201832,
+      "afterTriangles": 2400,
+      "simplifierEstimatedErrorMm": 0.450057239504531
+    },
+    {
+      "id": "[\"CTShoulder\",\"left\",\"LA_clavicle\",null,null,\"mesh\"]",
+      "group": "shoulder",
+      "uses": 1,
+      "beforeTriangles": 31300,
+      "afterTriangles": 1500,
+      "simplifierEstimatedErrorMm": 0.19732542568817735
+    },
+    {
+      "id": "[\"CTShoulder\",\"left\",\"LA_scapula\",null,null,\"mesh\"]",
+      "group": "shoulder",
+      "uses": 1,
+      "beforeTriangles": 131868,
+      "afterTriangles": 1500,
+      "simplifierEstimatedErrorMm": 0.5276672309264541
+    },
+    {
+      "id": "[\"CTShoulder\",\"right\",\"RA_clavicle\",null,null,\"mesh\"]",
+      "group": "shoulder",
+      "uses": 1,
+      "beforeTriangles": 30644,
+      "afterTriangles": 1500,
+      "simplifierEstimatedErrorMm": 0.18857241957448423
+    },
+    {
+      "id": "[\"CTShoulder\",\"right\",\"RA_scapula\",null,null,\"mesh\"]",
+      "group": "shoulder",
+      "uses": 1,
+      "beforeTriangles": 132668,
+      "afterTriangles": 1500,
+      "simplifierEstimatedErrorMm": 0.522787740919739
+    },
+    {
+      "id": "[\"CTSkull\",\"masi\",\"jaw\",null,null,\"mesh\"]",
+      "group": "skull",
+      "uses": 1,
+      "beforeTriangles": 70072,
+      "afterTriangles": 6200,
+      "simplifierEstimatedErrorMm": 0.12799470277968794
+    },
+    {
+      "id": "[\"CTSkull\",\"masi\",\"skull\",null,null,\"mesh\"]",
+      "group": "skull",
+      "uses": 1,
+      "beforeTriangles": 599516,
+      "afterTriangles": 6172,
+      "simplifierEstimatedErrorMm": 0.6502714240923524
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib10_L\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 29920,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.3544882929418236
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib10_R\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 29068,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.3328666207380593
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib11_L\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 18576,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.27070697979070246
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib11_R\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 21684,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.28562528314068913
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib12_L\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 9120,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.17326172383036464
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib12_R\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 12448,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.19937800243496895
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib1_L\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 15352,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.2409835869912058
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib1_R\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 17676,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.2512722567189485
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib2_L\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 22276,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.29203001759015024
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib2_R\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 22704,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.2832399623002857
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib3_L\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 28320,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.34686291473917663
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib3_R\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 29060,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.36872338387183845
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib4_L\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 31768,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.3604206722229719
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib4_R\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 33168,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.38755490095354617
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib5_L\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 35584,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.40143297519534826
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib5_R\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 35284,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.3958993765991181
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib6_L\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 37260,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.3882598830386996
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib6_R\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 37984,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.3911212261300534
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib7_L\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 38764,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.3798568795900792
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib7_R\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 38640,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.39367855060845613
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib8_L\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 35444,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.3793994546867907
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib8_R\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 36268,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.3831001522485167
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib9_L\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 33968,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.3701533714774996
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"rib9_R\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 37004,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.43509496026672423
+    },
+    {
+      "id": "[\"CTThorax\",\"fhs\",\"sternum\",null,null,\"mesh\"]",
+      "group": "thorax",
+      "uses": 1,
+      "beforeTriangles": 67072,
+      "afterTriangles": 850,
+      "simplifierEstimatedErrorMm": 0.6067552603781223
+    }
+  ]
+}
