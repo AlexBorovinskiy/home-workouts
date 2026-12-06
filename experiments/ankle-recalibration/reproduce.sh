@@ -37,6 +37,7 @@ python3 analysis/knee_axis_check.py
 python3 analysis/run_squat_coupled.py
 python3 analysis/foot_alignment.py
 python3 analysis/stj_axis_standing.py
+python3 analysis/export_frames.py
 # v4b: closed-chain envelope over the free subtalar/midtarsal split (slow: ~3 min per side)
 if [ "${QUICK:-0}" != 1 ]; then
   python3 analysis/envelope.py r & python3 analysis/envelope.py l & wait

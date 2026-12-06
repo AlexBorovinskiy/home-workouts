@@ -92,14 +92,14 @@ Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's 
 
 ## 5. Next steps (re-prioritised for the whole-body squat)
 
-1. **Interface for the whole-body squat (now).** Publish `results/squat_frames_v5d.json`, a stable per-frame schema for visualisation and for the spine/upper-body work:
+1. **Interface for the whole-body squat — done for v5d:** `results/squat_frames_v5d.json` (87 frames, 4.5 s cycle; femur matrices reproduce the reported hip centres to 0.0000 mm; left matrices det +1). Publish `results/squat_frames_v5d.json`, a stable per-frame schema for visualisation and for the spine/upper-body work:
    - pelvis pose, trunk pitch target, lumbar share;
    - hip, knee and ankle angles;
    - all lower-limb bone matrices, both legs;
    - COM, pelvis drop and contact margins.
 
    Codex consumes it; the v5d result is the first version.
-2. **Heel roll, time-boxed to one iteration:** share the heel roll with the TMT twist (`chain_tmt.py`), aiming at midtarsal ≤ 15°. Whatever the result, the mechanism version is frozen afterwards; remaining deviations are documented, not chased.
+2. **Heel roll, time-boxed to one iteration (now):** share the heel roll with the TMT twist (`chain_tmt.py`), aiming at midtarsal ≤ 15°. Whatever the result, the mechanism version is frozen afterwards; remaining deviations are documented, not chased.
 3. **Ascent and timing:** a smooth descent/ascent time profile (0 → bottom → 0) with joint velocities, so the visual squat is continuous rather than a pose list.
 4. **Trunk/pelvis coupling with the spine:** pelvis tilt and lumbar share as inputs from Codex's spine model once available (currently 100%/50% bounds).
 5. **Later:** patellofemoral tracking, MTP joints, adapter integration (only with owner approval).
