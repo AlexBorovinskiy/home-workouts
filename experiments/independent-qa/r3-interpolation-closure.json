@@ -1,0 +1,39 @@
+{
+  "ref": "01717f7f568d9c03990b8d25de9eb3b5b095019c",
+  "blob": "6b5850c99be0e639ec85409c159a77dde157e106",
+  "result": {
+    "frames": 85,
+    "intervals": 84,
+    "maxMidGap": 0.13144147234406225,
+    "maxHip": 0.009113512713871848,
+    "maxKnee": 6.318556986533711e-9,
+    "worstKnee": {
+      "i": 51,
+      "knee": 0.13144147234406225,
+      "hip": 0.009113512713871848
+    },
+    "worstHip": {
+      "i": 51,
+      "knee": 0.13144147234406225,
+      "hip": 0.009113512713871848
+    }
+  },
+  "control": {
+    "frames": 85,
+    "intervals": 84,
+    "maxMidGap": 4.961142687183454,
+    "maxHip": 0.009113512713871848,
+    "maxKnee": 10.000000004626502,
+    "worstKnee": {
+      "i": 20,
+      "knee": 4.961142687183454,
+      "hip": 0.0038307927934843897
+    },
+    "worstHip": {
+      "i": 51,
+      "knee": 0.13144147234406225,
+      "hip": 0.009113512713871848
+    }
+  },
+  "method": "Midpoint polar factor of averaged rotations (equivalent to midpoint SLERP for non-antipodal rotations), linear translation; anchors inferred from first frame; JS executed, Node CLI not run; diagnostic only; no mesh contact; native left calcaneocuboid 0.52 mm unresolved."
+}
