@@ -17,6 +17,20 @@ the earlier joint-specific work. The owner direction defines current
 role ownership and priorities. REFERENCE-FIRST retains the measured
 acceptance gates.
 
+The [Claude v5d CT replay](https://github.com/AlexBorovinskiy/home-workouts/pull/9)
+evaluates 44 saved descent poses through 446.07 mm on the symmetric
+CT model. The offline cycle reverses the poses to close at the exact
+starting transforms. The right and reflected left forefoot matrices
+stay fixed. The original pelvis and sacrum accompany the full-pitch
+trunk guide. The original pelvis's left socket and the mirrored hip
+center differ by up to 3.53 mm. The calcaneus rolls 21.84° relative
+to standing, with a 2.46 mm drop of its lowest point and a fixed
+virtual heel landmark. The native left leg and articulated trunk
+are inputs for subsequent integration and independent validation.
+[Offline 3D demo](https://github.com/AlexBorovinskiy/home-workouts/raw/25d083bb5f2052af143901eda5b03d55eb38819f/claude-v5d-ct-replay.zip)
+· [checked geometry report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/25d083bb5f2052af143901eda5b03d55eb38819f/replay-report.json)
+· [browser CI](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47614768502).
+
 The [interchangeable joint adapter](https://github.com/AlexBorovinskiy/home-workouts/pull/8)
 compares the frozen baseline, Claude donor mechanism and symmetric-axis
 control on identical inputs. The strict comparison and its independent
