@@ -12,9 +12,10 @@ import chain as _chain
 _chain.STJ_CHOICE['r']=[-0.862,-0.5,0.088]
 import squat_sym as Q
 from squat_sym import *
+from patella import Patella
 SRC=json.load(open(os.path.join(ROOT,'results','squat_v5_A-24_knee2.json')))
 T_DOWN=float(os.environ.get('T_DOWN','2.0')); T_HOLD=float(os.environ.get('T_HOLD','0.5')); T_UP=float(os.environ.get('T_UP','2.0'))
-C,_,_=setup(); HEEL=tf(C.L.Tcal,C.heel_local); SV=SRC['standing']
+C,_,_=setup(); PAT=Patella(kc,ka,tf(C.A0[0],mesh('tibia','r').reshape(-1,3))); HEEL=tf(C.L.Tcal,C.heel_local); SV=SRC['standing']
 def Ry(t): a=np.radians(-t); c,s_=np.cos(a),np.sin(a); R=np.eye(4); R[:3,:3]=[[c,0,s_],[0,1,0],[-s_,0,c]]; return R
 def sh(v): T=np.eye(4); T[:3,3]=v; return T
 STANCE=sh(HEEL+np.array([0,0,SV['stance_dz_mm']/1000]))@Ry(SV['extra_toe_out_deg'])@sh(-HEEL)
@@ -27,12 +28,14 @@ def com3(s,rot,phi,psi,th):
     return ((m['hat']*hat+m['thigh']*(H+0.433*(K-H))+m['shank']*(K+0.433*(A-K)))/(m['hat']+m['thigh']+m['shank'])).tolist()
 st1=[r for r in SRC['stage1'] if r['min_gap']>=0 and max(map(abs,r['residual']))<0.5]
 st2=[r for r in SRC['stage2'] if r['trunk']<=60 and r['hip_flex']<=120 and r['residual_mm']<0.5]
+st2=[r for r in st2 if abs(r['knee_flex']-st1[-1]['knee_flex'])>1e-6]   # drop the free-trunk frame that repeats the last coupled pose
 keys=[('coupled',r,r) for r in st1]+[('free-trunk',r,st1[-1]) for r in st2]
 rot0=SV['rot']; H_st=None; frames=[]
 for phase,r,fr in keys:
     rot=rot0+fr['k']; s=state2(C,rot,fr['stj'],fr['heel_roll'],-r['knee_flex'],r['tibrot'])
     Tt,Ta,Tc,W=C.world3(rot,fr['stj'],fr['heel_roll'])
-    bones=dict(tibia=STANCE@Tt,fibula=STANCE@W@C.fib_ref(rot),talus=STANCE@Ta,calcaneus=STANCE@Tc,forefoot=STANCE@C.L.Tcal,femur=STANCE@W@s['Rf'])
+    Mp,alpha,dl=PAT.rel(-r['knee_flex'],s['Rf'])
+    bones=dict(tibia=STANCE@Tt,fibula=STANCE@W@C.fib_ref(rot),talus=STANCE@Ta,calcaneus=STANCE@Tc,forefoot=STANCE@C.L.Tcal,femur=STANCE@W@s['Rf'],patella=STANCE@W@s['Rf']@Mp)
     Hw=tf(STANCE,s['H']); Kw=tf(STANCE,s['K'])
     if H_st is None: H_st=Hw.copy()
     g=C.gaps3(rot,fr['stj'],fr['heel_roll'])
@@ -41,7 +44,7 @@ for phase,r,fr in keys:
                     pelvis_pitch_deg_bounds=[float(0.5*r['trunk']),float(r['trunk'])],note='pelvis pitch = lumbar-dependent share of trunk pitch; 50-100% bounds tested for contacts'),
         joints=dict(talocrural_rot_deg=float(rot),talocrural_clinical_deg=float(C.J.clinical(C.rel3(rot,fr['stj'],fr['heel_roll'])[0])),
                     subtalar_deg=float(fr['stj']),heel_roll_deg=float(fr['heel_roll']),knee_flex_deg=float(r['knee_flex']),tibial_rotation_deg=float(r['tibrot']),
-                    hip_flex_deg=float(r['hip_flex']),shank_inclination_deg=float(fr['shank']),calcaneal_eversion_deg=float(fr['eversion']),tibial_IR_vs_calcaneus_deg=float(fr['tibial_IR'])),
+                    hip_flex_deg=float(r['hip_flex']),patellar_flexion_deg=float(alpha),shank_inclination_deg=float(fr['shank']),calcaneal_eversion_deg=float(fr['eversion']),tibial_IR_vs_calcaneus_deg=float(fr['tibial_IR'])),
         knee_centre_right=Kw.tolist(),com=com3(s,rot,fr['stj'],fr['heel_roll'],r['trunk']),
         foot_min_gap_mm=float(min(g[q] for q in KEYS)),
         bones_right={k:cm(v) for k,v in bones.items()},bones_left={k:cm(S@v@S) for k,v in bones.items()}))
@@ -49,16 +52,17 @@ for phase,r,fr in keys:
 D=[f['pelvis_drop_mm'] for f in frames]; Dmax=max(D)
 def t_of(d): return float(T_DOWN*np.arccos(np.clip(1-2*d/Dmax,-1,1))/np.pi)
 seq=[]
-for f in frames: g=dict(f); g['t']=t_of(f['pelvis_drop_mm']); g['direction']='descent'; seq.append(g)
-for f in reversed(frames[:-1]): g=dict(f); g['t']=T_DOWN+T_HOLD+T_UP-t_of(f['pelvis_drop_mm'])*T_UP/T_DOWN; g['direction']='ascent'; seq.append(g)
+tt=np.maximum.accumulate([t_of(f['pelvis_drop_mm']) for f in frames]); tt=tt+np.arange(len(tt))*1e-6   # strictly increasing
+for f,t in zip(frames,tt): g=dict(f); g['t']=float(t); g['direction']='descent'; seq.append(g)
+for f,t in zip(reversed(frames[:-1]),reversed(tt[:-1])): g=dict(f); g['t']=float(T_DOWN+T_HOLD+T_UP-t*T_UP/T_DOWN); g['direction']='ascent'; seq.append(g)
 seq[len(frames)-1]['hold_until']=T_DOWN+T_HOLD
-schema=dict(name='claude-squat-frames/1',frame='symmetric world (data_sym): metres, +X anterior, +Y up, +Z right, pelvic plane z=0',
+schema=dict(name='claude-squat-frames/1',revision=2,changes_r2=['patella added','strictly increasing t (repeated transition frame removed)'],frame='symmetric world (data_sym): metres, +X anterior, +Y up, +Z right, pelvic plane z=0',
     matrices='4x4 local->world, column-major; right: donor-reference local buffers; left: buffers S*p (S=diag(1,1,-1), reversed winding), matrix S*M*S',
-    bones=dict(tibia='TIBIA_RIGHT',fibula='FIBULA_RIGHT',talus='TALUS_RIGHT',calcaneus='CALCANEUS_RIGHT',forefoot='NAVICULAR, CUBOID, CUNEIFORMS, METATARSALS, PHALANGES (rigid block, planted)',femur='FEMUR (VHM, reference frame)'),
-    not_modelled=['patella','soft tissue','spine/upper body (trunk is a pitch target only)'],
+    bones=dict(tibia='TIBIA_RIGHT',fibula='FIBULA_RIGHT',talus='TALUS_RIGHT',calcaneus='CALCANEUS_RIGHT',forefoot='NAVICULAR, CUBOID, CUNEIFORMS, METATARSALS, PHALANGES (rigid block, planted)',femur='FEMUR (VHM, reference frame)',patella='PATELLA (VHM): rotation about the knee axis + radial seating, constant patellar-tendon length (analysis/patella.py)'),
+    not_modelled=['soft tissue','spine/upper body (trunk is a pitch target only)'],
     time='seconds; cosine ease of pelvis drop: descent T_DOWN, hold T_HOLD, ascent T_UP')
 out=dict(schema=schema,mechanism=dict(version='v5d',commit_source='results/squat_v5_A-24_knee2.json',subtalar_axis=_chain.STJ_CHOICE['r'],standing=SV,coupling=SRC['coupling'],knee_drift_mm=SRC['knee_drift_mm'],
     open_issues=['heel roll +22 deg from standing (midtarsal) exceeds ~15 deg','mortise is the depth limiter','pelvis/lumbar share not yet from a spine model']),
     timing=dict(T_DOWN=T_DOWN,T_HOLD=T_HOLD,T_UP=T_UP),frames=seq)
-json.dump(out,open(os.path.join(ROOT,'results','squat_frames_v5d.json'),'w'))
-print('frames',len(seq),'keyframes',len(frames),'bottom drop %.1f mm at t=%.2f s; size %.1f MB'%(Dmax,T_DOWN,os.path.getsize(os.path.join(ROOT,'results','squat_frames_v5d.json'))/1e6))
+json.dump(out,open(os.path.join(ROOT,'results','squat_frames_v5d_r2.json'),'w'))
+print('frames',len(seq),'keyframes',len(frames),'bottom drop %.1f mm at t=%.2f s; size %.1f MB'%(Dmax,T_DOWN,os.path.getsize(os.path.join(ROOT,'results','squat_frames_v5d_r2.json'))/1e6))
