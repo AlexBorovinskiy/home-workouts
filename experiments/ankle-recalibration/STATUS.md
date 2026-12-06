@@ -4,7 +4,7 @@ Living document, updated with every substantive commit on `claude/ankle-recalibr
 Discussion happens in Issue #3 (team log), PR #7 (my experiment, not for merge) and PR #8 (Codex adapter).
 Details and Russian narrative: `README.md`. Everything listed here is reproducible with `reproduce.sh` (CI: `.github/workflows/claude-ankle-recalibration.yml`).
 
-Last update: 2026-12-06 (v4i).
+Last update: 2026-12-06 (v4j).
 
 ## 1. Results so far
 
@@ -22,6 +22,7 @@ Last update: 2026-12-06 (v4i).
 | v4g | explicit neutral standing foot; subtalar axis in standing | with the knee over the foot line, reducing the foot–ankle-axis transverse mismatch below 27° by subtalar + heel roll collides (calc–cuboid, talus–calc) or saturates. Cause: subtalar axis inclination in the standing world frame is only **16°/20°** (classical ≈42°); the earlier 32°/35° were in the plantarflexed donor foot frame. A flat axis tilts the leg instead of rotating it. Rig standing knee is 52 mm medial of the foot line | `results/neutral_foot_r.json`, `stj_axis_standing.json` |
 | v4h | subtalar axis re-selected by standing-frame orientation | 7 congruent-range candidates with standing inclination 37–47°, deviation 11–26° (facet seat 2.3–3.5 mm vs 0.82 mm). Axis B (37°/19°): exact neutral-foot standing at A=−22° with **27° pronation from the CT zero** (supports a supinated donor foot), all gaps ≥0.58 mm; strict limit **17.4° abs / 24.5° from standing** (was 13.9/20.9). Still open: keeping the knee over the foot unwinds pronation during DF (27→11°) | `results/stj_reselect_r.json`, `neutral_foot_r_stj*.json` |
 | v4i | strict path decomposed into rearfoot motion; redundancy rule | the "pronation unwinding" is a parameter artefact: holding subtalar + heel roll gives calcaneal **eversion 10°** vs tibia (physiological) and a deeper limit (19.3° abs / 26.4° from standing), but needs 28° heel roll (midtarsal), too much. Minimal normalised excursion gives tibial *external* rotation 17° vs calcaneus (non-physiological) and 13.8°. The two-DOF foot cannot satisfy knee tracking and plausible excursions at once | `results/rearfoot_path_r_stjB_*.json` |
+| v4j | clinical coupling rule (tibial IR vs calcaneus = c × calcaneal eversion) | determined foot chain; with c=0.5 the knee stays over the foot line to shank ≈20° before heel roll saturates (+28°); c=1.0 saturates the subtalar joint by shank ≈8°. Exact knee-over-foot tracking with a physiological pattern needs 20–30° heel roll → extra forefoot DOFs and/or a 'knees-out' tolerance | `results/rearfoot_path_r_stjB_couple*.json` |
 | v4c | bone contacts along the free-trunk squat | femur–tibia ≥ 0.64 mm to knee 102°; no femoral neck/rim contact to hip 122° at neutral rotation; impingement only with ≥15° internal rotation + rigid lumbar spine | `results/squat_contacts.json` |
 
 Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's recorded depth with no bony contacts. The ankle is no longer 20° short: that gap came from comparing absolute angles with different definitions.
@@ -65,6 +66,7 @@ Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's 
 4. Expected tibial internal rotation vs knee flexion in a closed-chain squat (to replace the free, weakly regularised u)?
 
 **TRAINER**
+0a. (v4j) Is exact knee-over-foot-line tracking required, or may the knee drift laterally ("knees out"), and by how much (mm or degrees from the foot line) at the bottom of a heels-down squat?
 0. (v4i) Do you have rearfoot eversion (calcaneus vs tibia) and tibial axial rotation trajectories vs depth for a heels-down squat (marker data or literature)? They are needed as the coupling rule for the foot.
 1. What exactly is the 374 mm "bottom depth" in s07 (which marker, relative to what)? Trunk pitch and knee flexion at the bottom, to compare with v4b (knee 91–100°, trunk 41–45°).
 2. Is a standing-relative shank excursion of 19–21° an acceptable target, or should the trainer model aim at the s07 22–23°?

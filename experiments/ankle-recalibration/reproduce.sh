@@ -53,5 +53,6 @@ if [ "${QUICK:-0}" != 1 ]; then
   TAG=_stjB STJ_AXIS=$B OUT=_subtalar_held ROM_S=25 ROM_M=1e9 WREG=0.5 python3 analysis/rearfoot_path.py r -22
   TAG=_stjB STJ_AXIS=$B OUT=_share python3 analysis/rearfoot_path.py r -22
   TAG=_stjB STJ_AXIS=$B OUT=_share_s20m10 ROM_S=20 ROM_M=10 python3 analysis/rearfoot_path.py r -22
+  for c in 0.5 1.0 1.5; do TAG=_stjB STJ_AXIS=$B OUT=_couple$c COUPLE_C=$c python3 analysis/rearfoot_path.py r -22; done
 fi
 node --test module/ct-ankle-anatomical.test.mjs
