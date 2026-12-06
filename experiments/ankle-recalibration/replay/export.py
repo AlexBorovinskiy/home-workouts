@@ -51,12 +51,15 @@ def rotation_z(angle):
     return np.array([[cosine, -sine, 0, 0], [sine, cosine, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
 
 
-def geometry_source():
+def geometry_source(include_patella=False):
     groups = {'femur': 'femur', 'tibia': 'lower', 'fibula': 'lower', 'talus': 'foot', 'calcaneus': 'foot'}
     groups.update((name, 'foot') for name in DISTAL)
     sources = {name: DATA / f'{name}_r.npy' for name in ('tibia', 'fibula', 'talus', 'calcaneus')}
     sources.update((name, DATA / 'foot' / f'{name}_r.npy') for name in DISTAL)
     sources['femur'] = DATA / 'vhm' / 'femur_right_world.npy'
+    if include_patella:
+        groups['patella'] = 'patella'
+        sources['patella'] = DATA / 'vhm' / 'patella_right_world.npy'
     pelvis = {
         'pelvis-r': DATA / 'vhm' / 'hip_right_world.npy',
         'pelvis-l': DATA / 'vhm' / 'hip_left_world.npy',

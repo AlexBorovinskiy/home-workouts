@@ -14,7 +14,10 @@ vendor="$repo/opensim-lab/vendor"
 
 ANKLE_DATA="$PWD/data" ./fetch-inputs.sh
 ANKLE_DATA="$PWD/data" SYM_MODE=pure SYM_FRAME=1 python3 analysis/build_sym.py
-OPENBLAS_NUM_THREADS=1 python3 replay/export.py "$output"
+r3=01717f7f568d9c03990b8d25de9eb3b5b095019c
+git cat-file -e "$r3^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$r3"
+git show "$r3:experiments/ankle-recalibration/results/squat_frames_v5d_r3.json" > data/squat_frames_v5d_r3.json
+OPENBLAS_NUM_THREADS=1 python3 replay/export_r3.py data/squat_frames_v5d_r3.json "$output"
 
 npm_cache=$(mktemp -d)
 trap 'rm -rf -- "$npm_cache"' EXIT

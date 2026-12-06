@@ -36,7 +36,7 @@ jobs:
         run: |
           output=qa-results/claude-v5d
           node experiments/ankle-recalibration/replay/check.mjs "$output" "$output/captures" | tee "$output/replay-browser-check.json"
-          jq -e '.frames==87 and .exactReturn and .meshCount==43 and .transport=="file" and .externalRequests==0' "$output/replay-browser-check.json"
+          jq -e '.frames==85 and .exactReturn and .meshCount==45 and .timing.patellaMeshes==2 and all(.timing.hold[]; .exactBottom and .patellaMatricesExact) and .transport=="file" and .externalRequests==0' "$output/replay-browser-check.json"
       - uses: actions/upload-artifact@v4
         with:
           name: claude-v5d-ct-replay

@@ -98,6 +98,44 @@ try {
   assert.equal(await phase(page), 'Нижняя точка');
   assert.notDeepEqual(bottom.matrices, first.matrices);
   assert.match(await page.locator('#depth').textContent(), new RegExp('^' + Math.floor(input.bottomDepth)));
+  const timing = await page.evaluate(() => {
+    const data = CT_REPLAY;
+    if (data.modelRevision !== 3) return null;
+    const {bottomIndex} = getCtReplayState();
+    const keyframe = data.frames[bottomIndex];
+    const patella = data.meshes.map((mesh, index) => ({mesh, index})).filter(({mesh}) => mesh.geometry === 'patella');
+    const button = document.getElementById('play');
+    const standing = document.getElementById('standing');
+    const originalRaf = window.requestAnimationFrame;
+    let callback;
+    const origin = 10000;
+    Object.defineProperty(performance, 'now', {configurable: true, value: () => origin});
+    window.requestAnimationFrame = next => { callback = next; return 100; };
+    try {
+      standing.click();
+      button.click();
+      const sample = t => {
+        callback(origin + t * 1000);
+        const {index, depthMm, matrices} = getCtReplayState();
+        return {t, index, depthMm, exactBottom: JSON.stringify(matrices) === JSON.stringify(keyframe.matrices),
+          patellaMatricesExact: patella.every(({index}) => JSON.stringify(matrices[index]) === JSON.stringify(keyframe.matrices[index]))};
+      };
+      return {patellaMeshes: patella.length, hold: [sample(2.25), sample(keyframe.holdUntil)], rise: sample(2.51)};
+    } finally {
+      if (getCtReplayState().playing) button.click();
+      window.requestAnimationFrame = originalRaf;
+      delete performance.now;
+      document.getElementById('bottom').click();
+    }
+  });
+  if (timing) {
+    assert.equal(timing.patellaMeshes, 2);
+    assert(await page.locator('#patella-row').isVisible());
+    assert(timing.hold.every(sample => sample.index === bottom.index && sample.exactBottom && sample.patellaMatricesExact));
+    assert.equal(timing.hold[1].t, 2.5);
+    assert(Math.abs(timing.rise.depthMm - 445.4232451882473) < 1e-8);
+    assert(!timing.rise.exactBottom, 'The pelvis and lower body did not begin ascent after the hold');
+  }
   await capture(page, 'v5d-bottom-side');
   await view(page, 'oblique').click();
   await capture(page, 'v5d-bottom-oblique');
@@ -151,7 +189,7 @@ try {
   await capture(mobile, 'v5d-mobile');
   assert.deepEqual(errors, [], 'Browser errors');
   assert.deepEqual(external, [], 'The offline replay requested network resources');
-  console.log(JSON.stringify({frames: first.frameCount, bottomIndex: bottom.index, peakDropMm: input.bottomDepth,
+  console.log(JSON.stringify({frames: first.frameCount, bottomIndex: bottom.index, peakDropMm: input.bottomDepth, timing,
     meshCount: input.meshCount, geometryCount: input.geometryCount, mirrorCount: input.mirrorCount,
     phaseLabels: input.phases, standingTriangles: first.triangles, exactReturn: true,
     viewportWidths: [1220, 390], transport, externalRequests: external.length}));

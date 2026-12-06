@@ -21,9 +21,10 @@
         new Set(meshes.map(row => row.id)).size !== meshes.length) {
       throw Error('Идентификаторы КТ-сеток повторяются.');
     }
-    frames.forEach(({t, matrices, pelvisDropMm, kneeFlexDeg, trunkDeg}, index) => {
+    frames.forEach(({t, matrices, pelvisDropMm, kneeFlexDeg, trunkDeg, holdUntil}, index) => {
       if (![t, pelvisDropMm, kneeFlexDeg, trunkDeg].every(Number.isFinite) ||
           (index > 0 && t <= frames[index - 1].t) || matrices?.length !== meshes.length ||
+          (holdUntil !== undefined && !(t < holdUntil && holdUntil < frames[index + 1]?.t)) ||
           matrices.some(row => row?.length !== 16 || !row.every(Number.isFinite))) {
         throw Error('Некорректные данные кадра ' + (index + 1) + '.');
       }
@@ -51,7 +52,7 @@
     fill.position.set(-1.5, 1.6, -1.5);
     scene.add(fill);
 
-    const colors = {pelvis: 0xb2bbf5, femur: 0xd2b7f4, lower: 0xbfadf2, foot: 0x9dbcfa};
+    const colors = {pelvis: 0xb2bbf5, femur: 0xd2b7f4, patella: 0xe7a6a7, lower: 0xbfadf2, foot: 0x9dbcfa};
     const materials = Object.fromEntries(Object.entries(colors).map(([group, color]) => [group,
       new THREE.MeshStandardMaterial({color, roughness: .8, metalness: 0, side: THREE.DoubleSide})]));
     const sources = new Map(geometry.map(row => [row.id, row]));
@@ -168,26 +169,47 @@
     const bottomIndex = frames.reduce((best, row, i) => row.pelvisDropMm > frames[best].pelvisDropMm ? i : best, 0);
     const phaseLabels = ['Исходная стойка', 'Спуск', 'Нижняя точка', 'Подъём', 'Возврат в стойку'];
     const degrees = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 1, maximumFractionDigits: 1});
-    let index = 0, started = null, animation = 0;
-    function show(i) {
+    const patellaAngle = byId('patella-angle');
+    byId('patella-row').hidden = !frames.every(frame => Number.isFinite(frame.patellaFlexDeg));
+    const from = new THREE.Matrix4(), to = new THREE.Matrix4();
+    const position = new THREE.Vector3(), nextPosition = new THREE.Vector3();
+    const rotation = new THREE.Quaternion(), nextRotation = new THREE.Quaternion();
+    const scale = new THREE.Vector3(), nextScale = new THREE.Vector3();
+    const sameMatrices = frames.slice(0, -1).map((frame, i) => frame.matrices.map((matrix, j) =>
+      matrix.every((value, k) => value === frames[i + 1].matrices[j][k])));
+    let index = 0, renderedAlpha = 0, playbackTime = frames[0].t, started = null, animation = 0, depthMm = 0;
+    function show(i, alpha = 0) {
       index = i;
-      const frame = frames[i];
-      const label = i === 0 ? 0 : i === bottomIndex ? 2 : i === frames.length - 1 ? 4 : i < bottomIndex ? 1 : 3;
+      renderedAlpha = alpha;
+      const frame = frames[i], next = frames[i + 1] ?? frame;
+      const label = i === 0 && alpha === 0 ? 0 : i === bottomIndex && alpha === 0 ? 2 :
+        i === frames.length - 1 ? 4 : i < bottomIndex ? 1 : 3;
+      const blend = key => frame[key] + (next[key] - frame[key]) * alpha;
       objects.forEach((mesh, j) => {
-        mesh.matrix.fromArray(frame.matrices[j]);
+        if (alpha && !sameMatrices[i][j]) {
+          from.fromArray(frame.matrices[j]).decompose(position, rotation, scale);
+          to.fromArray(next.matrices[j]).decompose(nextPosition, nextRotation, nextScale);
+          mesh.matrix.compose(position.lerp(nextPosition, alpha), rotation.slerp(nextRotation, alpha),
+            scale.lerp(nextScale, alpha));
+        } else mesh.matrix.fromArray(frame.matrices[j]);
         mesh.matrixWorldNeedsUpdate = true;
       });
       if (hasGuide) {
-        connectorIndices.flat().forEach((key, j) => guidePosition.setXYZ(j, ...frame[key]));
+        connectorIndices.flat().forEach((key, j) => {
+          const point = frame[key].map((value, axis) => value + (next[key][axis] - value) * alpha);
+          guidePosition.setXYZ(j, ...point);
+        });
         guidePosition.needsUpdate = true;
       }
       slider.value = String(i);
       slider.setAttribute('aria-valuetext', `${i + 1} из ${frames.length} · ${phaseLabels[label]}`);
       byId('phase').textContent = phaseLabels[label];
       byId('counter').textContent = `${i + 1} / ${frames.length}`;
-      byId('depth').textContent = degrees.format(frame.pelvisDropMm) + ' мм';
-      byId('knee').textContent = degrees.format(frame.kneeFlexDeg) + '°';
-      byId('trunk').textContent = degrees.format(frame.trunkDeg) + '°';
+      depthMm = blend('pelvisDropMm');
+      byId('depth').textContent = degrees.format(depthMm) + ' мм';
+      byId('knee').textContent = degrees.format(blend('kneeFlexDeg')) + '°';
+      byId('trunk').textContent = degrees.format(blend('trunkDeg')) + '°';
+      if (Number.isFinite(frame.patellaFlexDeg)) patellaAngle.textContent = degrees.format(blend('patellaFlexDeg')) + '°';
       render();
     }
     function pause() {
@@ -197,23 +219,26 @@
       play.textContent = 'Воспроизвести';
     }
     function tick(now) {
-      const t = started + now / 1000;
+      playbackTime = Math.min(started + now / 1000, frames.at(-1).t);
       let next = index;
-      while (next + 1 < frames.length && frames[next + 1].t <= t) next++;
-      if (index !== next) show(next);
+      while (next + 1 < frames.length && frames[next + 1].t <= playbackTime) next++;
+      const from = frames[next].holdUntil ?? frames[next].t;
+      const alpha = next + 1 < frames.length && playbackTime > from ?
+        (playbackTime - from) / (frames[next + 1].t - from) : 0;
+      if (index !== next || renderedAlpha !== alpha) show(next, alpha);
       if (index < frames.length - 1) animation = requestAnimationFrame(tick);
       else pause();
     }
     slider.max = String(frames.length - 1);
     for (const control of [slider, play, standing, bottom]) control.disabled = false;
-    const seek = i => { pause(); show(i); };
+    const seek = i => { pause(); playbackTime = frames[i].t; show(i); };
     slider.addEventListener('input', () => seek(Number(slider.value)));
     standing.addEventListener('click', () => seek(0));
     bottom.addEventListener('click', () => seek(bottomIndex));
     play.addEventListener('click', () => {
       if (started !== null) return pause();
-      if (index === frames.length - 1) show(0);
-      started = frames[index].t - performance.now() / 1000;
+      if (index === frames.length - 1) seek(0);
+      started = playbackTime - performance.now() / 1000;
       play.textContent = 'Пауза';
       animation = requestAnimationFrame(tick);
     });
@@ -225,7 +250,7 @@
     resize();
     show(0);
     new ResizeObserver(resize).observe(viewport);
-    window.getCtReplayState = () => ({index, bottomIndex, frameCount: frames.length,
+    window.getCtReplayState = () => ({index, bottomIndex, frameCount: frames.length, depthMm,
       playing: started !== null, camera: camera.position.toArray(), activeView,
       meshCount: objects.length, mirrorCount: meshes.filter(row => row.mirrorZ).length,
       drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
