@@ -1,0 +1,21 @@
+name: Squat MVP phone delivery
+on:
+  push:
+    branches: ['codex/squat-mvp-phone']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: squat-mvp-phone-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  static-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify the public CDN can serve GitHub HTML as a page
+        run: |
+          url='https://rawcdn.githack.com/AlexBorovinskiy/home-workouts/1d3776ec82a5548b692665d0fa309c9f66687b9c/index.html'
+          curl --silent --show-error --fail --location --retry 2 --max-time 25 -D headers "$url" -o index.html
+          grep -Ei '^content-type: text/html' headers
+          test -s index.html
