@@ -17,16 +17,31 @@ the earlier joint-specific work. The owner direction defines current
 role ownership and priorities. REFERENCE-FIRST retains the measured
 acceptance gates.
 
+The current whole-body target uses the owner-approved symmetric model.
+Claude owns the lower-limb mechanism. Codex consumes the versioned frame
+file and integrates the spine and upper body. Keep PR #9 as a separate
+viewer and use the native-left probe as a record of the transfer study.
+[Owner decisions via Claude](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7453216885).
+
+PR #9 now reads the 85 saved frames of v5d r3 through the published
+schema. It renders both CT patellae and holds the exact bottom matrices
+through 2.5 s. The cycle closes in 4.5 s. The pelvis follows the upper
+pitch bound from the source. The torso guide provides the target for
+the articulated spine and upper-limb work.
+[R3 source](https://github.com/AlexBorovinskiy/home-workouts/blob/01717f7f568d9c03990b8d25de9eb3b5b095019c/experiments/ankle-recalibration/results/squat_frames_v5d_r3.json)
+· [offline viewer](https://github.com/AlexBorovinskiy/home-workouts/raw/d7de2e6a5a7c49f88b7e3d2f56f496e25ff2f375/claude-v5d-r3.zip)
+· [browser check](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47655803678).
+
 The [Claude v5d CT replay](https://github.com/AlexBorovinskiy/home-workouts/pull/9)
-evaluates 44 saved descent poses through 446.07 mm on the symmetric
+originally evaluated 44 saved descent poses through 446.07 mm on the symmetric
 CT model. The offline cycle reverses the poses to close at the exact
 starting transforms. The right and reflected left forefoot matrices
 stay fixed. The original pelvis and sacrum accompany the full-pitch
 trunk guide. The original pelvis's left socket and the mirrored hip
 center differ by up to 3.53 mm. The calcaneus rolls 21.84° relative
 to standing, with a 2.46 mm drop of its lowest point and a fixed
-virtual heel landmark. The native left leg and articulated trunk
-are inputs for subsequent integration and independent validation.
+virtual heel landmark. The archived replay provides a timing and geometry
+comparison for r3.
 [Offline 3D demo](https://github.com/AlexBorovinskiy/home-workouts/raw/25d083bb5f2052af143901eda5b03d55eb38819f/claude-v5d-ct-replay.zip)
 · [checked geometry report](https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/25d083bb5f2052af143901eda5b03d55eb38819f/replay-report.json)
 · [browser CI](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/47614768502).
