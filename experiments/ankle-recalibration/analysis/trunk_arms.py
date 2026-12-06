@@ -23,7 +23,7 @@ def com_x(f,th,flex):
     else: a=np.radians(flex); armdir=np.array([np.sin(a)*1.0,-np.cos(a),0.0])   # world-referenced shoulder flexion
     arm=sh+ARM_COM*armdir; ht=H+X_HT*u
     return (legs_x+M['ht']*ht[0]+M['arms']*arm[0])/(M['hat']+M['thigh']+M['shank']), sh, sh+ARM_LEN*armdir
-fr=[f for f in F['frames'] if f['direction']=='descent']; D=max(f['pelvis_drop_mm'] for f in fr)
+fr=F['frames']; D=max(f['pelvis_drop_mm'] for f in fr)   # all 337 rows (descent, bottom with hold_until, ascent)
 rows=[]
 for f in fr:
     th0=f['pelvis']['trunk_pitch_deg']; target=f['com'][0]
@@ -32,14 +32,14 @@ for f in fr:
         try: th=brentq(g,-30,80)
         except ValueError: th=float('nan')
         _,sh,hand=com_x(f,th,flex) if th==th else (0,np.zeros(3),np.zeros(3))
-        rows.append(dict(t=f['t'],drop_mm=f['pelvis_drop_mm'],schedule=sched,shoulder_flexion_deg=flex if flex is not None else 'along_trunk',trunk_pitch_deg=th,trunk_pitch_legs_deg=th0,
+        rows.append(dict(t=f['t'],direction=f['direction'],hold_until=f.get('hold_until'),drop_mm=f['pelvis_drop_mm'],schedule=sched,shoulder_flexion_deg=flex if flex is not None else 'along_trunk',trunk_pitch_deg=th,trunk_pitch_legs_deg=th0,
                          shoulder=sh.tolist(),hand=hand.tolist()))
-def last(s): return [r for r in rows if r['schedule']==s][-1]
+def last(s): return max([r for r in rows if r['schedule']==s],key=lambda r:r['drop_mm'])
 summ={s:dict(bottom_trunk_pitch_deg=last(s)['trunk_pitch_deg'],legs_solve_trunk_deg=last(s)['trunk_pitch_legs_deg'],shoulder_bottom=last(s)['shoulder'],hand_bottom=last(s)['hand']) for s in ('arms_hanging','arms_forward_ramp','arms_forward_full')}
 check=max(abs(r['trunk_pitch_deg']-r['trunk_pitch_legs_deg']) for r in rows if r['schedule']=='arms_along_trunk')
-out=dict(source='results/squat_frames_v5d_r4.json',masses=M,lengths=dict(shoulder_above_hip_m=SH_LEN,arm_com_from_shoulder_m=ARM_COM,arm_length_m=ARM_LEN,head_trunk_com_m=X_HT),
+out=dict(revision=2,changes_r2=['all 337 r4 rows per schedule incl. ascent (QA MVP-06)'],source='results/squat_frames_v5d_r4.json',masses=M,lengths=dict(shoulder_above_hip_m=SH_LEN,arm_com_from_shoulder_m=ARM_COM,arm_length_m=ARM_LEN,head_trunk_com_m=X_HT),
          arms_hanging_reproduces_leg_solve_deg=check,summary=summ,rows=rows)
 json.dump(out,open(os.path.join(ROOT,'results','trunk_arms_r4.json'),'w'),indent=1)
-print('arms along trunk vs leg solve max diff %.2e deg'%check)
+print('arms along trunk vs leg solve max diff %.2e deg'%check); print('rows per schedule',len([r for r in rows if r['schedule']=='arms_forward_ramp']))
 for s,v in summ.items(): print(s,'bottom trunk %.1f deg (leg solve %.1f)'%(v['bottom_trunk_pitch_deg'],v['legs_solve_trunk_deg']),'shoulder',np.round(v['shoulder_bottom'],3),'hand',np.round(v['hand_bottom'],3))
-mid=[r for r in rows if r['schedule']=='arms_forward_ramp']; i=len(mid)//2; print('ramp mid: t %.2f drop %.0f flex %.0f trunk %.1f (legs %.1f)'%(mid[i]['t'],mid[i]['drop_mm'],mid[i]['shoulder_flexion_deg'],mid[i]['trunk_pitch_deg'],mid[i]['trunk_pitch_legs_deg']))
+mid=[r for r in rows if r['schedule']=='arms_forward_ramp' and r['direction']=='descent']; i=len(mid)//2; print('ramp mid: t %.2f drop %.0f flex %.0f trunk %.1f (legs %.1f)'%(mid[i]['t'],mid[i]['drop_mm'],mid[i]['shoulder_flexion_deg'],mid[i]['trunk_pitch_deg'],mid[i]['trunk_pitch_legs_deg']))
