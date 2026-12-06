@@ -13,6 +13,8 @@ Last update: 2026-12-06 (v5).
 - Division of work: Claude keeps improving lower-limb joint mechanics. Codex, in parallel, visualises new versions of the mechanism and works on the spine and upper body.
 - Priority: **a visually convincing and biomechanically justified whole-body squat**. Do not pursue anatomical perfection of one joint at the expense of the full model.
 
+**SQUAT MVP 1.0 (owner-approved 2026-12-06, see #3 and `coord/squat-mvp-1/CURRENT_STATE.md`):** Claude = biomechanics lead, Codex = technical lead and integration. Pinned lower-limb input: r4 `a8f9c91`. MVP-02 (pelvis/torso contract, arms-forward balance): `results/trunk_arms_r4.json`, RESULT posted.
+
 ## 1. Results so far
 
 | step | what | key numbers | files |
