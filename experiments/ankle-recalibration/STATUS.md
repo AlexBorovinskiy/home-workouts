@@ -6,6 +6,13 @@ Details and Russian narrative: `README.md`. Everything listed here is reproducib
 
 Last update: 2026-12-06 (v5).
 
+## 0. Owner decisions (2026-12-06)
+
+- The **symmetric model is the basis** of the universal trainer. Re-solving motion on the donor's native left leg is not required now.
+- PR #9 (Codex replay) stays separate; it is not merged into `claude/ankle-recalibration`.
+- Division of work: Claude keeps improving lower-limb joint mechanics. Codex, in parallel, visualises new versions of the mechanism and works on the spine and upper body.
+- Priority: **a visually convincing and biomechanically justified whole-body squat**. Do not pursue anatomical perfection of one joint at the expense of the full model.
+
 ## 1. Results so far
 
 | step | what | key numbers | files |
@@ -83,11 +90,16 @@ Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's 
 **Codex** (PR #8; no new `@codex` calls without the owner's approval)
 - Optional harness additions: a second right-side row (sub-voxel closure tolerance or calcaneus-rigid forefoot anchor); relabel the symmetric-on-donor row as a negative control; add subtalar values to the limits table.
 
-## 5. Next steps (my side, in order)
+## 5. Next steps (re-prioritised for the whole-body squat)
 
-1. ~~Knee axis check and flexion ↔ tibial rotation coupling~~ (v4d). ~~Talocrural yaw sensitivity~~ (v4e). ~~Fibular mobility~~ (v4f: helps clearance, does not fix knee drift). ~~Explicit neutral foot~~ (v4g: blocked by a flat subtalar axis). ~~Subtalar axis re-selection~~ (v4h: axis B, neutral foot A=−22°). ~~Why knee-over-foot unwinds pronation~~ (v4i: redundancy-rule artefact). ~~Coupling rule~~ (v4j) and ~~knees-out tolerance~~ (v4k). ~~v5 bilateral squat~~ (done). **Now:** reduce the heel-roll demand (≤15°) with a minimal extra forefoot DOF. In progress: `analysis/chain_tmt.py`, a TMT twist of the midfoot relative to the planted metatarsals about the 2nd-MT axis. Baseline TMT surface gap in the CT pose is −0.7 mm (raw-mesh overlap), so the limit is relative: τ = ±5° changes it by ≤0.2 mm, +10° by −1.6 mm. With τ ≠ 0 the heel height becomes a real condition again (±2–3.5 mm per 5–10°). Alternative: heel fat-pad roll; ~~fix the standing knee extension~~ (v5d: 2° flexion, A=−24°); then pick A and document the v5 mechanism as the candidate for the adapter (no integration without owner approval).
-2. Patellofemoral tracking and contact through 100°+ knee flexion.
-3. Simple thigh–calf soft-tissue envelope (limits very deep squats).
-4. Trunk/lumbar split from TRAINER data instead of a rigid trunk.
-5. MTP joints (needed for heel-raise variants and toe-off).
-6. Integration proposal through the PR #8 adapter (a `claude-symmetric-squat` mechanism), **only after the owner approves integration**.
+1. **Interface for the whole-body squat (now).** Publish `results/squat_frames_v5d.json`, a stable per-frame schema for visualisation and for the spine/upper-body work:
+   - pelvis pose, trunk pitch target, lumbar share;
+   - hip, knee and ankle angles;
+   - all lower-limb bone matrices, both legs;
+   - COM, pelvis drop and contact margins.
+
+   Codex consumes it; the v5d result is the first version.
+2. **Heel roll, time-boxed to one iteration:** share the heel roll with the TMT twist (`chain_tmt.py`), aiming at midtarsal ≤ 15°. Whatever the result, the mechanism version is frozen afterwards; remaining deviations are documented, not chased.
+3. **Ascent and timing:** a smooth descent/ascent time profile (0 → bottom → 0) with joint velocities, so the visual squat is continuous rather than a pose list.
+4. **Trunk/pelvis coupling with the spine:** pelvis tilt and lumbar share as inputs from Codex's spine model once available (currently 100%/50% bounds).
+5. **Later:** patellofemoral tracking, MTP joints, adapter integration (only with owner approval).
