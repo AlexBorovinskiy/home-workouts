@@ -4,7 +4,7 @@ Living document, updated with every substantive commit on `claude/ankle-recalibr
 Discussion happens in Issue #3 (team log), PR #7 (my experiment, not for merge) and PR #8 (Codex adapter).
 Details and Russian narrative: `README.md`. Everything listed here is reproducible with `reproduce.sh` (CI: `.github/workflows/claude-ankle-recalibration.yml`).
 
-Last update: 2026-12-06 (v4j).
+Last update: 2026-12-06 (v4k).
 
 ## 1. Results so far
 
@@ -23,6 +23,7 @@ Last update: 2026-12-06 (v4j).
 | v4h | subtalar axis re-selected by standing-frame orientation | 7 congruent-range candidates with standing inclination 37–47°, deviation 11–26° (facet seat 2.3–3.5 mm vs 0.82 mm). Axis B (37°/19°): exact neutral-foot standing at A=−22° with **27° pronation from the CT zero** (supports a supinated donor foot), all gaps ≥0.58 mm; strict limit **17.4° abs / 24.5° from standing** (was 13.9/20.9). Still open: keeping the knee over the foot unwinds pronation during DF (27→11°) | `results/stj_reselect_r.json`, `neutral_foot_r_stj*.json` |
 | v4i | strict path decomposed into rearfoot motion; redundancy rule | the "pronation unwinding" is a parameter artefact: holding subtalar + heel roll gives calcaneal **eversion 10°** vs tibia (physiological) and a deeper limit (19.3° abs / 26.4° from standing), but needs 28° heel roll (midtarsal), too much. Minimal normalised excursion gives tibial *external* rotation 17° vs calcaneus (non-physiological) and 13.8°. The two-DOF foot cannot satisfy knee tracking and plausible excursions at once | `results/rearfoot_path_r_stjB_*.json` |
 | v4j | clinical coupling rule (tibial IR vs calcaneus = c × calcaneal eversion) | determined foot chain; with c=0.5 the knee stays over the foot line to shank ≈20° before heel roll saturates (+28°); c=1.0 saturates the subtalar joint by shank ≈8°. Exact knee-over-foot tracking with a physiological pattern needs 20–30° heel roll → extra forefoot DOFs and/or a 'knees-out' tolerance | `results/rearfoot_path_r_stjB_couple*.json` |
+| v4k | knees-out tolerance with coupling c=0.5 | with ≤60 mm lateral knee drift the chain reaches the tibial contact at shank **25.0° abs / 32.1° from standing** with calcaneal eversion 14°, tibial IR 7°, heel roll +16° (≈ the 15.6° ANATOMY already reviewed); below 40 mm the heel roll saturates. The key trainer parameter is the allowed lateral knee drift | `results/rearfoot_path_r_stjB_couple0.5_drift*.json` |
 | v4c | bone contacts along the free-trunk squat | femur–tibia ≥ 0.64 mm to knee 102°; no femoral neck/rim contact to hip 122° at neutral rotation; impingement only with ≥15° internal rotation + rigid lumbar spine | `results/squat_contacts.json` |
 
 Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's recorded depth with no bony contacts. The ankle is no longer 20° short: that gap came from comparing absolute angles with different definitions.
@@ -79,7 +80,7 @@ Bottom line: with heels down, the symmetric model reaches roughly the TRAINER's 
 
 ## 5. Next steps (my side, in order)
 
-1. ~~Knee axis check and flexion ↔ tibial rotation coupling~~ (v4d). ~~Talocrural yaw sensitivity~~ (v4e). ~~Fibular mobility~~ (v4f: helps clearance, does not fix knee drift). ~~Explicit neutral foot~~ (v4g: blocked by a flat subtalar axis). ~~Subtalar axis re-selection~~ (v4h: axis B, neutral foot A=−22°). ~~Why knee-over-foot unwinds pronation~~ (v4i: redundancy-rule artefact). **Now:** a clinically based coupling rule (rearfoot eversion and tibial internal rotation vs dorsiflexion) from TRAINER/ANATOMY data, and/or extra forefoot DOFs (first ray, TMT, heel fat-pad roll). Then the symmetric-model squat with axis B + neutral foot.
+1. ~~Knee axis check and flexion ↔ tibial rotation coupling~~ (v4d). ~~Talocrural yaw sensitivity~~ (v4e). ~~Fibular mobility~~ (v4f: helps clearance, does not fix knee drift). ~~Explicit neutral foot~~ (v4g: blocked by a flat subtalar axis). ~~Subtalar axis re-selection~~ (v4h: axis B, neutral foot A=−22°). ~~Why knee-over-foot unwinds pronation~~ (v4i: redundancy-rule artefact). ~~Coupling rule~~ (v4j) and ~~knees-out tolerance~~ (v4k). **Now:** port the axis-B foot chain (neutral foot A=−22°, c=0.5, drift tolerance D) to the symmetric model and redo the bilateral squat (v4/v4b/v4c). D=60 mm is used as the working value until TRAINER answers.
 2. Patellofemoral tracking and contact through 100°+ knee flexion.
 3. Simple thigh–calf soft-tissue envelope (limits very deep squats).
 4. Trunk/lumbar split from TRAINER data instead of a rigid trunk.
