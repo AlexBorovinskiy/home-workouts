@@ -90,6 +90,7 @@ try {
   assert.notDeepEqual(side.camera, front.camera);
   assert.equal(side.activeView, 'side');
   assert.equal(await view(page, 'side').getAttribute('aria-pressed'), 'true');
+  await capture(page, 'v5d-standing-side');
 
   await page.locator('#bottom').click();
   const bottom = await state(page);
