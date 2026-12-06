@@ -38,3 +38,34 @@ node experiments/ankle-recalibration/replay/check.mjs \
 
 КТ-сетки Visible Human Male предоставлены BoneHub по CC BY 4.0.
 Лицензия Three.js входит в комплект. [Исходный набор](https://huggingface.co/datasets/BoneHub/visible-human-3d-models).
+
+## Проба с исходной левой ногой
+
+`native_left.py` применяет к 20 исходным левым сеткам те же движения v5d
+относительно их архивных размещений. Для каждого сегмента сохранено
+жёсткое преобразование из базовой симметричной системы в донорскую.
+Фаланги подготовлены в системе пяточной кости. Положение правой ноги,
+таза и направление расчётного корпуса совпадают с симметричным контролем.
+
+В плеере этого варианта видны расхождения центров левого бедра и колена
+и смещение пяточной метки. `surface-comparison.json` содержит результаты
+двунаправленной проверки пересечений десяти пар на 44 позах спуска для
+обоих вариантов. `native-left-report.json` содержит расхождения
+суставных центров, смещения пятки и зазоры двух пар по ближайшим вершинам.
+Расстояние между целевыми центрами в нижней точке превышает длину бедра
+между теми же ориентирами на 3,48 мм. Для замыкания нужна совместная
+подгонка положения голени и таза.
+
+После сборки симметричного варианта запустите следующие команды из
+корня репозитория.
+
+```bash
+replay=experiments/ankle-recalibration/replay
+control=qa-results/claude-v5d
+native=qa-results/claude-v5d-native-left
+npm install --no-save --no-package-lock playwright@1.51.1 three@0.186.1 three-mesh-bvh@0.9.5
+python3 "$replay/native_left.py" "$control/replay-data.js" "$native"
+cp "$control/"{index.html,viewer.js,three-offline.js,THREE-MIT-LICENSE.txt} "$native/"
+node "$replay/check-native-left-surfaces.mjs" "$control/replay-data.js" "$native/replay-data.js" > "$native/surface-comparison.json"
+node "$replay/check.mjs" "$native" "$native/captures"
+```

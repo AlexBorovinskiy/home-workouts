@@ -1,7 +1,7 @@
 name: Claude v5d CT replay
 on:
   push:
-    branches: ['codex/claude-v5d-ct-replay']
+    branches: ['codex/claude-v5d-ct-replay', 'codex/claude-v5d-native-left']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
       - name: Install replay dependencies
         run: |
           pip install numpy==2.3.5 scipy==1.17.0
-          npm install --no-save --no-package-lock playwright@1.51.1
+          npm install --no-save --no-package-lock playwright@1.51.1 three@0.186.1 three-mesh-bvh@0.9.5
           npx playwright install chromium
       - name: Verify the existing joint module and export the saved v5d poses
         run: |
@@ -37,6 +37,23 @@ jobs:
           output=qa-results/claude-v5d
           node experiments/ankle-recalibration/replay/check.mjs "$output" "$output/captures" | tee "$output/replay-browser-check.json"
           jq -e '.frames==87 and .exactReturn and .meshCount==43 and .transport=="file" and .externalRequests==0' "$output/replay-browser-check.json"
+      - name: Transfer the left leg and compare the original CT surfaces
+        if: github.ref == 'refs/heads/codex/claude-v5d-native-left'
+        run: |
+          replay=experiments/ankle-recalibration/replay
+          symmetric=qa-results/claude-v5d
+          native=qa-results/claude-v5d-native-left
+          OPENBLAS_NUM_THREADS=1 python3 "$replay/native_left.py" "$symmetric/replay-data.js" "$native"
+          cp "$symmetric/"{index.html,viewer.js,three-offline.js,THREE-MIT-LICENSE.txt} "$native/"
+          node "$replay/check-native-left-surfaces.mjs" "$symmetric/replay-data.js" "$native/replay-data.js" > "$native/surface-comparison.json"
+          node "$replay/check.mjs" "$native" "$native/captures" | tee "$native/replay-browser-check.json"
+          jq -e '.variant=="native-left" and .frames==87 and .exactReturn and .meshCount==43 and .mirrorCount==0 and .transport=="file" and .externalRequests==0' "$native/replay-browser-check.json"
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/codex/claude-v5d-native-left'
+        with:
+          name: claude-v5d-native-left
+          path: qa-results/claude-v5d-native-left/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: claude-v5d-ct-replay

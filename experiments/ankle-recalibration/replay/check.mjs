@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import {once} from 'node:events';
+import {createReadStream} from 'node:fs';
 import {mkdir} from 'node:fs/promises';
+import {createServer} from 'node:http';
 import {createRequire} from 'node:module';
 import {join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -15,22 +18,43 @@ const executablePath = process.env.CT_REPLAY_CHROMIUM_PATH ?? (runtimeModules ? 
 const browser = await chromium.launch({executablePath, args: ['--use-gl=angle', '--use-angle=swiftshader',
   '--enable-unsafe-swiftshader', '--no-sandbox']});
 const fileUrl = pathToFileURL(resolve(folder, 'index.html')).href;
-const loopback = 'http://127.0.0.1:8009/';
 const localFiles = new Map([
   ['index.html', 'text/html; charset=utf-8'],
   ['viewer.js', 'text/javascript'],
   ['three-offline.js', 'text/javascript'],
   ['replay-data.js', 'text/javascript'],
-].map(([file, contentType]) => [loopback + file, {path: join(folder, file), contentType}]));
+]);
 const errors = [], external = [];
 let transport = 'file';
+let server, loopback;
+
+async function serveLocalFiles() {
+  server = createServer((request, response) => {
+    const file = request.url.slice(1);
+    const type = localFiles.get(file);
+    if (!type) {
+      response.writeHead(404).end();
+      return;
+    }
+    const stream = createReadStream(join(folder, file));
+    stream.on('open', () => {
+      response.writeHead(200, {'Content-Type': type});
+      stream.pipe(response);
+    });
+    stream.on('error', () => response.destroy());
+    response.on('close', () => stream.destroy());
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  loopback = `http://127.0.0.1:${server.address().port}/`;
+}
 
 async function open(viewport) {
   const page = await browser.newPage({viewport});
   page.on('pageerror', error => errors.push(error.message));
   await page.route(/^https?:\/\//i, route => {
     const url = route.request().url();
-    if (transport === 'intercepted-loopback' && localFiles.has(url)) return route.fulfill(localFiles.get(url));
+    if (transport === 'loopback' && url.startsWith(loopback)) return route.continue();
     external.push(url);
     return route.abort();
   });
@@ -38,12 +62,13 @@ async function open(viewport) {
     try { await page.goto(fileUrl, {waitUntil: 'load'}); }
     catch (error) {
       if (!error.message.includes('ERR_BLOCKED_BY_ADMINISTRATOR')) throw error;
-      transport = 'intercepted-loopback';
+      await serveLocalFiles();
+      transport = 'loopback';
       await page.close();
       return open(viewport);
     }
   }
-  if (transport === 'intercepted-loopback') await page.goto(loopback + 'index.html', {waitUntil: 'load'});
+  if (transport === 'loopback') await page.goto(loopback + 'index.html', {waitUntil: 'load'});
   if (await page.locator('#error').isVisible()) throw Error(await page.locator('#error').textContent());
   await page.waitForFunction(() => window.getCtReplayState, null, {timeout: 20000});
   return page;
@@ -64,7 +89,7 @@ try {
     const data = CT_REPLAY;
     const f0 = data.frames[0];
     const end = data.frames.at(-1);
-    return {duration: end.t - f0.t, meshCount: data.meshes.length,
+    return {duration: end.t - f0.t, meshCount: data.meshes.length, variant: data.variant ?? 'symmetric',
       mirrorCount: data.meshes.filter(row => row.mirrorZ).length,
       geometryCount: data.geometry.length,
       phases: [...new Set(data.frames.map(frame => frame.phase))],
@@ -77,7 +102,10 @@ try {
   assert.equal(await phase(page), 'Исходная стойка');
   assert.equal(first.meshCount, input.meshCount);
   assert.equal(first.mirrorCount, input.mirrorCount);
-  assert(first.mirrorCount > 0 && first.triangles > 0 && first.drawCalls > 1, 'CT meshes are missing from the rendered scene');
+  const nativeLeft = input.variant === 'native-left';
+  assert.equal(first.mirrorCount === 0, nativeLeft);
+  assert.equal(await page.locator('#left-transfer').isVisible(), nativeLeft);
+  assert(first.triangles > 0 && first.drawCalls > 1, 'CT meshes are missing from the rendered scene');
   assert(input.closes, 'The track must return to the exact standing matrices');
 
   await view(page, 'front').click();
@@ -98,6 +126,14 @@ try {
   assert.equal(await phase(page), 'Нижняя точка');
   assert.notDeepEqual(bottom.matrices, first.matrices);
   assert.match(await page.locator('#depth').textContent(), new RegExp('^' + Math.floor(input.bottomDepth)));
+  if (nativeLeft) {
+    const measurements = await page.evaluate(index => CT_REPLAY.frames[index].nativeLeft, bottom.index);
+    const format = new Intl.NumberFormat('ru-RU', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+    for (const [label, value] of Object.entries({hip: measurements.hipCenterMm, knee: measurements.kneeCenterMm,
+      heel: measurements.heelShiftMm})) {
+      assert.equal(await page.locator(`#left-${label}`).textContent(), format.format(value) + ' мм');
+    }
+  }
   await capture(page, 'v5d-bottom-side');
   await view(page, 'oblique').click();
   await capture(page, 'v5d-bottom-oblique');
@@ -151,10 +187,11 @@ try {
   await capture(mobile, 'v5d-mobile');
   assert.deepEqual(errors, [], 'Browser errors');
   assert.deepEqual(external, [], 'The offline replay requested network resources');
-  console.log(JSON.stringify({frames: first.frameCount, bottomIndex: bottom.index, peakDropMm: input.bottomDepth,
+  console.log(JSON.stringify({variant: input.variant, frames: first.frameCount, bottomIndex: bottom.index, peakDropMm: input.bottomDepth,
     meshCount: input.meshCount, geometryCount: input.geometryCount, mirrorCount: input.mirrorCount,
     phaseLabels: input.phases, standingTriangles: first.triangles, exactReturn: true,
     viewportWidths: [1220, 390], transport, externalRequests: external.length}));
 } finally {
   await browser.close();
+  if (server) await new Promise(resolve => server.close(resolve));
 }

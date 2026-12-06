@@ -13,6 +13,7 @@
 
   function mount(THREE, data) {
     const {geometry, meshes, frames, floorY, sourceCommit} = data ?? {};
+    const nativeLeft = data?.variant === 'native-left';
     if (!THREE || data?.schema !== 'claude-v5d-ct-replay-v1' || !Number.isFinite(floorY) ||
         !geometry?.length || !meshes?.length || frames?.length < 3 || !Array.isArray(frames)) {
       throw Error('Для просмотра нужны все файлы из архива.');
@@ -28,6 +29,14 @@
         throw Error('Некорректные данные кадра ' + (index + 1) + '.');
       }
     });
+    if (nativeLeft) {
+      if (!frames.every(frame => ['hipCenterMm', 'kneeCenterMm', 'heelShiftMm']
+        .every(metric => Number.isFinite(frame.nativeLeft?.[metric])))) throw Error('Нет замеров левой ноги.');
+      document.title = byId('title').textContent = 'Приседание v5d · левая нога донора';
+      byId('model-summary').textContent = 'Пробный перенос симметричной траектории на левую КТ-геометрию. '
+        + 'Расхождения суставных центров и метки пятки показаны для каждого кадра.';
+      byId('left-transfer').hidden = false;
+    }
 
     const viewport = byId('viewport');
     const scene = new THREE.Scene();
@@ -133,7 +142,8 @@
     scene.add(floor);
 
     const viewButtons = [...document.querySelectorAll('[data-view]')];
-    const cameraDirections = {front: [1, .075, 0], side: [0, .055, 1], oblique: [1, .13, 1.35]};
+    const cameraSide = nativeLeft ? -1 : 1;
+    const cameraDirections = {front: [1, .075, 0], side: [0, .055, cameraSide], oblique: [1, .13, 1.35 * cameraSide]};
     let activeView = 'oblique';
     function setView(view) {
       activeView = view;
@@ -188,6 +198,11 @@
       byId('depth').textContent = degrees.format(frame.pelvisDropMm) + ' мм';
       byId('knee').textContent = degrees.format(frame.kneeFlexDeg) + '°';
       byId('trunk').textContent = degrees.format(frame.trunkDeg) + '°';
+      if (nativeLeft) {
+        byId('left-hip').textContent = degrees.format(frame.nativeLeft.hipCenterMm) + ' мм';
+        byId('left-knee').textContent = degrees.format(frame.nativeLeft.kneeCenterMm) + ' мм';
+        byId('left-heel').textContent = degrees.format(frame.nativeLeft.heelShiftMm) + ' мм';
+      }
       render();
     }
     function pause() {

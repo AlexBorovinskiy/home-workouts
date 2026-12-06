@@ -34,8 +34,8 @@ dt{color:#bbc9dd}dd{margin:0;font-size:1.1rem;white-space:nowrap;color:#e0e9fb;f
 <body>
 <main>
 <header>
-  <h1>Приседание · симметричная КТ-модель v5d</h1>
-  <p>Диагностическое воспроизведение расчётных поз таза и ног. Левая нога построена отражением правой ноги донора.</p>
+  <h1 id="title">Приседание · симметричная КТ-модель v5d</h1>
+  <p id="model-summary">Диагностическое воспроизведение расчётных поз таза и ног. Левая нога построена отражением правой ноги донора.</p>
 </header>
 <p id="error" role="alert" hidden></p>
 <div class="workbench">
@@ -57,6 +57,14 @@ dt{color:#bbc9dd}dd{margin:0;font-size:1.1rem;white-space:nowrap;color:#e0e9fb;f
       <div><dt>Сгибание колена</dt><dd id="knee">—</dd></div>
       <div><dt>Наклон корпуса</dt><dd id="trunk">—</dd></div>
     </dl>
+    <div id="left-transfer" hidden>
+      <h2>Левая нога · расхождение ориентиров</h2>
+      <dl>
+        <div><dt>Центр бедра</dt><dd id="left-hip">—</dd></div>
+        <div><dt>Центр колена</dt><dd id="left-knee">—</dd></div>
+        <div><dt>Смещение метки пятки</dt><dd id="left-heel">—</dd></div>
+      </dl>
+    </div>
     <h2>Ракурс</h2>
     <div class="views" role="group" aria-label="Ракурс">
       <button type="button" data-view="front" aria-pressed="false" disabled>Спереди</button>
