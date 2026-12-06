@@ -13,7 +13,8 @@ _chain.STJ_CHOICE['r']=[-0.862,-0.5,0.088]
 import squat_sym as Q
 from squat_sym import *
 from patella import Patella
-SRC=json.load(open(os.path.join(ROOT,'results','squat_v5_A-24_knee2.json')))
+SRCF=os.environ.get('SRC','squat_v5_A-24_knee2.json'); SRC=json.load(open(os.path.join(ROOT,'results',SRCF)))
+OUTF=os.environ.get('OUT','squat_frames_v5d_r3.json'); _pa=[None]
 T_DOWN=float(os.environ.get('T_DOWN','2.0')); T_HOLD=float(os.environ.get('T_HOLD','0.5')); T_UP=float(os.environ.get('T_UP','2.0'))
 C,_,_=setup(); PAT=Patella(kc,ka,tf(C.A0[0],mesh('tibia','r').reshape(-1,3))); HEEL=tf(C.L.Tcal,C.heel_local); SV=SRC['standing']
 def Ry(t): a=np.radians(-t); c,s_=np.cos(a),np.sin(a); R=np.eye(4); R[:3,:3]=[[c,0,s_],[0,1,0],[-s_,0,c]]; return R
@@ -34,7 +35,7 @@ rot0=SV['rot']; H_st=None; frames=[]
 for phase,r,fr in keys:
     rot=rot0+fr['k']; s=state2(C,rot,fr['stj'],fr['heel_roll'],-r['knee_flex'],r['tibrot'])
     Tt,Ta,Tc,W=C.world3(rot,fr['stj'],fr['heel_roll'])
-    Mp,alpha,dl=PAT.rel(-r['knee_flex'],s['Rf'])
+    Mp,alpha,dl=PAT.rel(-r['knee_flex'],s['Rf'],_pa[0]); _pa[0]=alpha
     bones=dict(tibia=STANCE@Tt,fibula=STANCE@W@C.fib_ref(rot),talus=STANCE@Ta,calcaneus=STANCE@Tc,forefoot=STANCE@C.L.Tcal,femur=STANCE@W@s['Rf'],patella=STANCE@W@s['Rf']@Mp)
     Hw=tf(STANCE,s['H']); Kw=tf(STANCE,s['K'])
     if H_st is None: H_st=Hw.copy()
@@ -56,14 +57,14 @@ tt=np.maximum.accumulate([t_of(f['pelvis_drop_mm']) for f in frames]); tt=tt+np.
 for f,t in zip(frames,tt): g=dict(f); g['t']=float(t); g['direction']='descent'; seq.append(g)
 for f,t in zip(reversed(frames[:-1]),reversed(tt[:-1])): g=dict(f); g['t']=float(T_DOWN+T_HOLD+T_UP-t*T_UP/T_DOWN); g['direction']='ascent'; seq.append(g)
 seq[len(frames)-1]['hold_until']=T_DOWN+T_HOLD
-schema=dict(name='claude-squat-frames/1',revision=3,changes_r2=['patella added','strictly increasing t (repeated transition frame removed)'],changes_r3=['com is the bilateral whole-body COM (z=0); r2 reported a right-side proxy with z = right hip z'],frame='symmetric world (data_sym): metres, +X anterior, +Y up, +Z right, pelvic plane z=0',
+schema=dict(name='claude-squat-frames/1',revision=int(os.environ.get('REVISION','3')),changes_r4=['dense keyframes (talocrural 0.25 deg, knee 0.5 deg steps) so that per-bone interpolation errors at joints fall below ~0.01 mm (QA interpolation finding)'],changes_r2=['patella added','strictly increasing t (repeated transition frame removed)'],changes_r3=['com is the bilateral whole-body COM (z=0); r2 reported a right-side proxy with z = right hip z'],frame='symmetric world (data_sym): metres, +X anterior, +Y up, +Z right, pelvic plane z=0',
     matrices='4x4 local->world, column-major; right: donor-reference local buffers; left: buffers S*p (S=diag(1,1,-1), reversed winding), matrix S*M*S',
     bones=dict(tibia='TIBIA_RIGHT',fibula='FIBULA_RIGHT',talus='TALUS_RIGHT',calcaneus='CALCANEUS_RIGHT',forefoot='NAVICULAR, CUBOID, CUNEIFORMS, METATARSALS, PHALANGES (rigid block, planted)',femur='FEMUR (VHM, reference frame)',patella='PATELLA (VHM): rotation about the knee axis + radial seating, constant patellar-tendon length (analysis/patella.py)'),
     not_modelled=['soft tissue','spine/upper body (trunk is a pitch target only)'],
     time='seconds; cosine ease of pelvis drop: descent T_DOWN, hold T_HOLD, ascent T_UP',
     com='whole-body COM of the bilateral symmetric model (Winter-type HAT/thigh/shank masses; feet and arms not included; HAT on the pelvic mid-plane). z=0 by symmetry; x is kept over the standing support point')
-out=dict(schema=schema,mechanism=dict(version='v5d',commit_source='results/squat_v5_A-24_knee2.json',subtalar_axis=_chain.STJ_CHOICE['r'],standing=SV,coupling=SRC['coupling'],knee_drift_mm=SRC['knee_drift_mm'],
+out=dict(schema=schema,mechanism=dict(version='v5d',commit_source='results/'+SRCF,subtalar_axis=_chain.STJ_CHOICE['r'],standing=SV,coupling=SRC['coupling'],knee_drift_mm=SRC['knee_drift_mm'],
     open_issues=['heel roll +22 deg from standing (midtarsal) exceeds ~15 deg','mortise is the depth limiter','pelvis/lumbar share not yet from a spine model']),
     timing=dict(T_DOWN=T_DOWN,T_HOLD=T_HOLD,T_UP=T_UP),frames=seq)
-json.dump(out,open(os.path.join(ROOT,'results','squat_frames_v5d_r3.json'),'w'))
-print('frames',len(seq),'keyframes',len(frames),'bottom drop %.1f mm at t=%.2f s; size %.1f MB'%(Dmax,T_DOWN,os.path.getsize(os.path.join(ROOT,'results','squat_frames_v5d_r3.json'))/1e6))
+json.dump(out,open(os.path.join(ROOT,'results',OUTF),'w'))
+print('frames',len(seq),'keyframes',len(frames),'bottom drop %.1f mm at t=%.2f s; size %.1f MB'%(Dmax,T_DOWN,os.path.getsize(os.path.join(ROOT,'results',OUTF))/1e6))

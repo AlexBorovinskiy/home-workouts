@@ -40,7 +40,8 @@ def hipflex(H,K,th):
     t=np.array([np.sin(np.radians(th)),np.cos(np.radians(th)),0]); return float(180-np.degrees(np.arccos(np.clip(unit(K-H)@t,-1,1))))
 print('standing: rot %.1f stj %.1f roll %.1f f %.1f | dz %.0f toe-out +%.1f | hip z err %.2f mm'%(rot0,phi0,psi0,f0,dz,tt,(Hw0[2]-H0[2])*1000))
 stage1=[]; x=np.array([phi0,psi0,f0,0.0])
-for k in range(0,45):
+K_STEP=float(os.environ.get('K_STEP','1')); F_STEP=float(os.environ.get('F_STEP','2'))
+for k in np.arange(0,45+1e-9,K_STEP):
     rot=rot0+k
     def res(v):
         phi,psi,f,u=v; s=state2(C,rot,phi,psi,f,u); ev,ir=rear(s); lat=(s['K']-K0)@C.lat*1000
@@ -49,7 +50,7 @@ for k in range(0,45):
     if k>0: x=least_squares(res,x,bounds=([-10,-40,-150,-20],[40,40,10,20])).x
     s=state2(C,rot,*x); g=C.gaps3(rot,x[0],x[1]); ev,ir=rear(s); th=shank(C,s['Tt'])[0]-SH0; Hw=W_(s['H']); Kw=W_(s['K'])
     rr=res(x)
-    stage1.append(dict(k=k,shank=shank(C,s['Tt'])[0],shank_from_standing=th,stj=float(x[0]),heel_roll=float(x[1]),knee_flex=float(-x[2]),tibrot=float(x[3]),
+    stage1.append(dict(k=float(k),shank=shank(C,s['Tt'])[0],shank_from_standing=th,stj=float(x[0]),heel_roll=float(x[1]),knee_flex=float(-x[2]),tibrot=float(x[3]),
         eversion=ev,tibial_IR=ir,knee_lat_mm=float((s['K']-K0)@C.lat*1000),pelvis_drop_mm=float((Hw0[1]-Hw[1])*1000),trunk=th,hip_flex=hipflex(Hw,Kw,th),
         residual=[float(q) for q in rr[:4]],min_gap=float(min(g[q] for q in KEYS)),limiter=min(KEYS,key=lambda q:g[q])))
     if stage1[-1]['min_gap']<0 and k>0: break
@@ -57,7 +58,7 @@ ok1=[r for r in stage1 if r['min_gap']>=0 and max(map(abs,r['residual']))<0.5]
 for r in ok1[::6]+[ok1[-1]]:
     print('k %2d shank %5.1f (%5.1f) | stj %5.1f roll %5.1f ev %4.1f IR %4.1f lat %4.0f | knee %5.1f u %5.1f drop %4.0f hip %5.1f | gap %.2f %s'%(r['k'],r['shank'],r['shank_from_standing'],r['stj'],r['heel_roll'],r['eversion'],r['tibial_IR'],r['knee_lat_mm'],r['knee_flex'],r['tibrot'],r['pelvis_drop_mm'],r['hip_flex'],r['min_gap'],r['limiter']))
 L1=ok1[-1]; rot=rot0+L1['k']; stage2=[]; u=L1['tibrot']; th=L1['trunk']
-for fl in np.arange(L1['knee_flex'],150,2.0):
+for fl in np.arange(L1['knee_flex'],150,F_STEP):
     def res2(v):
         s=state2(C,rot,L1['stj'],L1['heel_roll'],-fl,v[0]); cm=com(s,rot,L1['stj'],L1['heel_roll'],v[1]); Hw=W_(s['H'])
         return [(Hw[2]-H0[2])*1000,(cm[0]-SUPw[0])*1000]

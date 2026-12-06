@@ -42,7 +42,11 @@ class Patella:
         tub_f=(np.linalg.inv(Rf_tib_to_fem)@np.r_[s_.tub,1])[:3]   # tuberosity expressed in femur-reference coords
         def g(a):
             M=s_.pose(a,s_.seat(a)); return np.linalg.norm((M@np.r_[s_.pole,1])[:3]-tub_f)-s_.L0
-        grid=np.linspace(-10,140,76); vals=[g(a) for a in grid]
+        if a0 is not None:
+            grid=np.linspace(a0-6,a0+6,13); vals=[g(a) for a in grid]
+            if all(np.sign(vals[i])==np.sign(vals[i+1]) for i in range(len(grid)-1)): grid=np.linspace(-10,140,76); vals=[g(a) for a in grid]
+        else:
+            grid=np.linspace(-10,140,76); vals=[g(a) for a in grid]
         a=None
         for i in range(len(grid)-1):
             if np.sign(vals[i])!=np.sign(vals[i+1]): a=brentq(g,grid[i],grid[i+1]); break

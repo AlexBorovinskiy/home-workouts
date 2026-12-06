@@ -38,6 +38,10 @@ python3 analysis/run_squat_coupled.py
 python3 analysis/foot_alignment.py
 python3 analysis/stj_axis_standing.py
 python3 analysis/export_frames.py
+if [ "${QUICK:-0}" != 1 ]; then
+  STANDING_FILE=standing_v5c_knee2.json TAG=_knee2_dense K_STEP=0.25 F_STEP=0.5 A_STAND=-24 python3 analysis/squat_v5.py
+  SRC=squat_v5_A-24_knee2_dense.json OUT=squat_frames_v5d_r4.json REVISION=4 python3 analysis/export_frames.py
+fi
 # v4b: closed-chain envelope over the free subtalar/midtarsal split (slow: ~3 min per side)
 if [ "${QUICK:-0}" != 1 ]; then
   python3 analysis/envelope.py r & python3 analysis/envelope.py l & wait
