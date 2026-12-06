@@ -9,19 +9,38 @@ concurrency:
   group: squat-mvp-phone-${{ github.ref }}
   cancel-in-progress: true
 env:
-  PREVIEW_URL: https://rawcdn.githack.com/AlexBorovinskiy/home-workouts/1c292aef961b2f2243f4905a750f6593664039e6
+  PREVIEW_URL: https://rawcdn.githack.com/AlexBorovinskiy/home-workouts/c1fb3959b80569d8617eccfaabfc99a78d465e6b/index.html
+  RAW_URL: https://raw.githubusercontent.com/AlexBorovinskiy/home-workouts/c1fb3959b80569d8617eccfaabfc99a78d465e6b
+  MEDIA_URL: https://cdn.jsdelivr.net/gh/AlexBorovinskiy/home-workouts@1c292aef961b2f2243f4905a750f6593664039e6
 jobs:
+  hosts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Confirm that the published HTML and scripts are delivered
+        run: |
+          host_status() {
+            local label=$1 path=$2 result
+            result=$(curl --silent --show-error --location --max-time 20 \
+              --write-out '%{http_code} %{content_type} %{size_download}' -o "$label.out" "$path")
+            echo "::notice title=$label::$result"
+          }
+          host_status preview-html "$PREVIEW_URL"
+          host_status preview-motion "${PREVIEW_URL%/index.html}/phone-motion.js"
+          host_status githack-dev "https://raw.githack.com/AlexBorovinskiy/home-workouts/c1fb3959b80569d8617eccfaabfc99a78d465e6b/index.html"
+          host_status github-raw "$RAW_URL/index.html"
+          host_status github-html-preview "https://htmlpreview.github.io/?$RAW_URL/index.html"
+          grep -q '<nav class="phone-clips"' preview-html.out
   media:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Check HTML and streamable H.264 clips on the public CDN
+      - name: Check streamable H.264 clips on the public CDN
         run: |
-          curl --silent --show-error --fail --location --retry 2 --max-time 30 -D headers "$PREVIEW_URL/index.html" -o index.html
-          grep -Ei '^content-type: text/html' headers
           for view in side front oblique; do
             response=$(curl --silent --show-error --fail --location --retry 2 --max-time 30 \
-              --range 0-127 -D headers -o video-start --write-out '%{http_code}' "$PREVIEW_URL/squat-r5-$view.mp4")
+              --range 0-127 -D headers -o video-start --write-out '%{http_code}' "$MEDIA_URL/squat-r5-$view.mp4")
+            echo "::notice title=Video $view::HTTP $response"
             test "$response" = 206
             grep -Ei '^content-type: video/mp4' headers
             grep -Ei '^content-range: bytes 0-127/' headers
@@ -47,7 +66,11 @@ jobs:
       - name: Verify the hosted player at phone size
         run: |
           set -o pipefail
-          node qa/check-squat-mvp-phone.mjs "$PREVIEW_URL/index.html" ${{ matrix.browser }} phone.png | tee phone-check.json
+          if ! node qa/check-squat-mvp-phone.mjs "$PREVIEW_URL" ${{ matrix.browser }} phone.png "$MEDIA_URL/" >phone-check.json 2>phone-check.err; then
+            message=$(head -c 2000 phone-check.err | sed ':a;N;$!ba;s/\n/ /g')
+            echo "::error title=Hosted phone verification::$message"
+            exit 1
+          fi
           printf '\n```json\n' >> "$GITHUB_STEP_SUMMARY"
           cat phone-check.json >> "$GITHUB_STEP_SUMMARY"
           printf '```\n' >> "$GITHUB_STEP_SUMMARY"
@@ -57,4 +80,5 @@ jobs:
           name: phone-${{ matrix.browser }}
           path: |
             phone-check.json
+            phone-check.err
             phone.png
