@@ -8,14 +8,53 @@ permissions:
 concurrency:
   group: squat-mvp-phone-${{ github.ref }}
   cancel-in-progress: true
+env:
+  PREVIEW_URL: https://rawcdn.githack.com/AlexBorovinskiy/home-workouts/1c292aef961b2f2243f4905a750f6593664039e6
 jobs:
-  static-host:
+  media:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Verify the public CDN can serve GitHub HTML as a page
+      - name: Check HTML and streamable H.264 clips on the public CDN
         run: |
-          url='https://rawcdn.githack.com/AlexBorovinskiy/home-workouts/1d3776ec82a5548b692665d0fa309c9f66687b9c/index.html'
-          curl --silent --show-error --fail --location --retry 2 --max-time 25 -D headers "$url" -o index.html
+          curl --silent --show-error --fail --location --retry 2 --max-time 30 -D headers "$PREVIEW_URL/index.html" -o index.html
           grep -Ei '^content-type: text/html' headers
-          test -s index.html
+          for view in side front oblique; do
+            response=$(curl --silent --show-error --fail --location --retry 2 --max-time 30 \
+              --range 0-127 -D headers -o video-start --write-out '%{http_code}' "$PREVIEW_URL/squat-r5-$view.mp4")
+            test "$response" = 206
+            grep -Ei '^content-type: video/mp4' headers
+            grep -Ei '^content-range: bytes 0-127/' headers
+            test "$(wc -c < video-start)" -eq 128
+            LC_ALL=C grep -aq 'ftyp' video-start
+          done
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Verify the hosted player at phone size
+        run: |
+          set -o pipefail
+          node qa/check-squat-mvp-phone.mjs "$PREVIEW_URL/index.html" ${{ matrix.browser }} phone.png | tee phone-check.json
+          printf '\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+          cat phone-check.json >> "$GITHUB_STEP_SUMMARY"
+          printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-${{ matrix.browser }}
+          path: |
+            phone-check.json
+            phone.png
