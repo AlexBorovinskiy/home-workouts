@@ -1,0 +1,35 @@
+{
+  "sourceCommit": "ec3719a19d590fa33bcc8db076a003affad42cda",
+  "sourceResultSha256": "9cba1fe996c226d886af279fd155dc264e65419a5774136d694516568a65ca30",
+  "sourceStandingSha256": "08b002f45f2ed4f9908a3dfb848b90756628e136cbcaf9e6a57a21992c6bfc9c",
+  "coupledFrames": 35,
+  "freeTrunkFrames": 9,
+  "cycleFrames": 87,
+  "sourceDeepestDropMm": 446.0705805145838,
+  "maxDepthErrorMm": 1.1686779544106685e-07,
+  "maxMatrixError": 5.829337013096847e-11,
+  "forefootMatricesIdentical": true,
+  "maxHeelLandmarkDriftMm": 4.1748851477261605e-13,
+  "exactReturn": true,
+  "firstGapMm": 0.5475775857543582,
+  "terminalFootGapMm": 0.16451151150889148,
+  "terminalRightContactSamplesMm": {
+    "femur_tibia": 0.8735050085717829,
+    "femur_pelvis_share1": 0.17681911661355001
+  },
+  "standingPelvisRepositionMm": 12.593950727151753,
+  "maximumRightHipCenterMismatchMm": 2.8577405328026506e-09,
+  "maximumLeftHipCenterMismatchMm": 3.5315185317823357,
+  "extraHeelRollDeg": 21.84271701241638,
+  "lowestCalcanealPointChangeFromStandingMm": [
+    -2.4646328999110567,
+    0.0
+  ],
+  "minimumCalcaneusToDisplayGridMm": 21.448557820324954,
+  "displayGrid": "10 mm below the lowest standing foot bone. Display reference only.",
+  "leftLeg": "Reflected right-leg surfaces and poses. Original donor pelvis and sacrum.",
+  "returnMotion": "Exact reverse of descent samples, display clock at 24 samples/s.",
+  "pelvisMotion": "Full trunk pitch as in the v5d terminal contact check. Other poses are unverified for hip collision.",
+  "trunkGuide": "Direction of the lumped trunk mass proxy; no articulated torso.",
+  "contactScope": "Original signed nearest-normal samples on the right, no full mesh sweep."
+}
