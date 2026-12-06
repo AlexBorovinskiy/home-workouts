@@ -1,0 +1,18 @@
+{
+  "sourceCommit": "01717f7f568d9c03990b8d25de9eb3b5b095019c",
+  "sourceSha256": "b8eeb0ba2d091b0da93d0e43f55bc53758c925ac4cf9f5f574c7ea41b0c61d16",
+  "revision": 3,
+  "frames": 85,
+  "meshes": 45,
+  "bottomIndex": 42,
+  "bottomTime": 2.000042,
+  "bottomHoldUntil": 2.5,
+  "duration": 4.5,
+  "peakDropMm": 446.07058051458387,
+  "peakPatellaFlexDeg": 92.22804619586907,
+  "exactReturn": true,
+  "forefootMatricesIdentical": true,
+  "maxPelvisHipAnchorErrorMm": 6.206335383118183e-14,
+  "pelvisPitch": "100% of r3 trunk target, the upper bound of the supplied pitch range",
+  "legMatrices": "Direct copy of r3. Distal meshes share the designated forefoot block matrix."
+}
