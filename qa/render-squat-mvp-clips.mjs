@@ -60,8 +60,9 @@ async function encode(page, side, label) {
   await page.evaluate(([key, title]) => window.setClipView(key, title), [side, label]);
   const filename = `squat-r5-${side}.mp4`;
   const encoder = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'image2pipe',
-    '-framerate', String(fps), '-i', 'pipe:0', '-c:v', 'libx264', '-preset', 'fast', '-crf', '20',
-    '-profile:v', 'main', '-level', '3.1', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(output, filename)],
+    '-framerate', String(fps), '-i', 'pipe:0', '-vf', 'scale=in_range=full:out_range=limited,format=yuv420p',
+    '-c:v', 'libx264', '-preset', 'fast', '-crf', '20', '-profile:v', 'main', '-level', '3.1', '-color_range', 'tv',
+    '-movflags', '+faststart', join(output, filename)],
   {stdio: ['pipe', 'ignore', 'inherit']});
   const closed = once(encoder, 'close');
   let state;
