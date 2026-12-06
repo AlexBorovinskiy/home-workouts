@@ -57,6 +57,7 @@ if [ "${QUICK:-0}" != 1 ]; then
   python3 analysis/standing_v5.py
   WMAX=5 python3 analysis/standing_v5b.py; WMAX=8 python3 analysis/standing_v5b.py
   python3 analysis/standing_v5c.py
+  A_STAND=-24 python3 analysis/squat_v5.py; A_STAND=-22 python3 analysis/squat_v5.py
   for d in 0 20 40 60; do TAG=_stjB STJ_AXIS=$B OUT=_couple0.5_drift$d COUPLE_C=0.5 KNEE_DRIFT_MM=$d python3 analysis/rearfoot_path.py r -22; done
 fi
 node --test module/ct-ankle-anatomical.test.mjs
