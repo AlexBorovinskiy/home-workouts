@@ -1,0 +1,46 @@
+{
+  "sourceCommit": "a8f9c91ea43f1bb393fa35e50f4b77c4da915847",
+  "hashes": {
+    "r4": "d411a8c2de9ffd6547c6a1e7bdcfaeef88f50bf2fd724f9f9911d8d438b6c289",
+    "standing": "461f115e40c6066153e9171d3c9138d8641121de6adcaa41edd646352a89c701",
+    "lumbar": "9239727d4443f53e30205dfd638dd2e5c6957a783aea3d0476279d8b2ed1acd4",
+    "topology": "fd72d8de483a798181c00e4da681d823a98e3cdd14efb6ac3eb3113435590ee8",
+    "symmetric": "78aa852a22d5403af0fc65e1bc92d58dbfe3f56f0089bfa56dab29cd4d7b377a",
+    "hip": "99ac7d7d833c44c13928aac85d27ff9295f8c6a5bcc0a31202019290ab5d2cbc"
+  },
+  "frameCount": 337,
+  "meshCount": 118,
+  "anchorCount": 51,
+  "scope": "Stored r4 matrices, exact playback timing, and registered joint landmarks. Surface contacts are checked separately.",
+  "exactReturn": true,
+  "tracks": {
+    "rigid": {
+      "pelvisShare": 1,
+      "maxAttachmentErrorMm": 0,
+      "rightHipErrorMm": 6.206335383118183e-14,
+      "leftHipErrorMm": 3.5320510619879006,
+      "upperPitchErrorDeg": 1.4210854715202004e-14,
+      "bottomIndex": 168,
+      "bottomTime": 2.000168,
+      "holdUntil": 2.5,
+      "pelvisDropMm": 446.07057231844124,
+      "pelvisPitchDeg": 35.634114123072045,
+      "lumbarFlexDeg": 0,
+      "trunkPitchDeg": 35.634114123072045
+    },
+    "flexed": {
+      "pelvisShare": 0.95,
+      "maxAttachmentErrorMm": 1.3877787807814457e-13,
+      "rightHipErrorMm": 6.206335383118183e-14,
+      "leftHipErrorMm": 3.5320510619879,
+      "upperPitchErrorDeg": 1.4210854715202004e-14,
+      "bottomIndex": 168,
+      "bottomTime": 2.000168,
+      "holdUntil": 2.5,
+      "pelvisDropMm": 446.07057231844124,
+      "pelvisPitchDeg": 33.85240841691844,
+      "lumbarFlexDeg": 1.781705706153602,
+      "trunkPitchDeg": 35.634114123072045
+    }
+  }
+}
