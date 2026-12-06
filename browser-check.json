@@ -1,0 +1,79 @@
+{
+  "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+  "sourceSha256": "52d81a4d043f359e8cff160bc3247206e9ed98316db0f3cabd62f37a8bf6b88e",
+  "source": {
+    "frames": 337,
+    "durationSec": 4.5,
+    "depthMm": 446.31262514971297,
+    "holdUntilSec": 2.5,
+    "exactForefoot": true,
+    "exactLimbReturn": true,
+    "trackedAnchors": {
+      "hipMm": 2.2247786310271854e-13,
+      "kneeMm": 3.188872858294072e-13
+    },
+    "negativeControlKneeMm": 10.00000000000012
+  },
+  "browser": {
+    "inventory": {
+      "sameRowFrames": 337,
+      "legMatricesMatched": 14154,
+      "renderedMeshes": 160,
+      "upperGroups": {
+        "AAH": 60,
+        "CTNeck": 25,
+        "CTPelvis": 2,
+        "CTShoulder": 4,
+        "CTSkull": 2,
+        "CTThorax": 25
+      },
+      "exactStandingReturn": true,
+      "jointOriginDiagnostic": {
+        "archivedAnchors": 51,
+        "maxUpperAnchorMm": 3.318574720729145e-10,
+        "worstUpperAnchor": {
+          "frame": 168,
+          "joint": "auxt1jnt"
+        }
+      }
+    },
+    "timing": [
+      {
+        "t": 2.25,
+        "index": 168,
+        "depthMm": 446.31262514971297,
+        "exactBottom": true,
+        "exactStanding": false
+      },
+      {
+        "t": 2.5,
+        "index": 168,
+        "depthMm": 446.31262514971297,
+        "exactBottom": true,
+        "exactStanding": false
+      },
+      {
+        "t": 2.51,
+        "index": 168,
+        "depthMm": 445.98699654671503,
+        "exactBottom": false,
+        "exactStanding": false
+      },
+      {
+        "t": 4.5,
+        "index": 336,
+        "depthMm": 0,
+        "exactBottom": false,
+        "exactStanding": true
+      }
+    ],
+    "renderedTrianglesAtStart": 4523022,
+    "transport": "loopback",
+    "viewportWidths": [
+      1220,
+      390
+    ],
+    "externalRequests": 0,
+    "surfaceContactTest": "not run by this checker"
+  }
+}

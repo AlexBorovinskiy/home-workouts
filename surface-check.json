@@ -1,0 +1,1364 @@
+{
+  "scope": "Registered bone triangles at recorded frames. Crossings describe mesh geometry.",
+  "axial": {
+    "pairsPerFrame": 9,
+    "posesPerVariant": 337,
+    "added": [],
+    "cleared": {},
+    "growing": {
+      "lumbar2–lumbar1": 321
+    },
+    "bottom": {
+      "index": 168,
+      "rigid": [
+        {
+          "pair": "sacrum–lumbar5",
+          "bones": [
+            "sacrum",
+            "lumbar5"
+          ],
+          "joint": "intervertebral",
+          "hit": true,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+          "triangleHits": 65,
+          "segmentCount": 65,
+          "coplanarOrDegenerate": 0,
+          "truncated": false,
+          "segmentBoundsWorldMm": {
+            "min": [
+              -170.55080402502298,
+              -331.69764673312494,
+              -21.671713555132236
+            ],
+            "max": [
+              -168.24750433708797,
+              -326.69013547137865,
+              -19.58393465028137
+            ]
+          }
+        },
+        {
+          "pair": "lumbar5–lumbar4",
+          "bones": [
+            "lumbar5",
+            "lumbar4"
+          ],
+          "joint": "intervertebral",
+          "hit": true,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+          "triangleHits": 46,
+          "segmentCount": 46,
+          "coplanarOrDegenerate": 0,
+          "truncated": false,
+          "segmentBoundsWorldMm": {
+            "min": [
+              -144.528335091155,
+              -315.74800132794593,
+              -18.977857822441322
+            ],
+            "max": [
+              -143.00011953399607,
+              -304.16322965453253,
+              18.922358497292166
+            ]
+          }
+        },
+        {
+          "pair": "lumbar4–lumbar3",
+          "bones": [
+            "lumbar4",
+            "lumbar3"
+          ],
+          "joint": "intervertebral",
+          "hit": true,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 1.1102230246251565e-16,
+          "triangleHits": 121,
+          "segmentCount": 121,
+          "coplanarOrDegenerate": 0,
+          "truncated": false,
+          "segmentBoundsWorldMm": {
+            "min": [
+              -136.64895143514835,
+              -276.5514568124994,
+              -18.214752639700627
+            ],
+            "max": [
+              -130.65811239147183,
+              -271.52921066924273,
+              15.844853756291345
+            ]
+          }
+        },
+        {
+          "pair": "lumbar3–lumbar2",
+          "bones": [
+            "lumbar3",
+            "lumbar2"
+          ],
+          "joint": "intervertebral",
+          "hit": true,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16,
+          "triangleHits": 196,
+          "segmentCount": 196,
+          "coplanarOrDegenerate": 0,
+          "truncated": false,
+          "segmentBoundsWorldMm": {
+            "min": [
+              -126.48606846659247,
+              -246.64275326726028,
+              -14.727405549243768
+            ],
+            "max": [
+              -120.43261725494366,
+              -234.75261873140278,
+              14.280185124306806
+            ]
+          }
+        },
+        {
+          "pair": "lumbar2–lumbar1",
+          "bones": [
+            "lumbar2",
+            "lumbar1"
+          ],
+          "joint": "intervertebral",
+          "hit": true,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16,
+          "triangleHits": 189,
+          "segmentCount": 189,
+          "coplanarOrDegenerate": 0,
+          "truncated": false,
+          "segmentBoundsWorldMm": {
+            "min": [
+              -118.7536319558931,
+              -204.30837494289847,
+              -12.694530797001674
+            ],
+            "max": [
+              -109.61176322016128,
+              -195.8762237313309,
+              17.211619652266773
+            ]
+          }
+        },
+        {
+          "pair": "lumbar1–thoracic12",
+          "bones": [
+            "lumbar1",
+            "thoracic12"
+          ],
+          "joint": "intervertebral",
+          "hit": true,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 3.3306690738754696e-16,
+          "triangleHits": 126,
+          "segmentCount": 126,
+          "coplanarOrDegenerate": 0,
+          "truncated": false,
+          "segmentBoundsWorldMm": {
+            "min": [
+              -99.9514652235556,
+              -171.39309750279045,
+              -10.28578559713352
+            ],
+            "max": [
+              -95.85990782693709,
+              -161.80133367312212,
+              19.104770718544202
+            ]
+          }
+        },
+        {
+          "pair": "sacrum–pelvis_r",
+          "bones": [
+            "sacrum",
+            "pelvis_r"
+          ],
+          "joint": "sacroiliac",
+          "hit": false,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16
+        },
+        {
+          "pair": "sacrum–pelvis_l",
+          "bones": [
+            "sacrum",
+            "pelvis_l"
+          ],
+          "joint": "sacroiliac",
+          "hit": false,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16
+        },
+        {
+          "pair": "pelvis_r–pelvis_l",
+          "bones": [
+            "pelvis_r",
+            "pelvis_l"
+          ],
+          "joint": "pubic-symphysis",
+          "hit": false,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 5.55247037584139e-17
+        }
+      ],
+      "flexed": [
+        {
+          "pair": "sacrum–lumbar5",
+          "bones": [
+            "sacrum",
+            "lumbar5"
+          ],
+          "joint": "intervertebral",
+          "hit": true,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 0.0020572087668930816,
+          "triangleHits": 65,
+          "segmentCount": 65,
+          "coplanarOrDegenerate": 0,
+          "truncated": false,
+          "segmentBoundsWorldMm": {
+            "min": [
+              -172.9894619754063,
+              -331.3732576754478,
+              -21.66666220936742
+            ],
+            "max": [
+              -170.79392527392744,
+              -326.3436669697156,
+              -19.590273266893025
+            ]
+          }
+        },
+        {
+          "pair": "lumbar5–lumbar4",
+          "bones": [
+            "lumbar5",
+            "lumbar4"
+          ],
+          "joint": "intervertebral",
+          "hit": true,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 0.004571937900712586,
+          "triangleHits": 11,
+          "segmentCount": 11,
+          "coplanarOrDegenerate": 0,
+          "truncated": false,
+          "segmentBoundsWorldMm": {
+            "min": [
+              -146.49154709120774,
+              -314.68719791701324,
+              -18.029781768144463
+            ],
+            "max": [
+              -146.05844029367142,
+              -314.32381262818507,
+              -17.598451175619157
+            ]
+          }
+        },
+        {
+          "pair": "lumbar4–lumbar3",
+          "bones": [
+            "lumbar4",
+            "lumbar3"
+          ],
+          "joint": "intervertebral",
+          "hit": true,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 0.004700903961992686,
+          "triangleHits": 109,
+          "segmentCount": 109,
+          "coplanarOrDegenerate": 0,
+          "truncated": false,
+          "segmentBoundsWorldMm": {
+            "min": [
+              -139.80526365396338,
+              -275.41383490648394,
+              -17.68267415985281
+            ],
+            "max": [
+              -133.9589278732952,
+              -270.3810342109231,
+              15.846499740990044
+            ]
+          }
+        },
+        {
+          "pair": "lumbar3–lumbar2",
+          "bones": [
+            "lumbar3",
+            "lumbar2"
+          ],
+          "joint": "intervertebral",
+          "hit": true,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 0.004362034417273203,
+          "triangleHits": 168,
+          "segmentCount": 168,
+          "coplanarOrDegenerate": 0,
+          "truncated": false,
+          "segmentBoundsWorldMm": {
+            "min": [
+              -129.8271086218249,
+              -243.40792664535485,
+              -14.727730586476536
+            ],
+            "max": [
+              -123.91145914043629,
+              -233.34696233008682,
+              14.283173541056806
+            ]
+          }
+        },
+        {
+          "pair": "lumbar2–lumbar1",
+          "bones": [
+            "lumbar2",
+            "lumbar1"
+          ],
+          "joint": "intervertebral",
+          "hit": true,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 0.003550167201786414,
+          "triangleHits": 193,
+          "segmentCount": 193,
+          "coplanarOrDegenerate": 0,
+          "truncated": false,
+          "segmentBoundsWorldMm": {
+            "min": [
+              -122.22381350492215,
+              -202.5776011960415,
+              -12.702009295971177
+            ],
+            "max": [
+              -113.18174591173414,
+              -194.26499331531815,
+              17.247908749129017
+            ]
+          }
+        },
+        {
+          "pair": "lumbar1–thoracic12",
+          "bones": [
+            "lumbar1",
+            "thoracic12"
+          ],
+          "joint": "intervertebral",
+          "hit": true,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16,
+          "triangleHits": 126,
+          "segmentCount": 126,
+          "coplanarOrDegenerate": 0,
+          "truncated": false,
+          "segmentBoundsWorldMm": {
+            "min": [
+              -103.42945808810609,
+              -169.65931210541643,
+              -10.285785597133522
+            ],
+            "max": [
+              -99.33790069148777,
+              -160.0675482757482,
+              19.104770718544188
+            ]
+          }
+        },
+        {
+          "pair": "sacrum–pelvis_r",
+          "bones": [
+            "sacrum",
+            "pelvis_r"
+          ],
+          "joint": "sacroiliac",
+          "hit": false,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16
+        },
+        {
+          "pair": "sacrum–pelvis_l",
+          "bones": [
+            "sacrum",
+            "pelvis_l"
+          ],
+          "joint": "sacroiliac",
+          "hit": false,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16
+        },
+        {
+          "pair": "pelvis_r–pelvis_l",
+          "bones": [
+            "pelvis_r",
+            "pelvis_l"
+          ],
+          "joint": "pubic-symphysis",
+          "hit": false,
+          "directionDisagrees": false,
+          "maxRelativeMatrixErrorFromStanding": 2.220446049250313e-16
+        }
+      ]
+    },
+    "directionDisagreements": 0
+  },
+  "cervicalShoulder": [
+    {
+      "pair": "thoracic1–cerv7",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    },
+    {
+      "pair": "cerv7–cerv6",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 55
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 61
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 81
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 129
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 178
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 129
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 81
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 61
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 55
+        }
+      ]
+    },
+    {
+      "pair": "cerv6–cerv5",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    },
+    {
+      "pair": "cerv5–cerv4",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 8
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 56
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 8
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    },
+    {
+      "pair": "cerv4–cerv3",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 36
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    },
+    {
+      "pair": "cerv3–cerv2",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    },
+    {
+      "pair": "cerv2–cerv1",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    },
+    {
+      "pair": "cerv1–skull",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    },
+    {
+      "pair": "sternum–RA_clavicle",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    },
+    {
+      "pair": "RA_clavicle–RA_scapula",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    },
+    {
+      "pair": "RA_scapula–RA1H",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": true,
+          "directionDisagrees": false,
+          "trianglePairs": 52
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    },
+    {
+      "pair": "sternum–LA_clavicle",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    },
+    {
+      "pair": "LA_clavicle–LA_scapula",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    },
+    {
+      "pair": "LA_scapula–LA1H",
+      "samples": [
+        {
+          "index": 0,
+          "t": 0,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 42,
+          "t": 0.35370708288582725,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 84,
+          "t": 0.686395585515921,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 126,
+          "t": 1.136446771512292,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 168,
+          "t": 2.000168,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 210,
+          "t": 3.3635532284877083,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 252,
+          "t": 3.813604414484079,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 294,
+          "t": 4.146292917114173,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        },
+        {
+          "index": 336,
+          "t": 4.5,
+          "hit": false,
+          "directionDisagrees": false,
+          "trianglePairs": 0
+        }
+      ]
+    }
+  ]
+}
