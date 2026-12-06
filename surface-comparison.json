@@ -1,0 +1,535 @@
+{
+  "schema": "claude-v5d-native-left-surfaces-v1",
+  "sourceCommit": "ec3719a19d590fa33bcc8db076a003affad42cda",
+  "sampleCount": 44,
+  "pairCount": 10,
+  "control": {
+    "dataSha256": "b96507e83f21c053b27379d2c4d367a9ef37ecd77d4e6b5b0b8e52693a75e03d",
+    "pairs": [
+      {
+        "pair": "tibia–talus",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      },
+      {
+        "pair": "fibula–talus",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      },
+      {
+        "pair": "talus–calcaneus",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      },
+      {
+        "pair": "talus–navicular",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      },
+      {
+        "pair": "calcaneus–cuboid",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      },
+      {
+        "pair": "calcaneus–navicular",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      },
+      {
+        "pair": "calcaneus–fibula",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      },
+      {
+        "pair": "femur–tibia",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      },
+      {
+        "pair": "femur–pelvis",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      },
+      {
+        "pair": "tibia–fibula",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      }
+    ]
+  },
+  "nativeLeft": {
+    "dataSha256": "5dfae10b7fd6aab60a3b69975f8ad0cab2eb9ff01ae23cca8730c9284475cb0f",
+    "pairs": [
+      {
+        "pair": "tibia–talus",
+        "hitFrames": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 826
+          }
+        ]
+      },
+      {
+        "pair": "fibula–talus",
+        "hitFrames": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 202
+          }
+        ]
+      },
+      {
+        "pair": "talus–calcaneus",
+        "hitFrames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 172
+          },
+          {
+            "index": 43,
+            "trianglePairs": 334
+          }
+        ]
+      },
+      {
+        "pair": "talus–navicular",
+        "hitFrames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 386
+          },
+          {
+            "index": 43,
+            "trianglePairs": 247
+          }
+        ]
+      },
+      {
+        "pair": "calcaneus–cuboid",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      },
+      {
+        "pair": "calcaneus–navicular",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      },
+      {
+        "pair": "calcaneus–fibula",
+        "hitFrames": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 103
+          }
+        ]
+      },
+      {
+        "pair": "femur–tibia",
+        "hitFrames": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 1011
+          }
+        ]
+      },
+      {
+        "pair": "femur–pelvis",
+        "hitFrames": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 590
+          },
+          {
+            "index": 43,
+            "trianglePairs": 365
+          }
+        ]
+      },
+      {
+        "pair": "tibia–fibula",
+        "hitFrames": [],
+        "endpoints": [
+          {
+            "index": 0,
+            "trianglePairs": 0
+          },
+          {
+            "index": 43,
+            "trianglePairs": 0
+          }
+        ]
+      }
+    ]
+  }
+}

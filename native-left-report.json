@@ -1,0 +1,740 @@
+{
+  "sourceCommit": "ec3719a19d590fa33bcc8db076a003affad42cda",
+  "controlSha256": "b96507e83f21c053b27379d2c4d367a9ef37ecd77d4e6b5b0b8e52693a75e03d",
+  "frameCount": 87,
+  "originalLeftMeshes": 20,
+  "bottomIndex": 43,
+  "standing": {
+    "t": 0.0,
+    "hipCenterMm": 0.5048750226074187,
+    "kneeCenterMm": 0.15030877775846652,
+    "heelShiftMm": 0.0,
+    "heelVerticalMm": 0.0,
+    "femurTargetLengthResidualMm": -0.2889258156268948
+  },
+  "bottom": {
+    "t": 1.7916666666666667,
+    "hipCenterMm": 4.323131782672202,
+    "kneeCenterMm": 9.185612189795782,
+    "heelShiftMm": 3.3706567749317426,
+    "heelVerticalMm": 1.9790053700675658,
+    "femurTargetLengthResidualMm": 3.482249190174591
+  },
+  "maximumHipCenterMm": 4.323131782672202,
+  "maximumKneeCenterMm": 9.185612189795782,
+  "maximumHeelShiftMm": 3.3706567749317426,
+  "nativeFemurAnchorLengthMm": 431.7399363520677,
+  "nativeLeftForefootFixed": true,
+  "exactReturn": true,
+  "sampledNativeLeftClearancesMm": {
+    "standing": {
+      "femurTibiaMm": 2.328008805825272,
+      "femurPelvisMm": -1.0806784905789515
+    },
+    "bottom": {
+      "femurTibiaMm": -5.010528515037091,
+      "femurPelvisMm": -0.9242137198722056
+    }
+  },
+  "method": "Per-mesh rigid transfer relative to the archived donor and symmetric standing matrices.",
+  "supportScope": "Original left heel landmark and distal mesh matrices.",
+  "contactScope": "Original left femur against tibia and pelvis, signed nearest-normal samples in standing and bottom.",
+  "samples": [
+    {
+      "t": 0.0,
+      "hipCenterMm": 0.5048750226074187,
+      "kneeCenterMm": 0.15030877775846652,
+      "heelShiftMm": 0.0,
+      "heelVerticalMm": 0.0,
+      "femurTargetLengthResidualMm": -0.2889258156268948
+    },
+    {
+      "t": 0.041666666666666664,
+      "hipCenterMm": 0.5247183256871222,
+      "kneeCenterMm": 0.41787162684630846,
+      "heelShiftMm": 0.17592505897865493,
+      "heelVerticalMm": 0.09485931424491056,
+      "femurTargetLengthResidualMm": -0.3068539805222703
+    },
+    {
+      "t": 0.08333333333333333,
+      "hipCenterMm": 0.5676015345955223,
+      "kneeCenterMm": 0.6842562901184802,
+      "heelShiftMm": 0.3487596740643177,
+      "heelVerticalMm": 0.1891123931966332,
+      "femurTargetLengthResidualMm": -0.31660458292631644
+    },
+    {
+      "t": 0.125,
+      "hipCenterMm": 0.6277205690790882,
+      "kneeCenterMm": 0.9475268058407128,
+      "heelShiftMm": 0.5182035960151847,
+      "heelVerticalMm": 0.2825109651846125,
+      "femurTargetLengthResidualMm": -0.3182042524677575
+    },
+    {
+      "t": 0.16666666666666666,
+      "hipCenterMm": 0.8253898934660142,
+      "kneeCenterMm": 1.1946857186345015,
+      "heelShiftMm": 0.6652598406490567,
+      "heelVerticalMm": 0.36434813995633863,
+      "femurTargetLengthResidualMm": -0.3134346631883944
+    },
+    {
+      "t": 0.20833333333333334,
+      "hipCenterMm": 0.9559190679221229,
+      "kneeCenterMm": 1.441026573669007,
+      "heelShiftMm": 0.8058752328508979,
+      "heelVerticalMm": 0.4432621508775325,
+      "femurTargetLengthResidualMm": -0.2983889300874343
+    },
+    {
+      "t": 0.25,
+      "hipCenterMm": 1.0252022160216598,
+      "kneeCenterMm": 1.6894966378434135,
+      "heelShiftMm": 0.9471288699505721,
+      "heelVerticalMm": 0.5231706143891124,
+      "femurTargetLengthResidualMm": -0.2749538785808414
+    },
+    {
+      "t": 0.2916666666666667,
+      "hipCenterMm": 1.0733492894510925,
+      "kneeCenterMm": 1.938980131410057,
+      "heelShiftMm": 1.090213220493019,
+      "heelVerticalMm": 0.6047501567976177,
+      "femurTargetLengthResidualMm": -0.24454470222451397
+    },
+    {
+      "t": 0.3333333333333333,
+      "hipCenterMm": 1.1208648437795314,
+      "kneeCenterMm": 2.188738072496783,
+      "heelShiftMm": 1.2359993578930069,
+      "heelVerticalMm": 0.6885124027238287,
+      "femurTargetLengthResidualMm": -0.20778531918302923
+    },
+    {
+      "t": 0.375,
+      "hipCenterMm": 1.1767819953624163,
+      "kneeCenterMm": 2.438260825371425,
+      "heelShiftMm": 1.3851534469203763,
+      "heelVerticalMm": 0.7748641545994861,
+      "femurTargetLengthResidualMm": -0.1649427571887574
+    },
+    {
+      "t": 0.4166666666666667,
+      "hipCenterMm": 1.2439469859094614,
+      "kneeCenterMm": 2.6871753333949506,
+      "heelShiftMm": 1.5382231081808648,
+      "heelVerticalMm": 0.8641532035514876,
+      "femurTargetLengthResidualMm": -0.11613133551841015
+    },
+    {
+      "t": 0.4583333333333333,
+      "hipCenterMm": 1.3221447142398661,
+      "kneeCenterMm": 2.9351913216076424,
+      "heelShiftMm": 1.6956922076737861,
+      "heelVerticalMm": 0.9566978291264405,
+      "femurTargetLengthResidualMm": -0.06140614616262363
+    },
+    {
+      "t": 0.5,
+      "hipCenterMm": 1.4106220252568793,
+      "kneeCenterMm": 3.1777049232321986,
+      "heelShiftMm": 1.8429404502572728,
+      "heelVerticalMm": 1.0438503570533442,
+      "femurTargetLengthResidualMm": 4.729667657521475e-06
+    },
+    {
+      "t": 0.5416666666666666,
+      "hipCenterMm": 1.5026682306886634,
+      "kneeCenterMm": 3.41160340514918,
+      "heelShiftMm": 1.9655442296499523,
+      "heelVerticalMm": 1.1168574362226957,
+      "femurTargetLengthResidualMm": 0.06874091444297736
+    },
+    {
+      "t": 0.5833333333333334,
+      "hipCenterMm": 1.594491143946702,
+      "kneeCenterMm": 3.643237376377749,
+      "heelShiftMm": 2.0831327978423615,
+      "heelVerticalMm": 1.1872450262750966,
+      "femurTargetLengthResidualMm": 0.14361069106338942
+    },
+    {
+      "t": 0.625,
+      "hipCenterMm": 1.6860556017966821,
+      "kneeCenterMm": 3.8727857297134336,
+      "heelShiftMm": 2.1957307083294344,
+      "heelVerticalMm": 1.2549739662697235,
+      "femurTargetLengthResidualMm": 0.22453178619069591
+    },
+    {
+      "t": 0.6666666666666666,
+      "hipCenterMm": 1.777364856447892,
+      "kneeCenterMm": 4.100437570242387,
+      "heelShiftMm": 2.3033656965621083,
+      "heelVerticalMm": 1.3200112607371084,
+      "femurTargetLengthResidualMm": 0.3114469332549108
+    },
+    {
+      "t": 0.7083333333333334,
+      "hipCenterMm": 1.8684535055770195,
+      "kneeCenterMm": 4.326393182958928,
+      "heelShiftMm": 2.406066020926794,
+      "heelVerticalMm": 1.3823282455303065,
+      "femurTargetLengthResidualMm": 0.40432477267915434
+    },
+    {
+      "t": 0.75,
+      "hipCenterMm": 1.959383352790956,
+      "kneeCenterMm": 4.55086514075838,
+      "heelShiftMm": 2.503857137243531,
+      "heelVerticalMm": 1.4418983148289932,
+      "femurTargetLengthResidualMm": 0.5031610798257313
+    },
+    {
+      "t": 0.7916666666666666,
+      "hipCenterMm": 2.050241015685986,
+      "kneeCenterMm": 4.774080142635873,
+      "heelShiftMm": 2.596758281556871,
+      "heelVerticalMm": 1.4986945609716251,
+      "femurTargetLengthResidualMm": 0.6079804779323683
+    },
+    {
+      "t": 0.8333333333333334,
+      "hipCenterMm": 2.141137158480457,
+      "kneeCenterMm": 4.9962818028258935,
+      "heelShiftMm": 2.684779707221027,
+      "heelVerticalMm": 1.5526877947333872,
+      "femurTargetLengthResidualMm": 0.7188388292014847
+    },
+    {
+      "t": 0.875,
+      "hipCenterMm": 2.2322070523050885,
+      "kneeCenterMm": 5.217734469439389,
+      "heelShiftMm": 2.7679195545504385,
+      "heelVerticalMm": 1.6038443343411313,
+      "femurTargetLengthResidualMm": 0.8358266577840889
+    },
+    {
+      "t": 0.9166666666666666,
+      "hipCenterMm": 2.3236123835562945,
+      "kneeCenterMm": 5.43872841930394,
+      "heelShiftMm": 2.846159803251689,
+      "heelVerticalMm": 1.652123225665214,
+      "femurTargetLengthResidualMm": 0.9590739447083441
+    },
+    {
+      "t": 0.9583333333333334,
+      "hipCenterMm": 2.4155448091871885,
+      "kneeCenterMm": 5.659587053982192,
+      "heelShiftMm": 2.9194623605948036,
+      "heelVerticalMm": 1.6974735427790488,
+      "femurTargetLengthResidualMm": 1.0887569030295086
+    },
+    {
+      "t": 1.0,
+      "hipCenterMm": 2.5082313915130885,
+      "kneeCenterMm": 5.880676748878658,
+      "heelShiftMm": 2.9877635236895768,
+      "heelVerticalMm": 1.7398306853275702,
+      "femurTargetLengthResidualMm": 1.2251075709156511
+    },
+    {
+      "t": 1.0416666666666667,
+      "hipCenterMm": 2.60194270553138,
+      "kneeCenterMm": 6.10242069159789,
+      "heelShiftMm": 3.050966427973828,
+      "heelVerticalMm": 1.7791114246893391,
+      "femurTargetLengthResidualMm": 1.3684274570593402
+    },
+    {
+      "t": 1.0833333333333333,
+      "hipCenterMm": 2.697004995804733,
+      "kneeCenterMm": 6.325318653002292,
+      "heelShiftMm": 3.1089311655817147,
+      "heelVerticalMm": 1.8152074974983057,
+      "femurTargetLengthResidualMm": 1.5191074283289474
+    },
+    {
+      "t": 1.125,
+      "hipCenterMm": 2.793818318774289,
+      "kneeCenterMm": 6.54997565287229,
+      "heelShiftMm": 3.161462288466957,
+      "heelVerticalMm": 1.8479775690665168,
+      "femurTargetLengthResidualMm": 1.6776569013199905
+    },
+    {
+      "t": 1.1666666666666667,
+      "hipCenterMm": 2.892884057029616,
+      "kneeCenterMm": 6.777147833968638,
+      "heelShiftMm": 3.2082750790753285,
+      "heelVerticalMm": 1.8772259339496777,
+      "femurTargetLengthResidualMm": 1.8447495573483685
+    },
+    {
+      "t": 1.2083333333333333,
+      "hipCenterMm": 2.9948499770152335,
+      "kneeCenterMm": 7.007810923956616,
+      "heelShiftMm": 3.2489725589120706,
+      "heelVerticalMm": 1.9026878851624573,
+      "femurTargetLengthResidualMm": 2.0212940421367454
+    },
+    {
+      "t": 1.25,
+      "hipCenterMm": 3.1005842469771103,
+      "kneeCenterMm": 7.243279121571591,
+      "heelShiftMm": 3.2829740304778983,
+      "heelVerticalMm": 1.9239847958989476,
+      "femurTargetLengthResidualMm": 2.2085537550486367
+    },
+    {
+      "t": 1.2916666666666667,
+      "hipCenterMm": 3.211308689157806,
+      "kneeCenterMm": 7.485416233782781,
+      "heelShiftMm": 3.3093989703523246,
+      "heelVerticalMm": 1.9405512206918107,
+      "femurTargetLengthResidualMm": 2.4083597955964486
+    },
+    {
+      "t": 1.3333333333333333,
+      "hipCenterMm": 3.3288591696869902,
+      "kneeCenterMm": 7.737050064578053,
+      "heelShiftMm": 3.326830415053843,
+      "heelVerticalMm": 1.9514865807369608,
+      "femurTargetLengthResidualMm": 2.6235256887918723
+    },
+    {
+      "t": 1.375,
+      "hipCenterMm": 3.4446536991795194,
+      "kneeCenterMm": 7.975809355580388,
+      "heelShiftMm": 3.3706567749316605,
+      "heelVerticalMm": 1.9790053700674548,
+      "femurTargetLengthResidualMm": 2.8284450333340705
+    },
+    {
+      "t": 1.4166666666666667,
+      "hipCenterMm": 3.5586217745893687,
+      "kneeCenterMm": 8.205449163529723,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.031650487214821
+    },
+    {
+      "t": 1.4583333333333333,
+      "hipCenterMm": 3.5887696217401914,
+      "kneeCenterMm": 8.20530105553551,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 2.8985468025692906
+    },
+    {
+      "t": 1.5,
+      "hipCenterMm": 3.702513916681474,
+      "kneeCenterMm": 8.33755450258847,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 2.9573749370410685
+    },
+    {
+      "t": 1.5416666666666667,
+      "hipCenterMm": 3.8095941345132616,
+      "kneeCenterMm": 8.467124102928477,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.0193039078169615
+    },
+    {
+      "t": 1.5833333333333333,
+      "hipCenterMm": 3.9101662030704394,
+      "kneeCenterMm": 8.59396026310701,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.084920176374073
+    },
+    {
+      "t": 1.625,
+      "hipCenterMm": 4.00442100023143,
+      "kneeCenterMm": 8.718016620663933,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.1547188800524206
+    },
+    {
+      "t": 1.6666666666666667,
+      "hipCenterMm": 4.092581217526123,
+      "kneeCenterMm": 8.839249696662048,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.229099597423901
+    },
+    {
+      "t": 1.7083333333333333,
+      "hipCenterMm": 4.1748982452171255,
+      "kneeCenterMm": 8.957618615292535,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.308363534743397
+    },
+    {
+      "t": 1.75,
+      "hipCenterMm": 4.251648883853608,
+      "kneeCenterMm": 9.073084878973525,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.3927124030431743
+    },
+    {
+      "t": 1.7916666666666667,
+      "hipCenterMm": 4.323131782672202,
+      "kneeCenterMm": 9.185612189795782,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.482249190174591
+    },
+    {
+      "t": 1.8333333333333333,
+      "hipCenterMm": 4.251648883853608,
+      "kneeCenterMm": 9.073084878973525,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.3927124030431743
+    },
+    {
+      "t": 1.875,
+      "hipCenterMm": 4.1748982452171255,
+      "kneeCenterMm": 8.957618615292535,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.308363534743397
+    },
+    {
+      "t": 1.9166666666666667,
+      "hipCenterMm": 4.092581217526123,
+      "kneeCenterMm": 8.839249696662048,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.229099597423901
+    },
+    {
+      "t": 1.9583333333333333,
+      "hipCenterMm": 4.00442100023143,
+      "kneeCenterMm": 8.718016620663933,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.1547188800524206
+    },
+    {
+      "t": 2.0,
+      "hipCenterMm": 3.9101662030704394,
+      "kneeCenterMm": 8.59396026310701,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.084920176374073
+    },
+    {
+      "t": 2.0416666666666665,
+      "hipCenterMm": 3.8095941345132616,
+      "kneeCenterMm": 8.467124102928477,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.0193039078169615
+    },
+    {
+      "t": 2.0833333333333335,
+      "hipCenterMm": 3.702513916681474,
+      "kneeCenterMm": 8.33755450258847,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 2.9573749370410685
+    },
+    {
+      "t": 2.125,
+      "hipCenterMm": 3.5887696217401914,
+      "kneeCenterMm": 8.20530105553551,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 2.8985468025692906
+    },
+    {
+      "t": 2.1666666666666665,
+      "hipCenterMm": 3.5586217745893687,
+      "kneeCenterMm": 8.205449163529723,
+      "heelShiftMm": 3.3706567749317426,
+      "heelVerticalMm": 1.9790053700675658,
+      "femurTargetLengthResidualMm": 3.031650487214821
+    },
+    {
+      "t": 2.2083333333333335,
+      "hipCenterMm": 3.4446536991795194,
+      "kneeCenterMm": 7.975809355580388,
+      "heelShiftMm": 3.3706567749316605,
+      "heelVerticalMm": 1.9790053700674548,
+      "femurTargetLengthResidualMm": 2.8284450333340705
+    },
+    {
+      "t": 2.25,
+      "hipCenterMm": 3.3288591696869902,
+      "kneeCenterMm": 7.737050064578053,
+      "heelShiftMm": 3.326830415053843,
+      "heelVerticalMm": 1.9514865807369608,
+      "femurTargetLengthResidualMm": 2.6235256887918723
+    },
+    {
+      "t": 2.2916666666666665,
+      "hipCenterMm": 3.211308689157806,
+      "kneeCenterMm": 7.485416233782781,
+      "heelShiftMm": 3.3093989703523246,
+      "heelVerticalMm": 1.9405512206918107,
+      "femurTargetLengthResidualMm": 2.4083597955964486
+    },
+    {
+      "t": 2.3333333333333335,
+      "hipCenterMm": 3.1005842469771103,
+      "kneeCenterMm": 7.243279121571591,
+      "heelShiftMm": 3.2829740304778983,
+      "heelVerticalMm": 1.9239847958989476,
+      "femurTargetLengthResidualMm": 2.2085537550486367
+    },
+    {
+      "t": 2.375,
+      "hipCenterMm": 2.9948499770152335,
+      "kneeCenterMm": 7.007810923956616,
+      "heelShiftMm": 3.2489725589120706,
+      "heelVerticalMm": 1.9026878851624573,
+      "femurTargetLengthResidualMm": 2.0212940421367454
+    },
+    {
+      "t": 2.4166666666666665,
+      "hipCenterMm": 2.892884057029616,
+      "kneeCenterMm": 6.777147833968638,
+      "heelShiftMm": 3.2082750790753285,
+      "heelVerticalMm": 1.8772259339496777,
+      "femurTargetLengthResidualMm": 1.8447495573483685
+    },
+    {
+      "t": 2.4583333333333335,
+      "hipCenterMm": 2.793818318774289,
+      "kneeCenterMm": 6.54997565287229,
+      "heelShiftMm": 3.161462288466957,
+      "heelVerticalMm": 1.8479775690665168,
+      "femurTargetLengthResidualMm": 1.6776569013199905
+    },
+    {
+      "t": 2.5,
+      "hipCenterMm": 2.697004995804733,
+      "kneeCenterMm": 6.325318653002292,
+      "heelShiftMm": 3.1089311655817147,
+      "heelVerticalMm": 1.8152074974983057,
+      "femurTargetLengthResidualMm": 1.5191074283289474
+    },
+    {
+      "t": 2.5416666666666665,
+      "hipCenterMm": 2.60194270553138,
+      "kneeCenterMm": 6.10242069159789,
+      "heelShiftMm": 3.050966427973828,
+      "heelVerticalMm": 1.7791114246893391,
+      "femurTargetLengthResidualMm": 1.3684274570593402
+    },
+    {
+      "t": 2.5833333333333335,
+      "hipCenterMm": 2.5082313915130885,
+      "kneeCenterMm": 5.880676748878658,
+      "heelShiftMm": 2.9877635236895768,
+      "heelVerticalMm": 1.7398306853275702,
+      "femurTargetLengthResidualMm": 1.2251075709156511
+    },
+    {
+      "t": 2.625,
+      "hipCenterMm": 2.4155448091871885,
+      "kneeCenterMm": 5.659587053982192,
+      "heelShiftMm": 2.9194623605948036,
+      "heelVerticalMm": 1.6974735427790488,
+      "femurTargetLengthResidualMm": 1.0887569030295086
+    },
+    {
+      "t": 2.6666666666666665,
+      "hipCenterMm": 2.3236123835562945,
+      "kneeCenterMm": 5.43872841930394,
+      "heelShiftMm": 2.846159803251689,
+      "heelVerticalMm": 1.652123225665214,
+      "femurTargetLengthResidualMm": 0.9590739447083441
+    },
+    {
+      "t": 2.7083333333333335,
+      "hipCenterMm": 2.2322070523050885,
+      "kneeCenterMm": 5.217734469439389,
+      "heelShiftMm": 2.7679195545504385,
+      "heelVerticalMm": 1.6038443343411313,
+      "femurTargetLengthResidualMm": 0.8358266577840889
+    },
+    {
+      "t": 2.75,
+      "hipCenterMm": 2.141137158480457,
+      "kneeCenterMm": 4.9962818028258935,
+      "heelShiftMm": 2.684779707221027,
+      "heelVerticalMm": 1.5526877947333872,
+      "femurTargetLengthResidualMm": 0.7188388292014847
+    },
+    {
+      "t": 2.7916666666666665,
+      "hipCenterMm": 2.050241015685986,
+      "kneeCenterMm": 4.774080142635873,
+      "heelShiftMm": 2.596758281556871,
+      "heelVerticalMm": 1.4986945609716251,
+      "femurTargetLengthResidualMm": 0.6079804779323683
+    },
+    {
+      "t": 2.8333333333333335,
+      "hipCenterMm": 1.959383352790956,
+      "kneeCenterMm": 4.55086514075838,
+      "heelShiftMm": 2.503857137243531,
+      "heelVerticalMm": 1.4418983148289932,
+      "femurTargetLengthResidualMm": 0.5031610798257313
+    },
+    {
+      "t": 2.875,
+      "hipCenterMm": 1.8684535055770195,
+      "kneeCenterMm": 4.326393182958928,
+      "heelShiftMm": 2.406066020926794,
+      "heelVerticalMm": 1.3823282455303065,
+      "femurTargetLengthResidualMm": 0.40432477267915434
+    },
+    {
+      "t": 2.9166666666666665,
+      "hipCenterMm": 1.777364856447892,
+      "kneeCenterMm": 4.100437570242387,
+      "heelShiftMm": 2.3033656965621083,
+      "heelVerticalMm": 1.3200112607371084,
+      "femurTargetLengthResidualMm": 0.3114469332549108
+    },
+    {
+      "t": 2.9583333333333335,
+      "hipCenterMm": 1.6860556017966821,
+      "kneeCenterMm": 3.8727857297134336,
+      "heelShiftMm": 2.1957307083294344,
+      "heelVerticalMm": 1.2549739662697235,
+      "femurTargetLengthResidualMm": 0.22453178619069591
+    },
+    {
+      "t": 3.0,
+      "hipCenterMm": 1.594491143946702,
+      "kneeCenterMm": 3.643237376377749,
+      "heelShiftMm": 2.0831327978423615,
+      "heelVerticalMm": 1.1872450262750966,
+      "femurTargetLengthResidualMm": 0.14361069106338942
+    },
+    {
+      "t": 3.0416666666666665,
+      "hipCenterMm": 1.5026682306886634,
+      "kneeCenterMm": 3.41160340514918,
+      "heelShiftMm": 1.9655442296499523,
+      "heelVerticalMm": 1.1168574362226957,
+      "femurTargetLengthResidualMm": 0.06874091444297736
+    },
+    {
+      "t": 3.0833333333333335,
+      "hipCenterMm": 1.4106220252568793,
+      "kneeCenterMm": 3.1777049232321986,
+      "heelShiftMm": 1.8429404502572728,
+      "heelVerticalMm": 1.0438503570533442,
+      "femurTargetLengthResidualMm": 4.729667657521475e-06
+    },
+    {
+      "t": 3.125,
+      "hipCenterMm": 1.3221447142398661,
+      "kneeCenterMm": 2.9351913216076424,
+      "heelShiftMm": 1.6956922076737861,
+      "heelVerticalMm": 0.9566978291264405,
+      "femurTargetLengthResidualMm": -0.06140614616262363
+    },
+    {
+      "t": 3.1666666666666665,
+      "hipCenterMm": 1.2439469859094614,
+      "kneeCenterMm": 2.6871753333949506,
+      "heelShiftMm": 1.5382231081808648,
+      "heelVerticalMm": 0.8641532035514876,
+      "femurTargetLengthResidualMm": -0.11613133551841015
+    },
+    {
+      "t": 3.2083333333333335,
+      "hipCenterMm": 1.1767819953624163,
+      "kneeCenterMm": 2.438260825371425,
+      "heelShiftMm": 1.3851534469203763,
+      "heelVerticalMm": 0.7748641545994861,
+      "femurTargetLengthResidualMm": -0.1649427571887574
+    },
+    {
+      "t": 3.25,
+      "hipCenterMm": 1.1208648437795314,
+      "kneeCenterMm": 2.188738072496783,
+      "heelShiftMm": 1.2359993578930069,
+      "heelVerticalMm": 0.6885124027238287,
+      "femurTargetLengthResidualMm": -0.20778531918302923
+    },
+    {
+      "t": 3.2916666666666665,
+      "hipCenterMm": 1.0733492894510925,
+      "kneeCenterMm": 1.938980131410057,
+      "heelShiftMm": 1.090213220493019,
+      "heelVerticalMm": 0.6047501567976177,
+      "femurTargetLengthResidualMm": -0.24454470222451397
+    },
+    {
+      "t": 3.3333333333333335,
+      "hipCenterMm": 1.0252022160216598,
+      "kneeCenterMm": 1.6894966378434135,
+      "heelShiftMm": 0.9471288699505721,
+      "heelVerticalMm": 0.5231706143891124,
+      "femurTargetLengthResidualMm": -0.2749538785808414
+    },
+    {
+      "t": 3.375,
+      "hipCenterMm": 0.9559190679221229,
+      "kneeCenterMm": 1.441026573669007,
+      "heelShiftMm": 0.8058752328508979,
+      "heelVerticalMm": 0.4432621508775325,
+      "femurTargetLengthResidualMm": -0.2983889300874343
+    },
+    {
+      "t": 3.4166666666666665,
+      "hipCenterMm": 0.8253898934660142,
+      "kneeCenterMm": 1.1946857186345015,
+      "heelShiftMm": 0.6652598406490567,
+      "heelVerticalMm": 0.36434813995633863,
+      "femurTargetLengthResidualMm": -0.3134346631883944
+    },
+    {
+      "t": 3.4583333333333335,
+      "hipCenterMm": 0.6277205690790882,
+      "kneeCenterMm": 0.9475268058407128,
+      "heelShiftMm": 0.5182035960151847,
+      "heelVerticalMm": 0.2825109651846125,
+      "femurTargetLengthResidualMm": -0.3182042524677575
+    },
+    {
+      "t": 3.5,
+      "hipCenterMm": 0.5676015345955223,
+      "kneeCenterMm": 0.6842562901184802,
+      "heelShiftMm": 0.3487596740643177,
+      "heelVerticalMm": 0.1891123931966332,
+      "femurTargetLengthResidualMm": -0.31660458292631644
+    },
+    {
+      "t": 3.5416666666666665,
+      "hipCenterMm": 0.5247183256871222,
+      "kneeCenterMm": 0.41787162684630846,
+      "heelShiftMm": 0.17592505897865493,
+      "heelVerticalMm": 0.09485931424491056,
+      "femurTargetLengthResidualMm": -0.3068539805222703
+    },
+    {
+      "t": 3.5833333333333335,
+      "hipCenterMm": 0.5048750226074187,
+      "kneeCenterMm": 0.15030877775846652,
+      "heelShiftMm": 0.0,
+      "heelVerticalMm": 0.0,
+      "femurTargetLengthResidualMm": -0.2889258156268948
+    }
+  ]
+}
