@@ -1,190 +1,232 @@
-/* Google Drive sync (browser-only, least-privilege OAuth).
-   No access tokens or client secrets are stored or committed to GitHub.
-   Keeps localStorage as source of truth while offline.
-*/
+/* Browser-only Drive synchronization; no credentials persisted. */
 (function(){
 'use strict';
 const CLIENT_KEY='my-home-workouts-google-client-v1';
 const META_KEY='my-home-workouts-google-meta-v1';
+const BACKUP_KEY='my-home-workouts-google-recovery-v2';
 const FILE_NAME='Мои тренировки — журнал.json';
 const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.file';
-let clientId='',meta={},token='',tokenExpires=0,connected=false,busy=false,conflict=false,pending=false,debounce=null,applying=false;
-let status='Не подключён. Записи пока сохраняются только на устройстве.';
-try{clientId=localStorage.getItem(CLIENT_KEY)||'';meta=JSON.parse(localStorage.getItem(META_KEY)||'{}')}catch(e){meta={};}
-function snapshot(obj){return JSON.stringify({schemaVersion:obj.schemaVersion,prefs:obj.prefs,sessions:obj.sessions,measurements:obj.measurements});}
-function payload(){return JSON.stringify({application:'Мои тренировки',exportedAt:new Date().toISOString(),...db},null,2)}
+let clientId='',meta={},token='',tokenExpires=0,busy=false,pending=false,blocked=false,debounce=null,applying=false,retries=0,epoch=0;
+try{clientId=localStorage.getItem(CLIENT_KEY)||'';meta=JSON.parse(localStorage.getItem(META_KEY)||'{}')||{};}catch(e){meta={}}
+let status=clientId?'Журнал сохранён локально. Подключи Google для отправки.':'Журнал сохранён локально. Google Drive не настроен.';
+const clone=x=>JSON.parse(JSON.stringify(x));
+function canon(x){if(Array.isArray(x))return x.map(canon);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])]));return x}
+function same(a,b){return JSON.stringify(canon(a))===JSON.stringify(canon(b))}
+function data(x){return {schemaVersion:x.schemaVersion,prefs:x.prefs,sessions:[...x.sessions].sort((a,b)=>a.id.localeCompare(b.id)),measurements:[...x.measurements].sort((a,b)=>a.id.localeCompare(b.id))}}
+function snapshot(x){return JSON.stringify(canon(data(x)))}
+function pack(x){return JSON.stringify({application:'Мои тренировки',exportedAt:new Date().toISOString(),...x},null,2)}
+function fail(message,retry=false){const e=Error(message);e.retry=retry;return e}
+function unique(xs){const m=new Map();for(const x of xs){if(m.has(x.id))throw fail('Повторяющийся ID в журнале. Автоматическая запись остановлена.');m.set(x.id,x)}return m}
+function choose(l,r,b,known){
+ if(same(l,r))return l;
+ if(known&&same(l,b))return r;
+ if(known&&same(r,b))return l;
+ if(!known&&(l===undefined||r===undefined))return l===undefined?r:l;
+ throw fail('Одна и та же запись изменена по-разному. Обе версии сохранены, требуется сверка.');
+}
+function mergeRecords(l,r,b,known){
+ const lm=unique(l),rm=unique(r),bm=unique(b||[]),out=[];
+ for(const id of new Set([...lm.keys(),...rm.keys(),...bm.keys()])){
+   const v=choose(lm.get(id),rm.get(id),bm.get(id),known);
+   if(v!==undefined)out.push(v)
+ }
+ return out.sort((a,b)=>String(a.date).localeCompare(String(b.date))||a.id.localeCompare(b.id))
+}
+function mergeData(local,remote,base){
+ validImport(local);validImport(remote);
+ const known=!!base;const prefs={...remote.prefs,...local.prefs};
+ if(known){
+   for(const k of new Set([...Object.keys(local.prefs),...Object.keys(remote.prefs),...Object.keys(base.prefs)])){
+     const v=choose(local.prefs[k],remote.prefs[k],base.prefs[k],true);
+     if(v===undefined)delete prefs[k];else prefs[k]=v
+   }
+ }else{
+   const starts=[local.prefs.started,remote.prefs.started].filter(x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)).sort();
+   if(starts.length)prefs.started=starts[0];
+   if(!local.prefs.planOverrides&&remote.prefs.planOverrides)prefs.planOverrides=remote.prefs.planOverrides;
+ }
+ const result={...local,schemaVersion:VERSION,prefs,
+   sessions:mergeRecords(local.sessions,remote.sessions,base?.sessions,known),
+   measurements:mergeRecords(local.measurements,remote.measurements,base?.measurements,known),
+   lastBackupAt:[local.lastBackupAt,remote.lastBackupAt].filter(Boolean).sort().pop()||null};
+ validImport(result);return result
+}
+function baseline(id){if(meta.fileId!==id||!meta.fingerprint)return null;try{const b=JSON.parse(meta.fingerprint);validImport(b);unique(b.sessions);unique(b.measurements);return b}catch(e){return null}}
 function storeMeta(){localStorage.setItem(META_KEY,JSON.stringify(meta))}
-function note(s){status=s;if(tab==='data')view();}
-function validToken(){return Boolean(token&&Date.now()<tokenExpires-30000)}
-function apiUrl(path){return 'https://www.googleapis.com/drive/v3/'+path;}
-async function api(url,options){
-  if(!validToken())throw Error('Авторизация Google завершилась. Нажми «Подключить Google» ещё раз.');
-  const init=Object.assign({},options||{});
-  init.headers=Object.assign({},options&&options.headers||{},{'Authorization':'Bearer '+token});
-  const response=await fetch(url,init);
-  if(!response.ok){let info='';try{const er=await response.json();info=er.error?.message||''}catch(e){}throw Error('Google Drive: HTTP '+response.status+(info?' — '+info:''))}
-  if(response.status===204)return null;
-  return response.json();
+function backup(local,remote){
+ // Fail closed on storage quota; never replace the only local copy.
+ localStorage.setItem(BACKUP_KEY,JSON.stringify({at:new Date().toISOString(),local,remote}))
 }
-function fileQuery(){return "name = '"+FILE_NAME.replace(/'/g,"\\'")+"' and trashed = false";}
-async function findFile(){
-  const url=apiUrl('files?q='+encodeURIComponent(fileQuery())+'&fields='+encodeURIComponent('files(id,name,modifiedTime,webViewLink),nextPageToken')+'&page_size=100');
-  const data=await api(url);
-  const files=(data.files||[]).sort((a,b)=>String(b.modifiedTime).localeCompare(String(a.modifiedTime)));
-  if(files.length>1)throw Error('На Google Диске несколько файлов журнала. Сначала проверь дубликаты в Диске.');
-  return files[0]||null;
+function validToken(){return !!token&&Date.now()<tokenExpires-30000}
+function dirty(){try{return !meta.fingerprint||snapshot(db)!==snapshot(JSON.parse(meta.fingerprint))}catch(e){return true}}
+function statusLabel(){return busy?'Отправка…':blocked?'Нужна сверка':dirty()?'Ожидает отправки':meta.at?'Синхронизировано':'Локально'}
+function indicator(){
+ const p=document.getElementById('cloud-mini');if(p){p.textContent='☁ '+statusLabel();p.title=status}
 }
-async function getRemote(id){const d=await api(apiUrl('files/'+encodeURIComponent(id)+'?alt=media'));validImport(d);return d;}
-async function createRemote(){
-  const boundary='workout'+Math.random().toString(36).slice(2);
-  const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+
-    JSON.stringify({name:FILE_NAME,mimeType:'application/json'})+
-    '\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+payload()+
-    '\r\n--'+boundary+'--';
-  const created=await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink',{
-     method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body:body
-  });
-  if(!created.id)throw Error('Google не вернул ID файла.');
-  meta.fileId=created.id;meta.fingerprint=snapshot(db);meta.at=new Date().toISOString();storeMeta();
-  return created;
+function note(s){status=s;indicator();if(tab==='data')view()}
+function guard(run){if(run!==epoch||!validToken())throw fail('Подключение изменилось. Локальные данные сохранены.')}
+function apiUrl(path){return 'https://www.googleapis.com/drive/v3/'+path}
+async function api(stage,url,options={},run=epoch){
+ guard(run);
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+ try{
+   let response;
+   try{response=await fetch(url,{...options,cache:'no-store',signal:controller.signal,headers:{...(options.headers||{}),Authorization:'Bearer '+token}})}
+   catch(e){throw fail(stage+': сеть недоступна или запрос прерван. Повторим автоматически.',true)}
+   guard(run);
+   if(!response.ok){
+     const n=response.status;
+     if(n===401){token='';tokenExpires=0;throw fail('Google: срок авторизации истёк. Подключи Google снова.')}
+     const e=fail(stage+': HTTP '+n,n===408||n===429||n>=500||n===412);e.http=n;throw e
+   }
+   if(response.status===204)return {value:null,etag:null};
+   try{return {value:await response.json(),etag:response.headers.get('etag')}}catch(e){throw fail(stage+': некорректный ответ Google. Ничего не удалено.')}
+ }finally{clearTimeout(timer)}
 }
-async function uploadRemote(id){
-  const data=payload(),fp=snapshot(db);
-  await api('https://www.googleapis.com/upload/drive/v3/files/'+encodeURIComponent(id)+'?uploadType=media',{
-     method:'PATCH',headers:{'Content-Type':'application/json; charset=UTF-8'},body:data
-  });
-  meta.fileId=id;meta.fingerprint=fp;meta.at=new Date().toISOString();storeMeta();
-  if(snapshot(db)!==fp){pending=true;}
+async function findFile(run){
+ // Existing binding is used directly. Never silently create a replacement
+ // when the original file is not visible to the granted drive.file scope.
+ if(meta.fileId){
+   const {value}=await api('Поиск привязанного файла',apiUrl('files/'+encodeURIComponent(meta.fileId)+'?fields=id,name,trashed'),{},run);
+   if(value.trashed||value.name!==FILE_NAME)throw fail('Привязанный журнал перемещён в корзину или переименован.');
+   return value
+ }
+ const q="name = '"+FILE_NAME+"' and trashed = false";
+ let all=[],page='';
+ do{
+   const {value}=await api('Поиск журнала',apiUrl('files?q='+encodeURIComponent(q)+'&fields=nextPageToken,files(id,name)&page_size=100'+(page?'&pageToken='+encodeURIComponent(page):'')),{},run);
+   all.push(...(value.files||[]));page=value.nextPageToken||'';
+   if(all.length>1)throw fail('Найдено несколько журналов. Ничего не перезаписано.')
+ }while(page);
+ return all[0]||null
 }
-function importRemote(cloud){
-  if(activeWorkout()||editId)throw Error('Заверши текущую тренировку или редактирование перед загрузкой облачной истории. Черновик сохранён.');
-  validImport(cloud);applying=true;
-  try{
-    db={schemaVersion:VERSION,prefs:{...db.prefs,...cloud.prefs},sessions:cloud.sessions,measurements:cloud.measurements,lastBackupAt:cloud.lastBackupAt||null};
-    const saved=save();if(!saved)throw Error('Не удалось сохранить загруженный журнал на iPhone.');
-  }finally{applying=false}
-  editId=null;type=suggestedType();draft=newDraft(type);saveDraft();
+async function getRemote(id,run){
+ const r=await api('Чтение журнала',apiUrl('files/'+encodeURIComponent(id)+'?alt=media'),{},run);
+ validImport(r.value);unique(r.value.sessions);unique(r.value.measurements);return r
 }
-async function synchronize(){
-  if(busy||!validToken()){if(!validToken())note('Google не подключён: авторизуйся ещё раз. Локальные записи сохранены.');return;}
-  busy=true;pending=false;
-  note('Сверяю журнал с Google Диском…');
-  try{
-    const found=await findFile();
-    if(!found){
-      if(meta.fileId)throw Error('Ранее подключённый файл исчез или сейчас недоступен. Ничего не перезаписано.');
-      await createRemote();conflict=false;note('Синхронизировано: создан личный файл на Google Диске.');
-      return;
-    }
-    const remote=await getRemote(found.id),rfp=snapshot(remote),lfp=snapshot(db),known=meta.fileId===found.id?meta.fingerprint:null;
-    meta.fileId=found.id;
-    if(rfp===lfp){meta.fingerprint=rfp;meta.at=new Date().toISOString();storeMeta();conflict=false;note('Синхронизировано: записи на iPhone и в Google Диске одинаковые.');return;}
-    if(!known){
-      if(!db.sessions.length&&!db.measurements.length){
-        importRemote(remote);meta.fingerprint=snapshot(db);meta.at=new Date().toISOString();storeMeta();conflict=false;
-        note('История восстановлена из Google Диска.');return;
-      }
-      conflict=true;note('На Google Диске уже есть другая история. Автоматическая запись остановлена: нажми «Объединить безопасно».');return;
-    }
-    if(rfp===known){
-      await uploadRemote(found.id);conflict=false;note('Сохранено в Google Диск: '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));return;
-    }
-    if(lfp===known){
-      importRemote(remote);meta.fingerprint=snapshot(db);meta.at=new Date().toISOString();storeMeta();conflict=false;
-      note('Получены новые записи из Google Диска.');return;
-    }
-    conflict=true;note('Изменились и телефон, и облачный файл. Ничего не перезаписано: требуется объединение.');
-  }catch(e){note('Ошибка синхронизации: '+e.message)}
-  finally{busy=false;if(pending&&!conflict&&validToken())schedule();}
+async function createRemote(run){
+ // Persist a generated ID before sending bytes, so an ambiguous create
+ // can be resumed safely without creating duplicate files.
+ if(!meta.createId){
+   const {value}=await api('Подготовка нового файла',apiUrl('files/generateIds?count=1&space=drive'),{},run);
+   if(!value.ids?.[0])throw fail('Google не вернул ID.');
+   meta.createId=value.ids[0];storeMeta()
+ }
+ const id=meta.createId,local=clone(db),boundary='workout'+Math.random().toString(36).slice(2);
+ const body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({id,name:FILE_NAME,mimeType:'application/json'})+
+ '\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+pack(local)+'\r\n--'+boundary+'--\r\n';
+ try{await api('Создание журнала','https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body},run)}
+ catch(e){if(e.http!==409)throw e}
+ const {value}=await getRemote(id,run);
+ if(!same(data(local),data(value)))throw fail('Новый файл уже содержит другую историю. Повторная сверка необходима.');
+ meta.fileId=id;delete meta.createId;finishSync(local);if(snapshot(db)!==snapshot(local))pending=true
 }
-function schedule(){
-  if(!connected||!validToken()||applying||conflict)return;
-  clearTimeout(debounce);
-  debounce=setTimeout(()=>{if(busy){pending=true;return;}synchronize()},12000);
+function finishSync(value){
+ meta.fingerprint=snapshot(value);meta.at=new Date().toISOString();storeMeta();retries=0;blocked=false;indicator()
 }
-function backupLocal(){
-  download('moi-trenirovki-pered-sliyaniem-'+today()+'.json',payload(),'application/json;charset=utf-8');
+function applyLocal(next){
+ const prior=db;
+ applying=true;
+ try{db=next;if(!save()){db=prior;throw fail('Не удалось сохранить объединённую историю на iPhone.')}}finally{applying=false}
+ // Keep the existing unsaved form, even if it is not marked started.
+ if(tab==='history'||tab==='progress'||tab==='data')view()
 }
-async function merge(){
-  if(activeWorkout()||editId)return note('Заверши текущую тренировку или редактирование перед объединением. Черновик сохранён.');
-  if(!validToken())return note('Подключи Google, чтобы объединить данные.');
-  if(!confirm('Объединить записи iPhone и Google Диска по ID? Перед объединением скачается локальная резервная копия. Удалённые на одном устройстве записи могут вернуться.'))return;
-  busy=true;note('Объединяю записи, сохраняя резервную копию…');
-  try{
-    backupLocal();
-    const file=await findFile();if(!file)throw Error('Файл не найден.');
-    const cloud=await getRemote(file.id);
-    const map=new Map(cloud.sessions.map(s=>[s.id,s]));
-    for(const s of db.sessions){
-      const old=map.get(s.id);
-      if(!old||String(s.savedAt||'')>=String(old.savedAt||''))map.set(s.id,s);
-    }
-    const mm=new Map(cloud.measurements.map(m=>[m.id,m]));
-    db.measurements.forEach(m=>mm.set(m.id,m));
-    db.sessions=Array.from(map.values());
-    db.measurements=Array.from(mm.values());
-    if(!db.prefs.planOverrides&&cloud.prefs.planOverrides)db.prefs.planOverrides=cloud.prefs.planOverrides;
-    applying=true;try{save()}finally{applying=false}
-    await uploadRemote(file.id);
-    conflict=false;note('Истории объединены и синхронизированы. Проверь записи после объединения.');
-  }catch(e){conflict=true;note('Не удалось объединить: '+e.message)}
-  finally{busy=false;}
+async function synchronize(allowCreate=false){
+ if(busy){pending=true;return}
+ if(!validToken()){note('Локальные данные сохранены. Подключи Google для отправки.');return}
+ if(activeWorkout()||editId){pending=true;queue(15000);return}
+ if(navigator.onLine===false){note('Нет интернета. Записи сохранены локально.');return}
+ const run=epoch;busy=true;pending=false;blocked=false;clearTimeout(debounce);note('Сверяю журнал с Google Диском…');
+ let retryDelay=0;
+ try{
+   const found=await findFile(run);
+   if(!found){
+     if(!allowCreate&&!meta.createId){note('Журнал не найден в доступных файлах. Проверь аккаунт. Создание нового файла — только по кнопке.');blocked=true;return}
+     await createRemote(run);note('Журнал создан и проверен.');return
+   }
+   const id=found.id;
+   const remote=await getRemote(id,run);
+   const local=clone(db),before=snapshot(local);
+   const base=baseline(id);
+   if(!same(data(local),data(remote.value)))backup(local,remote.value);
+   const next=mergeData(local,remote.value,base);
+   if(snapshot(next)!==snapshot(remote.value)){
+     // Re-read before upload to detect concurrent edits; use ETag if exposed.
+     const check=await getRemote(id,run);
+     if(snapshot(check.value)!==snapshot(remote.value))throw fail('Облачный журнал изменился во время сверки. Повторим.',true);
+     if(snapshot(db)!==before||activeWorkout()||editId){pending=true;return}
+     const headers={'Content-Type':'application/json; charset=UTF-8'};
+     if(check.etag)headers['If-Match']=check.etag;
+     await api('Запись журнала','https://www.googleapis.com/upload/drive/v3/files/'+encodeURIComponent(id)+'?uploadType=media',{method:'PATCH',headers,body:pack(next)},run);
+     const verified=await getRemote(id,run);
+     if(snapshot(verified.value)!==snapshot(next))throw fail('Проверка записи не совпала. Обе копии сохранены, повторим сверку.',true)
+   }
+   guard(run);
+   if(snapshot(db)===before&&!activeWorkout()&&!editId){
+     if(snapshot(next)!==before)applyLocal(next)
+   }else pending=true;
+   meta.fileId=id;delete meta.createId;finishSync(next);
+   note('Синхронизировано: '+next.sessions.length+' тренировок. '+(base?'':'Первая сверка без удаления записей.'))
+ }catch(e){
+   if(run!==epoch)return;
+   if(e.retry){retryDelay=Math.min(300000,5000*2**Math.min(retries++,6));note(e.message+' Локальные данные сохранены.')}
+   else{blocked=validToken();note(e.message+' Локальные данные сохранены.')}
+ }finally{
+   busy=false;indicator();
+   if(validToken()&&!blocked&&(retryDelay||pending))queue(retryDelay||3000);
+ }
 }
-function clientFromInput(){
-  const field=document.getElementById('cloud-client');return (field?.value||clientId).trim();
-}
+function queue(ms=1500){clearTimeout(debounce);if(validToken()&&!blocked)debounce=setTimeout(()=>synchronize(),ms);else indicator()}
 function saveClient(){
-  const id=clientFromInput();
-  if(!/^[0-9]+-[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$/.test(id))return note('Нужен OAuth Client ID Google типа Web application (не секретный ключ).');
-  if(id!==clientId){meta={};storeMeta();}
-  clientId=id;localStorage.setItem(CLIENT_KEY,id);note('Client ID сохранён только на этом устройстве. Теперь нажми «Подключить Google».');
+ const id=(document.getElementById('cloud-client')?.value||clientId).trim();
+ if(!/^[0-9]+-[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$/.test(id)){note('Нужен OAuth Client ID типа Web application.');return false}
+ if(id!==clientId){epoch++;token='';tokenExpires=0;meta={};storeMeta()}
+ clientId=id;localStorage.setItem(CLIENT_KEY,id);note('Client ID сохранён. Подключи Google.');return true
 }
 function connect(){
-  const maybe=clientFromInput();
-  if(maybe!==clientId||!clientId){saveClient();if(!clientId)return;}
-  if(!window.google?.accounts?.oauth2)return note('Служба входа Google не загрузилась. Открой приложение в Safari при наличии интернета.');
-  const c=google.accounts.oauth2.initTokenClient({
-    client_id:clientId,scope:DRIVE_SCOPE,
-    callback:function(r){
-      if(r.error){note('Ошибка входа Google: '+r.error);return;}
-      token=r.access_token;tokenExpires=Date.now()+(Number(r.expires_in)||3500)*1000;connected=true;conflict=false;
-      synchronize();
-    },
-    error_callback:function(e){note('Не удалось открыть окно входа Google. Попробуй в Safari.');}
-  });
-  c.requestAccessToken();
+ const id=(document.getElementById('cloud-client')?.value||clientId).trim();
+ if((!clientId||id!==clientId)&&!saveClient())return;
+ if(!window.google?.accounts?.oauth2)return note('Вход Google не загрузился. Открой приложение в Safari с интернетом.');
+ const run=++epoch;
+ google.accounts.oauth2.initTokenClient({client_id:clientId,scope:DRIVE_SCOPE,
+   callback:r=>{if(run!==epoch)return;if(r.error||!r.access_token)return note('Вход Google не завершён: '+(r.error||'нет токена'));
+     token=r.access_token;tokenExpires=Date.now()+(Number(r.expires_in)||3500)*1000;blocked=false;retries=0;synchronize()},
+   error_callback:()=>{if(run===epoch)note('Окно входа Google не открылось. Попробуй Safari.')}
+ }).requestAccessToken({prompt:''})
 }
-function disconnect(){clearTimeout(debounce);token='';tokenExpires=0;connected=false;conflict=false;note('Отключено на этом устройстве. Копия на Google Диске сохранена.');}
+function disconnect(){epoch++;clearTimeout(debounce);token='';tokenExpires=0;blocked=false;note('Отключено. Локальные данные и облачный файл сохранены.')}
 function cloudPanel(){
-  const shown=validToken()?'Подключён':'Не подключён';
-  return '<div class="card"><h3>☁ Синхронизация с Google Диском</h3>'+
-    '<p class="small muted">Приватный JSON-файл «'+escapeHTML(FILE_NAME)+'» в твоём Google Диске. Локальные записи сохраняются даже без интернета.</p>'+
-    '<div class="field"><label for="cloud-client" class="field-label">OAuth Client ID (Web application)</label>'+
-    '<input id="cloud-client" type="text" autocomplete="off" spellcheck="false" value="'+escapeHTML(clientId)+'" placeholder="…apps.googleusercontent.com"></div>'+
-    '<div class="button-row"><button class="btn secondary" type="button" data-cloud-action="save-id">Сохранить ID</button>'+
-    '<button class="btn" type="button" data-cloud-action="connect">Подключить Google</button></div>'+
-    '<div class="button-row"><button class="btn secondary" type="button" data-cloud-action="sync">↻ Синхронизировать</button>'+
-    (conflict?'<button class="btn secondary" type="button" data-cloud-action="merge">Объединить безопасно</button>':'')+
-    (validToken()?'<button class="btn secondary" type="button" data-cloud-action="disconnect">Отключить</button>':'')+'</div>'+
-    '<p class="tiny" id="cloud-status"><strong>'+shown+':</strong> '+escapeHTML(status)+'</p>'+
-    (meta.at?'<p class="tiny">Последняя успешная синхронизация: '+escapeHTML(new Date(meta.at).toLocaleString('ru-RU'))+'</p>':'')+
-    '<p class="tiny">Для входа нужен OAuth Client ID из Google Cloud Console и разрешённый JavaScript origin <code>https://alexborovinskiy.github.io</code>. Client Secret вводить нельзя. Вход может потребоваться снова после перезапуска приложения. История никогда не публикуется на GitHub.</p></div>';
+ return '<div class="card"><h3>☁ Синхронизация с Google Диском</h3>'+
+ '<p class="small muted">Журнал сохраняется на устройстве сразу. При действующем доступе Google отправка и сверка выполняются автоматически.</p>'+
+ '<div class="field"><label for="cloud-client" class="field-label">OAuth Client ID (Web application)</label><input id="cloud-client" type="text" autocomplete="off" spellcheck="false" value="'+escapeHTML(clientId)+'"></div>'+
+ '<div class="button-row"><button class="btn secondary" type="button" data-cloud-action="save-id">Сохранить ID</button><button class="btn" type="button" data-cloud-action="connect">Подключить Google</button></div>'+
+ '<div class="button-row"><button class="btn secondary" type="button" data-cloud-action="sync">↻ Повторить сверку</button>'+
+ (!meta.fileId&&validToken()?'<button class="btn secondary" type="button" data-cloud-action="create">Создать новый журнал</button>':'')+
+ (validToken()?'<button class="btn secondary" type="button" data-cloud-action="disconnect">Отключить</button>':'')+
+ '<button class="btn secondary" type="button" data-cloud-action="backup">Копия до сверки</button></div>'+
+ '<p class="tiny"><strong>'+escapeHTML(statusLabel())+':</strong> '+escapeHTML(status)+'</p>'+
+ (meta.at?'<p class="tiny">Последняя проверенная синхронизация: '+escapeHTML(new Date(meta.at).toLocaleString('ru-RU'))+'</p>':'')+
+ '<p class="tiny">Вход может потребоваться снова после закрытия приложения или истечения срока доступа. Client Secret вводить нельзя. Журнал не публикуется на GitHub.</p></div>'
 }
 const originalRenderData=renderData;
-renderData=function(){
-  const html=originalRenderData();
-  return html.replace('<div class="card soft">',cloudPanel()+'<div class="card soft">');
-};
+renderData=function(){return originalRenderData().replace('<div class="card soft">',cloudPanel()+'<div class="card soft">')};
 const originalSave=save;
-save=function(){const ok=originalSave();if(ok&&!applying)schedule();return ok;};
-document.getElementById('main').addEventListener('click',function(e){
-  const button=e.target.closest('[data-cloud-action]');if(!button)return;
-  const action=button.dataset.cloudAction;
-  if(action==='save-id')saveClient();
-  if(action==='connect')connect();
-  if(action==='disconnect')disconnect();
-  if(action==='sync')synchronize();
-  if(action==='merge')merge();
+save=function(){const ok=originalSave();if(ok&&!applying){pending=true;indicator();queue()}return ok};
+const mini=document.createElement('button');mini.id='cloud-mini';mini.type='button';mini.className='header-badge';mini.style.cssText='cursor:pointer;white-space:normal;max-width:100px;text-align:center';
+mini.addEventListener('click',()=>{tab='data';view()});
+document.querySelector('.header')?.appendChild(mini);
+document.getElementById('main').addEventListener('click',e=>{
+ const button=e.target.closest('[data-cloud-action]');if(!button)return;
+ const a=button.dataset.cloudAction;
+ if(a==='save-id')saveClient();
+ if(a==='connect')connect();
+ if(a==='disconnect')disconnect();
+ if(a==='sync'){blocked=false;synchronize()}
+ if(a==='create'&&confirm('Создать журнал, только если существующий файл не найден?')){blocked=false;synchronize(true)}
+ if(a==='backup'){const raw=localStorage.getItem(BACKUP_KEY);if(raw)download('moi-trenirovki-recovery-'+today()+'.json',raw,'application/json');else note('Резервная копия до сверки ещё не создана.')}
 });
-if(tab==='data')view();
+window.addEventListener('online',()=>{if(validToken()&&!blocked)queue(1000)});
+window.addEventListener('focus',()=>{indicator();if(validToken()&&!blocked)queue(1000)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){indicator();if(validToken()&&!blocked)queue(1000)}});
+indicator();if(tab==='data')view();
 })();
