@@ -1,0 +1,44 @@
+name: Claude v5d CT replay
+on:
+  push:
+    branches: ['codex/claude-v5d-ct-replay']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: claude-v5d-ct-replay-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install replay dependencies
+        run: |
+          pip install numpy==2.3.5 scipy==1.17.0
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install chromium
+      - name: Verify the existing joint module and export the saved v5d poses
+        run: |
+          experiment=experiments/ankle-recalibration
+          node --test "$experiment/module/ct-ankle-anatomical.test.mjs"
+          bash "$experiment/replay/build.sh" qa-results/claude-v5d
+      - name: Replay original CT triangles in Chromium
+        run: |
+          output=qa-results/claude-v5d
+          node experiments/ankle-recalibration/replay/check.mjs "$output" "$output/captures" | tee "$output/replay-browser-check.json"
+          jq -e '.frames==87 and .exactReturn and .meshCount==43 and .transport=="file" and .externalRequests==0' "$output/replay-browser-check.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: claude-v5d-ct-replay
+          path: qa-results/claude-v5d/
+          if-no-files-found: error
