@@ -1,0 +1,54 @@
+{
+  "ref": "e916a3f97b679174ab06eac203f23420c1eff95d",
+  "path": "experiments/ankle-recalibration/results/squat_frames_v5d.json",
+  "blob": "029b97bcea2cd73259e8834932c45685007d9f3b",
+  "result": {
+    "frames": 87,
+    "anchorDriftMm": [
+      1.1608356475256686e-9,
+      4.253077838176186e-9,
+      4.419757840691641e-10
+    ],
+    "reversals": [
+      {
+        "i": 35,
+        "dt": -0.0001548945516984812,
+        "drop": [
+          324.7178442615616,
+          324.6695427255991
+        ],
+        "phase": [
+          "coupled",
+          "free-trunk"
+        ]
+      },
+      {
+        "i": 52,
+        "dt": -0.00015489455169870325,
+        "drop": [
+          324.6695427255991,
+          324.7178442615616
+        ],
+        "phase": [
+          "free-trunk",
+          "coupled"
+        ]
+      }
+    ],
+    "comZRange": [
+      0.08915025108586315,
+      0.10101030476333682
+    ],
+    "maxDropMismatchMm": 0
+  },
+  "negativeControl": {
+    "injected": "10 mm femur x translation at frame 10",
+    "anchorDriftMm": [
+      10.000000000067335,
+      9.999999998843116,
+      4.419757840691641e-10
+    ],
+    "detected": true
+  },
+  "limitations": "Anchors inferred from first exported frame; not independent anatomical landmarks. COM field may be unilateral proxy, not whole-body COM. No meshes. Native left calcaneocuboid 0.52 mm unresolved. JS core executed; Node CLI not run."
+}
