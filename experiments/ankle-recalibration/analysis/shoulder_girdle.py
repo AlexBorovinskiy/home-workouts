@@ -179,7 +179,7 @@ def evaluate(side, fi, a, c, thorax_surf=None, scap_local_surf=None, clav_local_
         e['clavicle_rib_gap_mm'], e['clavicle_rib_crossing_verts'] = sgap(clav_local_surf.placed(c['Rc'], c['tc']), thorax_surf)
     return e
 
-if __name__ == '__main__' and not os.environ.get('MERGE') and not os.environ.get('HUMERUS'):
+if __name__ == '__main__' and not os.environ.get('MERGE') and not os.environ.get('HUMERUS') and not os.environ.get('EXPORT'):
     out = dict(schema='claude-shoulder-girdle/1', inputs=dict(replay=REPLAY, upper=UPPER, build='b57fb9a', upper_zip_sha256='c5bf31d5b6190b9d9bd33cb1d4b129c7cc0d1035b6399a06bd03b7c022523536'),
                assumed=dict(tilt_slope=TILT_SLOPE, sc_slopes=SC_SLOPE, upward_rule='(h-30)/3', sig_gh_mm=SIG_GH, sig_angle_deg=SIG_A), sides={})
     rows_sel = sorted(set(list(range(0, BOT + 1, 12)) + [BOT]))
@@ -303,3 +303,46 @@ if __name__ == '__main__' and os.environ.get('HUMERUS'):
                      max(r['extraglenoid_inside'] for r in res), max(r['max_depth_mm'] for r in res)), flush=True)
     json.dump(dict(method='generalized winding number (inside test) between the AAH humerus (re-aimed about the attached GH) and the CT scapula', rows=out),
               open(os.path.join(ROOT, 'results', os.environ.get('OUT', 'shoulder_girdle_humerus_b57.json')), 'w'), indent=1)
+
+
+# ---------------- export: ready world matrices in the replay mesh order (ghfit) ----------------
+def export_world(mode='ghfit', out_name='shoulder_girdle_matrices_b57.json'):
+    src = json.load(open(os.path.join(ROOT, 'results', 'shoulder_girdle_b57.json')))
+    Z = np.diag([1.0, 1.0, -1.0, 1.0]); H = lambda R, t: np.block([[R, np.asarray(t)[:, None]], [np.zeros((1, 3)), np.ones((1, 1))]])
+    S0 = Mrow(0, KST); mesh_ids = []; per_side = {}
+    for s in 'RL':
+        sd = Side(s); Zs = np.eye(4) if s == 'R' else Z
+        keys = dict(clavicle=[sd.kc], scapula=[sd.ks], arm=sd.arm_keys); per_side[s] = (sd, Zs, keys); mesh_ids += [sd.kc, sd.ks] + sd.arm_keys
+    frames = []; checks = dict(max_gh_error_mm=0.0, max_wrist_error_mm=0.0, max_row0_deviation=0.0, min_det=9.0, max_det=-9.0)
+    for fi in range(NF):
+        Sf = Mrow(fi, KST); row = {}
+        for s, (sd, Zs, keys) in per_side.items():
+            a = src['sides'][s]['modes'][mode][fi]['angles']; c = sd.chain(a)
+            Gc = Zs @ H(c['Rc'], c['tc']) @ Zs; Gs = Zs @ H(c['Rs'], c['ts']) @ Zs
+            d0 = sd.wrist_build[fi] - sd.gh_build[fi]; d1 = sd.wrist_build[fi] - c['GH']; ax = np.cross(d0, d1)
+            Ra = axis_rot(ax, np.degrees(np.arctan2(np.linalg.norm(ax), d0 @ d1))) if np.linalg.norm(ax) > 1e-12 else np.eye(3)
+            Ga = Zs @ H(Ra, c['GH'] - Ra @ sd.gh_build[fi]) @ Zs
+            for k in keys['clavicle']: row[k] = Sf @ Gc @ np.linalg.inv(S0) @ Mrow(0, k)
+            for k in keys['scapula']: row[k] = Sf @ Gs @ np.linalg.inv(S0) @ Mrow(0, k)
+            for k in keys['arm']: row[k] = Sf @ Ga @ np.linalg.inv(Sf) @ Mrow(fi, k)
+            # checks: head centre and wrist reproduced in world
+            gh_w = from_thx(fi, (c['GH'] * sd.mz)[None])[0]
+            A0 = Mrow(0, sd.kh); ref = np.array(REF[s]); M = row[sd.kh] @ np.linalg.inv(A0)
+            wr_w = M[:3, :3] @ ref[2] + M[:3, 3]; wr_target = from_thx(fi, (sd.wrist_build[fi] * sd.mz)[None])[0]
+            head_local0 = None
+            checks['max_wrist_error_mm'] = max(checks['max_wrist_error_mm'], float(np.linalg.norm(wr_w - wr_target) * 1000))
+            # head centre carried by the new humerus matrix (head centre at row 0 in world -> through M)
+            hc0 = from_thx(0, (sd.gh_build[0] * sd.mz)[None])[0]; hc = M[:3, :3] @ hc0 + M[:3, 3]
+            checks['max_gh_error_mm'] = max(checks['max_gh_error_mm'], float(np.linalg.norm(hc - gh_w) * 1000))
+        for k, A in row.items():
+            dt = np.linalg.det(A[:3, :3]); checks['min_det'] = min(checks['min_det'], dt); checks['max_det'] = max(checks['max_det'], dt)
+            if fi == 0: checks['max_row0_deviation'] = max(checks['max_row0_deviation'], float(np.abs(A - Mrow(0, k)).max()))
+        frames.append([[round(float(x), 9) for x in row[k].T.reshape(-1)] for k in mesh_ids])
+    out = dict(schema='claude-shoulder-girdle-matrices/1', mode=mode, source=dict(replay='b57fb9a replay-data.js', upper_assets='c5bf31d5', angles='results/shoulder_girdle_b57.json'),
+               convention='4x4 local->world, column-major (16 numbers), same local buffers and world frame as replay-data.js; one row per replay frame (same t); replaces the replay matrices of exactly these meshes',
+               meshIds=mesh_ids, t=[RP['frames'][i]['t'] for i in range(NF)], checks=checks, frames=frames)
+    json.dump(out, open(os.path.join(ROOT, 'results', out_name), 'w'))
+    print(checks); return out
+
+if __name__ == '__main__' and os.environ.get('EXPORT'):
+    export_world(os.environ.get('EXPORT_MODE', 'ghfit'))
