@@ -1,0 +1,97 @@
+{
+  "replaySha256": "e487fe6d6c4e7ab74698caaf542ad1cc5e3f42052f13688b6118375873a2ca51",
+  "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+  "armPairs": 32,
+  "maxMirrorResidual": 4.999834157803917e-10,
+  "geometryChunks": 13,
+  "cameraView": "fixed front-oblique",
+  "captures": [
+    {
+      "image": "girdle-standing.png",
+      "label": "Исходная стойка",
+      "index": 0,
+      "playbackTime": 0,
+      "depthMm": 0,
+      "frameCount": 337,
+      "meshCount": 160,
+      "mirrorCount": 53,
+      "triangles": 4523166,
+      "camera": [
+        3.695422380654835,
+        0.7037518939605458,
+        1.9818075480549202
+      ],
+      "handCentersNdc": [
+        [
+          -0.25108116740788367,
+          0.042036379834635935,
+          0.9957910054628409
+        ],
+        [
+          0.08937331979301485,
+          0.11663069851265531,
+          0.996197242242225
+        ]
+      ],
+      "sha256": "fa4dfe0928969d9e857d95d374bed746dd327e9886db656ed4f8a57420d392c1"
+    },
+    {
+      "image": "girdle-mid-descent.png",
+      "label": "Середина спуска",
+      "index": 116,
+      "playbackTime": 1.0010424526662727,
+      "depthMm": 223.48106480025123,
+      "frameCount": 337,
+      "meshCount": 160,
+      "mirrorCount": 53,
+      "triangles": 4523166,
+      "camera": [
+        3.695422380654835,
+        0.7037518939605458,
+        1.9818075480549202
+      ],
+      "handCentersNdc": [
+        [
+          -0.1649854723686681,
+          -0.14293574420589675,
+          0.9952799951245129
+        ],
+        [
+          0.2898614171544349,
+          -0.06279044241433361,
+          0.995691709499595
+        ]
+      ],
+      "sha256": "5c97181366b2284bd3f5435b142aa41e621dcf70ae80b18f2b1c43160e036323"
+    },
+    {
+      "image": "girdle-bottom.png",
+      "label": "Нижняя точка",
+      "index": 168,
+      "playbackTime": 2.000168,
+      "depthMm": 446.31262514971297,
+      "frameCount": 337,
+      "meshCount": 160,
+      "mirrorCount": 53,
+      "triangles": 4523166,
+      "camera": [
+        3.695422380654835,
+        0.7037518939605458,
+        1.9818075480549202
+      ],
+      "handCentersNdc": [
+        [
+          0.03624696814793299,
+          0.00530662832471543,
+          0.995044508928155
+        ],
+        [
+          0.2548759953120373,
+          0.038466094858564066,
+          0.995256071966152
+        ]
+      ],
+      "sha256": "f449835946bc441ff22f7e3d9e4a8d50f96cbfee4670ea36778fc7fee5eb4a4a"
+    }
+  ]
+}
