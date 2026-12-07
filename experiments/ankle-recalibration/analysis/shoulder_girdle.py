@@ -325,6 +325,17 @@ def export_world(mode='ghfit', out_name='shoulder_girdle_matrices_b57.json'):
             for k in keys['clavicle']: row[k] = Sf @ Gc @ np.linalg.inv(S0) @ Mrow(0, k)
             for k in keys['scapula']: row[k] = Sf @ Gs @ np.linalg.inv(S0) @ Mrow(0, k)
             for k in keys['arm']: row[k] = Sf @ Ga @ np.linalg.inv(Sf) @ Mrow(fi, k)
+            if os.environ.get('DELTA'):
+                # delta mode: apply only the change relative to the zero-angle export, so zero angles reproduce the
+                # build exactly (no re-aim drift from the fitted head centre vs the build's arm pivot)
+                z = dict(ret=0.0, elev=0.0, axial=0.0, up=0.0, tilt=0.0, ir=0.0); c0 = sd.chain(z)
+                Gc0 = Zs @ H(c0['Rc'], c0['tc']) @ Zs; Gs0 = Zs @ H(c0['Rs'], c0['ts']) @ Zs
+                d1 = sd.wrist_build[fi] - c0['GH']; ax0 = np.cross(d0, d1)
+                Ra0 = axis_rot(ax0, np.degrees(np.arctan2(np.linalg.norm(ax0), d0 @ d1))) if np.linalg.norm(ax0) > 1e-12 else np.eye(3)
+                Ga0 = Zs @ H(Ra0, c0['GH'] - Ra0 @ sd.gh_build[fi]) @ Zs
+                for kk, G1, G0 in [(k, Gc, Gc0) for k in keys['clavicle']] + [(k, Gs, Gs0) for k in keys['scapula']] + [(k, Ga, Ga0) for k in keys['arm']]:
+                    zero = Sf @ G0 @ np.linalg.inv(S0 if kk not in keys['arm'] else Sf) @ (Mrow(0, kk) if kk not in keys['arm'] else Mrow(fi, kk))
+                    row[kk] = row[kk] @ np.linalg.inv(zero) @ Mrow(fi, kk)
             # checks: head centre and wrist reproduced in world
             gh_w = from_thx(fi, (c['GH'] * sd.mz)[None])[0]
             A0 = Mrow(0, sd.kh); ref = np.array(REF[s]); M = row[sd.kh] @ np.linalg.inv(A0)
