@@ -1,0 +1,152 @@
+{
+  "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+  "posture": {
+    "offsetsDeg": {
+      "L4_L5_IVDjnt": 2,
+      "L3_L4_IVDjnt": 2,
+      "L2_L3_IVDjnt": 0.4,
+      "L1_L2_IVDjnt": 0.18,
+      "T12_L1_IVDjnt": 1.15,
+      "auxt1jnt": 1.25,
+      "aux7jnt": 1.25,
+      "aux6jnt": 1,
+      "aux5jnt": -1.846,
+      "aux4jnt": -1.846,
+      "aux3jnt": -1.846,
+      "aux2jnt": -1.846,
+      "aux1jnt": -1.846
+    },
+    "maxPivotErrorMm": 5.558482808539776E-13
+  },
+  "landmarks": {
+    "skull": "Area-weighted centroid of the original skull surface, excluding the mandible",
+    "shoulder": "Midpoint of the fitted glenohumeral centers",
+    "hip": "Midpoint of the source hip joint centers"
+  },
+  "skullStandingSagittalChangeDeg": 1.3751892243873161E-12,
+  "standing": {
+    "time": 0,
+    "before": {
+      "hipMidMm": [
+        12.445273451904296,
+        -7.618451807406137,
+        0
+      ],
+      "rightShoulderMm": [
+        81.84112103655255,
+        546.9825887737488,
+        198.56284372696345
+      ],
+      "leftShoulderMm": [
+        86.21903067845024,
+        565.5181236722368,
+        -158.83061466309968
+      ],
+      "shoulderMidMm": [
+        84.0300758575014,
+        556.2503562229928,
+        19.866114531931906
+      ],
+      "skullSurfaceCenterMm": [
+        137.7773777028767,
+        765.1489478562976,
+        19.22618487756842
+      ],
+      "shoulderFromHipForwardMm": 71.5848024055971,
+      "skullFromShoulderForwardMm": 53.74730184537528
+    },
+    "after": {
+      "hipMidMm": [
+        12.445273451904296,
+        -7.618451807406137,
+        0
+      ],
+      "rightShoulderMm": [
+        46.50528732976783,
+        550.5151754099755,
+        198.56284372760635
+      ],
+      "leftShoulderMm": [
+        49.010720807626,
+        569.3951899728328,
+        -158.83061466243345
+      ],
+      "shoulderMidMm": [
+        47.75800406869691,
+        559.9551826914042,
+        19.866114532586465
+      ],
+      "skullSurfaceCenterMm": [
+        85.26182008249651,
+        772.5299449692702,
+        19.226184878451352
+      ],
+      "shoulderFromHipForwardMm": 35.31273061679262,
+      "skullFromShoulderForwardMm": 37.50381601379959
+    }
+  },
+  "bottom": {
+    "time": 2.000168,
+    "before": {
+      "hipMidMm": [
+        -187.1626449370353,
+        -453.9310769571191,
+        0
+      ],
+      "rightShoulderMm": [
+        89.0339364258658,
+        39.18777178784193,
+        194.01558861451252
+      ],
+      "leftShoulderMm": [
+        101.2919126513834,
+        53.614819513566,
+        -152.8695337346946
+      ],
+      "shoulderMidMm": [
+        95.1629245386246,
+        46.401295650703965,
+        20.573027439908962
+      ],
+      "skullSurfaceCenterMm": [
+        186.14583097034347,
+        231.72997252801036,
+        19.131846024421204
+      ],
+      "shoulderFromHipForwardMm": 282.3255694756599,
+      "skullFromShoulderForwardMm": 90.98290643171886
+    },
+    "after": {
+      "hipMidMm": [
+        -187.1626449370353,
+        -453.9310769571191,
+        0
+      ],
+      "rightShoulderMm": [
+        57.088296689598714,
+        56.08846037507678,
+        194.0155886151586
+      ],
+      "leftShoulderMm": [
+        67.84461786990853,
+        71.66726783558804,
+        -152.86953373403193
+      ],
+      "shoulderMidMm": [
+        62.46645727975363,
+        63.8778641053324,
+        20.57302744056333
+      ],
+      "skullSurfaceCenterMm": [
+        139.73260503460054,
+        257.25542013963155,
+        19.154814128710207
+      ],
+      "shoulderFromHipForwardMm": 249.6291022167889,
+      "skullFromShoulderForwardMm": 77.2661477548469
+    }
+  },
+  "meetsStandingPlumbTarget": false,
+  "lowerMeshesAndTimingExact": true,
+  "exactReturn": true
+}

@@ -1,0 +1,95 @@
+{
+  "frameIndex": 0,
+  "originalGeometry": true,
+  "geometryChunks": [
+    {
+      "name": "ct-geometry-00.js",
+      "sha256": "fc52a11ecb6f30d5b531f316cb90e1a15de8ad7135b4cc87dabe1888616dc174"
+    },
+    {
+      "name": "ct-geometry-01.js",
+      "sha256": "07f5707270382f30ac787d85ccaaeba4065ef750f1efb35d573b7f2db84af821"
+    },
+    {
+      "name": "ct-geometry-02.js",
+      "sha256": "bde351586b2fa7a80b7e801e535630b541090725269ddc7e6529c900b491dd27"
+    },
+    {
+      "name": "ct-geometry-03.js",
+      "sha256": "6d42ca136d3d9ca9496178f32d213762c1c2f5acad2c00a2e1ae77f4787b777d"
+    },
+    {
+      "name": "ct-geometry-04.js",
+      "sha256": "cb330e91cfff2d33f101ccc6301a69f149034cfa8b1b053caf7bae9fb9c6cc81"
+    },
+    {
+      "name": "ct-geometry-05.js",
+      "sha256": "499e5e27bd67ead991e097e66b35c4ce5751985199583ebe687de23b57e44bf8"
+    },
+    {
+      "name": "ct-geometry-06.js",
+      "sha256": "4e04a8e635ba84c322ce6f05a23eb6adeacf25c0790a21aa12ba6d954feb554c"
+    },
+    {
+      "name": "ct-geometry-07.js",
+      "sha256": "a8c25e6d9181cb7fe11efdcd8f7b0bcb3bf51358dcee36b878a19c05adaecbb9"
+    },
+    {
+      "name": "ct-geometry-08.js",
+      "sha256": "feb1287963409319e34d7211b3b9cde8eb9d0d6a1e5b0a9db4db30524d04ef8e"
+    },
+    {
+      "name": "ct-geometry-09.js",
+      "sha256": "5a243dadaf9a7d23a28a036b11a30bf5bddb5ebcbb4d24538cac35d15a6cb375"
+    },
+    {
+      "name": "ct-geometry-10.js",
+      "sha256": "0ddcadf72af2f6e7dab74dde77860afb0f96afb083a7a7f7d816cbba1bd1a379"
+    },
+    {
+      "name": "ct-geometry-11.js",
+      "sha256": "dfcd4f63195ef7c4599a5825507adb3dd408a9bbd091cf9286d51442caa0d36f"
+    },
+    {
+      "name": "ct-geometry-12.js",
+      "sha256": "2cce5d5e94ca9b78aeba461f7528cb22aa3e7f66998f4a8875742388cd79e16f"
+    }
+  ],
+  "camera": {
+    "position": [
+      0.07075110313550204,
+      -0.05069238299463191,
+      3.0280555358095564
+    ],
+    "center": [
+      0.07075110313550204,
+      -0.05069238299463191,
+      0.028055535809556248
+    ],
+    "projection": "orthographic",
+    "verticalMeters": 2.0355523858797486,
+    "horizontalMeters": 1.5087035330638137,
+    "renderedMeshCount": 160
+  },
+  "imageSha256": "cfb993134f732a60bb771cfeb71de5cafd36835ed823aa24e396e284b7fd00bb",
+  "variants": [
+    {
+      "id": "control",
+      "path": "/workspace/artifacts/home-workouts-mvp-upper-candidate",
+      "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+      "replaySha256": "f461d6841151de2bae4ba1b2389573b738a56f289a7988159fc20ba5a161894c"
+    },
+    {
+      "id": "matched",
+      "path": "/workspace/artifacts/home-workouts-mvp12-standing-matched",
+      "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+      "replaySha256": "807323af7a17632771253db30a89382fec67f20177d54d10df918688d8ea548a"
+    },
+    {
+      "id": "moderate",
+      "path": "/workspace/artifacts/home-workouts-mvp12-standing-moderate",
+      "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+      "replaySha256": "f3508a5102618bc75c73893f44d1fbe06074b303e19981450a5597030f5ab0f7"
+    }
+  ]
+}
