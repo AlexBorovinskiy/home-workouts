@@ -81,4 +81,6 @@ node --test module/ct-ankle-anatomical.test.mjs
 if [ -n "${REPLAY:-}" ] && [ -n "${UPPER:-}" ]; then
   SIDES=R OUT=sg_R.json python3 analysis/shoulder_girdle.py & SIDES=L OUT=sg_L.json python3 analysis/shoulder_girdle.py & wait
   MERGE=sg_R.json,sg_L.json python3 analysis/shoulder_girdle.py && rm -f results/sg_R.json results/sg_L.json
+  # humerus contacts (winding number); per-side outputs merged into results/shoulder_girdle_humerus_b57.json
+  SIDES=R OUT=sgh_R.json HUMERUS=1 python3 analysis/shoulder_girdle.py; SIDES=L OUT=sgh_L.json HUMERUS=1 python3 analysis/shoulder_girdle.py
 fi
