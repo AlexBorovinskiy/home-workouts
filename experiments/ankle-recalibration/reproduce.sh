@@ -44,6 +44,10 @@ if [ "${QUICK:-0}" != 1 ]; then
   HIPZ_W=10 STANDING_FILE=standing_v5c_knee2.json TAG=_knee2_dense_hz K_STEP=0.25 F_STEP=0.5 A_STAND=-24 python3 analysis/squat_v5.py
   SRC=squat_v5_A-24_knee2_dense_hz.json OUT=squat_frames_v5d_r5.json REVISION=5 python3 analysis/export_frames.py
   FRAMES=squat_frames_v5d_r5.json OUT=trunk_arms_r5.json python3 analysis/trunk_arms.py
+  # MVP-12 review: balance vs standing shoulder offset (results/trunk_arms_r5_mvp12.json is assembled from these three runs)
+  for d in 0 71.58 19.91; do FRAMES=squat_frames_v5d_r5.json OUT=/tmp/ta_$d.json SH_DX_MM=$d python3 analysis/trunk_arms.py; done
+  # MVP-11 lumbopelvic rhythm (candidate + 95/5 control + tests; CT femur-pelvis contacts, ~10 min)
+  python3 analysis/lumbopelvic.py
 fi
 # v4b: closed-chain envelope over the free subtalar/midtarsal split (slow: ~3 min per side)
 if [ "${QUICK:-0}" != 1 ]; then
