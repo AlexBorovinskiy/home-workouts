@@ -288,7 +288,7 @@ def humerus_contacts(side, fi, c, scap_soup_local):
                 max_depth_mm=float(depth), extraglenoid_humerus_clearance_mm=clear)
 
 if __name__ == '__main__' and os.environ.get('HUMERUS'):
-    src = json.load(open(os.path.join(ROOT, 'results', 'shoulder_girdle_b57.json'))); out = {}
+    src = json.load(open(os.path.join(ROOT, 'results', os.environ.get('ANGLES', 'shoulder_girdle_b57.json')))); out = {}
     rows = sorted(set(list(range(0, BOT + 1, 12)) + [BOT]))
     for s in os.environ.get('SIDES', 'RL'):
         sd = Side(s); scap_soup = flipw(sd.scap, sd); out[s] = {}
@@ -307,10 +307,10 @@ if __name__ == '__main__' and os.environ.get('HUMERUS'):
 
 # ---------------- export: ready world matrices in the replay mesh order (ghfit) ----------------
 def export_world(mode='ghfit', out_name='shoulder_girdle_matrices_b57.json'):
-    src = json.load(open(os.path.join(ROOT, 'results', 'shoulder_girdle_b57.json')))
+    src = json.load(open(os.path.join(ROOT, 'results', os.environ.get('ANGLES', 'shoulder_girdle_b57.json'))))
     Z = np.diag([1.0, 1.0, -1.0, 1.0]); H = lambda R, t: np.block([[R, np.asarray(t)[:, None]], [np.zeros((1, 3)), np.ones((1, 1))]])
     S0 = Mrow(0, KST); mesh_ids = []; per_side = {}
-    for s in 'RL':
+    for s in [x for x in 'RL' if x in src['sides']]:
         sd = Side(s); Zs = np.eye(4) if s == 'R' else Z
         keys = dict(clavicle=[sd.kc], scapula=[sd.ks], arm=sd.arm_keys); per_side[s] = (sd, Zs, keys); mesh_ids += [sd.kc, sd.ks] + sd.arm_keys
     frames = []; checks = dict(max_gh_error_mm=0.0, max_wrist_error_mm=0.0, max_row0_deviation=0.0, min_det=9.0, max_det=-9.0)
@@ -345,4 +345,4 @@ def export_world(mode='ghfit', out_name='shoulder_girdle_matrices_b57.json'):
     print(checks); return out
 
 if __name__ == '__main__' and os.environ.get('EXPORT'):
-    export_world(os.environ.get('EXPORT_MODE', 'ghfit'))
+    export_world(os.environ.get('EXPORT_MODE', 'ghfit'), os.environ.get('OUT', 'shoulder_girdle_matrices_b57.json'))
