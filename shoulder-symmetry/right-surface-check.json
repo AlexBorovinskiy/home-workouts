@@ -1,0 +1,83 @@
+{
+  "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+  "data": "Registered CT triangles, paired r5 visual replay",
+  "calibration": {
+    "startDeg": 30,
+    "fullDeg": 67.06106312921276,
+    "angleDeg": 13
+  },
+  "testedSide": "R",
+  "recordedFrames": 337,
+  "interpolationMidpoints": 336,
+  "comparedPairsPerSample": 2589,
+  "apex": {
+    "frame": 168,
+    "time": 2.000168,
+    "holdUntil": 2.5
+  },
+  "centerShiftMm": {
+    "GH": 1.3597399555105182e-13,
+    "elbow": 0.9103577108408615,
+    "wrist": 0.08734890154825962,
+    "MCP": 3.4134844607150007e-13
+  },
+  "maxCommonArmTransformError": 5.551115123125783e-16,
+  "shoulderGapAtBottomMm": {
+    "R": [
+      0,
+      0.08639122207561648
+    ],
+    "L": [
+      0.02787845498629662,
+      0.02787845498629662
+    ]
+  },
+  "recorded": {
+    "RA1H/RA2U": {
+      "before": 139,
+      "after": 139,
+      "new": 0,
+      "apexTrianglePairs": [
+        1,
+        1
+      ]
+    },
+    "LA1H/LA2U": {
+      "before": 197,
+      "after": 197,
+      "new": 0,
+      "apexTrianglePairs": [
+        1,
+        1
+      ]
+    },
+    "RA1H/RA_scapula": {
+      "before": 45,
+      "after": 0,
+      "new": 0,
+      "apexTrianglePairs": [
+        52,
+        0
+      ]
+    }
+  },
+  "midpoints": {
+    "RA1H/RA2U": {
+      "before": 138,
+      "after": 138,
+      "new": 0
+    },
+    "LA1H/LA2U": {
+      "before": 196,
+      "after": 196,
+      "new": 0
+    },
+    "RA1H/RA_scapula": {
+      "before": 46,
+      "after": 0,
+      "new": 0
+    }
+  },
+  "newRecorded": [],
+  "newMidpoints": []
+}

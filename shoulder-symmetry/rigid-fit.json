@@ -1,0 +1,42 @@
+{
+  "humerus": {
+    "sameTopology": true,
+    "vertexCount": 309,
+    "rmsMmAfterCorrespondenceAlignment": 1.3461345258115775e-10,
+    "rotationDegRightToMirroredLeft": 18.467348982500603,
+    "shiftAtGHMm": [
+      2.6902091665448324e-11,
+      8.70692407062279e-11,
+      -1.9970136655445003e-11
+    ]
+  },
+  "scapula": {
+    "method": "local trimmed closest point fit, 60 rigid iterations from GH alignment",
+    "rotationDeg": 4.440265437396853,
+    "shiftAtGHMm": [
+      -3.1157900062675403,
+      -0.22369731352276398,
+      2.486791187714677
+    ],
+    "before": {
+      "rightToLeft": {
+        "medianMm": 1.6400786948055608,
+        "p95Mm": 5.939631308436813
+      },
+      "leftToRight": {
+        "medianMm": 1.6426723920159687,
+        "p95Mm": 6.098089319483607
+      }
+    },
+    "after": {
+      "rightToLeft": {
+        "medianMm": 0.7109808506572644,
+        "p95Mm": 2.570459634697685
+      },
+      "leftToRight": {
+        "medianMm": 0.7052104922629154,
+        "p95Mm": 2.3624643223992936
+      }
+    }
+  }
+}

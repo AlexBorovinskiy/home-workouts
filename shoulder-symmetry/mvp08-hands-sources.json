@@ -1,0 +1,437 @@
+{
+  "frameIndex": 168,
+  "originalGeometry": true,
+  "geometryChunks": [
+    {
+      "filename": "ct-geometry-00.js",
+      "sha256": "fc52a11ecb6f30d5b531f316cb90e1a15de8ad7135b4cc87dabe1888616dc174"
+    },
+    {
+      "filename": "ct-geometry-01.js",
+      "sha256": "07f5707270382f30ac787d85ccaaeba4065ef750f1efb35d573b7f2db84af821"
+    },
+    {
+      "filename": "ct-geometry-02.js",
+      "sha256": "bde351586b2fa7a80b7e801e535630b541090725269ddc7e6529c900b491dd27"
+    },
+    {
+      "filename": "ct-geometry-03.js",
+      "sha256": "6d42ca136d3d9ca9496178f32d213762c1c2f5acad2c00a2e1ae77f4787b777d"
+    },
+    {
+      "filename": "ct-geometry-04.js",
+      "sha256": "cb330e91cfff2d33f101ccc6301a69f149034cfa8b1b053caf7bae9fb9c6cc81"
+    },
+    {
+      "filename": "ct-geometry-05.js",
+      "sha256": "499e5e27bd67ead991e097e66b35c4ce5751985199583ebe687de23b57e44bf8"
+    },
+    {
+      "filename": "ct-geometry-06.js",
+      "sha256": "4e04a8e635ba84c322ce6f05a23eb6adeacf25c0790a21aa12ba6d954feb554c"
+    },
+    {
+      "filename": "ct-geometry-07.js",
+      "sha256": "a8c25e6d9181cb7fe11efdcd8f7b0bcb3bf51358dcee36b878a19c05adaecbb9"
+    },
+    {
+      "filename": "ct-geometry-08.js",
+      "sha256": "feb1287963409319e34d7211b3b9cde8eb9d0d6a1e5b0a9db4db30524d04ef8e"
+    },
+    {
+      "filename": "ct-geometry-09.js",
+      "sha256": "5a243dadaf9a7d23a28a036b11a30bf5bddb5ebcbb4d24538cac35d15a6cb375"
+    },
+    {
+      "filename": "ct-geometry-10.js",
+      "sha256": "0ddcadf72af2f6e7dab74dde77860afb0f96afb083a7a7f7d816cbba1bd1a379"
+    },
+    {
+      "filename": "ct-geometry-11.js",
+      "sha256": "dfcd4f63195ef7c4599a5825507adb3dd408a9bbd091cf9286d51442caa0d36f"
+    },
+    {
+      "filename": "ct-geometry-12.js",
+      "sha256": "2cce5d5e94ca9b78aeba461f7528cb22aa3e7f66998f4a8875742388cd79e16f"
+    }
+  ],
+  "threeBundleSha256": "1e71e71b8384bdd161d29b0ccb2663b81535612d55df393ed01a344a8aa9218b",
+  "cameras": [
+    {
+      "view": "front",
+      "elevationDeg": 0,
+      "target": [
+        0.7274443108628722,
+        0.034595146567885586,
+        0.024128752687119254
+      ],
+      "position": [
+        2.227444310862872,
+        0.034595146567885586,
+        0.024128752687119254
+      ],
+      "projection": "orthographic",
+      "widthMeters": 0.5032189189559064,
+      "heightMeters": 0.1834314123936046
+    },
+    {
+      "view": "upper",
+      "elevationDeg": 28,
+      "target": [
+        0.7274443108628722,
+        0.034595146567885586,
+        0.024128752687119254
+      ],
+      "position": [
+        2.0518657001512626,
+        0.7388024907467218,
+        0.024128752687119254
+      ],
+      "projection": "orthographic",
+      "widthMeters": 0.7048410220465692,
+      "heightMeters": 0.25692592093955585
+    }
+  ],
+  "thumbPitchInFrontProjectionDeg": {
+    "before": {
+      "right": 44.65644058448045,
+      "left": 21.735492598605305
+    },
+    "right": {
+      "right": 31.65644058448046,
+      "left": 21.735492598605305
+    },
+    "mirrored": {
+      "right": 31.65644058448046,
+      "left": 8.73549259860547
+    }
+  },
+  "thumbPitchDefinition": "Angle below horizontal in the pure frontal projection, using the line joining the centers of the proximal and distal thumb phalanx mesh bounding boxes. This is a pose observation, not a joint angle.",
+  "geometry": [
+    {
+      "id": "[\"AAH\",\"left\",\"LA2R\",null,\"radius_l.vtp\",\"mesh\"]",
+      "positionCount": 211,
+      "positionsSha256": "0ad60969b9a9eccf58d1a6aaa1a7ddc0198d6285be6b125c18d42e2928db6e9e"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA2U\",null,\"ulna_l.vtp\",\"mesh\"]",
+      "positionCount": 212,
+      "positionsSha256": "c0d4b05d0ce23d249234ee2092f92c20148ee71752b4c27aff2fbf62d3080fbd"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3C\",null,\"capitate_l.vtp\",\"mesh\"]",
+      "positionCount": 2408,
+      "positionsSha256": "8090bef988d4b786e2ba9329ea5b235c8f4f2408ca819e4bb2c6a7b1ee3102ae"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3H\",null,\"hamate_l.vtp\",\"mesh\"]",
+      "positionCount": 2627,
+      "positionsSha256": "0b450fbae16599b70002329c804710effd4cc92f197ce826800dd278ec9dcdae"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3L\",null,\"lunate_l.vtp\",\"mesh\"]",
+      "positionCount": 1884,
+      "positionsSha256": "1b673ac5c12fc027f1d657ea7a2c2272aa46dc6223307c65190020ac152e4acc"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3O\",null,\"trapezoid_l.vtp\",\"mesh\"]",
+      "positionCount": 1434,
+      "positionsSha256": "287620d7e39a280bf6cb47227e21592ae38e9ea4d440a78b77bf741f30d32951"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3P\",null,\"pisiform_l.vtp\",\"mesh\"]",
+      "positionCount": 3558,
+      "positionsSha256": "5ff3305f248e2914a76bac7b8a90e76d2da77c52871b26f0a77e4e94c4ebfead"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3Q\",null,\"triquetrum_l.vtp\",\"mesh\"]",
+      "positionCount": 1616,
+      "positionsSha256": "2a9beff1f441bd1812bf8a25bec9dbc4b27cdb5271efe273f7da2f87bc7d8262"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3S\",null,\"scaphoid_l.vtp\",\"mesh\"]",
+      "positionCount": 1851,
+      "positionsSha256": "900d8c5e6fa6b3bfe6f565b243d266488adc4a4152bf77332f0d15b06b69e010"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA3T\",null,\"trapezium_l.vtp\",\"mesh\"]",
+      "positionCount": 2270,
+      "positionsSha256": "5a9b61219ab899ba82f6f3aaac8be91b0fb095d5460e465555a3a65b0855f662"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA4M1\",null,\"1mc_l.vtp\",\"mesh\"]",
+      "positionCount": 2925,
+      "positionsSha256": "e70fc902628db45481b1f5cb55a2e108c32bd173cbd68980fb511e82db69f7be"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA4M2\",null,\"2mc_l.vtp\",\"mesh\"]",
+      "positionCount": 4230,
+      "positionsSha256": "ad041cc299eaec67c0d54801d73a586446e5fb5f8504b24774fe37a4d2823e30"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA4M3\",null,\"3mc_l.vtp\",\"mesh\"]",
+      "positionCount": 4113,
+      "positionsSha256": "66b56a99bdb49039220939d32174450542f3f151e62b1c4ec555b5c9442dc194"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA4M4\",null,\"4mc_l.vtp\",\"mesh\"]",
+      "positionCount": 3280,
+      "positionsSha256": "377a17bae7b2ad08a1124268dcffdd31aa283dd095dfe87170aa4403b5af6113"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA4M5\",null,\"5mc_l.vtp\",\"mesh\"]",
+      "positionCount": 2542,
+      "positionsSha256": "d458d1ff3156126d78503943aeb5bf7fa81e40473dbdd7eb79b4a0b5e588c7ef"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA5P1\",null,\"thumbprox_l.vtp\",\"mesh\"]",
+      "positionCount": 1997,
+      "positionsSha256": "2665de7429a0d18881ccab40ce63c824aebf12f33669357c922841856c20bf48"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA5P2\",null,\"2proxph_l.vtp\",\"mesh\"]",
+      "positionCount": 2591,
+      "positionsSha256": "2d859236c66b1e692a13b862911925febdb702ec5f7375a6b5b20f8834fa722d"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA5P3\",null,\"3proxph_l.vtp\",\"mesh\"]",
+      "positionCount": 2838,
+      "positionsSha256": "72a28bc4fa8861e459ae7dc91fd5238e494e05e15fadfb210e229cab1ee0862a"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA5P4\",null,\"4proxph_l.vtp\",\"mesh\"]",
+      "positionCount": 2662,
+      "positionsSha256": "be455262b6033c0a59534fc8acae32de4fd541053a86d182843ec65d176af665"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA5P5\",null,\"5proxph_l.vtp\",\"mesh\"]",
+      "positionCount": 1914,
+      "positionsSha256": "73db22e2434c8b9c170741bc547306d4768d1541ebfbacdffd6facf13db6ee45"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA6D1\",null,\"thumbdist_l.vtp\",\"mesh\"]",
+      "positionCount": 1769,
+      "positionsSha256": "1fac9b0482b49d94742ab78578458bf205d0c79c965fd4cfb327b177b3161cb4"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA6M2\",null,\"2midph_l.vtp\",\"mesh\"]",
+      "positionCount": 1025,
+      "positionsSha256": "2d1a62d53eb8eef6b2781cd6efc65612f770e1b28ae1e0da989f64aeb77b38f6"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA6M3\",null,\"3midph_l.vtp\",\"mesh\"]",
+      "positionCount": 1133,
+      "positionsSha256": "26e51baf054e88119ff8f9e4278d0b3dd9221947bff703f814b3b1970b50d826"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA6M4\",null,\"4midph_l.vtp\",\"mesh\"]",
+      "positionCount": 1122,
+      "positionsSha256": "3e0710a69bce76f4080d2537dc471e73f62cbe76816f6b29c27025e5644c7b17"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA6M5\",null,\"5midph_l.vtp\",\"mesh\"]",
+      "positionCount": 806,
+      "positionsSha256": "6b2aeb7aaaa4d785ab64a637c87462d0f8cfe6ff7d900920e04d2f28bbe260c4"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA7D2\",null,\"2distph_l.vtp\",\"mesh\"]",
+      "positionCount": 1111,
+      "positionsSha256": "12527333cf8e969ab96504baa5574f3f9084abdee7538b1f4b81615fe122da32"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA7D3\",null,\"3distph_l.vtp\",\"mesh\"]",
+      "positionCount": 1288,
+      "positionsSha256": "fb5d21c88283bb987ebad79b19b96d385c0705aba33475f2792b6d058665fc00"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA7D4\",null,\"4distph_l.vtp\",\"mesh\"]",
+      "positionCount": 1321,
+      "positionsSha256": "b9164479048d2099cfd5a46d7a2ba8e219fdbb3bae6b2758953693e9120202fb"
+    },
+    {
+      "id": "[\"AAH\",\"left\",\"LA7D5\",null,\"5distph_l.vtp\",\"mesh\"]",
+      "positionCount": 1502,
+      "positionsSha256": "f6ca9f24434c58581a73f81f9f8f510d66312799972281a31661dc317999ef4f"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA2R\",null,\"radius.vtp\",\"mesh\"]",
+      "positionCount": 211,
+      "positionsSha256": "3570997c7301976e7083f47ff27abdb5b7cb1e7cab5fe30b3e9e9efafc4e92bf"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA2U\",null,\"ulna.vtp\",\"mesh\"]",
+      "positionCount": 212,
+      "positionsSha256": "2db9c56fb50e6820bbc684e0f4ef2cf716d8bfd573b0f601ca2d52041803fc5e"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3C\",null,\"capitate.vtp\",\"mesh\"]",
+      "positionCount": 2408,
+      "positionsSha256": "46270e0933e1aff8eb080b724f2478a9ad2f656ebe64a489b22f9daf54e7f931"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3H\",null,\"hamate.vtp\",\"mesh\"]",
+      "positionCount": 2627,
+      "positionsSha256": "324ee7ef11c98c4753778bf54f1fb4bbe1d67f8cb7c727eeb565db946815d067"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3L\",null,\"lunate.vtp\",\"mesh\"]",
+      "positionCount": 1884,
+      "positionsSha256": "6b90c5efaeda2369d913fd354eac31d2419d69033f7194428e02e7ac4290251f"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3O\",null,\"trapezoid.vtp\",\"mesh\"]",
+      "positionCount": 1434,
+      "positionsSha256": "5340ab06738dc613945ed459b6207d21732d4ef8946168e6df35bafa497b0963"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3P\",null,\"pisiform.vtp\",\"mesh\"]",
+      "positionCount": 3558,
+      "positionsSha256": "38651d0d799cd877a401683176ee5845cfbf1bdb19377ed9f48ba244bac5228e"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3Q\",null,\"triquetrum.vtp\",\"mesh\"]",
+      "positionCount": 1616,
+      "positionsSha256": "fdc2e7faa62b4889071d9de86110043f43d44b4c40856f6d9697a4a1044a46c0"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3S\",null,\"scaphoid.vtp\",\"mesh\"]",
+      "positionCount": 1851,
+      "positionsSha256": "3f4fc156a0cfce3f7cbe2e0faaa5b7431c39134814095bac8e621ebfff0ca525"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA3T\",null,\"trapezium.vtp\",\"mesh\"]",
+      "positionCount": 2270,
+      "positionsSha256": "345a3eb4cc0df260d0f0cd34c979515529dc978a5347447dafe539b34c4fe5c2"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA4M1\",null,\"1mc.vtp\",\"mesh\"]",
+      "positionCount": 2925,
+      "positionsSha256": "bf6ab65af988ef806b37436c039394865f5100042995f49f9015d64ed163acc9"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA4M2\",null,\"2mc.vtp\",\"mesh\"]",
+      "positionCount": 4230,
+      "positionsSha256": "0351812d554c8fb5c8fd7ab549ec27cb85cb964640c538a7ee928804bf5a5ea7"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA4M3\",null,\"3mc.vtp\",\"mesh\"]",
+      "positionCount": 4113,
+      "positionsSha256": "676a0beb721872f93d0b279723bfee61e0b8ab48fbf2406b17d88bfc63d9f8e0"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA4M4\",null,\"4mc.vtp\",\"mesh\"]",
+      "positionCount": 3280,
+      "positionsSha256": "baea9ca654a9432d57e05be34a3f41d216fdf87a2213e16acfafdff14aa8e717"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA4M5\",null,\"5mc.vtp\",\"mesh\"]",
+      "positionCount": 2542,
+      "positionsSha256": "ab67427bf6524b384b31b4ba17292c4782767ca75d6c9d1c2ef53d880bcf6973"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA5P1\",null,\"thumbprox.vtp\",\"mesh\"]",
+      "positionCount": 1997,
+      "positionsSha256": "d364bfc4d024b9c18bf113b8ada65ee2a1d17f6911368e95915c2bcfb004f231"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA5P2\",null,\"2proxph.vtp\",\"mesh\"]",
+      "positionCount": 2591,
+      "positionsSha256": "b5229b826c49bda6fc9b048d13bd1f05e49dd0961b1bab7684e297a095938748"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA5P3\",null,\"3proxph.vtp\",\"mesh\"]",
+      "positionCount": 2838,
+      "positionsSha256": "740aa6c974463fb7b03dfc1ed43225210223d43988d39b6704e3d25956433fe8"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA5P4\",null,\"4proxph.vtp\",\"mesh\"]",
+      "positionCount": 2662,
+      "positionsSha256": "aeadf79459cbf403ae5e587197432e9107b7e2dcb0f4a012f073390c9a599b5e"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA5P5\",null,\"5proxph.vtp\",\"mesh\"]",
+      "positionCount": 1914,
+      "positionsSha256": "ab1167c89d317b981dce109ce54cd47c97babfdffd8072c19ab5c0da82ab296c"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA6D1\",null,\"thumbdist.vtp\",\"mesh\"]",
+      "positionCount": 1769,
+      "positionsSha256": "dac0d0be892a2262fa54af8e1d7f53cd62ccab47c34a55e984a89b1c7f9e8bc8"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA6M2\",null,\"2midph.vtp\",\"mesh\"]",
+      "positionCount": 1025,
+      "positionsSha256": "76451881bf9b804324c96403f363e66fc43d5f80574e95bc974dd5ebc12a4902"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA6M3\",null,\"3midph.vtp\",\"mesh\"]",
+      "positionCount": 1133,
+      "positionsSha256": "a2d0659d46d9354836c02169bd0ce038054acaa641015bbf41ba410382272b6c"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA6M4\",null,\"4midph.vtp\",\"mesh\"]",
+      "positionCount": 1122,
+      "positionsSha256": "2d3fe8bb2912883beb5e02b6286155d7f8e833b4db687256853b6277d626953d"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA6M5\",null,\"5midph.vtp\",\"mesh\"]",
+      "positionCount": 806,
+      "positionsSha256": "afb698caa8d4395e411fc5c90cbfe72ddbe41909ba3439d0ddeb5d5bb9f4b464"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA7D2\",null,\"2distph.vtp\",\"mesh\"]",
+      "positionCount": 1111,
+      "positionsSha256": "4dbebbb997e1d5bcaf197b581096fc97b1d51a773451285694fca7c282aca282"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA7D3\",null,\"3distph.vtp\",\"mesh\"]",
+      "positionCount": 1288,
+      "positionsSha256": "5f70ba92ed0f02c28fb6cc8abbbb13a8ecb6e546b22ae2242a3ba3ab99eccb51"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA7D4\",null,\"4distph.vtp\",\"mesh\"]",
+      "positionCount": 1321,
+      "positionsSha256": "1e3fe6d5e2eaaad488dbf0ceb58d1a80f8c1437248b702e5acb669f4b432871c"
+    },
+    {
+      "id": "[\"AAH\",\"right\",\"RA7D5\",null,\"5distph.vtp\",\"mesh\"]",
+      "positionCount": 1502,
+      "positionsSha256": "89e33add1322e9d2f69dc2d13f79247c5ef4c7fe9a448c54b6a21bacaa3f99c1"
+    }
+  ],
+  "variants": [
+    {
+      "id": "before",
+      "path": "/workspace/artifacts/home-workouts-squat-mvp-r5",
+      "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+      "replaySha256": "6f1cfd5bd2396ba04f303d333245b72da48b193e75512eaa2810204cf6db58ed",
+      "t": 2.000168,
+      "swivel": null
+    },
+    {
+      "id": "right",
+      "path": "/workspace/artifacts/home-workouts-mvp-upper-candidate",
+      "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+      "replaySha256": "f461d6841151de2bae4ba1b2389573b738a56f289a7988159fc20ba5a161894c",
+      "t": 2.000168,
+      "swivel": {
+        "startDeg": 30,
+        "fullDeg": 67.06106312921276,
+        "angleDeg": 13
+      }
+    },
+    {
+      "id": "mirrored",
+      "path": "/workspace/artifacts/home-workouts-mvp08-mirrored",
+      "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+      "replaySha256": "ddfce7ca9ae2145bebb8f3a091a80738542d63c76ade63e8b05e351515f85621",
+      "t": 2.000168,
+      "swivel": {
+        "startDeg": 30,
+        "fullDeg": 67.06106312921276,
+        "angleDeg": 13,
+        "mirrored": true
+      }
+    }
+  ]
+}
