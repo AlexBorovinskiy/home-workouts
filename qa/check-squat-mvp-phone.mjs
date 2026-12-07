@@ -13,16 +13,25 @@ const browser = await drivers[type].launch(options);
 try {
   const context = await browser.newContext({...drivers.devices['iPhone 13'], deviceScaleFactor: 1, locale: 'ru-RU'});
   const page = await context.newPage();
-  const errors = [], external = [];
+  const errors = [], external = [], responses = [], consoleErrors = [];
   const origin = new URL(url).origin;
   page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => responses.push([new URL(response.url()).pathname.split('/').at(-1),
+    response.status(), response.headers()['content-type']]));
+  page.on('console', message => {
+    if (message.type() === 'error') consoleErrors.push(message.text());
+  });
   await page.route('**/*', route => {
     if (new URL(route.request().url()).origin === origin) return route.continue();
     external.push(route.request().url());
     return route.abort();
   });
   await page.goto(url, {waitUntil: 'load', timeout: 90000});
-  await page.waitForFunction(() => window.getCtReplayState, null, {timeout: 30000});
+  try {
+    await page.waitForFunction(() => window.getCtReplayState, null, {timeout: 10000});
+  } catch {
+    assert.fail(JSON.stringify({title: await page.title(), errors, external, responses, consoleErrors}));
+  }
   const state = () => page.evaluate(() => getCtReplayState());
   const initial = await state();
   assert.equal(initial.meshCount, 160);
