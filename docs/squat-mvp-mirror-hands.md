@@ -50,3 +50,16 @@ node qa/apply-squat-mvp-shoulder-girdle.mjs 11403d5 shoulder_girdle_matrices_114
 ```
 
 [Результат Claude и контракт пакета](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7483218948).
+
+## Руки в исходной стойке
+
+Пакет `arm_adduct_44cbce7.json` из `4814b37` меняет 60 матриц
+рук и кистей на кадр. Применяется первым слоем к сборке `44cbce7`.
+Сборщик проверяет точное совпадение исходных матриц на всех кадрах
+от 60% глубины и сохранение отражения относительно грудной клетки.
+
+```bash
+node qa/apply-squat-mvp-shoulder-girdle.mjs 44cbce7 arm_adduct_44cbce7.json stance-arms --stance-arms
+```
+
+[Распоряжение и пакет Claude](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7485142902).
