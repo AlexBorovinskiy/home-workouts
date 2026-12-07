@@ -1,0 +1,116 @@
+{
+  "control": {
+    "replaySha256": "e487fe6d6c4e7ab74698caaf542ad1cc5e3f42052f13688b6118375873a2ca51",
+    "geometryShards": 13,
+    "renders": {
+      "front-stance-control.png": {
+        "index": 0,
+        "timeS": 0,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "a4353a415f9dbc8ef1941a9ad7d7fbab8220d81579e8c91798ce0581165dc6c4"
+      },
+      "front-mid-control.png": {
+        "index": 116,
+        "timeS": 1.0010424526662727,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "68da3d70f714e2c2452a8eb3c058543aefa4f8fe77391fe88a9f57bbc1d3a94c"
+      },
+      "front-bottom-control.png": {
+        "index": 168,
+        "timeS": 2.000168,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "2cc3d8a81544ef85f5bac0cf3fe501958dea6ea5bd3af45953b0c4f0afc79abd"
+      },
+      "back-stance-control.png": {
+        "index": 0,
+        "timeS": 0,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "4860b3197196a5eb89ba3a90034c9d075cd5b117c9d1ba5d9a88fa3fc9a32d8b"
+      },
+      "back-bottom-control.png": {
+        "index": 168,
+        "timeS": 2.000168,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "92ee74ec92fd4f63df56f1940ecfc6341b870d19f6109b6c408be0bb2f7e7935"
+      }
+    }
+  },
+  "candidate": {
+    "replaySha256": "117c955a0df66455ca261d82bb832eaf5c9b5121dbbafc37b92e43c948b6ec08",
+    "geometryShards": 13,
+    "renders": {
+      "front-stance-candidate.png": {
+        "index": 0,
+        "timeS": 0,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "8f8508ca34a52f4258f05f8846f3948e505beda9bd3f6b579ba3c5a0278721ef"
+      },
+      "front-mid-candidate.png": {
+        "index": 116,
+        "timeS": 1.0010424526662727,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "96253abc10b8db4d342ca3bb8c652a594976fc1c54e582ca936f83a44efb3987"
+      },
+      "front-bottom-candidate.png": {
+        "index": 168,
+        "timeS": 2.000168,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "89e5249a023e69eb88813b95531853aef80c82db341fea8b8f395f8ce282011a"
+      },
+      "back-stance-candidate.png": {
+        "index": 0,
+        "timeS": 0,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "64fae973d965e27f53356c76bbd74febf474e0cdef737bc076a0a773cd187d43"
+      },
+      "back-bottom-candidate.png": {
+        "index": 168,
+        "timeS": 2.000168,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "f5a5e3b89ce74f1db8b9164e032cd6003bfecc86a90afe7f660040a25973020a"
+      }
+    }
+  },
+  "fixedCamera": {
+    "centerY": -0.05438288155111576,
+    "centerZ": 0.0,
+    "halfHeight": 1.0321478562464284,
+    "width": 620,
+    "height": 800,
+    "projection": "orthographic",
+    "frontPosition": [
+      4,
+      -0.05438288155111576,
+      0.0
+    ],
+    "backPosition": [
+      -4,
+      -0.05438288155111576,
+      0.0
+    ]
+  },
+  "phases": {
+    "stance": {
+      "index": 0,
+      "timeS": 0
+    },
+    "mid": {
+      "index": 116,
+      "timeS": 1.0010424526662727
+    },
+    "bottom": {
+      "index": 168,
+      "timeS": 2.000168
+    }
+  }
+}

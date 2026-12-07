@@ -1,0 +1,231 @@
+{
+  "sourceMotionSha256": "e487fe6d6c4e7ab74698caaf542ad1cc5e3f42052f13688b6118375873a2ca51",
+  "frames": 337,
+  "landmark": "Archived right wrist anchor in the lunate mesh; reflected local anchor on the left",
+  "worldAxes": [
+    "anterior",
+    "up",
+    "right"
+  ],
+  "comparisons": [
+    {
+      "candidate": "player",
+      "motionSha256": "b22d7fe56ed1990eec7cd731dd9024809c6358571bacb790776a28e82d268a10",
+      "maxMirrorErrorMm": 8.098885128507733e-07,
+      "maxWorldShiftFrom60PercentDepthMm": 0.0,
+      "bottomMinEqualSideShiftForReflectedOriginalPairMm": 2.9608349637610033e-07,
+      "samplePoses": [
+        {
+          "frame": 0,
+          "time": 0,
+          "rightDeltaMm": [
+            -0.4068319652736699,
+            -22.9026087153471,
+            -102.69770392385114
+          ],
+          "leftDeltaMm": [
+            -2.956437304943788,
+            -33.62920066711259,
+            99.65866622972747
+          ],
+          "rightShiftMm": 105.22125920861833,
+          "leftShiftMm": 105.2212593240321
+        },
+        {
+          "frame": 116,
+          "time": 1.0010424526662727,
+          "rightDeltaMm": [
+            -0.5859459331440942,
+            -1.7093018367508594,
+            -3.80498517368133
+          ],
+          "leftDeltaMm": [
+            -0.7890279115027043,
+            -2.0572952624137164,
+            3.5899762711512073
+          ],
+          "rightShiftMm": 4.212239021900669,
+          "leftShiftMm": 4.212239127745358
+        },
+        {
+          "frame": 168,
+          "time": 2.000168,
+          "rightDeltaMm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "leftDeltaMm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rightShiftMm": 0.0,
+          "leftShiftMm": 0.0
+        },
+        {
+          "frame": 336,
+          "time": 4.5,
+          "rightDeltaMm": [
+            -0.4068319652736699,
+            -22.9026087153471,
+            -102.69770392385114
+          ],
+          "leftDeltaMm": [
+            -2.956437304943788,
+            -33.62920066711259,
+            99.65866622972747
+          ],
+          "rightShiftMm": 105.22125920861833,
+          "leftShiftMm": 105.2212593240321
+        }
+      ]
+    },
+    {
+      "candidate": "combined-player",
+      "motionSha256": "2eb9258aed4bd3b174f3106e565c554c86227e571c4321b7327dc2618ad1d222",
+      "maxMirrorErrorMm": 8.098885141671473e-07,
+      "maxWorldShiftFrom60PercentDepthMm": 31.68091349986809,
+      "bottomMinEqualSideShiftForReflectedOriginalPairMm": 31.553810373454297,
+      "samplePoses": [
+        {
+          "frame": 0,
+          "time": 0,
+          "rightDeltaMm": [
+            -0.40683196536668575,
+            -8.600350407914807,
+            -93.01046685344122
+          ],
+          "leftDeltaMm": [
+            -2.9564373050391426,
+            -48.50641816891416,
+            108.57019069920636
+          ],
+          "rightShiftMm": 93.40812857392044,
+          "leftShiftMm": 118.94998711045844
+        },
+        {
+          "frame": 116,
+          "time": 1.0010424526662727,
+          "rightDeltaMm": [
+            4.280133945409048,
+            14.769035199114947,
+            -7.046745596415049
+          ],
+          "leftDeltaMm": [
+            -5.4013535800247485,
+            -17.67461936205969,
+            -0.5381448974940417
+          ],
+          "rightShiftMm": 16.91450770208622,
+          "leftShiftMm": 18.489358832064468
+        },
+        {
+          "frame": 168,
+          "time": 2.000168,
+          "rightDeltaMm": [
+            3.5366268458699723,
+            8.602923910103623,
+            -30.284686739937783
+          ],
+          "leftDeltaMm": [
+            -2.620270999389329,
+            -6.381817425440639,
+            -30.713175709093406
+          ],
+          "rightShiftMm": 31.68091349986809,
+          "leftShiftMm": 31.478446211646848
+        },
+        {
+          "frame": 336,
+          "time": 4.5,
+          "rightDeltaMm": [
+            -0.40683196536668575,
+            -8.600350407914807,
+            -93.01046685344122
+          ],
+          "leftDeltaMm": [
+            -2.9564373050391426,
+            -48.50641816891416,
+            108.57019069920636
+          ],
+          "rightShiftMm": 93.40812857392044,
+          "leftShiftMm": 118.94998711045844
+        }
+      ]
+    },
+    {
+      "candidate": "refined-player",
+      "motionSha256": "117c955a0df66455ca261d82bb832eaf5c9b5121dbbafc37b92e43c948b6ec08",
+      "maxMirrorErrorMm": 8.098883797698617e-07,
+      "maxWorldShiftFrom60PercentDepthMm": 34.57674579742874,
+      "bottomMinEqualSideShiftForReflectedOriginalPairMm": 34.40827560242941,
+      "samplePoses": [
+        {
+          "frame": 0,
+          "time": 0,
+          "rightDeltaMm": [
+            -0.40683196528772114,
+            -5.346559690003298,
+            -86.02119246879597
+          ],
+          "leftDeltaMm": [
+            -2.956437304957978,
+            -51.98303010015938,
+            115.5990752953015
+          ],
+          "rightShiftMm": 86.18814748282034,
+          "leftShiftMm": 126.78376137763468
+        },
+        {
+          "frame": 116,
+          "time": 1.0010424526662727,
+          "rightDeltaMm": [
+            5.473313064752128,
+            18.394487735367367,
+            -3.2422761099720754
+          ],
+          "leftDeltaMm": [
+            -6.6156505015324,
+            -21.386454323056594,
+            3.309552470771082
+          ],
+          "rightShiftMm": 19.463470639242697,
+          "leftShiftMm": 22.6296353843229
+        },
+        {
+          "frame": 168,
+          "time": 2.000168,
+          "rightDeltaMm": [
+            4.29599167784811,
+            10.230107984540167,
+            -32.74814034519385
+          ],
+          "leftDeltaMm": [
+            -3.421184319605919,
+            -8.152956901692953,
+            -33.15609606537054
+          ],
+          "rightShiftMm": 34.57674579742874,
+          "leftShiftMm": 34.31474777243248
+        },
+        {
+          "frame": 336,
+          "time": 4.5,
+          "rightDeltaMm": [
+            -0.40683196528772114,
+            -5.346559690003298,
+            -86.02119246879597
+          ],
+          "leftDeltaMm": [
+            -2.956437304957978,
+            -51.98303010015938,
+            115.5990752953015
+          ],
+          "rightShiftMm": 86.18814748282034,
+          "leftShiftMm": 126.78376137763468
+        }
+      ]
+    }
+  ]
+}

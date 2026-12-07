@@ -1,0 +1,142 @@
+{
+  "schema": "mvp12-sagittal-stance-investigation-v1",
+  "sourceCommit": "5811722",
+  "sourceReplaySha256": "2eb9258aed4bd3b174f3106e565c554c86227e571c4321b7327dc2618ad1d222",
+  "status": "diagnostic candidates with growth in existing CT mesh crossings",
+  "controlStance": {
+    "GHminusHipMm": 72.75575297478562,
+    "skullMinusGHMm": 53.39135717396842,
+    "addedSkullPitchDeg": 0.0,
+    "addedThoraxPitchDeg": 0.0,
+    "offsetsDeg": {}
+  },
+  "candidateStance": {
+    "GHminusHipMm": 19.85000000010985,
+    "skullMinusGHMm": 19.850000000070853,
+    "addedSkullPitchDeg": 5.000000000000259,
+    "addedThoraxPitchDeg": 14.19532081532035,
+    "offsetsDeg": {
+      "L4_L5_IVDjnt": 1.0230485,
+      "L3_L4_IVDjnt": 0.9623688,
+      "L2_L3_IVDjnt": 1.3551793,
+      "L1_L2_IVDjnt": 1.271088,
+      "T12_L1_IVDjnt": 1.187074,
+      "T11_T12_IVDjnt": 1.1118124,
+      "T10_T11_IVDjnt": 1.04315,
+      "T9_T10_IVDjnt": 0.9804035,
+      "T8_T9_IVDjnt": 0.9225701,
+      "T7_T8_IVDjnt": 0.8653508,
+      "T6_T7_IVDjnt": 0.8084023,
+      "T5_T6_IVDjnt": 0.7514639,
+      "T4_T5_IVDjnt": 0.6927188,
+      "T3_T4_IVDjnt": 0.6359297,
+      "T2_T3_IVDjnt": 0.5847608,
+      "auxt1jnt": -0.5487881,
+      "aux7jnt": -1.1465328,
+      "aux6jnt": -1.5,
+      "aux5jnt": -1.5,
+      "aux4jnt": -1.5,
+      "aux3jnt": -1.5,
+      "aux2jnt": -1.5
+    },
+    "success": true,
+    "feasible": true,
+    "cap": 5
+  },
+  "static": {
+    "replaySha256": "670f8a916c2d1374469df5ebf6817ec9afeae2ac6d560da2fe69f0b887e8bb12",
+    "fullAuditSha256": "dbea0e50645eec7e44e7a3ff9a1374aa8d10a42e06f977edeb6bbf455c73359e",
+    "pairs": 48,
+    "frames": 337,
+    "newPairCrossingFrames": 0,
+    "clearedPairCrossingFrames": 0,
+    "existingPairsWithAnyGrowth": 15,
+    "L5L4StandingTrianglePairs": [
+      53,
+      289
+    ],
+    "L5L4BottomTrianglePairs": [
+      31,
+      187
+    ],
+    "L5L4FramesWithGrowth": 337,
+    "bottomWristHeightChangeMm": [
+      165.56,
+      166.492
+    ]
+  },
+  "blended": {
+    "replaySha256": "17d03ac50973fa64f46af1a4d669c2f2c440b8480c89186bcf4d0f7530917271",
+    "fullAuditSha256": "4a45a405218cf59f474952aa2a55a81ab9c833722c4247ce39e52f0b92efdc28",
+    "pairs": 48,
+    "frames": 337,
+    "newPairCrossingFrames": 0,
+    "clearedPairCrossingFrames": 0,
+    "existingPairsWithAnyGrowth": 15,
+    "L5L4StandingTrianglePairs": [
+      53,
+      289
+    ],
+    "L5L4BottomTrianglePairs": [
+      31,
+      31
+    ],
+    "L5L4FramesWithGrowth": 240,
+    "fade": "1 − smootherstep(clamp(pelvisDropMm / (0.6 × peakDropMm),0,1))",
+    "motion": {
+      "unchangedDeepFrames": 85,
+      "peakDepthMm": 446.31262514971297,
+      "deepStart": 126,
+      "sides": {
+        "R": {
+          "baseline": {
+            "peakVelocityMps": 0.6924369739835875,
+            "peakVFrame": 89,
+            "peakAccelerationMpss": 2.355019501642351,
+            "peakAFrame": 336
+          },
+          "blended": {
+            "peakVelocityMps": 0.5780258776497534,
+            "peakVFrame": 215,
+            "peakAccelerationMpss": 2.08110412548379,
+            "peakAFrame": 336
+          },
+          "deviation": {
+            "peakVelocityMps": 0.22271771840366072,
+            "peakVFrame": 239,
+            "peakAccelerationMpss": 1.0867399068556767,
+            "peakAFrame": 115,
+            "peakEarlyDisplacementRelativeToBaselineMm": 84.38769976646711
+          }
+        },
+        "L": {
+          "baseline": {
+            "peakVelocityMps": 0.6923407390578648,
+            "peakVFrame": 89,
+            "peakAccelerationMpss": 2.4095349804619244,
+            "peakAFrame": 336
+          },
+          "blended": {
+            "peakVelocityMps": 0.5770430821925114,
+            "peakVFrame": 215,
+            "peakAccelerationMpss": 2.1337619631812137,
+            "peakAFrame": 336
+          },
+          "deviation": {
+            "peakVelocityMps": 0.22580537836016207,
+            "peakVFrame": 239,
+            "peakAccelerationMpss": 1.1049224406545448,
+            "peakAFrame": 115,
+            "peakEarlyDisplacementRelativeToBaselineMm": 84.9320859023186
+          }
+        }
+      }
+    }
+  },
+  "limits": [
+    "Full-resolution registered bone surfaces at recorded frames only. Both BVH test orders were used.",
+    "Pair crossing status and triangle-pair counts describe geometric surface contact. Counts provide no estimate of contact pressure or penetration depth.",
+    "Both trials preserve original CT geometry. Intermediate angle labels still reflect the source replay and require synchronization before integration.",
+    "The 0.05 degree grid of positive rotations yielded an optimistic lower bound of 65.36 mm shoulder position ahead of hips when intersecting-triangle counts were held unchanged. This tested condition uses the original hinges L4–L5 through T1–T2."
+  ]
+}
