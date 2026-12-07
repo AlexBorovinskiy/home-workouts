@@ -1,0 +1,189 @@
+{
+  "camera": {
+    "centerX": 0.24776021243238494,
+    "centerY": -0.047876336201734204,
+    "halfHeight": 1.0602248016271627,
+    "projection": "orthographic",
+    "direction": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "floorY": -0.9636784251391942,
+  "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+  "phases": {
+    "stance": {
+      "index": 0,
+      "timeS": 0
+    },
+    "mid": {
+      "index": 116,
+      "timeS": 1.0010424526662727
+    },
+    "bottom": {
+      "index": 168,
+      "timeS": 2.000168
+    }
+  },
+  "timelineS": 4.5,
+  "holds": [
+    {
+      "timeS": 2.000168,
+      "holdUntil": 2.5
+    }
+  ],
+  "video": {
+    "filename": "squat-sagittal-before-after.mp4",
+    "sha256": "ce2c1df2605aa092f825a8c01890178d597c25c605c54e9786e5fa1768ffde3f",
+    "finalStandingDisplayS": 0.5,
+    "codec_name": "h264",
+    "width": 924,
+    "height": 608,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "20/1",
+    "duration": "5.000000",
+    "nb_frames": "100"
+  },
+  "comparisonSha256": "02cc5ad254a9b7d12761b3e70daf64f87c8bac1ee015cc44796d836979d55afa",
+  "builds": {
+    "control": {
+      "bundleCommit": "50cd3022827bea6c2a9c40928f3bd09bcb4e7f62",
+      "codeCommit": null,
+      "fileHashes": {
+        "replaySha256": "117c955a0df66455ca261d82bb832eaf5c9b5121dbbafc37b92e43c948b6ec08",
+        "viewerSha256": "582c55e2433e1d400cdaf9ac8b3094676beb8f5857c932e7973ad613911b33ed",
+        "geometrySha256": {
+          "ct-geometry-00.js": "fc52a11ecb6f30d5b531f316cb90e1a15de8ad7135b4cc87dabe1888616dc174",
+          "ct-geometry-01.js": "07f5707270382f30ac787d85ccaaeba4065ef750f1efb35d573b7f2db84af821",
+          "ct-geometry-02.js": "bde351586b2fa7a80b7e801e535630b541090725269ddc7e6529c900b491dd27",
+          "ct-geometry-03.js": "6d42ca136d3d9ca9496178f32d213762c1c2f5acad2c00a2e1ae77f4787b777d",
+          "ct-geometry-04.js": "cb330e91cfff2d33f101ccc6301a69f149034cfa8b1b053caf7bae9fb9c6cc81",
+          "ct-geometry-05.js": "499e5e27bd67ead991e097e66b35c4ce5751985199583ebe687de23b57e44bf8",
+          "ct-geometry-06.js": "4e04a8e635ba84c322ce6f05a23eb6adeacf25c0790a21aa12ba6d954feb554c",
+          "ct-geometry-07.js": "a8c25e6d9181cb7fe11efdcd8f7b0bcb3bf51358dcee36b878a19c05adaecbb9",
+          "ct-geometry-08.js": "feb1287963409319e34d7211b3b9cde8eb9d0d6a1e5b0a9db4db30524d04ef8e",
+          "ct-geometry-09.js": "5a243dadaf9a7d23a28a036b11a30bf5bddb5ebcbb4d24538cac35d15a6cb375",
+          "ct-geometry-10.js": "0ddcadf72af2f6e7dab74dde77860afb0f96afb083a7a7f7d816cbba1bd1a379",
+          "ct-geometry-11.js": "dfcd4f63195ef7c4599a5825507adb3dd408a9bbd091cf9286d51442caa0d36f",
+          "ct-geometry-12.js": "2cce5d5e94ca9b78aeba461f7528cb22aa3e7f66998f4a8875742388cd79e16f"
+        },
+        "fps": 20,
+        "stillSize": [
+          600,
+          720
+        ],
+        "videoSize": [
+          460,
+          552
+        ]
+      },
+      "stills": {
+        "stance": {
+          "triangles": 4523166,
+          "meshes": 160,
+          "pixelBoundsWithoutFloor": [
+            179,
+            55,
+            301,
+            668
+          ],
+          "imageSha256": "f5bdf7e20c0ebf2d39e42819a126da5406c360b21743e521a9a8385df58a726c"
+        },
+        "mid": {
+          "triangles": 4523166,
+          "meshes": 160,
+          "pixelBoundsWithoutFloor": [
+            134,
+            149,
+            407,
+            668
+          ],
+          "imageSha256": "afa423ccf87d02147b537d31c4ddfce2f58ca2518c5541687ebeaaa59a0a56fa"
+        },
+        "bottom": {
+          "triangles": 4523166,
+          "meshes": 160,
+          "pixelBoundsWithoutFloor": [
+            118,
+            236,
+            494,
+            668
+          ],
+          "imageSha256": "dfe1045e70a28eaeac21546ac38e2b6be4004888e7cc43fde4b2d00e5ae90049"
+        }
+      },
+      "videoPoseSampleCount": 82,
+      "reusedControlPoseSamples": 0
+    },
+    "candidate": {
+      "bundleCommit": null,
+      "codeCommit": "9ea36cf137630bbb592b29b58aa3f5469dd7a04a",
+      "fileHashes": {
+        "replaySha256": "d17abaf1672a2862795542d9392db8dad177240f599ab076c917029513fd0226",
+        "viewerSha256": "7181bde93b164b4faf481e4805c64f7a5dad8b897b416f696244d8c4ad342da3",
+        "geometrySha256": {
+          "ct-geometry-00.js": "fc52a11ecb6f30d5b531f316cb90e1a15de8ad7135b4cc87dabe1888616dc174",
+          "ct-geometry-01.js": "07f5707270382f30ac787d85ccaaeba4065ef750f1efb35d573b7f2db84af821",
+          "ct-geometry-02.js": "bde351586b2fa7a80b7e801e535630b541090725269ddc7e6529c900b491dd27",
+          "ct-geometry-03.js": "6d42ca136d3d9ca9496178f32d213762c1c2f5acad2c00a2e1ae77f4787b777d",
+          "ct-geometry-04.js": "cb330e91cfff2d33f101ccc6301a69f149034cfa8b1b053caf7bae9fb9c6cc81",
+          "ct-geometry-05.js": "499e5e27bd67ead991e097e66b35c4ce5751985199583ebe687de23b57e44bf8",
+          "ct-geometry-06.js": "4e04a8e635ba84c322ce6f05a23eb6adeacf25c0790a21aa12ba6d954feb554c",
+          "ct-geometry-07.js": "a8c25e6d9181cb7fe11efdcd8f7b0bcb3bf51358dcee36b878a19c05adaecbb9",
+          "ct-geometry-08.js": "feb1287963409319e34d7211b3b9cde8eb9d0d6a1e5b0a9db4db30524d04ef8e",
+          "ct-geometry-09.js": "5a243dadaf9a7d23a28a036b11a30bf5bddb5ebcbb4d24538cac35d15a6cb375",
+          "ct-geometry-10.js": "0ddcadf72af2f6e7dab74dde77860afb0f96afb083a7a7f7d816cbba1bd1a379",
+          "ct-geometry-11.js": "dfcd4f63195ef7c4599a5825507adb3dd408a9bbd091cf9286d51442caa0d36f",
+          "ct-geometry-12.js": "2cce5d5e94ca9b78aeba461f7528cb22aa3e7f66998f4a8875742388cd79e16f"
+        },
+        "fps": 20,
+        "stillSize": [
+          600,
+          720
+        ],
+        "videoSize": [
+          460,
+          552
+        ]
+      },
+      "stills": {
+        "stance": {
+          "triangles": 4523166,
+          "meshes": 160,
+          "pixelBoundsWithoutFloor": [
+            182,
+            49,
+            301,
+            668
+          ],
+          "imageSha256": "98176001c7ae9a27ffd8c64330be6cb36d11bd88c1d7f49ad569867b7b1e33ce"
+        },
+        "mid": {
+          "triangles": 4523166,
+          "meshes": 160,
+          "pixelBoundsWithoutFloor": [
+            134,
+            149,
+            407,
+            668
+          ],
+          "imageSha256": "beaedc0bfb782b28ee51e13bdeeedb8eed4f3c9b1ca8432d70d644093e168164"
+        },
+        "bottom": {
+          "triangles": 4523166,
+          "meshes": 160,
+          "pixelBoundsWithoutFloor": [
+            118,
+            236,
+            494,
+            668
+          ],
+          "imageSha256": "dfe1045e70a28eaeac21546ac38e2b6be4004888e7cc43fde4b2d00e5ae90049"
+        }
+      },
+      "videoPoseSampleCount": 82,
+      "reusedControlPoseSamples": 36
+    }
+  }
+}

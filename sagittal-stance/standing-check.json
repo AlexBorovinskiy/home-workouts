@@ -1,0 +1,138 @@
+{
+  "baselineMotionSha256": "117c955a0df66455ca261d82bb832eaf5c9b5121dbbafc37b92e43c948b6ec08",
+  "landmarkFittingReplaySha256": "e487fe6d6c4e7ab74698caaf542ad1cc5e3f42052f13688b6118375873a2ca51",
+  "landmarkProvenance": {
+    "GH": "B57 calibrated GH0 transformed into right humerus mesh space and reflected for the replay left",
+    "hip": "archived r5 bilateral replay hip centres",
+    "skull": "both raw vertex mean and area-weighted triangle centroid of the source CT skull mesh"
+  },
+  "landmarksLocalMm": {
+    "rightGhLocal": [
+      0.7448191558023077,
+      -1.678876779924489,
+      1.480634770713177
+    ],
+    "leftGhLocal": [
+      0.7448191558023077,
+      -1.678876779924489,
+      -1.480634770713177
+    ],
+    "skullVertexMeanLocal": [
+      30.232387897215865,
+      113.87925555475007,
+      7.452231010229138
+    ],
+    "skullAreaCentroidLocal": [
+      29.273454717257362,
+      114.62160293108124,
+      7.3931820475024645
+    ]
+  },
+  "baselineStance": {
+    "skullPitchVsArchivedNeutralDeg": -9.982077463234903,
+    "worldMm": {
+      "GH_R": [
+        82.9234467985396,
+        557.1461498214426,
+        181.32667557993202
+      ],
+      "GH_L": [
+        87.4786060542941,
+        552.8135760374063,
+        -180.68765067162275
+      ],
+      "GHMid": [
+        85.20102642641686,
+        554.9798629294245,
+        0.31951245415463847
+      ],
+      "hipMid": [
+        12.445273451904296,
+        -7.618451807406137,
+        0.0
+      ],
+      "skullVertexMean": [
+        138.59238360024585,
+        764.5051672032049,
+        -9.394945573985954
+      ],
+      "skullAreaCentroid": [
+        137.77737770290685,
+        765.4007969515528,
+        -9.482877319949921
+      ]
+    },
+    "GHMidMinusHipWorldXmm": 72.75575297451256,
+    "skullVertexMeanMinusGHMidWorldXmm": 53.39135717382898,
+    "skullAreaCentroidMinusGHMidWorldXmm": 52.576351276489994
+  },
+  "candidateMotionSha256": "d17abaf1672a2862795542d9392db8dad177240f599ab076c917029513fd0226",
+  "candidateStance": {
+    "skullPitchVsArchivedNeutralDeg": 4.017922536763275,
+    "worldMm": {
+      "GH_R": [
+        21.299947226705903,
+        562.5706253022523,
+        166.81540403238995
+      ],
+      "GH_L": [
+        26.351741432819058,
+        559.6910285017613,
+        -166.7694802220512
+      ],
+      "GHMid": [
+        23.82584432976248,
+        561.1308269020068,
+        0.022961905169385788
+      ],
+      "hipMid": [
+        12.445273451904296,
+        -7.618451807406137,
+        0.0
+      ],
+      "skullVertexMean": [
+        47.36396664174556,
+        783.2185697039594,
+        -9.39494557423476
+      ],
+      "skullAreaCentroid": [
+        46.35649745619197,
+        783.8904276494977,
+        -9.482877320196467
+      ]
+    },
+    "GHMidMinusHipWorldXmm": 11.380570877858185,
+    "skullVertexMeanMinusGHMidWorldXmm": 23.53812231198308,
+    "skullAreaCentroidMinusGHMidWorldXmm": 22.53065312642949
+  },
+  "within20mm": {
+    "GHMidMinusHipWorldXmm": true,
+    "skullVertexMeanMinusGHMidWorldXmm": false,
+    "skullAreaCentroidMinusGHMidWorldXmm": false
+  },
+  "matchedDeepFrames": 85,
+  "deepFrameInterval": [
+    126,
+    210
+  ],
+  "matchedLowerMeshesAllFrames": 44,
+  "peakPelvisDropMm": 446.31262514971297,
+  "stanceAndReturnMatricesIdentical": true,
+  "skullForwardRelativePitchDeg": 13.9999999999977,
+  "axialCheck": {
+    "measuredStanceAnglesDeg": {
+      "lumbar2/lumbar1": 0.9999999999999857,
+      "lumbar1/thoracic12": 1.0000000000000555,
+      "thoracic12/thoracic11": 1.500000000000088,
+      "thoracic11/thoracic10": 1.500000000000078,
+      "thoracic10/thoracic9": 1.5000000000001394,
+      "thoracic9/thoracic8": 1.5000000000000033,
+      "thoracic8/thoracic7": 1.5000000000000882,
+      "thoracic7/thoracic6": 1.5000000000002696,
+      "thoracic6/thoracic5": 1.5000000000003204,
+      "thoracic5/thoracic4": 1.5000000000011708
+    },
+    "checkedAxialJoints": 25,
+    "maxAngleErrorFromSpecifiedFadeDeg": 1.1763923168928159e-12
+  }
+}
