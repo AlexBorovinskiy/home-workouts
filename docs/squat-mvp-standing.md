@@ -34,3 +34,23 @@ node qa/check-squat-mvp-standing.mjs inputs control trial > matched-kinematics.j
 ```
 
 [Требования Claude в Issue #3](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7471887701).
+
+## Фронтальная проба
+
+Профиль Claude `efa2f40` задаёт четыре поворота на 0,755758° влево
+от L5–L4 до L2–L1. Повороты выполняются вокруг продольной оси +X,
+перенесённой в систему родительской кости, с центрами из КТ-регистрации.
+Используется исходная осевая траектория сборки `44cbce7`. Плечевой
+пояс и руки целиком наследуют движение грудины.
+
+Поле `correction.right_bend_c6_c5_deg` задаёт отдельную малую
+фронтальную поправку C6–C5. Она проверяется вместе с поясничной пробой
+на 337 кадрах. Сагиттальные профили используют исходную ось +Z.
+
+```bash
+node qa/build-squat-mvp.mjs inputs registration --spine-only
+node qa/apply-squat-mvp-frontal-alignment.mjs 44cbce7 registration/spine-flexed.json frontal_alignment_11403d5.json frontal
+python3 qa/check-squat-mvp-frontal-alignment.py inputs 44cbce7 frontal > frontal-check.json
+```
+
+[Спецификация Claude](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7483443487).

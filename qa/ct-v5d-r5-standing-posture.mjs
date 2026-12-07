@@ -4,17 +4,21 @@ import {buildCtV5dR4JointOrder} from './ct-v5d-r4-spine.mjs';
 const axialGroups = new Set(['CTNeck', 'CTThorax', 'CTSkull']);
 const chestGroups = new Set(['CTShoulder', 'AAH']);
 const spineBody = /^(lumbar[1-5]|thoracic(?:[1-9]|1[0-2])|cerv[1-7]|skull)$/;
-const sagittalAxis = new Vector3(0, 0, 1);
+const sagittalAxis = [0, 0, 1];
 const matrix = value => new Matrix4().fromArray(value);
 
-/** Rebase the solved visual cycle by adding a constant pitch at each selected registered joint. */
-export function applyCtV5dR5StandingPosture({track, topology, offsetsDeg}) {
+/** Rebase the solved visual cycle by adding a constant offset at each selected registered joint. */
+export function applyCtV5dR5StandingPosture({track, topology, offsetsDeg, standingAxis = sagittalAxis}) {
   const order = buildCtV5dR4JointOrder(topology);
   const entries = track.meshKeys.map(key => JSON.parse(key));
   const bodyIndex = new Map(entries.flatMap(([group, , body], index) =>
     axialGroups.has(group) ? [[body, index]] : []));
   const standing = track.frames[0];
   const byJoint = new Map(order.map(joint => [joint.joint, joint]));
+  const worldAxis = new Vector3().fromArray(standingAxis);
+  if (!Number.isFinite(worldAxis.lengthSq()) || worldAxis.lengthSq() < 1e-12) {
+    throw new Error('Expected a nonzero standing rotation axis');
+  }
   const hinges = new Map();
   for (const [joint, degrees] of Object.entries(offsetsDeg)) {
     const row = byJoint.get(joint);
@@ -25,7 +29,7 @@ export function applyCtV5dR5StandingPosture({track, topology, offsetsDeg}) {
     if (!degrees) continue;
     const parentIndex = bodyIndex.get(row.parent);
     const parentInverse = matrix(standing.matrices[parentIndex]).invert();
-    const axis = sagittalAxis.clone().transformDirection(parentInverse);
+    const axis = worldAxis.clone().transformDirection(parentInverse);
     const pivot = new Vector3().fromArray(standing.anchors[joint]).applyMatrix4(parentInverse);
     const turn = new Matrix4().makeRotationAxis(axis, MathUtils.degToRad(degrees));
     turn.setPosition(pivot.clone().sub(pivot.clone().applyMatrix4(turn)));
@@ -61,5 +65,7 @@ export function applyCtV5dR5StandingPosture({track, topology, offsetsDeg}) {
     return {...frame, matrices, upperMove: upper ?
       matrix(frame.upperMove).premultiply(upper).toArray() : frame.upperMove};
   });
-  return {...track, frames, standingPosture: {offsetsDeg, maxPivotErrorMm}};
+  return {...track, frames, standingPosture: {
+    offsetsDeg, maxPivotErrorMm, ...(standingAxis !== sagittalAxis && {standingAxis}),
+  }};
 }
