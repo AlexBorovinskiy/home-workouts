@@ -16,9 +16,12 @@ const [script, spine, profileBytes, report, entries, topology] = await Promise.a
   readFile(new URL('../unified-rig/topology.json', import.meta.url)).then(JSON.parse),
 ]);
 const sourceBuild = '44cbce772fdd6dd9e725359963a8c4114645a08d';
-const sourceMotionSha256 = 'e487fe6d6c4e7ab74698caaf542ad1cc5e3f42052f13688b6118375873a2ca51';
-assert.equal(digest(script), sourceMotionSha256, 'Unexpected source replay');
-assert.equal(digest(script), report.motionSha256, 'Source report identifies a different replay');
+const sourceMotionSha256 = digest(script);
+const expectedMotion = report.armAdduction ?
+  'b22d7fe56ed1990eec7cd731dd9024809c6358571bacb790776a28e82d268a10' :
+  'e487fe6d6c4e7ab74698caaf542ad1cc5e3f42052f13688b6118375873a2ca51';
+assert.equal(sourceMotionSha256, expectedMotion, 'Unexpected source replay');
+assert.equal(sourceMotionSha256, report.motionSha256, 'Source report identifies a different replay');
 assert(script.startsWith(prefix) && script.endsWith(';\n'));
 const replay = JSON.parse(script.slice(prefix.length, -2));
 const correction = JSON.parse(profileBytes).correction;

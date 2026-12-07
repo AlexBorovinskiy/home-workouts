@@ -54,3 +54,7 @@ python3 qa/check-squat-mvp-frontal-alignment.py inputs 44cbce7 frontal > frontal
 ```
 
 [Спецификация Claude](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7483443487).
+
+Плеер после применения `4814b37` можно подать вместо `44cbce7`.
+Такой порядок переносит всю уже собранную цепь рук вместе с грудиной.
+Оба допустимых входа проверяются по SHA256 исходного воспроизведения.
