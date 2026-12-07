@@ -76,3 +76,9 @@ if [ "${QUICK:-0}" != 1 ]; then
   for d in 0 20 40 60; do TAG=_stjB STJ_AXIS=$B OUT=_couple0.5_drift$d COUPLE_C=0.5 KNEE_DRIFT_MM=$d python3 analysis/rearfoot_path.py r -22; done
 fi
 node --test module/ct-ankle-anatomical.test.mjs
+# Shoulder girdle (WORKSTREAM item 2). Needs the published artifacts extracted outside the repo:
+#   b57fb9a squat-mvp-r5-upper-clearance.zip -> REPLAY=.../replay-data.js ; preview/ct-v5d-upper-assets v5d-upper-assets.zip -> UPPER=.../
+if [ -n "${REPLAY:-}" ] && [ -n "${UPPER:-}" ]; then
+  SIDES=R OUT=sg_R.json python3 analysis/shoulder_girdle.py & SIDES=L OUT=sg_L.json python3 analysis/shoulder_girdle.py & wait
+  MERGE=sg_R.json,sg_L.json python3 analysis/shoulder_girdle.py && rm -f results/sg_R.json results/sg_L.json
+fi
