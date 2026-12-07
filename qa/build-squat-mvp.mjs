@@ -86,11 +86,13 @@ assert.deepEqual(assets.meshKeys, flexed.meshKeys);
 assert.deepEqual(assets.meshes.map(row => row.id), flexed.meshKeys);
 const moving = {...flexed, frames: flexed.frames.map((frame, i) => ({...frame, shoulderFlexDeg: targets[i].shoulder_flexion_deg}))};
 // CT-mesh clearance calibrations for the r5 visual replay, opt-in for comparison.
-const calibrateNeck = mode === '--upper-clearance';
+const mirroredShoulder = mode === '--upper-clearance-mirrored';
+const calibrateNeck = mirroredShoulder || mode === '--upper-clearance';
 const rightArmSwivel = calibrateNeck || mode === '--shoulder-clearance' ? {
   startDeg: 30,
   fullDeg: moving.frames[bottomIndex].shoulderFlexDeg - moving.frames[bottomIndex].trunkDeg,
   angleDeg: 13,
+  ...(mirroredShoulder && {mirrored: true}),
 } : null;
 const joined = applyCtV5dR4Appendages({
   THREE, track: moving, reference: json(await read('appendage-reference.json')), rightArmSwivel,

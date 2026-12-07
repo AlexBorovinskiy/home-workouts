@@ -20,6 +20,14 @@ const [assets, reference, source, baseline, candidate, report] = await Promise.a
 ]);
 const calibration = report.appendageMethod.rightArmSwivel;
 assert(calibration, 'Candidate must enable the right arm swivel');
+// For the mirrored trial the previous right-only build is the control.
+// The only new motion is on the left.
+const side = calibration.mirrored ? 'L' : 'R';
+if (calibration.mirrored) {
+  const control = await json(before, 'mvp-report.json');
+  const {mirrored, ...rightOnly} = calibration;
+  assert.deepEqual(control.appendageMethod.rightArmSwivel, rightOnly);
+}
 assert.equal(assets.rigReference, source.rigReference);
 assert.equal(reference.rigReference, source.rigReference);
 assert.deepEqual(candidate.meshes, baseline.meshes);
@@ -27,22 +35,22 @@ assert.equal(candidate.frames.length, source.frames.length);
 assert.equal(candidate.frames.length, baseline.frames.length);
 assert.equal(candidate.sourceCommit, baseline.sourceCommit);
 
-const rightArm = assets.meshes.filter(row => row.group === 'AAH' && row.body.startsWith('R'));
-const outside = assets.meshes.filter(row => (row.group === 'AAH' && row.body.startsWith('L')) ||
-  row.group === 'CTShoulder' || (row.group === 'CTThorax' && /^(sternum|rib([1-9]|10)_[RL])$/.test(row.body)));
-assert(rightArm.length && outside.length);
+const correctedArm = assets.meshes.filter(row => row.group === 'AAH' && row.body.startsWith(side));
+const outside = assets.meshes.filter(row => (row.group === 'AAH' && !row.body.startsWith(side)) ||
+  row.group === 'CTShoulder' || row.group === 'CTNeck' || row.group === 'CTSkull' || row.group === 'CTThorax');
+assert(correctedArm.length && outside.length);
 const diagnosticPairs = ['R', 'L'].flatMap(side => [
   [side + 'A_scapula', side + 'A1H'], [side + 'A_clavicle', side + 'A_scapula'],
   ['sternum', side + 'A_clavicle'], [side + 'A1H', side + 'A2R'], [side + 'A1H', side + 'A2U'],
 ]);
-const pairs = new Map([...outside.flatMap(row => rightArm.map(arm => [row.body, arm.body])), ...diagnosticPairs]
+const pairs = new Map([...outside.flatMap(row => correctedArm.map(arm => [row.body, arm.body])), ...diagnosticPairs]
   .map(pair => [[...pair].sort().join('/'), pair]));
 const bodies = new Set([...pairs.values()].flat());
 const assetIndex = new Map(assets.meshes.map(row => [row.body, row]));
 const indexById = new Map(candidate.meshes.map((row, i) => [row.id, i]));
 const replayIndex = body => indexById.get(assetIndex.get(body).id);
 const rawIndex = body => source.meshKeys.indexOf(assetIndex.get(body).id);
-const rightArmIndices = new Set(rightArm.map(row => indexById.get(row.id)));
+const correctedArmIndices = new Set(correctedArm.map(row => indexById.get(row.id)));
 const shapeByBody = new Map(await Promise.all([...bodies].map(async body => {
   const row = assetIndex.get(body);
   const bytes = await readFile(join(input, row.positionsFile));
@@ -67,7 +75,7 @@ const bodyNames = [...bodies];
 const apex = source.frames.findIndex(frame => frame.holdUntil !== undefined);
 assert(apex > 0);
 const centerNames = ['GH', 'elbow', 'wrist', 'MCP'];
-const centerBones = ['RA1H', 'RA1H', 'RA2U', 'RA3L'];
+const centerBones = ['A1H', 'A1H', 'A2U', 'A3L'].map(bone => side + bone);
 const centerShiftMm = Object.fromEntries(centerNames.map(name => [name, 0]));
 let maxCommonArmTransformError = 0;
 const maxElementsDiff = (a, b) => Math.max(...a.elements.map((n, k) => Math.abs(n - b.elements[k])));
@@ -75,9 +83,10 @@ for (const [i, frame] of candidate.frames.entries()) {
   const {matrices: oldMatrices, ...oldState} = baseline.frames[i];
   const {matrices, ...state} = frame;
   assert.deepEqual(state, oldState);
-  const swivel = matrix(matrices[replayIndex('RA1H')]).multiply(matrix(oldMatrices[replayIndex('RA1H')]).invert());
+  const upperArm = replayIndex(centerBones[0]);
+  const swivel = matrix(matrices[upperArm]).multiply(matrix(oldMatrices[upperArm]).invert());
   for (const [j, old] of oldMatrices.entries()) {
-    if (rightArmIndices.has(j)) {
+    if (correctedArmIndices.has(j)) {
       maxCommonArmTransformError = Math.max(maxCommonArmTransformError,
         maxElementsDiff(matrix(matrices[j]), swivel.clone().multiply(matrix(old))));
     } else assert.deepEqual(matrices[j], old);
@@ -85,7 +94,7 @@ for (const [i, frame] of candidate.frames.entries()) {
   const raw = source.frames[i], move = matrix(raw.upperMove);
   for (const [j, name] of centerNames.entries()) {
     const body = centerBones[j], rawPose = matrix(raw.matrices[rawIndex(body)]);
-    const local = point(reference.arms.R[j]).applyMatrix4(move).applyMatrix4(rawPose.invert());
+    const local = point(reference.arms[side][j]).applyMatrix4(move).applyMatrix4(rawPose.invert());
     const old = local.clone().applyMatrix4(matrix(oldMatrices[replayIndex(body)]));
     const next = local.applyMatrix4(matrix(matrices[replayIndex(body)]));
     centerShiftMm[name] = Math.max(centerShiftMm[name], 1000 * old.distanceTo(next));
@@ -128,6 +137,17 @@ function surfaces(clip, i, alpha) {
   }));
 }
 
+function shoulderGapMm(atBottom, side) {
+  const scapula = side + 'A_scapula';
+  const humerus = side + 'A1H';
+  const a = shapeByBody.get(scapula), b = shapeByBody.get(humerus);
+  const am = atBottom.get(scapula).pose, bm = atBottom.get(humerus).pose;
+  if (bvhContacts(a, b, am, bm)) return 0;
+  const nearest = a.boundsTree.closestPointToGeometry(b, am.clone().invert().multiply(bm));
+  assert(nearest, 'Shoulder meshes must have a nearest surface point');
+  return nearest.distance * 1000;
+}
+
 function scan(alpha, limit) {
   const contacts = {};
   for (let i = 0; i < limit; i++) {
@@ -156,17 +176,22 @@ const recorded = scan(0, candidate.frames.length);
 const midpoints = scan(.5, candidate.frames.length - 1);
 const newRecorded = Object.entries(recorded).filter(([, value]) => value.new);
 const newMidpoints = Object.entries(midpoints).filter(([, value]) => value.new);
+const bottomSurfaces = [surfaces(baseline, apex, 0), surfaces(candidate, apex, 0)];
+const shoulderGapAtBottomMm = Object.fromEntries(['R', 'L'].map(side => [
+  side, bottomSurfaces.map(pose => shoulderGapMm(pose, side)),
+]));
 const result = {
   sourceCommit: candidate.sourceCommit,
   data: 'Registered CT triangles, paired r5 visual replay',
-  calibration, recordedFrames: candidate.frames.length, interpolationMidpoints: candidate.frames.length - 1,
+  calibration, testedSide: side, recordedFrames: candidate.frames.length, interpolationMidpoints: candidate.frames.length - 1,
   comparedPairsPerSample: pairs.size, apex: {frame: apex, time: candidate.frames[apex].t, holdUntil: candidate.frames[apex].holdUntil},
-  centerShiftMm, maxCommonArmTransformError, recorded, midpoints, newRecorded, newMidpoints,
+  centerShiftMm, maxCommonArmTransformError, shoulderGapAtBottomMm, recorded, midpoints, newRecorded, newMidpoints,
 };
 console.log(JSON.stringify(result, null, 2));
-assert.deepEqual(recorded['RA1H/RA_scapula']?.apexTrianglePairs, [52, 0]);
+if (!calibration.mirrored) assert.deepEqual(recorded['RA1H/RA_scapula']?.apexTrianglePairs, [52, 0]);
 assert.equal(recorded['RA1H/RA_scapula']?.after ?? 0, 0);
 assert.equal(midpoints['RA1H/RA_scapula']?.after ?? 0, 0);
 assert.equal(recorded['LA1H/LA_scapula']?.after ?? 0, 0);
+assert.equal(midpoints['LA1H/LA_scapula']?.after ?? 0, 0);
 assert.equal(newRecorded.length, 0);
 assert.equal(newMidpoints.length, 0);

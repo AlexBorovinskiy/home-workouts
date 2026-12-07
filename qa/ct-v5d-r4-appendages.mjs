@@ -148,25 +148,27 @@ export function applyCtV5dR4Appendages({
     if (rightArmSwivel) {
       // Rotate the rigid chain about the fitted GH-to-hand line so the hand target
       // and the relative transforms within the arm stay fixed.
-      const {startDeg, fullDeg, angleDeg} = rightArmSwivel;
+      const {startDeg, fullDeg, angleDeg, mirrored} = rightArmSwivel;
       const relativeFlexDeg = frame.shoulderFlexDeg - frame.trunkDeg;
       const weight = THREE.MathUtils.smoothstep(relativeFlexDeg, startDeg, fullDeg);
-      const armSwivelDeg = angleDeg * weight;
-      if (armSwivelDeg !== 0) {
-        const points = anchors.arms.R;
-        const arm = transforms.arms.R;
+      for (const side of mirrored ? sides : ['R']) {
+        const armSwivelDeg = (side === 'R' ? angleDeg : -angleDeg) * weight;
+        const armDiagnostics = diagnostics.arms[side];
+        armDiagnostics.swivelDeg = armSwivelDeg;
+        if (armSwivelDeg === 0) continue;
+        const points = anchors.arms[side];
+        const arm = transforms.arms[side];
         const shoulder = points[0];
         const hand = points[3].clone().applyMatrix4(arm.hand);
         const axis = hand.sub(shoulder);
-        if (axis.lengthSq() < 1e-12) throw Error('Degenerate right arm swivel axis');
+        if (axis.lengthSq() < 1e-12) throw Error(`Degenerate ${side} arm swivel axis`);
         const swivel = new THREE.Matrix4().makeRotationAxis(axis.normalize(), THREE.MathUtils.degToRad(armSwivelDeg));
         swivel.setPosition(shoulder.clone().sub(shoulder.clone().applyMatrix4(swivel)));
         for (const link of armLinks) arm[link].premultiply(swivel);
         const posed = [shoulder, ...armLinks.map((link, index) => points[index + 1].clone().applyMatrix4(arm[link]))];
-        diagnostics.arms.R.forwardCosines = posed.slice(1).map((end, index) =>
+        armDiagnostics.forwardCosines = posed.slice(1).map((end, index) =>
           end.clone().sub(posed[index]).normalize().x);
       }
-      diagnostics.arms.R.swivelDeg = armSwivelDeg;
     }
     const matrices = entries.map(({group, body, index}) => {
       let correction;
