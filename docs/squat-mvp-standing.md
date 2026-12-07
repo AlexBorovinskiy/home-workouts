@@ -69,3 +69,31 @@ python3 qa/check-squat-mvp-frontal-alignment.py inputs 44cbce7 frontal > frontal
 ```bash
 python3 qa/check-squat-mvp-world-wrists.py inputs 44cbce7 arms-only frontal > world-wrists.json
 ```
+
+## Сагиттальная стойка с ретракцией лопаток
+
+Для сборки `50cd302` используется пакет Claude `b06bc4b` на 64 сетки.
+Его экспорт повторно наводит руки и при нулевой поправке. Чтобы перенести
+только ретракцию и задний наклон, в каждом мелком кадре преобразование
+пакета умножается на обратное преобразование экспорта с `RET=0 TILT=0`
+и на исходную матрицу `50cd302`. Оба экспорта используют эту сборку,
+те же КТ‑сетки и углы `shoulder_girdle_11403d5.json`.
+
+Затем применяются повороты по 1,5° между T12 и T4 и по 1,0° на L2–L1
+и L1–T12. Зарегистрированные опоры переносятся вместе с родительскими
+позвонками во фронтально скорректированную стойку. Плечевой пояс и руки
+наследуют движение грудины. Поправки затухают по глубине и достигают нуля
+к 60% на спуске. Обратно они восстанавливаются по той же кривой.
+
+```bash
+node qa/build-squat-mvp.mjs inputs registration --spine-only
+node qa/apply-squat-mvp-sagittal-alignment.mjs 50cd302 registration/spine-flexed.json \
+  stance_retraction_50cd302.json stance_retraction_zero.json sagittal
+node qa/check-squat-mvp.mjs inputs/r5.json sagittal inputs/trunk-ARMS.json inputs/lumbar.json
+```
+
+Цикл хранит исходные плановые углы корпуса и поясницы для регрессионной
+проверки. Плеер показывает углы с поправкой, вычисленной по матрицам
+грудины и L1. В 85 кадрах глубокой фазы сохраняются все исходные данные.
+
+[Таблица и пакет Claude](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7487470043).

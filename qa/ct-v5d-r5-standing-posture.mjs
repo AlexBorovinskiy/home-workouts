@@ -7,8 +7,9 @@ const spineBody = /^(lumbar[1-5]|thoracic(?:[1-9]|1[0-2])|cerv[1-7]|skull)$/;
 const sagittalAxis = [0, 0, 1];
 const matrix = value => new Matrix4().fromArray(value);
 
-/** Rebase the solved visual cycle by adding a constant offset at each selected registered joint. */
-export function applyCtV5dR5StandingPosture({track, topology, offsetsDeg, standingAxis = sagittalAxis}) {
+/** Rebase the solved visual cycle with optional per-frame attenuation of the registered joint offsets. */
+export function applyCtV5dR5StandingPosture({track, topology, offsetsDeg, standingAxis = sagittalAxis,
+  weightAtFrame = () => 1}) {
   const order = buildCtV5dR4JointOrder(topology);
   const entries = track.meshKeys.map(key => JSON.parse(key));
   const bodyIndex = new Map(entries.flatMap(([group, , body], index) =>
@@ -33,12 +34,15 @@ export function applyCtV5dR5StandingPosture({track, topology, offsetsDeg, standi
     const pivot = new Vector3().fromArray(standing.anchors[joint]).applyMatrix4(parentInverse);
     const turn = new Matrix4().makeRotationAxis(axis, MathUtils.degToRad(degrees));
     turn.setPosition(pivot.clone().sub(pivot.clone().applyMatrix4(turn)));
-    hinges.set(row.child, {parentIndex, pivot, turn});
+    hinges.set(row.child, {parentIndex, pivot, turn, axis, degrees});
   }
   if (!hinges.size) throw new Error('Expected at least one nonzero standing posture offset');
 
   let maxPivotErrorMm = 0;
-  const frames = track.frames.map(frame => {
+  const frames = track.frames.map((frame, i) => {
+    const weight = weightAtFrame(i);
+    if (!Number.isFinite(weight) || weight < 0 || weight > 1) throw new Error('Invalid posture weight at frame ' + i);
+    if (weight === 0) return frame;
     const corrections = new Map();
     for (const {parent, child} of order) {
       const inherited = corrections.get(parent);
@@ -49,7 +53,9 @@ export function applyCtV5dR5StandingPosture({track, topology, offsetsDeg, standi
       }
       const pose = matrix(frame.matrices[hinge.parentIndex]);
       const worldPivot = hinge.pivot.clone().applyMatrix4(pose);
-      const correction = pose.clone().multiply(hinge.turn).multiply(pose.invert());
+      const turn = weight === 1 ? hinge.turn : new Matrix4().makeRotationAxis(hinge.axis, MathUtils.degToRad(weight * hinge.degrees));
+      if (weight !== 1) turn.setPosition(hinge.pivot.clone().sub(hinge.pivot.clone().applyMatrix4(turn)));
+      const correction = pose.clone().multiply(turn).multiply(pose.invert());
       const fromParent = inherited ? worldPivot.clone().applyMatrix4(inherited) : worldPivot;
       if (inherited) correction.premultiply(inherited);
       maxPivotErrorMm = Math.max(maxPivotErrorMm, 1000 * worldPivot.clone().applyMatrix4(correction)
