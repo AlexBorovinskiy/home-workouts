@@ -11,7 +11,7 @@ Chain (ANATOMY 7463817956): SC pivot = medial clavicle articular end, AC pivot =
 clavicle rotates about SC (retraction about thorax +y, elevation about the thorax AP axis, posterior axial rotation about
 the clavicle long axis); the scapula orientation relative to the thorax is the target (upward rotation about the scapular
 plane normal, posterior tilt about TS->AA, internal rotation about thorax +y) and its position follows the moved AC
-(SC first, then the AC residual -- SC angles are not added again). The GH centre is attached to the glenoid.
+(SC first, then the AC residual -- SC angles are not added again). The GH centre (humeral head sphere centre; the rig's reference pivot is 10-14 mm away from it) is attached to the glenoid.
 
 Modes:
   rhythm : angles from the humerothoracic elevation h (computed from the build): ST upward rotation (h-30)/3, posterior
@@ -82,6 +82,14 @@ class Side:
         if self.n_plane[0] > 0: self.n_plane = -self.n_plane      # posterior-pointing normal
         # build GH (reference GH carried by the humerus matrix) in the thorax frame, every row
         A0 = Mrow(0, self.kh); ref = np.array(REF[s])
+        # humeral head centre: sphere fit to the proximal AAH humerus at row 0 (the reference GH of the rig is 10-14 mm
+        # away from it, so the head centre, not the rig pivot, is the joint centre attached to the glenoid)
+        hw = np.unique(np.round(pose(0, self.kh, local(self.kh)), 7), axis=0)
+        pr = hw[np.linalg.norm(hw - ref[0], axis=1) < 0.035]
+        f = lambda P, x0: least_squares(lambda x: np.linalg.norm(P - x[:3], axis=1) - x[3], x0).x
+        x = f(pr, np.r_[ref[0], 0.022]); pr = pr[np.abs(np.linalg.norm(pr - x[:3], axis=1) - x[3]) < 0.004]; x = f(pr, x)
+        self.head_r = float(x[3]); self.rig_pivot_offset_mm = float(np.linalg.norm(x[:3] - ref[0]) * 1000)
+        ref = np.vstack([x[:3], ref[1:]])
         self.gh_build, self.wrist_build = [], []
         for fi in range(NF):
             M = Mrow(fi, self.kh) @ np.linalg.inv(A0); P = ref @ M[:3, :3].T + M[:3, 3]
@@ -171,7 +179,7 @@ def evaluate(side, fi, a, c, thorax_surf=None, scap_local_surf=None, clav_local_
         e['clavicle_rib_gap_mm'], e['clavicle_rib_crossing_verts'] = sgap(clav_local_surf.placed(c['Rc'], c['tc']), thorax_surf)
     return e
 
-if __name__ == '__main__' and not os.environ.get('MERGE'):
+if __name__ == '__main__' and not os.environ.get('MERGE') and not os.environ.get('HUMERUS'):
     out = dict(schema='claude-shoulder-girdle/1', inputs=dict(replay=REPLAY, upper=UPPER, build='b57fb9a', upper_zip_sha256='c5bf31d5b6190b9d9bd33cb1d4b129c7cc0d1035b6399a06bd03b7c022523536'),
                assumed=dict(tilt_slope=TILT_SLOPE, sc_slopes=SC_SLOPE, upward_rule='(h-30)/3', sig_gh_mm=SIG_GH, sig_angle_deg=SIG_A), sides={})
     rows_sel = sorted(set(list(range(0, BOT + 1, 12)) + [BOT]))
@@ -181,7 +189,7 @@ if __name__ == '__main__' and not os.environ.get('MERGE'):
         thV, thN = surfaces_thorax(sd, 0); lo = np.minimum(sd.scap.min(0), sd.clav.min(0)) - 0.06; hi = np.maximum(sd.scap.max(0), sd.clav.max(0)) + 0.06
         keep = np.all((thV > lo) & (thV < hi), axis=1); th = Surf((thV[keep], thN[keep]))
         lm = {k: (getattr(sd, k) * sd.mz * 1000).round(1).tolist() for k in ('SC', 'AC', 'AI', 'AA', 'TS', 'GH0')}
-        info = dict(landmarks_thorax_mm=lm, gh_to_nearest_scapula_vertex_mm=float(np.linalg.norm(sd.scap - sd.GH0, axis=1).min() * 1000),
+        info = dict(landmarks_thorax_mm=lm, gh_to_nearest_scapula_vertex_mm=float(np.linalg.norm(sd.scap - sd.GH0, axis=1).min() * 1000), humeral_head_radius_mm=sd.head_r * 1000, rig_pivot_to_head_centre_mm=sd.rig_pivot_offset_mm,
                     sign_checks=signs, h_bottom_deg=float(sd.h[BOT]))
         print(s, info)
         # bottom grid (scapula-rib / clavicle-rib contacts)
@@ -240,3 +248,58 @@ def merge_and_test(parts, out_name):
 
 if __name__ == '__main__' and os.environ.get('MERGE'):
     merge_and_test(os.environ['MERGE'].split(','), os.environ.get('OUT', 'shoulder_girdle_b57.json'))
+
+
+# ---------------- humerus contacts by generalized winding number (robust for the coarse AAH humerus) ----------------
+def winding(Q, tri, chunk=4000):
+    """Generalized winding number of points Q (m,3) w.r.t. a triangle soup tri (n,3,3); ~1 inside a closed surface."""
+    out = np.zeros(len(Q))
+    for i in range(0, len(Q), chunk):
+        q = Q[i:i + chunk, None, None, :]; v = tri[None] - q                      # (c,n,3,3)
+        a, b, c = v[..., 0, :], v[..., 1, :], v[..., 2, :]
+        la, lb, lc = (np.linalg.norm(x, axis=-1) for x in (a, b, c))
+        num = np.einsum('...i,...i', a, np.cross(b, c))
+        den = la * lb * lc + np.einsum('...i,...i', a, b) * lc + np.einsum('...i,...i', b, c) * la + np.einsum('...i,...i', c, a) * lb
+        out[i:i + chunk] = (2 * np.arctan2(num, den)).sum(1) / (4 * np.pi)
+    return out
+
+def humerus_pose(side, fi, c):
+    hum = flipw(to_thx(fi, pose(fi, side.kh, local(side.kh))) * side.mz, side)
+    d0 = side.wrist_build[fi] - side.gh_build[fi]; d1 = side.wrist_build[fi] - c['GH']
+    ax = np.cross(d0, d1); ang = np.degrees(np.arctan2(np.linalg.norm(ax), d0 @ d1)); Ra = axis_rot(ax, ang) if np.linalg.norm(ax) > 1e-12 else np.eye(3)
+    return (hum - side.gh_build[fi]) @ Ra.T + c['GH']
+
+def humerus_contacts(side, fi, c, scap_soup_local):
+    hum = humerus_pose(side, fi, c).reshape(-1, 3, 3); hv = np.unique(np.round(hum.reshape(-1, 3), 7), axis=0)
+    scap = (scap_soup_local @ c['Rs'].T + c['ts']).reshape(-1, 3, 3)
+    sv = np.unique(np.round(scap.reshape(-1, 3), 7), axis=0)
+    lo, hi = hv.min(0) - 0.005, hv.max(0) + 0.005; near = sv[np.all((sv > lo) & (sv < hi), axis=1)]
+    w_s = winding(near, hum) if len(near) else np.zeros(0)                        # scapula vertices inside the humerus
+    cen = scap.mean(1); keep = np.all((cen > lo - 0.02) & (cen < hi + 0.02), axis=1)
+    w_h = winding(hv, scap[keep]) if keep.any() else np.zeros(len(hv))            # humerus vertices inside the scapula
+    ins_s = near[w_s > 0.5]; ins_h = hv[w_h > 0.5]
+    T_h = cKDTree(hum.reshape(-1, 3)); T_s = cKDTree(sv)
+    depth = max([T_h.query(ins_s)[0].max() if len(ins_s) else 0.0, T_s.query(ins_h)[0].max() if len(ins_h) else 0.0]) * 1000
+    # where: inside points far from the GH centre are extra-glenoid (acromion/coracoid) contacts
+    allp = np.vstack([ins_s, ins_h]) if (len(ins_s) + len(ins_h)) else np.zeros((0, 3))
+    extra = int((np.linalg.norm(allp - c['GH'], axis=1) > 0.032).sum()) if len(allp) else 0
+    clear = float(T_s.query(hv[np.linalg.norm(hv - c['GH'], axis=1) > 0.032])[0].min() * 1000)
+    return dict(scapula_verts_inside_humerus=int(len(ins_s)), humerus_verts_inside_scapula=int(len(ins_h)), extraglenoid_inside=extra,
+                max_depth_mm=float(depth), extraglenoid_humerus_clearance_mm=clear)
+
+if __name__ == '__main__' and os.environ.get('HUMERUS'):
+    src = json.load(open(os.path.join(ROOT, 'results', 'shoulder_girdle_b57.json'))); out = {}
+    rows = sorted(set(list(range(0, BOT + 1, 12)) + [BOT]))
+    for s in os.environ.get('SIDES', 'RL'):
+        sd = Side(s); scap_soup = flipw(sd.scap, sd); out[s] = {}
+        for mode in ('fixed', 'rhythm', 'ghfit'):
+            res = []
+            for fi in rows:
+                a = src['sides'][s]['modes'][mode][fi]['angles']; c = sd.chain(a)
+                e = dict(row=fi, h_deg=float(sd.h[fi]), **humerus_contacts(sd, fi, c, scap_soup)); res.append(e)
+            out[s][mode] = res; b = res[-1]
+            print(s, '%-6s bottom: inside scap->hum %d hum->scap %d extra %d depth %.1f mm clearance %.1f | worst over rows: extra %d depth %.1f'
+                  % (mode, b['scapula_verts_inside_humerus'], b['humerus_verts_inside_scapula'], b['extraglenoid_inside'], b['max_depth_mm'], b['extraglenoid_humerus_clearance_mm'],
+                     max(r['extraglenoid_inside'] for r in res), max(r['max_depth_mm'] for r in res)), flush=True)
+    json.dump(dict(method='generalized winding number (inside test) between the AAH humerus (re-aimed about the attached GH) and the CT scapula', rows=out),
+              open(os.path.join(ROOT, 'results', os.environ.get('OUT', 'shoulder_girdle_humerus_b57.json')), 'w'), indent=1)
