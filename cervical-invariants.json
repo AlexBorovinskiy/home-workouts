@@ -1,0 +1,221 @@
+{
+  "0": {
+    "pairs": [
+      {
+        "pair": "thoracic1–cerv7",
+        "bottomAddedRotationDeg": 1.3879206692894046,
+        "maxAddedRotationDeg": 1.3879206692894046,
+        "maxLocalTurnDegPerFrame": 0.013715787407264356,
+        "maxLocalTurnDegPerSec": 1.155007017739348,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.241552373575159
+      },
+      {
+        "pair": "cerv7–cerv6",
+        "bottomAddedRotationDeg": 4.163762007870895,
+        "maxAddedRotationDeg": 4.163762007870895,
+        "maxLocalTurnDegPerFrame": 0.04114736248915092,
+        "maxLocalTurnDegPerSec": 3.46502107573226,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.278857042964061
+      },
+      {
+        "pair": "cerv6–cerv5",
+        "bottomAddedRotationDeg": 5.7886447426497885,
+        "maxAddedRotationDeg": 5.7886447426497885,
+        "maxLocalTurnDegPerFrame": 0.057204869794285795,
+        "maxLocalTurnDegPerSec": 4.817224421710686,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.320872209399184
+      },
+      {
+        "pair": "cerv5–cerv4",
+        "bottomAddedRotationDeg": 6.567234386398522,
+        "maxAddedRotationDeg": 6.567234386398522,
+        "maxLocalTurnDegPerFrame": 0.06489909212441003,
+        "maxLocalTurnDegPerSec": 5.465155198374189,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.356024516386135
+      },
+      {
+        "pair": "cerv4–cerv3",
+        "bottomAddedRotationDeg": 5.043906822543146,
+        "maxAddedRotationDeg": 5.043906822543146,
+        "maxLocalTurnDegPerFrame": 0.04984517900940981,
+        "maxLocalTurnDegPerSec": 4.197464560135315,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.37522986169514
+      },
+      {
+        "pair": "cerv3–cerv2",
+        "bottomAddedRotationDeg": 3.2159137459163247,
+        "maxAddedRotationDeg": 3.2159137459163247,
+        "maxLocalTurnDegPerFrame": 0.0317804832378217,
+        "maxLocalTurnDegPerSec": 2.6762357914202326,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.385257236605257
+      },
+      {
+        "pair": "cerv2–cerv1",
+        "bottomAddedRotationDeg": 4.637686138847862,
+        "maxAddedRotationDeg": 4.637686138847862,
+        "maxLocalTurnDegPerFrame": 0.04583080216491734,
+        "maxLocalTurnDegPerSec": 3.8594137221073495,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.461327794799888
+      },
+      {
+        "pair": "cerv1–skull",
+        "bottomAddedRotationDeg": 2.1326585893973937,
+        "maxAddedRotationDeg": 2.1326585893973937,
+        "maxLocalTurnDegPerFrame": 0.021075478284126346,
+        "maxLocalTurnDegPerSec": 1.7747668870608644,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.383950228670939
+      }
+    ],
+    "pivotClosureMm": 3.3767897442671314e-13,
+    "headOrientationErrorDeg": 0.0003446539443920932,
+    "nonCervicalAndHeadMaxMatrixDeltaFrom10": 0,
+    "headMaxRotationDeltaFrom10Deg": 10.00000000000013,
+    "exactCycleClosure": true
+  },
+  "10": {
+    "pairs": [
+      {
+        "pair": "thoracic1–cerv7",
+        "bottomAddedRotationDeg": 0.9665532785703252,
+        "maxAddedRotationDeg": 0.9665532785703252,
+        "maxLocalTurnDegPerFrame": 0.010235258254211373,
+        "maxLocalTurnDegPerSec": 1.0511153302986467,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.237744248623376
+      },
+      {
+        "pair": "cerv7–cerv6",
+        "bottomAddedRotationDeg": 2.8996598357155374,
+        "maxAddedRotationDeg": 2.8996598357155374,
+        "maxLocalTurnDegPerFrame": 0.030705775366552317,
+        "maxLocalTurnDegPerSec": 3.153544720334526,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.2633443336763515
+      },
+      {
+        "pair": "cerv6–cerv5",
+        "bottomAddedRotationDeg": 4.03123440575071,
+        "maxAddedRotationDeg": 4.03123440575071,
+        "maxLocalTurnDegPerFrame": 0.04268851702946489,
+        "maxLocalTurnDegPerSec": 4.384341724607995,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.292008280010593
+      },
+      {
+        "pair": "cerv5–cerv4",
+        "bottomAddedRotationDeg": 4.573447220559364,
+        "maxAddedRotationDeg": 4.573447220559364,
+        "maxLocalTurnDegPerFrame": 0.04843024749279558,
+        "maxLocalTurnDegPerSec": 4.974122738930476,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.317569651803977
+      },
+      {
+        "pair": "cerv4–cerv3",
+        "bottomAddedRotationDeg": 3.5125960611515894,
+        "maxAddedRotationDeg": 3.5125960611515894,
+        "maxLocalTurnDegPerFrame": 0.03719642714814676,
+        "maxLocalTurnDegPerSec": 3.820217589199972,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.3339967030244475
+      },
+      {
+        "pair": "cerv3–cerv2",
+        "bottomAddedRotationDeg": 2.2395746698620846,
+        "maxAddedRotationDeg": 2.2395746698620846,
+        "maxLocalTurnDegPerFrame": 0.023715842786613657,
+        "maxLocalTurnDegPerSec": 2.435614411467243,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.343027554517712
+      },
+      {
+        "pair": "cerv2–cerv1",
+        "bottomAddedRotationDeg": 3.2297024186426455,
+        "maxAddedRotationDeg": 3.2297024186426455,
+        "maxLocalTurnDegPerFrame": 0.03420074175153218,
+        "maxLocalTurnDegPerSec": 3.5125197405589526,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.351123857572998
+      },
+      {
+        "pair": "cerv1–skull",
+        "bottomAddedRotationDeg": 1.4851916231713933,
+        "maxAddedRotationDeg": 1.4851916231713933,
+        "maxLocalTurnDegPerFrame": 0.01572734819771229,
+        "maxLocalTurnDegPerSec": 1.6151570617968405,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.358837722778399
+      }
+    ],
+    "pivotClosureMm": 3.342393959972584e-13,
+    "headOrientationErrorDeg": 0.0003540268965280991,
+    "nonCervicalAndHeadMaxMatrixDeltaFrom10": 0,
+    "headMaxRotationDeltaFrom10Deg": 0.0000017075472925031877,
+    "exactCycleClosure": true
+  },
+  "candidate": {
+    "pairs": [
+      {
+        "pair": "thoracic1–cerv7",
+        "bottomAddedRotationDeg": 1.605657165938696,
+        "maxAddedRotationDeg": 1.605657165938696,
+        "maxLocalTurnDegPerFrame": 0.01700301096521726,
+        "maxLocalTurnDegPerSec": 1.7461712670009322,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.239834245787037
+      },
+      {
+        "pair": "cerv7–cerv6",
+        "bottomAddedRotationDeg": 1.605657165938696,
+        "maxAddedRotationDeg": 1.605657165938696,
+        "maxLocalTurnDegPerFrame": 0.01700301105095848,
+        "maxLocalTurnDegPerSec": 1.7461712531354676,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.260058382286029
+      },
+      {
+        "pair": "cerv6–cerv5",
+        "bottomAddedRotationDeg": 4.358212307551036,
+        "maxAddedRotationDeg": 4.358212307551036,
+        "maxLocalTurnDegPerFrame": 0.04615103010902059,
+        "maxLocalTurnDegPerSec": 4.740003564458961,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.290680434468216
+      },
+      {
+        "pair": "cerv5–cerv4",
+        "bottomAddedRotationDeg": 2.752555141611004,
+        "maxAddedRotationDeg": 2.752555141611004,
+        "maxLocalTurnDegPerFrame": 0.029148018970822837,
+        "maxLocalTurnDegPerSec": 2.993546499033135,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.310304169313957
+      },
+      {
+        "pair": "cerv4–cerv3",
+        "bottomAddedRotationDeg": 2.523175546476101,
+        "maxAddedRotationDeg": 2.523175546476101,
+        "maxLocalTurnDegPerFrame": 0.02671901741516988,
+        "maxLocalTurnDegPerSec": 2.744064724740633,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.3251343896605725
+      },
+      {
+        "pair": "cerv3–cerv2",
+        "bottomAddedRotationDeg": 2.9819347367448774,
+        "maxAddedRotationDeg": 2.9819347367448774,
+        "maxLocalTurnDegPerFrame": 0.03157702056682453,
+        "maxLocalTurnDegPerSec": 3.2430314651087344,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.338421123578968
+      },
+      {
+        "pair": "cerv2–cerv1",
+        "bottomAddedRotationDeg": 4.358212307551036,
+        "maxAddedRotationDeg": 4.358212307551036,
+        "maxLocalTurnDegPerFrame": 0.04615103014060946,
+        "maxLocalTurnDegPerSec": 4.740003564458961,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.348916676819302
+      },
+      {
+        "pair": "cerv1–skull",
+        "bottomAddedRotationDeg": 2.752555141611004,
+        "maxAddedRotationDeg": 2.752555141611004,
+        "maxLocalTurnDegPerFrame": 0.02914801892080712,
+        "maxLocalTurnDegPerSec": 2.993546499033135,
+        "maxWorldMeshOriginShiftMmPerFrame": 6.3634303356355115
+      }
+    ],
+    "pivotClosureMm": 3.3306690738754696e-13,
+    "headOrientationErrorDeg": 0.0003618671028787866,
+    "nonCervicalAndHeadMaxMatrixDeltaFrom10": 0,
+    "headMaxRotationDeltaFrom10Deg": 0.000007636383641665691,
+    "exactCycleClosure": true
+  }
+}
