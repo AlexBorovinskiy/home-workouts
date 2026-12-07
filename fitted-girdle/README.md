@@ -11,3 +11,8 @@ Claude `3844e39a665f6ffedd9b9ff9f134deb3607e8290`. Контроль
 движения `e487fe6d6c4e7ab74698caaf542ad1cc5e3f42052f13688b6118375873a2ca51`.
 
 [Контракт пакета](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7483218948) · [Инструмент интеграции](https://github.com/AlexBorovinskiy/home-workouts/blob/ca215a694d46dcc23e274fac5d1829e9f4a1ef85/qa/apply-squat-mvp-shoulder-girdle.mjs).
+
+Chromium воспроизвёл весь цикл с паузой и точным возвратом в стойку.
+Проверены 106 пар поверхностей на каждом из 337 кадров. Их результаты
+совпадают с `11403d5`. Унаследованные пересечения плечевой и локтевой
+костей присутствуют в 139 кадрах для каждой стороны.
