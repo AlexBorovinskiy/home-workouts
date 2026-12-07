@@ -5,7 +5,7 @@ import {visualSquatMeshKey} from './ct-visual-squat-orbit.mjs';
 const sides = ['R', 'L'];
 const armLinks = ['upperarm', 'forearm', 'hand'];
 const cervicalChain = ['cerv7', 'cerv6', 'cerv5', 'cerv4', 'cerv3', 'cerv2', 'cerv1', 'skull'];
-const cervicalWeights = [4.1, 12.3, 17.1, 19.4, 14.9, 9.5, 13.7, 6.3];
+const defaultCervicalWeights = [4.1, 12.3, 17.1, 19.4, 14.9, 9.5, 13.7, 6.3];
 
 function uniqueBone(entries, group, body) {
   const found = entries.filter(row => row.group === group && row.body === body);
@@ -81,6 +81,7 @@ function quaternionOf(THREE, matrix) {
 /** Add a visual arm raise and gaze to the nominal poses without changing the source clock. */
 export function applyCtV5dR4Appendages({
   THREE, track, reference, clavicleDeg = 5, scapulaDeg = 12, gazeDownDeg = 10, rightArmSwivel = null,
+  cervicalWeights = defaultCervicalWeights,
 }) {
   if (reference?.schema !== 'ct-v5d-r4-appendage-reference-v1' || reference.rigReference !== track.rigReference) {
     throw Error('Appendage anchors must match the archived CT registration');
@@ -202,6 +203,7 @@ export function applyCtV5dR4Appendages({
   return {...track, frames, appendages: {
     clavicleDeg, scapulaDeg, gazeDownDeg,
     ...(rightArmSwivel && {rightArmSwivel}),
+    ...(cervicalWeights !== defaultCervicalWeights && {cervicalWeights}),
     method: 'Depth-synchronised visual arm raise with fixed fitted pivots and cervical gaze correction',
     source: 'Archived standing CT/AAH attachment coordinates and native arm-raise axes',
   }};
