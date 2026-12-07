@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {copyFile, mkdir, readFile, readdir, writeFile} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
-import {Matrix4, Vector3} from '../opensim-lab/vendor/three-anatomy.mjs';
+import {Matrix4} from '../opensim-lab/vendor/three-anatomy.mjs';
+import {createCtThoraxReflection} from './ct-thorax-reflection.mjs';
 
 const [control, packageFile, output] = process.argv.slice(2);
 assert(control && packageFile && output, 'Pass the 66b7c24 replay directory, the thorax mirror JSON and an output directory');
@@ -43,29 +44,16 @@ const pairs = patch.meshIds.map(id => {
 const sternum = replay.meshes.findIndex(mesh => mesh.id.startsWith('[') && JSON.parse(mesh.id)[2] === 'sternum');
 assert(sternum >= 0);
 
-// The package fits the plane n·p = d in row 0. Carry it with the sternum.
 const plane = patch.plane_world_row0;
-const [x, y, z] = plane.normal;
-assert(Math.abs(new Vector3(x, y, z).length() - 1) < 1e-10);
-assert(Number.isFinite(plane.offset_m));
-const d = plane.offset_m;
-const worldReflection = new Matrix4().set(
-  1 - 2 * x * x, -2 * x * y, -2 * x * z, 2 * d * x,
-  -2 * y * x, 1 - 2 * y * y, -2 * y * z, 2 * d * y,
-  -2 * z * x, -2 * z * y, 1 - 2 * z * z, 2 * d * z,
-  0, 0, 0, 1,
-);
 const matrix = value => new Matrix4().fromArray(value);
-const initialSternum = matrix(replay.frames[0].matrices[sternum]);
-const localPlane = initialSternum.clone().invert().multiply(worldReflection).multiply(initialSternum);
+const reflectionAt = createCtThoraxReflection(replay.frames[0].matrices[sternum], plane);
 const localMeshReflection = new Matrix4().makeScale(1, 1, -1);
 let maxFormulaResidual = 0;
 let maxDeterminantError = 0;
 const frames = replay.frames.map((frame, i) => {
   const row = patch.frames[i];
   assert.equal(row.length, pairs.length);
-  const chest = matrix(frame.matrices[sternum]);
-  const reflection = chest.clone().multiply(localPlane).multiply(chest.invert());
+  const reflection = reflectionAt(frame.matrices[sternum]);
   const matrices = [...frame.matrices];
   for (const [j, {left, right}] of pairs.entries()) {
     const delivered = row[j];

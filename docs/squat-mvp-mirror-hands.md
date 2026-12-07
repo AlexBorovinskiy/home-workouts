@@ -34,3 +34,19 @@ node qa/apply-squat-mvp-thorax-mirror.mjs 66b7c24 thorax_mirror_left_66b7c24.jso
 ```
 
 [Пакет и положение плоскости](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7481992801).
+
+## Согласованное движение плечевого пояса
+
+Пакет `shoulder_girdle_matrices_11403d5.json` из `3844e39`
+применяется к распакованному плееру `11403d5`. Проверка фиксирует
+SHA256 входных данных, 64 идентификатора, общие 337 времён,
+опорную стойку, точный возврат и отражение левой цепи в системе
+грудины. Поля `source` в экспорте унаследовали прежние названия.
+Основание для привязки — зафиксированная версия пакета, исходный
+SHA256 и проверки самих матриц.
+
+```bash
+node qa/apply-squat-mvp-shoulder-girdle.mjs 11403d5 shoulder_girdle_matrices_11403d5.json fitted-girdle
+```
+
+[Результат Claude и контракт пакета](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7483218948).
