@@ -85,24 +85,36 @@
       // Reflection flips orientation, so reverse the winding of each reflected triangle.
       const positions = mirrorZ ? new Float32Array(original.length) : original;
       if (mirrorZ) {
-        for (let offset = 0; offset < positions.length; offset += 9) {
-          for (let corner = 0; corner < 3; corner++) {
-            const from = offset + ((3 - corner) % 3) * 3;
-            const to = offset + corner * 3;
-            positions[to] = original[from];
-            positions[to + 1] = original[from + 1];
-            positions[to + 2] = -original[from + 2];
+        if (source.indicesLE) {
+          positions.set(original);
+          for (let i = 2; i < positions.length; i += 3) positions[i] = -positions[i];
+        } else {
+          for (let offset = 0; offset < positions.length; offset += 9) {
+            for (let corner = 0; corner < 3; corner++) {
+              const from = offset + ((3 - corner) % 3) * 3;
+              const to = offset + corner * 3;
+              positions[to] = original[from];
+              positions[to + 1] = original[from + 1];
+              positions[to + 2] = -original[from + 2];
+            }
           }
         }
       }
       const buffer = new THREE.BufferGeometry();
       buffer.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       if (source.indicesLE) {
-        if (mirrorZ || ![16, 32].includes(source.indexBits)) throw Error('Некорректный формат индексов ' + id + '.');
+        if (![16, 32].includes(source.indexBits)) throw Error('Некорректный формат индексов ' + id + '.');
         const IndexArray = source.indexBits === 16 ? Uint16Array : Uint32Array;
         const index = new IndexArray(decode(source.indicesLE));
         if (index.length !== source.indexCount || index.length % 3 || index.some(value => value >= source.positionCount)) {
           throw Error('Некорректные индексы ' + id + '.');
+        }
+        if (mirrorZ) {
+          for (let i = 0; i < index.length; i += 3) {
+            const second = index[i + 1];
+            index[i + 1] = index[i + 2];
+            index[i + 2] = second;
+          }
         }
         buffer.setIndex(new THREE.BufferAttribute(index, 1));
       }
