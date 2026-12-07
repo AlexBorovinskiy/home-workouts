@@ -1,0 +1,56 @@
+{
+ "purpose": "MVP-12 review: balance vs standing shoulder offset (r5 frames, trunk_arms r3)",
+ "rows": [
+  {
+   "shoulder_offset_mm": 0.0,
+   "equiv_lean_deg": 0.0,
+   "standing_trunk_line_pitch_needed_deg": 9.119162334967963e-17,
+   "bottom_trunk_line_pitch_arms_forward_deg": 22.93893687078725,
+   "bottom_visual_trunk_pitch_deg": 22.93893687078725,
+   "shoulder_bottom": [
+    0.015507290728800915,
+    0.024947714781673402,
+    0.0
+   ],
+   "hand_bottom": [
+    0.6355072907288009,
+    0.024947714781673364,
+    0.0
+   ]
+  },
+  {
+   "shoulder_offset_mm": 71.58,
+   "equiv_lean_deg": 7.837727504438056,
+   "standing_trunk_line_pitch_needed_deg": -7.837727504438056,
+   "bottom_trunk_line_pitch_arms_forward_deg": 15.101209366349188,
+   "bottom_visual_trunk_pitch_deg": 22.938936870787245,
+   "shoulder_bottom": [
+    0.015507290728800915,
+    0.024947714781673402,
+    0.0
+   ],
+   "hand_bottom": [
+    0.6355072907288009,
+    0.024947714781673364,
+    0.0
+   ]
+  },
+  {
+   "shoulder_offset_mm": 19.91,
+   "equiv_lean_deg": 2.19269616664724,
+   "standing_trunk_line_pitch_needed_deg": -2.1926961666472407,
+   "bottom_trunk_line_pitch_arms_forward_deg": 20.74624070414,
+   "bottom_visual_trunk_pitch_deg": 22.93893687078724,
+   "shoulder_bottom": [
+    0.015507290728800888,
+    0.024947714781673458,
+    0.0
+   ],
+   "hand_bottom": [
+    0.6355072907288009,
+    0.02494771478167342,
+    0.0
+   ]
+  }
+ ]
+}

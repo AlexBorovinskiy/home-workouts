@@ -13,8 +13,12 @@ HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.join(HERE,'..')
 FR_IN=os.environ.get('FRAMES','squat_frames_v5d_r4.json'); F=json.load(open(os.path.join(ROOT,'results',FR_IN)))
 M=dict(hat=0.678,thigh=0.100,shank=0.0465,arms=0.10); M['ht']=M['hat']-M['arms']
 SH_LEN=0.52; ARM_COM=0.32; ARM_LEN=0.62; HAT_COM=0.34
+# MVP-12: constant forward offset (mm) of the visual shoulder line from the trunk line at standing (player +X forward);
+# the head+trunk COM and the shoulder move with it (rigid upper-spine lean about the hip line).
+SH_DX=float(os.environ.get('SH_DX_MM','0'))/1000.0
 X_HT=(M['hat']*HAT_COM-M['arms']*(SH_LEN-ARM_COM))/M['ht']      # head+trunk COM above the hip line (arms hanging gives HAT_COM)
-def unit_trunk(th): t=np.radians(th); return np.array([np.sin(t),np.cos(t),0.0])
+LEAN=np.degrees(np.arctan2(SH_DX,SH_LEN))
+def unit_trunk(th): t=np.radians(th+LEAN); return np.array([np.sin(t),np.cos(t),0.0])
 def com_x(f,th,flex):
     H=np.array([f['pelvis']['hip_centre_right'][0],f['pelvis']['hip_centre_right'][1],0.0])
     legs_x=f['com'][0]*(M['hat']+M['thigh']+M['shank'])-M['hat']*(H[0]+HAT_COM*np.sin(np.radians(f['pelvis']['trunk_pitch_deg'])))
@@ -37,7 +41,7 @@ for f in fr:
 def last(s): return max([r for r in rows if r['schedule']==s],key=lambda r:r['drop_mm'])
 summ={s:dict(bottom_trunk_pitch_deg=last(s)['trunk_pitch_deg'],legs_solve_trunk_deg=last(s)['trunk_pitch_legs_deg'],shoulder_bottom=last(s)['shoulder'],hand_bottom=last(s)['hand']) for s in ('arms_hanging','arms_forward_ramp','arms_forward_full')}
 check=max(abs(r['trunk_pitch_deg']-r['trunk_pitch_legs_deg']) for r in rows if r['schedule']=='arms_along_trunk')
-out=dict(revision=2,changes_r2=['all 337 r4 rows per schedule incl. ascent (QA MVP-06)'],source='results/'+FR_IN,masses=M,lengths=dict(shoulder_above_hip_m=SH_LEN,arm_com_from_shoulder_m=ARM_COM,arm_length_m=ARM_LEN,head_trunk_com_m=X_HT),
+out=dict(revision=3,shoulder_offset_mm=SH_DX*1000,equiv_lean_deg=float(LEAN),changes_r2=['all 337 r4 rows per schedule incl. ascent (QA MVP-06)'],source='results/'+FR_IN,masses=M,lengths=dict(shoulder_above_hip_m=SH_LEN,arm_com_from_shoulder_m=ARM_COM,arm_length_m=ARM_LEN,head_trunk_com_m=X_HT),
          arms_hanging_reproduces_leg_solve_deg=check,summary=summ,rows=rows)
 json.dump(out,open(os.path.join(ROOT,'results',os.environ.get('OUT','trunk_arms_r4.json')),'w'),indent=1)
 print('arms along trunk vs leg solve max diff %.2e deg'%check); print('rows per schedule',len([r for r in rows if r['schedule']=='arms_forward_ramp']))
