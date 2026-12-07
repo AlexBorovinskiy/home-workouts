@@ -1,0 +1,39 @@
+{
+  "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+  "meshes": 160,
+  "frames": 337,
+  "originalGeometrySha256": "7b58ad7ee0fb2bc293c82bfaa816ba7ed26ce19b99d25dfa395b577462c93aa0",
+  "scriptAndPageBytes": 6753193,
+  "files": [
+    {
+      "file": "index.html",
+      "bytes": 6832
+    },
+    {
+      "file": "viewer.js",
+      "bytes": 14723
+    },
+    {
+      "file": "three-offline.js",
+      "bytes": 834637
+    },
+    {
+      "file": "fflate.js",
+      "bytes": 32665
+    },
+    {
+      "file": "phone-motion.js",
+      "bytes": 4401005
+    },
+    {
+      "file": "phone-geometry.js",
+      "bytes": 1462879
+    },
+    {
+      "file": "phone-load.js",
+      "bytes": 452
+    }
+  ],
+  "motionSha256": "f461d6841151de2bae4ba1b2389573b738a56f289a7988159fc20ba5a161894c",
+  "candidateSourceCommit": "c5c5f33f44a49b0f4074430567f3eb07a7c091bf"
+}
