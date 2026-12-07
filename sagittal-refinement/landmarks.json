@@ -1,0 +1,142 @@
+{
+  "baselineMotionSha256": "117c955a0df66455ca261d82bb832eaf5c9b5121dbbafc37b92e43c948b6ec08",
+  "landmarkFittingReplaySha256": "e487fe6d6c4e7ab74698caaf542ad1cc5e3f42052f13688b6118375873a2ca51",
+  "landmarkProvenance": {
+    "GH": "B57 calibrated GH0 transformed into right humerus mesh space and reflected for the replay left",
+    "hip": "archived r5 bilateral replay hip centres",
+    "skull": "both raw vertex mean and area-weighted triangle centroid of the source CT skull mesh"
+  },
+  "landmarksLocalMm": {
+    "rightGhLocal": [
+      0.7448191558023077,
+      -1.678876779924489,
+      1.480634770713177
+    ],
+    "leftGhLocal": [
+      0.7448191558023077,
+      -1.678876779924489,
+      -1.480634770713177
+    ],
+    "skullVertexMeanLocal": [
+      30.232387897215865,
+      113.87925555475007,
+      7.452231010229138
+    ],
+    "skullAreaCentroidLocal": [
+      29.273454717257362,
+      114.62160293108124,
+      7.3931820475024645
+    ]
+  },
+  "baselineStance": {
+    "skullPitchVsArchivedNeutralDeg": -9.982077463234903,
+    "worldMm": {
+      "GH_R": [
+        82.9234467985396,
+        557.1461498214426,
+        181.32667557993202
+      ],
+      "GH_L": [
+        87.4786060542941,
+        552.8135760374063,
+        -180.68765067162275
+      ],
+      "GHMid": [
+        85.20102642641686,
+        554.9798629294245,
+        0.31951245415463847
+      ],
+      "hipMid": [
+        12.445273451904296,
+        -7.618451807406137,
+        0.0
+      ],
+      "skullVertexMean": [
+        138.59238360024585,
+        764.5051672032049,
+        -9.394945573985954
+      ],
+      "skullAreaCentroid": [
+        137.77737770290685,
+        765.4007969515528,
+        -9.482877319949921
+      ]
+    },
+    "GHMidMinusHipWorldXmm": 72.75575297451256,
+    "skullVertexMeanMinusGHMidWorldXmm": 53.39135717382898,
+    "skullAreaCentroidMinusGHMidWorldXmm": 52.576351276489994
+  },
+  "candidateMotionSha256": "a46ed9fe329e25531f91ab8c6c1dd3f1e78e30fdbcf018a7b7c97f8720312163",
+  "candidateStance": {
+    "skullPitchVsArchivedNeutralDeg": 4.01792253676432,
+    "worldMm": {
+      "GH_R": [
+        26.778185793942278,
+        562.7053631799432,
+        166.81540403241115
+      ],
+      "GH_L": [
+        31.829980000055297,
+        559.8257663794521,
+        -166.76948022202657
+      ],
+      "GHMid": [
+        29.30408289699879,
+        561.2655647796977,
+        0.022961905192298016
+      ],
+      "hipMid": [
+        12.445273451904296,
+        -7.618451807406137,
+        0.0
+      ],
+      "skullVertexMean": [
+        47.287639111808645,
+        783.2978194545051,
+        -9.394945574098701
+      ],
+      "skullAreaCentroid": [
+        46.2801699262551,
+        783.9696774000435,
+        -9.482877320061045
+      ]
+    },
+    "GHMidMinusHipWorldXmm": 16.858809445094494,
+    "skullVertexMeanMinusGHMidWorldXmm": 17.983556214809855,
+    "skullAreaCentroidMinusGHMidWorldXmm": 16.976087029256306
+  },
+  "within20mm": {
+    "GHMidMinusHipWorldXmm": true,
+    "skullVertexMeanMinusGHMidWorldXmm": true,
+    "skullAreaCentroidMinusGHMidWorldXmm": true
+  },
+  "matchedDeepFrames": 85,
+  "deepFrameInterval": [
+    126,
+    210
+  ],
+  "matchedLowerMeshesAllFrames": 44,
+  "peakPelvisDropMm": 446.31262514971297,
+  "stanceAndReturnMatricesIdentical": true,
+  "skullForwardRelativePitchDeg": 13.999999999998996,
+  "axialCheck": {
+    "measuredStanceAnglesDeg": {
+      "lumbar2/lumbar1": 0.9999999999999857,
+      "lumbar1/thoracic12": 1.0000000000000555,
+      "thoracic11/thoracic10": 1.5000000000000782,
+      "thoracic10/thoracic9": 1.500000000000137,
+      "thoracic9/thoracic8": 1.5000000000000013,
+      "thoracic8/thoracic7": 1.5000000000000895,
+      "thoracic7/thoracic6": 1.500000000000269,
+      "thoracic6/thoracic5": 1.5000000000003193,
+      "thoracic5/thoracic4": 1.50000000000117,
+      "thoracic4/thoracic3": 1.4999999999986728,
+      "thoracic1/cerv7": 1.000000000000084,
+      "cerv7/cerv6": 1.0000000000000557,
+      "cerv6/cerv5": 1.0000000000000566,
+      "cerv1/skull": -3.000000000000171
+    },
+    "checkedAxialJoints": 25,
+    "maxAngleErrorFromSpecifiedFadeDeg": 1.3342660309945131e-12
+  }
+}
