@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import * as THREE from '../opensim-lab/vendor/three-anatomy.mjs';
 import {applyCtV5dR4Appendages} from './ct-v5d-r4-appendages.mjs';
 import {buildCtV5dR4Spine, ctV5dR4ArchivedHip} from './ct-v5d-r4-spine.mjs';
+import {applyCtV5dR5StandingPosture} from './ct-v5d-r5-standing-posture.mjs';
 
 const sourceCommit = 'cc7d6f65a1d58d902d168050c1b3f79180124bbf';
 const pins = {
@@ -17,7 +18,7 @@ const pins = {
   'symplane.json': 'e53927a9315c1ef5a527e6d69359bbc6160b5189ddee72cc9f345ea9e65e3573',
   'lower.js': 'f2c63619a5804dd8b2b03972a116fca30619b34dfe72c0f0b22f3a00d394e218',
 };
-const [input, output, mode] = process.argv.slice(2);
+const [input, output, mode, standingProfile] = process.argv.slice(2);
 assert(input && output, 'Pass the pinned input directory and output directory');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const json = bytes => JSON.parse(bytes.toString('utf8'));
@@ -86,16 +87,21 @@ assert.deepEqual(assets.meshKeys, flexed.meshKeys);
 assert.deepEqual(assets.meshes.map(row => row.id), flexed.meshKeys);
 const moving = {...flexed, frames: flexed.frames.map((frame, i) => ({...frame, shoulderFlexDeg: targets[i].shoulder_flexion_deg}))};
 // CT-mesh clearance calibrations for the r5 visual replay, opt-in for comparison.
-const calibrateNeck = mode === '--upper-clearance';
+const standingAlignment = mode === '--standing-alignment';
+assert(!standingAlignment || standingProfile, 'Pass a JSON object of standing joint offsets in degrees');
+const calibrateNeck = standingAlignment || mode === '--upper-clearance';
 const rightArmSwivel = calibrateNeck || mode === '--shoulder-clearance' ? {
   startDeg: 30,
   fullDeg: moving.frames[bottomIndex].shoulderFlexDeg - moving.frames[bottomIndex].trunkDeg,
   angleDeg: 13,
 } : null;
-const joined = applyCtV5dR4Appendages({
+const articulated = applyCtV5dR4Appendages({
   THREE, track: moving, reference: json(await read('appendage-reference.json')), rightArmSwivel,
   cervicalWeights: calibrateNeck ? [7, 7, 19, 12, 11, 13, 19, 12] : undefined,
 });
+const joined = standingAlignment ? applyCtV5dR5StandingPosture({
+  track: articulated, topology, offsetsDeg: json(await readFile(standingProfile)),
+}) : articulated;
 
 const prefix = 'window.CT_REPLAY = ';
 const lowerText = inputs['lower.js'].toString('utf8');
@@ -126,6 +132,7 @@ const bottom = joined.frames[bottomIndex];
 const upperReport = {
   bent: spineReport, meshCount: meshes.length, patellaCount: lower.filter(mesh => mesh.geometry === 'patella').length,
   appendageMethod: joined.appendages, bottomAppendages: bottom.appendages,
+  ...(joined.standingPosture && {standingPosture: joined.standingPosture}),
   maxArmClosureMm: Math.max(...joined.frames.flatMap(frame => frame.appendages ?
     Object.values(frame.appendages.jointClosureMm).flatMap(Object.values) : [0])),
   upperAssetManifestSha256: digest(await read('upper-assets.json')),
