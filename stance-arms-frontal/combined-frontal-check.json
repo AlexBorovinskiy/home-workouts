@@ -1,0 +1,66 @@
+{
+  "sourceMotionSha256": "b22d7fe56ed1990eec7cd731dd9024809c6358571bacb790776a28e82d268a10",
+  "candidateMotionSha256": "2eb9258aed4bd3b174f3106e565c554c86227e571c4321b7327dc2618ad1d222",
+  "frames": 337,
+  "checkedGeometryChunks": 13,
+  "exactLowerMatricesPerFrame": 46,
+  "checkedArmAndGirdleMatricesPerFrame": 64,
+  "maxSternumLocalArmMatrixDelta": 5.551115123125783e-16,
+  "exactStandingReturn": true,
+  "centroidConvention": "Mean of the original CT triangle corners",
+  "centroidZMm": {
+    "lumbar5": {
+      "before": -2.4492541517980366,
+      "after": -2.4492541517980366
+    },
+    "lumbar4": {
+      "before": -2.209254882143001,
+      "after": -2.468110092054372
+    },
+    "lumbar3": {
+      "before": -1.5870950499145668,
+      "after": -2.58350727748323
+    },
+    "lumbar2": {
+      "before": 0.8050419686098037,
+      "after": -1.3882382044557335
+    },
+    "lumbar1": {
+      "before": 3.9969302484940057,
+      "after": 0.10176314501407518
+    },
+    "thoracic12": {
+      "before": 5.954810962458819,
+      "after": 0.17551319524094144
+    },
+    "thoracic9": {
+      "before": 9.028219815958142,
+      "after": -1.478608966483656
+    },
+    "thoracic5": {
+      "before": 18.531407903522382,
+      "after": 2.519897723766519
+    },
+    "thoracic1": {
+      "before": 20.34099998509046,
+      "after": 0.05100971024891987
+    },
+    "cerv1": {
+      "before": 21.69760367276764,
+      "after": -4.244232412846381
+    },
+    "skull": {
+      "before": 19.277004871599,
+      "after": -9.727724120338275
+    }
+  },
+  "t1LevelPlaneZMm": {
+    "before": 19.837062714037778,
+    "after": -0.45222100279296407
+  },
+  "thoraxRollDeg": {
+    "before": 3.034319016216183,
+    "after": 0.011286861951335799
+  },
+  "meetsFrontalTargets": true
+}

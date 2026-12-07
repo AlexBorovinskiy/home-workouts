@@ -1,0 +1,27 @@
+{
+  "stanceRightWristDisplacementMm": 105.22125920861835,
+  "framesAtOrAbove60PercentDepthWithExactOldArmMatrices": 85,
+  "pairs": 232,
+  "frames": 337,
+  "verification": "Distances between world bounding boxes of original meshes. A positive value is a conservative lower bound on surface distance.",
+  "clearance": {
+    "control": {
+      "lowerBoundMm": 0.0,
+      "frame": 109,
+      "armMesh": "[\"AAH\",\"right\",\"RA2R\",null,\"radius.vtp\",\"mesh\"]",
+      "legMesh": "femur-r"
+    },
+    "armAdduction": {
+      "lowerBoundMm": 0.0,
+      "frame": 90,
+      "armMesh": "[\"AAH\",\"left\",\"LA2R\",null,\"radius_l.vtp\",\"mesh\"]",
+      "legMesh": "femur-l"
+    },
+    "combined": {
+      "lowerBoundMm": 0.0,
+      "frame": 95,
+      "armMesh": "[\"AAH\",\"left\",\"LA2R\",null,\"radius_l.vtp\",\"mesh\"]",
+      "legMesh": "femur-l"
+    }
+  }
+}

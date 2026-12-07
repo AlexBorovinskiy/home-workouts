@@ -1,0 +1,25 @@
+{
+  "model": "standing geometry only, registered pivots, sagittal extension 0 to 1.5 degrees at each listed joint",
+  "beforeMm": [
+    72.75575297478562,
+    53.39135717396842
+  ],
+  "allAtMaxMm": [
+    46.4836480694261,
+    14.323448781941625
+  ],
+  "boundedLeastErrorMm": [
+    46.03247294951826,
+    19.96484403809951
+  ],
+  "anglesDeg": {
+    "L1_L2_IVDjnt": 1.5,
+    "T12_L1_IVDjnt": 1.5,
+    "T11_T12_IVDjnt": 1.5,
+    "T10_T11_IVDjnt": 1.5,
+    "T3_T4_IVDjnt": 1.4999999999319633,
+    "T2_T3_IVDjnt": 1.4999999999226625,
+    "T1_T2_IVDjnt": 1.7590604178502875e-11
+  },
+  "meetsBothPlumbTargets": false
+}
