@@ -19,3 +19,18 @@ node qa/build-squat-mvp-mirrored-arms.mjs b57fb9a shoulder_girdle_matrices_b57.j
 
 Сборка предназначена для дальнейшей проверки стыка пояса с грудной
 клеткой. [Матрицы и метод Claude](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7480554253).
+
+## Отражение относительно грудной клетки
+
+Пакет из `db05b7b` переносит левую руку, лопатку и ключицу на среднюю
+плоскость грудной клетки. Плоскость задана в системе грудины и движется
+с ней. Входом служит распакованная сборка `66b7c24`. Для всех 337
+кадров сборщик сверяет матрицы пакета с формулой отражения и применяет
+32 матрицы точно по идентификаторам поверхностей. Матрицы остальных
+128 поверхностей, сетки и файлы плеера взяты из входной сборки.
+
+```bash
+node qa/apply-squat-mvp-thorax-mirror.mjs 66b7c24 thorax_mirror_left_66b7c24.json thorax-mirror
+```
+
+[Пакет и положение плоскости](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7481992801).
