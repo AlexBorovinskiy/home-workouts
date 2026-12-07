@@ -67,7 +67,7 @@ def hip_gaps(matrices, centres, femur, pelvis):
     for (fem_pose, pel_pose), centre in zip(matrices, centres, strict=True):
         rel = np.linalg.solve(pel_pose, fem_pose)
         a_to_b = a @ rel[:3, :3].T + rel[:3, 3]
-        gap_a, near_a = tree_b.query(a_to_b)
+        gap_a, near_a = tree_b.query(a_to_b, distance_upper_bound=.035)
         in_a = gap_a < .015
         b_to_a = (b - rel[:3, 3]) @ rel[:3, :3]
         gap_b, near_b = tree_a.query(b_to_a, distance_upper_bound=.015)
@@ -77,7 +77,10 @@ def hip_gaps(matrices, centres, femur, pelvis):
                   signed_nearest(gap_b[in_b], b_to_a[in_b] - a[near_b[in_b]], na[near_b[in_b]]).min())
         local_centre = np.linalg.solve(fem_pose, np.r_[centre, 1])[:3]
         neck = np.linalg.norm(a - local_centre, axis=1) > .028
-        result.append([float(art * 1000), float(gap_a[neck].min() * 1000)])
+        clearance = gap_a[neck].min()
+        if not np.isfinite(clearance):
+            clearance = tree_b.query(a_to_b[neck])[0].min()
+        result.append([float(art * 1000), float(clearance * 1000)])
     return np.asarray(result)
 
 
