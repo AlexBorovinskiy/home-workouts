@@ -5,10 +5,11 @@ import {join, resolve} from 'node:path';
 import {MathUtils, Matrix4, Vector3} from '../opensim-lab/vendor/three-anatomy.mjs';
 import {applyCtV5dR5StandingPosture} from './ct-v5d-r5-standing-posture.mjs';
 
-const [control, spineFile, retractionFile, zeroFile, output] = process.argv.slice(2);
+const [control, spineFile, retractionFile, zeroFile, output, refinement] = process.argv.slice(2);
 assert(control && spineFile && retractionFile && zeroFile && output,
   'Pass the 50cd302 player, registered spine track, Claude package, its zero-retraction export and an output directory');
 assert.notEqual(resolve(control), resolve(output));
+assert(refinement === undefined || refinement === '--claude-refinement-7488347168');
 const sourceBuild = '50cd3022827bea6c2a9c40928f3bd09bcb4e7f62';
 const sourceMotionSha256 = '117c955a0df66455ca261d82bb832eaf5c9b5121dbbafc37b92e43c948b6ec08';
 const packageCommit = 'b06bc4b5bc0092794b45d995f09e40c64020ce6c';
@@ -58,6 +59,14 @@ const slots = spine.meshKeys.map(id => index.get(id));
 assert(slots.every(Number.isInteger) && new Set(slots).size === 118);
 const offsetsDeg = {L1_L2_IVDjnt: 1, T12_L1_IVDjnt: 1};
 for (let upper = 11; upper >= 4; upper--) offsetsDeg[`T${upper}_T${upper + 1}_IVDjnt`] = 1.5;
+if (refinement) {
+  delete offsetsDeg.T11_T12_IVDjnt;
+  offsetsDeg.T3_T4_IVDjnt = 1.5;
+  offsetsDeg.auxt1jnt = 1;
+  offsetsDeg.aux7jnt = 1;
+  offsetsDeg.aux6jnt = 1;
+  offsetsDeg.aux1jnt = -3;
+}
 
 const anchors = {...spine.frames[0].anchors};
 for (const joint of Object.keys(offsetsDeg)) {
@@ -123,7 +132,7 @@ assert(frames.every((frame, i) => unchangedSlots.every(j => frame.matrices[j] ==
 
 const motion = prefix + JSON.stringify({...replay, frames}) + ';\n';
 const report = {...previous, mode: 'fitted-girdle-sagittal-stance', motionSha256: digest(motion),
-  sagittalPosture: {...corrected.standingPosture, sourceBuild, sourceMotionSha256, reviewCommentId: 7487470043,
+  sagittalPosture: {...corrected.standingPosture, sourceBuild, sourceMotionSha256, reviewCommentId: refinement ? 7488347168 : 7487470043,
     fadeDepthFraction, exactDeepFrames, unchangedMeshesPerFrame: unchangedSlots.length,
     retraction: {packageCommit, packageSha256, zeroPackageSha256, meshCount: girdleSlots.length,
       rotationDeg: 12, posteriorTiltDeg: 5, method: 'World transform of Claude retraction export relative to zero export'}},
