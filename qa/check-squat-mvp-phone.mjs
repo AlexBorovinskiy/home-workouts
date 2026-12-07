@@ -27,6 +27,13 @@ try {
     return route.abort();
   });
   await page.goto(url, {waitUntil: 'load', timeout: 90000});
+  const cdnNotice = origin === 'https://rawcdn.githack.com' && (await page.title()).startsWith('External Content Notice');
+  if (cdnNotice) {
+    errors.length = 0;
+    external.length = 0;
+    consoleErrors.length = 0;
+    await page.getByRole('button', {name: 'Open the page', exact: true}).tap();
+  }
   try {
     await page.waitForFunction(() => window.getCtReplayState, null, {timeout: 10000});
   } catch {
@@ -78,5 +85,5 @@ try {
   console.log(JSON.stringify({url, engine: type, profile: 'iPhone 13 viewport and touch',
     meshes: initial.meshCount, frames: initial.frameCount, triangles: initial.triangles,
     depthMm: bottom.depthMm, exactReturn: true, drag: true, scrub: true, videoLinks: clipLinks.length,
-    externalRequests: external.length, ...timings}, null, 2));
+    externalRequests: external.length, cdnNotice, ...timings}, null, 2));
 } finally { await browser.close(); }

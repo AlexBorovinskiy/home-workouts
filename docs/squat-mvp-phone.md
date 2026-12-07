@@ -34,5 +34,8 @@ node qa/render-squat-mvp-clips.mjs http://127.0.0.1:39072/index.html phone
 каталога с MP4, если видео обслуживает отдельный сервер. Каталог должен
 отвечать на запросы диапазонов с типом `video/mp4`.
 
+При первом открытии публикации rawcdn.githack.com показывает экран
+«External Content Notice». Кнопка «Open the page» открывает плеер.
+
 КТ-поверхности предоставлены BoneHub по CC BY 4.0. Лицензии Three.js и
 fflate входят в комплект.
