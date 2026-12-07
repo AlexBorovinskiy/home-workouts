@@ -85,7 +85,15 @@ assert.equal(assets.archivedAxialRegistrationsVerified, 9);
 assert.deepEqual(assets.meshKeys, flexed.meshKeys);
 assert.deepEqual(assets.meshes.map(row => row.id), flexed.meshKeys);
 const moving = {...flexed, frames: flexed.frames.map((frame, i) => ({...frame, shoulderFlexDeg: targets[i].shoulder_flexion_deg}))};
-const joined = applyCtV5dR4Appendages({THREE, track: moving, reference: json(await read('appendage-reference.json'))});
+// CT-mesh clearance calibration for the r5 visual replay, opt-in for comparison.
+const rightArmSwivel = mode === '--shoulder-clearance' ? {
+  startDeg: 30,
+  fullDeg: moving.frames[bottomIndex].shoulderFlexDeg - moving.frames[bottomIndex].trunkDeg,
+  angleDeg: 13,
+} : null;
+const joined = applyCtV5dR4Appendages({
+  THREE, track: moving, reference: json(await read('appendage-reference.json')), rightArmSwivel,
+});
 
 const prefix = 'window.CT_REPLAY = ';
 const lowerText = inputs['lower.js'].toString('utf8');

@@ -79,7 +79,9 @@ function quaternionOf(THREE, matrix) {
 }
 
 /** Add a visual arm raise and gaze to the nominal poses without changing the source clock. */
-export function applyCtV5dR4Appendages({THREE, track, reference, clavicleDeg = 5, scapulaDeg = 12, gazeDownDeg = 10}) {
+export function applyCtV5dR4Appendages({
+  THREE, track, reference, clavicleDeg = 5, scapulaDeg = 12, gazeDownDeg = 10, rightArmSwivel = null,
+}) {
   if (reference?.schema !== 'ct-v5d-r4-appendage-reference-v1' || reference.rigReference !== track.rigReference) {
     throw Error('Appendage anchors must match the archived CT registration');
   }
@@ -89,6 +91,11 @@ export function applyCtV5dR4Appendages({THREE, track, reference, clavicleDeg = 5
   const clavicle = Object.fromEntries(sides.map(side => [side,
     uniqueBone(entries, 'CTShoulder', side + 'A_clavicle').index]));
   const poseMatrix = (frame, index) => readMatrix(THREE, frame.matrices[index]);
+  if (rightArmSwivel && (
+    ![rightArmSwivel.startDeg, rightArmSwivel.fullDeg, rightArmSwivel.angleDeg].every(Number.isFinite) ||
+    rightArmSwivel.fullDeg <= rightArmSwivel.startDeg ||
+    track.frames.some(frame => !Number.isFinite(frame.shoulderFlexDeg) || !Number.isFinite(frame.trunkDeg))
+  )) throw Error('Invalid right arm swivel calibration or missing arm and trunk angles');
   const standing = track.frames[0];
   const upperMove = frame => readMatrix(THREE, frame.upperMove);
   const peakDepth = Math.max(...track.frames.map(frame => frame.pelvisDropMm));
@@ -137,6 +144,29 @@ export function applyCtV5dR4Appendages({THREE, track, reference, clavicleDeg = 5
       for (const point of anchors.arms[side]) point.applyMatrix4(girdle[side].scapula);
     }
     const {transforms, diagnostics} = solveUpper({anchors, progress, headRotation: poseMatrix(frame, skull)});
+    if (rightArmSwivel) {
+      // Rotate the rigid chain about the fitted GH-to-hand line so the hand target
+      // and the relative transforms within the arm stay fixed.
+      const {startDeg, fullDeg, angleDeg} = rightArmSwivel;
+      const relativeFlexDeg = frame.shoulderFlexDeg - frame.trunkDeg;
+      const weight = THREE.MathUtils.smoothstep(relativeFlexDeg, startDeg, fullDeg);
+      const armSwivelDeg = angleDeg * weight;
+      if (armSwivelDeg !== 0) {
+        const points = anchors.arms.R;
+        const arm = transforms.arms.R;
+        const shoulder = points[0];
+        const hand = points[3].clone().applyMatrix4(arm.hand);
+        const axis = hand.sub(shoulder);
+        if (axis.lengthSq() < 1e-12) throw Error('Degenerate right arm swivel axis');
+        const swivel = new THREE.Matrix4().makeRotationAxis(axis.normalize(), THREE.MathUtils.degToRad(armSwivelDeg));
+        swivel.setPosition(shoulder.clone().sub(shoulder.clone().applyMatrix4(swivel)));
+        for (const link of armLinks) arm[link].premultiply(swivel);
+        const posed = [shoulder, ...armLinks.map((link, index) => points[index + 1].clone().applyMatrix4(arm[link]))];
+        diagnostics.arms.R.forwardCosines = posed.slice(1).map((end, index) =>
+          end.clone().sub(posed[index]).normalize().x);
+      }
+      diagnostics.arms.R.swivelDeg = armSwivelDeg;
+    }
     const matrices = entries.map(({group, body, index}) => {
       let correction;
       if (group === 'CTSkull') correction = transforms.head;
@@ -171,6 +201,7 @@ export function applyCtV5dR4Appendages({THREE, track, reference, clavicleDeg = 5
 
   return {...track, frames, appendages: {
     clavicleDeg, scapulaDeg, gazeDownDeg,
+    ...(rightArmSwivel && {rightArmSwivel}),
     method: 'Depth-synchronised visual arm raise with fixed fitted pivots and cervical gaze correction',
     source: 'Archived standing CT/AAH attachment coordinates and native arm-raise axes',
   }};
