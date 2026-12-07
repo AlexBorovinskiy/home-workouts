@@ -1,0 +1,1864 @@
+{
+  "schema": "ct-mvp12-independent-axial-triangle-comparison-v1",
+  "scope": "Full-resolution registered CT triangle crossings at recorded frames only. Both BVH cast orders used. Coplanar or point contact and source intersections are retained. Counts are intersecting triangle pairs, not contact pressure or penetration depth.",
+  "assetsManifestSha256": "07aa4af2bf5b0384054c932edff348c4cf28b1519051da2208b17ad8bcef5220",
+  "baseline": {
+    "folder": "/workspace/artifacts/home-workouts-mvp08b/fitted-girdle",
+    "replaySha256": "e487fe6d6c4e7ab74698caaf542ad1cc5e3f42052f13688b6118375873a2ca51",
+    "source": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+    "revision": 5,
+    "bottomIndex": 168,
+    "frames": 337,
+    "duration": 4.5
+  },
+  "candidate": {
+    "folder": "/workspace/artifacts/home-workouts-mvp12-frontal/candidate",
+    "replaySha256": "94f7bf046f2bd169e9a72a7344aa809e6c477de78829d8701b4a1efb36a585fd",
+    "source": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+    "revision": 5,
+    "bottomIndex": 168,
+    "frames": 337,
+    "duration": 4.5
+  },
+  "primaryPairs": [
+    [
+      "thoracic1",
+      "cerv7"
+    ],
+    [
+      "thoracic2",
+      "thoracic1"
+    ],
+    [
+      "lumbar1",
+      "thoracic12"
+    ],
+    [
+      "thoracic12",
+      "thoracic11"
+    ],
+    [
+      "lumbar5",
+      "lumbar4"
+    ],
+    [
+      "lumbar4",
+      "lumbar3"
+    ],
+    [
+      "lumbar3",
+      "lumbar2"
+    ],
+    [
+      "lumbar2",
+      "lumbar1"
+    ],
+    [
+      "cerv7",
+      "cerv6"
+    ],
+    [
+      "cerv6",
+      "cerv5"
+    ],
+    [
+      "cerv5",
+      "cerv4"
+    ],
+    [
+      "cerv4",
+      "cerv3"
+    ],
+    [
+      "cerv3",
+      "cerv2"
+    ],
+    [
+      "cerv2",
+      "cerv1"
+    ],
+    [
+      "cerv1",
+      "skull"
+    ]
+  ],
+  "ribPairs": [
+    [
+      "thoracic1",
+      "rib1_L"
+    ],
+    [
+      "thoracic2",
+      "rib2_L"
+    ],
+    [
+      "thoracic1",
+      "rib2_L"
+    ],
+    [
+      "thoracic2",
+      "rib1_L"
+    ],
+    [
+      "rib1_L",
+      "rib2_L"
+    ],
+    [
+      "cerv7",
+      "rib1_L"
+    ],
+    [
+      "thoracic1",
+      "rib1_R"
+    ],
+    [
+      "thoracic2",
+      "rib2_R"
+    ],
+    [
+      "thoracic1",
+      "rib2_R"
+    ],
+    [
+      "thoracic2",
+      "rib1_R"
+    ],
+    [
+      "rib1_R",
+      "rib2_R"
+    ],
+    [
+      "cerv7",
+      "rib1_R"
+    ],
+    [
+      "thoracic12",
+      "rib12_L"
+    ],
+    [
+      "thoracic11",
+      "rib11_L"
+    ],
+    [
+      "thoracic12",
+      "rib11_L"
+    ],
+    [
+      "thoracic11",
+      "rib12_L"
+    ],
+    [
+      "rib12_L",
+      "rib11_L"
+    ],
+    [
+      "lumbar1",
+      "rib12_L"
+    ],
+    [
+      "thoracic12",
+      "rib12_R"
+    ],
+    [
+      "thoracic11",
+      "rib11_R"
+    ],
+    [
+      "thoracic12",
+      "rib11_R"
+    ],
+    [
+      "thoracic11",
+      "rib12_R"
+    ],
+    [
+      "rib12_R",
+      "rib11_R"
+    ],
+    [
+      "lumbar1",
+      "rib12_R"
+    ]
+  ],
+  "checkedPairsPerFrame": 39,
+  "checkedFramesPerVariant": 337,
+  "comparison": [
+    {
+      "pair": [
+        "thoracic1",
+        "cerv7"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 6.661338147750939E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic2",
+        "thoracic1"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 6.661338147750939E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "lumbar1",
+        "thoracic12"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic12",
+        "thoracic11"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 6.661338147750939E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "lumbar5",
+        "lumbar4"
+      ],
+      "relativeMotionChanged": true,
+      "maxRelativeMatrixDifference": 0.012851950046162079,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 317,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 337,
+      "triangleMembershipReducedFrames": 337,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 47,
+        "clearedTrianglePairs": 40,
+        "trianglePairCountDelta": 7
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 29,
+        "clearedTrianglePairs": 9,
+        "trianglePairCountDelta": 20
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 47,
+        "clearedTrianglePairs": 40,
+        "trianglePairCountDelta": 7
+      },
+      "maxTrianglePairCountIncrease": 22,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "lumbar4",
+        "lumbar3"
+      ],
+      "relativeMotionChanged": true,
+      "maxRelativeMatrixDifference": 0.013187654190624346,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 214,
+      "reducedFrames": 97,
+      "triangleMembershipIncreasedFrames": 337,
+      "triangleMembershipReducedFrames": 337,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 70,
+        "clearedTrianglePairs": 59,
+        "trianglePairCountDelta": 11
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 35,
+        "clearedTrianglePairs": 44,
+        "trianglePairCountDelta": -9
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 70,
+        "clearedTrianglePairs": 59,
+        "trianglePairCountDelta": 11
+      },
+      "maxTrianglePairCountIncrease": 15,
+      "maxTrianglePairCountReduction": -12
+    },
+    {
+      "pair": [
+        "lumbar3",
+        "lumbar2"
+      ],
+      "relativeMotionChanged": true,
+      "maxRelativeMatrixDifference": 0.013187629233296149,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 337,
+      "triangleMembershipIncreasedFrames": 337,
+      "triangleMembershipReducedFrames": 337,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 59,
+        "clearedTrianglePairs": 98,
+        "trianglePairCountDelta": -39
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 58,
+        "clearedTrianglePairs": 74,
+        "trianglePairCountDelta": -16
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 59,
+        "clearedTrianglePairs": 98,
+        "trianglePairCountDelta": -39
+      },
+      "maxTrianglePairCountIncrease": -16,
+      "maxTrianglePairCountReduction": -43
+    },
+    {
+      "pair": [
+        "lumbar2",
+        "lumbar1"
+      ],
+      "relativeMotionChanged": true,
+      "maxRelativeMatrixDifference": 0.013187709431598155,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 337,
+      "triangleMembershipIncreasedFrames": 337,
+      "triangleMembershipReducedFrames": 337,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 84,
+        "clearedTrianglePairs": 86,
+        "trianglePairCountDelta": -2
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 86,
+        "clearedTrianglePairs": 99,
+        "trianglePairCountDelta": -13
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 84,
+        "clearedTrianglePairs": 86,
+        "trianglePairCountDelta": -2
+      },
+      "maxTrianglePairCountIncrease": -2,
+      "maxTrianglePairCountReduction": -13
+    },
+    {
+      "pair": [
+        "cerv7",
+        "cerv6"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 4.440892098500626E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "cerv6",
+        "cerv5"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 6.661338147750939E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "cerv5",
+        "cerv4"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 4.440892098500626E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "cerv4",
+        "cerv3"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 4.440892098500626E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "cerv3",
+        "cerv2"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "cerv2",
+        "cerv1"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "cerv1",
+        "skull"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic1",
+        "rib1_L"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 4.440892098500626E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic2",
+        "rib2_L"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 6.661338147750939E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic1",
+        "rib2_L"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 6.661338147750939E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic2",
+        "rib1_L"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 6.661338147750939E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "rib1_L",
+        "rib2_L"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 6.661338147750939E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "cerv7",
+        "rib1_L"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic1",
+        "rib1_R"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 6.661338147750939E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic2",
+        "rib2_R"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic1",
+        "rib2_R"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 6.661338147750939E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic2",
+        "rib1_R"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 6.661338147750939E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "rib1_R",
+        "rib2_R"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 6.661338147750939E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "cerv7",
+        "rib1_R"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic12",
+        "rib12_L"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic11",
+        "rib11_L"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic12",
+        "rib11_L"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic11",
+        "rib12_L"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "rib12_L",
+        "rib11_L"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "lumbar1",
+        "rib12_L"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic12",
+        "rib12_R"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic11",
+        "rib11_R"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic12",
+        "rib11_R"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 4.440892098500626E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "thoracic11",
+        "rib12_R"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 4.440892098500626E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "rib12_R",
+        "rib11_R"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 5.551115123125783E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    },
+    {
+      "pair": [
+        "lumbar1",
+        "rib12_R"
+      ],
+      "relativeMotionChanged": false,
+      "maxRelativeMatrixDifference": 4.440892098500626E-16,
+      "newPairCrossingFrames": 0,
+      "clearedPairCrossingFrames": 0,
+      "growingFrames": 0,
+      "reducedFrames": 0,
+      "triangleMembershipIncreasedFrames": 0,
+      "triangleMembershipReducedFrames": 0,
+      "standing": {
+        "index": 0,
+        "t": 0,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "bottom": {
+        "index": 168,
+        "t": 2.000168,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "return": {
+        "index": 336,
+        "t": 4.5,
+        "newCrossing": false,
+        "clearedCrossing": false,
+        "additionalTrianglePairs": 0,
+        "clearedTrianglePairs": 0,
+        "trianglePairCountDelta": 0
+      },
+      "maxTrianglePairCountIncrease": 0,
+      "maxTrianglePairCountReduction": 0
+    }
+  ]
+}
