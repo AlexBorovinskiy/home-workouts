@@ -1,0 +1,3631 @@
+{
+  "schema": "mvp08b-independent-contact-audit/1",
+  "mode": "probe",
+  "modeRows": 5,
+  "pairs": 106,
+  "phases": {
+    "0": "standing",
+    "84": "mid-descent",
+    "168": "bottom",
+    "252": "mid-ascent",
+    "336": "return"
+  },
+  "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+  "sourceGeometry": "SHA256-verified original local CT/AAH geometry with replay mirrorZ and winding reversal",
+  "surfaceMetric": "BVH triangle crossing and unsigned closest surface gap; unsigned zero on crossing",
+  "jointsProxy": "Distances between rounded GH/SC/AC landmark proxies from Claude thorax row-0 export transported by replay bone matrices. GH proxy originates at sphere fit, not directly independent articular contact.",
+  "results": [
+    {
+      "label": "control",
+      "sha256": "f461d6841151de2bae4ba1b2389573b738a56f289a7988159fc20ba5a161894c",
+      "proxy": {
+        "R": {
+          "GH": {
+            "maxMm": 4.108240068255465,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 7.47341745035227e-14,
+              "mid-descent": 1.5783799438115418,
+              "bottom": 4.108240068255465,
+              "mid-ascent": 1.5783799438115418,
+              "return": 7.47341745035227e-14
+            }
+          },
+          "AC": {
+            "maxMm": 1.8625254338127408,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 1.1775693440128312e-13,
+              "mid-descent": 0.49157180111464455,
+              "bottom": 1.8625254338127408,
+              "mid-ascent": 0.49157180111464455,
+              "return": 1.1775693440128312e-13
+            }
+          },
+          "SC": {
+            "maxMm": 0.6993690644981756,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 1.1188630228279524e-13,
+              "mid-descent": 0.1843233982729573,
+              "bottom": 0.6993690644981756,
+              "mid-ascent": 0.1843233982729573,
+              "return": 1.1188630228279524e-13
+            }
+          }
+        },
+        "L": {
+          "GH": {
+            "maxMm": 17.71328423767869,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 2.5438405243138007e-13,
+              "mid-descent": 6.781914604066159,
+              "bottom": 17.71328423767869,
+              "mid-ascent": 6.781914604066159,
+              "return": 2.5438405243138007e-13
+            }
+          },
+          "AC": {
+            "maxMm": 1.7891361118793958,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 2.7755575615628914e-14,
+              "mid-descent": 0.4722023361341469,
+              "bottom": 1.7891361118793958,
+              "mid-ascent": 0.4722023361341469,
+              "return": 2.7755575615628914e-14
+            }
+          },
+          "SC": {
+            "maxMm": 1.0217484442981553,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 2.7809732887839817e-14,
+              "mid-descent": 0.26928864171048955,
+              "bottom": 1.0217484442981553,
+              "mid-ascent": 0.26928864171048955,
+              "return": 2.7809732887839817e-14
+            }
+          }
+        }
+      },
+      "records": [
+        {
+          "a": "RA_scapula",
+          "b": "RA1H",
+          "joint": "GH",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA1H",
+          "b": "RA2R",
+          "joint": "elbow",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA1H",
+          "b": "RA2U",
+          "joint": "elbow",
+          "hitFrames": [
+            0,
+            168,
+            336
+          ],
+          "triangleCounts": {
+            "0": 8,
+            "168": 1,
+            "336": 8
+          },
+          "phases": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          },
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "RA_scapula",
+          "joint": "AC",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "sternum",
+          "b": "RA_clavicle",
+          "joint": "SC",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib10_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib10_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib10_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib10_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib11_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib11_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib11_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib11_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib12_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib12_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib12_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib12_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib1_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib1_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib1_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib1_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib2_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib2_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib2_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib2_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib3_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib3_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib3_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib3_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib4_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib4_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib4_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib4_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib5_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib5_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib5_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib5_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib6_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib6_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib6_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib6_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib7_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib7_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib7_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib7_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib8_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib8_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib8_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib8_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib9_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib9_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib9_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib9_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "LA1H",
+          "joint": "GH",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA1H",
+          "b": "LA2R",
+          "joint": "elbow",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA1H",
+          "b": "LA2U",
+          "joint": "elbow",
+          "hitFrames": [
+            0,
+            84,
+            168,
+            252,
+            336
+          ],
+          "triangleCounts": {
+            "0": 8,
+            "84": 6,
+            "168": 1,
+            "252": 6,
+            "336": 8
+          },
+          "phases": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "mid-descent": {
+              "count": 6,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "mid-ascent": {
+              "count": 6,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          },
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "LA_scapula",
+          "joint": "AC",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "sternum",
+          "b": "LA_clavicle",
+          "joint": "SC",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib10_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib10_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib10_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib10_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib11_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib11_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib11_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib11_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib12_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib12_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib12_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib12_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib1_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib1_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib1_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib1_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib2_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib2_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib2_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib2_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib3_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib3_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib3_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib3_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib4_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib4_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib4_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib4_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib5_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib5_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib5_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib5_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib6_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib6_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib6_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib6_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib7_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib7_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib7_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib7_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib8_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib8_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib8_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib8_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib9_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib9_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib9_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib9_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "label": "native",
+      "sha256": "23b78309de2cfdf3e4504eccecdc2ac2fc5d1d494bb29bb8891072b26271c86f",
+      "proxy": {
+        "R": {
+          "GH": {
+            "maxMm": 0.07212423940486307,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 7.47341745035227e-14,
+              "mid-descent": 0.0314936605353367,
+              "bottom": 0.07212423940486307,
+              "mid-ascent": 0.03149352947508635,
+              "return": 7.47341745035227e-14
+            }
+          },
+          "AC": {
+            "maxMm": 0.019154130789257102,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 1.1775693440128312e-13,
+              "mid-descent": 0.000999606051042542,
+              "bottom": 0.019154130789257102,
+              "mid-ascent": 0.000999639020037741,
+              "return": 1.1775693440128312e-13
+            }
+          },
+          "SC": {
+            "maxMm": 0.03112279943475701,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 1.1188630228279524e-13,
+              "mid-descent": 0.0012256758297378672,
+              "bottom": 0.03112279943475701,
+              "mid-ascent": 0.0012256852162803539,
+              "return": 1.1188630228279524e-13
+            }
+          }
+        },
+        "L": {
+          "GH": {
+            "maxMm": 47.80433766624553,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 37.712400035954396,
+              "mid-descent": 39.29833360837543,
+              "bottom": 47.80433766624553,
+              "mid-ascent": 39.29833393218892,
+              "return": 37.712400035954396
+            }
+          },
+          "AC": {
+            "maxMm": 0.017356944808955468,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 2.7755575615628914e-14,
+              "mid-descent": 0.0024547197701258383,
+              "bottom": 0.017356944808955468,
+              "mid-ascent": 0.0024548051927380534,
+              "return": 2.7755575615628914e-14
+            }
+          },
+          "SC": {
+            "maxMm": 0.015067540271352433,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 2.7809732887839817e-14,
+              "mid-descent": 0.0015886269319761058,
+              "bottom": 0.015067540271352433,
+              "mid-ascent": 0.0015891154885495505,
+              "return": 2.7809732887839817e-14
+            }
+          }
+        }
+      },
+      "records": [
+        {
+          "a": "RA_scapula",
+          "b": "RA1H",
+          "joint": "GH",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA1H",
+          "b": "RA2R",
+          "joint": "elbow",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA1H",
+          "b": "RA2U",
+          "joint": "elbow",
+          "hitFrames": [
+            0,
+            168,
+            336
+          ],
+          "triangleCounts": {
+            "0": 8,
+            "168": 1,
+            "336": 8
+          },
+          "phases": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          },
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "RA_scapula",
+          "joint": "AC",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "sternum",
+          "b": "RA_clavicle",
+          "joint": "SC",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib10_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib10_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib10_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib10_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib11_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib11_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib11_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib11_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib12_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib12_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib12_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib12_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib1_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib1_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib1_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib1_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib2_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib2_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib2_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib2_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib3_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib3_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib3_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib3_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib4_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib4_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib4_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib4_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib5_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib5_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib5_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib5_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib6_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib6_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib6_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib6_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib7_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib7_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib7_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib7_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib8_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib8_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib8_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib8_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib9_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib9_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib9_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib9_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "LA1H",
+          "joint": "GH",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA1H",
+          "b": "LA2R",
+          "joint": "elbow",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA1H",
+          "b": "LA2U",
+          "joint": "elbow",
+          "hitFrames": [
+            0,
+            168,
+            336
+          ],
+          "triangleCounts": {
+            "0": 8,
+            "168": 1,
+            "336": 8
+          },
+          "phases": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          },
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "LA_scapula",
+          "joint": "AC",
+          "hitFrames": [
+            168
+          ],
+          "triangleCounts": {
+            "168": 167
+          },
+          "phases": {
+            "bottom": {
+              "count": 167,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          },
+          "mismatches": []
+        },
+        {
+          "a": "sternum",
+          "b": "LA_clavicle",
+          "joint": "SC",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib10_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib10_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib10_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib10_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib11_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib11_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib11_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib11_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib12_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib12_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib12_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib12_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib1_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib1_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib1_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib1_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib2_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib2_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib2_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib2_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib3_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib3_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib3_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib3_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib4_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib4_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib4_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib4_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib5_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib5_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib5_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib5_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib6_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib6_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib6_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib6_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib7_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib7_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib7_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib7_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib8_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib8_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib8_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib8_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib9_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib9_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib9_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib9_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        }
+      ]
+    },
+    {
+      "label": "mirrored",
+      "sha256": "536cde17d6d98c928c5cddd6b0200673da39606d7fa29fb0e1ac845daf55a17e",
+      "proxy": {
+        "R": {
+          "GH": {
+            "maxMm": 0.07212423940486307,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 7.47341745035227e-14,
+              "mid-descent": 0.0314936605353367,
+              "bottom": 0.07212423940486307,
+              "mid-ascent": 0.03149352947508635,
+              "return": 7.47341745035227e-14
+            }
+          },
+          "AC": {
+            "maxMm": 0.019154130789257102,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 1.1775693440128312e-13,
+              "mid-descent": 0.000999606051042542,
+              "bottom": 0.019154130789257102,
+              "mid-ascent": 0.000999639020037741,
+              "return": 1.1775693440128312e-13
+            }
+          },
+          "SC": {
+            "maxMm": 0.03112279943475701,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 1.1188630228279524e-13,
+              "mid-descent": 0.0012256758297378672,
+              "bottom": 0.03112279943475701,
+              "mid-ascent": 0.0012256852162803539,
+              "return": 1.1188630228279524e-13
+            }
+          }
+        },
+        "L": {
+          "GH": {
+            "maxMm": 0.07212423940486307,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 7.47341745035227e-14,
+              "mid-descent": 0.0314936605353367,
+              "bottom": 0.07212423940486307,
+              "mid-ascent": 0.03149352947508635,
+              "return": 7.47341745035227e-14
+            }
+          },
+          "AC": {
+            "maxMm": 0.019154130789257102,
+            "maxFrame": 168,
+            "phases": {
+              "standing": 1.1775693440128312e-13,
+              "mid-descent": 0.000999606051042542,
+              "bottom": 0.019154130789257102,
+              "mid-ascent": 0.000999639020037741,
+              "return": 1.1775693440128312e-13
+            }
+          },
+          "SC": {
+            "maxMm": 31.085521404814784,
+            "maxFrame": 252,
+            "phases": {
+              "standing": 31.085068712520666,
+              "mid-descent": 31.08552138672986,
+              "bottom": 31.064285045544366,
+              "mid-ascent": 31.085521404814784,
+              "return": 31.085068712520666
+            }
+          }
+        }
+      },
+      "records": [
+        {
+          "a": "RA_scapula",
+          "b": "RA1H",
+          "joint": "GH",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA1H",
+          "b": "RA2R",
+          "joint": "elbow",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA1H",
+          "b": "RA2U",
+          "joint": "elbow",
+          "hitFrames": [
+            0,
+            168,
+            336
+          ],
+          "triangleCounts": {
+            "0": 8,
+            "168": 1,
+            "336": 8
+          },
+          "phases": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          },
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "RA_scapula",
+          "joint": "AC",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "sternum",
+          "b": "RA_clavicle",
+          "joint": "SC",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib10_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib10_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib10_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib10_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib11_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib11_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib11_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib11_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib12_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib12_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib12_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib12_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib1_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib1_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib1_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib1_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib2_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib2_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib2_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib2_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib3_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib3_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib3_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib3_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib4_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib4_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib4_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib4_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib5_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib5_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib5_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib5_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib6_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib6_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib6_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib6_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib7_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib7_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib7_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib7_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib8_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib8_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib8_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib8_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib9_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib9_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_scapula",
+          "b": "rib9_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "RA_clavicle",
+          "b": "rib9_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "LA1H",
+          "joint": "GH",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA1H",
+          "b": "LA2R",
+          "joint": "elbow",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA1H",
+          "b": "LA2U",
+          "joint": "elbow",
+          "hitFrames": [
+            0,
+            168,
+            336
+          ],
+          "triangleCounts": {
+            "0": 8,
+            "168": 1,
+            "336": 8
+          },
+          "phases": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          },
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "LA_scapula",
+          "joint": "AC",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "sternum",
+          "b": "LA_clavicle",
+          "joint": "SC",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib10_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib10_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib10_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib10_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib11_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib11_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib11_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib11_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib12_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib12_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib12_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib12_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib1_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib1_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [
+            0,
+            84,
+            168,
+            252,
+            336
+          ],
+          "triangleCounts": {
+            "0": 338,
+            "84": 335,
+            "168": 326,
+            "252": 335,
+            "336": 338
+          },
+          "phases": {
+            "standing": {
+              "count": 338,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "mid-descent": {
+              "count": 335,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 326,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "mid-ascent": {
+              "count": 335,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 338,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          },
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib1_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib1_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib2_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib2_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib2_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib2_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib3_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib3_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib3_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib3_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib4_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib4_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib4_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib4_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib5_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib5_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib5_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib5_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib6_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib6_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib6_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib6_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib7_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib7_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib7_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib7_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib8_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib8_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib8_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib8_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib9_L",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib9_L",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_scapula",
+          "b": "rib9_R",
+          "joint": "scapula-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        },
+        {
+          "a": "LA_clavicle",
+          "b": "rib9_R",
+          "joint": "clavicle-rib",
+          "hitFrames": [],
+          "triangleCounts": {},
+          "phases": {},
+          "mismatches": []
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "native",
+      "differences": [
+        {
+          "pair": [
+            "RA1H",
+            "RA2U"
+          ],
+          "joint": "elbow",
+          "originalHitCount": 3,
+          "candidateHitCount": 3,
+          "newFrames": [],
+          "clearedFrames": [],
+          "increasingFrames": [],
+          "maxBefore": 8,
+          "maxAfter": 8,
+          "phasesBefore": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          },
+          "phasesAfter": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          }
+        },
+        {
+          "pair": [
+            "LA1H",
+            "LA2U"
+          ],
+          "joint": "elbow",
+          "originalHitCount": 5,
+          "candidateHitCount": 3,
+          "newFrames": [],
+          "clearedFrames": [
+            84,
+            252
+          ],
+          "increasingFrames": [],
+          "maxBefore": 8,
+          "maxAfter": 8,
+          "phasesBefore": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "mid-descent": {
+              "count": 6,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "mid-ascent": {
+              "count": 6,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          },
+          "phasesAfter": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          }
+        },
+        {
+          "pair": [
+            "LA_clavicle",
+            "LA_scapula"
+          ],
+          "joint": "AC",
+          "originalHitCount": 0,
+          "candidateHitCount": 1,
+          "newFrames": [
+            168
+          ],
+          "clearedFrames": [],
+          "increasingFrames": [
+            168
+          ],
+          "maxBefore": 0,
+          "maxAfter": 167,
+          "phasesBefore": {},
+          "phasesAfter": {
+            "bottom": {
+              "count": 167,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "mirrored",
+      "differences": [
+        {
+          "pair": [
+            "RA1H",
+            "RA2U"
+          ],
+          "joint": "elbow",
+          "originalHitCount": 3,
+          "candidateHitCount": 3,
+          "newFrames": [],
+          "clearedFrames": [],
+          "increasingFrames": [],
+          "maxBefore": 8,
+          "maxAfter": 8,
+          "phasesBefore": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          },
+          "phasesAfter": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          }
+        },
+        {
+          "pair": [
+            "LA1H",
+            "LA2U"
+          ],
+          "joint": "elbow",
+          "originalHitCount": 5,
+          "candidateHitCount": 3,
+          "newFrames": [],
+          "clearedFrames": [
+            84,
+            252
+          ],
+          "increasingFrames": [],
+          "maxBefore": 8,
+          "maxAfter": 8,
+          "phasesBefore": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "mid-descent": {
+              "count": 6,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "mid-ascent": {
+              "count": 6,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          },
+          "phasesAfter": {
+            "standing": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 1,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 8,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          }
+        },
+        {
+          "pair": [
+            "LA_clavicle",
+            "rib1_L"
+          ],
+          "joint": "clavicle-rib",
+          "originalHitCount": 0,
+          "candidateHitCount": 5,
+          "newFrames": [
+            0,
+            84,
+            168,
+            252,
+            336
+          ],
+          "clearedFrames": [],
+          "increasingFrames": [
+            0,
+            84,
+            168,
+            252,
+            336
+          ],
+          "maxBefore": 0,
+          "maxAfter": 338,
+          "phasesBefore": {},
+          "phasesAfter": {
+            "standing": {
+              "count": 338,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "mid-descent": {
+              "count": 335,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "bottom": {
+              "count": 326,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "mid-ascent": {
+              "count": 335,
+              "hit": true,
+              "directionDisagrees": false
+            },
+            "return": {
+              "count": 338,
+              "hit": true,
+              "directionDisagrees": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
