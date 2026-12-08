@@ -1,12 +1,13 @@
 // Visual flexion shares, from the sacrum toward the thorax.
 // The standing lean already acts at L5–S1, so give it the smallest extra share.
-const lumbarFlexionShare = new Map([
-  ['lumbar5', .12],
-  ['lumbar4', .24],
-  ['lumbar3', .24],
-  ['lumbar2', .22],
-  ['lumbar1', .18]
-]);
+export const visualLumbarFlexionShares = Object.freeze({
+  lumbar5: .12,
+  lumbar4: .24,
+  lumbar3: .24,
+  lumbar2: .22,
+  lumbar1: .18,
+});
+const lumbarFlexionShare = new Map(Object.entries(visualLumbarFlexionShares));
 
 // The baseline rig already contains the pelvis pose and the standing trunk lean.
 // jointOrder is parent-first. Compose each hinge at its baseline anchor and

@@ -1,0 +1,8 @@
+{
+  "schema": "motion-core/exercise-v1",
+  "mechanism": "CT-lumbar-flexion-v1",
+  "peakFlexionDeg": 8,
+  "sampleHz": 16,
+  "phases": {"bendSeconds": 1.1, "holdSeconds": 0.3, "returnSeconds": 1.25},
+  "supports": [{"id": "foot-r"}, {"id": "foot-l"}]
+}
