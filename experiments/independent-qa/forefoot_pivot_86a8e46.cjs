@@ -1,0 +1,3 @@
+function check(d){const m=d.matrix_world_correction,p=d.tmt_axis.point,u=d.tmt_axis.direction;const apply=(v,w)=>[0,1,2].map(i=>m[i]*v[0]+m[i+4]*v[1]+m[i+8]*v[2]+w*m[i+12]);const norm=v=>Math.hypot(...v);const diff=(a,b)=>a.map((x,i)=>x-b[i]);return {pivot_mm:1000*norm(diff(apply(p,1),p)),axis_error:norm(diff(apply(u,0),u)),floor_shift_error_mm:Math.abs(1000*(d.after.floor_y-d.before.floor_y)-d.after.floor_shift_mm),heel_world_change_mm:d.after.heel_bone_above_floor_mm-d.before.heel_bone_above_floor_mm+d.after.floor_shift_mm};}
+// Input: forefoot_level.json at 86a8e46, blob 0bd4fff946589d77b59dea5288e27398fa2d5061
+const d=JSON.parse(require('fs').readFileSync(process.argv[2],'utf8')); console.log(check(d)); d.matrix_world_correction[13]+=.002; console.log(check(d));
