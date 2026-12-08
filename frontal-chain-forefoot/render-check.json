@@ -1,0 +1,165 @@
+{
+  "control": {
+    "replaySha256": "eff3b6d67f80fb3dfcd41ad074c641b1dcd732364b951946c144070d308aa687",
+    "geometryShards": 13,
+    "renders": {
+      "front-stance-control.png": {
+        "index": 0,
+        "timeS": 0,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "1972e3d96939f3ee505b1fa4a11d9e0abedc00b34082757f375b744cbdfa1ea3"
+      },
+      "front-mid-control.png": {
+        "index": 116,
+        "timeS": 1.0010424526662727,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "97cb28613c8a7e5e3ca72e068ecfc7a6c96cefcbcd57b359e4dcec6d35e4574e"
+      },
+      "front-bottom-control.png": {
+        "index": 168,
+        "timeS": 2.000168,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "7caf5ad55551cf5421cec1c60d55022c2ebb51032834fc8a56516949de07784d"
+      },
+      "back-stance-control.png": {
+        "index": 0,
+        "timeS": 0,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "83b1be934de3a44b89a4ab1178969e508cf880ecb0bfe2745ac10affeb0a2ea7"
+      },
+      "back-mid-control.png": {
+        "index": 116,
+        "timeS": 1.0010424526662727,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "dab3be59d5bc205eb5ad6e6521a601602d476c8134d7dbc6338182295cdf8abd"
+      },
+      "back-bottom-control.png": {
+        "index": 168,
+        "timeS": 2.000168,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "06a47dfa0b7b8d51ae9b102569c083b08ed939604463c863485c9f667c831a5e"
+      },
+      "feet-stance-control.png": {
+        "index": 0,
+        "timeS": 0,
+        "triangles": 792984,
+        "meshes": 160,
+        "imageSha256": "67cc4c11d3c9ec1fff3393905c882d30dc7caf3149e22ec40786bc65c163c330"
+      },
+      "feet-bottom-control.png": {
+        "index": 168,
+        "timeS": 2.000168,
+        "triangles": 1010388,
+        "meshes": 160,
+        "imageSha256": "ffa2f98d26a8bf46b5f6adc0ccffbb08764314aed46f6db9e99682244fe17593"
+      }
+    }
+  },
+  "candidate": {
+    "replaySha256": "a680de3f82adfee82e08e1a3d082cc8bbe6a2a8234c57fb55758e9706f54048b",
+    "geometryShards": 13,
+    "renders": {
+      "front-stance-candidate.png": {
+        "index": 0,
+        "timeS": 0,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "31d09381c0bf0a02c908c41b2ba482b0e485fc93e42aec388a70ba6ec9a14728"
+      },
+      "front-mid-candidate.png": {
+        "index": 116,
+        "timeS": 1.0010424526662727,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "f813f16138a7851058b53708b0313b63d9bfdc63cd0d3a0e4ac7b0942bd0536d"
+      },
+      "front-bottom-candidate.png": {
+        "index": 168,
+        "timeS": 2.000168,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "189d9620386403d9b1a7974ab0f005aaeb3aad27b4ab6700fd233819c62e338c"
+      },
+      "back-stance-candidate.png": {
+        "index": 0,
+        "timeS": 0,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "6ad01d1dc880ea07a70a09129b5a552d97b020ae4bde441ccf4f7a72a77bb76e"
+      },
+      "back-mid-candidate.png": {
+        "index": 116,
+        "timeS": 1.0010424526662727,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "66ad7ff8a7e6779e469eeae66d0e99690803fa050d785f0d958184484df70abf"
+      },
+      "back-bottom-candidate.png": {
+        "index": 168,
+        "timeS": 2.000168,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "0fcff4d848d7ac4e3b6933464015faf8f494c6ef6b008ea9da09612b58c5e36d"
+      },
+      "feet-stance-candidate.png": {
+        "index": 0,
+        "timeS": 0,
+        "triangles": 792984,
+        "meshes": 160,
+        "imageSha256": "334e61a8c603ea566438d36de96c94d33bbc6444363b802ebc500b37a9092eff"
+      },
+      "feet-bottom-candidate.png": {
+        "index": 168,
+        "timeS": 2.000168,
+        "triangles": 1010388,
+        "meshes": 160,
+        "imageSha256": "e91fefa8a36de21c732dde21131e7925d2b427bbd1e7dd4a723fc24ceddd781b"
+      }
+    }
+  },
+  "feetCamera": {
+    "centerY": -0.895,
+    "centerZ": 0.0,
+    "halfHeight": 0.173,
+    "width": 750,
+    "height": 450
+  },
+  "fixedCamera": {
+    "centerY": -0.04939406318587569,
+    "centerZ": 0.0,
+    "halfHeight": 1.0377353328154972,
+    "width": 620,
+    "height": 800,
+    "projection": "orthographic",
+    "frontPosition": [
+      4,
+      -0.04939406318587569,
+      0.0
+    ],
+    "backPosition": [
+      -4,
+      -0.04939406318587569,
+      0.0
+    ]
+  },
+  "phases": {
+    "stance": {
+      "index": 0,
+      "timeS": 0
+    },
+    "mid": {
+      "index": 116,
+      "timeS": 1.0010424526662727
+    },
+    "bottom": {
+      "index": 168,
+      "timeS": 2.000168
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "bent": {
+    "sourceCommit": "cc7d6f65a1d58d902d168050c1b3f79180124bbf",
+    "sourceRevision": 5,
+    "timing": {
+      "T_DOWN": 2,
+      "T_HOLD": 0.5,
+      "T_UP": 2
+    },
+    "frameCount": 337,
+    "meshCount": 118,
+    "anchorCount": 51,
+    "pelvisShare": 0.95,
+    "bottomIndex": 168,
+    "bottomTime": 2.000168,
+    "holdUntil": 2.5,
+    "pelvisDropMm": 446.31262514971297,
+    "pelvisPitchDeg": 21.791990027247884,
+    "lumbarFlexDeg": 1.1469468435393644,
+    "trunkPitchDeg": 22.93893687078725,
+    "maxAttachmentErrorMm": 1.1443916996305594e-13,
+    "rightHipErrorMm": 6.206335383118183e-14,
+    "leftHipErrorMm": 3.2286100434334197,
+    "inputs": {
+      "r5.json": "52d81a4d043f359e8cff160bc3247206e9ed98316db0f3cabd62f37a8bf6b88e",
+      "trunk-ARMS.json": "28d23555f83cf82c65ceabe62beba20717cd63c51e649816ad4520793a9ce7c2",
+      "standing.json": "461f115e40c6066153e9171d3c9138d8641121de6adcaa41edd646352a89c701",
+      "lumbar.json": "9239727d4443f53e30205dfd638dd2e5c6957a783aea3d0476279d8b2ed1acd4",
+      "ct-hip.json": "99ac7d7d833c44c13928aac85d27ff9295f8c6a5bcc0a31202019290ab5d2cbc",
+      "plantar.json": "8348f8fb97852e1669727176a075cc5c9763b12147b9d1112e06378e0b0686ff",
+      "symplane.json": "e53927a9315c1ef5a527e6d69359bbc6160b5189ddee72cc9f345ea9e65e3573",
+      "lower.js": "f2c63619a5804dd8b2b03972a116fca30619b34dfe72c0f0b22f3a00d394e218"
+    }
+  },
+  "meshCount": 160,
+  "patellaCount": 2,
+  "appendageMethod": {
+    "clavicleDeg": 5,
+    "scapulaDeg": 12,
+    "gazeDownDeg": 10,
+    "rightArmSwivel": {
+      "startDeg": 30,
+      "fullDeg": 67.06106312921276,
+      "angleDeg": 13
+    },
+    "cervicalWeights": [
+      7,
+      7,
+      19,
+      12,
+      11,
+      13,
+      19,
+      12
+    ],
+    "method": "Depth-synchronised visual arm raise with fixed fitted pivots and cervical gaze correction",
+    "source": "Archived standing CT/AAH attachment coordinates and native arm-raise axes"
+  },
+  "upperAssetManifestSha256": "07aa4af2bf5b0384054c932edff348c4cf28b1519051da2208b17ad8bcef5220",
+  "controlBuild": "b57fb9a0ae7f23ec92a85c5823fdbcf73d2de3f5",
+  "moduleCommit": "dafb624356ba24063d092fe6748995f6ed613c68",
+  "packageSha256": "88fd389f34ef069574eea3dbd886d982a0d6f174f1782d0e1a3c67c182fd34bb",
+  "motionSha256": "a680de3f82adfee82e08e1a3d082cc8bbe6a2a8234c57fb55758e9706f54048b",
+  "mode": "mvp11-frontal-chain-and-forefoot",
+  "frames": 337,
+  "mirroredMeshes": 32,
+  "moduleMeshes": 64,
+  "exactMirrorAndReturn": true,
+  "exactOtherMatrices": true,
+  "maxDeterminantError": 2.9006153035027182e-9,
+  "moduleChecks": {
+    "max_gh_error_mm": 5.635475559608569e-13,
+    "max_wrist_error_mm": 0.13345374734817764,
+    "max_row0_deviation": 5.551115123125783e-17,
+    "min_det": 1.0000000000000466,
+    "max_det": 1.0000000000680227
+  },
+  "inputAppendageDiagnostics": {
+    "bottomAppendages": {
+      "arms": {
+        "R": {
+          "anchorErrorMm": 1.4220500840710912e-13,
+          "lengthErrorMm": 1.1102230246251565e-13,
+          "forwardCosines": [
+            1,
+            1,
+            1
+          ],
+          "swivelDeg": 13
+        },
+        "L": {
+          "anchorErrorMm": 1.576213700060856e-13,
+          "lengthErrorMm": 1.249000902703301e-13,
+          "forwardCosines": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "cervicalAnchorErrorMm": 6.216025217875882e-14,
+      "maxCervicalAddedRotationDeg": 4.358212307550701,
+      "headOrientationErrorDeg": 0,
+      "progress": 1,
+      "jointClosureMm": {
+        "R": {
+          "sternoclavicular": 0,
+          "acromioclavicular": 1.3877787807814457e-14,
+          "shoulder": 3.925231146709438e-14,
+          "elbow": 1.0477500027681816e-13,
+          "wrist": 1.760893866893587e-13
+        },
+        "L": {
+          "sternoclavicular": 0,
+          "acromioclavicular": 1.3877787807814457e-14,
+          "shoulder": 0,
+          "elbow": 5.721958498152797e-14,
+          "wrist": 1.576213700060856e-13
+        }
+      }
+    },
+    "maxArmClosureMm": 2.4835037038225096e-13
+  },
+  "thoraxMirror": {
+    "sourceBuild": "66b7c24e76d9ffd42097f18d51f06b22700e0e0b",
+    "sourceMotionSha256": "536cde17d6d98c928c5cddd6b0200673da39606d7fa29fb0e1ac845daf55a17e",
+    "packageCommit": "db05b7bc5c001462623549be02f987c29991e55c",
+    "packageSha256": "0264e855c1c5df8e951608809f48a5dad04c0b530d3a050a7abd3342157c85b5",
+    "plane": {
+      "normal": [
+        -0.01258091717642892,
+        -0.052929916409624495,
+        0.9985189755191787
+      ],
+      "offset_m": -0.011995671720914123,
+      "rib_pair_rms_mm": 6.72463759444605
+    },
+    "maxFormulaResidual": 4.999958225226919e-10,
+    "changedMatricesPerFrame": 32,
+    "packageChecks": {
+      "det_min": 0.999999998588816,
+      "det_max": 1.000000001491876,
+      "left_SC_residual_vs_native_mm_over_cycle": [
+        6.528180151628311,
+        6.8346298592643
+      ]
+    }
+  },
+  "shoulderGirdle": {
+    "sourceBuild": "11403d58d124fa670062fe36a774a196150e58be",
+    "sourceMotionSha256": "89baef961b2b8d1e2c28bb820a23bf687db7a269df6aac951ee0ae7456b5554c",
+    "packageCommit": "3844e39a665f6ffedd9b9ff9f134deb3607e8290",
+    "packageSha256": "ebfe88715c51fb82a4a82fbd743a981d2f9915f0ff3cfb96a4ad56a68e9fee06",
+    "packageSource": {
+      "replay": "b57fb9a replay-data.js",
+      "upper_assets": "c5bf31d5",
+      "angles": "results/shoulder_girdle_b57.json"
+    },
+    "changedMatricesPerFrame": 64,
+    "maxStandingResidual": 1.000000082740371e-9,
+    "maxFormulaResidual": 4.999834157803917e-10,
+    "packageChecks": {
+      "max_gh_error_mm": 5.620075719058478e-13,
+      "max_wrist_error_mm": 0.06261077933927348,
+      "max_row0_deviation": 8.673617379884035e-19,
+      "min_det": 0.9999999985888156,
+      "max_det": 1.0000000014918757
+    }
+  },
+  "armAdduction": {
+    "sourceBuild": "44cbce772fdd6dd9e725359963a8c4114645a08d",
+    "sourceMotionSha256": "e487fe6d6c4e7ab74698caaf542ad1cc5e3f42052f13688b6118375873a2ca51",
+    "packageCommit": "4814b37cc69b029099503390d4af467fd94786ad",
+    "packageSha256": "f30f597a9c705eb5b48e8c80ea5359e3778b3fdd33f513488bce536ea333d500",
+    "packageSource": "44cbce7 replay (e487fe6d)",
+    "changedMatricesPerFrame": 60,
+    "maxFixedFrameResidual": 0,
+    "parameters": {
+      "target_abduction_deg": 8,
+      "C0_deg": 11.087789721932118,
+      "s_fade": 0.6
+    },
+    "maxFormulaResidual": 4.999904379410225e-10
+  },
+  "standingPosture": {
+    "offsetsDeg": {
+      "L2_L3_IVDjnt": -0.93,
+      "L1_L2_IVDjnt": -0.93,
+      "T12_L1_IVDjnt": -0.93,
+      "T11_T12_IVDjnt": -0.93,
+      "aux6jnt": 0.3,
+      "aux5jnt": 1.05
+    },
+    "maxPivotErrorMm": 3.4405737671562656e-13,
+    "standingAxis": [
+      1,
+      0,
+      0
+    ],
+    "sourceBuild": "44cbce772fdd6dd9e725359963a8c4114645a08d",
+    "sourceMotionSha256": "b22d7fe56ed1990eec7cd731dd9024809c6358571bacb790776a28e82d268a10",
+    "profileCommit": "efa2f40a48b51a61ec442db7b4e5c2b000e1b23e",
+    "profileSha256": "0bffdf1e77659e489aaf3b2771c4065a3da7cd12888be8f25be869e6e8d01576",
+    "reviewCommentId": 7486638178
+  },
+  "sagittalPosture": {
+    "offsetsDeg": {
+      "L1_L2_IVDjnt": 1,
+      "T12_L1_IVDjnt": 1,
+      "T10_T11_IVDjnt": 1.5,
+      "T9_T10_IVDjnt": 1.5,
+      "T8_T9_IVDjnt": 1.5,
+      "T7_T8_IVDjnt": 1.5,
+      "T6_T7_IVDjnt": 1.5,
+      "T5_T6_IVDjnt": 1.5,
+      "T4_T5_IVDjnt": 1.5,
+      "T3_T4_IVDjnt": 1.5,
+      "auxt1jnt": 1,
+      "aux7jnt": 1,
+      "aux6jnt": 1,
+      "aux1jnt": -3
+    },
+    "maxPivotErrorMm": 3.4341124423517335e-13,
+    "sourceBuild": "50cd3022827bea6c2a9c40928f3bd09bcb4e7f62",
+    "sourceMotionSha256": "117c955a0df66455ca261d82bb832eaf5c9b5121dbbafc37b92e43c948b6ec08",
+    "reviewCommentId": 7488347168,
+    "fadeDepthFraction": 0.6,
+    "exactDeepFrames": 85,
+    "unchangedMeshesPerFrame": 49,
+    "retraction": {
+      "packageCommit": "b06bc4b5bc0092794b45d995f09e40c64020ce6c",
+      "packageSha256": "51624b16eabc5b6d7ccb9978b8942c25c92427476950275ddc70824cde6e2dbb",
+      "zeroPackageSha256": "8364c4e7d7aba6535f29a9b6869248ab1239f032a83fc0ee8dffc6c218ec79d7",
+      "meshCount": 64,
+      "rotationDeg": 12,
+      "posteriorTiltDeg": 5,
+      "method": "World transform of Claude retraction export relative to zero export"
+    }
+  },
+  "lumbopelvic": {
+    "inputBuild": "d902eca9071b05e2ebe6c711a87b7599ec77f070",
+    "inputMotionSha256": "a46ed9fe329e25531f91ab8c6c1dd3f1e78e30fdbcf018a7b7c97f8720312163",
+    "contractCommentId": 7481661826,
+    "profileCommit": "dd6087248d443ff7b0846c36aca2ac479dfb57b4",
+    "profileSha256": "992736069a1a99c51b873d61670cb9d0f77690251e81256df1c34d0512f569cf",
+    "maxHipAxisResidualMm": 0,
+    "maxSpineAnchorResidualMm": 1.7554649475868482e-13,
+    "maxWorldPitchErrorDeg": 0.0011072154854332439,
+    "bottomPelvisPitchDeg": 15.309321487206583,
+    "bottomLumbarFlexDeg": 12.34565074050126,
+    "bottomWorldTrunkPitchDeg": 27.65485303331391,
+    "arms": "The sternum transports the glenohumeral centers. Each arm retains its world orientation."
+  },
+  "frontalChainAndForefoot": {
+    "inputBuild": "e91dccb109bcef1b7f5bbb61a1977845700087db",
+    "inputMotionSha256": "eff3b6d67f80fb3dfcd41ad074c641b1dcd732364b951946c144070d308aa687",
+    "frontal": {
+      "commit": "738f3a0d66b277b3aa58cf4c9bc900a6239ab66b",
+      "sha256": "7bc6eb628f5d561e42abbee95fad95de659135cd7e666ef24c203a1d7c8b59c6",
+      "meshCount": 115
+    },
+    "forefoot": {
+      "commit": "86a8e460928eb1dd84c17bbb1f86dcbad890d24e",
+      "sha256": "13326654430230d051fb64c39b4f9877800179c92176550c667977a6cffb4a66",
+      "meshCountPerSide": 15,
+      "rightMatrix": [
+        0.987382911839768,
+        -0.023649618564254207,
+        -0.15657484136535532,
+        0,
+        -0.0135327431220853,
+        0.9725646103313902,
+        -0.23223897948997024,
+        0,
+        0.15777151286088548,
+        0.2314276869190816,
+        0.959973632688352,
+        0,
+        -0.025990366852020483,
+        -0.0442436937590196,
+        -0.18355243021825027,
+        1
+      ],
+      "leftMatrix": [
+        0.987382911839768,
+        -0.023649618564254207,
+        0.15657484136535532,
+        0,
+        -0.0135327431220853,
+        0.9725646103313902,
+        0.23223897948997024,
+        0,
+        -0.15777151286088548,
+        -0.2314276869190816,
+        0.959973632688352,
+        0,
+        -0.025990366852020483,
+        -0.0442436937590196,
+        0.18355243021825027,
+        1
+      ],
+      "floorShiftMm": 11.5,
+      "oldFloorY": -0.9636784251391942,
+      "floorY": -0.9521784251391943
+    }
+  }
+}
