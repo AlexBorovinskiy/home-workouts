@@ -1,0 +1,48 @@
+{
+  "schema": "motion-core/run-v1",
+  "status": "infeasible",
+  "mechanism": {
+    "id": "CT-lumbar-flexion-v1",
+    "maxTotalFlexionDeg": 15
+  },
+  "neutral": {
+    "schema": "claude-canonical-pose/1",
+    "sha256": "e11896c1cb1bd0e85358c54c32c26c9404df2512b896321db0e6b88a4da485f7"
+  },
+  "registrationSha256": "b5d0a779fe28c7c2314cadd0a49c34f060085f95faa526588b353a5da87167c5",
+  "exerciseSha256": "aa43cfec444c3221686f907fe48a53e5c5191029c58e5c6bba8aaec81e5756ec",
+  "topologySha256": "fd72d8de483a798181c00e4da681d823a98e3cdd14efb6ac3eb3113435590ee8",
+  "timeS": 1.1,
+  "violations": [
+    {
+      "code": "angle-limit",
+      "jointId": "L5_S1_IVDjnt",
+      "requestedDeg": 2.16,
+      "excessDeg": 0.3600000000000003
+    },
+    {
+      "code": "angle-limit",
+      "jointId": "L4_L5_IVDjnt",
+      "requestedDeg": 4.32,
+      "excessDeg": 0.7200000000000006
+    },
+    {
+      "code": "angle-limit",
+      "jointId": "L3_L4_IVDjnt",
+      "requestedDeg": 4.32,
+      "excessDeg": 0.7200000000000006
+    },
+    {
+      "code": "angle-limit",
+      "jointId": "L2_L3_IVDjnt",
+      "requestedDeg": 3.96,
+      "excessDeg": 0.6600000000000001
+    },
+    {
+      "code": "angle-limit",
+      "jointId": "L1_L2_IVDjnt",
+      "requestedDeg": 3.2399999999999998,
+      "excessDeg": 0.54
+    }
+  ]
+}

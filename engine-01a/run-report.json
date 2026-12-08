@@ -1,0 +1,61 @@
+{
+  "schema": "motion-core/run-v1",
+  "status": "solved",
+  "mechanism": {
+    "id": "CT-lumbar-flexion-v1",
+    "maxTotalFlexionDeg": 15
+  },
+  "neutral": {
+    "schema": "claude-canonical-pose/1",
+    "sha256": "e11896c1cb1bd0e85358c54c32c26c9404df2512b896321db0e6b88a4da485f7"
+  },
+  "registrationSha256": "b5d0a779fe28c7c2314cadd0a49c34f060085f95faa526588b353a5da87167c5",
+  "exerciseSha256": "4d42a65486840b76721796a952bac929c50b627c52024afc0cadda7ecf3b1947",
+  "topologySha256": "fd72d8de483a798181c00e4da681d823a98e3cdd14efb6ac3eb3113435590ee8",
+  "assets": {
+    "inventoryReplaySha256": "30f58b971346b3e755d990900dded15d4df61f61bd72b5264e603cb5664a5e35",
+    "geometryShards": {
+      "ct-geometry-00.js": "fc52a11ecb6f30d5b531f316cb90e1a15de8ad7135b4cc87dabe1888616dc174",
+      "ct-geometry-01.js": "07f5707270382f30ac787d85ccaaeba4065ef750f1efb35d573b7f2db84af821",
+      "ct-geometry-02.js": "bde351586b2fa7a80b7e801e535630b541090725269ddc7e6529c900b491dd27",
+      "ct-geometry-03.js": "6d42ca136d3d9ca9496178f32d213762c1c2f5acad2c00a2e1ae77f4787b777d",
+      "ct-geometry-04.js": "cb330e91cfff2d33f101ccc6301a69f149034cfa8b1b053caf7bae9fb9c6cc81",
+      "ct-geometry-05.js": "499e5e27bd67ead991e097e66b35c4ce5751985199583ebe687de23b57e44bf8",
+      "ct-geometry-06.js": "4e04a8e635ba84c322ce6f05a23eb6adeacf25c0790a21aa12ba6d954feb554c",
+      "ct-geometry-07.js": "a8c25e6d9181cb7fe11efdcd8f7b0bcb3bf51358dcee36b878a19c05adaecbb9",
+      "ct-geometry-08.js": "feb1287963409319e34d7211b3b9cde8eb9d0d6a1e5b0a9db4db30524d04ef8e",
+      "ct-geometry-09.js": "5a243dadaf9a7d23a28a036b11a30bf5bddb5ebcbb4d24538cac35d15a6cb375",
+      "ct-geometry-10.js": "0ddcadf72af2f6e7dab74dde77860afb0f96afb083a7a7f7d816cbba1bd1a379",
+      "ct-geometry-11.js": "dfcd4f63195ef7c4599a5825507adb3dd408a9bbd091cf9286d51442caa0d36f",
+      "ct-geometry-12.js": "2cce5d5e94ca9b78aeba461f7528cb22aa3e7f66998f4a8875742388cd79e16f"
+    }
+  },
+  "replaySha256": "68f25dccb585f36e395e4ee366e80c3fea0e64c59141ebb5b9cf9a04ea7cf769",
+  "frames": 39,
+  "durationSeconds": 2.6500000000000004,
+  "peakFlexionDeg": 8,
+  "maxPivotResidualMm": 5.992333521545558e-14,
+  "maxSupportResidualMm": 0,
+  "supports": [
+    {
+      "id": "foot-r",
+      "linkId": "metatarsal_4-r",
+      "targetWorldM": [
+        0.1820728684452155,
+        -0.9421670871959007,
+        0.14094261781807693
+      ],
+      "toleranceMm": 0.1
+    },
+    {
+      "id": "foot-l",
+      "linkId": "metatarsal_4-l",
+      "targetWorldM": [
+        0.1820728684452155,
+        -0.9421670871959007,
+        -0.14094261781807693
+      ],
+      "toleranceMm": 0.1
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "reference": {
+    "frames": 39,
+    "durationSeconds": 2.6500000000000004,
+    "peakFlexionDeg": 8,
+    "maxAngleErrorDeg": 6.661338147750939e-15,
+    "maxPivotResidualMm": 5.992333521545558e-14,
+    "maxSupportResidualMm": 0,
+    "exactReturn": true
+  },
+  "changed": {
+    "frames": 64,
+    "durationSeconds": 3,
+    "peakFlexionDeg": 11,
+    "maxAngleErrorDeg": 3.9968028886505635e-15,
+    "maxPivotResidualMm": 5.721958498152797e-14,
+    "maxSupportResidualMm": 0,
+    "exactReturn": true,
+    "changedPeakSkullMm": 25.263153409808673
+  },
+  "neutralReplacement": {
+    "frames": 39,
+    "durationSeconds": 2.6500000000000004,
+    "peakFlexionDeg": 8,
+    "maxAngleErrorDeg": 6.661338147750939e-15,
+    "maxPivotResidualMm": 5.992333521545558e-14,
+    "maxSupportResidualMm": 0,
+    "exactReturn": true,
+    "pivotTranslationMm": 4.0000000000000036,
+    "changedNeutralPeakSkullMm": 0.13403501496817616,
+    "registeredPivotTranslationMm": 1.9999999992882724
+  },
+  "negatives": {
+    "angleFailure": {
+      "status": "infeasible",
+      "violations": [
+        {
+          "code": "angle-limit",
+          "jointId": "L5_S1_IVDjnt",
+          "requestedDeg": 2.16,
+          "excessDeg": 0.3600000000000003
+        },
+        {
+          "code": "angle-limit",
+          "jointId": "L4_L5_IVDjnt",
+          "requestedDeg": 4.32,
+          "excessDeg": 0.7200000000000006
+        },
+        {
+          "code": "angle-limit",
+          "jointId": "L3_L4_IVDjnt",
+          "requestedDeg": 4.32,
+          "excessDeg": 0.7200000000000006
+        },
+        {
+          "code": "angle-limit",
+          "jointId": "L2_L3_IVDjnt",
+          "requestedDeg": 3.96,
+          "excessDeg": 0.6600000000000001
+        },
+        {
+          "code": "angle-limit",
+          "jointId": "L1_L2_IVDjnt",
+          "requestedDeg": 3.2399999999999998,
+          "excessDeg": 0.54
+        }
+      ],
+      "timeS": 1.1
+    },
+    "supportFailure": {
+      "status": "infeasible",
+      "timeS": 0,
+      "violations": [
+        {
+          "code": "support-position",
+          "supportId": "foot-r",
+          "linkId": "metatarsal_4-r",
+          "residualMm": 2.0000000000000018,
+          "toleranceMm": 0.1
+        }
+      ]
+    }
+  }
+}
