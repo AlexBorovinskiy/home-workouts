@@ -96,6 +96,8 @@ CUN = MED[1:]; RAY1 = ['metatarsal_1', 'phalange_foot_1']; RAY45 = ['metatarsal_
 C_TMT45 = np.vstack([centre('cuboid', 'metatarsal_4'), centre('cuboid', 'metatarsal_5')]).mean(0)
 LAT_TMT_MAX = float(os.environ.get('LAT_TMT_MAX', '0'))   # optional extension (not in ANATOMY's list): 4th/5th TMT dorsiflexion
 W_LIM = 20.0
+K3_MAX = float(os.environ.get('K3_MAX', '0'))   # optional: intercuneiform K2-K3 rotation of {K3, MT3, P3} (column coupling)
+C_K23 = centre('intermediate_cuneiform', 'lateral_cuneiform'); RAY3 = ['lateral_cuneiform', 'metatarsal_3', 'phalange_foot_3']
 def pose(x, base=W0):
     """x = [rTN(3), rCC(3), rNC(3), pf1, df45] deg -> dict of world matrices (stance)"""
     M = dict(base); T_TN = rot_about(C_TN, x[0:3]); T_CC = rot_about(C_CC, x[3:6])
@@ -105,6 +107,9 @@ def pose(x, base=W0):
     for n in CUN: M[n] = T_NC @ base[n]
     for n in RAY1: M[n] = T_1 @ base[n]
     for n in LAT: M[n] = T_CC @ base[n]
+    if len(x) > 13 and np.any(x[11:14] != 0):
+        ck = T_NC[:3, :3] @ C_K23 + T_NC[:3, 3]; Tk = rot_about(ck, x[11:14]) @ T_NC
+        for n in RAY3: M[n] = Tk @ base[n]
     if len(x) > 10 and x[10] != 0:
         c45 = T_CC[:3, :3] @ C_TMT45 + T_CC[:3, 3]; a45 = T_CC[:3, :3] @ AX_PF1; T45 = rot_about(c45, -x[10] * a45) @ T_CC
         for n in RAY45: M[n] = T45 @ base[n]
@@ -125,7 +130,7 @@ def residuals(x, M_base=W0, ctrl=CTRL, w_gap=W_GAP):
         if k in ('C-N', 'T-C'): r.append(w_gap * dz(g, min(c, 0) - 0.5, 1e9)); continue
         wk = w_gap * (W_COL if k in ('K3-U', 'MT3-MT4', 'K3-MT4') else 1.0); tk = TOL_COL if k in ('K3-U', 'MT3-MT4', 'K3-MT4') else TOL
         r.append(wk * dz(g - c, -tk, tk))
-    r += [W_LIM * dz(np.linalg.norm(x[0:3]), 0, LIM['TN']), W_LIM * dz(np.linalg.norm(x[3:6]), 0, LIM['CC']), W_LIM * dz(np.linalg.norm(x[6:9]), 0, LIM['NC']), W_LIM * dz(x[9], 0, 3), W_LIM * dz(x[10], 0, LAT_TMT_MAX)]
+    r += [W_LIM * dz(np.linalg.norm(x[0:3]), 0, LIM['TN']), W_LIM * dz(np.linalg.norm(x[3:6]), 0, LIM['CC']), W_LIM * dz(np.linalg.norm(x[6:9]), 0, LIM['NC']), W_LIM * dz(x[9], 0, 3), W_LIM * dz(x[10], 0, LAT_TMT_MAX)] + ([W_LIM * dz(np.linalg.norm(x[11:14]), 0, K3_MAX)] if len(x) > 13 else [])
     r += list(0.02 * np.asarray(x))
     return np.array(r)
 def report(x, M_base=W0, ctrl=CTRL):
@@ -135,17 +140,19 @@ def report(x, M_base=W0, ctrl=CTRL):
     dev = {k: g[k] - ctrl[k] for k in g}
     viol = {k: round(v, 2) for k, v in dev.items() if k not in ('C-N', 'T-C') and abs(v) > TOL}
     newpen = {k: round(g[k], 2) for k in g if g[k] < -0.5 and g[k] < ctrl[k] - 0.05}
-    return dict(x=dict(TN=list(x[0:3]), CC=list(x[3:6]), NC=list(x[6:9]), pf1=float(x[9]), df45=float(x[10]), TN_deg=float(np.linalg.norm(x[0:3])), CC_deg=float(np.linalg.norm(x[3:6])), NC_deg=float(np.linalg.norm(x[6:9]))),
+    return dict(x=dict(TN=list(x[0:3]), CC=list(x[3:6]), NC=list(x[6:9]), pf1=float(x[9]), df45=float(x[10]), K3=list(x[11:14]) if len(x) > 13 else [0, 0, 0], TN_deg=float(np.linalg.norm(x[0:3])), CC_deg=float(np.linalg.norm(x[3:6])), NC_deg=float(np.linalg.norm(x[6:9]))),
                 above_floor_mm=trip, floor_y=fl, gaps_mm=g, control_gaps_mm=ctrl, gap_dev_mm=dev, gap_violations=viol, new_penetration=newpen, tripod_ok=ok_trip, M=M)
 
 if __name__ == '__main__' and os.environ.get('MODE', 'stance') == 'stance':
     t0 = time.time()
     print('joint centres mm TN', (C_TN * 1000).round(1), 'CC', (C_CC * 1000).round(1), 'NC', (C_NC * 1000).round(1), 'TMT1', (C_TMT1 * 1000).round(1), 'pf1 axis', AX_PF1.round(3))
-    r0 = report(np.zeros(11)); print('control stance above floor', {k: (np.round(v, 1) if not isinstance(v, list) else np.round(v, 1).tolist()) for k, v in r0['above_floor_mm'].items()})
+    NX = 14 if K3_MAX > 0 else 11; pad = lambda v: np.r_[v, np.zeros(NX - len(v))]
+    r0 = report(np.zeros(NX)); print('control stance above floor', {k: (np.round(v, 1) if not isinstance(v, list) else np.round(v, 1).tolist()) for k, v in r0['above_floor_mm'].items()})
     print('control gaps', {k: round(v, 2) for k, v in CTRL.items()})
     best = None
     STARTS = int(os.environ.get('STARTS', '3'))
-    for x0 in (np.r_[-5.2, 6.0, 1.4, -4.5, -0.9, 4.3, -4.1, 3.0, -2.3, 0, LAT_TMT_MAX / 2], np.r_[-7, 6.3, 0, -4.8, -0.9, 4.1, -3.6, 2.8, -0.9, 0, LAT_TMT_MAX], np.zeros(11))[:STARTS]:
+    K3S = np.array([float(t) for t in os.environ.get("K3_START", "0,0,0").split(",")])
+    for x0 in [np.r_[v, K3S][:NX] if NX == 14 else v for v in (np.r_[-7.02, 6.34, 0.05, -3.81, -0.4, 4.71, -3.61, 2.82, -0.88, 0, LAT_TMT_MAX / 2], np.r_[-5.2, 6.0, 1.4, -4.5, -0.9, 4.3, -4.1, 3.0, -2.3, 0, LAT_TMT_MAX], np.zeros(11))][:STARTS]:
         sol = least_squares(residuals, x0, diff_step=1e-2, x_scale=3.0, max_nfev=400)
         print('start', x0.round(1).tolist(), 'cost %.3f' % sol.cost, 'x', sol.x.round(2).tolist(), '%.0fs' % (time.time() - t0))
         if best is None or sol.cost < best.cost: best = sol
