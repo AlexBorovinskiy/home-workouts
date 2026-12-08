@@ -31,12 +31,15 @@ S = np.diag([1.0, 1.0, -1.0, 1.0]); cm = lambda A: [float(x) for x in np.asarray
 FOOT = os.path.join(ROOT, 'data_sym', 'foot')
 ld = lambda n: np.load(os.path.join(FOOT, n + '_r.npy')).astype(float).reshape(-1, 3)
 FF = STANCE @ C.L.Tcal                                        # forefoot block (incl. phalanges) world pose, planted
+if os.environ.get('FOREFOOT_LEVEL'):                          # midtarsal forefoot levelling (results/forefoot_level.json)
+    FF = np.array(json.load(open(os.path.join(ROOT, 'results', 'forefoot_level.json')))['matrix_world_correction']).reshape(4, 4).T @ FF
 MT = {i: tf(FF, ld('metatarsal_%d' % i)) for i in range(1, 6)}; PH = {i: tf(FF, ld('phalange_foot_%d' % i)) for i in range(1, 6)}
 def head(i):
     d = cKDTree(PH[i]).query(MT[i])[0]; H = MT[i][d < 0.012]
     return least_squares(lambda x: np.linalg.norm(H - x[:3], axis=1) - x[3], np.r_[H.mean(0), 0.008]).x
 HD = {i: head(i) for i in range(1, 6)}
-P1 = HD[1][:3]; AX = HD[5][:3] - P1; AX /= np.linalg.norm(AX)
+MTP_MODE = os.environ.get('MTP_MODE', 'shared')             # shared: MT1-MT5 hinge, toes planted (v1); highgear: MT1-MT2 transverse axis, per-ray toes
+P1 = HD[1][:3]; AX = (HD[5][:3] if MTP_MODE == 'shared' else HD[2][:3]) - P1; AX /= np.linalg.norm(AX)
 def rot_about(p, a, deg):
     t = np.radians(deg); K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]]); R = np.eye(3) + np.sin(t) * K + (1 - np.cos(t)) * K @ K
     T = np.eye(4); T[:3, :3] = R; T[:3, 3] = p - R @ p; return T
@@ -54,10 +57,11 @@ def surf(P):
     for j in range(3): np.add.at(N, inv[j::3], fn)
     N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-15; return V, N
 SURF = {i: (surf(soup('metatarsal_%d' % i).reshape(-1, 3)), surf(soup('phalange_foot_%d' % i).reshape(-1, 3))) for i in range(1, 6)}
+TOE_POSE = {}
 def mtp_gap(Mm):
     out = []
     for i, ((Vm, Nm), (Vp, Np)) in SURF.items():
-        A = (Mm @ FF); Vmw = Vm @ A[:3, :3].T + A[:3, 3]; Nmw = Nm @ A[:3, :3].T; Vpw = Vp @ FF[:3, :3].T + FF[:3, 3]; Npw = Np @ FF[:3, :3].T
+        A = (Mm @ FF); Vmw = Vm @ A[:3, :3].T + A[:3, 3]; Nmw = Nm @ A[:3, :3].T; TP = TOE_POSE.get(i, FF) if TOE_POSE else FF; Vpw = Vp @ TP[:3, :3].T + TP[:3, 3]; Npw = Np @ TP[:3, :3].T
         T = cKDTree(Vpw); d, j = T.query(Vmw); sd = np.einsum('ij,ij->i', Vmw - Vpw[j], Npw[j]); g1 = np.where(sd < 0, -d, d)
         T2 = cKDTree(Vmw); d2, j2 = T2.query(Vpw); sd2 = np.einsum('ij,ij->i', Vpw - Vmw[j2], Nmw[j2]); g2 = np.where(sd2 < 0, -d2, d2)
         out.append(float(min(g1.min(), g2.min()) * 1000))
@@ -89,14 +93,26 @@ for r in FIX['rows']:
     ev = -float(rw @ C.fwd); gmin = float(min(C.gaps3(rot, phi, psi0).values()))
     bones = dict(tibia=Mm @ STANCE @ Tt, fibula=Mm @ STANCE @ W @ C.fib_ref(rot), talus=Mm @ STANCE @ Ta, calcaneus=Mm @ STANCE @ Tc,
                  forefoot=Mm @ FF, phalanges=FF, femur=Mm @ STANCE @ W @ s['Rf'])
+    fl0 = min(min(MT[i][:, 1].min() for i in MT), min(PH[i][:, 1].min() for i in PH))
+    toes = {}
+    for i in range(1, 6):
+        if MTP_MODE == 'shared': toes[i] = FF; continue
+        hc = tf(Mm, HD[i][:3][None])[0]
+        def low(phi): T = rot_about(hc, AX, -phi) @ Mm; return tf(T, PH[i])[:, 1].min() - fl0 - (PH[i][:, 1].min() - fl0)
+        phi = pitch if pitch == 0 else (brentq(low, 0, pitch + 40) if low(0) * low(pitch + 40) < 0 else pitch)
+        toes[i] = rot_about(hc, AX, -phi) @ Mm @ FF
+    bones.update({'toe_%d' % i: toes[i] for i in range(1, 6)})
+    mt_h = [float((tf(Mm, MT[i])[:, 1].min() - fl0) * 1000) for i in range(1, 6)]
+    toe_h = [float((tf(toes[i], PH[i] if False else (PH[i] - FF[:3, 3]) @ np.linalg.inv(FF[:3, :3]).T)[:, 1].min() - fl0) * 1000) for i in range(1, 6)]
     heel = tf(Mm, heel_w0[None])[0]
     sh_t = tf(bones['tibia'], mesh('tibia', 'r').reshape(-1, 3)[::50]); ax_t = np.linalg.svd(sh_t - sh_t.mean(0), full_matrices=False)[2][0]; ax_t = ax_t if ax_t[1] > 0 else -ax_t
-    rows.append(dict(subtalar_deg=float(phi), calcaneal_eversion_change_deg=ev, foot_min_gap_mm=gmin, ankle_pf_solved_deg=float(pf), t=r['t'], phase=r['phase'], expected=r['expected'], fixture=dict(heel_mm=r['heel_mm'], pitch=pitch, pf=pf, shank=r['shank_forward_deg']),
+    rows.append(dict(mt_plantar_above_floor_mm=mt_h, toe_above_floor_mm=toe_h, subtalar_deg=float(phi), calcaneal_eversion_change_deg=ev, foot_min_gap_mm=gmin, ankle_pf_solved_deg=float(pf), t=r['t'], phase=r['phase'], expected=r['expected'], fixture=dict(heel_mm=r['heel_mm'], pitch=pitch, pf=pf, shank=r['shank_forward_deg']),
                      heel_rise_mm=float((heel[1] - heel_w0[1]) * 1000), shank_forward_deg=float(np.degrees(np.arctan2(ax_t[0], ax_t[1]))), trunk_pitch_deg=float(th),
                      com=[float(com[0]), float(com[1]), 0.0], com_ahead_of_mtp_mm=float((com[0] - P1[0]) * 1000), hip_centre_right=H.tolist(),
                      bones_right={k: cm(v) for k, v in bones.items()}, bones_left={k: cm(S @ v @ S) for k, v in bones.items()}))
 # gaps and checks at the peak and stance only (mesh queries are slow)
 pk = max(range(len(rows)), key=lambda i: FIX['rows'][i]['hindfoot_pitch_deg'])
+TOE_POSE = {i: np.array(rows[pk]['bones_right']['toe_%d' % i]).reshape(4, 4).T for i in range(1, 6)}
 gap_pk = mtp_gap(rot_about(P1, AX, FIX['rows'][pk]['hindfoot_pitch_deg']))
 sh0 = rows[0]['shank_forward_deg']
 summ = dict(mtp_axis_world=dict(point=P1.tolist(), direction=AX.tolist()), mt_head_radii_mm=[float(HD[i][3] * 1000) for i in range(1, 6)],
@@ -104,14 +120,16 @@ summ = dict(mtp_axis_world=dict(point=P1.tolist(), direction=AX.tolist()), mt_he
             shank_forward_peak_rel_stance_deg=rows[pk]['shank_forward_deg'] - sh0, fixture_shank_deg=FIX['rows'][pk]['shank_forward_deg'],
             trunk_pitch_peak_deg=rows[pk]['trunk_pitch_deg'], ankle_pf_solved_peak_deg=rows[pk]['ankle_pf_solved_deg'], fixture_pf_deg=FIX['rows'][pk]['ankle_pf_deg'], com_ahead_of_mtp_peak_mm=rows[pk]['com_ahead_of_mtp_mm'],
             mtp_signed_gap_stance_mm=gap0, mtp_signed_gap_peak_mm=gap_pk, stj_inversion_param_deg=STJ_INV,
-            calcaneal_eversion_change_peak_deg=rows[pk]['calcaneal_eversion_change_deg'], foot_min_gap_min_mm=min(r['foot_min_gap_mm'] for r in rows))
+            calcaneal_eversion_change_peak_deg=rows[pk]['calcaneal_eversion_change_deg'], mt_plantar_above_floor_stance_mm=rows[0]['mt_plantar_above_floor_mm'], mt_plantar_above_floor_peak_mm=rows[pk]['mt_plantar_above_floor_mm'], min_mt_plantar_over_cycle_mm=min(min(r['mt_plantar_above_floor_mm']) for r in rows), toe_above_floor_peak_mm=rows[pk]['toe_above_floor_mm'], min_toe_over_cycle_mm=min(min(r['toe_above_floor_mm']) for r in rows), mtp_mode=MTP_MODE, forefoot_level=bool(os.environ.get('FOREFOOT_LEVEL')), foot_min_gap_min_mm=min(r['foot_min_gap_mm'] for r in rows))
 tests = {'stance_and_return_equal_standing': abs(rows[0]['heel_rise_mm']) < 1e-6 and abs(rows[-1]['heel_rise_mm']) < 1e-6,
          'shank_forward_within_3deg_of_fixture': abs(summ['shank_forward_peak_rel_stance_deg'] - summ['fixture_shank_deg']) < 3.0,
          'ankle_pf_within_5deg_of_fixture': abs(summ['ankle_pf_solved_peak_deg'] - summ['fixture_pf_deg']) < 5.0,
          'com_over_forefoot_when_heels_up': all(0 <= r['com_ahead_of_mtp_mm'] <= 60 for r in rows if 'HL' not in r['expected'] and r['fixture']['pitch'] > 5),
          'heels_on_floor_when_expected': all(abs(r['heel_rise_mm']) < 1.0 for r in rows if 'HL' in r['expected']),
          'mtp_no_new_penetration': min(gap_pk) >= min(gap0) - 0.5,
-         'foot_bones_no_penetration': min(r['foot_min_gap_mm'] for r in rows) >= -0.05}
+         'foot_bones_no_penetration': min(r['foot_min_gap_mm'] for r in rows) >= -0.05,
+         'mt_heads_not_below_floor': min(min(r['mt_plantar_above_floor_mm']) for r in rows) >= -0.5,
+         'toes_not_below_floor': min(min(r['toe_above_floor_mm']) for r in rows) >= -0.5}
 out = dict(schema='claude-calf-raise/1', fixture='TRAINER-REF-01 e6f54d2 bilateral-calf-raise-reference-v01.json', mechanism='v5d + MTP hinge (oblique MT1-MT5 axis)',
            frame='symmetric world (data_sym), metres, +X anterior, +Y up, +Z right; bones as in claude-squat-frames/1; new: forefoot = navicular..metatarsals rotated about MTP, phalanges = toes planted',
            assumptions=['single MTP hinge (heads 2-4 lie 8-14 mm off the MT1-MT5 axis)', 'subtalar inversion STJ_INV deg at peak, proportional to pitch; heel roll held at standing', 'knee and hip flexion held at standing (trunk follows the thigh); ankle plantarflexion SOLVED so that the COM lies MTP + %d mm (the fixture pf/shank are targets to compare, not inputs)' % (COM_AHEAD * 1000)],
