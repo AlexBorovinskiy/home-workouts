@@ -1,0 +1,99 @@
+{
+ "before": {
+  "theta_deg": 0.0,
+  "midtarsal_signed_gap_mm": {
+   "talus_navicular": 0.547577585767748,
+   "calcaneus_cuboid": 3.346401258689089
+  },
+  "heel_bone_above_floor_mm": 13.913190720236003,
+  "mt_plantar_above_floor_mm": [
+   14.294334604306957,
+   10.737643649963546,
+   5.485639140450749,
+   2.1315157382754135,
+   0.0
+  ],
+  "toe_above_floor_mm": [
+   14.877827432440593,
+   11.515566781281294,
+   8.987670749352139,
+   5.342467654167238,
+   2.1625684986686933
+  ],
+  "floor_y": -0.9536784251391942,
+  "floor_shift_mm": 0.0,
+  "tmt_signed_gap_mm": {
+   "medial_cuneiform-metatarsal_1": 0.5870851727098801,
+   "intermediate_cuneiform-metatarsal_2": -0.7036888517055084,
+   "lateral_cuneiform-metatarsal_3": 0.8677977875270865,
+   "cuboid-metatarsal_4": 1.0902261233571477,
+   "cuboid-metatarsal_5": 0.7290384077832779,
+   "medial_cuneiform-metatarsal_2": 0.8200938970684788,
+   "lateral_cuneiform-metatarsal_4": 1.0994130252345153
+  }
+ },
+ "after": {
+  "theta_deg": -16.268269715404326,
+  "midtarsal_signed_gap_mm": {
+   "talus_navicular": 0.7412226651870951,
+   "calcaneus_cuboid": 3.9242764393398537
+  },
+  "heel_bone_above_floor_mm": 2.401853108716878,
+  "mt_plantar_above_floor_mm": [
+   1.0479405217221904,
+   3.0235724542269082,
+   0.5565656308658129,
+   0.0,
+   1.0479405217220794
+  ],
+  "toe_above_floor_mm": [
+   0.9822990132238862,
+   4.5779924899094215,
+   5.16759524227739,
+   4.756985862895191,
+   4.687584268833422
+  ],
+  "floor_y": -0.9421670875276751,
+  "floor_shift_mm": 11.511337611519124,
+  "tmt_signed_gap_mm": {
+   "medial_cuneiform-metatarsal_1": 0.5870851727098773,
+   "intermediate_cuneiform-metatarsal_2": -0.7036888517054873,
+   "lateral_cuneiform-metatarsal_3": 0.8677977875270725,
+   "cuboid-metatarsal_4": 1.0902261233571966,
+   "cuboid-metatarsal_5": 0.7290384077833046,
+   "medial_cuneiform-metatarsal_2": 0.8200938970684826,
+   "lateral_cuneiform-metatarsal_4": 1.099413025234519
+  }
+ },
+ "tmt_axis": {
+  "point": [
+   0.14248674609028047,
+   -0.8992460860531046,
+   0.11538120609157043
+  ],
+  "direction": [
+   0.8275768022893465,
+   -0.5610620074473136,
+   0.018057134648975307
+  ]
+ },
+ "matrix_world_correction": [
+  0.987382911839768,
+  -0.023649618564254207,
+  -0.15657484136535532,
+  0.0,
+  -0.0135327431220853,
+  0.9725646103313902,
+  -0.23223897948997024,
+  0.0,
+  0.15777151286088548,
+  0.2314276869190816,
+  0.959973632688352,
+  0.0,
+  -0.025990366852020483,
+  -0.0442436937590196,
+  -0.18355243021825027,
+  1.0
+ ],
+ "contract": "whole forefoot block (navicular, cuboid, cuneiforms, metatarsals, phalanges): M_new = Corr @ M_forefoot (world; constant over the squat because the forefoot is planted); talus/calcaneus/leg unchanged. Corr = rotation about the foot long axis through the navicular centroid by theta. The lowest forefoot point moves by floor_shift_mm: raise floorY by that amount (or lower the model)."
+}

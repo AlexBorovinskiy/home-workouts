@@ -1,0 +1,40 @@
+name: Claude ankle recalibration (experimental)
+on:
+  push:
+    branches: ['claude/ankle-recalibration']
+    paths: ['experiments/ankle-recalibration/**', '.github/workflows/claude-ankle-recalibration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: experiments/ankle-recalibration
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy matplotlib pillow
+      - name: Extract pinned CT inputs and verify checksums
+        run: ./fetch-inputs.sh
+      - name: Reproduce (quick path, without the axis-family grid)
+        env:
+          QUICK: '1'
+        run: ./reproduce.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ankle-recalibration
+          path: |
+            experiments/ankle-recalibration/results/
+            experiments/ankle-recalibration/figures/
+          retention-days: 14

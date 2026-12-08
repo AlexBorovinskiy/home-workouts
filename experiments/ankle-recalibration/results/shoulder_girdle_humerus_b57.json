@@ -1,0 +1,881 @@
+{
+ "method": "generalized winding number (inside test) between the AAH humerus (re-aimed about the attached GH) and the CT scapula",
+ "inputs": "results/shoulder_girdle_b57.json angles; b57fb9a replay; ct-v5d-upper-assets",
+ "rows": {
+  "R": {
+   "fixed": [
+    {
+     "row": 0,
+     "h_deg": 24.551921390410083,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 28.660581275682464
+    },
+    {
+     "row": 12,
+     "h_deg": 22.461439309475146,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 30.064639690174236
+    },
+    {
+     "row": 24,
+     "h_deg": 20.37189684495917,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 31.85707020976663
+    },
+    {
+     "row": 36,
+     "h_deg": 18.932729442253375,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 33.866850630668324
+    },
+    {
+     "row": 48,
+     "h_deg": 19.053452560591488,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 36.001244773757485
+    },
+    {
+     "row": 60,
+     "h_deg": 21.39026275353297,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 38.28886212843102
+    },
+    {
+     "row": 72,
+     "h_deg": 25.973005514275076,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 40.74939967177431
+    },
+    {
+     "row": 84,
+     "h_deg": 32.48617268157743,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 43.31782914251361
+    },
+    {
+     "row": 96,
+     "h_deg": 40.71141289386203,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 46.02863106089512
+    },
+    {
+     "row": 108,
+     "h_deg": 50.713214909644904,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 48.966472460245704
+    },
+    {
+     "row": 120,
+     "h_deg": 62.9793288110952,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 45.63941206052069
+    },
+    {
+     "row": 132,
+     "h_deg": 78.35547634679264,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 38.39801631087211
+    },
+    {
+     "row": 144,
+     "h_deg": 92.26984113049213,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 29.259209979423566
+    },
+    {
+     "row": 156,
+     "h_deg": 104.59637724500864,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 20.776884668063207
+    },
+    {
+     "row": 168,
+     "h_deg": 116.34104030762654,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 12.477443719768889
+    }
+   ],
+   "rhythm": [
+    {
+     "row": 0,
+     "h_deg": 24.551921390410083,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 28.660581275682464
+    },
+    {
+     "row": 12,
+     "h_deg": 22.461439309475146,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 30.064639690174236
+    },
+    {
+     "row": 24,
+     "h_deg": 20.37189684495917,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 31.85707020976663
+    },
+    {
+     "row": 36,
+     "h_deg": 18.932729442253375,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 33.866850630668324
+    },
+    {
+     "row": 48,
+     "h_deg": 19.053452560591488,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 36.001244773757485
+    },
+    {
+     "row": 60,
+     "h_deg": 21.39026275353297,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 38.28886212843102
+    },
+    {
+     "row": 72,
+     "h_deg": 25.973005514275076,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 40.74939967177431
+    },
+    {
+     "row": 84,
+     "h_deg": 32.48617268157743,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 42.922777405242535
+    },
+    {
+     "row": 96,
+     "h_deg": 40.71141289386203,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 44.46968422937136
+    },
+    {
+     "row": 108,
+     "h_deg": 50.713214909644904,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 46.265072407378774
+    },
+    {
+     "row": 120,
+     "h_deg": 62.9793288110952,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 47.42136013443731
+    },
+    {
+     "row": 132,
+     "h_deg": 78.35547634679264,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 44.23310863561366
+    },
+    {
+     "row": 144,
+     "h_deg": 92.26984113049213,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 40.88470523924565
+    },
+    {
+     "row": 156,
+     "h_deg": 104.59637724500864,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 35.683721422659936
+    },
+    {
+     "row": 168,
+     "h_deg": 116.34104030762654,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 30.50607390471609
+    }
+   ],
+   "ghfit": [
+    {
+     "row": 0,
+     "h_deg": 24.551921390410083,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 28.660581275682464
+    },
+    {
+     "row": 12,
+     "h_deg": 22.461439309475146,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 30.062612855671745
+    },
+    {
+     "row": 24,
+     "h_deg": 20.37189684495917,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 31.854556151514647
+    },
+    {
+     "row": 36,
+     "h_deg": 18.932729442253375,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 33.86826884755109
+    },
+    {
+     "row": 48,
+     "h_deg": 19.053452560591488,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 36.00826313917404
+    },
+    {
+     "row": 60,
+     "h_deg": 21.39026275353297,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 38.29458897964567
+    },
+    {
+     "row": 72,
+     "h_deg": 25.973005514275076,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 40.74966957252538
+    },
+    {
+     "row": 84,
+     "h_deg": 32.48617268157743,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 43.03716425706972
+    },
+    {
+     "row": 96,
+     "h_deg": 40.71141289386203,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 44.935209184558154
+    },
+    {
+     "row": 108,
+     "h_deg": 50.713214909644904,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 47.04873452506453
+    },
+    {
+     "row": 120,
+     "h_deg": 62.9793288110952,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 49.087950584028256
+    },
+    {
+     "row": 132,
+     "h_deg": 78.35547634679264,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 45.905759176164395
+    },
+    {
+     "row": 144,
+     "h_deg": 92.26984113049213,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 41.19190789293451
+    },
+    {
+     "row": 156,
+     "h_deg": 104.59637724500864,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 35.83783532929967
+    },
+    {
+     "row": 168,
+     "h_deg": 116.34104030762654,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 30.50616977875131
+    }
+   ]
+  },
+  "L": {
+   "fixed": [
+    {
+     "row": 0,
+     "h_deg": 19.69998095565016,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 8.728978543334842
+    },
+    {
+     "row": 12,
+     "h_deg": 17.089733932433624,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 7.819358708359661
+    },
+    {
+     "row": 24,
+     "h_deg": 14.282766141653992,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 6.402832771516066
+    },
+    {
+     "row": 36,
+     "h_deg": 12.15846618157002,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 4.825692062284957
+    },
+    {
+     "row": 48,
+     "h_deg": 12.313144536324673,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 1,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.18427642280010142,
+     "extraglenoid_humerus_clearance_mm": 3.287440343184935
+    },
+    {
+     "row": 60,
+     "h_deg": 15.623969633444524,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 4,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 1.2986227550755505,
+     "extraglenoid_humerus_clearance_mm": 1.8254802272278936
+    },
+    {
+     "row": 72,
+     "h_deg": 21.396626954294497,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 4,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 2.1928923571393084,
+     "extraglenoid_humerus_clearance_mm": 0.19845374776002184
+    },
+    {
+     "row": 84,
+     "h_deg": 28.8754438967762,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 6,
+     "extraglenoid_inside": 2,
+     "max_depth_mm": 2.9818893624680287,
+     "extraglenoid_humerus_clearance_mm": 0.8206103155578804
+    },
+    {
+     "row": 96,
+     "h_deg": 37.8087569695364,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 6,
+     "extraglenoid_inside": 2,
+     "max_depth_mm": 3.8583272139620273,
+     "extraglenoid_humerus_clearance_mm": 2.0663311859428344
+    },
+    {
+     "row": 108,
+     "h_deg": 48.32948920955852,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 7,
+     "extraglenoid_inside": 2,
+     "max_depth_mm": 4.7179946725277375,
+     "extraglenoid_humerus_clearance_mm": 0.905766868460076
+    },
+    {
+     "row": 120,
+     "h_deg": 60.99156523960304,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 8,
+     "extraglenoid_inside": 5,
+     "max_depth_mm": 5.898106148587018,
+     "extraglenoid_humerus_clearance_mm": 0.23891678467616967
+    },
+    {
+     "row": 132,
+     "h_deg": 76.72266641297095,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 7,
+     "extraglenoid_inside": 5,
+     "max_depth_mm": 5.089284542055002,
+     "extraglenoid_humerus_clearance_mm": 1.525347324382213
+    },
+    {
+     "row": 144,
+     "h_deg": 90.86272404232766,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 8,
+     "extraglenoid_inside": 3,
+     "max_depth_mm": 4.400557900993919,
+     "extraglenoid_humerus_clearance_mm": 0.3554578737347212
+    },
+    {
+     "row": 156,
+     "h_deg": 103.35629963212075,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 6,
+     "extraglenoid_inside": 2,
+     "max_depth_mm": 2.8227774159504455,
+     "extraglenoid_humerus_clearance_mm": 0.2926622114315561
+    },
+    {
+     "row": 168,
+     "h_deg": 115.2522624375185,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 4,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 1.765191496693782,
+     "extraglenoid_humerus_clearance_mm": 3.0021302336840843
+    }
+   ],
+   "rhythm": [
+    {
+     "row": 0,
+     "h_deg": 19.69998095565016,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 8.728978543334842
+    },
+    {
+     "row": 12,
+     "h_deg": 17.089733932433624,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 7.819358708359661
+    },
+    {
+     "row": 24,
+     "h_deg": 14.282766141653992,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 6.402832771516066
+    },
+    {
+     "row": 36,
+     "h_deg": 12.15846618157002,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 4.825692062284957
+    },
+    {
+     "row": 48,
+     "h_deg": 12.313144536324673,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 1,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.18427642280010142,
+     "extraglenoid_humerus_clearance_mm": 3.287440343184935
+    },
+    {
+     "row": 60,
+     "h_deg": 15.623969633444524,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 4,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 1.2986227550755505,
+     "extraglenoid_humerus_clearance_mm": 1.8254802272278936
+    },
+    {
+     "row": 72,
+     "h_deg": 21.396626954294497,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 4,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 2.1928923571393084,
+     "extraglenoid_humerus_clearance_mm": 0.19845374776002184
+    },
+    {
+     "row": 84,
+     "h_deg": 28.8754438967762,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 6,
+     "extraglenoid_inside": 2,
+     "max_depth_mm": 2.9818893624680287,
+     "extraglenoid_humerus_clearance_mm": 0.8206103155578804
+    },
+    {
+     "row": 96,
+     "h_deg": 37.8087569695364,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 5,
+     "extraglenoid_inside": 2,
+     "max_depth_mm": 3.5487379348157138,
+     "extraglenoid_humerus_clearance_mm": 1.80737747579193
+    },
+    {
+     "row": 108,
+     "h_deg": 48.32948920955852,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 6,
+     "extraglenoid_inside": 2,
+     "max_depth_mm": 4.042479016643138,
+     "extraglenoid_humerus_clearance_mm": 2.0711370596848453
+    },
+    {
+     "row": 120,
+     "h_deg": 60.99156523960304,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 7,
+     "extraglenoid_inside": 2,
+     "max_depth_mm": 4.743175287716022,
+     "extraglenoid_humerus_clearance_mm": 1.5864152293772364
+    },
+    {
+     "row": 132,
+     "h_deg": 76.72266641297095,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 6,
+     "extraglenoid_inside": 2,
+     "max_depth_mm": 5.758826228494835,
+     "extraglenoid_humerus_clearance_mm": 0.6714758149032676
+    },
+    {
+     "row": 144,
+     "h_deg": 90.86272404232766,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 6,
+     "extraglenoid_inside": 4,
+     "max_depth_mm": 6.303178189611969,
+     "extraglenoid_humerus_clearance_mm": 0.4005721533007682
+    },
+    {
+     "row": 156,
+     "h_deg": 103.35629963212075,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 8,
+     "extraglenoid_inside": 6,
+     "max_depth_mm": 4.699464528007421,
+     "extraglenoid_humerus_clearance_mm": 0.23367888222942793
+    },
+    {
+     "row": 168,
+     "h_deg": 115.2522624375185,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 7,
+     "extraglenoid_inside": 5,
+     "max_depth_mm": 5.459098622483391,
+     "extraglenoid_humerus_clearance_mm": 0.2994312942896952
+    }
+   ],
+   "ghfit": [
+    {
+     "row": 0,
+     "h_deg": 19.69998095565016,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 8.728978543334842
+    },
+    {
+     "row": 12,
+     "h_deg": 17.089733932433624,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 7.83788988440128
+    },
+    {
+     "row": 24,
+     "h_deg": 14.282766141653992,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 6.426234045691136
+    },
+    {
+     "row": 36,
+     "h_deg": 12.15846618157002,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 0,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.0,
+     "extraglenoid_humerus_clearance_mm": 4.833807966810424
+    },
+    {
+     "row": 48,
+     "h_deg": 12.313144536324673,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 1,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 0.4552706228168023,
+     "extraglenoid_humerus_clearance_mm": 3.2207821332713693
+    },
+    {
+     "row": 60,
+     "h_deg": 15.623969633444524,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 4,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 1.1879088390949815,
+     "extraglenoid_humerus_clearance_mm": 1.7543361621992573
+    },
+    {
+     "row": 72,
+     "h_deg": 21.396626954294497,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 4,
+     "extraglenoid_inside": 0,
+     "max_depth_mm": 2.1108596211022594,
+     "extraglenoid_humerus_clearance_mm": 0.5167607860509534
+    },
+    {
+     "row": 84,
+     "h_deg": 28.8754438967762,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 6,
+     "extraglenoid_inside": 2,
+     "max_depth_mm": 2.89341065353677,
+     "extraglenoid_humerus_clearance_mm": 0.7980975441636271
+    },
+    {
+     "row": 96,
+     "h_deg": 37.8087569695364,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 5,
+     "extraglenoid_inside": 2,
+     "max_depth_mm": 3.437128308632065,
+     "extraglenoid_humerus_clearance_mm": 2.076663817280011
+    },
+    {
+     "row": 108,
+     "h_deg": 48.32948920955852,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 6,
+     "extraglenoid_inside": 2,
+     "max_depth_mm": 4.265360211049006,
+     "extraglenoid_humerus_clearance_mm": 1.0245596127117287
+    },
+    {
+     "row": 120,
+     "h_deg": 60.99156523960304,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 8,
+     "extraglenoid_inside": 3,
+     "max_depth_mm": 4.782259281971239,
+     "extraglenoid_humerus_clearance_mm": 0.23527186402117678
+    },
+    {
+     "row": 132,
+     "h_deg": 76.72266641297095,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 9,
+     "extraglenoid_inside": 6,
+     "max_depth_mm": 6.050320508865624,
+     "extraglenoid_humerus_clearance_mm": 0.506038970831296
+    },
+    {
+     "row": 144,
+     "h_deg": 90.86272404232766,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 9,
+     "extraglenoid_inside": 7,
+     "max_depth_mm": 6.799001752463375,
+     "extraglenoid_humerus_clearance_mm": 0.42018422150289575
+    },
+    {
+     "row": 156,
+     "h_deg": 103.35629963212075,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 9,
+     "extraglenoid_inside": 7,
+     "max_depth_mm": 4.964469305978234,
+     "extraglenoid_humerus_clearance_mm": 1.425027431314912
+    },
+    {
+     "row": 168,
+     "h_deg": 115.2522624375185,
+     "scapula_verts_inside_humerus": 0,
+     "humerus_verts_inside_scapula": 10,
+     "extraglenoid_inside": 5,
+     "max_depth_mm": 5.299035973646525,
+     "extraglenoid_humerus_clearance_mm": 0.48263051084654296
+    }
+   ]
+  }
+ },
+ "summary": {
+  "R:fixed": {
+   "max_inside_verts": 0,
+   "max_extraglenoid_inside": 0,
+   "max_depth_mm": 0.0,
+   "min_extraglenoid_clearance_mm": 12.477443719768889,
+   "bottom_extraglenoid_clearance_mm": 12.477443719768889
+  },
+  "R:rhythm": {
+   "max_inside_verts": 0,
+   "max_extraglenoid_inside": 0,
+   "max_depth_mm": 0.0,
+   "min_extraglenoid_clearance_mm": 28.660581275682464,
+   "bottom_extraglenoid_clearance_mm": 30.50607390471609
+  },
+  "R:ghfit": {
+   "max_inside_verts": 0,
+   "max_extraglenoid_inside": 0,
+   "max_depth_mm": 0.0,
+   "min_extraglenoid_clearance_mm": 28.660581275682464,
+   "bottom_extraglenoid_clearance_mm": 30.50616977875131
+  },
+  "L:fixed": {
+   "max_inside_verts": 8,
+   "max_extraglenoid_inside": 5,
+   "max_depth_mm": 5.898106148587018,
+   "min_extraglenoid_clearance_mm": 0.19845374776002184,
+   "bottom_extraglenoid_clearance_mm": 3.0021302336840843
+  },
+  "L:rhythm": {
+   "max_inside_verts": 8,
+   "max_extraglenoid_inside": 6,
+   "max_depth_mm": 6.303178189611969,
+   "min_extraglenoid_clearance_mm": 0.19845374776002184,
+   "bottom_extraglenoid_clearance_mm": 0.2994312942896952
+  },
+  "L:ghfit": {
+   "max_inside_verts": 10,
+   "max_extraglenoid_inside": 7,
+   "max_depth_mm": 6.799001752463375,
+   "min_extraglenoid_clearance_mm": 0.23527186402117678,
+   "bottom_extraglenoid_clearance_mm": 0.48263051084654296
+  }
+ },
+ "tests": {
+  "R:ghfit_no_humerus_scapula_penetration": true,
+  "R:ghfit_subacromial_clearance_not_worse_than_fixed": true
+ },
+ "note": "'fixed' = rigid scapula with the arm attached at the humeral head centre (not the b57 rig pivot, which is 10-14 mm off the head centre). L: 5-7 humerus vertices inside the scapula up to 6.8 mm in every mode incl. fixed -> donor left AAH humerus/registration (head r 22.0 vs 24.5 mm); expected to disappear with the mirrored arm (MVP-08b)."
+}

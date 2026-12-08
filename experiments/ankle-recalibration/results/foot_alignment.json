@@ -1,0 +1,52 @@
+{
+ "r": {
+  "donor_ct": {
+   "foot_transverse_vs_ankle_axis": -35.62461723879687,
+   "knee_vs_ankle_axis": -39.78167946724807,
+   "foot_transverse_vs_knee": 4.157062228451224
+  },
+  "standing": {
+   "foot_transverse_vs_ankle_axis": -27.15683208298445
+  },
+  "knee_shift_mm_per_5deg": {
+   "talocrural_DF": {
+    "fwd": 30.854709402152793,
+    "lat": 16.245993713025413
+   },
+   "subtalar_plus": {
+    "fwd": 7.056747396676871,
+    "lat": 31.73329096621174
+   },
+   "midtarsal_plus": {
+    "fwd": 0.3437261779499128,
+    "lat": -26.417184444742826
+   }
+  },
+  "note": "subtalar +phi = calcaneal eversion/pronation relative to the talus (open chain); in the planted chain the calcaneus is fixed, so +phi tilts the leg laterally. Heel roll is carried by the midtarsal parameter (axis through the heel contact)."
+ },
+ "l": {
+  "donor_ct": {
+   "foot_transverse_vs_ankle_axis": 35.98019205071011,
+   "knee_vs_ankle_axis": 25.347409094430873,
+   "foot_transverse_vs_knee": 10.632782956279186
+  },
+  "standing": {
+   "foot_transverse_vs_ankle_axis": 28.685271632428574
+  },
+  "knee_shift_mm_per_5deg": {
+   "talocrural_DF": {
+    "fwd": 30.62758497268843,
+    "lat": -17.0020808353445
+   },
+   "subtalar_plus": {
+    "fwd": 5.263082451715666,
+    "lat": -31.56589233948238
+   },
+   "midtarsal_plus": {
+    "fwd": -1.2305382045542617,
+    "lat": -26.5020555951799
+   }
+  },
+  "note": "subtalar +phi = calcaneal eversion/pronation relative to the talus (open chain); in the planted chain the calcaneus is fixed, so +phi tilts the leg laterally. Heel roll is carried by the midtarsal parameter (axis through the heel contact)."
+ }
+}
