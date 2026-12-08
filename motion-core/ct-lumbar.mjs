@@ -61,20 +61,12 @@ const smootherstep = x => x ** 3 * (10 + x * (-15 + 6 * x));
 export function solveLumbarExercise(model, exercise) {
   assert.equal(exercise.schema, 'motion-core/exercise-v1');
   assert.equal(exercise.mechanism, lumbarMechanism.id);
+  assert(!Object.hasOwn(exercise, 'frames'), 'Sampled frames require the sampled mechanism');
   const {peakFlexionDeg, sampleHz, phases, supports} = exercise;
   const {bendSeconds, holdSeconds, returnSeconds} = phases;
   assert([peakFlexionDeg, sampleHz, bendSeconds, holdSeconds, returnSeconds].every(Number.isFinite) &&
     sampleHz > 0 && bendSeconds > 0 && holdSeconds >= 0 && returnSeconds > 0, 'Invalid exercise timeline');
-  assert(Array.isArray(supports) && new Set(supports.map(support => support.id)).size === supports.length);
-  const pins = supports.map(request => {
-    const spec = model.supports[request.id];
-    assert(spec, `Unknown support: ${request.id}`);
-    const neutral = model.rig.byId.get(spec.linkId)?.neutral;
-    assert(neutral && Number.isFinite(spec.toleranceMm) && spec.toleranceMm >= 0, `Invalid support registration: ${request.id}`);
-    const local = point(spec.pointLocalM, request.id);
-    const goal = request.targetWorldM === undefined ? local.clone().applyMatrix4(neutral) : point(request.targetWorldM, request.id);
-    return {id: request.id, linkId: spec.linkId, local, goal, toleranceMm: spec.toleranceMm};
-  });
+  const pins = supportPins(model, supports);
   const maxShape = Object.fromEntries([...model.weights].map(([id, weight]) => [id, weight * peakFlexionDeg]));
   const peak = composePose(model.rig, maxShape);
   if (peak.status === 'infeasible') return {...peak, timeS: bendSeconds};
@@ -83,15 +75,9 @@ export function solveLumbarExercise(model, exercise) {
   function append(t, flexionDeg) {
     const deltas = Object.fromEntries([...model.weights].map(([id, weight]) => [id, weight * flexionDeg]));
     const poses = composePose(model.rig, deltas);
-    let maxSupportResidualMm = 0;
-    for (const pin of pins) {
-      const actual = pin.local.clone().applyMatrix4(poses.world.get(pin.linkId));
-      const residualMm = 1000 * actual.distanceTo(pin.goal);
-      maxSupportResidualMm = Math.max(maxSupportResidualMm, residualMm);
-      if (residualMm > pin.toleranceMm) return {status: 'infeasible', timeS: t, violations: [{code: 'support-position',
-        supportId: pin.id, linkId: pin.linkId, residualMm, toleranceMm: pin.toleranceMm}]};
-    }
-    frames.push({t, flexionDeg, world: poses.world, maxPivotResidualMm: poses.maxPivotResidualMm, maxSupportResidualMm});
+    const checked = checkSupports(pins, poses, t);
+    if (checked.status) return checked;
+    frames.push({t, flexionDeg, world: poses.world, maxPivotResidualMm: poses.maxPivotResidualMm, ...checked});
   }
   function phase(start, duration, from, to, includeFirst) {
     const intervals = Math.ceil(duration * sampleHz);
@@ -110,4 +96,52 @@ export function solveLumbarExercise(model, exercise) {
   if (returnFailure) return returnFailure;
   return {status: 'solved', peakIndex, frames,
     supports: pins.map(({id, linkId, goal, toleranceMm}) => ({id, linkId, targetWorldM: goal.toArray(), toleranceMm}))};
+}
+
+function supportPins(model, supports) {
+  assert(Array.isArray(supports) && new Set(supports.map(support => support.id)).size === supports.length);
+  return supports.map(request => {
+    const spec = model.supports[request.id];
+    assert(spec, `Unknown support: ${request.id}`);
+    const neutral = model.rig.byId.get(spec.linkId)?.neutral;
+    assert(neutral && Number.isFinite(spec.toleranceMm) && spec.toleranceMm >= 0, `Invalid support registration: ${request.id}`);
+    const local = point(spec.pointLocalM, request.id);
+    const goal = request.targetWorldM === undefined ? local.clone().applyMatrix4(neutral) : point(request.targetWorldM, request.id);
+    return {id: request.id, linkId: spec.linkId, local, goal, toleranceMm: spec.toleranceMm};
+  });
+}
+
+function checkSupports(pins, poses, t) {
+  let maxSupportResidualMm = 0;
+  for (const pin of pins) {
+    const actual = pin.local.clone().applyMatrix4(poses.world.get(pin.linkId));
+    const residualMm = 1000 * actual.distanceTo(pin.goal);
+    maxSupportResidualMm = Math.max(maxSupportResidualMm, residualMm);
+    if (residualMm > pin.toleranceMm) return {status: 'infeasible', timeS: t, violations: [{code: 'support-position',
+      supportId: pin.id, linkId: pin.linkId, residualMm, toleranceMm: pin.toleranceMm}]};
+  }
+  return {maxSupportResidualMm};
+}
+
+export const sampledMechanism = 'parent-delta-samples-v1';
+
+export function solveSampledExercise(model, exercise) {
+  assert.equal(exercise.schema, 'motion-core/exercise-v1');
+  assert.equal(exercise.mechanism, sampledMechanism);
+  assert.deepEqual(Object.keys(exercise).sort(), ['frames', 'mechanism', 'schema', 'supports']);
+  const pins = supportPins(model, exercise.supports);
+  assert(Array.isArray(exercise.frames) && exercise.frames.length);
+  const frames = [];
+  for (const sample of exercise.frames) {
+    assert.deepEqual(Object.keys(sample).sort(), ['compoundByLink', 'deltasDeg', 't']);
+    const {t, compoundByLink, deltasDeg} = sample;
+    assert(Number.isFinite(t) && (frames.length ? t > frames.at(-1).t : t === 0), 'Invalid sample time');
+    for (const map of [compoundByLink, deltasDeg]) assert(map && typeof map === 'object' && !Array.isArray(map));
+    const poses = composePose(model.rig, deltasDeg, compoundByLink);
+    if (poses.status === 'infeasible') return {...poses, timeS: t};
+    const checked = checkSupports(pins, poses, t);
+    if (checked.status) return checked;
+    frames.push({t, world: poses.world, ...checked});
+  }
+  return {status: 'solved', frames};
 }

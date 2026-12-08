@@ -45,7 +45,22 @@ export function bindRig(links) {
 }
 
 /** Positive degrees rotate about the supplied parent-local unit axis. */
-export function composePose(rig, deltasDeg) {
+export function composePose(rig, deltasDeg, compoundByLink = {}) {
+  const compound = new Map();
+  for (const [id, spec] of Object.entries(compoundByLink)) {
+    const node = rig.byId.get(id);
+    assert(node && !(node.hinge && Object.hasOwn(deltasDeg, node.hinge.id)), `Conflicting or unknown link: ${id}`);
+    assert.deepEqual(Object.keys(spec).sort(), ['order', 'pivotParentM', 'rotvecParentDeg', 'translationParentM']);
+    assert.equal(spec.order, 'rotate-then-translate');
+    const pivot = point(spec.pivotParentM, id), shift = point(spec.translationParentM, id);
+    const rotation = point(spec.rotvecParentDeg, id);
+    const angle = rotation.length();
+    assert(Number.isFinite(angle), `Invalid rotation magnitude: ${id}`);
+    const delta = new Matrix4();
+    if (angle) delta.makeRotationAxis(rotation.divideScalar(angle), MathUtils.degToRad(angle));
+    delta.setPosition(pivot.clone().sub(pivot.clone().applyMatrix4(delta)).add(shift));
+    compound.set(id, delta);
+  }
   const violations = [];
   for (const [id, value] of Object.entries(deltasDeg)) {
     const hinge = rig.joints.get(id)?.hinge;
@@ -59,13 +74,15 @@ export function composePose(rig, deltasDeg) {
   let maxPivotResidualMm = 0;
   for (const node of rig.byId.values()) {
     const angle = node.hinge ? deltasDeg[node.hinge.id] ?? 0 : 0;
-    if (!node.parent || (!moved.has(node.parent.id) && angle === 0)) {
+    const delta = compound.get(node.id);
+    if (!delta && !moved.has(node.parent?.id) && angle === 0) {
       world.set(node.id, node.neutral);
       continue;
     }
-    const parent = world.get(node.parent.id);
+    const parent = world.get(node.parent?.id) ?? new Matrix4();
     const pose = parent.clone();
-    if (angle !== 0) {
+    if (delta) pose.multiply(delta);
+    else if (angle !== 0) {
       const {axis, pivot} = node.hinge;
       const turn = new Matrix4().makeRotationAxis(axis, MathUtils.degToRad(angle));
       turn.setPosition(pivot.clone().sub(pivot.clone().applyMatrix4(turn)));
@@ -73,7 +90,9 @@ export function composePose(rig, deltasDeg) {
     }
     pose.multiply(node.bind);
     if (node.hinge) {
-      const fromParent = node.hinge.pivot.clone().applyMatrix4(parent);
+      const fromParent = node.hinge.pivot.clone();
+      if (delta) fromParent.applyMatrix4(delta);
+      fromParent.applyMatrix4(parent);
       const fromChild = node.hinge.childPivot.clone().applyMatrix4(pose);
       maxPivotResidualMm = Math.max(maxPivotResidualMm, 1000 * fromParent.distanceTo(fromChild));
     }

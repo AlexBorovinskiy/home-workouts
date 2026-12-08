@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile} from 'node:fs/promises';
 import {basename, dirname, join, resolve} from 'node:path';
-import {bindCtLumbar, lumbarMechanism, solveLumbarExercise} from './ct-lumbar.mjs';
+import {bindCtLumbar, lumbarMechanism, sampledMechanism, solveSampledExercise, solveLumbarExercise} from './ct-lumbar.mjs';
 
 const [neutralPath, registrationPath, exercisePath, assetPlayer, outputPath] = process.argv.slice(2);
 assert(outputPath, 'Usage: node motion-core/solve.mjs NEUTRAL REGISTRATION EXERCISE ASSET_PLAYER OUTPUT');
@@ -14,8 +14,9 @@ const [neutralBytes, registrationBytes, exerciseBytes, topologyBytes] = await Pr
 const [neutral, registration, exercise, topology] = [neutralBytes, registrationBytes, exerciseBytes, topologyBytes]
   .map(bytes => JSON.parse(bytes));
 const model = bindCtLumbar(neutral, registration, topology);
-const solved = solveLumbarExercise(model, exercise);
-const report = {schema: 'motion-core/run-v1', status: solved.status, mechanism: lumbarMechanism,
+const sampled = exercise.mechanism === sampledMechanism;
+const solved = sampled ? solveSampledExercise(model, exercise) : solveLumbarExercise(model, exercise);
+const report = {schema: 'motion-core/run-v1', status: solved.status, mechanism: sampled ? {id: sampledMechanism} : lumbarMechanism,
   neutral: {schema: neutral.schema, sha256: sha(neutralBytes)}, registrationSha256: sha(registrationBytes),
   exerciseSha256: sha(exerciseBytes), topologySha256: sha(topologyBytes)};
 
@@ -79,7 +80,14 @@ async function exportPlayer(directory) {
 await mkdir(dirname(output), {recursive: true});
 const staging = await mkdtemp(join(dirname(output), `.${basename(output)}-`));
 try {
-  if (solved.status === 'solved') await exportPlayer(staging);
+  if (solved.status === 'solved' && sampled) {
+    const links = [...model.rig.byId.keys()];
+    const frames = solved.frames.map(({t, world}) => ({t, matrices: links.map(id => world.get(id).toArray())}));
+    const json = JSON.stringify({schema: 'motion-core/world-samples-v1', links, frames});
+    await writeFile(join(staging, 'world-samples.json'), json);
+    Object.assign(report, {frames: frames.length, durationSeconds: frames.at(-1).t, worldSamplesSha256: sha(json),
+      maxSupportResidualMm: Math.max(...solved.frames.map(frame => frame.maxSupportResidualMm))});
+  } else if (solved.status === 'solved') await exportPlayer(staging);
   else Object.assign(report, {timeS: solved.timeS, violations: solved.violations});
   await writeFile(join(staging, 'run-report.json'), JSON.stringify(report, null, 2) + '\n');
   await rename(staging, output);
