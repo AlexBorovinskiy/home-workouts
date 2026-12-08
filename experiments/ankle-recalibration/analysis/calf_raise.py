@@ -20,6 +20,8 @@ from scipy.optimize import least_squares, brentq
 from scipy.spatial import cKDTree
 FIX = json.load(open(os.environ.get('FIXTURE', '/home/claude/work/calf.json')))
 COM_AHEAD = float(os.environ.get('COM_AHEAD_MM', '5')) / 1000
+STJ_INV = float(os.environ.get('STJ_INV_DEG', '0'))   # subtalar rotation towards inversion at peak pitch (30 deg), proportional to pitch
+OUT_NAME = os.environ.get('OUT', 'calf_raise_v1.json')
 SRC = json.load(open(os.path.join(ROOT, 'results', 'squat_v5_A-24_knee2_dense_hz.json'))); SV = SRC['standing']
 C, _, _ = setup(); HEEL = tf(C.L.Tcal, C.heel_local)
 def Ry(t): a = np.radians(-t); c, s_ = np.cos(a), np.sin(a); R = np.eye(4); R[:3, :3] = [[c, 0, s_], [0, 1, 0], [-s_, 0, c]]; return R
@@ -64,11 +66,14 @@ rot0, phi0, psi0, f0 = SV['rot'], SV['stj'], SV['heel_roll'], SV['knee_f']
 heel_w0 = tf(STANCE, HEEL)
 s0 = state2(C, rot0, phi0, psi0, f0, 0.0); com0, _ = com_x_of(s0, rot0, phi0, psi0, 0.0, np.eye(4))
 gap0 = mtp_gap(np.eye(4))
+from scipy.spatial.transform import Rotation as Rot
+_T0 = C.world3(rot0, phi0, psi0); T0t = _T0[0]; R0rel = np.linalg.inv(_T0[0][:3, :3]) @ _T0[2][:3, :3]
 rows = []
 def femur_lean(s, Mm):
     H = tf(Mm @ STANCE, s['H']); K = tf(Mm @ STANCE, s['K']); d = H - K; return float(np.degrees(np.arctan2(d[0], d[1])))
+def phi_of(pitch): return phi0 - STJ_INV * pitch / 30.0
 def pose(pf, pitch):
-    rot = rot0 - pf; s = state2(C, rot, phi0, psi0, f0, 0.0); Mm = rot_about(P1, AX, pitch)
+    rot = rot0 - pf; s = state2(C, rot, phi_of(pitch), psi0, f0, 0.0); Mm = rot_about(P1, AX, pitch)
     th = femur_lean(s, Mm) - femur_lean(s0, np.eye(4))         # hip flexion held at standing (fixture: hip 0, trunk 0 -> trunk follows the thigh)
     return rot, s, Mm, th
 for r in FIX['rows']:
@@ -76,15 +81,17 @@ for r in FIX['rows']:
     w = min(1.0, pitch / 5.0)                                   # COM target blends from the standing support to the forefoot over the first 5 deg
     tgt = (1 - w) * com0[0] + w * (P1[0] + COM_AHEAD)
     if pitch <= 0: pf = 0.0
-    else: pf = brentq(lambda pf: com_x_of(*pose(pf, pitch)[1:2], rot0 - pf, phi0, psi0, pose(pf, pitch)[3], pose(pf, pitch)[2])[0][0] - tgt, -30, 60)
+    else: pf = brentq(lambda pf: com_x_of(*pose(pf, pitch)[1:2], rot0 - pf, phi_of(pitch), psi0, pose(pf, pitch)[3], pose(pf, pitch)[2])[0][0] - tgt, -30, 60)
     rot, s, Mm, th = pose(pf, pitch)
-    com, H = com_x_of(s, rot, phi0, psi0, th, Mm)
-    Tt, Ta, Tc, W = C.world3(rot, phi0, psi0)
+    phi = phi_of(pitch); com, H = com_x_of(s, rot, phi, psi0, th, Mm)
+    Tt, Ta, Tc, W = C.world3(rot, phi, psi0)
+    D = (np.linalg.inv(Tt[:3, :3]) @ Tc[:3, :3]) @ R0rel.T; rw = T0t[:3, :3] @ (Rot.from_matrix(D).as_rotvec() * 180 / np.pi)
+    ev = -float(rw @ C.fwd); gmin = float(min(C.gaps3(rot, phi, psi0).values()))
     bones = dict(tibia=Mm @ STANCE @ Tt, fibula=Mm @ STANCE @ W @ C.fib_ref(rot), talus=Mm @ STANCE @ Ta, calcaneus=Mm @ STANCE @ Tc,
                  forefoot=Mm @ FF, phalanges=FF, femur=Mm @ STANCE @ W @ s['Rf'])
     heel = tf(Mm, heel_w0[None])[0]
     sh_t = tf(bones['tibia'], mesh('tibia', 'r').reshape(-1, 3)[::50]); ax_t = np.linalg.svd(sh_t - sh_t.mean(0), full_matrices=False)[2][0]; ax_t = ax_t if ax_t[1] > 0 else -ax_t
-    rows.append(dict(ankle_pf_solved_deg=float(pf), t=r['t'], phase=r['phase'], expected=r['expected'], fixture=dict(heel_mm=r['heel_mm'], pitch=pitch, pf=pf, shank=r['shank_forward_deg']),
+    rows.append(dict(subtalar_deg=float(phi), calcaneal_eversion_change_deg=ev, foot_min_gap_mm=gmin, ankle_pf_solved_deg=float(pf), t=r['t'], phase=r['phase'], expected=r['expected'], fixture=dict(heel_mm=r['heel_mm'], pitch=pitch, pf=pf, shank=r['shank_forward_deg']),
                      heel_rise_mm=float((heel[1] - heel_w0[1]) * 1000), shank_forward_deg=float(np.degrees(np.arctan2(ax_t[0], ax_t[1]))), trunk_pitch_deg=float(th),
                      com=[float(com[0]), float(com[1]), 0.0], com_ahead_of_mtp_mm=float((com[0] - P1[0]) * 1000), hip_centre_right=H.tolist(),
                      bones_right={k: cm(v) for k, v in bones.items()}, bones_left={k: cm(S @ v @ S) for k, v in bones.items()}))
@@ -96,16 +103,18 @@ summ = dict(mtp_axis_world=dict(point=P1.tolist(), direction=AX.tolist()), mt_he
             heel_rise_peak_mm=rows[pk]['heel_rise_mm'], fixture_heel_proxy_mm=FIX['rows'][pk]['heel_mm'],
             shank_forward_peak_rel_stance_deg=rows[pk]['shank_forward_deg'] - sh0, fixture_shank_deg=FIX['rows'][pk]['shank_forward_deg'],
             trunk_pitch_peak_deg=rows[pk]['trunk_pitch_deg'], ankle_pf_solved_peak_deg=rows[pk]['ankle_pf_solved_deg'], fixture_pf_deg=FIX['rows'][pk]['ankle_pf_deg'], com_ahead_of_mtp_peak_mm=rows[pk]['com_ahead_of_mtp_mm'],
-            mtp_signed_gap_stance_mm=gap0, mtp_signed_gap_peak_mm=gap_pk)
+            mtp_signed_gap_stance_mm=gap0, mtp_signed_gap_peak_mm=gap_pk, stj_inversion_param_deg=STJ_INV,
+            calcaneal_eversion_change_peak_deg=rows[pk]['calcaneal_eversion_change_deg'], foot_min_gap_min_mm=min(r['foot_min_gap_mm'] for r in rows))
 tests = {'stance_and_return_equal_standing': abs(rows[0]['heel_rise_mm']) < 1e-6 and abs(rows[-1]['heel_rise_mm']) < 1e-6,
          'shank_forward_within_3deg_of_fixture': abs(summ['shank_forward_peak_rel_stance_deg'] - summ['fixture_shank_deg']) < 3.0,
          'ankle_pf_within_5deg_of_fixture': abs(summ['ankle_pf_solved_peak_deg'] - summ['fixture_pf_deg']) < 5.0,
          'com_over_forefoot_when_heels_up': all(0 <= r['com_ahead_of_mtp_mm'] <= 60 for r in rows if 'HL' not in r['expected'] and r['fixture']['pitch'] > 5),
          'heels_on_floor_when_expected': all(abs(r['heel_rise_mm']) < 1.0 for r in rows if 'HL' in r['expected']),
-         'mtp_no_new_penetration': min(gap_pk) >= min(gap0) - 0.5}
+         'mtp_no_new_penetration': min(gap_pk) >= min(gap0) - 0.5,
+         'foot_bones_no_penetration': min(r['foot_min_gap_mm'] for r in rows) >= -0.05}
 out = dict(schema='claude-calf-raise/1', fixture='TRAINER-REF-01 e6f54d2 bilateral-calf-raise-reference-v01.json', mechanism='v5d + MTP hinge (oblique MT1-MT5 axis)',
            frame='symmetric world (data_sym), metres, +X anterior, +Y up, +Z right; bones as in claude-squat-frames/1; new: forefoot = navicular..metatarsals rotated about MTP, phalanges = toes planted',
-           assumptions=['single MTP hinge (heads 2-4 lie 8-14 mm off the MT1-MT5 axis)', 'subtalar/heel-roll held at standing (no supination coupling yet)', 'knee and hip flexion held at standing (trunk follows the thigh); ankle plantarflexion SOLVED so that the COM lies MTP + %d mm (the fixture pf/shank are targets to compare, not inputs)' % (COM_AHEAD * 1000)],
+           assumptions=['single MTP hinge (heads 2-4 lie 8-14 mm off the MT1-MT5 axis)', 'subtalar inversion STJ_INV deg at peak, proportional to pitch; heel roll held at standing', 'knee and hip flexion held at standing (trunk follows the thigh); ankle plantarflexion SOLVED so that the COM lies MTP + %d mm (the fixture pf/shank are targets to compare, not inputs)' % (COM_AHEAD * 1000)],
            summary=summ, tests=tests, rows=rows)
-json.dump(out, open(os.path.join(ROOT, 'results', 'calf_raise_v1.json'), 'w'))
+json.dump(out, open(os.path.join(ROOT, 'results', OUT_NAME), 'w'))
 print(json.dumps(summ, indent=1)); print(tests)
