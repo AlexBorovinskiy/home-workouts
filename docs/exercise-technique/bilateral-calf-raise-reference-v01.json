@@ -1,0 +1,2706 @@
+{
+  "schema": "exercise-reference/0.1",
+  "id": "bilateral-standing-calf-raise",
+  "provenance": "synthetic engineering fixture, not measured or clinical",
+  "units": {
+    "time": "s",
+    "angle": "deg",
+    "length": "mm"
+  },
+  "axes": "+X anterior,+Y left,+Z up; semantic angles relative to standing neutral; plantarflexion and MTP extension positive; adapter must map to donor axes",
+  "protocol": "flat floor, barefoot proxy, bilateral symmetric, arms relaxed, no hand support",
+  "sources": [
+    {
+      "doi": "10.1016/j.bjpt.2017.06.002",
+      "population": "147 healthy adults, median 37",
+      "use": "bilateral endurance protocol context only; no angle transfer"
+    },
+    {
+      "doi": "10.1016/j.physio.2017.03.002",
+      "population": "566 healthy adults 20–81",
+      "use": "single-leg 10 degree incline fatigue test, not equivalent"
+    }
+  ],
+  "parameters": {
+    "duration_s": 4,
+    "heel_to_mtp_mm": 150,
+    "peak_hindfoot_pitch_deg": 30,
+    "peak_ankle_plantarflexion_deg": 25,
+    "peak_mtp_extension_deg": 30,
+    "peak_shank_forward_tilt_deg": 5,
+    "knee_flexion_deg": 3,
+    "hip_flexion_deg": 0,
+    "trunk_forward_deg": 0,
+    "stance_width_mm": 180
+  },
+  "phases": [
+    {
+      "start": 0,
+      "end": 0.25,
+      "name": "stance",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ]
+    },
+    {
+      "start": 0.25,
+      "end": 3.75,
+      "name": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ]
+    },
+    {
+      "start": 3.75,
+      "end": 4.000001,
+      "name": "return",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ]
+    }
+  ],
+  "contactDefinitions": {
+    "FL": "left distal forefoot/toe support patch",
+    "FR": "right distal forefoot/toe support patch",
+    "HL": "left heel",
+    "HR": "right heel"
+  },
+  "limitations": "rigid hindfoot lever with flat toe proxy, no donor geometry, force or COM solution; angles are illustrative targets; heel height is proxy not measured; support schedule independent of solver",
+  "rows": [
+    {
+      "t": 0,
+      "phase": "stance",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.025,
+      "phase": "stance",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.05,
+      "phase": "stance",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.075,
+      "phase": "stance",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.1,
+      "phase": "stance",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.125,
+      "phase": "stance",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.15,
+      "phase": "stance",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.175,
+      "phase": "stance",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.2,
+      "phase": "stance",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.225,
+      "phase": "stance",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.25,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.275,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 0.09299113658976041,
+      "hindfoot_pitch_deg": 0.035520000000000065,
+      "ankle_pf_deg": 0.029600000000000053,
+      "mtp_extension_deg": 0.035520000000000065,
+      "shank_forward_deg": 0.00592000000000001,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.3,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 0.366937655970331,
+      "hindfoot_pitch_deg": 0.14015999999999995,
+      "ankle_pf_deg": 0.11679999999999996,
+      "mtp_extension_deg": 0.14015999999999995,
+      "shank_forward_deg": 0.023359999999999992,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.325,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 0.8142968161769382,
+      "hindfoot_pitch_deg": 0.3110400000000001,
+      "ankle_pf_deg": 0.25920000000000004,
+      "mtp_extension_deg": 0.3110400000000001,
+      "shank_forward_deg": 0.05184000000000001,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.35,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 1.4275181527053715,
+      "hindfoot_pitch_deg": 0.5452799999999999,
+      "ankle_pf_deg": 0.45439999999999986,
+      "mtp_extension_deg": 0.5452799999999999,
+      "shank_forward_deg": 0.09087999999999997,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.375,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 2.1990360794490997,
+      "hindfoot_pitch_deg": 0.8400000000000001,
+      "ankle_pf_deg": 0.7000000000000001,
+      "mtp_extension_deg": 0.8400000000000001,
+      "shank_forward_deg": 0.14,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.4,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 3.121261170980605,
+      "hindfoot_pitch_deg": 1.1923200000000003,
+      "ankle_pf_deg": 0.9936000000000003,
+      "mtp_extension_deg": 1.1923200000000003,
+      "shank_forward_deg": 0.19872000000000004,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.425,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 4.186570945450685,
+      "hindfoot_pitch_deg": 1.5993599999999997,
+      "ankle_pf_deg": 1.3327999999999998,
+      "mtp_extension_deg": 1.5993599999999997,
+      "shank_forward_deg": 0.26655999999999996,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.45,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 5.387300856345266,
+      "hindfoot_pitch_deg": 2.05824,
+      "ankle_pf_deg": 1.7152,
+      "mtp_extension_deg": 2.05824,
+      "shank_forward_deg": 0.34304,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.475,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 6.715736095632482,
+      "hindfoot_pitch_deg": 2.56608,
+      "ankle_pf_deg": 2.1384,
+      "mtp_extension_deg": 2.56608,
+      "shank_forward_deg": 0.42768,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.5,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 8.164104710251367,
+      "hindfoot_pitch_deg": 3.1200000000000006,
+      "ankle_pf_deg": 2.6000000000000005,
+      "mtp_extension_deg": 3.1200000000000006,
+      "shank_forward_deg": 0.5200000000000001,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.525,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 9.72457243824892,
+      "hindfoot_pitch_deg": 3.717120000000001,
+      "ankle_pf_deg": 3.097600000000001,
+      "mtp_extension_deg": 3.717120000000001,
+      "shank_forward_deg": 0.6195200000000002,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.55,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 11.389239580015209,
+      "hindfoot_pitch_deg": 4.354560000000002,
+      "ankle_pf_deg": 3.6288000000000014,
+      "mtp_extension_deg": 4.354560000000002,
+      "shank_forward_deg": 0.7257600000000003,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.575,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 13.150140133900578,
+      "hindfoot_pitch_deg": 5.029439999999998,
+      "ankle_pf_deg": 4.1911999999999985,
+      "mtp_extension_deg": 5.029439999999998,
+      "shank_forward_deg": 0.8382399999999997,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.6,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 14.999243343993292,
+      "hindfoot_pitch_deg": 5.738879999999999,
+      "ankle_pf_deg": 4.782399999999999,
+      "mtp_extension_deg": 5.738879999999999,
+      "shank_forward_deg": 0.9564799999999998,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.625,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 16.92845773102225,
+      "hindfoot_pitch_deg": 6.4799999999999995,
+      "ankle_pf_deg": 5.4,
+      "mtp_extension_deg": 6.4799999999999995,
+      "shank_forward_deg": 1.08,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.65,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 18.929637605325194,
+      "hindfoot_pitch_deg": 7.2499199999999995,
+      "ankle_pf_deg": 6.0416,
+      "mtp_extension_deg": 7.2499199999999995,
+      "shank_forward_deg": 1.20832,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.675,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 20.994591993737888,
+      "hindfoot_pitch_deg": 8.045760000000001,
+      "ankle_pf_deg": 6.704800000000001,
+      "mtp_extension_deg": 8.045760000000001,
+      "shank_forward_deg": 1.3409600000000002,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.7,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 23.115095850312954,
+      "hindfoot_pitch_deg": 8.864640000000001,
+      "ankle_pf_deg": 7.387200000000001,
+      "mtp_extension_deg": 8.864640000000001,
+      "shank_forward_deg": 1.47744,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.725,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 25.28290336419742,
+      "hindfoot_pitch_deg": 9.70368,
+      "ankle_pf_deg": 8.086400000000001,
+      "mtp_extension_deg": 9.70368,
+      "shank_forward_deg": 1.61728,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.75,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 27.48976312703397,
+      "hindfoot_pitch_deg": 10.560000000000002,
+      "ankle_pf_deg": 8.800000000000002,
+      "mtp_extension_deg": 10.560000000000002,
+      "shank_forward_deg": 1.7600000000000005,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.775,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 29.727434877154995,
+      "hindfoot_pitch_deg": 11.430720000000003,
+      "ankle_pf_deg": 9.525600000000003,
+      "mtp_extension_deg": 11.430720000000003,
+      "shank_forward_deg": 1.9051200000000004,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.8,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 31.987707498849623,
+      "hindfoot_pitch_deg": 12.312960000000004,
+      "ankle_pf_deg": 10.260800000000003,
+      "mtp_extension_deg": 12.312960000000004,
+      "shank_forward_deg": 2.0521600000000007,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.825,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 34.262417922316274,
+      "hindfoot_pitch_deg": 13.203839999999998,
+      "ankle_pf_deg": 11.003199999999998,
+      "mtp_extension_deg": 13.203839999999998,
+      "shank_forward_deg": 2.2006399999999995,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.85,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 36.54347054374028,
+      "hindfoot_pitch_deg": 14.10048,
+      "ankle_pf_deg": 11.750399999999999,
+      "mtp_extension_deg": 14.10048,
+      "shank_forward_deg": 2.35008,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.875,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 38.82285676537811,
+      "hindfoot_pitch_deg": 15,
+      "ankle_pf_deg": 12.5,
+      "mtp_extension_deg": 15,
+      "shank_forward_deg": 2.5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.9,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 41.09267424264973,
+      "hindfoot_pitch_deg": 15.89952,
+      "ankle_pf_deg": 13.249600000000001,
+      "mtp_extension_deg": 15.89952,
+      "shank_forward_deg": 2.64992,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.925,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 43.34514541902631,
+      "hindfoot_pitch_deg": 16.79616,
+      "ankle_pf_deg": 13.9968,
+      "mtp_extension_deg": 16.79616,
+      "shank_forward_deg": 2.79936,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.95,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 45.57263492987511,
+      "hindfoot_pitch_deg": 17.687039999999996,
+      "ankle_pf_deg": 14.739199999999997,
+      "mtp_extension_deg": 17.687039999999996,
+      "shank_forward_deg": 2.9478399999999993,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 0.975,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 47.76766546322769,
+      "hindfoot_pitch_deg": 18.56928,
+      "ankle_pf_deg": 15.4744,
+      "mtp_extension_deg": 18.56928,
+      "shank_forward_deg": 3.09488,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 49.922931678447995,
+      "hindfoot_pitch_deg": 19.44,
+      "ankle_pf_deg": 16.2,
+      "mtp_extension_deg": 19.44,
+      "shank_forward_deg": 3.24,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.025,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 52.03131180269513,
+      "hindfoot_pitch_deg": 20.296319999999994,
+      "ankle_pf_deg": 16.913599999999995,
+      "mtp_extension_deg": 20.296319999999994,
+      "shank_forward_deg": 3.382719999999999,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.05,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 54.08587654955122,
+      "hindfoot_pitch_deg": 21.135360000000002,
+      "ankle_pf_deg": 17.6128,
+      "mtp_extension_deg": 21.135360000000002,
+      "shank_forward_deg": 3.5225600000000004,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.075,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 56.07989503381237,
+      "hindfoot_pitch_deg": 21.95424,
+      "ankle_pf_deg": 18.295199999999998,
+      "mtp_extension_deg": 21.95424,
+      "shank_forward_deg": 3.6590399999999996,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.1,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 58.00683739078641,
+      "hindfoot_pitch_deg": 22.750080000000004,
+      "ankle_pf_deg": 18.958400000000005,
+      "mtp_extension_deg": 22.750080000000004,
+      "shank_forward_deg": 3.7916800000000004,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.125,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 59.86037384704427,
+      "hindfoot_pitch_deg": 23.519999999999996,
+      "ankle_pf_deg": 19.599999999999998,
+      "mtp_extension_deg": 23.519999999999996,
+      "shank_forward_deg": 3.9199999999999995,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.15,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 61.634370031979934,
+      "hindfoot_pitch_deg": 24.26112,
+      "ankle_pf_deg": 20.2176,
+      "mtp_extension_deg": 24.26112,
+      "shank_forward_deg": 4.04352,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.175,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 63.322878365300305,
+      "hindfoot_pitch_deg": 24.97056,
+      "ankle_pf_deg": 20.808799999999998,
+      "mtp_extension_deg": 24.97056,
+      "shank_forward_deg": 4.16176,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.2,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 64.92012540429516,
+      "hindfoot_pitch_deg": 25.645439999999997,
+      "ankle_pf_deg": 21.371199999999998,
+      "mtp_extension_deg": 25.645439999999997,
+      "shank_forward_deg": 4.27424,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.225,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 66.42049508607707,
+      "hindfoot_pitch_deg": 26.282880000000002,
+      "ankle_pf_deg": 21.902400000000004,
+      "mtp_extension_deg": 26.282880000000002,
+      "shank_forward_deg": 4.38048,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.25,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 67.81850785367261,
+      "hindfoot_pitch_deg": 26.880000000000003,
+      "ankle_pf_deg": 22.400000000000002,
+      "mtp_extension_deg": 26.880000000000003,
+      "shank_forward_deg": 4.48,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.275,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 69.10879571071763,
+      "hindfoot_pitch_deg": 27.433919999999997,
+      "ankle_pf_deg": 22.8616,
+      "mtp_extension_deg": 27.433919999999997,
+      "shank_forward_deg": 4.5723199999999995,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.3,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 70.28607330751316,
+      "hindfoot_pitch_deg": 27.94176,
+      "ankle_pf_deg": 23.2848,
+      "mtp_extension_deg": 27.94176,
+      "shank_forward_deg": 4.65696,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.325,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 71.34510522142071,
+      "hindfoot_pitch_deg": 28.40064,
+      "ankle_pf_deg": 23.6672,
+      "mtp_extension_deg": 28.40064,
+      "shank_forward_deg": 4.73344,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.35,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 72.28066965724825,
+      "hindfoot_pitch_deg": 28.807680000000005,
+      "ankle_pf_deg": 24.006400000000003,
+      "mtp_extension_deg": 28.807680000000005,
+      "shank_forward_deg": 4.80128,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.375,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 73.08751885879984,
+      "hindfoot_pitch_deg": 29.16,
+      "ankle_pf_deg": 24.3,
+      "mtp_extension_deg": 29.16,
+      "shank_forward_deg": 4.859999999999999,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.4,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 73.76033659169522,
+      "hindfoot_pitch_deg": 29.45472,
+      "ankle_pf_deg": 24.545599999999997,
+      "mtp_extension_deg": 29.45472,
+      "shank_forward_deg": 4.90912,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.425,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.29369313065303,
+      "hindfoot_pitch_deg": 29.68896,
+      "ankle_pf_deg": 24.7408,
+      "mtp_extension_deg": 29.68896,
+      "shank_forward_deg": 4.948160000000001,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.45,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.68199826258324,
+      "hindfoot_pitch_deg": 29.85984,
+      "ankle_pf_deg": 24.8832,
+      "mtp_extension_deg": 29.85984,
+      "shank_forward_deg": 4.97664,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.475,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.91945290113262,
+      "hindfoot_pitch_deg": 29.96448,
+      "ankle_pf_deg": 24.970399999999998,
+      "mtp_extension_deg": 29.96448,
+      "shank_forward_deg": 4.994079999999999,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.5,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.525,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.55,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.575,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.6,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.625,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.65,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.675,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.7,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.725,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.75,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.775,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.8,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.825,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.85,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.875,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.9,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.925,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.95,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 1.975,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.025,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.05,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.075,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.1,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.125,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.15,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.175,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.2,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.225,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.25,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.275,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.3,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.325,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.35,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.375,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.4,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.425,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.45,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.475,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.5,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.99999999999999,
+      "hindfoot_pitch_deg": 30,
+      "ankle_pf_deg": 25,
+      "mtp_extension_deg": 30,
+      "shank_forward_deg": 5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.525,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.91945290113262,
+      "hindfoot_pitch_deg": 29.96448,
+      "ankle_pf_deg": 24.970399999999998,
+      "mtp_extension_deg": 29.96448,
+      "shank_forward_deg": 4.994079999999999,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.55,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.68199826258324,
+      "hindfoot_pitch_deg": 29.85984,
+      "ankle_pf_deg": 24.8832,
+      "mtp_extension_deg": 29.85984,
+      "shank_forward_deg": 4.97664,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.575,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 74.29369313065303,
+      "hindfoot_pitch_deg": 29.688959999999998,
+      "ankle_pf_deg": 24.7408,
+      "mtp_extension_deg": 29.688959999999998,
+      "shank_forward_deg": 4.94816,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.6,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 73.76033659169522,
+      "hindfoot_pitch_deg": 29.45472,
+      "ankle_pf_deg": 24.545599999999997,
+      "mtp_extension_deg": 29.45472,
+      "shank_forward_deg": 4.90912,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.625,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 73.08751885879984,
+      "hindfoot_pitch_deg": 29.16,
+      "ankle_pf_deg": 24.3,
+      "mtp_extension_deg": 29.16,
+      "shank_forward_deg": 4.859999999999999,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.65,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 72.28066965724825,
+      "hindfoot_pitch_deg": 28.807680000000005,
+      "ankle_pf_deg": 24.006400000000003,
+      "mtp_extension_deg": 28.807680000000005,
+      "shank_forward_deg": 4.80128,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.675,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 71.34510522142071,
+      "hindfoot_pitch_deg": 28.400640000000003,
+      "ankle_pf_deg": 23.6672,
+      "mtp_extension_deg": 28.400640000000003,
+      "shank_forward_deg": 4.733440000000001,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.7,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 70.28607330751316,
+      "hindfoot_pitch_deg": 27.941759999999995,
+      "ankle_pf_deg": 23.284799999999997,
+      "mtp_extension_deg": 27.941759999999995,
+      "shank_forward_deg": 4.65696,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.725,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 69.10879571071763,
+      "hindfoot_pitch_deg": 27.433919999999997,
+      "ankle_pf_deg": 22.8616,
+      "mtp_extension_deg": 27.433919999999997,
+      "shank_forward_deg": 4.5723199999999995,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.75,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 67.81850785367261,
+      "hindfoot_pitch_deg": 26.880000000000003,
+      "ankle_pf_deg": 22.400000000000002,
+      "mtp_extension_deg": 26.880000000000003,
+      "shank_forward_deg": 4.48,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.775,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 66.42049508607707,
+      "hindfoot_pitch_deg": 26.282880000000002,
+      "ankle_pf_deg": 21.902400000000004,
+      "mtp_extension_deg": 26.282880000000002,
+      "shank_forward_deg": 4.38048,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.8,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 64.92012540429516,
+      "hindfoot_pitch_deg": 25.645440000000004,
+      "ankle_pf_deg": 21.371200000000005,
+      "mtp_extension_deg": 25.645440000000004,
+      "shank_forward_deg": 4.274240000000001,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.825,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 63.322878365300305,
+      "hindfoot_pitch_deg": 24.97056,
+      "ankle_pf_deg": 20.808799999999998,
+      "mtp_extension_deg": 24.97056,
+      "shank_forward_deg": 4.16176,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.85,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 61.634370031979934,
+      "hindfoot_pitch_deg": 24.26112,
+      "ankle_pf_deg": 20.2176,
+      "mtp_extension_deg": 24.26112,
+      "shank_forward_deg": 4.04352,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.875,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 59.86037384704427,
+      "hindfoot_pitch_deg": 23.519999999999996,
+      "ankle_pf_deg": 19.599999999999998,
+      "mtp_extension_deg": 23.519999999999996,
+      "shank_forward_deg": 3.9199999999999995,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.9,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 58.00683739078641,
+      "hindfoot_pitch_deg": 22.750080000000004,
+      "ankle_pf_deg": 18.958400000000005,
+      "mtp_extension_deg": 22.750080000000004,
+      "shank_forward_deg": 3.7916800000000004,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.925,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 56.079895033812384,
+      "hindfoot_pitch_deg": 21.954240000000006,
+      "ankle_pf_deg": 18.295200000000005,
+      "mtp_extension_deg": 21.954240000000006,
+      "shank_forward_deg": 3.659040000000001,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.95,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 54.0858765495512,
+      "hindfoot_pitch_deg": 21.135359999999995,
+      "ankle_pf_deg": 17.612799999999996,
+      "mtp_extension_deg": 21.135359999999995,
+      "shank_forward_deg": 3.522559999999999,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 2.975,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 52.03131180269513,
+      "hindfoot_pitch_deg": 20.296319999999994,
+      "ankle_pf_deg": 16.913599999999995,
+      "mtp_extension_deg": 20.296319999999994,
+      "shank_forward_deg": 3.382719999999999,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 49.922931678447995,
+      "hindfoot_pitch_deg": 19.44,
+      "ankle_pf_deg": 16.2,
+      "mtp_extension_deg": 19.44,
+      "shank_forward_deg": 3.24,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.025,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 47.767665463227694,
+      "hindfoot_pitch_deg": 18.569280000000003,
+      "ankle_pf_deg": 15.474400000000003,
+      "mtp_extension_deg": 18.569280000000003,
+      "shank_forward_deg": 3.0948800000000003,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.05,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 45.57263492987512,
+      "hindfoot_pitch_deg": 17.687040000000007,
+      "ankle_pf_deg": 14.739200000000006,
+      "mtp_extension_deg": 17.687040000000007,
+      "shank_forward_deg": 2.947840000000001,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.075,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 43.345145419026295,
+      "hindfoot_pitch_deg": 16.79615999999999,
+      "ankle_pf_deg": 13.996799999999993,
+      "mtp_extension_deg": 16.79615999999999,
+      "shank_forward_deg": 2.7993599999999983,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.1,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 41.09267424264972,
+      "hindfoot_pitch_deg": 15.899519999999997,
+      "ankle_pf_deg": 13.249599999999997,
+      "mtp_extension_deg": 15.899519999999997,
+      "shank_forward_deg": 2.6499199999999994,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.125,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 38.82285676537811,
+      "hindfoot_pitch_deg": 15,
+      "ankle_pf_deg": 12.5,
+      "mtp_extension_deg": 15,
+      "shank_forward_deg": 2.5,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.15,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 36.54347054374029,
+      "hindfoot_pitch_deg": 14.100480000000005,
+      "ankle_pf_deg": 11.750400000000004,
+      "mtp_extension_deg": 14.100480000000005,
+      "shank_forward_deg": 2.3500800000000006,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.175,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 34.262417922316295,
+      "hindfoot_pitch_deg": 13.203840000000005,
+      "ankle_pf_deg": 11.003200000000005,
+      "mtp_extension_deg": 13.203840000000005,
+      "shank_forward_deg": 2.200640000000001,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.2,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 31.987707498849595,
+      "hindfoot_pitch_deg": 12.312959999999991,
+      "ankle_pf_deg": 10.260799999999994,
+      "mtp_extension_deg": 12.312959999999991,
+      "shank_forward_deg": 2.052159999999999,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.225,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 29.727434877154987,
+      "hindfoot_pitch_deg": 11.430719999999997,
+      "ankle_pf_deg": 9.525599999999997,
+      "mtp_extension_deg": 11.430719999999997,
+      "shank_forward_deg": 1.9051199999999997,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.25,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 27.48976312703397,
+      "hindfoot_pitch_deg": 10.560000000000002,
+      "ankle_pf_deg": 8.800000000000002,
+      "mtp_extension_deg": 10.560000000000002,
+      "shank_forward_deg": 1.7600000000000005,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.275,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 25.282903364197423,
+      "hindfoot_pitch_deg": 9.703680000000002,
+      "ankle_pf_deg": 8.086400000000001,
+      "mtp_extension_deg": 9.703680000000002,
+      "shank_forward_deg": 1.6172800000000005,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.3,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 23.115095850312965,
+      "hindfoot_pitch_deg": 8.864640000000005,
+      "ankle_pf_deg": 7.387200000000005,
+      "mtp_extension_deg": 8.864640000000005,
+      "shank_forward_deg": 1.477440000000001,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.325,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 20.994591993737874,
+      "hindfoot_pitch_deg": 8.045759999999994,
+      "ankle_pf_deg": 6.704799999999995,
+      "mtp_extension_deg": 8.045759999999994,
+      "shank_forward_deg": 1.340959999999999,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.35,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 18.92963760532519,
+      "hindfoot_pitch_deg": 7.249919999999998,
+      "ankle_pf_deg": 6.041599999999998,
+      "mtp_extension_deg": 7.249919999999998,
+      "shank_forward_deg": 1.2083199999999996,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.375,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 16.92845773102225,
+      "hindfoot_pitch_deg": 6.4799999999999995,
+      "ankle_pf_deg": 5.4,
+      "mtp_extension_deg": 6.4799999999999995,
+      "shank_forward_deg": 1.08,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.4,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 14.999243343993305,
+      "hindfoot_pitch_deg": 5.7388800000000035,
+      "ankle_pf_deg": 4.782400000000003,
+      "mtp_extension_deg": 5.7388800000000035,
+      "shank_forward_deg": 0.9564800000000006,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.425,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 13.150140133900592,
+      "hindfoot_pitch_deg": 5.029440000000004,
+      "ankle_pf_deg": 4.191200000000003,
+      "mtp_extension_deg": 5.029440000000004,
+      "shank_forward_deg": 0.8382400000000007,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.45,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 11.38923958001519,
+      "hindfoot_pitch_deg": 4.354559999999995,
+      "ankle_pf_deg": 3.628799999999996,
+      "mtp_extension_deg": 4.354559999999995,
+      "shank_forward_deg": 0.7257599999999992,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.475,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 9.724572438248911,
+      "hindfoot_pitch_deg": 3.7171199999999973,
+      "ankle_pf_deg": 3.097599999999998,
+      "mtp_extension_deg": 3.7171199999999973,
+      "shank_forward_deg": 0.6195199999999996,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.5,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 8.164104710251367,
+      "hindfoot_pitch_deg": 3.1200000000000006,
+      "ankle_pf_deg": 2.6000000000000005,
+      "mtp_extension_deg": 3.1200000000000006,
+      "shank_forward_deg": 0.5200000000000001,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.525,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 6.715736095632487,
+      "hindfoot_pitch_deg": 2.5660800000000017,
+      "ankle_pf_deg": 2.1384000000000016,
+      "mtp_extension_deg": 2.5660800000000017,
+      "shank_forward_deg": 0.4276800000000003,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.55,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 5.387300856345274,
+      "hindfoot_pitch_deg": 2.058240000000003,
+      "ankle_pf_deg": 1.715200000000003,
+      "mtp_extension_deg": 2.058240000000003,
+      "shank_forward_deg": 0.34304000000000057,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.575,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 4.1865709454506765,
+      "hindfoot_pitch_deg": 1.5993599999999966,
+      "ankle_pf_deg": 1.332799999999997,
+      "mtp_extension_deg": 1.5993599999999966,
+      "shank_forward_deg": 0.26655999999999946,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.6,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 3.121261170980601,
+      "hindfoot_pitch_deg": 1.1923199999999985,
+      "ankle_pf_deg": 0.9935999999999988,
+      "mtp_extension_deg": 1.1923199999999985,
+      "shank_forward_deg": 0.19871999999999976,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.625,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 2.1990360794490997,
+      "hindfoot_pitch_deg": 0.8400000000000001,
+      "ankle_pf_deg": 0.7000000000000001,
+      "mtp_extension_deg": 0.8400000000000001,
+      "shank_forward_deg": 0.14,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.65,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 1.4275181527053744,
+      "hindfoot_pitch_deg": 0.545280000000001,
+      "ankle_pf_deg": 0.4544000000000008,
+      "mtp_extension_deg": 0.545280000000001,
+      "shank_forward_deg": 0.09088000000000016,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.675,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 0.8142968161769418,
+      "hindfoot_pitch_deg": 0.3110400000000015,
+      "ankle_pf_deg": 0.2592000000000012,
+      "mtp_extension_deg": 0.3110400000000015,
+      "shank_forward_deg": 0.05184000000000025,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.7,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 0.3669376559703285,
+      "hindfoot_pitch_deg": 0.140159999999999,
+      "ankle_pf_deg": 0.11679999999999917,
+      "mtp_extension_deg": 0.140159999999999,
+      "shank_forward_deg": 0.023359999999999836,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.725,
+      "phase": "rise_hold_lower",
+      "expected": [
+        "FL",
+        "FR"
+      ],
+      "heel_mm": 0.09299113658975958,
+      "hindfoot_pitch_deg": 0.035519999999999746,
+      "ankle_pf_deg": 0.029599999999999786,
+      "mtp_extension_deg": 0.035519999999999746,
+      "shank_forward_deg": 0.005919999999999957,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.75,
+      "phase": "return",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.775,
+      "phase": "return",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.8,
+      "phase": "return",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.825,
+      "phase": "return",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.85,
+      "phase": "return",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.875,
+      "phase": "return",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.9,
+      "phase": "return",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.925,
+      "phase": "return",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.95,
+      "phase": "return",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 3.975,
+      "phase": "return",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    },
+    {
+      "t": 4,
+      "phase": "return",
+      "expected": [
+        "FL",
+        "FR",
+        "HL",
+        "HR"
+      ],
+      "heel_mm": 0,
+      "hindfoot_pitch_deg": 0,
+      "ankle_pf_deg": 0,
+      "mtp_extension_deg": 0,
+      "shank_forward_deg": 0,
+      "knee_flexion_deg": 3,
+      "hip_flexion_deg": 0,
+      "trunk_forward_deg": 0
+    }
+  ],
+  "validation": {
+    "method": "V8 actual execution, 161 samples at 40 Hz",
+    "positive_errors": [],
+    "negative_missing_forefoot_errors": [
+      "contact"
+    ],
+    "negative_height_errors": [
+      "geometry"
+    ]
+  }
+}
