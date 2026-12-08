@@ -7,9 +7,9 @@ arms about the thorax plane, moving shoulder girdle, stance arm adduction, sagit
 + FOREFOOT-LEVEL-01 (Chopart pronation 16.3 deg, both feet; floorY raised by the lowest-forefoot shift).
 Bones are moved rigidly; no mesh is reshaped (geometry stays the original CT/OpenSim surfaces).
 
-Writes results/canonical_pose_v1.json: per mesh id -> geometry key, mirrorZ, rest matrix (local->world, column-major),
+Writes results/canonical_pose_v2.json: per mesh id -> geometry key, mirrorZ, rest matrix (local->world, column-major),
 floorY, joint landmarks (hip centres, humeral head centres, vertebral body centroids), metrics vs the donor pose (b57fb9a
-row 0) and results/canonical_pose_v1_{front,side,back}.png.
+row 0) and results/canonical_pose_v2_{front,side,back}.png.
 Run: REPLAY=<e91dccb replay> DONOR=<b57fb9a replay> UPPER=<upper assets> python3 analysis/canonical_pose.py"""
 import os, sys, json
 import numpy as np
@@ -20,7 +20,7 @@ S = np.diag([1.0, 1.0, -1.0, 1.0])
 def mat(v): return np.array(v, float).reshape(4, 4).T
 REST = {k: G.Mrow(0, k) for k in IDS}
 # 1) frontal chain patch, row 0
-FC = json.load(open(os.path.join(RES, 'frontal_chain_e91dccb_c03.json')))
+FC = json.load(open(os.path.join(RES, os.environ.get('FRONTAL', 'frontal_chain_e91dccb_c05.json'))))
 for k, m in zip(FC['meshIds'], FC['frames'][0]): REST[k] = mat(m)
 # 2) forefoot levelling, both feet (left = S Corr S)
 FL = json.load(open(os.path.join(RES, 'forefoot_level.json'))); CORR = mat(FL['matrix_world_correction'])
@@ -90,7 +90,7 @@ if __name__ == '__main__':
     before = FCm.contact_report(0, {}); after = FCm.contact_report(0, REST)
     new = sorted(n for n in before if before[n][1] == 0 and after[n][1] > 0); worse = sorted(n for n in before if before[n][1] > 0 and after[n][1] > before[n][1] * 1.2 + 20)
     shallow = sorted(n for n in before if before[n][0] >= 0 and after[n][0] < 0)
-    out = dict(schema='claude-canonical-pose/1', base='e91dccb row 0 (motion eff3b6d6)', layers=['FRONTAL-CHAIN-01 c03 (row 0)', 'FOREFOOT-LEVEL-01 (Chopart 16.3 deg, both feet)', 'left upper limb + girdle = S M_right S (pelvic plane)'],
+    out = dict(schema='claude-canonical-pose/1', base='e91dccb row 0 (motion eff3b6d6)', layers=['FRONTAL-CHAIN-01 ' + os.environ.get('FRONTAL', 'frontal_chain_e91dccb_c05.json') + ' (row 0)', 'FOREFOOT-LEVEL-01 (Chopart 16.3 deg, both feet)', 'left upper limb + girdle = S M_right S (pelvic plane)'],
                frame='symmetric world: metres, +X anterior, +Y up, +Z right; pelvic midline z = 0', floorY=FLOOR, floorY_note='e91dccb floorY + %.1f mm (lowest forefoot point after levelling)' % FL['after']['floor_shift_mm'],
                meshes=[dict(id=k, geometry=RP['meshes'][IDS.index(k)]['geometry'], mirrorZ=RP['meshes'][IDS.index(k)]['mirrorZ'], group=RP['meshes'][IDS.index(k)]['group'],
                             rest=[round(float(x), 9) for x in REST[k].T.reshape(-1)]) for k in IDS],
@@ -99,7 +99,7 @@ if __name__ == '__main__':
                metrics=dict(canonical=can, donor_b57=don, forefoot_mt_heads_above_floor_mm=mh, heel_bone_above_floor_mm=heel,
                             crossings_vs_e91dccb_row0=dict(new=new, worse=worse, new_shallow_contacts=shallow)),
                mesh_sources='see NOTICE.md (experiments/ankle-recalibration/NOTICE.md)')
-    json.dump(out, open(os.path.join(RES, 'canonical_pose_v1.json'), 'w'))
+    json.dump(out, open(os.path.join(RES, 'canonical_pose_v2.json'), 'w'))
     for k in ('axial_max_abs_z_mm', 'shoulders_ahead_of_hips_mm', 'skull_ahead_of_shoulders_mm', 'gh_mirror_residual_mm', 'shoulder_height_difference_mm'):
         print('%-32s donor %8.1f   canonical %8.1f' % (k, don[k], can[k]))
     print('MT heads above floor', np.round(mh, 1).tolist(), 'heel bone', round(heel, 1)); print('new crossings', new, 'worse', worse, 'new shallow', shallow)
@@ -125,4 +125,4 @@ if __name__ == '__main__':
         for a in ax:
             if view != 'side': a.axvline(0, color='#d1242f', lw=0.6)
             a.axhline(FLOOR + 0.010, color='#888', lw=0.6)
-        plt.suptitle('CANONICAL-POSE-01 · %s' % view); plt.tight_layout(); plt.savefig(os.path.join(RES, 'canonical_pose_v1_%s.png' % view), dpi=90); plt.close(fig)
+        plt.suptitle('CANONICAL-POSE-01 · %s' % view); plt.tight_layout(); plt.savefig(os.path.join(RES, 'canonical_pose_v2_%s.png' % view), dpi=90); plt.close(fig)

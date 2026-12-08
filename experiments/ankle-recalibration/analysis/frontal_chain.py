@@ -48,7 +48,9 @@ def planar(a):
     return P
 def cost(a):
     z = planar(a)[:, 1] * 1000; return float((z ** 2).sum() + W_SMOOTH * (np.diff(a) ** 2).sum() + W_MAG * (a ** 2).sum())
-sol = minimize(cost, np.zeros(NJ), bounds=[(-l, l) for l in LIM], method='L-BFGS-B')
+ZERO = set(x for x in os.environ.get('ZERO_JOINTS', '').split(',') if x)      # child names whose joint angle is fixed at 0
+BOUNDS = [(0.0, 0.0) if CHAIN[j + 1] in ZERO else (-l, l) for j, l in enumerate(LIM)]
+sol = minimize(cost, np.zeros(NJ), bounds=BOUNDS, method='L-BFGS-B')
 ANG = sol.x
 # sign check: + angle must move the upper part to -z: verify with the planar model, then use the same sign in 3D
 def axis_rot(ax, deg):
@@ -109,6 +111,20 @@ if __name__ == '__main__':
         k = kid(s); P = patched(168)[k]; Q = G.Mrow(168, k); L = loc(RP['meshes'][IDS.index(k)]['geometry'])
         hand[s] = float(np.linalg.norm((L @ P[:3, :3].T + P[:3, 3]).mean(0) - (L @ Q[:3, :3].T + Q[:3, 3]).mean(0)) * 1000)
     print('hand shift at the bottom (mm):', hand)
+    FOCUS = [x for x in os.environ.get('FULL_CYCLE_PAIRS', '').split(',') if x]
+    if FOCUS:
+        sel = [p for p in PAIRS if p[2] in FOCUS]; fc = {}
+        for fi in range(NF):
+            P = patched(fi)
+            for a, b, name in sel:
+                A0 = G.Mrow(fi, a); B0 = G.Mrow(fi, b); A1 = P.get(a, A0); B1 = P.get(b, B0)
+                g0 = G.sgap(surf(a).placed(A0[:3, :3], A0[:3, 3]), surf(b).placed(B0[:3, :3], B0[:3, 3]))[0]
+                g1 = G.sgap(surf(a).placed(A1[:3, :3], A1[:3, 3]), surf(b).placed(B1[:3, :3], B1[:3, 3]))[0]
+                fc.setdefault(name, []).append((g0, g1))
+        full_cycle = {n: dict(min_before_mm=min(x[0] for x in v), min_after_mm=min(x[1] for x in v), frames_newly_negative=sum(1 for x in v if x[0] >= 0 and x[1] < 0),
+                              frames_negative_before=sum(1 for x in v if x[0] < 0), frames_negative_after=sum(1 for x in v if x[1] < 0)) for n, v in fc.items()}
+        for n, v in full_cycle.items(): print('FULL CYCLE', n, {k: (round(x, 2) if isinstance(x, float) else x) for k, x in v.items()})
+    else: full_cycle = None
     rows = (0, 84, 168); contacts = {}
     for fi in rows:
         before = contact_report(fi, {}); aft = contact_report(fi, patched(fi))
@@ -123,7 +139,7 @@ if __name__ == '__main__':
     for fi in range(NF):
         P = patched(fi); frames.append([[round(float(v), 9) for v in P[k].T.reshape(-1)] for k in changed])
     json.dump(dict(schema='claude-frontal-chain/1', source=os.environ.get('REPLAY'), angles_deg={CHAIN[j] + '-' + CHAIN[j + 1]: float(ANG[j]) for j in range(NJ)},
-                   limits=dict(lumbar_thoracic=LIM_TL, cervical=LIM_C), centroid_z_before_mm=(CEN[:, 2] * 1000).tolist(), centroid_z_after_mm=dict(row0=cz[0], row168=cz[168]),
+                   limits=dict(lumbar_thoracic=LIM_TL, cervical=LIM_C, zero_joints=sorted(ZERO)), full_cycle_pairs=full_cycle, centroid_z_before_mm=(CEN[:, 2] * 1000).tolist(), centroid_z_after_mm=dict(row0=cz[0], row168=cz[168]),
                    names=CHAIN, hand_shift_bottom_mm=hand, contacts={str(k): v for k, v in contacts.items()}, new_crossings=new, worse=worse, better=better,
                    convention='4x4 local->world column-major, replay order of meshIds; replaces exactly these matrices', meshIds=changed, t=[f['t'] for f in RP['frames']], frames=frames),
               open(os.path.join(RES, 'frontal_chain_%s.json' % TAG), 'w'))
