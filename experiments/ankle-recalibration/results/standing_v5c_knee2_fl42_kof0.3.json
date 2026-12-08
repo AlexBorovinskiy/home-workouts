@@ -1,0 +1,38 @@
+{
+ "note": "residuals: [shank deg, A deg, hip z cm, COM-support cm, knee-over-foot cm]; f>0 = hyperextension",
+ "rows": [
+  {
+   "A": -24.0,
+   "x": {
+    "rot": 20.578218676718066,
+    "stj": 32.25247274961986,
+    "heel_roll": 19.474260382902052,
+    "knee_f": -1.6139764104234782,
+    "stance_dz_mm": -149.99999999392855,
+    "extra_toe_out_deg": -29.999999994347945
+   },
+   "residual": [
+    0.38602358957652183,
+    -0.9163230184301057,
+    0.73280985527895,
+    -0.2758077615963944,
+    0.45459874743911594
+   ],
+   "toe_out_deg": -7.263239084710433,
+   "shank_sagittal": 3.184406739290674,
+   "heel_z_mm": 53.324922823728116,
+   "min_gap": 0.5499540583352884,
+   "limiter": "talus_nav"
+  }
+ ],
+ "support": {
+  "mode": "foot_length_fraction",
+  "fraction": 0.42,
+  "heel_back_from_HEEL_mm": -24.282832858669607,
+  "toe_tip_from_HEEL_mm": 196.54065037793552,
+  "foot_length_bony_mm": 220.82348323660514,
+  "legacy_comx0": 0.0175527304041406,
+  "legacy_fraction": -0.05072344774138765,
+  "new_x": 0.11342184808238771
+ }
+}
