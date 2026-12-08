@@ -1,0 +1,17 @@
+{
+  "baselineMotionSha256": "eff3b6d67f80fb3dfcd41ad074c641b1dcd732364b951946c144070d308aa687",
+  "candidateMotionSha256": "30f58b971346b3e755d990900dded15d4df61f61bd72b5264e603cb5664a5e35",
+  "frames": 337,
+  "frontalMatricesPerFrame": 115,
+  "exactOtherMatricesPerFrame": 45,
+  "exactFootMatricesPerFrame": 34,
+  "floorY": -0.9636784251391942,
+  "geometryShardsIdentical": 13,
+  "exactReturn": true,
+  "maxRelativeMatrixResidualAtZeroOffsetJoints": {
+    "thoracic1/cerv7": 1.2397383120088534e-09,
+    "lumbar5/lumbar4": 1.3452171598871132e-09,
+    "cerv6/cerv5": 1.2705004609134263e-09,
+    "cerv3/cerv2": 1.0201185503960764e-09
+  }
+}

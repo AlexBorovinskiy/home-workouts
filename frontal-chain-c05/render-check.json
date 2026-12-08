@@ -1,0 +1,88 @@
+{
+  "control": {
+    "replaySha256": "eff3b6d67f80fb3dfcd41ad074c641b1dcd732364b951946c144070d308aa687",
+    "geometryShards": 13,
+    "renders": {
+      "front-stance-control.png": {
+        "index": 0,
+        "timeS": 0,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "1972e3d96939f3ee505b1fa4a11d9e0abedc00b34082757f375b744cbdfa1ea3"
+      },
+      "front-mid-control.png": {
+        "index": 116,
+        "timeS": 1.0010424526662727,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "97cb28613c8a7e5e3ca72e068ecfc7a6c96cefcbcd57b359e4dcec6d35e4574e"
+      },
+      "front-bottom-control.png": {
+        "index": 168,
+        "timeS": 2.000168,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "7caf5ad55551cf5421cec1c60d55022c2ebb51032834fc8a56516949de07784d"
+      }
+    }
+  },
+  "candidate": {
+    "replaySha256": "30f58b971346b3e755d990900dded15d4df61f61bd72b5264e603cb5664a5e35",
+    "geometryShards": 13,
+    "renders": {
+      "front-stance-candidate.png": {
+        "index": 0,
+        "timeS": 0,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "f9744d3113bbaafa7d456d3e85326ed865b164fdaf8f086b91f5c4e977c30708"
+      },
+      "front-mid-candidate.png": {
+        "index": 116,
+        "timeS": 1.0010424526662727,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "248e8577f1bb1397d9b2c3bd57453fda9bc42a3a8c3dc118d650dd9b96fcbfe6"
+      },
+      "front-bottom-candidate.png": {
+        "index": 168,
+        "timeS": 2.000168,
+        "triangles": 4523166,
+        "meshes": 160,
+        "imageSha256": "5628ecccd0eccfe89b4d59f1a18d92fc8b981992e5102ac8f508993367b239b7"
+      }
+    }
+  },
+  "fixedCamera": {
+    "centerY": -0.04939406318587569,
+    "centerZ": 0.0,
+    "halfHeight": 1.0377353328154972,
+    "width": 620,
+    "height": 800,
+    "projection": "orthographic",
+    "frontPosition": [
+      4,
+      -0.04939406318587569,
+      0.0
+    ],
+    "backPosition": [
+      -4,
+      -0.04939406318587569,
+      0.0
+    ]
+  },
+  "phases": {
+    "stance": {
+      "index": 0,
+      "timeS": 0
+    },
+    "mid": {
+      "index": 116,
+      "timeS": 1.0010424526662727
+    },
+    "bottom": {
+      "index": 168,
+      "timeS": 2.000168
+    }
+  }
+}
