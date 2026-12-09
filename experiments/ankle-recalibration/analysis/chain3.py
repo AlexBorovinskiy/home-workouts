@@ -15,8 +15,19 @@ class Chain3(Chain):
         ax=s_.L.ax; lat=ax if (ax[2]>0)==(s_.s=='r') else -ax
         sh=min(s_.mortise_mm,s_.mortise_mm*max(0.0,rot-s_.rot_standing)/25.0)/1000
         M=np.eye(4); M[:3,3]=lat*sh; return M
+    def tc_arthro(s_,rot):
+        # BALANCE-SUPPORT-02 (experimental, env): talocrural joint space (absent cartilage, ~1.1 + 1.16 mm in vivo) and
+        # posterior talar glide coupled to dorsiflexion. TC_SPACE_MM: talus offset distally along the tibial shaft axis;
+        # TC_GLIDE_MM: posterior glide reached at TC_GLIDE_R0 + 35 deg talocrural rotation (linear, clipped).
+        sp=float(os.environ.get('TC_SPACE_MM','0'))/1000; gl=float(os.environ.get('TC_GLIDE_MM','0'))/1000
+        if sp==0 and gl==0: return np.eye(4)
+        if not hasattr(s_,'_tc_axes'):
+            TW=mesh('tibia',s_.s).reshape(-1,3); c=TW.mean(0); ax=np.linalg.svd(TW-c,full_matrices=False)[2][0]; ax=ax if ax[1]>0 else -ax
+            ap=np.cross(s_.L.ax,ax); ap/=np.linalg.norm(ap); s_._tc_axes=(ax,ap)
+        ax,ap=s_._tc_axes; r0=float(os.environ.get('TC_GLIDE_R0','14.0')); g=gl*min(1.0,max(0.0,(rot-r0)/35.0))
+        M=np.eye(4); M[:3,3]=-ax*sp+float(os.environ.get('TC_GLIDE_SIGN','-1'))*ap*g; return M
     def rel3(s_,rot,phi,psi):
-        Rn=s_.shift(rot)@rot_about(s_.L.ax,s_.L.c,rot); Rs=rot_about(s_.sax,s_.sc,phi); D=rot_about(s_.cax,s_.ccen,psi)
+        Rn=s_.tc_arthro(rot)@s_.shift(rot)@rot_about(s_.L.ax,s_.L.c,rot); Rs=rot_about(s_.sax,s_.sc,phi); D=rot_about(s_.cax,s_.ccen,psi)
         return Rn@s_.A0[2], Rn@Rs@s_.A0[3], Rn@Rs@D@s_.A0[3]
     def fib_ref(s_,rot): return s_.shift(rot)@s_.A0[1]
     def world3(s_,rot,phi,psi):

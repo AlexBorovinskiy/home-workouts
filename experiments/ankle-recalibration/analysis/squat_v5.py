@@ -48,7 +48,7 @@ for k in np.arange(0,45+1e-9,K_STEP):
         phi,psi,f,u=v; s=state2(C,rot,phi,psi,f,u); ev,ir=rear(s); lat=(s['K']-K0)@C.lat*1000
         th=shank(C,s['Tt'])[0]-SH0; cm=com(s,rot,phi,psi,th); Hw=W_(s['H'])
         return [(lat-np.clip(lat,-5,DR))/10, ir-CC*ev, (Hw[2]-H0[2])*1000*float(os.environ.get('HIPZ_W','0.1')), (cm[0]-SUPw[0])*1000/10, 0.5*(psi-psi0)/15, 0.05*u]
-    if k>0: x=least_squares(res,x,bounds=([-10,-40,-150,-20],[40,40,10,20])).x
+    if k>0: x=least_squares(res,x,bounds=([-10,-float(os.environ.get('SQ_PSI_MAX','40')),-150,-float(os.environ.get('SQ_U_MAX','20'))],[float(os.environ.get('SQ_PHI_MAX','40')),float(os.environ.get('SQ_PSI_MAX','40')),10,float(os.environ.get('SQ_U_MAX','20'))])).x
     s=state2(C,rot,*x); g=C.gaps3(rot,x[0],x[1]); ev,ir=rear(s); th=shank(C,s['Tt'])[0]-SH0; Hw=W_(s['H']); Kw=W_(s['K'])
     rr=res(x)
     stage1.append(dict(k=float(k),shank=shank(C,s['Tt'])[0],shank_from_standing=th,stj=float(x[0]),heel_roll=float(x[1]),knee_flex=float(-x[2]),tibrot=float(x[3]),
