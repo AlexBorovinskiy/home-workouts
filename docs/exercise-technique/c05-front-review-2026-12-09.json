@@ -1,0 +1,32 @@
+{
+  "task": "MVP-03",
+  "candidate": "3b8ebf3f0bc864300eb6eed2d1e644ac2e5d598c",
+  "control": "e91dccb109bcef1b7f5bbb61a1977845700087db",
+  "source": "frontal-chain-c05/front-comparison.png",
+  "status": "partial_visual_review",
+  "observations": [
+    {
+      "time_s": 0,
+      "phase": "stance",
+      "view": "front",
+      "finding": "Head and ribcage appear approximately centered; arms hang slightly abducted, hands visible; feet close together."
+    },
+    {
+      "time_s": 1,
+      "phase": "descent",
+      "view": "front",
+      "finding": "Both knees move laterally relative to ankles; hands still visible below shoulders; no obvious gross segment separation at displayed scale."
+    },
+    {
+      "time_s": 2,
+      "phase": "bottom",
+      "view": "front",
+      "finding": "Knees substantially lateral to ankles; upper arms foreshortened, forearms/hands obscured by projection; cannot establish arm extension or knee-to-toe tracking from this view."
+    }
+  ],
+  "limits": [
+    "No side/back/full-cycle review; guessed side/back PNG paths returned 404; ZIP decoded size 69690523 exceeds 67108864 byte limit.",
+    "No independent image-to-ZIP hash verification; no contact, balance, or joint-angle acceptance."
+  ],
+  "next": "Obtain exact candidate side/back and full-cycle video or smaller archive; review arm extension, sagittal balance and return."
+}
