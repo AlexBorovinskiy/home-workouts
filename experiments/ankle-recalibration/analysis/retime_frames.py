@@ -10,7 +10,12 @@ def path_q(f):
     return [-f['com'][1] / 0.1, f['pelvis']['trunk_pitch_deg'] / 60.0, 0.1 * j['knee_flex_deg'] / 30.0, 0.1 * j['shank_inclination_deg'] / 20.0,
             0.1 * j['tibial_rotation_deg'] / 10.0, 0.1 * j['subtalar_deg'] / 10.0, 0.1 * j['heel_roll_deg'] / 10.0, 0.1 * j['talocrural_rot_deg'] / 20.0]
 def same_pose(a, b, tol=1e-12):
-    return all(np.max(np.abs(np.array(a['bones_right'][k]) - np.array(b['bones_right'][k]))) <= tol for k in a['bones_right']) and a['pelvis']['trunk_pitch_deg'] == b['pelvis']['trunk_pitch_deg']
+    # both sides compared explicitly (QA 7552244652): a left-only change must never be dropped
+    for side in ('bones_right', 'bones_left'):
+        if set(a.get(side, {})) != set(b.get(side, {})): return False
+        for k in a.get(side, {}):
+            if np.max(np.abs(np.array(a[side][k]) - np.array(b[side][k]))) > tol: return False
+    return a['pelvis']['trunk_pitch_deg'] == b['pelvis']['trunk_pitch_deg']
 def path_times(frames, T):
     # drop only frames whose FULL pose equals the previous kept one; the last (bottom) pose always survives
     keep = [0]
