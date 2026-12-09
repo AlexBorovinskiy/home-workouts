@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Matrix4, Quaternion, Vector3} from '../opensim-lab/vendor/three-anatomy.mjs';
-import {bindRig, composePose} from './kinematics.mjs';
+import {bindRig, composeMatrixPose} from './kinematics.mjs';
 
 function rotationVector(matrix) {
   const q = new Quaternion().setFromRotationMatrix(matrix).normalize();
@@ -20,14 +20,13 @@ function compose(profile) {
   const rig = bindRig(links.map(id => ({id, parentId: profile.parents[id], restWorld: profile.neutral[id]})));
   let maxSupportPositionMm = 0, maxSupportOrientationDeg = 0;
   const frames = profile.frames.map(({world, ...sample}) => {
-    const compound = {};
+    const localDeltas = new Map();
     for (const node of rig.byId.values()) {
       const parentInverse = node.parent ? new Matrix4().fromArray(world[node.parent.id]).invert() : new Matrix4();
       const delta = parentInverse.multiply(new Matrix4().fromArray(world[node.id])).multiply(node.bind.clone().invert());
-      compound[node.id] = {order: 'rotate-then-translate', pivotParentM: [0, 0, 0],
-        rotvecParentDeg: rotationVector(delta).toArray(), translationParentM: delta.elements.slice(12, 15)};
+      localDeltas.set(node.id, delta.toArray());
     }
-    const pose = composePose(rig, {}, compound);
+    const pose = composeMatrixPose(rig, localDeltas);
     for (const id of profile.supports) {
       const relative = rig.byId.get(id).neutral.clone().invert().multiply(pose.world.get(id));
       maxSupportPositionMm = Math.max(maxSupportPositionMm, 1000 * new Vector3().setFromMatrixPosition(relative).length());

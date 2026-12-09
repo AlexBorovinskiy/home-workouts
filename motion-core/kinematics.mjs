@@ -70,6 +70,21 @@ export function composePose(rig, deltasDeg, compoundByLink = {}) {
   }
   if (violations.length) return {status: 'infeasible', violations};
 
+  return forwardKinematics(rig, deltasDeg, compound);
+}
+
+/** Preserve measured near-rigid transforms through a matrix-to-matrix round trip. */
+export function composeMatrixPose(rig, localDeltas) {
+  assert(rig.joints.size === 0, 'Matrix samples require a rig without scalar hinges');
+  const compound = new Map();
+  for (const [id, values] of localDeltas) {
+    assert(rig.byId.has(id), `Unknown link: ${id}`);
+    compound.set(id, rigidMatrix(values, id));
+  }
+  return forwardKinematics(rig, {}, compound);
+}
+
+function forwardKinematics(rig, deltasDeg, compound) {
   const world = new Map(), moved = new Set();
   let maxPivotResidualMm = 0;
   for (const node of rig.byId.values()) {
