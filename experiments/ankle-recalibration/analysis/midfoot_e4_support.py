@@ -45,7 +45,7 @@ summ = dict(rows=len(rows), heel_load_rel_dynamic_range=[float(((G + a) / G).min
             skin_gap_const_range_mm={k: [min(r['skin_gap_const_mm'][k] for r in rows), max(r['skin_gap_const_mm'][k] for r in rows)] for k in E.PROXY},
             slip_max_mm={k: max(r['slip_mm'][k] for r in rows) for k in E.PROXY}, compression_sweep=sweep)
 out = dict(schema='claude-midfoot-e4-support/1', tag=TAG, dt_heel_mm_assumed=E.DT_HEEL, mass_kg_assumed=MASS, floor_proxy_mm=FLOOR,
-           note='heel_share/F_heel from the model balance (COM x held over the support by MVP-11) and COM vertical acceleration; independent of bone displacement. Compression sweep: gap_heel(t) = const-thickness gap + k*(F_heel(t)-F_heel(0)) [skin surface rises relative to the bone when load drops, sinks when it rises].',
+           note='heel_share/F_heel from the model balance (COM x held over the support by MVP-11) and COM vertical acceleration; independent of bone displacement. Compression sweep: gap_heel(t) = const-thickness gap + k*(F_heel(t)-F_heel(0)) [more load -> more pad compression -> thinner pad -> skin surface closer to the bone -> larger gap to the floor; less load -> smaller gap (sign fixed after ENGINEER 7534993134)].',
            summary=summ, rows=rows)
 json.dump(out, open(os.path.join(ROOT, 'results', 'midfoot_e4_support_%s.json' % TAG), 'w'), default=float)
 print(json.dumps(summ, indent=1, default=float))
