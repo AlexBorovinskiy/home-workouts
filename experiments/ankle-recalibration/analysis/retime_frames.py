@@ -1,15 +1,26 @@
 """Timing for claude-squat-frames (BALANCE-SUPPORT-02; ENGINEER 7536977534, 7543566350).
-path_times(frames, T): cosine ease over the path q = [COM height / 0.1 m, trunk pitch / 60 deg]; repeated poses (zero path)
-are removed so time is strictly increasing without epsilons; the bottom lands exactly at T.
+path_times(frames, T): cosine ease over the path q = [COM height / 0.1 m, trunk pitch / 60 deg] plus small (x0.1) joint-angle terms;
+only frames whose full pose repeats the previous one are removed (bottom pose kept); zero path raises. Bottom lands exactly at T.
 CLI: python3 analysis/retime_frames.py IN.json OUT.json  - re-times an exported file (descent keyframes, hold, mirrored ascent)
 and prints min dt and the COM vertical acceleration range before/after."""
 import sys, json
 import numpy as np
-def path_q(f): return [-f['com'][1] / 0.1, f['pelvis']['trunk_pitch_deg'] / 60.0]
+def path_q(f):
+    j = f['joints']   # main terms: COM height, trunk; small secondary terms so any joint change gets time (NORD 7546518012)
+    return [-f['com'][1] / 0.1, f['pelvis']['trunk_pitch_deg'] / 60.0, 0.1 * j['knee_flex_deg'] / 30.0, 0.1 * j['shank_inclination_deg'] / 20.0,
+            0.1 * j['tibial_rotation_deg'] / 10.0, 0.1 * j['subtalar_deg'] / 10.0, 0.1 * j['heel_roll_deg'] / 10.0, 0.1 * j['talocrural_rot_deg'] / 20.0]
+def same_pose(a, b, tol=1e-12):
+    return all(np.max(np.abs(np.array(a['bones_right'][k]) - np.array(b['bones_right'][k]))) <= tol for k in a['bones_right']) and a['pelvis']['trunk_pitch_deg'] == b['pelvis']['trunk_pitch_deg']
 def path_times(frames, T):
-    q = np.array([path_q(f) for f in frames]); seg = np.linalg.norm(np.diff(q, axis=0), axis=1)
-    keep = [0] + [i + 1 for i in range(len(seg)) if seg[i] > 1e-12]
-    q = q[keep]; sp = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; sp /= sp[-1]
+    # drop only frames whose FULL pose equals the previous kept one; the last (bottom) pose always survives
+    keep = [0]
+    for i in range(1, len(frames)):
+        if not same_pose(frames[i], frames[keep[-1]]): keep.append(i)
+        elif i == len(frames) - 1: keep[-1] = i
+    q = np.array([path_q(frames[i]) for i in keep]); seg = np.linalg.norm(np.diff(q, axis=0), axis=1)
+    if len(keep) < 2 or seg.sum() <= 0: raise ValueError('zero path: no motion to time')
+    if (seg <= 0).any(): raise ValueError('pose differs but path step is zero at keyframes %s' % [keep[i + 1] for i in np.where(seg <= 0)[0]])
+    sp = np.r_[0, np.cumsum(seg)]; sp /= sp[-1]
     return keep, T * np.arccos(np.clip(1 - 2 * sp, -1, 1)) / np.pi
 def com_acc(F):
     t = np.array([f['t'] for f in F]); y = np.array([f['com'][1] for f in F]); i = np.r_[True, np.diff(t) > 0]
@@ -21,6 +32,6 @@ if __name__ == '__main__':
     for f, t in zip(desc, tt): g = dict(f); g['t'] = float(t); g.pop('hold_until', None); seq.append(g)
     for f, t in zip(reversed(desc[:-1]), reversed(tt[:-1])): g = dict(f); g['t'] = float(T_DOWN + T_HOLD + T_UP - t * T_UP / T_DOWN); g['direction'] = 'ascent'; g.pop('hold_until', None); seq.append(g)
     seq[len(desc) - 1]['hold_until'] = T_DOWN + T_HOLD
-    D['frames'] = seq; D['timing'] = dict(tm, mode='path: cosine ease over [COM height/0.1 m, trunk/60 deg], zero-path guard (analysis/retime_frames.py)')
+    D['frames'] = seq; D['timing'] = dict(tm, mode='path: cosine ease over [COM height/0.1 m, trunk/60 deg, 0.1 x joint angles], full-pose duplicate guard (analysis/retime_frames.py)')
     json.dump(D, open(sys.argv[2], 'w')); after = com_acc(seq)
     print('frames %d -> %d | min dt %.4f -> %.4f s | COM a %.2f..%.2f -> %.2f..%.2f m/s2' % (len(F), len(seq), before[0], after[0], before[1], before[2], after[1], after[2]))
