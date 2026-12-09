@@ -1,0 +1,108 @@
+{
+  "schema": "trainer.pushup.reference.v0.2",
+  "exercise": "standard_floor_push_up",
+  "classification": "synthetic fixture plus published group summary",
+  "source": {
+    "doi": "10.4085/1062-6050-48.5.08",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3867095/",
+    "n": 16,
+    "condition": "self-selected shoulder, hands slightly wider than shoulders, dominant limb, concentric only, 2s down/2s up",
+    "measured": "published group means, not donor or raw trajectories",
+    "angles": "paper's thorax-relative signed convention; do not map directly to rig",
+    "samples": [
+      {
+        "elbow_flex_deg": 105,
+        "posterior_tilt_deg": -17.08,
+        "upward_rotation_deg": 19.88,
+        "external_rotation_deg": -44.5
+      },
+      {
+        "elbow_flex_deg": 35,
+        "posterior_tilt_deg": -14.71,
+        "upward_rotation_deg": 14.05,
+        "external_rotation_deg": -59.54
+      }
+    ],
+    "extrapolation": "none; outside 35–105 deg unknown"
+  },
+  "fixture": {
+    "units": {
+      "time": "s",
+      "angle": "deg"
+    },
+    "phases": [
+      {
+        "id": "top",
+        "t": 0,
+        "elbow": 5
+      },
+      {
+        "id": "bottom",
+        "t": 1.5,
+        "elbow": 90
+      },
+      {
+        "id": "hold_end",
+        "t": 2,
+        "elbow": 90
+      },
+      {
+        "id": "ascent_end",
+        "t": 3.5,
+        "elbow": 5
+      },
+      {
+        "id": "return",
+        "t": 4,
+        "elbow": 5
+      }
+    ],
+    "contacts": [
+      {
+        "id": "left_palm",
+        "start": 0,
+        "end": 4,
+        "mode": "stationary_patch"
+      },
+      {
+        "id": "right_palm",
+        "start": 0,
+        "end": 4,
+        "mode": "stationary_patch"
+      },
+      {
+        "id": "left_toe_pad",
+        "start": 0,
+        "end": 4,
+        "mode": "stationary_patch"
+      },
+      {
+        "id": "right_toe_pad",
+        "start": 0,
+        "end": 4,
+        "mode": "stationary_patch"
+      }
+    ],
+    "targets": {
+      "hands": "slightly wider than shoulder width; fingers forward or modestly outward",
+      "wrist": "extension solved from palm plane and forearm; numeric target null",
+      "mtp": "extension solved from toe pad and foot geometry; numeric target null",
+      "elbows": "posterolateral, no forced 90 degree flare",
+      "scapula": "mobile relative to thorax; no fixed rotation",
+      "body": "head trunk pelvis legs aligned, knees and heels off floor"
+    },
+    "limitations": "synthetic timings and elbow angles, no measured wrist/MTP, no force or collision validation, not engine API"
+  },
+  "validation": {
+    "method": "function validate(p){const f=p.fixture, ids=[\"left_palm\",\"right_palm\",\"left_toe_pad\",\"right_toe_pad\"];return f.phases.every((x,i)=>Number.isFinite(x.t)&&(!i||x.t>f.phases[i-1].t))&&f.phases[0].elbow===f.phases.at(-1).elbow&&f.contacts.length===4&&ids.every(id=>f.contacts.filter(x=>x.id===id&&x.start===0&&x.end===f.phases.at(-1).t&&x.mode===\"stationary_patch\").length===1)}",
+    "positive": true,
+    "early_release_rejected": true,
+    "duplicate_contact_rejected": true,
+    "duplicate_time_rejected": true,
+    "published_delta_deg": {
+      "posterior_tilt": 2.37,
+      "upward_rotation": -5.83,
+      "external_rotation": -15.04
+    }
+  }
+}
