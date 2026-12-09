@@ -1,0 +1,10 @@
+function audit(legs,arms){
+ const f=legs.frames, a=arms.rows.filter(r=>r.schedule==="arms_forward_ramp");
+ const errors=[]; if(f.length!==a.length)errors.push("count");
+ let dt=Infinity, time=0, drop=0, direction=0, hold=0;
+ for(let i=0;i<f.length;i++){const x=f[i],y=a[i];if(!y){errors.push("missing "+i);continue;}if(i)dt=Math.min(dt,x.t-f[i-1].t);time=Math.max(time,Math.abs(x.t-y.t));drop=Math.max(drop,Math.abs(x.pelvis_drop_mm-y.drop_mm));if(x.direction!==y.direction)direction++;if((x.hold_until??null)!==(y.hold_until??null))hold++;}
+ if(!(dt>0))errors.push("nonmonotonic");if(!(time<1e-9))errors.push("time mismatch");if(!(drop<1e-6))errors.push("drop mismatch");if(direction||hold)errors.push("phase mismatch");
+ return {n:f.length,arms:a.length,minDt:dt,maxTimeError:time,maxDropError:drop,direction,hold,errors};
+}
+const fs=require("node:fs");const l=JSON.parse(fs.readFileSync(process.argv[2])),a=JSON.parse(fs.readFileSync(process.argv[3]));const baseline=audit(l,a);a.rows.find(x=>x.schedule==="arms_forward_ramp"&&x.t>1).t+=0.01;const negative=audit(l,a);console.log(JSON.stringify({baseline,negative},null,2));if(baseline.errors.length||!negative.errors.includes("time mismatch"))process.exitCode=1;
+// Actual execution: [{"v":"0.25","legs":"8613eb0c746eaed63777920095ffa1c84b8fbb18","arms":"89dc59f81db804f6431b3f70292b1709b5ead75e","baseline":{"n":297,"arms":297,"minDt":0.008546187081879708,"maxTimeError":0,"maxDropError":0,"direction":0,"hold":0,"errors":[]},"negative":{"n":297,"arms":297,"minDt":0.008546187081879708,"maxTimeError":0.010000000000000009,"maxDropError":0,"direction":0,"hold":0,"errors":["time mismatch"]}},{"v":"0.42","legs":"1e8c375707a674ce51b488817ad5361146689055","arms":"cd022b6bc214e8e240e8d4741c3ec9e716225c59","baseline":{"n":245,"arms":245,"minDt":0.004875530434127917,"maxTimeError":0,"maxDropError":0,"direction":0,"hold":0,"errors":[]},"negative":{"n":245,"arms":245,"minDt":0.004875530434127917,"maxTimeError":0.010000000000000009,"maxDropError":0,"direction":0,"hold":0,"errors":["time mismatch"]}}]
