@@ -4,7 +4,10 @@ import {copyFile, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile} from
 import {basename, dirname, join, resolve} from 'node:path';
 import {bindCtLumbar, lumbarMechanism, sampledMechanism, solveSampledExercise, solveLumbarExercise} from './ct-lumbar.mjs';
 
-if (process.argv[2] === '--v5d') {
+if (process.argv[2] === '--calf-v2') {
+  const {runCalf} = await import('./calf-v2.mjs');
+  await runCalf(process.argv.slice(3));
+} else if (process.argv[2] === '--v5d') {
   const {runProbe} = await import('./v5d-probe.mjs');
   await runProbe(process.argv.slice(3));
 } else {

@@ -116,3 +116,14 @@ function forwardKinematics(rig, deltasDeg, compound) {
   }
   return {status: 'solved', world, maxPivotResidualMm};
 }
+
+/** Convert solver world transforms to bind-relative deltas before shared FK. */
+export function composeWorldSample(rig, world) {
+  const localDeltas = new Map();
+  for (const node of rig.byId.values()) {
+    const parentInverse = node.parent ? new Matrix4().fromArray(world[node.parent.id]).invert() : new Matrix4();
+    const delta = parentInverse.multiply(new Matrix4().fromArray(world[node.id])).multiply(node.bind.clone().invert());
+    localDeltas.set(node.id, delta.toArray());
+  }
+  return composeMatrixPose(rig, localDeltas);
+}
