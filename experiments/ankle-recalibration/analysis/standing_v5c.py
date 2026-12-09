@@ -42,7 +42,9 @@ for A in AS:
     for x0 in ([12,27,11.6,-1,0,0],[20,6,0,-1,0,0],[10,30,15,-3,-30,10],[14,32,18,-2,-123,-1.3],[19,32,18,-2,-123,-1.3],[22,30,18,-2,-110,-1.3]):
         lb,ub=[0,-10,-40,-60,-150,-30],[45,40,40,10,150,40]
         if os.environ.get('FIX_STANCE'):   # keep the legacy foot placement (stance width, toe-out); balance via ankle/knee only
-            lb[4],ub[4],lb[5],ub[5]=-123.358,-123.338,-1.2675,-1.2475; x0=list(x0); x0[4],x0[5]=-123.348,-1.2575
+            dz0=-123.348 if os.environ.get('HEEL_Z_MM') is None else float(os.environ['HEEL_Z_MM'])-HEEL[2]*1000   # stance width: heel landmark z
+            t0=-1.2575+float(os.environ.get('TOE_OUT_DELTA_DEG','0'))
+            lb[4],ub[4],lb[5],ub[5]=dz0-0.01,dz0+0.01,t0-0.01,t0+0.01; x0=list(x0); x0[4],x0[5]=dz0,t0
         if os.environ.get('KNEE_U'): lb=lb+[-20]; ub=ub+[20]; x0=list(x0)+[0.0]
         r=least_squares(res,x0,bounds=(lb,ub))
         if best is None or r.cost<best.cost: best=r
