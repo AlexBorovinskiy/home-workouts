@@ -54,11 +54,10 @@ D=[f['pelvis_drop_mm'] for f in frames]; Dmax=max(D)
 def t_of(d): return float(T_DOWN*np.arccos(np.clip(1-2*d/Dmax,-1,1))/np.pi)
 seq=[]
 if os.environ.get('TIMING','drop')=='path':
-    # BALANCE-SUPPORT-02: cosine ease over a combined path length (pelvis drop, trunk pitch, knee flexion) so that frames where
-    # the trunk moves while the pelvis barely drops are not squeezed in time (ENGINEER 7536977534)
-    q=np.array([[f['pelvis_drop_mm']/100.0,f['pelvis']['trunk_pitch_deg']/20.0,f['joints']['knee_flex_deg']/30.0] for f in frames])
-    sp=np.r_[0,np.cumsum(np.linalg.norm(np.diff(q,axis=0),axis=1))]; sp=sp/sp[-1]
-    tt=T_DOWN*np.arccos(np.clip(1-2*sp,-1,1))/np.pi; tt=tt+np.arange(len(tt))*1e-6
+    from retime_frames import path_times
+    keep,tt=path_times(frames,T_DOWN)
+    if len(keep)<len(frames): print('TIMING=path: dropped %d repeated keyframes'%(len(frames)-len(keep)))
+    frames=[frames[i] for i in keep]
 else:
     tt=np.maximum.accumulate([t_of(f['pelvis_drop_mm']) for f in frames]); tt=tt+np.arange(len(tt))*1e-6   # strictly increasing
 for f,t in zip(frames,tt): g=dict(f); g['t']=float(t); g['direction']='descent'; seq.append(g)
@@ -68,7 +67,7 @@ schema=dict(name='claude-squat-frames/1',revision=int(os.environ.get('REVISION',
     matrices='4x4 local->world, column-major; right: donor-reference local buffers; left: buffers S*p (S=diag(1,1,-1), reversed winding), matrix S*M*S',
     bones=dict(tibia='TIBIA_RIGHT',fibula='FIBULA_RIGHT',talus='TALUS_RIGHT',calcaneus='CALCANEUS_RIGHT',forefoot='NAVICULAR, CUBOID, CUNEIFORMS, METATARSALS, PHALANGES (rigid block, planted)',femur='FEMUR (VHM, reference frame)',patella='PATELLA (VHM): rotation about the knee axis + radial seating, constant patellar-tendon length (analysis/patella.py)'),
     not_modelled=['soft tissue','spine/upper body (trunk is a pitch target only)'],
-    time='seconds; cosine ease of pelvis drop (TIMING=drop) or of the combined drop/trunk/knee path (TIMING=path): descent T_DOWN, hold T_HOLD, ascent T_UP',timing_mode=os.environ.get('TIMING','drop'),
+    time='seconds; cosine ease of pelvis drop (TIMING=drop) or of the combined drop/trunk/knee path (TIMING=path: COM height + trunk, analysis/retime_frames.py): descent T_DOWN, hold T_HOLD, ascent T_UP',timing_mode=os.environ.get('TIMING','drop'),
     com='whole-body COM of the bilateral symmetric model (Winter-type HAT/thigh/shank masses; feet and arms not included; HAT on the pelvic mid-plane). z=0 by symmetry; x is kept over the standing support point')
 out=dict(schema=schema,mechanism=dict(version='v5d',commit_source='results/'+SRCF,subtalar_axis=_chain.STJ_CHOICE['r'],standing=SV,coupling=SRC['coupling'],knee_drift_mm=SRC['knee_drift_mm'],
     open_issues=['heel roll +22 deg from standing (midtarsal) exceeds ~15 deg','mortise is the depth limiter','pelvis/lumbar share not yet from a spine model']),
