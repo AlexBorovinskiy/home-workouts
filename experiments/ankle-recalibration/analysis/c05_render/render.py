@@ -57,5 +57,5 @@ for k, t in enumerate(ts):
     back = view(P, N, C, np.array([0, 0, 1.0]), np.array([0, 1.0, 0]), np.array([1.0, 0, 0]), (bz, by))      # camera behind (-x), right = +z
     img = np.concatenate([side, np.ones((H, 8, 3)), back], 1)
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-    plt.imsave('/tmp/c05r/fr/%04d.png' % k, np.clip(img, 0, 1))
+    plt.imsave(os.path.join(os.environ.get('FRAMES_DIR', '/tmp/c05r/fr'), '%04d.png' % k), np.clip(img, 0, 1))
 print('frames', len(ts))
