@@ -21,8 +21,9 @@ def path_times(frames, T):
     if len(keep) < 2 or seg.sum() <= 0: raise ValueError('zero path: no motion to time')
     if (seg <= 0).any(): raise ValueError('pose differs but path step is zero at keyframes %s' % [keep[i + 1] for i in np.where(seg <= 0)[0]])
     sp = np.r_[0, np.cumsum(seg)]; sp /= sp[-1]
-    t = T * np.arccos(np.clip(1 - 2 * sp, -1, 1)) / np.pi
-    if not np.all(np.isfinite(t)) or not np.all(np.diff(t) > 0) or t[-1] != T:   # QA 7547718555: floating-point collapse
+    u = np.arccos(np.clip(1 - 2 * sp, -1, 1)) / np.pi; u[0], u[-1] = 0.0, 1.0      # normalised ease, exact endpoints (QA 7549209690)
+    t = T * u; t[-1] = T
+    if not np.all(np.isfinite(t)) or not np.all(np.diff(t) > 0):                       # QA 7547718555: floating-point collapse
         bad = np.where(~(np.diff(t) > 0))[0]
         raise ValueError('infeasible timing: timestamps not strictly increasing/finite at keyframes %s' % [keep[i + 1] for i in bad])
     return keep, t
