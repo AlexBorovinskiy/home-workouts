@@ -1,0 +1,892 @@
+{
+ "schema": "claude-gap-discontinuity/1",
+ "rot0": 22.64067272628008,
+ "bracket": [
+  25.75,
+  26.0
+ ],
+ "fib_exc": null,
+ "note": "proxy = nearest-vertex distance with nearest-vertex-normal sign on the fixed Faster sample sets; exact = point-to-triangle distance (8 mm triangle neighbourhood) with generalized-winding inside test, for the 30 lowest proxy samples per direction; directions g1 talus->tibia, g2 tibia->talus, g3 talus->fibula, g4 fibula->talus",
+ "rows": [
+  {
+   "k": 25.75,
+   "rot": 48.39067272628008,
+   "tibia_proxy_mm": 1.1810019987136988,
+   "fibula_proxy_mm": 0.12698503925852175,
+   "tibia_exact_mm": 1.1635914166190748,
+   "fibula_exact_mm": 0.02649625634445051,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 1.181001998725179,
+     "sample_id": 9644,
+     "unsigned_mm": 1.181001998725179,
+     "sign": 1,
+     "target_vertex": 14378,
+     "target_normal": [
+      -0.32117123051317675,
+      -0.3362776199408605,
+      0.8853058241475911
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 1.1810019987136988,
+     "sample_id": 4504,
+     "unsigned_mm": 1.1810019987136988,
+     "sign": 1,
+     "target_vertex": 9644,
+     "target_normal": [
+      0.5441585572356699,
+      0.4138745025085991,
+      -0.7297940532608239
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.12698503925960358,
+     "sample_id": 3835,
+     "unsigned_mm": 0.12698503925960358,
+     "sign": 1,
+     "target_vertex": 6369,
+     "target_normal": [
+      0.7168809135278171,
+      -0.032307577996191356,
+      -0.6964466783363533
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.12698503925852175,
+     "sample_id": 1488,
+     "unsigned_mm": 0.12698503925852175,
+     "sign": 1,
+     "target_vertex": 3835,
+     "target_normal": [
+      -0.5725308156316755,
+      0.23254799714873578,
+      0.7862123719354922
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 1.1635914166190748,
+     "at_sample": 6018,
+     "proxy_of_that_sample_mm": 1.200706707148085
+    },
+    "g3": {
+     "exact_min_mm": 0.03179127710238772,
+     "at_sample": 2737,
+     "proxy_of_that_sample_mm": 0.32116099801313813
+    },
+    "g2": {
+     "exact_min_mm": 1.1662623737284896,
+     "at_sample": 4504,
+     "proxy_of_that_sample_mm": 1.1810019987136988
+    },
+    "g4": {
+     "exact_min_mm": 0.02649625634445051,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.31593299952034104
+    }
+   }
+  },
+  {
+   "k": 25.775,
+   "rot": 48.41567272628008,
+   "tibia_proxy_mm": 1.1788267111985946,
+   "fibula_proxy_mm": 0.12754758614199327,
+   "tibia_exact_mm": 1.1617352111505872,
+   "fibula_exact_mm": 0.025188080991378203,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 1.1788267112101833,
+     "sample_id": 9644,
+     "unsigned_mm": 1.1788267112101833,
+     "sign": 1,
+     "target_vertex": 14378,
+     "target_normal": [
+      -0.32117123051317675,
+      -0.3362776199408605,
+      0.8853058241475911
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 1.1788267111985946,
+     "sample_id": 4504,
+     "unsigned_mm": 1.1788267111985946,
+     "sign": 1,
+     "target_vertex": 9644,
+     "target_normal": [
+      0.5441585572356699,
+      0.4138745025085991,
+      -0.7297940532608239
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.12754758614298412,
+     "sample_id": 3835,
+     "unsigned_mm": 0.12754758614298412,
+     "sign": 1,
+     "target_vertex": 6369,
+     "target_normal": [
+      0.7168809135278171,
+      -0.032307577996191356,
+      -0.6964466783363533
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.12754758614199327,
+     "sample_id": 1488,
+     "unsigned_mm": 0.12754758614199327,
+     "sign": 1,
+     "target_vertex": 3835,
+     "target_normal": [
+      -0.5725308156316755,
+      0.23254799714873578,
+      0.7862123719354922
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 1.1617352111505872,
+     "at_sample": 6018,
+     "proxy_of_that_sample_mm": 1.1989179314219571
+    },
+    "g3": {
+     "exact_min_mm": 0.03069826814368774,
+     "at_sample": 2737,
+     "proxy_of_that_sample_mm": 0.31834142698159446
+    },
+    "g2": {
+     "exact_min_mm": 1.1647144039458144,
+     "at_sample": 4504,
+     "proxy_of_that_sample_mm": 1.1788267111985946
+    },
+    "g4": {
+     "exact_min_mm": 0.025188080991378203,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.3154983797445488
+    }
+   }
+  },
+  {
+   "k": 25.8,
+   "rot": 48.440672726280084,
+   "tibia_proxy_mm": 1.176666236237118,
+   "fibula_proxy_mm": 0.12857617784103767,
+   "tibia_exact_mm": 1.1598795474863264,
+   "fibula_exact_mm": 0.023879353481028966,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 1.1766662362487659,
+     "sample_id": 9644,
+     "unsigned_mm": 1.1766662362487659,
+     "sign": 1,
+     "target_vertex": 14378,
+     "target_normal": [
+      -0.32117123051317675,
+      -0.3362776199408605,
+      0.8853058241475911
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 1.176666236237118,
+     "sample_id": 4504,
+     "unsigned_mm": 1.176666236237118,
+     "sign": 1,
+     "target_vertex": 9644,
+     "target_normal": [
+      0.5441585572356699,
+      0.4138745025085991,
+      -0.7297940532608239
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.12857617784183,
+     "sample_id": 3835,
+     "unsigned_mm": 0.12857617784183,
+     "sign": 1,
+     "target_vertex": 6369,
+     "target_normal": [
+      0.7168809135278171,
+      -0.032307577996191356,
+      -0.6964466783363533
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.12857617784103767,
+     "sample_id": 1488,
+     "unsigned_mm": 0.12857617784103767,
+     "sign": 1,
+     "target_vertex": 3835,
+     "target_normal": [
+      -0.5725308156316755,
+      0.23254799714873578,
+      0.7862123719354922
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 1.1598795474863264,
+     "at_sample": 6018,
+     "proxy_of_that_sample_mm": 1.1971471568216003
+    },
+    "g3": {
+     "exact_min_mm": 0.029605891513959193,
+     "at_sample": 2737,
+     "proxy_of_that_sample_mm": 0.31566584898306216
+    },
+    "g2": {
+     "exact_min_mm": 1.1631686822537688,
+     "at_sample": 4504,
+     "proxy_of_that_sample_mm": 1.176666236237118
+    },
+    "g4": {
+     "exact_min_mm": 0.023879353481028966,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.31525354780901543
+    }
+   }
+  },
+  {
+   "k": 25.825,
+   "rot": 48.465672726280076,
+   "tibia_proxy_mm": 1.1745206520042686,
+   "fibula_proxy_mm": -0.43181842356660505,
+   "tibia_exact_mm": 1.1580244260895374,
+   "fibula_exact_mm": 0.004164199489994982,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 1.1745206520158942,
+     "sample_id": 9644,
+     "unsigned_mm": 1.1745206520158942,
+     "sign": 1,
+     "target_vertex": 14378,
+     "target_normal": [
+      -0.32117123051317675,
+      -0.3362776199408605,
+      0.8853058241475911
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 1.1745206520042686,
+     "sample_id": 4504,
+     "unsigned_mm": 1.1745206520042686,
+     "sign": 1,
+     "target_vertex": 9644,
+     "target_normal": [
+      0.5441585572356699,
+      0.4138745025085991,
+      -0.7297940532608239
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": -0.43181842356660505,
+     "sample_id": 3562,
+     "unsigned_mm": 0.43181842356660505,
+     "sign": -1,
+     "target_vertex": 6278,
+     "target_normal": [
+      0.7130602415051746,
+      -0.0622936648761502,
+      -0.6983298581944734
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.13005981196806518,
+     "sample_id": 1488,
+     "unsigned_mm": 0.13005981196806518,
+     "sign": 1,
+     "target_vertex": 3835,
+     "target_normal": [
+      -0.5725308156316755,
+      0.23254799714873578,
+      0.7862123719354922
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 1.1580244260895374,
+     "at_sample": 6018,
+     "proxy_of_that_sample_mm": 1.1953944594766581
+    },
+    "g3": {
+     "exact_min_mm": 0.004164199489994982,
+     "at_sample": 2812,
+     "proxy_of_that_sample_mm": -0.43181842356660505
+    },
+    "g2": {
+     "exact_min_mm": 1.1616252117779304,
+     "at_sample": 4504,
+     "proxy_of_that_sample_mm": 1.1745206520042686
+    },
+    "g4": {
+     "exact_min_mm": 0.02257007390369679,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.3151989722086798
+    }
+   }
+  },
+  {
+   "k": 25.85,
+   "rot": 48.49067272628008,
+   "tibia_proxy_mm": 1.1723900366804505,
+   "fibula_proxy_mm": -0.4329986999151503,
+   "tibia_exact_mm": 1.156169847423048,
+   "fibula_exact_mm": 0.0028590930099504763,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 1.1723900366919933,
+     "sample_id": 9644,
+     "unsigned_mm": 1.1723900366919933,
+     "sign": 1,
+     "target_vertex": 14378,
+     "target_normal": [
+      -0.32117123051317675,
+      -0.3362776199408605,
+      0.8853058241475911
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 1.1723900366804505,
+     "sample_id": 4504,
+     "unsigned_mm": 1.1723900366804505,
+     "sign": 1,
+     "target_vertex": 9644,
+     "target_normal": [
+      0.5441585572356699,
+      0.4138745025085991,
+      -0.7297940532608239
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": -0.4329986999151503,
+     "sample_id": 3562,
+     "unsigned_mm": 0.4329986999151503,
+     "sign": -1,
+     "target_vertex": 6278,
+     "target_normal": [
+      0.7130602415051746,
+      -0.0622936648761502,
+      -0.6983298581944734
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": -0.4329986999059825,
+     "sample_id": 1425,
+     "unsigned_mm": 0.4329986999059825,
+     "sign": -1,
+     "target_vertex": 3562,
+     "target_normal": [
+      -0.6255545088529776,
+      0.1394165043664775,
+      0.7676226900414336
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 1.156169847423048,
+     "at_sample": 6018,
+     "proxy_of_that_sample_mm": 1.1936599151435427
+    },
+    "g3": {
+     "exact_min_mm": 0.0028590930099504763,
+     "at_sample": 2812,
+     "proxy_of_that_sample_mm": -0.4329986999151503
+    },
+    "g2": {
+     "exact_min_mm": 1.1600839956527178,
+     "at_sample": 4504,
+     "proxy_of_that_sample_mm": 1.1723900366804505
+    },
+    "g4": {
+     "exact_min_mm": 0.01662259195044911,
+     "at_sample": 1425,
+     "proxy_of_that_sample_mm": -0.4329986999059825
+    }
+   }
+  },
+  {
+   "k": 25.875,
+   "rot": 48.51567272628008,
+   "tibia_proxy_mm": 1.1702744684414208,
+   "fibula_proxy_mm": -0.43430156509909223,
+   "tibia_exact_mm": 1.1543158119489092,
+   "fibula_exact_mm": 0.0015544436342172286,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 1.1702744684530175,
+     "sample_id": 9644,
+     "unsigned_mm": 1.1702744684530175,
+     "sign": 1,
+     "target_vertex": 14378,
+     "target_normal": [
+      -0.32117123051317675,
+      -0.3362776199408605,
+      0.8853058241475911
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 1.1702744684414208,
+     "sample_id": 4504,
+     "unsigned_mm": 1.1702744684414208,
+     "sign": 1,
+     "target_vertex": 9644,
+     "target_normal": [
+      0.5441585572356699,
+      0.4138745025085991,
+      -0.7297940532608239
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": -0.43430156509909223,
+     "sample_id": 3562,
+     "unsigned_mm": 0.43430156509909223,
+     "sign": -1,
+     "target_vertex": 6278,
+     "target_normal": [
+      0.7130602415051746,
+      -0.0622936648761502,
+      -0.6983298581944734
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": -0.43430156509003653,
+     "sample_id": 1425,
+     "unsigned_mm": 0.43430156509003653,
+     "sign": -1,
+     "target_vertex": 3562,
+     "target_normal": [
+      -0.6255545088529776,
+      0.1394165043664775,
+      0.7676226900414336
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 1.1543158119489092,
+     "at_sample": 6018,
+     "proxy_of_that_sample_mm": 1.1919435991902654
+    },
+    "g3": {
+     "exact_min_mm": 0.0015544436342172286,
+     "at_sample": 2812,
+     "proxy_of_that_sample_mm": -0.43430156509909223
+    },
+    "g2": {
+     "exact_min_mm": 1.1585449073213057,
+     "at_sample": 4504,
+     "proxy_of_that_sample_mm": 1.1702744684414208
+    },
+    "g4": {
+     "exact_min_mm": 0.015517718970612897,
+     "at_sample": 1425,
+     "proxy_of_that_sample_mm": -0.43430156509003653
+    }
+   }
+  },
+  {
+   "k": 25.9,
+   "rot": 48.54067272628008,
+   "tibia_proxy_mm": 1.1681740254505129,
+   "fibula_proxy_mm": -0.4357259371348514,
+   "tibia_exact_mm": 1.152462320130029,
+   "fibula_exact_mm": 0.0002502516202698823,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 1.1681740254619628,
+     "sample_id": 9644,
+     "unsigned_mm": 1.1681740254619628,
+     "sign": 1,
+     "target_vertex": 14378,
+     "target_normal": [
+      -0.32117123051317675,
+      -0.3362776199408605,
+      0.8853058241475911
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 1.1681740254505129,
+     "sample_id": 4504,
+     "unsigned_mm": 1.1681740254505129,
+     "sign": 1,
+     "target_vertex": 9644,
+     "target_normal": [
+      0.5441585572356699,
+      0.4138745025085991,
+      -0.7297940532608239
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": -0.4357259371348514,
+     "sample_id": 3562,
+     "unsigned_mm": 0.4357259371348514,
+     "sign": -1,
+     "target_vertex": 6278,
+     "target_normal": [
+      0.7130602415051746,
+      -0.0622936648761502,
+      -0.6983298581944734
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": -0.435725937125665,
+     "sample_id": 1425,
+     "unsigned_mm": 0.435725937125665,
+     "sign": -1,
+     "target_vertex": 3562,
+     "target_normal": [
+      -0.6255545088529776,
+      0.1394165043664775,
+      0.7676226900414336
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 1.152462320130029,
+     "at_sample": 6018,
+     "proxy_of_that_sample_mm": 1.1902455865847301
+    },
+    "g3": {
+     "exact_min_mm": 0.0002502516202698823,
+     "at_sample": 2812,
+     "proxy_of_that_sample_mm": -0.4357259371348514
+    },
+    "g2": {
+     "exact_min_mm": 1.1570062044937066,
+     "at_sample": 4504,
+     "proxy_of_that_sample_mm": 1.1681740254505129
+    },
+    "g4": {
+     "exact_min_mm": 0.014412517908057934,
+     "at_sample": 1425,
+     "proxy_of_that_sample_mm": -0.435725937125665
+    }
+   }
+  },
+  {
+   "k": 25.925,
+   "rot": 48.565672726280084,
+   "tibia_proxy_mm": 1.1660887858454745,
+   "fibula_proxy_mm": -0.4372706462277723,
+   "tibia_exact_mm": 1.1506093724286603,
+   "fibula_exact_mm": -0.0009965571643060483,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 1.1660887858568647,
+     "sample_id": 9644,
+     "unsigned_mm": 1.1660887858568647,
+     "sign": 1,
+     "target_vertex": 14378,
+     "target_normal": [
+      -0.32117123051317675,
+      -0.3362776199408605,
+      0.8853058241475911
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 1.1660887858454745,
+     "sample_id": 4504,
+     "unsigned_mm": 1.1660887858454745,
+     "sign": 1,
+     "target_vertex": 9644,
+     "target_normal": [
+      0.5441585572356699,
+      0.4138745025085991,
+      -0.7297940532608239
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": -0.4372706462277723,
+     "sample_id": 3562,
+     "unsigned_mm": 0.4372706462277723,
+     "sign": -1,
+     "target_vertex": 6278,
+     "target_normal": [
+      0.7130602415051746,
+      -0.0622936648761502,
+      -0.6983298581944734
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": -0.4372706462185994,
+     "sample_id": 1425,
+     "unsigned_mm": 0.4372706462185994,
+     "sign": -1,
+     "target_vertex": 3562,
+     "target_normal": [
+      -0.6255545088529776,
+      0.1394165043664775,
+      0.7676226900414336
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 1.1506093724286603,
+     "at_sample": 6018,
+     "proxy_of_that_sample_mm": 1.18856595187755
+    },
+    "g3": {
+     "exact_min_mm": -0.0009965571643060483,
+     "at_sample": 2812,
+     "proxy_of_that_sample_mm": -0.4372706462277723
+    },
+    "g2": {
+     "exact_min_mm": 1.1554673393616428,
+     "at_sample": 4504,
+     "proxy_of_that_sample_mm": 1.1660887858454745
+    },
+    "g4": {
+     "exact_min_mm": 0.013306988844951574,
+     "at_sample": 1425,
+     "proxy_of_that_sample_mm": -0.4372706462185994
+    }
+   }
+  },
+  {
+   "k": 25.95,
+   "rot": 48.590672726280076,
+   "tibia_proxy_mm": 1.164018827730018,
+   "fibula_proxy_mm": -0.43893443941837323,
+   "tibia_exact_mm": 1.1487569693071427,
+   "fibula_exact_mm": -0.002220021682156447,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 1.1640188277413002,
+     "sample_id": 9644,
+     "unsigned_mm": 1.1640188277413002,
+     "sign": 1,
+     "target_vertex": 14378,
+     "target_normal": [
+      -0.32117123051317675,
+      -0.3362776199408605,
+      0.8853058241475911
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 1.164018827730018,
+     "sample_id": 4504,
+     "unsigned_mm": 1.164018827730018,
+     "sign": 1,
+     "target_vertex": 9644,
+     "target_normal": [
+      0.5441585572356699,
+      0.4138745025085991,
+      -0.7297940532608239
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": -0.43893443941837323,
+     "sample_id": 3562,
+     "unsigned_mm": 0.43893443941837323,
+     "sign": -1,
+     "target_vertex": 6278,
+     "target_normal": [
+      0.7130602415051746,
+      -0.0622936648761502,
+      -0.6983298581944734
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": -0.4389344394091826,
+     "sample_id": 1425,
+     "unsigned_mm": 0.4389344394091826,
+     "sign": -1,
+     "target_vertex": 3562,
+     "target_normal": [
+      -0.6255545088529776,
+      0.1394165043664775,
+      0.7676226900414336
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 1.1487569693071427,
+     "at_sample": 6018,
+     "proxy_of_that_sample_mm": 1.1869047691893544
+    },
+    "g3": {
+     "exact_min_mm": -0.002220021682156447,
+     "at_sample": 2812,
+     "proxy_of_that_sample_mm": -0.43893443941837323
+    },
+    "g2": {
+     "exact_min_mm": 1.1537797763786817,
+     "at_sample": 4548,
+     "proxy_of_that_sample_mm": 1.185221438425119
+    },
+    "g4": {
+     "exact_min_mm": 0.012201131863208668,
+     "at_sample": 1425,
+     "proxy_of_that_sample_mm": -0.4389344394091826
+    }
+   }
+  },
+  {
+   "k": 25.975,
+   "rot": 48.61567272628008,
+   "tibia_proxy_mm": 1.1619642291623091,
+   "fibula_proxy_mm": -0.4407159854418395,
+   "tibia_exact_mm": 1.1469051112276383,
+   "fibula_exact_mm": -0.0034430149093780224,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 1.1619642291736894,
+     "sample_id": 9644,
+     "unsigned_mm": 1.1619642291736894,
+     "sign": 1,
+     "target_vertex": 14378,
+     "target_normal": [
+      -0.32117123051317675,
+      -0.3362776199408605,
+      0.8853058241475911
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 1.1619642291623091,
+     "sample_id": 4504,
+     "unsigned_mm": 1.1619642291623091,
+     "sign": 1,
+     "target_vertex": 9644,
+     "target_normal": [
+      0.5441585572356699,
+      0.4138745025085991,
+      -0.7297940532608239
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": -0.4407159854418395,
+     "sample_id": 3562,
+     "unsigned_mm": 0.4407159854418395,
+     "sign": -1,
+     "target_vertex": 6278,
+     "target_normal": [
+      0.7130602415051746,
+      -0.0622936648761502,
+      -0.6983298581944734
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": -0.4407159854328333,
+     "sample_id": 1425,
+     "unsigned_mm": 0.4407159854328333,
+     "sign": -1,
+     "target_vertex": 3562,
+     "target_normal": [
+      -0.6255545088529776,
+      0.1394165043664775,
+      0.7676226900414336
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 1.1469051112276383,
+     "at_sample": 6018,
+     "proxy_of_that_sample_mm": 1.1852621121955091
+    },
+    "g3": {
+     "exact_min_mm": -0.0034430149093780224,
+     "at_sample": 2812,
+     "proxy_of_that_sample_mm": -0.4407159854418395
+    },
+    "g2": {
+     "exact_min_mm": 1.1519508933041978,
+     "at_sample": 4548,
+     "proxy_of_that_sample_mm": 1.182830782592688
+    },
+    "g4": {
+     "exact_min_mm": 0.011094947044735088,
+     "at_sample": 1425,
+     "proxy_of_that_sample_mm": -0.4407159854328333
+    }
+   }
+  },
+  {
+   "k": 26.0,
+   "rot": 48.64067272628008,
+   "tibia_proxy_mm": 1.1599250681447337,
+   "fibula_proxy_mm": -0.4426138797609205,
+   "tibia_exact_mm": 1.1450537986518414,
+   "fibula_exact_mm": -0.004665536605045053,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 1.1599250681561946,
+     "sample_id": 9644,
+     "unsigned_mm": 1.1599250681561946,
+     "sign": 1,
+     "target_vertex": 14378,
+     "target_normal": [
+      -0.32117123051317675,
+      -0.3362776199408605,
+      0.8853058241475911
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 1.1599250681447337,
+     "sample_id": 4504,
+     "unsigned_mm": 1.1599250681447337,
+     "sign": 1,
+     "target_vertex": 9644,
+     "target_normal": [
+      0.5441585572356699,
+      0.4138745025085991,
+      -0.7297940532608239
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": -0.4426138797609205,
+     "sample_id": 3562,
+     "unsigned_mm": 0.4426138797609205,
+     "sign": -1,
+     "target_vertex": 6278,
+     "target_normal": [
+      0.7130602415051746,
+      -0.0622936648761502,
+      -0.6983298581944734
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": -0.44261387975195776,
+     "sample_id": 1425,
+     "unsigned_mm": 0.44261387975195776,
+     "sign": -1,
+     "target_vertex": 3562,
+     "target_normal": [
+      -0.6255545088529776,
+      0.1394165043664775,
+      0.7676226900414336
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 1.1450537986518414,
+     "at_sample": 6018,
+     "proxy_of_that_sample_mm": 1.1836380541112201
+    },
+    "g3": {
+     "exact_min_mm": -0.004665536605045053,
+     "at_sample": 2812,
+     "proxy_of_that_sample_mm": -0.4426138797609205
+    },
+    "g2": {
+     "exact_min_mm": 1.1501218350414317,
+     "at_sample": 4548,
+     "proxy_of_that_sample_mm": 1.1804569826656472
+    },
+    "g4": {
+     "exact_min_mm": 0.009988434471777703,
+     "at_sample": 1425,
+     "proxy_of_that_sample_mm": -0.44261387975195776
+    }
+   }
+  }
+ ]
+}

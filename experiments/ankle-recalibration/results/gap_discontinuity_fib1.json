@@ -1,0 +1,892 @@
+{
+ "schema": "claude-gap-discontinuity/1",
+ "rot0": 22.64067272628008,
+ "bracket": [
+  34.25,
+  34.5
+ ],
+ "fib_exc": "1",
+ "note": "proxy = nearest-vertex distance with nearest-vertex-normal sign on the fixed Faster sample sets; exact = point-to-triangle distance (8 mm triangle neighbourhood) with generalized-winding inside test, for the 30 lowest proxy samples per direction; directions g1 talus->tibia, g2 tibia->talus, g3 talus->fibula, g4 fibula->talus",
+ "rows": [
+  {
+   "k": 34.25,
+   "rot": 56.89067272628008,
+   "tibia_proxy_mm": 0.1112256392724096,
+   "fibula_proxy_mm": 0.46914385351619386,
+   "tibia_exact_mm": 0.0575977099605251,
+   "fibula_exact_mm": 0.39082776746410847,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 0.1112256392753008,
+     "sample_id": 10584,
+     "unsigned_mm": 0.1112256392753008,
+     "sign": 1,
+     "target_vertex": 14848,
+     "target_normal": [
+      -0.12797001920390325,
+      -0.3077384292835634,
+      0.9428259290723989
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 0.1112256392724096,
+     "sample_id": 4680,
+     "unsigned_mm": 0.1112256392724096,
+     "sign": 1,
+     "target_vertex": 10584,
+     "target_normal": [
+      0.4640285714774403,
+      0.6458032800124783,
+      -0.6063131266826021
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.46914385352714916,
+     "sample_id": 3898,
+     "unsigned_mm": 0.46914385352714916,
+     "sign": 1,
+     "target_vertex": 6059,
+     "target_normal": [
+      0.664159889181144,
+      -0.10025519810310646,
+      -0.740837725361829
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.46914385351619386,
+     "sample_id": 1301,
+     "unsigned_mm": 0.46914385351619386,
+     "sign": 1,
+     "target_vertex": 3898,
+     "target_normal": [
+      -0.625962723921674,
+      0.09550368606894609,
+      0.7739830190521364
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 0.0575977099605251,
+     "at_sample": 6258,
+     "proxy_of_that_sample_mm": 0.1112256392753008
+    },
+    "g3": {
+     "exact_min_mm": 0.39084008618052046,
+     "at_sample": 3173,
+     "proxy_of_that_sample_mm": 0.6057291422603179
+    },
+    "g2": {
+     "exact_min_mm": 0.06381600110272569,
+     "at_sample": 4754,
+     "proxy_of_that_sample_mm": 0.2854475702977868
+    },
+    "g4": {
+     "exact_min_mm": 0.39082776746410847,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.4876297735464877
+    }
+   }
+  },
+  {
+   "k": 34.275,
+   "rot": 56.91567272628008,
+   "tibia_proxy_mm": 0.1035377435792082,
+   "fibula_proxy_mm": 0.4638010696009465,
+   "tibia_exact_mm": 0.05289320145118284,
+   "fibula_exact_mm": 0.3894388470303959,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 0.10353774358173531,
+     "sample_id": 10584,
+     "unsigned_mm": 0.10353774358173531,
+     "sign": 1,
+     "target_vertex": 14848,
+     "target_normal": [
+      -0.12797001920390325,
+      -0.3077384292835634,
+      0.9428259290723989
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 0.1035377435792082,
+     "sample_id": 4680,
+     "unsigned_mm": 0.1035377435792082,
+     "sign": 1,
+     "target_vertex": 10584,
+     "target_normal": [
+      0.4640285714774403,
+      0.6458032800124783,
+      -0.6063131266826021
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.463801069611833,
+     "sample_id": 3898,
+     "unsigned_mm": 0.463801069611833,
+     "sign": 1,
+     "target_vertex": 6059,
+     "target_normal": [
+      0.664159889181144,
+      -0.10025519810310646,
+      -0.740837725361829
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.4638010696009465,
+     "sample_id": 1301,
+     "unsigned_mm": 0.4638010696009465,
+     "sign": 1,
+     "target_vertex": 3898,
+     "target_normal": [
+      -0.625962723921674,
+      0.09550368606894609,
+      0.7739830190521364
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 0.05289320145118284,
+     "at_sample": 6258,
+     "proxy_of_that_sample_mm": 0.10353774358173531
+    },
+    "g3": {
+     "exact_min_mm": 0.3894388470303959,
+     "at_sample": 3173,
+     "proxy_of_that_sample_mm": 0.6095394239717435
+    },
+    "g2": {
+     "exact_min_mm": 0.05948638459741026,
+     "at_sample": 4754,
+     "proxy_of_that_sample_mm": 0.2824310960032007
+    },
+    "g4": {
+     "exact_min_mm": 0.389462706694664,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.49143547876345217
+    }
+   }
+  },
+  {
+   "k": 34.3,
+   "rot": 56.94067272628008,
+   "tibia_proxy_mm": 0.09592311179984521,
+   "fibula_proxy_mm": 0.4585508362002639,
+   "tibia_exact_mm": 0.048189123679889916,
+   "fibula_exact_mm": 0.3880380401093843,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 0.09592311180218568,
+     "sample_id": 10584,
+     "unsigned_mm": 0.09592311180218568,
+     "sign": 1,
+     "target_vertex": 14848,
+     "target_normal": [
+      -0.12797001920390325,
+      -0.3077384292835634,
+      0.9428259290723989
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 0.09592311179984521,
+     "sample_id": 4680,
+     "unsigned_mm": 0.09592311179984521,
+     "sign": 1,
+     "target_vertex": 10584,
+     "target_normal": [
+      0.4640285714774403,
+      0.6458032800124783,
+      -0.6063131266826021
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.4585508362108526,
+     "sample_id": 3898,
+     "unsigned_mm": 0.4585508362108526,
+     "sign": 1,
+     "target_vertex": 6059,
+     "target_normal": [
+      0.664159889181144,
+      -0.10025519810310646,
+      -0.740837725361829
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.4585508362002639,
+     "sample_id": 1301,
+     "unsigned_mm": 0.4585508362002639,
+     "sign": 1,
+     "target_vertex": 3898,
+     "target_normal": [
+      -0.625962723921674,
+      0.09550368606894609,
+      0.7739830190521364
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 0.048189123679889916,
+     "at_sample": 6258,
+     "proxy_of_that_sample_mm": 0.09592311180218568
+    },
+    "g3": {
+     "exact_min_mm": 0.3880380401093843,
+     "at_sample": 3173,
+     "proxy_of_that_sample_mm": 0.6134516430461533
+    },
+    "g2": {
+     "exact_min_mm": 0.054966592637737524,
+     "at_sample": 4680,
+     "proxy_of_that_sample_mm": 0.09592311179984521
+    },
+    "g4": {
+     "exact_min_mm": 0.38812243215643516,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.4953684806464351
+    }
+   }
+  },
+  {
+   "k": 34.325,
+   "rot": 56.96567272628008,
+   "tibia_proxy_mm": 0.08840067995457881,
+   "fibula_proxy_mm": 0.4533963694875358,
+   "tibia_exact_mm": 0.043485477542542755,
+   "fibula_exact_mm": 0.38663766568388347,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 0.08840067995675949,
+     "sample_id": 10584,
+     "unsigned_mm": 0.08840067995675949,
+     "sign": 1,
+     "target_vertex": 14848,
+     "target_normal": [
+      -0.12797001920390325,
+      -0.3077384292835634,
+      0.9428259290723989
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 0.08840067995457881,
+     "sample_id": 4680,
+     "unsigned_mm": 0.08840067995457881,
+     "sign": 1,
+     "target_vertex": 10584,
+     "target_normal": [
+      0.4640285714774403,
+      0.6458032800124783,
+      -0.6063131266826021
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.45339636949777123,
+     "sample_id": 3898,
+     "unsigned_mm": 0.45339636949777123,
+     "sign": 1,
+     "target_vertex": 6059,
+     "target_normal": [
+      0.664159889181144,
+      -0.10025519810310646,
+      -0.740837725361829
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.4533963694875358,
+     "sample_id": 1301,
+     "unsigned_mm": 0.4533963694875358,
+     "sign": 1,
+     "target_vertex": 3898,
+     "target_normal": [
+      -0.625962723921674,
+      0.09550368606894609,
+      0.7739830190521364
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 0.043485477542542755,
+     "at_sample": 6258,
+     "proxy_of_that_sample_mm": 0.08840067995675949
+    },
+    "g3": {
+     "exact_min_mm": 0.38663766568388347,
+     "at_sample": 3173,
+     "proxy_of_that_sample_mm": 0.6174638611392246
+    },
+    "g2": {
+     "exact_min_mm": 0.049973455947261734,
+     "at_sample": 4680,
+     "proxy_of_that_sample_mm": 0.08840067995457881
+    },
+    "g4": {
+     "exact_min_mm": 0.3868071199760119,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.4994257710625124
+    }
+   }
+  },
+  {
+   "k": 34.35,
+   "rot": 56.99067272628008,
+   "tibia_proxy_mm": 0.08099614266589203,
+   "fibula_proxy_mm": 0.4483409734916572,
+   "tibia_exact_mm": 0.03878226393448582,
+   "fibula_exact_mm": 0.38523772402090517,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 0.08099614266783023,
+     "sample_id": 10584,
+     "unsigned_mm": 0.08099614266783023,
+     "sign": 1,
+     "target_vertex": 14848,
+     "target_normal": [
+      -0.12797001920390325,
+      -0.3077384292835634,
+      0.9428259290723989
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 0.08099614266589203,
+     "sample_id": 4680,
+     "unsigned_mm": 0.08099614266589203,
+     "sign": 1,
+     "target_vertex": 10584,
+     "target_normal": [
+      0.4640285714774403,
+      0.6458032800124783,
+      -0.6063131266826021
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.44834097350182506,
+     "sample_id": 3898,
+     "unsigned_mm": 0.44834097350182506,
+     "sign": 1,
+     "target_vertex": 6059,
+     "target_normal": [
+      0.664159889181144,
+      -0.10025519810310646,
+      -0.740837725361829
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.4483409734916572,
+     "sample_id": 1301,
+     "unsigned_mm": 0.4483409734916572,
+     "sign": 1,
+     "target_vertex": 3898,
+     "target_normal": [
+      -0.625962723921674,
+      0.09550368606894609,
+      0.7739830190521364
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 0.03878226393448582,
+     "at_sample": 6258,
+     "proxy_of_that_sample_mm": 0.08099614266783023
+    },
+    "g3": {
+     "exact_min_mm": 0.38523772402090517,
+     "at_sample": 3173,
+     "proxy_of_that_sample_mm": 0.6215741410377943
+    },
+    "g2": {
+     "exact_min_mm": 0.04497954237766714,
+     "at_sample": 4680,
+     "proxy_of_that_sample_mm": 0.08099614266589203
+    },
+    "g4": {
+     "exact_min_mm": 0.38551694393668917,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.5036043452645766
+    }
+   }
+  },
+  {
+   "k": 34.375,
+   "rot": 57.01567272628008,
+   "tibia_proxy_mm": 0.0737450225232157,
+   "fibula_proxy_mm": 0.44338803794084924,
+   "tibia_exact_mm": 0.03407948375112376,
+   "fibula_exact_mm": 0.38383821538661883,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 0.07374502252514406,
+     "sample_id": 10584,
+     "unsigned_mm": 0.07374502252514406,
+     "sign": 1,
+     "target_vertex": 14848,
+     "target_normal": [
+      -0.12797001920390325,
+      -0.3077384292835634,
+      0.9428259290723989
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 0.0737450225232157,
+     "sample_id": 4680,
+     "unsigned_mm": 0.0737450225232157,
+     "sign": 1,
+     "target_vertex": 10584,
+     "target_normal": [
+      0.4640285714774403,
+      0.6458032800124783,
+      -0.6063131266826021
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.4433880379507661,
+     "sample_id": 3898,
+     "unsigned_mm": 0.4433880379507661,
+     "sign": 1,
+     "target_vertex": 6059,
+     "target_normal": [
+      0.664159889181144,
+      -0.10025519810310646,
+      -0.740837725361829
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.44338803794084924,
+     "sample_id": 1301,
+     "unsigned_mm": 0.44338803794084924,
+     "sign": 1,
+     "target_vertex": 3898,
+     "target_normal": [
+      -0.625962723921674,
+      0.09550368606894609,
+      0.7739830190521364
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 0.03407948375112376,
+     "at_sample": 6258,
+     "proxy_of_that_sample_mm": 0.07374502252514406
+    },
+    "g3": {
+     "exact_min_mm": 0.38383821538661883,
+     "at_sample": 3173,
+     "proxy_of_that_sample_mm": 0.6257805496876605
+    },
+    "g2": {
+     "exact_min_mm": 0.03998485287953026,
+     "at_sample": 4680,
+     "proxy_of_that_sample_mm": 0.0737450225232157
+    },
+    "g4": {
+     "exact_min_mm": 0.384252075323383,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.5079012090197187
+    }
+   }
+  },
+  {
+   "k": 34.4,
+   "rot": 57.04067272628008,
+   "tibia_proxy_mm": 0.06669737694103976,
+   "fibula_proxy_mm": 0.43854103540941297,
+   "tibia_exact_mm": 0.029377137888002114,
+   "fibula_exact_mm": 0.3824391400475099,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 0.0666973769427468,
+     "sample_id": 10584,
+     "unsigned_mm": 0.0666973769427468,
+     "sign": 1,
+     "target_vertex": 14848,
+     "target_normal": [
+      -0.12797001920390325,
+      -0.3077384292835634,
+      0.9428259290723989
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 0.06669737694103976,
+     "sample_id": 4680,
+     "unsigned_mm": 0.06669737694103976,
+     "sign": 1,
+     "target_vertex": 10584,
+     "target_normal": [
+      0.4640285714774403,
+      0.6458032800124783,
+      -0.6063131266826021
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.4385410354190151,
+     "sample_id": 3898,
+     "unsigned_mm": 0.4385410354190151,
+     "sign": 1,
+     "target_vertex": 6059,
+     "target_normal": [
+      0.664159889181144,
+      -0.10025519810310646,
+      -0.740837725361829
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.43854103540941297,
+     "sample_id": 1301,
+     "unsigned_mm": 0.43854103540941297,
+     "sign": 1,
+     "target_vertex": 3898,
+     "target_normal": [
+      -0.625962723921674,
+      0.09550368606894609,
+      0.7739830190521364
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 0.029377137888002114,
+     "at_sample": 6258,
+     "proxy_of_that_sample_mm": 0.0666973769427468
+    },
+    "g3": {
+     "exact_min_mm": 0.3824391400475099,
+     "at_sample": 3173,
+     "proxy_of_that_sample_mm": 0.6246852031141839
+    },
+    "g2": {
+     "exact_min_mm": 0.03498938840402841,
+     "at_sample": 4680,
+     "proxy_of_that_sample_mm": 0.06669737694103976
+    },
+    "g4": {
+     "exact_min_mm": 0.3830126827694881,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.5123133851823456
+    }
+   }
+  },
+  {
+   "k": 34.425,
+   "rot": 57.06567272628008,
+   "tibia_proxy_mm": 0.059925041065707216,
+   "fibula_proxy_mm": 0.4338035177036052,
+   "tibia_exact_mm": 0.024675227240051046,
+   "fibula_exact_mm": 0.38104049827025194,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 0.059925041067163454,
+     "sample_id": 10584,
+     "unsigned_mm": 0.059925041067163454,
+     "sign": 1,
+     "target_vertex": 14848,
+     "target_normal": [
+      -0.12797001920390325,
+      -0.3077384292835634,
+      0.9428259290723989
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 0.059925041065707216,
+     "sample_id": 4680,
+     "unsigned_mm": 0.059925041065707216,
+     "sign": 1,
+     "target_vertex": 10584,
+     "target_normal": [
+      0.4640285714774403,
+      0.6458032800124783,
+      -0.6063131266826021
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.4338035177130661,
+     "sample_id": 3898,
+     "unsigned_mm": 0.4338035177130661,
+     "sign": 1,
+     "target_vertex": 6059,
+     "target_normal": [
+      0.664159889181144,
+      -0.10025519810310646,
+      -0.740837725361829
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.4338035177036052,
+     "sample_id": 1301,
+     "unsigned_mm": 0.4338035177036052,
+     "sign": 1,
+     "target_vertex": 3898,
+     "target_normal": [
+      -0.625962723921674,
+      0.09550368606894609,
+      0.7739830190521364
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 0.024675227240051046,
+     "at_sample": 6258,
+     "proxy_of_that_sample_mm": 0.059925041067163454
+    },
+    "g3": {
+     "exact_min_mm": 0.38104049827025194,
+     "at_sample": 3173,
+     "proxy_of_that_sample_mm": 0.6175470928436626
+    },
+    "g2": {
+     "exact_min_mm": 0.029993149901927356,
+     "at_sample": 4680,
+     "proxy_of_that_sample_mm": 0.059925041065707216
+    },
+    "g4": {
+     "exact_min_mm": 0.3817989321002004,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.5168379197125462
+    }
+   }
+  },
+  {
+   "k": 34.45,
+   "rot": 57.09067272628008,
+   "tibia_proxy_mm": 0.05353260574544727,
+   "fibula_proxy_mm": 0.4291791114184779,
+   "tibia_exact_mm": 0.019973752702676824,
+   "fibula_exact_mm": 0.3796422903206878,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 0.05353260574681257,
+     "sample_id": 10584,
+     "unsigned_mm": 0.05353260574681257,
+     "sign": 1,
+     "target_vertex": 14848,
+     "target_normal": [
+      -0.12797001920390325,
+      -0.3077384292835634,
+      0.9428259290723989
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 0.05353260574544727,
+     "sample_id": 4680,
+     "unsigned_mm": 0.05353260574544727,
+     "sign": 1,
+     "target_vertex": 10584,
+     "target_normal": [
+      0.4640285714774403,
+      0.6458032800124783,
+      -0.6063131266826021
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.4291791114278197,
+     "sample_id": 3898,
+     "unsigned_mm": 0.4291791114278197,
+     "sign": 1,
+     "target_vertex": 6059,
+     "target_normal": [
+      0.664159889181144,
+      -0.10025519810310646,
+      -0.740837725361829
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.4291791114184779,
+     "sample_id": 1301,
+     "unsigned_mm": 0.4291791114184779,
+     "sign": 1,
+     "target_vertex": 3898,
+     "target_normal": [
+      -0.625962723921674,
+      0.09550368606894609,
+      0.7739830190521364
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 0.019973752702676824,
+     "at_sample": 6258,
+     "proxy_of_that_sample_mm": 0.05353260574681257
+    },
+    "g3": {
+     "exact_min_mm": 0.3796422903206878,
+     "at_sample": 3173,
+     "proxy_of_that_sample_mm": 0.6104507584407828
+    },
+    "g2": {
+     "exact_min_mm": 0.024996138324632707,
+     "at_sample": 4680,
+     "proxy_of_that_sample_mm": 0.05353260574544727
+    },
+    "g4": {
+     "exact_min_mm": 0.38061098617500905,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.5214718871461821
+    }
+   }
+  },
+  {
+   "k": 34.475,
+   "rot": 57.11567272628008,
+   "tibia_proxy_mm": 0.047673139423624916,
+   "fibula_proxy_mm": 0.42467151260210106,
+   "tibia_exact_mm": 0.015272715171026467,
+   "fibula_exact_mm": 0.37824451646529883,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": 0.0476731394246841,
+     "sample_id": 10584,
+     "unsigned_mm": 0.0476731394246841,
+     "sign": 1,
+     "target_vertex": 14848,
+     "target_normal": [
+      -0.12797001920390325,
+      -0.3077384292835634,
+      0.9428259290723989
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 0.047673139423624916,
+     "sample_id": 4680,
+     "unsigned_mm": 0.047673139423624916,
+     "sign": 1,
+     "target_vertex": 10584,
+     "target_normal": [
+      0.4640285714774403,
+      0.6458032800124783,
+      -0.6063131266826021
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.42467151261116837,
+     "sample_id": 3898,
+     "unsigned_mm": 0.42467151261116837,
+     "sign": 1,
+     "target_vertex": 6059,
+     "target_normal": [
+      0.664159889181144,
+      -0.10025519810310646,
+      -0.740837725361829
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.42467151260210106,
+     "sample_id": 1301,
+     "unsigned_mm": 0.42467151260210106,
+     "sign": 1,
+     "target_vertex": 3898,
+     "target_normal": [
+      -0.625962723921674,
+      0.09550368606894609,
+      0.7739830190521364
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 0.015272715171026467,
+     "at_sample": 6258,
+     "proxy_of_that_sample_mm": 0.0476731394246841
+    },
+    "g3": {
+     "exact_min_mm": 0.37824451646529883,
+     "at_sample": 3173,
+     "proxy_of_that_sample_mm": 0.6033976752132106
+    },
+    "g2": {
+     "exact_min_mm": 0.019998354623495092,
+     "at_sample": 4680,
+     "proxy_of_that_sample_mm": 0.047673139423624916
+    },
+    "g4": {
+     "exact_min_mm": 0.37944480107867007,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.5262123955348861
+    }
+   }
+  },
+  {
+   "k": 34.5,
+   "rot": 57.14067272628008,
+   "tibia_proxy_mm": -0.26518653383304897,
+   "fibula_proxy_mm": 0.4202844804632092,
+   "tibia_exact_mm": 0.010599827919746735,
+   "fibula_exact_mm": 0.3768471769703208,
+   "directions": {
+    "g1": {
+     "proxy_min_mm": -0.26518653383304897,
+     "sample_id": 10620,
+     "unsigned_mm": 0.26518653383304897,
+     "sign": -1,
+     "target_vertex": 15001,
+     "target_normal": [
+      0.03682850968347327,
+      -0.3093334629862267,
+      0.9502402162756891
+     ]
+    },
+    "g2": {
+     "proxy_min_mm": 0.04256730780028135,
+     "sample_id": 4680,
+     "unsigned_mm": 0.04256730780028135,
+     "sign": 1,
+     "target_vertex": 10584,
+     "target_normal": [
+      0.4640285714774403,
+      0.6458032800124783,
+      -0.6063131266826021
+     ]
+    },
+    "g3": {
+     "proxy_min_mm": 0.42028448047214234,
+     "sample_id": 3898,
+     "unsigned_mm": 0.42028448047214234,
+     "sign": 1,
+     "target_vertex": 6059,
+     "target_normal": [
+      0.664159889181144,
+      -0.10025519810310646,
+      -0.740837725361829
+     ]
+    },
+    "g4": {
+     "proxy_min_mm": 0.4202844804632092,
+     "sample_id": 1301,
+     "unsigned_mm": 0.4202844804632092,
+     "sign": 1,
+     "target_vertex": 3898,
+     "target_normal": [
+      -0.625962723921674,
+      0.09550368606894609,
+      0.7739830190521364
+     ]
+    }
+   },
+   "exact": {
+    "g1": {
+     "exact_min_mm": 0.010599827919746735,
+     "at_sample": 6258,
+     "proxy_of_that_sample_mm": 0.04256730780128666
+    },
+    "g3": {
+     "exact_min_mm": 0.3768471769703208,
+     "at_sample": 3173,
+     "proxy_of_that_sample_mm": 0.5963893790346402
+    },
+    "g2": {
+     "exact_min_mm": 0.014999799749959774,
+     "at_sample": 4680,
+     "proxy_of_that_sample_mm": 0.04256730780028135
+    },
+    "g4": {
+     "exact_min_mm": 0.3782804875131487,
+     "at_sample": 1357,
+     "proxy_of_that_sample_mm": 0.5310565908632904
+    }
+   }
+  }
+ ]
+}
