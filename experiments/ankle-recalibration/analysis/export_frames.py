@@ -27,7 +27,7 @@ def com3(s,rot,phi,psi,th):
     Ta=C.world3(rot,phi,psi)[1]; A=tf(STANCE@Ta,TAL); H=tf(STANCE,s['H']); K=tf(STANCE,s['K']); t=np.radians(th)
     hat=H+HAT_COM*np.array([np.sin(t),np.cos(t),0]); m=MASS
     return ((m['hat']*hat+m['thigh']*(H+0.433*(K-H))+m['shank']*(K+0.433*(A-K)))/(m['hat']+m['thigh']+m['shank'])).tolist()
-st1=[r for r in SRC['stage1'] if r['min_gap']>=0 and max(map(abs,r['residual']))<0.5]
+st1=[r for r in SRC['stage1'] if r['min_gap']>=0 and max(map(abs,r['residual']))<0.5 and -0.02<=r.get('heel_gap_mm',0.0)<=0.251]
 st2=[r for r in SRC['stage2'] if r['trunk']<=60 and r['hip_flex']<=120 and r['residual_mm']<0.5]
 st2=[r for r in st2 if abs(r['knee_flex']-st1[-1]['knee_flex'])>1e-6]   # drop the free-trunk frame that repeats the last coupled pose
 keys=[('coupled',r,r) for r in st1]+[('free-trunk',r,st1[-1]) for r in st2]
