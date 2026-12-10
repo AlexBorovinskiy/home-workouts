@@ -1,0 +1,72 @@
+{
+  "schema": "trainer.visual-review.v1",
+  "build": "3b8ebf3f0bc864300eb6eed2d1e644ac2e5d598c",
+  "renderRef": "cfa90e7",
+  "classification": "manual approximate image landmarks, not anatomical joint centers",
+  "imageSize": [
+    1128,
+    760
+  ],
+  "view": "rear right panel; image x rightward",
+  "rows": [
+    {
+      "t": 0,
+      "blob": "b18095a7b436ffd167c4061a55b1d6f13b79f20b",
+      "kneeX": [
+        718,
+        777
+      ],
+      "ankleX": [
+        712,
+        782
+      ],
+      "outwardPx": [
+        -6,
+        -5
+      ]
+    },
+    {
+      "t": 2,
+      "blob": "80079164735a914b26ca1bc5e52d778d088fe64d",
+      "kneeX": [
+        665,
+        832
+      ],
+      "ankleX": [
+        713,
+        780
+      ],
+      "outwardPx": [
+        48,
+        52
+      ]
+    },
+    {
+      "t": 4.5,
+      "blob": "b18095a7b436ffd167c4061a55b1d6f13b79f20b",
+      "kneeX": [
+        718,
+        777
+      ],
+      "ankleX": [
+        712,
+        782
+      ],
+      "outwardPx": [
+        -6,
+        -5
+      ]
+    }
+  ],
+  "uncertaintyPx": 5,
+  "observations": [
+    "Side bottom: thighs approximately horizontal, arms extended forward near horizontal, trunk inclined forward; heel appears close to floor but contact not established.",
+    "Rear bottom: bilateral pronounced outward knee displacement relative to ankles; feet visibly toe-out; no obvious gross asymmetry. Cannot infer knee-to-toe alignment from rear projection.",
+    "Start and end identical PNG blob; arms down, upright stance."
+  ],
+  "limits": [
+    "Three sampled poses only; no continuous video playback or browser render.",
+    "Manual pixel picks approximate ±5 px per landmark, not 3D knee-to-foot axis or clinical gate."
+  ],
+  "next": "Use registered local knee and heel/MTP landmarks transformed by exact replay matrices; calculate signed horizontal perpendicular distance to foot axis."
+}
