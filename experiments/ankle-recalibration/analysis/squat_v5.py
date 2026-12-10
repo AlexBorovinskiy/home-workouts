@@ -26,7 +26,10 @@ def Ry(t): a=np.radians(-t); c,s_=np.cos(a),np.sin(a); return np.array([[c,0,s_]
 RY=Ry(tt)
 def W_(p): return RY@(p-HEEL)+HEEL+np.array([0,0,dz/1000])
 from support_point import support_point
-SUP,SUP_INFO=support_point(C,HEEL,cx0,tf,mesh); SUPw=W_(SUP); print('support point',SUP_INFO)
+SUP,SUP_INFO=support_point(C,HEEL,cx0,tf,mesh)
+import grounding; G_GND,GND=grounding.apply(C)   # STANCE-TRIPOD-01: grounded planted forefoot (GROUND_FILE); identity if unset
+if GND: HEEL=tf(C.L.Tcal,C.heel_local); SUP=tf(G_GND,SUP)   # heel landmark moves vertically only -> the STANCE yaw/shift is unchanged
+SUPw=W_(SUP); print('support point',SUP_INFO,'grounding',GND)
 def com(s,rot,phi,psi,th):
     Ta=C.world3(rot,phi,psi)[1]; A=W_(tf(Ta,TAL)); H=W_(s['H']); K=W_(s['K']); t=np.radians(th)
     hat=H+HAT_COM*np.array([np.sin(t),np.cos(t),0]); m=MASS
@@ -93,4 +96,4 @@ if D2:
         T=np.eye(4); T[:3,3]=-H0; B=np.eye(4); B[:3,3]=Hw; return tf(B@Rz(-np.radians(D2['trunk']*share))@T,PEL0)
     contacts=dict(femur_tibia=gap(femw,tibw),femur_pelvis_share1=gap(femw,pel(1.0)),femur_pelvis_share05=gap(femw,pel(0.5)),pelvis_hip_offset_mm=float(np.linalg.norm(Hw0-H0)*1000))
     print('stage3 contacts mm',contacts)
-json.dump(dict(support=SUP_INFO,standing_file=SFILE,A_stand=A_ST,coupling=CC,knee_drift_mm=DR,standing=SV,stage1=stage1,stage2=stage2,deepest=D2,contacts=contacts),open(os.path.join(ROOT,'results',f'squat_v5_A{int(A_ST)}'+os.environ.get('TAG','')+'.json'),'w'),indent=1)
+json.dump(dict(grounding=GND,support=SUP_INFO,standing_file=SFILE,A_stand=A_ST,coupling=CC,knee_drift_mm=DR,standing=SV,stage1=stage1,stage2=stage2,deepest=D2,contacts=contacts),open(os.path.join(ROOT,'results',f'squat_v5_A{int(A_ST)}'+os.environ.get('TAG','')+'.json'),'w'),indent=1)

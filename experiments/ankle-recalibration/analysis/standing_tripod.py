@@ -105,6 +105,13 @@ for x0 in ([*gR, xR[0], c['stj'], c['heel_roll'], xR[1]], [0, 0, 0, 0, c['rot'],
     r = least_squares(rf, x0, bounds=([-30, -30, -30, -60, 0, -10, -40, -60], [30, 30, 30, 60, 45, 40, 40, 10]))
     if best is None or r.cost < best.cost: best = r
 v = best.x; OUT.append(report('F_existing_dofs', v[:4], *v[4:], dict(note='G, rot, stj, heel_roll, knee_f jointly; stj/heel_roll bounds unchanged', contact_w=WC, excursion_w=WX, contact_band_mm=[0, CMAX])))
+# Local one-sided feasibility (ANATOMY 7585413224): STJ scalar fixed at stance + d, remaining existing DOFs re-solved at the same
+# floor and gates. d > 0 lies outside the solver bound when the stance is at 40 deg: derivative only, never a candidate.
+for d in [float(q) for q in os.environ.get('PERTURB_STJ', '').split(',') if q]:
+    phiF = v[5] + d
+    rp_ = lambda w: rf(np.r_[w[:4], w[4], phiF, w[5], w[6]])
+    bp = least_squares(rp_, np.r_[v[:5], v[6], v[7]], bounds=([-30, -30, -30, -60, 0, -40, -60], [30, 30, 30, 60, 45, 40, 10]))
+    w = bp.x; OUT.append(report('P_stj%+.2f' % d, w[:4], w[4], phiF, w[5], w[6], dict(note='STJ fixed at stance%+.2f deg; %s' % (d, 'outside the 40 deg bound: derivative only' if phiF > 40 else 'inside bounds'), cost=float(bp.cost))))
 C.L.Tcal = T0
 json.dump(dict(schema='claude-standing-tripod/1', floor=dict(y_m=FLOOR_Y, definition='explicit horizontal plane, stance-fixed nominal floor of the fit export', world='solver world = export world in y'),
                support_thresholds=THR, morphology='nominal', control=c, support=SUP_INFO,

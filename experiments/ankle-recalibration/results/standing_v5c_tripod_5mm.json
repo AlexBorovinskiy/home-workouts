@@ -1,0 +1,22 @@
+{
+ "note": "STANCE-TRIPOD-01 stage F stance (grounded); use with GROUND_FILE=standing_tripod.json",
+ "rows": [
+  {
+   "A": -24.0,
+   "x": {
+    "rot": 20.57959969846022,
+    "stj": 36.83511959481495,
+    "heel_roll": 22.189390415796446,
+    "knee_f": -1.9803676696218597,
+    "stance_dz_mm": -123.35799999995038,
+    "extra_toe_out_deg": -1.2674999996996814
+   },
+   "grounding": {
+    "roll_deg": -5.3926564535683585,
+    "pitch_deg": 1.1538414840103621,
+    "yaw_deg": -0.005711912233547133,
+    "h_mm": -5.115217240049899
+   }
+  }
+ ]
+}

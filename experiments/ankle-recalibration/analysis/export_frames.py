@@ -16,7 +16,7 @@ from patella import Patella
 SRCF=os.environ.get('SRC','squat_v5_A-24_knee2.json'); SRC=json.load(open(os.path.join(ROOT,'results',SRCF)))
 OUTF=os.environ.get('OUT','squat_frames_v5d_r3.json'); _pa=[None]
 T_DOWN=float(os.environ.get('T_DOWN','2.0')); T_HOLD=float(os.environ.get('T_HOLD','0.5')); T_UP=float(os.environ.get('T_UP','2.0'))
-C,_,_=setup(); PAT=Patella(kc,ka,tf(C.A0[0],mesh('tibia','r').reshape(-1,3))); HEEL=tf(C.L.Tcal,C.heel_local); SV=SRC['standing']
+C,_,_=setup(); import grounding; G_GND,GND=grounding.apply(C); PAT=Patella(kc,ka,tf(C.A0[0],mesh('tibia','r').reshape(-1,3))); HEEL=tf(C.L.Tcal,C.heel_local); SV=SRC['standing']
 def Ry(t): a=np.radians(-t); c,s_=np.cos(a),np.sin(a); R=np.eye(4); R[:3,:3]=[[c,0,s_],[0,1,0],[-s_,0,c]]; return R
 def sh(v): T=np.eye(4); T[:3,3]=v; return T
 STANCE=sh(HEEL+np.array([0,0,SV['stance_dz_mm']/1000]))@Ry(SV['extra_toe_out_deg'])@sh(-HEEL)
@@ -72,5 +72,6 @@ schema=dict(name='claude-squat-frames/1',revision=int(os.environ.get('REVISION',
 out=dict(schema=schema,mechanism=dict(version='v5d',commit_source='results/'+SRCF,subtalar_axis=_chain.STJ_CHOICE['r'],standing=SV,coupling=SRC['coupling'],knee_drift_mm=SRC['knee_drift_mm'],
     open_issues=['heel roll +22 deg from standing (midtarsal) exceeds ~15 deg','mortise is the depth limiter','pelvis/lumbar share not yet from a spine model']),
     timing=dict(T_DOWN=T_DOWN,T_HOLD=T_HOLD,T_UP=T_UP),frames=seq)
+if GND: out['grounding']=GND; out['floor']=dict(GND['floor'],plane='y = floor.y_m (horizontal, +Y up), explicit, fixed for all frames')
 json.dump(out,open(os.path.join(ROOT,'results',OUTF),'w'))
 print('frames',len(seq),'keyframes',len(frames),'bottom drop %.1f mm at t=%.2f s; size %.1f MB'%(Dmax,T_DOWN,os.path.getsize(os.path.join(ROOT,'results',OUTF))/1e6))

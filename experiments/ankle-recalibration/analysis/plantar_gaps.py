@@ -28,9 +28,9 @@ def heights(f, th):
     return out
 thr = CAL['supportThresholds']
 for path in sys.argv[1:]:
-    F = json.load(open(path))['frames']; ids = sorted(REG); res = {}
+    DD = json.load(open(path)); F = DD['frames']; ids = sorted(REG); res = {}; EXPL = DD.get('floor', {}).get('y_m')
     for mname, th in MORPH.items():
-        floor = min(heights(F[0], th).values())
+        floor = EXPL if EXPL is not None else min(heights(F[0], th).values())   # explicit export floor (same plane for every morphology) if registered
         rows = [dict(t=f['t'], pelvis_drop_mm=f['pelvis_drop_mm'], gap_mm={k: (v - floor) * 1000 for k, v in heights(f, th).items()}) for f in F]
         rng = {k: [min(r['gap_mm'][k] for r in rows), max(r['gap_mm'][k] for r in rows)] for k in ids}
         in_support = {k: sum(1 for r in rows if -thr['penetrationMm'] <= r['gap_mm'][k] <= thr['gapMm']) for k in ids}
@@ -40,7 +40,7 @@ for path in sys.argv[1:]:
         print(os.path.basename(path), '%-17s' % mname, 'n=%d' % len(rows), {k: [round(a, 2), round(b, 2)] for k, (a, b) in rng.items() if k[0] == 'r'}, 'in<=5mm', {k: v for k, v in in_support.items() if k[0] == 'r'}, 'L-R %.1e' % res[mname]['max_left_right_difference_mm'])
     stem = os.path.splitext(os.path.basename(path))[0]
     json.dump(dict(schema='claude-plantar-gaps/1', frames_file=os.path.basename(path), n_frames=len(F),
-                   floor_definition='stance-fixed (t=0): lowest skin point of the six registered regions, per morphology; not re-zeroed',
+                   floor_definition=('explicit export floor y=%.6f m (same plane for all morphologies)' % EXPL) if EXPL is not None else 'stance-fixed (t=0): lowest skin point of the six registered regions, per morphology; not re-zeroed',
                    support_thresholds_from_plantar_json=thr, morphologies=res,
                    missing_input='registered floor plane in the export world; loaded soft-tissue/compression model; without them a support claim is not proven'),
               open(os.path.join(ROOT, 'results', 'plantar_gaps_%s.json' % stem), 'w'), indent=1)
