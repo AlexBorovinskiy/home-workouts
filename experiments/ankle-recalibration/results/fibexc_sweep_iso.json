@@ -1,0 +1,2720 @@
+{
+ "schema": "claude-fibexc-sweep/1",
+ "r0": 20.924932399158468,
+ "stance": {
+  "rot": 20.924932399158468,
+  "stj": 32.741741657365644,
+  "heel_roll": 27.350167949505728,
+  "knee_f": -1.9596761376836693,
+  "stance_dz_mm": -123.35799999995038,
+  "extra_toe_out_deg": -1.2674999996996814
+ },
+ "standing_file": "standing_v5c_knee2_fl0.42_tc.json",
+ "tc_space_mm": "1",
+ "tc_glide_mm": "2",
+ "tibial_ml_outward": [
+  -0.06416139862398564,
+  0.11290354806884462,
+  0.9915322000621463
+ ],
+ "tibial_shaft": [
+  0.005573867247882068,
+  0.9936044821042185,
+  -0.11277883288237717
+ ],
+ "ramp": "s=3u^2-2u^3, u=clamp((rot-r0)/30,0,1)",
+ "frames": "tibia-fixed A0[0] right-derived symmetric frame",
+ "end_regions_mm": 60,
+ "variants": [
+  [
+   "base",
+   0,
+   0,
+   0
+  ],
+  [
+   "post0.5",
+   0,
+   0.5,
+   0
+  ],
+  [
+   "post1",
+   0,
+   1.0,
+   0
+  ],
+  [
+   "er1",
+   0,
+   0,
+   1
+  ],
+  [
+   "er2",
+   0,
+   0,
+   2
+  ]
+ ],
+ "fib_frame": {
+  "ap": [
+   0.9979239685118888,
+   0.0017093787977672135,
+   0.06438036263961817
+  ],
+  "shaft_axis": [
+   0.013349645705724783,
+   -0.9972270252657828,
+   0.07321234242374314
+  ],
+  "pivot_m": [
+   -0.0027386169342871838,
+   -0.4973001126188324,
+   0.163981332184024
+  ]
+ },
+ "talus_tibia_roi": "talus vertices within 4 mm of tibia at stance (selected)",
+ "rows": [
+  {
+   "axis": "selected",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 0,
+   "talus_tibia_roi_min": 1.1492817362531014,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4006880450761023,
+    "p05": 3.3422556380288744,
+    "median": 28.299050155397317
+   },
+   "talus_tibia_min": 1.1492817362531014,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": -19.22345937273371
+  },
+  {
+   "axis": "selected",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 10,
+   "talus_tibia_roi_min": 0.9578474399008301,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4140600227714404,
+    "p05": 3.2435495248174293,
+    "median": 28.340561835405445
+   },
+   "talus_tibia_min": 0.9578474399008301,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 18.435336981270442
+  },
+  {
+   "axis": "selected",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 20,
+   "talus_tibia_roi_min": 0.7979220137748069,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.3808880181981407,
+    "p05": 3.2359356737106806,
+    "median": 28.264793919792915
+   },
+   "talus_tibia_min": 0.7979220137748069,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 54.39455381799821
+  },
+  {
+   "axis": "selected",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 25,
+   "talus_tibia_roi_min": 0.696185450975479,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.3214637282821908,
+    "p05": 3.242494650646675,
+    "median": 28.25590363195692
+   },
+   "talus_tibia_min": 0.696185450975479,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 71.39763064256105
+  },
+  {
+   "axis": "selected",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 28,
+   "talus_tibia_roi_min": 0.5973254478221331,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.2394082773425772,
+    "p05": 3.2991963595903377,
+    "median": 28.237335353787692
+   },
+   "talus_tibia_min": 0.5973254478221331,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 81.21248722238656
+  },
+  {
+   "axis": "selected",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 30,
+   "talus_tibia_roi_min": 0.5256921621054015,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.148362540648438,
+    "p05": 3.32189612639222,
+    "median": 28.21714067073793
+   },
+   "talus_tibia_min": 0.5256921621054015,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 87.62302626821236
+  },
+  {
+   "axis": "selected",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 35,
+   "talus_tibia_roi_min": 0.3851688128939793,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.8415853456466168,
+    "p05": 3.3865883007395206,
+    "median": 28.136020374916207
+   },
+   "talus_tibia_min": 0.3851688128939793,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 102.96521823931997
+  },
+  {
+   "axis": "selected",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 40,
+   "talus_tibia_roi_min": 0.2216207304925585,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.5774663682377059,
+    "p05": 3.50145108477303,
+    "median": 28.08130894076497
+   },
+   "talus_tibia_min": -0.7191383131819586,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 117.23111519001957
+  },
+  {
+   "axis": "selected",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 0,
+   "talus_tibia_roi_min": 1.1492817362531014,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4006880450761023,
+    "p05": 3.3422556380288744,
+    "median": 28.299050155397317
+   },
+   "talus_tibia_min": 1.1492817362531014,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": -19.22345937273371
+  },
+  {
+   "axis": "selected",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 10,
+   "talus_tibia_roi_min": 0.9578474399008301,
+   "excursion_ap_mm": -0.1296296296296298,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 2.5379004453540688e-15,
+   "excursion_total_mm": 0.12962962962962976,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.5032418060082555,
+    "p05": 3.3191164450947093,
+    "median": 28.405275000203673
+   },
+   "talus_tibia_min": 0.9578474399008301,
+   "distal_tibiofibular": {
+    "min": 1.7612163646615189,
+    "p05": 2.978024725829133,
+    "median": 13.992308200451768
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7880621795277741,
+    "p05": 1.6905271096677703,
+    "median": 15.942323502185975
+   },
+   "knee_lat_vs_foot_axis_mm": 18.435336981270442
+  },
+  {
+   "axis": "selected",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 20,
+   "talus_tibia_roi_min": 0.7979220137748069,
+   "excursion_ap_mm": -0.3703703703703704,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 7.7021722333370235e-16,
+   "excursion_total_mm": 0.37037037037037035,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.5825031516445676,
+    "p05": 3.4327126795923992,
+    "median": 28.500052381372043
+   },
+   "talus_tibia_min": 0.7979220137748069,
+   "distal_tibiofibular": {
+    "min": 1.9748063954623047,
+    "p05": 3.177635405315037,
+    "median": 14.13420584690018
+   },
+   "proximal_tibiofibular": {
+    "min": 0.9109894645210624,
+    "p05": 1.8109461314339383,
+    "median": 16.04632295971777
+   },
+   "knee_lat_vs_foot_axis_mm": 54.39455381799821
+  },
+  {
+   "axis": "selected",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 25,
+   "talus_tibia_roi_min": 0.696185450975479,
+   "excursion_ap_mm": -0.4629629629629634,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": -4.028027911218146e-15,
+   "excursion_total_mm": 0.4629629629629634,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.566210240318676,
+    "p05": 3.5082046449665767,
+    "median": 28.52301425127851
+   },
+   "talus_tibia_min": 0.696185450975479,
+   "distal_tibiofibular": {
+    "min": 2.0585526010024644,
+    "p05": 3.2471480057472846,
+    "median": 14.203774257055702
+   },
+   "proximal_tibiofibular": {
+    "min": 0.970101384643765,
+    "p05": 1.8523140415477384,
+    "median": 16.093766443775003
+   },
+   "knee_lat_vs_foot_axis_mm": 71.39763064256105
+  },
+  {
+   "axis": "selected",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 28,
+   "talus_tibia_roi_min": 0.5973254478221331,
+   "excursion_ap_mm": -0.49362962962963053,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": -8.174017018802715e-15,
+   "excursion_total_mm": 0.4936296296296304,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4807902431906539,
+    "p05": 3.585349837203106,
+    "median": 28.5336087335884
+   },
+   "talus_tibia_min": 0.5973254478221331,
+   "distal_tibiofibular": {
+    "min": 2.086454170292712,
+    "p05": 3.271335715289028,
+    "median": 14.224813181063883
+   },
+   "proximal_tibiofibular": {
+    "min": 0.9908099693392467,
+    "p05": 1.8641653707352468,
+    "median": 16.102786158250137
+   },
+   "knee_lat_vs_foot_axis_mm": 81.21248722238656
+  },
+  {
+   "axis": "selected",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 30,
+   "talus_tibia_roi_min": 0.5256921621054015,
+   "excursion_ap_mm": -0.49999999999999967,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 3.282096816548119e-15,
+   "excursion_total_mm": 0.49999999999999967,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.3855173523241122,
+    "p05": 3.576460173136923,
+    "median": 28.517763668450527
+   },
+   "talus_tibia_min": 0.5256921621054015,
+   "distal_tibiofibular": {
+    "min": 2.092259857929161,
+    "p05": 3.2754693810443203,
+    "median": 14.226373333944462
+   },
+   "proximal_tibiofibular": {
+    "min": 0.9951762410193904,
+    "p05": 1.8660930978770827,
+    "median": 16.103992690347546
+   },
+   "knee_lat_vs_foot_axis_mm": 87.62302626821236
+  },
+  {
+   "axis": "selected",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 35,
+   "talus_tibia_roi_min": 0.3851688128939793,
+   "excursion_ap_mm": -0.49999999999999967,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 3.282096816548119e-15,
+   "excursion_total_mm": 0.49999999999999967,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.1379890168955107,
+    "p05": 3.62730447107541,
+    "median": 28.442816100405896
+   },
+   "talus_tibia_min": 0.3851688128939793,
+   "distal_tibiofibular": {
+    "min": 2.092259857929161,
+    "p05": 3.2754693810443203,
+    "median": 14.226373333944462
+   },
+   "proximal_tibiofibular": {
+    "min": 0.9951762410193904,
+    "p05": 1.8660930978770827,
+    "median": 16.103992690347546
+   },
+   "knee_lat_vs_foot_axis_mm": 102.96521823931997
+  },
+  {
+   "axis": "selected",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 40,
+   "talus_tibia_roi_min": 0.2216207304925585,
+   "excursion_ap_mm": -0.49999999999999967,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 3.282096816548119e-15,
+   "excursion_total_mm": 0.49999999999999967,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.7890130352543013,
+    "p05": 3.7723018957122676,
+    "median": 28.378568356535588
+   },
+   "talus_tibia_min": -0.7191383131819586,
+   "distal_tibiofibular": {
+    "min": 2.092259857929161,
+    "p05": 3.2754693810443203,
+    "median": 14.226373333944462
+   },
+   "proximal_tibiofibular": {
+    "min": 0.9951762410193904,
+    "p05": 1.8660930978770827,
+    "median": 16.103992690347546
+   },
+   "knee_lat_vs_foot_axis_mm": 117.23111519001957
+  },
+  {
+   "axis": "selected",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 0,
+   "talus_tibia_roi_min": 1.1492817362531014,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4006880450761023,
+    "p05": 3.3422556380288744,
+    "median": 28.299050155397317
+   },
+   "talus_tibia_min": 1.1492817362531014,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": -19.22345937273371
+  },
+  {
+   "axis": "selected",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 10,
+   "talus_tibia_roi_min": 0.9578474399008301,
+   "excursion_ap_mm": -0.25925925925925924,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": -1.2177758801357186e-15,
+   "excursion_total_mm": 0.25925925925925913,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.5913962984357648,
+    "p05": 3.3947522014364826,
+    "median": 28.487174577408517
+   },
+   "talus_tibia_min": 0.9578474399008301,
+   "distal_tibiofibular": {
+    "min": 1.8754092434915668,
+    "p05": 3.0900327124317672,
+    "median": 14.071012625276378
+   },
+   "proximal_tibiofibular": {
+    "min": 0.8479986314270863,
+    "p05": 1.7544691191533832,
+    "median": 16.024264802070658
+   },
+   "knee_lat_vs_foot_axis_mm": 18.435336981270442
+  },
+  {
+   "axis": "selected",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 20,
+   "talus_tibia_roi_min": 0.7979220137748069,
+   "excursion_ap_mm": -0.7407407407407408,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 1.5404344466674047e-15,
+   "excursion_total_mm": 0.7407407407407407,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.7726043248443426,
+    "p05": 3.6392920343112656,
+    "median": 28.688696923677472
+   },
+   "talus_tibia_min": 0.7979220137748069,
+   "distal_tibiofibular": {
+    "min": 2.296536598250867,
+    "p05": 3.454115336776991,
+    "median": 14.343456633476784
+   },
+   "proximal_tibiofibular": {
+    "min": 1.1736958852221395,
+    "p05": 1.9734523059859381,
+    "median": 16.181459056092443
+   },
+   "knee_lat_vs_foot_axis_mm": 54.39455381799821
+  },
+  {
+   "axis": "selected",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 25,
+   "talus_tibia_roi_min": 0.696185450975479,
+   "excursion_ap_mm": -0.9259259259259268,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": -8.056055822436292e-15,
+   "excursion_total_mm": 0.9259259259259268,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.7945632294361773,
+    "p05": 3.7946492551005395,
+    "median": 28.787619415467695
+   },
+   "talus_tibia_min": 0.696185450975479,
+   "distal_tibiofibular": {
+    "min": 2.457739345717998,
+    "p05": 3.583972048290581,
+    "median": 14.457830530539784
+   },
+   "proximal_tibiofibular": {
+    "min": 1.3244896385734013,
+    "p05": 2.0455688411922086,
+    "median": 16.294452102419825
+   },
+   "knee_lat_vs_foot_axis_mm": 71.39763064256105
+  },
+  {
+   "axis": "selected",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 28,
+   "talus_tibia_roi_min": 0.5973254478221331,
+   "excursion_ap_mm": -0.98725925925926,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 3.677613769070831e-15,
+   "excursion_total_mm": 0.9872592592592598,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.7329528922229789,
+    "p05": 3.8267386289621217,
+    "median": 28.79802579477647
+   },
+   "talus_tibia_min": 0.5973254478221331,
+   "distal_tibiofibular": {
+    "min": 2.51185886355513,
+    "p05": 3.635243609258399,
+    "median": 14.504395594913111
+   },
+   "proximal_tibiofibular": {
+    "min": 1.3762845682291038,
+    "p05": 2.0737148299947608,
+    "median": 16.330110330437417
+   },
+   "knee_lat_vs_foot_axis_mm": 81.21248722238656
+  },
+  {
+   "axis": "selected",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 30,
+   "talus_tibia_roi_min": 0.5256921621054015,
+   "excursion_ap_mm": -0.9999999999999994,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 2.914335439641036e-16,
+   "excursion_total_mm": 0.9999999999999994,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.6688161931304675,
+    "p05": 3.861209866960206,
+    "median": 28.804697296053032
+   },
+   "talus_tibia_min": 0.5256921621054015,
+   "distal_tibiofibular": {
+    "min": 2.5231424888063994,
+    "p05": 3.6450085885728525,
+    "median": 14.511899056788902
+   },
+   "proximal_tibiofibular": {
+    "min": 1.3871414855538278,
+    "p05": 2.078642018789442,
+    "median": 16.34000768087266
+   },
+   "knee_lat_vs_foot_axis_mm": 87.62302626821236
+  },
+  {
+   "axis": "selected",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 35,
+   "talus_tibia_roi_min": 0.3851688128939793,
+   "excursion_ap_mm": -1.0000000000000004,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 3.469446951953614e-16,
+   "excursion_total_mm": 1.0000000000000002,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4028888982205727,
+    "p05": 3.88571762713705,
+    "median": 28.732780010703394
+   },
+   "talus_tibia_min": 0.3851688128939793,
+   "distal_tibiofibular": {
+    "min": 2.5231424888063994,
+    "p05": 3.6450085885728534,
+    "median": 14.511899056788902
+   },
+   "proximal_tibiofibular": {
+    "min": 1.3871414855538278,
+    "p05": 2.0786420187894423,
+    "median": 16.34000768087266
+   },
+   "knee_lat_vs_foot_axis_mm": 102.96521823931997
+  },
+  {
+   "axis": "selected",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 40,
+   "talus_tibia_roi_min": 0.2216207304925585,
+   "excursion_ap_mm": -1.0000000000000004,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 3.469446951953614e-16,
+   "excursion_total_mm": 1.0000000000000002,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.0940838259666694,
+    "p05": 4.005267370539343,
+    "median": 28.67611604757172
+   },
+   "talus_tibia_min": -0.7191383131819586,
+   "distal_tibiofibular": {
+    "min": 2.5231424888063994,
+    "p05": 3.6450085885728534,
+    "median": 14.511899056788902
+   },
+   "proximal_tibiofibular": {
+    "min": 1.3871414855538278,
+    "p05": 2.0786420187894423,
+    "median": 16.34000768087266
+   },
+   "knee_lat_vs_foot_axis_mm": 117.23111519001957
+  },
+  {
+   "axis": "selected",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 0,
+   "talus_tibia_roi_min": 1.1492817362531014,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4006880450761023,
+    "p05": 3.3422556380288744,
+    "median": 28.299050155397317
+   },
+   "talus_tibia_min": 1.1492817362531014,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": -19.22345937273371
+  },
+  {
+   "axis": "selected",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 10,
+   "talus_tibia_roi_min": 0.9578474399008301,
+   "excursion_ap_mm": 0.3793792698623382,
+   "fib_rot_deg": 0.25925862260233595,
+   "excursion_ml_mm": -0.023745363230924302,
+   "excursion_total_mm": 0.3801893196474861,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.004512374402003901,
+   "talus_fibula": {
+    "min": 1.4324486266208911,
+    "p05": 3.260251320862736,
+    "median": 28.367646155680696
+   },
+   "talus_tibia_min": 0.9578474399008301,
+   "distal_tibiofibular": {
+    "min": 1.6765901335964155,
+    "p05": 2.9020257181542215,
+    "median": 13.950405649886388
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7288615749016514,
+    "p05": 1.624590595267772,
+    "median": 15.897682819071372
+   },
+   "knee_lat_vs_foot_axis_mm": 18.435336981270442
+  },
+  {
+   "axis": "selected",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 20,
+   "talus_tibia_roi_min": 0.7979220137748069,
+   "excursion_ap_mm": 1.0842128789486527,
+   "fib_rot_deg": 0.7407405179152207,
+   "excursion_ml_mm": -0.06329151276782734,
+   "excursion_total_mm": 1.0862485607321595,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.012892236367346516,
+   "talus_fibula": {
+    "min": 1.4280774140129273,
+    "p05": 3.295895902616315,
+    "median": 28.347708596787104
+   },
+   "talus_tibia_min": 0.7979220137748069,
+   "distal_tibiofibular": {
+    "min": 1.72908010687497,
+    "p05": 2.9154546892999815,
+    "median": 13.972551841176179
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7005346617826647,
+    "p05": 1.6149088117572843,
+    "median": 15.89952625757524
+   },
+   "knee_lat_vs_foot_axis_mm": 54.39455381799821
+  },
+  {
+   "axis": "selected",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 25,
+   "talus_tibia_roi_min": 0.696185450975479,
+   "excursion_ap_mm": 1.355388424214744,
+   "fib_rot_deg": 0.9259257476669146,
+   "excursion_ml_mm": -0.07692526626698802,
+   "excursion_total_mm": 1.3578053818120817,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.01611506852689381,
+   "talus_fibula": {
+    "min": 1.3899416809800684,
+    "p05": 3.3088200336409628,
+    "median": 28.341127607857835
+   },
+   "talus_tibia_min": 0.696185450975479,
+   "distal_tibiofibular": {
+    "min": 1.74986216886874,
+    "p05": 2.9210855435476737,
+    "median": 13.985655592256425
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6902808806484408,
+    "p05": 1.6155432009962365,
+    "median": 15.901334925010248
+   },
+   "knee_lat_vs_foot_axis_mm": 71.39763064256105
+  },
+  {
+   "axis": "selected",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 28,
+   "talus_tibia_roi_min": 0.5973254478221331,
+   "excursion_ap_mm": 1.4452114417390063,
+   "fib_rot_deg": 0.9872590920749291,
+   "excursion_ml_mm": -0.08124767220118442,
+   "excursion_total_mm": 1.4477442540922798,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.017182437338116443,
+   "talus_fibula": {
+    "min": 1.379383740284703,
+    "p05": 3.376588108204523,
+    "median": 28.327567125083156
+   },
+   "talus_tibia_min": 0.5973254478221331,
+   "distal_tibiofibular": {
+    "min": 1.7568144760323947,
+    "p05": 2.9193291889176205,
+    "median": 13.990446912359781
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6869680853495357,
+    "p05": 1.6159086339089954,
+    "median": 15.901421184301983
+   },
+   "knee_lat_vs_foot_axis_mm": 81.21248722238656
+  },
+  {
+   "axis": "selected",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 30,
+   "talus_tibia_roi_min": 0.5256921621054015,
+   "excursion_ap_mm": 1.4638709152671985,
+   "fib_rot_deg": 0.9999998349458455,
+   "excursion_ml_mm": -0.08213350976973216,
+   "excursion_total_mm": 1.4664271570653336,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.017404159005585514,
+   "talus_fibula": {
+    "min": 1.2681684730723732,
+    "p05": 3.3951902739532547,
+    "median": 28.305742567706247
+   },
+   "talus_tibia_min": 0.5256921621054015,
+   "distal_tibiofibular": {
+    "min": 1.7582629265571275,
+    "p05": 2.920663240102337,
+    "median": 13.991442099198405
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6862852245900178,
+    "p05": 1.6159922295052138,
+    "median": 15.901439245220955
+   },
+   "knee_lat_vs_foot_axis_mm": 87.62302626821236
+  },
+  {
+   "axis": "selected",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 35,
+   "talus_tibia_roi_min": 0.3851688128939793,
+   "excursion_ap_mm": 1.4638709152671985,
+   "fib_rot_deg": 0.9999998349458455,
+   "excursion_ml_mm": -0.08213350976973216,
+   "excursion_total_mm": 1.4664271570653336,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.017404159005585517,
+   "talus_fibula": {
+    "min": 0.9925860275851917,
+    "p05": 3.431895115601494,
+    "median": 28.240120767592998
+   },
+   "talus_tibia_min": 0.3851688128939793,
+   "distal_tibiofibular": {
+    "min": 1.7582629265571275,
+    "p05": 2.9206632401023387,
+    "median": 13.991442099198405
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6862852245900178,
+    "p05": 1.6159922295052151,
+    "median": 15.901439245220955
+   },
+   "knee_lat_vs_foot_axis_mm": 102.96521823931997
+  },
+  {
+   "axis": "selected",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 40,
+   "talus_tibia_roi_min": 0.2216207304925585,
+   "excursion_ap_mm": 1.4638709152671985,
+   "fib_rot_deg": 0.9999998349458455,
+   "excursion_ml_mm": -0.08213350976973216,
+   "excursion_total_mm": 1.4664271570653336,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.017404159005585517,
+   "talus_fibula": {
+    "min": 0.7047480054400953,
+    "p05": 3.56643347941936,
+    "median": 28.17656087019134
+   },
+   "talus_tibia_min": -0.7191383131819586,
+   "distal_tibiofibular": {
+    "min": 1.7582629265571275,
+    "p05": 2.9206632401023387,
+    "median": 13.991442099198405
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6862852245900178,
+    "p05": 1.6159922295052151,
+    "median": 15.901439245220955
+   },
+   "knee_lat_vs_foot_axis_mm": 117.23111519001957
+  },
+  {
+   "axis": "selected",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 0,
+   "talus_tibia_roi_min": 1.1492817362531014,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4006880450761023,
+    "p05": 3.3422556380288744,
+    "median": 28.299050155397317
+   },
+   "talus_tibia_min": 1.1492817362531014,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": -19.22345937273371
+  },
+  {
+   "axis": "selected",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 10,
+   "talus_tibia_roi_min": 0.9578474399008301,
+   "excursion_ap_mm": 0.75886332343075,
+   "fib_rot_deg": 0.5185182001922577,
+   "excursion_ml_mm": -0.04577495779535184,
+   "excursion_total_mm": 0.7603766932045191,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.009024676475686867,
+   "talus_fibula": {
+    "min": 1.451015736830995,
+    "p05": 3.280701163417032,
+    "median": 28.38552960462501
+   },
+   "talus_tibia_min": 0.9578474399008301,
+   "distal_tibiofibular": {
+    "min": 1.7045695262364624,
+    "p05": 2.9119136962114647,
+    "median": 13.948025161485287
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7133193272835777,
+    "p05": 1.6187042504018692,
+    "median": 15.888950851329753
+   },
+   "knee_lat_vs_foot_axis_mm": 18.435336981270442
+  },
+  {
+   "axis": "selected",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 20,
+   "talus_tibia_roi_min": 0.7979220137748069,
+   "excursion_ap_mm": 2.1691633185418713,
+   "fib_rot_deg": 1.4814813700749978,
+   "excursion_ml_mm": -0.11257031214093755,
+   "excursion_total_mm": 2.1724517320155337,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.025782481694084838,
+   "talus_fibula": {
+    "min": 1.443871076395129,
+    "p05": 3.3595368555589276,
+    "median": 28.412609838945787
+   },
+   "talus_tibia_min": 0.7979220137748069,
+   "distal_tibiofibular": {
+    "min": 1.81403445854703,
+    "p05": 2.9316624291504896,
+    "median": 13.975114837542378
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6618761084958752,
+    "p05": 1.6194767290973429,
+    "median": 15.919446087562912
+   },
+   "knee_lat_vs_foot_axis_mm": 54.39455381799821
+  },
+  {
+   "axis": "selected",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 25,
+   "talus_tibia_roi_min": 0.696185450975479,
+   "excursion_ap_mm": 2.711858459151352,
+   "fib_rot_deg": 1.8518517627303988,
+   "excursion_ml_mm": -0.131952278878511,
+   "excursion_total_mm": 2.715522112877935,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.032226184419588584,
+   "talus_fibula": {
+    "min": 1.3984850131802455,
+    "p05": 3.4098535847118567,
+    "median": 28.416776289026178
+   },
+   "talus_tibia_min": 0.696185450975479,
+   "distal_tibiofibular": {
+    "min": 1.8582301059614992,
+    "p05": 2.9516388272620095,
+    "median": 13.982454023165975
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6450756002158283,
+    "p05": 1.6198530933153958,
+    "median": 15.933611209470216
+   },
+   "knee_lat_vs_foot_axis_mm": 71.39763064256105
+  },
+  {
+   "axis": "selected",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 28,
+   "talus_tibia_roi_min": 0.5973254478221331,
+   "excursion_ap_mm": 2.891625859927583,
+   "fib_rot_deg": 1.9745184349351286,
+   "excursion_ml_mm": -0.13759871715677308,
+   "excursion_total_mm": 2.8953810483076903,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.034360064168274404,
+   "talus_fibula": {
+    "min": 1.383798157050467,
+    "p05": 3.436391012216352,
+    "median": 28.40953696608205
+   },
+   "talus_tibia_min": 0.5973254478221331,
+   "distal_tibiofibular": {
+    "min": 1.8731001886645033,
+    "p05": 2.9534828803618045,
+    "median": 13.985911665768175
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6399169606285274,
+    "p05": 1.6203099846473563,
+    "median": 15.943529857982575
+   },
+   "knee_lat_vs_foot_axis_mm": 81.21248722238656
+  },
+  {
+   "axis": "selected",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 30,
+   "talus_tibia_roi_min": 0.5256921621054015,
+   "excursion_ap_mm": 2.9289703718939433,
+   "fib_rot_deg": 1.9999999174820438,
+   "excursion_ml_mm": -0.13872340249343462,
+   "excursion_total_mm": 2.932742640025154,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.03480331500588985,
+   "talus_fibula": {
+    "min": 1.3747821644074647,
+    "p05": 3.464168610701274,
+    "median": 28.398497294762336
+   },
+   "talus_tibia_min": 0.5256921621054015,
+   "distal_tibiofibular": {
+    "min": 1.8762031590609922,
+    "p05": 2.95195363158663,
+    "median": 13.98273747348625
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6388715741623284,
+    "p05": 1.6204628159448566,
+    "median": 15.945594543140633
+   },
+   "knee_lat_vs_foot_axis_mm": 87.62302626821236
+  },
+  {
+   "axis": "selected",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 35,
+   "talus_tibia_roi_min": 0.3851688128939793,
+   "excursion_ap_mm": 2.9289703718939433,
+   "fib_rot_deg": 1.9999999174820438,
+   "excursion_ml_mm": -0.13872340249343462,
+   "excursion_total_mm": 2.932742640025154,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.03480331500588986,
+   "talus_fibula": {
+    "min": 1.1268524079283415,
+    "p05": 3.5073512739885575,
+    "median": 28.314550570156435
+   },
+   "talus_tibia_min": 0.3851688128939793,
+   "distal_tibiofibular": {
+    "min": 1.8762031590609922,
+    "p05": 2.9519536315866315,
+    "median": 13.98273747348625
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6388715741623284,
+    "p05": 1.6204628159448566,
+    "median": 15.945594543140633
+   },
+   "knee_lat_vs_foot_axis_mm": 102.96521823931997
+  },
+  {
+   "axis": "selected",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 40,
+   "talus_tibia_roi_min": 0.2216207304925585,
+   "excursion_ap_mm": 2.9289703718939433,
+   "fib_rot_deg": 1.9999999174820438,
+   "excursion_ml_mm": -0.13872340249343462,
+   "excursion_total_mm": 2.932742640025154,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.03480331500588986,
+   "talus_fibula": {
+    "min": 0.8058896001793422,
+    "p05": 3.6395684319449417,
+    "median": 28.26997050050823
+   },
+   "talus_tibia_min": -0.7191383131819586,
+   "distal_tibiofibular": {
+    "min": 1.8762031590609922,
+    "p05": 2.9519536315866315,
+    "median": 13.98273747348625
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6388715741623284,
+    "p05": 1.6204628159448566,
+    "median": 15.945594543140633
+   },
+   "knee_lat_vs_foot_axis_mm": 117.23111519001957
+  },
+  {
+   "axis": "fit",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 0,
+   "talus_tibia_roi_min": 1.1492817362531014,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4006880450761023,
+    "p05": 3.3422556380288744,
+    "median": 28.299050155397317
+   },
+   "talus_tibia_min": 1.1492817362531014,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": -19.22345937273371
+  },
+  {
+   "axis": "fit",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 10,
+   "talus_tibia_roi_min": 1.2710692982859582,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.927325273026418,
+    "p05": 3.1937092207422015,
+    "median": 28.209931274047555
+   },
+   "talus_tibia_min": 1.2710692982859582,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 7.779740930200258
+  },
+  {
+   "axis": "fit",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 20,
+   "talus_tibia_roi_min": 1.420725340254375,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.4687767097260841,
+    "p05": 3.1667374535971273,
+    "median": 28.04641040727385
+   },
+   "talus_tibia_min": 1.420725340254375,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 33.749245652525
+  },
+  {
+   "axis": "fit",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 25,
+   "talus_tibia_roi_min": 1.3034678838736298,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.21876227581683444,
+    "p05": 3.1609970055150884,
+    "median": 27.946483885858736
+   },
+   "talus_tibia_min": 1.3034678838736298,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 46.10079056608585
+  },
+  {
+   "axis": "fit",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 28,
+   "talus_tibia_roi_min": 1.1827007079122756,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": -0.4550924791236755,
+    "p05": 3.150720960975828,
+    "median": 27.89266552251025
+   },
+   "talus_tibia_min": 1.1378490599603974,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 53.25485786724267
+  },
+  {
+   "axis": "fit",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 30,
+   "talus_tibia_roi_min": 1.1247163940393254,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": -0.4960106844484264,
+    "p05": 3.1839783534936803,
+    "median": 27.834626376304904
+   },
+   "talus_tibia_min": 0.9441946924769627,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 57.9543265569266
+  },
+  {
+   "axis": "fit",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 35,
+   "talus_tibia_roi_min": 0.8118945748199067,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": -0.6055831644857207,
+    "p05": 3.1471415651645307,
+    "median": 27.70658543532717
+   },
+   "talus_tibia_min": 0.3196181330376295,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 69.24306784981295
+  },
+  {
+   "axis": "fit",
+   "variant": "base",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 40,
+   "talus_tibia_roi_min": 0.7680251943382569,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": -0.7605718994392691,
+    "p05": 3.230928217694544,
+    "median": 27.58894888133905
+   },
+   "talus_tibia_min": -0.7453285918296475,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": 79.79969871286315
+  },
+  {
+   "axis": "fit",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 0,
+   "talus_tibia_roi_min": 1.1492817362531014,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4006880450761023,
+    "p05": 3.3422556380288744,
+    "median": 28.299050155397317
+   },
+   "talus_tibia_min": 1.1492817362531014,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": -19.22345937273371
+  },
+  {
+   "axis": "fit",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 10,
+   "talus_tibia_roi_min": 1.2710692982859582,
+   "excursion_ap_mm": -0.1296296296296298,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 2.5379004453540688e-15,
+   "excursion_total_mm": 0.12962962962962976,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.020204652992343,
+    "p05": 3.2543120641943153,
+    "median": 28.28167594736265
+   },
+   "talus_tibia_min": 1.2710692982859582,
+   "distal_tibiofibular": {
+    "min": 1.7612163646615189,
+    "p05": 2.978024725829133,
+    "median": 13.992308200451768
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7880621795277741,
+    "p05": 1.6905271096677703,
+    "median": 15.942323502185975
+   },
+   "knee_lat_vs_foot_axis_mm": 7.779740930200258
+  },
+  {
+   "axis": "fit",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 20,
+   "talus_tibia_roi_min": 1.420725340254375,
+   "excursion_ap_mm": -0.3703703703703704,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 7.7021722333370235e-16,
+   "excursion_total_mm": 0.37037037037037035,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.6928208450897013,
+    "p05": 3.3207642435648292,
+    "median": 28.266203537163896
+   },
+   "talus_tibia_min": 1.420725340254375,
+   "distal_tibiofibular": {
+    "min": 1.9748063954623047,
+    "p05": 3.177635405315037,
+    "median": 14.13420584690018
+   },
+   "proximal_tibiofibular": {
+    "min": 0.9109894645210624,
+    "p05": 1.8109461314339383,
+    "median": 16.04632295971777
+   },
+   "knee_lat_vs_foot_axis_mm": 33.749245652525
+  },
+  {
+   "axis": "fit",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 25,
+   "talus_tibia_roi_min": 1.3034678838736298,
+   "excursion_ap_mm": -0.4629629629629634,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": -4.028027911218146e-15,
+   "excursion_total_mm": 0.4629629629629634,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.466892330539379,
+    "p05": 3.3901922985935258,
+    "median": 28.200332392536122
+   },
+   "talus_tibia_min": 1.3034678838736298,
+   "distal_tibiofibular": {
+    "min": 2.0585526010024644,
+    "p05": 3.2471480057472846,
+    "median": 14.203774257055702
+   },
+   "proximal_tibiofibular": {
+    "min": 0.970101384643765,
+    "p05": 1.8523140415477384,
+    "median": 16.093766443775003
+   },
+   "knee_lat_vs_foot_axis_mm": 46.10079056608585
+  },
+  {
+   "axis": "fit",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 28,
+   "talus_tibia_roi_min": 1.1827007079122756,
+   "excursion_ap_mm": -0.49362962962963053,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": -8.174017018802715e-15,
+   "excursion_total_mm": 0.4936296296296304,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.37853604461734536,
+    "p05": 3.391905334531385,
+    "median": 28.19814343760608
+   },
+   "talus_tibia_min": 1.1378490599603974,
+   "distal_tibiofibular": {
+    "min": 2.086454170292712,
+    "p05": 3.271335715289028,
+    "median": 14.224813181063883
+   },
+   "proximal_tibiofibular": {
+    "min": 0.9908099693392467,
+    "p05": 1.8641653707352468,
+    "median": 16.102786158250137
+   },
+   "knee_lat_vs_foot_axis_mm": 53.25485786724267
+  },
+  {
+   "axis": "fit",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 30,
+   "talus_tibia_roi_min": 1.1247163940393254,
+   "excursion_ap_mm": -0.49999999999999967,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 3.282096816548119e-15,
+   "excursion_total_mm": 0.49999999999999967,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.30134339116474707,
+    "p05": 3.434438606424443,
+    "median": 28.13796602369111
+   },
+   "talus_tibia_min": 0.9441946924769627,
+   "distal_tibiofibular": {
+    "min": 2.092259857929161,
+    "p05": 3.2754693810443203,
+    "median": 14.226373333944462
+   },
+   "proximal_tibiofibular": {
+    "min": 0.9951762410193904,
+    "p05": 1.8660930978770827,
+    "median": 16.103992690347546
+   },
+   "knee_lat_vs_foot_axis_mm": 57.9543265569266
+  },
+  {
+   "axis": "fit",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 35,
+   "talus_tibia_roi_min": 0.8118945748199067,
+   "excursion_ap_mm": -0.49999999999999967,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 3.282096816548119e-15,
+   "excursion_total_mm": 0.49999999999999967,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": -0.35019630957462056,
+    "p05": 3.4164197950560067,
+    "median": 27.9922155196774
+   },
+   "talus_tibia_min": 0.3196181330376295,
+   "distal_tibiofibular": {
+    "min": 2.092259857929161,
+    "p05": 3.2754693810443203,
+    "median": 14.226373333944462
+   },
+   "proximal_tibiofibular": {
+    "min": 0.9951762410193904,
+    "p05": 1.8660930978770827,
+    "median": 16.103992690347546
+   },
+   "knee_lat_vs_foot_axis_mm": 69.24306784981295
+  },
+  {
+   "axis": "fit",
+   "variant": "post0.5",
+   "ml_mm": 0,
+   "posterior_mm": 0.5,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 40,
+   "talus_tibia_roi_min": 0.7680251943382569,
+   "excursion_ap_mm": -0.49999999999999967,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 3.282096816548119e-15,
+   "excursion_total_mm": 0.49999999999999967,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": -0.5911955601364544,
+    "p05": 3.5092863874012563,
+    "median": 27.871607103539525
+   },
+   "talus_tibia_min": -0.7453285918296475,
+   "distal_tibiofibular": {
+    "min": 2.092259857929161,
+    "p05": 3.2754693810443203,
+    "median": 14.226373333944462
+   },
+   "proximal_tibiofibular": {
+    "min": 0.9951762410193904,
+    "p05": 1.8660930978770827,
+    "median": 16.103992690347546
+   },
+   "knee_lat_vs_foot_axis_mm": 79.79969871286315
+  },
+  {
+   "axis": "fit",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 0,
+   "talus_tibia_roi_min": 1.1492817362531014,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4006880450761023,
+    "p05": 3.3422556380288744,
+    "median": 28.299050155397317
+   },
+   "talus_tibia_min": 1.1492817362531014,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": -19.22345937273371
+  },
+  {
+   "axis": "fit",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 10,
+   "talus_tibia_roi_min": 1.2710692982859582,
+   "excursion_ap_mm": -0.25925925925925924,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": -1.2177758801357186e-15,
+   "excursion_total_mm": 0.25925925925925913,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.103269385035075,
+    "p05": 3.3266011060286758,
+    "median": 28.36516334786872
+   },
+   "talus_tibia_min": 1.2710692982859582,
+   "distal_tibiofibular": {
+    "min": 1.8754092434915668,
+    "p05": 3.0900327124317672,
+    "median": 14.071012625276378
+   },
+   "proximal_tibiofibular": {
+    "min": 0.8479986314270863,
+    "p05": 1.7544691191533832,
+    "median": 16.024264802070658
+   },
+   "knee_lat_vs_foot_axis_mm": 7.779740930200258
+  },
+  {
+   "axis": "fit",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 20,
+   "talus_tibia_roi_min": 1.420725340254375,
+   "excursion_ap_mm": -0.7407407407407408,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 1.5404344466674047e-15,
+   "excursion_total_mm": 0.7407407407407407,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.8969305061869387,
+    "p05": 3.5016378307023954,
+    "median": 28.478794022036055
+   },
+   "talus_tibia_min": 1.420725340254375,
+   "distal_tibiofibular": {
+    "min": 2.296536598250867,
+    "p05": 3.454115336776991,
+    "median": 14.343456633476784
+   },
+   "proximal_tibiofibular": {
+    "min": 1.1736958852221395,
+    "p05": 1.9734523059859381,
+    "median": 16.181459056092443
+   },
+   "knee_lat_vs_foot_axis_mm": 33.749245652525
+  },
+  {
+   "axis": "fit",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 25,
+   "talus_tibia_roi_min": 1.3034678838736298,
+   "excursion_ap_mm": -0.9259259259259268,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": -8.056055822436292e-15,
+   "excursion_total_mm": 0.9259259259259268,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.7915467948512429,
+    "p05": 3.6408638649791136,
+    "median": 28.471225391696628
+   },
+   "talus_tibia_min": 1.3034678838736298,
+   "distal_tibiofibular": {
+    "min": 2.457739345717998,
+    "p05": 3.583972048290581,
+    "median": 14.457830530539784
+   },
+   "proximal_tibiofibular": {
+    "min": 1.3244896385734013,
+    "p05": 2.0455688411922086,
+    "median": 16.294452102419825
+   },
+   "knee_lat_vs_foot_axis_mm": 46.10079056608585
+  },
+  {
+   "axis": "fit",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 28,
+   "talus_tibia_roi_min": 1.1827007079122756,
+   "excursion_ap_mm": -0.98725925925926,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 3.677613769070831e-15,
+   "excursion_total_mm": 0.9872592592592598,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.6591963374002883,
+    "p05": 3.6619482476611043,
+    "median": 28.48338398425621
+   },
+   "talus_tibia_min": 1.1378490599603974,
+   "distal_tibiofibular": {
+    "min": 2.51185886355513,
+    "p05": 3.635243609258399,
+    "median": 14.504395594913111
+   },
+   "proximal_tibiofibular": {
+    "min": 1.3762845682291038,
+    "p05": 2.0737148299947608,
+    "median": 16.330110330437417
+   },
+   "knee_lat_vs_foot_axis_mm": 53.25485786724267
+  },
+  {
+   "axis": "fit",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 30,
+   "talus_tibia_roi_min": 1.1247163940393254,
+   "excursion_ap_mm": -0.9999999999999994,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 2.914335439641036e-16,
+   "excursion_total_mm": 0.9999999999999994,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.6167965331673286,
+    "p05": 3.67569518909064,
+    "median": 28.434222291594878
+   },
+   "talus_tibia_min": 0.9441946924769627,
+   "distal_tibiofibular": {
+    "min": 2.5231424888063994,
+    "p05": 3.6450085885728525,
+    "median": 14.511899056788902
+   },
+   "proximal_tibiofibular": {
+    "min": 1.3871414855538278,
+    "p05": 2.078642018789442,
+    "median": 16.34000768087266
+   },
+   "knee_lat_vs_foot_axis_mm": 57.9543265569266
+  },
+  {
+   "axis": "fit",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 35,
+   "talus_tibia_roi_min": 0.8118945748199067,
+   "excursion_ap_mm": -1.0000000000000004,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 3.469446951953614e-16,
+   "excursion_total_mm": 1.0000000000000002,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.3745185248348696,
+    "p05": 3.671412319936467,
+    "median": 28.28217956390096
+   },
+   "talus_tibia_min": 0.3196181330376295,
+   "distal_tibiofibular": {
+    "min": 2.5231424888063994,
+    "p05": 3.6450085885728534,
+    "median": 14.511899056788902
+   },
+   "proximal_tibiofibular": {
+    "min": 1.3871414855538278,
+    "p05": 2.0786420187894423,
+    "median": 16.34000768087266
+   },
+   "knee_lat_vs_foot_axis_mm": 69.24306784981295
+  },
+  {
+   "axis": "fit",
+   "variant": "post1",
+   "ml_mm": 0,
+   "posterior_mm": 1.0,
+   "er_deg": 0,
+   "amp_mm": 0,
+   "delta": 40,
+   "talus_tibia_roi_min": 0.7680251943382569,
+   "excursion_ap_mm": -1.0000000000000004,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 3.469446951953614e-16,
+   "excursion_total_mm": 1.0000000000000002,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 0.12508041437668688,
+    "p05": 3.7198860110538003,
+    "median": 28.164236081506097
+   },
+   "talus_tibia_min": -0.7453285918296475,
+   "distal_tibiofibular": {
+    "min": 2.5231424888063994,
+    "p05": 3.6450085885728534,
+    "median": 14.511899056788902
+   },
+   "proximal_tibiofibular": {
+    "min": 1.3871414855538278,
+    "p05": 2.0786420187894423,
+    "median": 16.34000768087266
+   },
+   "knee_lat_vs_foot_axis_mm": 79.79969871286315
+  },
+  {
+   "axis": "fit",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 0,
+   "talus_tibia_roi_min": 1.1492817362531014,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4006880450761023,
+    "p05": 3.3422556380288744,
+    "median": 28.299050155397317
+   },
+   "talus_tibia_min": 1.1492817362531014,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": -19.22345937273371
+  },
+  {
+   "axis": "fit",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 10,
+   "talus_tibia_roi_min": 1.2710692982859582,
+   "excursion_ap_mm": 0.3793792698623382,
+   "fib_rot_deg": 0.25925862260233595,
+   "excursion_ml_mm": -0.023745363230924302,
+   "excursion_total_mm": 0.3801893196474861,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.004512374402003901,
+   "talus_fibula": {
+    "min": 0.9482677947711194,
+    "p05": 3.2213943849506808,
+    "median": 28.241270799819276
+   },
+   "talus_tibia_min": 1.2710692982859582,
+   "distal_tibiofibular": {
+    "min": 1.6765901335964155,
+    "p05": 2.9020257181542215,
+    "median": 13.950405649886388
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7288615749016514,
+    "p05": 1.624590595267772,
+    "median": 15.897682819071372
+   },
+   "knee_lat_vs_foot_axis_mm": 7.779740930200258
+  },
+  {
+   "axis": "fit",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 20,
+   "talus_tibia_roi_min": 1.420725340254375,
+   "excursion_ap_mm": 1.0842128789486527,
+   "fib_rot_deg": 0.7407405179152207,
+   "excursion_ml_mm": -0.06329151276782734,
+   "excursion_total_mm": 1.0862485607321595,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.012892236367346516,
+   "talus_fibula": {
+    "min": 0.48594501511976995,
+    "p05": 3.204930555824748,
+    "median": 28.117904616173444
+   },
+   "talus_tibia_min": 1.420725340254375,
+   "distal_tibiofibular": {
+    "min": 1.72908010687497,
+    "p05": 2.9154546892999815,
+    "median": 13.972551841176179
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7005346617826647,
+    "p05": 1.6149088117572843,
+    "median": 15.89952625757524
+   },
+   "knee_lat_vs_foot_axis_mm": 33.749245652525
+  },
+  {
+   "axis": "fit",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 25,
+   "talus_tibia_roi_min": 1.3034678838736298,
+   "excursion_ap_mm": 1.355388424214744,
+   "fib_rot_deg": 0.9259257476669146,
+   "excursion_ml_mm": -0.07692526626698802,
+   "excursion_total_mm": 1.3578053818120817,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.01611506852689381,
+   "talus_fibula": {
+    "min": 0.19330781966209992,
+    "p05": 3.2181173854748497,
+    "median": 28.019145986615307
+   },
+   "talus_tibia_min": 1.3034678838736298,
+   "distal_tibiofibular": {
+    "min": 1.74986216886874,
+    "p05": 2.9210855435476737,
+    "median": 13.985655592256425
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6902808806484408,
+    "p05": 1.6155432009962365,
+    "median": 15.901334925010248
+   },
+   "knee_lat_vs_foot_axis_mm": 46.10079056608585
+  },
+  {
+   "axis": "fit",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 28,
+   "talus_tibia_roi_min": 1.1827007079122756,
+   "excursion_ap_mm": 1.4452114417390063,
+   "fib_rot_deg": 0.9872590920749291,
+   "excursion_ml_mm": -0.08124767220118442,
+   "excursion_total_mm": 1.4477442540922798,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.017182437338116443,
+   "talus_fibula": {
+    "min": -0.42931211538610764,
+    "p05": 3.2444120131768246,
+    "median": 27.990745888419987
+   },
+   "talus_tibia_min": 1.1378490599603974,
+   "distal_tibiofibular": {
+    "min": 1.7568144760323947,
+    "p05": 2.9193291889176205,
+    "median": 13.990446912359781
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6869680853495357,
+    "p05": 1.6159086339089954,
+    "median": 15.901421184301983
+   },
+   "knee_lat_vs_foot_axis_mm": 53.25485786724267
+  },
+  {
+   "axis": "fit",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 30,
+   "talus_tibia_roi_min": 1.1247163940393254,
+   "excursion_ap_mm": 1.4638709152671985,
+   "fib_rot_deg": 0.9999998349458455,
+   "excursion_ml_mm": -0.08213350976973216,
+   "excursion_total_mm": 1.4664271570653336,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.017404159005585514,
+   "talus_fibula": {
+    "min": -0.5409122566654406,
+    "p05": 3.271756301567771,
+    "median": 27.926644460955195
+   },
+   "talus_tibia_min": 0.9441946924769627,
+   "distal_tibiofibular": {
+    "min": 1.7582629265571275,
+    "p05": 2.920663240102337,
+    "median": 13.991442099198405
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6862852245900178,
+    "p05": 1.6159922295052138,
+    "median": 15.901439245220955
+   },
+   "knee_lat_vs_foot_axis_mm": 57.9543265569266
+  },
+  {
+   "axis": "fit",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 35,
+   "talus_tibia_roi_min": 0.8118945748199067,
+   "excursion_ap_mm": 1.4638709152671985,
+   "fib_rot_deg": 0.9999998349458455,
+   "excursion_ml_mm": -0.08213350976973216,
+   "excursion_total_mm": 1.4664271570653336,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.017404159005585517,
+   "talus_fibula": {
+    "min": -0.6103906082864401,
+    "p05": 3.2475780830590333,
+    "median": 27.782646381697738
+   },
+   "talus_tibia_min": 0.3196181330376295,
+   "distal_tibiofibular": {
+    "min": 1.7582629265571275,
+    "p05": 2.9206632401023387,
+    "median": 13.991442099198405
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6862852245900178,
+    "p05": 1.6159922295052151,
+    "median": 15.901439245220955
+   },
+   "knee_lat_vs_foot_axis_mm": 69.24306784981295
+  },
+  {
+   "axis": "fit",
+   "variant": "er1",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 1,
+   "amp_mm": 0,
+   "delta": 40,
+   "talus_tibia_roi_min": 0.7680251943382569,
+   "excursion_ap_mm": 1.4638709152671985,
+   "fib_rot_deg": 0.9999998349458455,
+   "excursion_ml_mm": -0.08213350976973216,
+   "excursion_total_mm": 1.4664271570653336,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.017404159005585517,
+   "talus_fibula": {
+    "min": -0.7666957187451569,
+    "p05": 3.309508093996864,
+    "median": 27.67677105644355
+   },
+   "talus_tibia_min": -0.7453285918296475,
+   "distal_tibiofibular": {
+    "min": 1.7582629265571275,
+    "p05": 2.9206632401023387,
+    "median": 13.991442099198405
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6862852245900178,
+    "p05": 1.6159922295052151,
+    "median": 15.901439245220955
+   },
+   "knee_lat_vs_foot_axis_mm": 79.79969871286315
+  },
+  {
+   "axis": "fit",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 0,
+   "talus_tibia_roi_min": 1.1492817362531014,
+   "excursion_ap_mm": 0.0,
+   "fib_rot_deg": 0.0,
+   "excursion_ml_mm": 0.0,
+   "excursion_total_mm": 0.0,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.0,
+   "talus_fibula": {
+    "min": 1.4006880450761023,
+    "p05": 3.3422556380288744,
+    "median": 28.299050155397317
+   },
+   "talus_tibia_min": 1.1492817362531014,
+   "distal_tibiofibular": {
+    "min": 1.6493071325520334,
+    "p05": 2.8844606718041494,
+    "median": 13.935387095616136
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7450382543385486,
+    "p05": 1.6274747592170489,
+    "median": 15.900170628884231
+   },
+   "knee_lat_vs_foot_axis_mm": -19.22345937273371
+  },
+  {
+   "axis": "fit",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 10,
+   "talus_tibia_roi_min": 1.2710692982859582,
+   "excursion_ap_mm": 0.75886332343075,
+   "fib_rot_deg": 0.5185182001922577,
+   "excursion_ml_mm": -0.04577495779535184,
+   "excursion_total_mm": 0.7603766932045191,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.009024676475686867,
+   "talus_fibula": {
+    "min": 0.9694722166502425,
+    "p05": 3.230016053112843,
+    "median": 28.26176468446657
+   },
+   "talus_tibia_min": 1.2710692982859582,
+   "distal_tibiofibular": {
+    "min": 1.7045695262364624,
+    "p05": 2.9119136962114647,
+    "median": 13.948025161485287
+   },
+   "proximal_tibiofibular": {
+    "min": 0.7133193272835777,
+    "p05": 1.6187042504018692,
+    "median": 15.888950851329753
+   },
+   "knee_lat_vs_foot_axis_mm": 7.779740930200258
+  },
+  {
+   "axis": "fit",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 20,
+   "talus_tibia_roi_min": 1.420725340254375,
+   "excursion_ap_mm": 2.1691633185418713,
+   "fib_rot_deg": 1.4814813700749978,
+   "excursion_ml_mm": -0.11257031214093755,
+   "excursion_total_mm": 2.1724517320155337,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.025782481694084838,
+   "talus_fibula": {
+    "min": 0.49480767865233233,
+    "p05": 3.2536365044086986,
+    "median": 28.18928957245581
+   },
+   "talus_tibia_min": 1.420725340254375,
+   "distal_tibiofibular": {
+    "min": 1.81403445854703,
+    "p05": 2.9316624291504896,
+    "median": 13.975114837542378
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6618761084958752,
+    "p05": 1.6194767290973429,
+    "median": 15.919446087562912
+   },
+   "knee_lat_vs_foot_axis_mm": 33.749245652525
+  },
+  {
+   "axis": "fit",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 25,
+   "talus_tibia_roi_min": 1.3034678838736298,
+   "excursion_ap_mm": 2.711858459151352,
+   "fib_rot_deg": 1.8518517627303988,
+   "excursion_ml_mm": -0.131952278878511,
+   "excursion_total_mm": 2.715522112877935,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.032226184419588584,
+   "talus_fibula": {
+    "min": 0.1773855858982765,
+    "p05": 3.3053148243260537,
+    "median": 28.107842708168455
+   },
+   "talus_tibia_min": 1.3034678838736298,
+   "distal_tibiofibular": {
+    "min": 1.8582301059614992,
+    "p05": 2.9516388272620095,
+    "median": 13.982454023165975
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6450756002158283,
+    "p05": 1.6198530933153958,
+    "median": 15.933611209470216
+   },
+   "knee_lat_vs_foot_axis_mm": 46.10079056608585
+  },
+  {
+   "axis": "fit",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 28,
+   "talus_tibia_roi_min": 1.1827007079122756,
+   "excursion_ap_mm": 2.891625859927583,
+   "fib_rot_deg": 1.9745184349351286,
+   "excursion_ml_mm": -0.13759871715677308,
+   "excursion_total_mm": 2.8953810483076903,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.034360064168274404,
+   "talus_fibula": {
+    "min": -0.43023339957588747,
+    "p05": 3.3131980119512567,
+    "median": 28.0602967866313
+   },
+   "talus_tibia_min": 1.1378490599603974,
+   "distal_tibiofibular": {
+    "min": 1.8731001886645033,
+    "p05": 2.9534828803618045,
+    "median": 13.985911665768175
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6399169606285274,
+    "p05": 1.6203099846473563,
+    "median": 15.943529857982575
+   },
+   "knee_lat_vs_foot_axis_mm": 53.25485786724267
+  },
+  {
+   "axis": "fit",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 30,
+   "talus_tibia_roi_min": 1.1247163940393254,
+   "excursion_ap_mm": 2.9289703718939433,
+   "fib_rot_deg": 1.9999999174820438,
+   "excursion_ml_mm": -0.13872340249343462,
+   "excursion_total_mm": 2.932742640025154,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.03480331500588985,
+   "talus_fibula": {
+    "min": -0.4079002730472767,
+    "p05": 3.320948992882883,
+    "median": 28.03634103277892
+   },
+   "talus_tibia_min": 0.9441946924769627,
+   "distal_tibiofibular": {
+    "min": 1.8762031590609922,
+    "p05": 2.95195363158663,
+    "median": 13.98273747348625
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6388715741623284,
+    "p05": 1.6204628159448566,
+    "median": 15.945594543140633
+   },
+   "knee_lat_vs_foot_axis_mm": 57.9543265569266
+  },
+  {
+   "axis": "fit",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 35,
+   "talus_tibia_roi_min": 0.8118945748199067,
+   "excursion_ap_mm": 2.9289703718939433,
+   "fib_rot_deg": 1.9999999174820438,
+   "excursion_ml_mm": -0.13872340249343462,
+   "excursion_total_mm": 2.932742640025154,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.03480331500588986,
+   "talus_fibula": {
+    "min": -0.6193366400776684,
+    "p05": 3.323069653083292,
+    "median": 27.889081381576517
+   },
+   "talus_tibia_min": 0.3196181330376295,
+   "distal_tibiofibular": {
+    "min": 1.8762031590609922,
+    "p05": 2.9519536315866315,
+    "median": 13.98273747348625
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6388715741623284,
+    "p05": 1.6204628159448566,
+    "median": 15.945594543140633
+   },
+   "knee_lat_vs_foot_axis_mm": 69.24306784981295
+  },
+  {
+   "axis": "fit",
+   "variant": "er2",
+   "ml_mm": 0,
+   "posterior_mm": 0,
+   "er_deg": 2,
+   "amp_mm": 0,
+   "delta": 40,
+   "talus_tibia_roi_min": 0.7680251943382569,
+   "excursion_ap_mm": 2.9289703718939433,
+   "fib_rot_deg": 1.9999999174820438,
+   "excursion_ml_mm": -0.13872340249343462,
+   "excursion_total_mm": 2.932742640025154,
+   "talus_unchanged_max_abs": 0.0,
+   "fib_rot_unchanged_max_abs": 0.03480331500588986,
+   "talus_fibula": {
+    "min": -0.7758879878003561,
+    "p05": 3.34561387730179,
+    "median": 27.760274526920448
+   },
+   "talus_tibia_min": -0.7453285918296475,
+   "distal_tibiofibular": {
+    "min": 1.8762031590609922,
+    "p05": 2.9519536315866315,
+    "median": 13.98273747348625
+   },
+   "proximal_tibiofibular": {
+    "min": 0.6388715741623284,
+    "p05": 1.6204628159448566,
+    "median": 15.945594543140633
+   },
+   "knee_lat_vs_foot_axis_mm": 79.79969871286315
+  }
+ ]
+}

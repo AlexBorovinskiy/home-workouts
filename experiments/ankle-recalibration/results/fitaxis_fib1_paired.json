@@ -1,0 +1,83 @@
+{
+ "replay": {
+  "first_residual_fail": [
+   0.0,
+   [
+    0.0,
+    0.0,
+    12.07,
+    -0.09
+   ]
+  ],
+  "last_ok_k": 15.25,
+  "last_ok_drop": 56.4611450493403,
+  "first_contact_fail": [
+   38.75,
+   "tibia",
+   -0.39
+  ],
+  "deepest": {
+   "knee_flex": 73.60307505266786,
+   "tibrot": -4.334470776664871,
+   "trunk": 59.36250832253926,
+   "hip_flex": 113.66581668970466,
+   "pelvis_drop_mm": 205.84370064511904,
+   "residual_mm": 2.7755575615628914e-14
+  },
+  "knee_lat_max": 139.3563455545826
+ },
+ "fitaxis_chk": {
+  "first_residual_fail": [
+   0.0,
+   [
+    0.0,
+    0.0,
+    12.07,
+    -0.09
+   ]
+  ],
+  "last_ok_k": 21.25,
+  "last_ok_drop": 122.3899172375833,
+  "first_contact_fail": [
+   27.75,
+   "fibula",
+   -0.45
+  ],
+  "deepest": {
+   "knee_flex": 90.62823477678856,
+   "tibrot": -5.01764269258102,
+   "trunk": 55.489140597088685,
+   "hip_flex": 119.5239316956352,
+   "pelvis_drop_mm": 291.2513586788836,
+   "residual_mm": 2.2620794126737565e-12
+  },
+  "knee_lat_max": 72.17113326233142
+ },
+ "fitaxis_fib1": {
+  "first_residual_fail": [
+   0.0,
+   [
+    0.0,
+    0.0,
+    12.07,
+    -0.09
+   ]
+  ],
+  "last_ok_k": 21.25,
+  "last_ok_drop": 122.3899172375833,
+  "first_contact_fail": [
+   36.25,
+   "tibia",
+   -0.26
+  ],
+  "deepest": {
+   "knee_flex": 90.62823477678856,
+   "tibrot": -5.01764269258102,
+   "trunk": 55.489140597088685,
+   "hip_flex": 119.5239316956352,
+   "pelvis_drop_mm": 291.2513586788836,
+   "residual_mm": 2.2620794126737565e-12
+  },
+  "knee_lat_max": 97.69643245139082
+ }
+}

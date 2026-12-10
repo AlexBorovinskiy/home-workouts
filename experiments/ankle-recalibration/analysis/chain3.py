@@ -53,10 +53,27 @@ class Chain3(Chain):
     def fib_exc(s_,rot):
         # ANATOMY-ANKLE-01B (ANATOMY 2.0 #3 7579510946): experimental rigid lateral fibular excursion along tibial anatomical ML,
         # zero at stance FIB_EXC_R0, smooth ramp s=3u^2-2u^3, u=clamp((rot-R0)/FIB_EXC_RAMP_DEG,0,1). Moves the FIBULA ONLY.
-        a=float(os.environ.get('FIB_EXC_MM','0'))/1000
-        if a==0: return np.eye(4)
+        # extended (ANATOMY 2.0 #3 7580916397): x' = p + R(a, s*ER)(x - p) + s*(-POST*AP + ML*ml), p = proximal tibiofibular
+        # facet centroid of the fibula at stance, a = fibular shaft PCA axis, ER positive = anterior surface turns outward.
+        a=float(os.environ.get('FIB_EXC_MM','0'))/1000; po=float(os.environ.get('FIB_POST_MM','0'))/1000; er=float(os.environ.get('FIB_ER_DEG','0'))
+        if a==0 and po==0 and er==0: return np.eye(4)
         u=min(1.0,max(0.0,(rot-float(os.environ['FIB_EXC_R0']))/float(os.environ.get('FIB_EXC_RAMP_DEG','30')))); sm=3*u*u-2*u**3
-        M=np.eye(4); M[:3,3]=s_.tib_ml()[0]*a*sm; return M
+        ml,sh=s_.tib_ml(); ap,fa,p=s_.fib_frame()
+        M=rot_about(fa,p,er*sm) if er else np.eye(4)
+        M=M.copy(); M[:3,3]+=sm*(a*ml-po*ap); return M
+    def fib_frame(s_):
+        if not hasattr(s_,'_fib_frame'):
+            ml,sh=s_.tib_ml(); ap=np.cross(sh,ml); ap/=np.linalg.norm(ap)
+            ap=ap if ap@s_.fwd>0 else -ap
+            F=mesh('fibula',s_.s).reshape(-1,3); c=F.mean(0); fa=np.linalg.svd(F-c,full_matrices=False)[2][0]
+            T=mesh('tibia',s_.s).reshape(-1,3); from scipy.spatial import cKDTree as _K
+            Fw=tf(s_.A0[1],F); Tw=tf(s_.A0[0],T); y=(Fw-Fw.mean(0))@sh; prox=Fw[y>y.max()-0.06]
+            d,_=_K(Tw).query(prox); p=prox[d<0.003].mean(0)
+            faw=s_.A0[1][:3,:3]@fa
+            # sign: positive rotation turns the anterior direction toward the outward ML
+            faw=faw if np.cross(faw,ap)@ml>0 else -faw
+            s_._fib_frame=(ap,faw,p)
+        return s_._fib_frame
     def fib_ref(s_,rot): return s_.fib_exc(rot)@s_.shift(rot)@s_.A0[1]
     def world3(s_,rot,phi,psi):
         tal,cal,fore=s_.rel3(rot,phi,psi); W=s_.L.Tcal@np.linalg.inv(fore)
@@ -71,6 +88,9 @@ class Chain3(Chain):
             a,_,_=signed_gap(talm,tal,fib,Mf,maskB=s_.J.mf); b,_,_=signed_gap(fib,Mf,talm,tal,maskA=s_.J.mf); gf=min(a.min(),b.min())*1e3
         else:
             gt,gf,_=s_.J.gap(tal)
+            E=Mf@np.linalg.inv(s_.A0[1])
+            if np.abs(E-np.eye(4)).max()>1e-15:      # experimental fibular motion (fib_exc): talus-fibula gap in the moved-fibula frame
+                _,gf,_=s_.J.gap(np.linalg.inv(E)@tal)
         return dict(tibia=gt,fibula=gf,talus_calc=s_.tc.gap(tal,cal),talus_nav=s_.tn.gap(tal,fore),
                     calc_cuboid=s_.cc.gap(cal,fore),calc_nav=s_.cn.gap(cal,fore),calc_fibula=s_.cfib.gap(cal,Mf))
 def sweep3(C,rot0,kmax=45,step=1.0,heel_tol_mm=0.0):
