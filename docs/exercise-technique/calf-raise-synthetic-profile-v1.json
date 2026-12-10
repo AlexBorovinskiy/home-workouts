@@ -1,0 +1,941 @@
+{
+  "schema": "trainer.exercise.synthetic.v1",
+  "exercise": "bilateral standing calf raise",
+  "classification": "synthetic engineering fixture, not measured or clinical limits",
+  "source": "No empirical numeric source asserted; geometry and timing chosen for test only",
+  "recommendations": [
+    "symmetrical forefoot support, controlled rise and lowering, knees softly extended, upright trunk; avoid bouncing"
+  ],
+  "units": {
+    "t": "s",
+    "heel_rise_mm": "mm",
+    "angles": "deg"
+  },
+  "geometry": "ideal rigid 160 mm heel-to-pivot segment initially horizontal; heel rise = L sin(delta); not anatomical ankle-to-MTP mapping",
+  "symmetry": "same targets both sides",
+  "support": "forefoot fixed; toe articulation and balance solver not modeled",
+  "rows": [
+    {
+      "t": 0,
+      "phase": "start",
+      "ankle_plantarflexion_delta_deg": 0,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 0,
+      "forefoot_contact": true,
+      "heel_contact": true
+    },
+    {
+      "t": 0.04,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 0.052385185185185194,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 0.1462870133387134,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.08,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 0.2057481481481482,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 0.5745559835772239,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.12,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 0.4544,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 1.268910877446718,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.16,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 0.792651851851852,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 2.213430935487727,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.2,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 1.214814814814815,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 3.3921487630260794,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.24,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 1.7152,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 4.789026611141872,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.28,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 2.2881185185185187,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 6.387934041337303,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.32,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 2.927881481481482,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 8.17262952453833,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.36,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 3.6288,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 10.126747924144299,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.4,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 4.385185185185185,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 12.233795252861572,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.44,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 5.1913481481481485,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 14.477151573317698,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.48,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 6.0416,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 16.840082432872507,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.52,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 6.930251851851852,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 19.30575878418055,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.56,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 7.851614814814815,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 21.85728494604028,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.6,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 8.799999999999999,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 24.477733805446086,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.64,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 9.76971851851852,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 27.150188153353355,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.68,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 10.755081481481483,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 29.857786785348868,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.72,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 11.750399999999999,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 32.58377378592375,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.76,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 12.749985185185187,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 35.31154925277867,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.8,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 13.748148148148148,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 38.0247196064637,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.84,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 14.739199999999997,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 40.70714557095799,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.88,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 15.717451851851852,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 43.342985902110904,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.92,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 16.677214814814818,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 45.91673498204304,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 0.96,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 17.6128,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 48.413252486772116,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 18.51851851851852,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 50.81778346896853,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.04,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 19.38868148148148,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 53.11596737483757,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.08,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 20.2176,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 55.29383473030399,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.12,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 20.99958518518519,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 57.337790483461035,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.16,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 21.72894814814815,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 59.23458327429293,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.2,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 22.4,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 60.97126021604385,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.24,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 23.007051851851852,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 62.53510711303106,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.28,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 23.544414814814818,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 63.913574405899695,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.32,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 24.0064,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 65.09418952723058,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.36,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 24.38731851851852,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 66.0644567694442,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.4,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 24.681481481481484,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 66.81174621614157,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.44,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 24.8832,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.323173772194,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.48,
+      "phase": "rise",
+      "ankle_plantarflexion_delta_deg": 24.986785185185187,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.58547485364869,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.52,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.56,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.6,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.64,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.68,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.72,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.76,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.8,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.84,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.88,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.92,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 1.96,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2,
+      "phase": "hold",
+      "ankle_plantarflexion_delta_deg": 25,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.61892187851191,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.04,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 24.970399999999998,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.54399855021344,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.08,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 24.8832,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 67.323173772194,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.12,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 24.7408,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 66.96222581233333,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.16,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 24.545599999999997,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 66.46677155961171,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.2,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 24.3,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 65.84229737681741,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.24,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 24.0064,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 65.09418952723058,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.28,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 23.6672,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 64.22776372686732,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.32,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 23.2848,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 63.24829343420464,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.36,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 22.861600000000003,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 62.161036545463986,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.4,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 22.400000000000002,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 60.97126021604385,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.44,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 21.902400000000004,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 59.684263578031334,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.48,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 21.371199999999998,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 58.30539817028977,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.52,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 20.808799999999998,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 56.840085941733165,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.56,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 20.2176,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 55.29383473030399,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.6,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 19.599999999999998,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 53.672251160040794,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.64,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 18.958399999999997,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 51.98105093655332,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.68,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 18.295199999999998,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 50.22606655725112,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.72,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 17.612799999999996,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 48.413252486772095,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.76,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 16.913600000000002,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 46.54868788015513,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.8,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 16.200000000000003,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 44.638576966276695,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.84,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 15.474400000000003,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 42.68924723177716,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.88,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 14.739200000000002,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 40.70714557095802,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.92,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 13.9968,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 38.698832589749045,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 2.96,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 13.249600000000001,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 36.67097527162503,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 12.5,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 34.63033823009646,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.04,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 11.750399999999999,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 32.58377378592375,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.08,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 11.003199999999998,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 30.53821111733329,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.12,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 10.2608,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 28.50064473809897,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.16,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 9.525599999999997,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 26.478122561266517,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.2,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 8.799999999999997,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 24.47773380544608,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.24,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 8.086399999999996,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 22.506596995913736,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.28,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 7.3872000000000035,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 20.571848304213518,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.32,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 6.704800000000002,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 18.680630457533624,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.36,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 6.0416000000000025,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 16.840082432872514,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.4,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 5.400000000000001,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 15.057330130962294,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.44,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 4.782400000000001,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 13.339478201156723,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.48,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 4.1912,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 11.693603161106838,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.52,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 3.6288,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 10.126747924144299,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.56,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 3.0975999999999995,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 8.64591781297703,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.6,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 2.5999999999999988,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 7.258078100680602,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.64,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 2.1383999999999985,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 5.970153079139735,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.68,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 1.7151999999999983,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 4.789026611141868,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.72,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 1.3327999999999982,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 3.7215440753133726,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.76,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 0.9936000000000018,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 2.7745155630599214,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.8,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 0.7000000000000012,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 1.95472013363955,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.84,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 0.4544000000000008,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 1.2689108774467202,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.88,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 0.25920000000000043,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 0.7238204784763874,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.92,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 0.11680000000000021,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 0.3261669047059168,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 3.96,
+      "phase": "lower",
+      "ankle_plantarflexion_delta_deg": 0.029600000000000053,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 0.08265878969760117,
+      "forefoot_contact": true,
+      "heel_contact": false
+    },
+    {
+      "t": 4,
+      "phase": "end",
+      "ankle_plantarflexion_delta_deg": 0,
+      "knee_flexion_deg": 5,
+      "heel_rise_mm": 0,
+      "forefoot_contact": true,
+      "heel_contact": true
+    }
+  ],
+  "checks": {
+    "count": true,
+    "return": true,
+    "hold": true,
+    "monotonic": true,
+    "nonnegative": true,
+    "negative_control": true
+  },
+  "limitations": [
+    "No force, COM, toe flexion or donor registration; no physiological ROM claim",
+    "P0 visual acceptance remains open; engineering owns actual geometry"
+  ],
+  "next": "validate against primary heel-rise motion data and agree contact/angle conventions with leads"
+}
