@@ -1,0 +1,206 @@
+{
+ "schema": "claude-standing-tripod/1",
+ "floor": {
+  "y_m": -0.9638010885490839,
+  "definition": "explicit horizontal plane, stance-fixed nominal floor of the fit export",
+  "world": "solver world = export world in y"
+ },
+ "support_thresholds": {
+  "gapMm": 5,
+  "penetrationMm": 0.02
+ },
+ "morphology": "nominal",
+ "control": {
+  "rot": 20.924932399158468,
+  "stj": 32.741741657365644,
+  "heel_roll": 27.350167949505728,
+  "knee_f": -1.9596761376836693,
+  "stance_dz_mm": -123.35799999995038,
+  "extra_toe_out_deg": -1.2674999996996814
+ },
+ "support": {
+  "mode": "foot_length_fraction",
+  "fraction": 0.42,
+  "heel_back_from_HEEL_mm": -24.28283285866957,
+  "toe_tip_from_HEEL_mm": 196.54065037793552,
+  "foot_length_bony_mm": 220.82348323660509,
+  "legacy_comx0": 0.0175527304041406,
+  "legacy_fraction": -0.05072344774138785,
+  "new_x": 0.11342184808238773
+ },
+ "residual_note": "standing residuals: [knee f+2 deg, A deg, hip z cm, COM-support cm, knee-over-foot cm]; region gaps mm above floor",
+ "rows": [
+  {
+   "stage": "control",
+   "weights": {
+    "A_W": 0.1,
+    "KOF_W": 0.3
+   },
+   "grounding": {
+    "roll_deg": 0.0,
+    "pitch_deg": 0.0,
+    "yaw_deg": 0.0,
+    "h_mm": 0.0
+   },
+   "toe_out_change_deg": 0.0,
+   "x": {
+    "rot": 20.924932399158468,
+    "stj": 32.741741657365644,
+    "heel_roll": 27.350167949505728,
+    "knee_f": -1.9596761376836693
+   },
+   "stance_relative": {
+    "rot": 0.0,
+    "stj": 0.0,
+    "heel_roll": 0.0,
+    "knee_f": 0.0
+   },
+   "standing_residuals": {
+    "shank_or_knee_deg": 0.04032386231633067,
+    "A_deg": -0.6594712383087252,
+    "hip_z_cm": 0.12070031254429736,
+    "COM_support_cm": -0.08931396799153057,
+    "knee_over_foot_cm": -0.5767037811820113
+   },
+   "region_gaps_mm": {
+    "heel": 10.224388023264197,
+    "mt1": 10.945107827721845,
+    "mt5": 0.0
+   },
+   "region_criterion_met": false,
+   "surface_min_mm": 10.122663409889654,
+   "surface_min_bone": "metatarsal_5",
+   "surface_no_penetration": true,
+   "joint_gaps_mm": {
+    "tibia": 1.1492817361996999,
+    "fibula": 1.4006880422807029,
+    "talus_calc": 0.7190469618779338,
+    "talus_nav": 0.7489960831202522,
+    "calc_cuboid": 3.122736338805762,
+    "calc_nav": 4.395270200469179,
+    "calc_fibula": 18.37275339502235
+   },
+   "joint_min_gap_mm": 0.7190469618779338,
+   "joint_limiter": "talus_calc",
+   "active_bounds": []
+  },
+  {
+   "stage": "R_rigid_foot",
+   "weights": {
+    "A_W": 0.1,
+    "KOF_W": 0.3
+   },
+   "grounding": {
+    "roll_deg": -9.868113903031603,
+    "pitch_deg": 2.295904988540347,
+    "yaw_deg": -6.337895078576814e-16,
+    "h_mm": -9.925288884760159
+   },
+   "toe_out_change_deg": 3.552713678800501e-15,
+   "x": {
+    "rot": 29.515568414047856,
+    "stj": 32.741741657365644,
+    "heel_roll": 27.350167949505728,
+    "knee_f": -6.154637167704884
+   },
+   "stance_relative": {
+    "rot": 8.590636014889387,
+    "stj": 0.0,
+    "heel_roll": 0.0,
+    "knee_f": -4.194961030021215
+   },
+   "standing_residuals": {
+    "shank_or_knee_deg": -4.154637167704884,
+    "A_deg": -0.7296724262491591,
+    "hip_z_cm": -7.853342788628889,
+    "COM_support_cm": 8.250564387580958,
+    "knee_over_foot_cm": -2.4102951499895227
+   },
+   "region_gaps_mm": {
+    "heel": -2.8754776337791554e-11,
+    "mt1": -1.7763568394002505e-11,
+    "mt5": -1.1879386363489175e-11
+   },
+   "region_criterion_met": true,
+   "surface_min_mm": 9.27922105350143,
+   "surface_min_bone": "metatarsal_4",
+   "surface_no_penetration": true,
+   "joint_gaps_mm": {
+    "tibia": 1.2134109696896356,
+    "fibula": 1.0154325821949248,
+    "talus_calc": 0.7190469618781796,
+    "talus_nav": 0.7489960831200506,
+    "calc_cuboid": 3.1227363388054394,
+    "calc_nav": 4.395270200469132,
+    "calc_fibula": 18.460073036561894
+   },
+   "joint_min_gap_mm": 0.7190469618781796,
+   "joint_limiter": "talus_calc",
+   "active_bounds": [],
+   "note": "G from the three contacts at control phi/psi; rot,f re-solved"
+  },
+  {
+   "stage": "F_existing_dofs",
+   "weights": {
+    "A_W": 0.1,
+    "KOF_W": 0.3
+   },
+   "grounding": {
+    "roll_deg": -9.65443420186214,
+    "pitch_deg": 2.286972428862694,
+    "yaw_deg": -0.06346781627231117,
+    "h_mm": -9.797035639446543
+   },
+   "toe_out_change_deg": 0.06346781627230769,
+   "x": {
+    "rot": 20.012218909682016,
+    "stj": 39.99999999999999,
+    "heel_roll": 17.68159895747687,
+    "knee_f": -1.9924310606247981
+   },
+   "stance_relative": {
+    "rot": -0.9127134894764524,
+    "stj": 7.258258342634349,
+    "heel_roll": -9.66856899202886,
+    "knee_f": -0.032754922941128806
+   },
+   "standing_residuals": {
+    "shank_or_knee_deg": 0.007568939375201866,
+    "A_deg": 0.5355911417353323,
+    "hip_z_cm": 0.051534575527509285,
+    "COM_support_cm": -0.010921013614050012,
+    "knee_over_foot_cm": -0.6762127139649456
+   },
+   "region_gaps_mm": {
+    "heel": 0.25003641828391654,
+    "mt1": 0.25075191648826767,
+    "mt5": -3.1533391120497356e-05
+   },
+   "region_criterion_met": true,
+   "surface_min_mm": 9.352667635655232,
+   "surface_min_bone": "metatarsal_4",
+   "surface_no_penetration": true,
+   "joint_gaps_mm": {
+    "tibia": 1.1219507128549895,
+    "fibula": 1.4479037694084436,
+    "talus_calc": 0.9271390159935918,
+    "talus_nav": 0.21818215553034673,
+    "calc_cuboid": 3.3499239931955858,
+    "calc_nav": 4.866650485511565,
+    "calc_fibula": 16.840516594895025
+   },
+   "joint_min_gap_mm": 0.21818215553034673,
+   "joint_limiter": "talus_nav",
+   "active_bounds": [
+    "stj"
+   ],
+   "note": "G, rot, stj, heel_roll, knee_f jointly; stj/heel_roll bounds unchanged",
+   "contact_w": 1.0,
+   "excursion_w": 0.02,
+   "contact_band_mm": [
+    0,
+    0.25
+   ]
+  }
+ ]
+}
