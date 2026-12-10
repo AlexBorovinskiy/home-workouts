@@ -1,7 +1,16 @@
 // ENGINEER-GEOMETRY-01 v0.1; Node.js CLI, mm, row-major local-to-world rigid matrices.
 // Input: {toleranceMm, contacts:[{id,segment,point,plane:{origin,normal}}],frames:[{t,active:[id],matrices:{segment:[16 numbers]}}]}
 // Fixed world support planes; each activation starts a new tangential reference.
+// Optional rigid preflight; explicit row-major input, no automatic reflection repair.
+function rigidPreflight(m,tol){
+ let e=0;
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++){let s=0;for(let k=0;k<3;k++)s+=m[4*i+k]*m[4*j+k];e=Math.max(e,Math.abs(s-(i===j?1:0)));}
+ const [a,b,c,,d,e1,f,,g,h,i]=m;
+ const det=a*(e1*i-f*h)-b*(d*i-f*g)+c*(d*h-e1*g);
+ return e<=tol&&Math.abs(det-1)<=tol;
+}
 function validate(d){
+ const rt=d.rigidTolerance;if(rt!==undefined&&(!Number.isFinite(rt)||rt<=0||rt>=1))throw Error('invalid rigidTolerance');
  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0), sub=(a,b)=>a.map((x,i)=>x-b[i]), norm=a=>Math.hypot(...a);
  const vec=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite);
  const tol=d.toleranceMm;if(!Number.isFinite(tol)||tol<0||!d.frames.length||!d.contacts.length)throw Error("invalid input");
@@ -12,6 +21,7 @@ function validate(d){
  if(!Number.isFinite(f.t)||f.t<=prev||!Array.isArray(f.active)||f.active.some(x=>!ids.has(x)))throw Error("invalid frame");prev=f.t;
  const rows=d.contacts.map(c=>{
  const m=f.matrices[c.segment];if(!Array.isArray(m)||m.length!==16||!m.every(Number.isFinite)||m.slice(12).some((x,i)=>Math.abs(x-[0,0,0,1][i])>1e-8))throw Error("invalid matrix");
+ if(rt!==undefined&&!rigidPreflight(m,rt))throw Error("non-rigid matrix: "+c.segment+" at "+f.t);
  const p=[0,1,2].map(i=>dot(m.slice(i*4,i*4+3),c.point)+m[i*4+3]);
  const n=c.plane.normal, gap=dot(sub(p,c.plane.origin),n), active=f.active.includes(c.id);
  if(!active)refs.delete(c.id);else if(!refs.has(c.id))refs.set(c.id,p);
@@ -45,4 +55,9 @@ function scheduleTests(){
  const run=(release,allowed)=>{const d={toleranceMm:.1,contacts,expectedSchedule:allowed?[{start:0,end:1,active:ids},{start:1,end:2,active:reduced},{start:2,end:3,active:ids}]:[{start:0,end:3,active:ids}],frames:[{t:0,active:ids,matrices:base},{t:1,active:release?reduced:ids,matrices:release?{...base,HL:mat(10)}:base},{t:2,active:ids,matrices:base}]};return validateExpected(d)[1];};
  return [["fixed",run(false,false),false],["hidden lift",run(true,false),true],["authorized release",run(true,true),false],["unexpected contact",run(false,true),true]].map(([name,r,expected])=>({name,pass:r.fail===expected,missing:r.missing,unexpected:r.unexpected,lift:r.contacts.find(c=>c.id==="HL").lift}));
 }
-if(typeof require!=="undefined"&&require.main===module){const fs=require("fs");const out=process.argv[2]==="--selftest"?[...selftest(),...scheduleTests()]:validateExpected(JSON.parse(fs.readFileSync(process.argv[2],"utf8")));console.log(JSON.stringify(out,null,2));if(out.some(x=>x.pass===false||x.fail===true))process.exitCode=1;}
+function rigidTests(){
+ const base=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+ const cases=[["identity",base,true],["rotation",[0,-1,0,0,1,0,0,0,0,0,1,0,0,0,0,1],true],...[[0,-1],[0,2],[1,.1]].map(([i,v])=>{const m=base.slice();m[i]=v;return ["mutation "+i+"="+v,m,false]})];
+ return cases.map(([name,m,expected])=>{let actual=true;try{validateExpected({rigidTolerance:1e-6,toleranceMm:.1,contacts:[{id:"A",segment:"A",point:[0,0,0],plane:{origin:[0,0,0],normal:[0,1,0]}}],expectedSchedule:[{start:0,end:1,active:["A"]}],frames:[{t:0,active:["A"],matrices:{A:m}}]});}catch(e){if(!String(e).includes("non-rigid matrix"))throw e;actual=false;}return {name,expected,actual,pass:expected===actual};});
+}
+if(typeof require!=="undefined"&&require.main===module){const fs=require("fs");const out=process.argv[2]==="--selftest"?[...selftest(),...scheduleTests(),...rigidTests()]:validateExpected(JSON.parse(fs.readFileSync(process.argv[2],"utf8")));console.log(JSON.stringify(out,null,2));if(out.some(x=>x.pass===false||x.fail===true))process.exitCode=1;}
