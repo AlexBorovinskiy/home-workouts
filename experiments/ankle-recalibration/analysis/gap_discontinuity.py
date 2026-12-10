@@ -5,7 +5,7 @@ g3 talus samples -> fibula, g4 fibula samples -> talus (fibula in the moved fram
 Talus relative to the tibia depends on the talocrural scalar only (rel3: Rn @ A0[2]); the bracket [k_A, k_B] is swept in
 0.025 deg steps of rot with the same fixed samples. Per step and direction: proxy min, winning sample id, unsigned distance,
 sign, nearest target vertex id and its normal. For the 30 lowest proxy samples of each direction, the exact unsigned
-point-to-triangle distance to the full target mesh and an inside test by generalized winding number (closed mesh) give an
+point-to-triangle distance to the full target mesh (certified pruning, ENGINEER 7599259788) and an inside test by generalized winding number (closed mesh) give an
 exact signed distance; reported alongside. Env as the source squat. Run: KA=25.75 KB=26 ROT0=... OUT=... python3 analysis/gap_discontinuity.py"""
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); ROOT = os.path.join(HERE, '..')
@@ -36,9 +36,12 @@ def winding(p, T):   # generalized winding number of point p w.r.t. triangles T 
     num = np.einsum('ij,ij->i', a, np.cross(b, c)); den = la * lb * lc + (a * b).sum(1) * lc + (b * c).sum(1) * la + (c * a).sum(1) * lb
     return float(np.arctan2(num, den).sum() / (2 * np.pi))
 def exact_signed(P, Sm, M):   # points P (world), target surf Sm placed by M
-    V, N, F = Sm; T = tf(M, V)[F]; cen = T.mean(1); from scipy.spatial import cKDTree; tr = cKDTree(cen); out = []
+    # certified pruning (ENGINEER 7599259788): U = distance to the triangle of the nearest centroid (an upper bound); every
+    # triangle with ||p - c|| - r <= U is evaluated, r = max enclosing radius of the mesh's triangles (<= 0.96 mm here)
+    V, N, F = Sm; T = tf(M, V)[F]; cen = T.mean(1); rmax = float(np.linalg.norm(T - cen[:, None], axis=2).max()); from scipy.spatial import cKDTree; tr = cKDTree(cen); out = []
     for p in P:
-        idx = tr.query_ball_point(p, 0.008) or [tr.query(p)[1]]; idx = np.array(idx)
+        j = tr.query(p)[1]; U = float(np.linalg.norm(closest_tri(p[None], T[j:j + 1, 0], T[j:j + 1, 1], T[j:j + 1, 2])[0] - p))
+        idx = np.array(tr.query_ball_point(p, U + rmax))
         Q = closest_tri(np.repeat(p[None], len(idx), 0), T[idx, 0], T[idx, 1], T[idx, 2]); d = np.linalg.norm(Q - p, axis=1)
         inside = winding(p, T) > 0.5; out.append((-1 if inside else 1) * float(d.min()))
     return np.array(out)
@@ -65,5 +68,5 @@ for k in np.round(np.arange(KA, KB + 1e-9, 0.025), 6):
     rows.append(row); print('k %.3f | tibia proxy %.3f exact %.3f | fibula proxy %.3f exact %.3f | g1 %s g2 %s g3 %s g4 %s' % (k, row['tibia_proxy_mm'], row['tibia_exact_mm'], row['fibula_proxy_mm'], row['fibula_exact_mm'],
           *[(d['sample_id'], round(d['unsigned_mm'], 3), d['sign']) for d in (d1, d2, d3, d4)]), flush=True)
 json.dump(dict(schema='claude-gap-discontinuity/1', rot0=ROT0, bracket=[KA, KB], fib_exc=os.environ.get('FIB_EXC_MM'),
-               note='proxy = nearest-vertex distance with nearest-vertex-normal sign on the fixed Faster sample sets; exact = point-to-triangle distance (8 mm triangle neighbourhood) with generalized-winding inside test, for the 30 lowest proxy samples per direction; directions g1 talus->tibia, g2 tibia->talus, g3 talus->fibula, g4 fibula->talus',
+               note='proxy = nearest-vertex distance with nearest-vertex-normal sign on the fixed Faster sample sets; exact = point-to-triangle distance (certified pruning: all triangles with |p-c|-r <= U) with generalized-winding inside test, for the 30 lowest proxy samples per direction; directions g1 talus->tibia, g2 tibia->talus, g3 talus->fibula, g4 fibula->talus',
                rows=rows), open(os.path.join(ROOT, 'results', os.environ['OUT']), 'w'), indent=1, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o))

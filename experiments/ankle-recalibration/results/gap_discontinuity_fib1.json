@@ -6,7 +6,7 @@
   34.5
  ],
  "fib_exc": "1",
- "note": "proxy = nearest-vertex distance with nearest-vertex-normal sign on the fixed Faster sample sets; exact = point-to-triangle distance (8 mm triangle neighbourhood) with generalized-winding inside test, for the 30 lowest proxy samples per direction; directions g1 talus->tibia, g2 tibia->talus, g3 talus->fibula, g4 fibula->talus",
+ "note": "proxy = nearest-vertex distance with nearest-vertex-normal sign on the fixed Faster sample sets; exact = point-to-triangle distance (certified pruning: all triangles with |p-c|-r <= U) with generalized-winding inside test, for the 30 lowest proxy samples per direction; directions g1 talus->tibia, g2 tibia->talus, g3 talus->fibula, g4 fibula->talus",
  "rows": [
   {
    "k": 34.25,
