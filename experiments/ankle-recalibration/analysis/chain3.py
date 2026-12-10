@@ -41,7 +41,23 @@ class Chain3(Chain):
     def rel3(s_,rot,phi,psi):
         Rn=s_.tc_arthro(rot)@s_.shift(rot)@s_.tc_rot(rot); Rs=rot_about(s_.sax,s_.sc,phi); D=rot_about(s_.cax,s_.ccen,psi)
         return Rn@s_.A0[2], Rn@Rs@s_.A0[3], Rn@Rs@D@s_.A0[3]
-    def fib_ref(s_,rot): return s_.shift(rot)@s_.A0[1]
+    def tib_ml(s_):
+        # tibial anatomical medio-lateral direction, OUTWARD (toward the fibula): perpendicular to the tibial shaft (PCA of the
+        # whole tibia), from the principal in-plane direction of the proximal plateau (top 25 mm), signed toward the fibula.
+        if not hasattr(s_,'_tib_ml'):
+            T=mesh('tibia',s_.s).reshape(-1,3); c=T.mean(0); sh=np.linalg.svd(T-c,full_matrices=False)[2][0]; sh=sh if sh[1]>0 else -sh
+            top=T[(T-c)@sh>((T-c)@sh).max()-0.025]; Q=top-top.mean(0); Q=Q-np.outer(Q@sh,sh); ml=np.linalg.svd(Q,full_matrices=False)[2][0]
+            ml=ml-(ml@sh)*sh; ml/=np.linalg.norm(ml); F=mesh('fibula',s_.s).reshape(-1,3).mean(0)
+            ml=ml if (F-c)@ml>0 else -ml; s_._tib_ml=(ml,sh)
+        return s_._tib_ml
+    def fib_exc(s_,rot):
+        # ANATOMY-ANKLE-01B (ANATOMY 2.0 #3 7579510946): experimental rigid lateral fibular excursion along tibial anatomical ML,
+        # zero at stance FIB_EXC_R0, smooth ramp s=3u^2-2u^3, u=clamp((rot-R0)/FIB_EXC_RAMP_DEG,0,1). Moves the FIBULA ONLY.
+        a=float(os.environ.get('FIB_EXC_MM','0'))/1000
+        if a==0: return np.eye(4)
+        u=min(1.0,max(0.0,(rot-float(os.environ['FIB_EXC_R0']))/float(os.environ.get('FIB_EXC_RAMP_DEG','30')))); sm=3*u*u-2*u**3
+        M=np.eye(4); M[:3,3]=s_.tib_ml()[0]*a*sm; return M
+    def fib_ref(s_,rot): return s_.fib_exc(rot)@s_.shift(rot)@s_.A0[1]
     def world3(s_,rot,phi,psi):
         tal,cal,fore=s_.rel3(rot,phi,psi); W=s_.L.Tcal@np.linalg.inv(fore)
         return W@s_.A0[0], W@tal, W@cal, W
