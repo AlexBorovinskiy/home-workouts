@@ -26,8 +26,20 @@ class Chain3(Chain):
             ap=np.cross(s_.L.ax,ax); ap/=np.linalg.norm(ap); s_._tc_axes=(ax,ap)
         ax,ap=s_._tc_axes; r0=float(os.environ.get('TC_GLIDE_R0','14.0')); g=gl*min(1.0,max(0.0,(rot-r0)/35.0))
         M=np.eye(4); M[:3,3]=-ax*sp+float(os.environ.get('TC_GLIDE_SIGN','-1'))*ap*g; return M
+    def tc_axis_fit(s_):
+        # ANKLE-FITAXIS-01 (ANATOMY 2.0 #3 7578214105): family yaw=tilt=0 cylinder-fit direction, sign aligned to the
+        # selected (dorsiflexion-positive) axis; centre stays the SELECTED centre L.c.
+        if not hasattr(s_,'_ax_fit'):
+            import final as _f
+            P,N,up=_f.trochlea_points(s_.s,s_.L.J.A0); ax0,c0,R0,rms0=_f.fit_cylinder(P,np.array(_f.atlas['sides'][s_.s]['axes']['ankle']['axis']))
+            a,t,b=_f.basis(ax0); af=unit(a); af=af if af@s_.L.ax>0 else -af; s_._ax_fit=af
+        return s_._ax_fit
+    def tc_rot(s_,rot):
+        if os.environ.get('TC_AXIS','selected')!='fit': return rot_about(s_.L.ax,s_.L.c,rot)
+        r0=float(os.environ['TC_AXIS_R0'])      # bind: identical to the selected chain at rot = r0 (control stance)
+        return rot_about(s_.tc_axis_fit(),s_.L.c,rot-r0)@rot_about(s_.L.ax,s_.L.c,r0)
     def rel3(s_,rot,phi,psi):
-        Rn=s_.tc_arthro(rot)@s_.shift(rot)@rot_about(s_.L.ax,s_.L.c,rot); Rs=rot_about(s_.sax,s_.sc,phi); D=rot_about(s_.cax,s_.ccen,psi)
+        Rn=s_.tc_arthro(rot)@s_.shift(rot)@s_.tc_rot(rot); Rs=rot_about(s_.sax,s_.sc,phi); D=rot_about(s_.cax,s_.ccen,psi)
         return Rn@s_.A0[2], Rn@Rs@s_.A0[3], Rn@Rs@D@s_.A0[3]
     def fib_ref(s_,rot): return s_.shift(rot)@s_.A0[1]
     def world3(s_,rot,phi,psi):
