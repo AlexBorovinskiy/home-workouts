@@ -1,0 +1,85 @@
+{
+  "schema": "trainer.pushup.reach-calibration.v1",
+  "classification": "synthetic sensitivity analysis, not empirical or clinical",
+  "source_blob": "3f2eb14eba5b95076b0f97a54c285d74ad058e4e",
+  "geometry": {
+    "upper_arm": 0.32,
+    "forearm": 0.29,
+    "toe_to_shoulder_sagittal": 1.35
+  },
+  "wrist": [
+    1.35,
+    0.08,
+    0.23
+  ],
+  "method": "shoulder=(R*cos(t),R*sin(t),0.2); solve distance(shoulder,wrist)=sqrt(L^2+F^2+2*L*F*cos(flexion)) by 80 bisections on [0,pi/3]",
+  "rows": [
+    {
+      "elbow_flexion_deg": 5,
+      "body_pitch_deg": 29.42515506264647,
+      "shoulder": [
+        1.175847571933536,
+        0.6632363738351569,
+        0.2
+      ],
+      "distance_m": 0.609420820095464,
+      "closure_error_m": 0
+    },
+    {
+      "elbow_flexion_deg": 30,
+      "body_pitch_deg": 28.547622906950533,
+      "shoulder": [
+        1.1858672780726858,
+        0.6451502141334837,
+        0.2
+      ],
+      "distance_m": 0.5892659119127728,
+      "closure_error_m": 1.1102230246251565e-16
+    },
+    {
+      "elbow_flexion_deg": 60,
+      "body_pitch_deg": 25.909724277617872,
+      "shoulder": [
+        1.2143029028098602,
+        0.5898885150836108,
+        0.2
+      ],
+      "distance_m": 0.5284884104689525,
+      "closure_error_m": 0
+    },
+    {
+      "elbow_flexion_deg": 90,
+      "body_pitch_deg": 21.737602107658994,
+      "shoulder": [
+        1.2540011136879263,
+        0.4999812065162459,
+        0.2
+      ],
+      "distance_m": 0.43185645763378366,
+      "closure_error_m": 0
+    },
+    {
+      "elbow_flexion_deg": 100,
+      "body_pitch_deg": 20.056278769574693,
+      "shoulder": [
+        1.2681308947027814,
+        0.46297303798420414,
+        0.2
+      ],
+      "distance_m": 0.3927733420498618,
+      "closure_error_m": 0
+    }
+  ],
+  "tests": {
+    "closure": true,
+    "monotonic": true,
+    "negative_control_unreachable": true
+  },
+  "limitations": [
+    "toe-to-shoulder radius is a sagittal proxy, not full body chain",
+    "no elbow plane, wrist, scapula or toe articulation solved",
+    "5 and 100 degrees are selected engineering targets, not measured",
+    "no empirical sources verified"
+  ],
+  "next": "solve elbow circle with continuous plane, then verify fixed contacts and full cycle; obtain empirical protocol before normative claims"
+}
