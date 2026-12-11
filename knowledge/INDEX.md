@@ -5,3 +5,5 @@
 - [KB-ANK-001](anatomy/c05-ankle.md) — c05 provenance and sampled clearance (unresolved)
 - [KB-VAL-001](validation/c05.md) — c05 launch and visual acceptance (unresolved)
 - [KB-MATH-001](mathematical_models/motion-core.md) — ENGINE-01A contract (proposed)
+
+- [KB-VAL-003](validation/c05-ankle-crossing.md) — Whole-mesh ankle report (verified_within_scope; archival check only)
