@@ -10,3 +10,5 @@
 
 - [KB-VAL-004](validation/c05-ankle-crossing-revision.md) — Corrected c05 crossing report (verified_within_scope)
 - [KB-VAL-005](validation/c05-visual-samples.md) — Independent QA visual samples (unresolved)
+
+- [KB-BIO-001](biomechanics/c05-plantar-support.md) — r5 plantar support (verified_within_scope; saved-data consistency only)
