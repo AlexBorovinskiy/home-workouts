@@ -44,7 +44,7 @@ for lbl, fn in (('fit', 'boundary_poses_tripod_sup.json'), ('fit_ML1', 'boundary
     for p in json.load(open(os.path.join(ROOT, 'results', fn)))['poses']:
         B = p['bones_world_colmajor']; r = pose_check(mat(B['tibia']), mat(B['talus']), mat(B['fibula']))
         res['controls']['%s_k%.2f' % (lbl, p['k_deg'])] = r; print('control', lbl, p['k_deg'], {n: (v['crossing_pairs'], v['tested_pairs']) for n, v in r.items()}, flush=True)
-F = json.load(open(os.path.join(ROOT, 'results', 'squat_frames_v5d_r5.json')))['frames']; rows = []; seen = {}
+FRAMES = os.environ.get('FRAMES', 'squat_frames_v5d_r5.json'); F = json.load(open(os.path.join(ROOT, 'results', FRAMES)))['frames']; rows = []; seen = {}
 for i, f in enumerate(F):
     B = f['bones_right']; key = tuple(np.round(np.r_[np.array(B['talus']) - np.array(B['tibia']), np.array(B['fibula']) - np.array(B['tibia'])], 12))   # dedup on talus AND fibula (relative to the tibia world matrix entries)
     if key in seen: rows.append(dict(frame=i, t=f['t'], duplicate_of=seen[key])); continue
@@ -53,6 +53,6 @@ for i, f in enumerate(F):
     if i % 20 == 0 or r['tibia']['crossing_pairs'] or r['fibula']['crossing_pairs']: print('c05 frame', i, {n: (v['crossing_pairs'], v['tested_pairs']) for n, v in r.items()}, flush=True)
 tot = {n: sum(r[n]['crossing_pairs'] for r in rows if n in r) for n in ('tibia', 'fibula')}
 print('c05 unique poses', len(seen), 'total crossing pairs', tot)
-res.update(schema='claude-tri-crossing/1', c05_lower_limb='squat_frames_v5d_r5.json sha256 52d81a4d...', margin_m=MARGIN, unique_poses=len(seen), total_crossing_pairs=tot, rows=rows,
+res.update(schema='claude-tri-crossing/1', frames_file=FRAMES, margin_m=MARGIN, unique_poses=len(seen), total_crossing_pairs=tot, rows=rows,
            method='exact segment-triangle crossing on all triangle pairs whose bounding spheres are within MARGIN; whole meshes (no ROI, no sampling)')
-json.dump(res, open(os.path.join(ROOT, 'results', 'c05_tri_crossing.json'), 'w'), indent=1)
+json.dump(res, open(os.path.join(ROOT, 'results', os.environ.get('OUT', 'c05_tri_crossing.json')), 'w'), indent=1)
