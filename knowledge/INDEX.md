@@ -7,3 +7,6 @@
 - [KB-MATH-001](mathematical_models/motion-core.md) — ENGINE-01A contract (proposed)
 
 - [KB-VAL-003](validation/c05-ankle-crossing.md) — Whole-mesh ankle report (verified_within_scope; archival check only)
+
+- [KB-VAL-004](validation/c05-ankle-crossing-revision.md) — Corrected c05 crossing report (verified_within_scope)
+- [KB-VAL-005](validation/c05-visual-samples.md) — Independent QA visual samples (unresolved)
