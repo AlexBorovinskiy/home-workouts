@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-11",
+  "issue": 3,
+  "observed_count": 507,
+  "observed_latest_id": 7618456617,
+  "observed_latest_date": "2026-12-11T11:07:25Z",
+  "archived_comment_ids": [
+    7614299428,
+    7614442208,
+    7614509736,
+    7615291024,
+    7616525900,
+    7617542802,
+    7618456617
+  ],
+  "contiguous_cursor": null,
+  "covered_intervals": [],
+  "retrospective_complete": false,
+  "gaps": "All comments except explicitly archived IDs; branch inventory incomplete; no contiguous cursor.",
+  "checked_refs": [
+    "coord/squat-mvp-1",
+    "agent/knowledge-base",
+    "fc6e625f1a003b55b7fb164bf7a2428541f03e9e",
+    "dc17c84724bdbbced02a54368dce45168ce16aaa"
+  ],
+  "next": "Archive unprocessed release comments then historical batches; inspect trainer/QA artifacts."
+}
