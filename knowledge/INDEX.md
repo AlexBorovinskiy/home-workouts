@@ -1,0 +1,7 @@
+# Knowledge index
+
+- [KB-DEC-001](decisions/release.md) — Release and roles (verified_within_scope)
+- [RELEASE-04-CROSSING](experiments/ankle-crossing.md) — Four fixed ankle poses (verified_within_scope)
+- [KB-ANK-001](anatomy/c05-ankle.md) — c05 provenance and sampled clearance (unresolved)
+- [KB-VAL-001](validation/c05.md) — c05 launch and visual acceptance (unresolved)
+- [KB-MATH-001](mathematical_models/motion-core.md) — ENGINE-01A contract (proposed)
