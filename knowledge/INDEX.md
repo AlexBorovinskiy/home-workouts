@@ -12,3 +12,7 @@
 - [KB-VAL-005](validation/c05-visual-samples.md) — Independent QA visual samples (unresolved)
 
 - [KB-BIO-001](biomechanics/c05-plantar-support.md) — r5 plantar support (verified_within_scope; saved-data consistency only)
+
+- [KB-VAL-006](validation/c05-ascent-qa.md) — QA ascent samples (unresolved)
+- [KB-VAL-007](validation/c05-descent-trainer.md) — Trainer descent samples (unresolved)
+- [KB-BIO-002](biomechanics/c05-knee-foot-alignment.md) — Knee relative to foot axis (unresolved)
