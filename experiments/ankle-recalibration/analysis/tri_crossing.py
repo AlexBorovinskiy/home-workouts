@@ -17,7 +17,7 @@ A0 = Leg('r').A0
 S = {n: surf(n, 'r') for n in ('tibia', 'fibula', 'talus')}
 MARGIN = 0.0005
 def tris(n, M): V, N, F = S[n]; return tf(M, V)[F]
-def seg_tri(P0, P1, T, eps=1e-12):   # vectorised: segments P0->P1 (m,3) vs triangles T (m,3,3); True if they intersect
+def seg_tri(P0, P1, T, eps=1e-24):   # eps on det (m^3); 1e-24 ~ exact zero for mm-scale triangles, so near-parallel edges are evaluated, not skipped   # vectorised: segments P0->P1 (m,3) vs triangles T (m,3,3); True if they intersect
     d = P1 - P0; e1 = T[:, 1] - T[:, 0]; e2 = T[:, 2] - T[:, 0]; h = np.cross(d, e2); a = (e1 * h).sum(1)
     ok = np.abs(a) > eps; f = np.where(ok, 1 / np.where(ok, a, 1), 0); s = P0 - T[:, 0]; u = f * (s * h).sum(1); q = np.cross(s, e1)
     v = f * (d * q).sum(1); t = f * (e2 * q).sum(1)
@@ -26,18 +26,18 @@ def crossing(TA, TB):
     cA, cB = TA.mean(1), TB.mean(1); rA = np.linalg.norm(TA - cA[:, None], axis=2).max(); rB = np.linalg.norm(TB - cB[:, None], axis=2).max()
     tB = cKDTree(cB); near = tB.query_ball_point(cA, rA + rB + MARGIN)
     ia = np.repeat(np.arange(len(cA)), [len(x) for x in near]); ib = np.concatenate([np.array(x, int) for x in near]) if len(ia) else np.zeros(0, int)
-    if len(ia) == 0: return 0, 0, []
+    if len(ia) == 0: return 0, 0, [], 0
     X, Y = TA[ia], TB[ib]; hit = np.zeros(len(ia), bool); cop = np.zeros(len(ia), bool)
     for (P, Q) in ((X, Y), (Y, X)):
         for k in range(3):
             h, c = seg_tri(P[:, k], P[:, (k + 1) % 3], Q); hit |= h; cop |= c
-    return int(hit.sum()), int(len(ia)), [[int(a), int(b)] for a, b in zip(ia[hit], ib[hit])][:50]
+    return int(hit.sum()), int(len(ia)), [[int(a), int(b)] for a, b in zip(ia[hit], ib[hit])][:50], int(cop.sum())   # cop: pairs with at least one edge parallel to the other plane (|det|<=eps); reported, not counted as crossings
 mat = lambda v: np.array(v, float).reshape(4, 4).T
 def pose_check(Tt, Ta, Tf):
     tal = A0[0] @ np.linalg.inv(Tt) @ Ta; fib = A0[0] @ np.linalg.inv(Tt) @ Tf
     TT = tris('talus', tal); out = {}
     for n, M in (('tibia', A0[0]), ('fibula', fib)):
-        c, npairs, ids = crossing(TT, tris(n, M)); out[n] = dict(crossing_pairs=c, tested_pairs=npairs, pair_ids_talus_other=ids)
+        c, npairs, ids, cop = crossing(TT, tris(n, M)); out[n] = dict(crossing_pairs=c, tested_pairs=npairs, parallel_edge_pairs=cop, pair_ids_talus_other=ids)
     return out
 res = dict(controls={})
 for lbl, fn in (('fit', 'boundary_poses_tripod_sup.json'), ('fit_ML1', 'boundary_poses_tripod_sup_fib1.json')):
@@ -46,7 +46,7 @@ for lbl, fn in (('fit', 'boundary_poses_tripod_sup.json'), ('fit_ML1', 'boundary
         res['controls']['%s_k%.2f' % (lbl, p['k_deg'])] = r; print('control', lbl, p['k_deg'], {n: (v['crossing_pairs'], v['tested_pairs']) for n, v in r.items()}, flush=True)
 F = json.load(open(os.path.join(ROOT, 'results', 'squat_frames_v5d_r5.json')))['frames']; rows = []; seen = {}
 for i, f in enumerate(F):
-    B = f['bones_right']; key = tuple(np.round(np.array(B['talus']) - np.array(B['tibia']), 12))
+    B = f['bones_right']; key = tuple(np.round(np.r_[np.array(B['talus']) - np.array(B['tibia']), np.array(B['fibula']) - np.array(B['tibia'])], 12))   # dedup on talus AND fibula (relative to the tibia world matrix entries)
     if key in seen: rows.append(dict(frame=i, t=f['t'], duplicate_of=seen[key])); continue
     r = pose_check(mat(B['tibia']), mat(B['talus']), mat(B['fibula'])); seen[key] = i
     rows.append(dict(frame=i, t=f['t'], pelvis_drop_mm=f['pelvis_drop_mm'], **r))
