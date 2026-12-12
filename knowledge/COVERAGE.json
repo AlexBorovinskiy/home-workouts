@@ -1,9 +1,9 @@
 {
   "date": "2026-12-12",
   "issue": 3,
-  "observed_count": 519,
-  "observed_latest_id": 7629177182,
-  "observed_latest_date": "2026-12-11T17:38:21Z",
+  "observed_count": 526,
+  "observed_latest_id": 7639770246,
+  "observed_latest_date": "2026-12-12T00:16:09Z",
   "archived_comment_ids": [
     7614299428,
     7614442208,
@@ -18,7 +18,11 @@
     7622109310,
     7624989750,
     7627786706,
-    7629177182
+    7629177182,
+    7639092244,
+    7639576513,
+    7639770246,
+    7638645056
   ],
   "contiguous_cursor": null,
   "covered_intervals": [],
@@ -34,8 +38,10 @@
     "f8b3170729c6526815b2b5f7118be9a1ce36ff32",
     "4b6823cc0f6b4f3b60a4e49560063eba13472d2d",
     "3f7b1ec9d7ced8734114073f4d31ec273e22a2f8",
-    "89e5cf84042aae4ef4b716c281be89799e24e68c"
+    "89e5cf84042aae4ef4b716c281be89799e24e68c",
+    "6f6408b746c848094780bcb32937aeacb934014a",
+    "30e58d4082af49b1647e159bde86184be10ba068"
   ],
-  "next": "Archive next uncovered reports and historical gaps; ask Claude about near-vertical projection validity.",
-  "observed_count_note": "Lower bound from prior observed 519; full issue count not refreshed in this targeted pass."
+  "next": "Archive uncovered QA knee report 7636672599 and historical gaps; track matched-depth comparison and owner depth decision.",
+  "observed_count_note": "Full issue list observed this pass; only selected uncovered reports processed."
 }

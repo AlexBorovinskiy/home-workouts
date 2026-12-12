@@ -16,3 +16,9 @@
 - [KB-VAL-006](validation/c05-ascent-qa.md) — QA ascent samples (unresolved)
 - [KB-VAL-007](validation/c05-descent-trainer.md) — Trainer descent samples (unresolved)
 - [KB-BIO-002](biomechanics/c05-knee-foot-alignment.md) — Knee relative to foot axis (unresolved)
+
+- [KB-BIO-003](biomechanics/c05-projection-validity.md) — Shank projection validity (unresolved)
+
+- [KB-BIO-004](biomechanics/knee-matched-depth.md) — Matched-depth comparison (proposed)
+
+- [KB-VAL-008](validation/tripod-source-sync.md) — 333 mm source synchronization (verified_within_scope)
