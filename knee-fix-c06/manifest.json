@@ -1,0 +1,28 @@
+{
+  "zipSha256": "6c8afdca9c1c6a2690fa0fd1ceb1121d603e1bdd98ab5928468f55408734ea61",
+  "baseCommit": "3b8ebf3f0bc864300eb6eed2d1e644ac2e5d598c",
+  "trajectoryCommit": "30e58d4082af49b1647e159bde86184be10ba068",
+  "armSchedule": "arms_forward_ramp",
+  "lumbarControl": "control_95_5",
+  "holdSamplesSeconds": [
+    2.05,
+    2.25,
+    2.45,
+    2.5
+  ],
+  "afterHoldSampleSeconds": 2.6,
+  "holdDepth": 332.99209622889106,
+  "depthAfter": 330.3252363847667,
+  "renderedTriangles": 4523166,
+  "frameCount": 309,
+  "meshCount": 160,
+  "negativeDepthAt225": 331.58172493620873,
+  "entry": "loopback/index.html",
+  "directFile": "BLOCKED: net::ERR_BLOCKED_BY_ADMINISTRATOR",
+  "renderedHold": "PASS",
+  "negativeControl": "PASS",
+  "returnPose": "PASS",
+  "bilateralPatellaAndGroupMotion": "PASS",
+  "externalRequests": 0,
+  "realTimeSmoothness": "NOT RUN"
+}
