@@ -1,3 +1,4 @@
+import json
 import sys,os,json;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from chain import *
 CJ_CHOICE={'r':[0.75,0.588,-0.304],'l':[0.636,0.743,0.207]}
@@ -38,8 +39,21 @@ class Chain3(Chain):
         if os.environ.get('TC_AXIS','selected')!='fit': return rot_about(s_.L.ax,s_.L.c,rot)
         r0=float(os.environ['TC_AXIS_R0'])      # bind: identical to the selected chain at rot = r0 (control stance)
         return rot_about(s_.tc_axis_fit(),s_.L.c,rot-r0)@rot_about(s_.L.ax,s_.L.c,r0)
+    def tc_dglide(s_,rot):
+        # ANKLE-GLIDE B (#3 7674412274), experimental, off unless TC_DGLIDE_FILE is set: talus translation d(k) relative to the tibia
+        # (tibia reference frame, from results/ankle_glide_B.json d_world_mm), k = rot - TC_DGLIDE_ROT0; d = 0 for k <= K_START - 0.25,
+        # linear ramp to the first table value, linear interpolation inside the table, held constant beyond TC_DGLIDE_KMAX (no distraction part).
+        f=os.environ.get('TC_DGLIDE_FILE')
+        if not f: return np.eye(4)
+        if not hasattr(s_,'_dg'):
+            R=[r for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','results',f)))['rows'] if r.get('d_world_mm')]
+            km=float(os.environ.get('TC_DGLIDE_KMAX','33.25')); R=[r for r in R if r['k']<=km+1e-9]
+            ks=[R[0]['k']-0.25]+[r['k'] for r in R]; ds=[[0.0,0.0,0.0]]+[r['d_world_mm'] for r in R]
+            s_._dg=(np.array(ks),np.array(ds)/1000.0)
+        ks,ds=s_._dg; k=rot-float(os.environ['TC_DGLIDE_ROT0'])
+        M=np.eye(4); M[:3,3]=[np.interp(k,ks,ds[:,j]) for j in range(3)]; return M
     def rel3(s_,rot,phi,psi):
-        Rn=s_.tc_arthro(rot)@s_.shift(rot)@s_.tc_rot(rot); Rs=rot_about(s_.sax,s_.sc,phi); D=rot_about(s_.cax,s_.ccen,psi)
+        Rn=s_.tc_dglide(rot)@s_.tc_arthro(rot)@s_.shift(rot)@s_.tc_rot(rot); Rs=rot_about(s_.sax,s_.sc,phi); D=rot_about(s_.cax,s_.ccen,psi)
         return Rn@s_.A0[2], Rn@Rs@s_.A0[3], Rn@Rs@D@s_.A0[3]
     def tib_ml(s_):
         # tibial anatomical medio-lateral direction, OUTWARD (toward the fibula): perpendicular to the tibial shaft (PCA of the

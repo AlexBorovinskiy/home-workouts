@@ -1,0 +1,3345 @@
+{
+ "controls": {
+  "fit_k25.75": {
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 41732,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37483,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  "fit_k26.00": {
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 42118,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 8,
+    "tested_pairs": 37578,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": [
+     [
+      21619,
+      3930
+     ],
+     [
+      21619,
+      3931
+     ],
+     [
+      21626,
+      3931
+     ],
+     [
+      22218,
+      3930
+     ],
+     [
+      22219,
+      3930
+     ],
+     [
+      22219,
+      3931
+     ],
+     [
+      22232,
+      3931
+     ],
+     [
+      22233,
+      3931
+     ]
+    ]
+   }
+  },
+  "fit_ML1_k34.25": {
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 69420,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 20514,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  "fit_ML1_k34.50": {
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 70838,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 20556,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  }
+ },
+ "schema": "claude-tri-crossing/1",
+ "frames_file": "squat_frames_glideB.json",
+ "margin_m": 0.0005,
+ "unique_poses": 133,
+ "total_crossing_pairs": {
+  "tibia": 0,
+  "fibula": 0
+ },
+ "rows": [
+  {
+   "frame": 0,
+   "t": 0.0,
+   "pelvis_drop_mm": 0.0,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 20149,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 21224,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 1,
+   "t": 0.04341827865382737,
+   "pelvis_drop_mm": 0.016398847474077827,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 20350,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 21418,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 2,
+   "t": 0.06148494255687845,
+   "pelvis_drop_mm": 0.06639278419782665,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 20540,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 21671,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 3,
+   "t": 0.07545329229239736,
+   "pelvis_drop_mm": 0.14977481344026836,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 20739,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 21897,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 4,
+   "t": 0.08735399826374776,
+   "pelvis_drop_mm": 0.2663396154854204,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 20964,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 22181,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 5,
+   "t": 0.0979785420087283,
+   "pelvis_drop_mm": 0.41588368259863273,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 21135,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 22429,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 6,
+   "t": 0.1084432896387094,
+   "pelvis_drop_mm": 0.5888728908160292,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 21349,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 22651,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 7,
+   "t": 0.12123666789822506,
+   "pelvis_drop_mm": 0.7782429002486726,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 21559,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 22884,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 8,
+   "t": 0.13291698517081443,
+   "pelvis_drop_mm": 0.9963969289253672,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 21730,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 23123,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 9,
+   "t": 0.14365224651926514,
+   "pelvis_drop_mm": 1.244319708619386,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 21931,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 23311,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 10,
+   "t": 0.15358586922901554,
+   "pelvis_drop_mm": 1.5227984717056733,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 22217,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 23552,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 11,
+   "t": 0.1628446449789125,
+   "pelvis_drop_mm": 1.8324388273161172,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 22395,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 23806,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 12,
+   "t": 0.17154147596839306,
+   "pelvis_drop_mm": 2.1736905631748495,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 22567,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 24019,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 13,
+   "t": 0.17977599110028833,
+   "pelvis_drop_mm": 2.546875933221709,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 22690,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 24219,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 14,
+   "t": 0.18763533591215387,
+   "pelvis_drop_mm": 2.952218482428114,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 22856,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 24444,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 15,
+   "t": 0.19519426482346136,
+   "pelvis_drop_mm": 3.389861591809547,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 23080,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 24646,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 16,
+   "t": 0.20251626181705254,
+   "pelvis_drop_mm": 3.8598900732215653,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 23324,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 24917,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 17,
+   "t": 0.2096544479117117,
+   "pelvis_drop_mm": 4.362343428106534,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 23521,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 25156,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 18,
+   "t": 0.21665272344925762,
+   "pelvis_drop_mm": 4.897227517044883,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 23771,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 25378,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 19,
+   "t": 0.22354694193269387,
+   "pelvis_drop_mm": 5.464521271403303,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 23972,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 25626,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 20,
+   "t": 0.23036619420222884,
+   "pelvis_drop_mm": 6.064188597602639,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 24148,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 25806,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 21,
+   "t": 0.23713373599376764,
+   "pelvis_drop_mm": 6.696173805791909,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 24298,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 25977,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 22,
+   "t": 0.24386811182560666,
+   "pelvis_drop_mm": 7.360412816489379,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 24469,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 26225,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 23,
+   "t": 0.2505839794075812,
+   "pelvis_drop_mm": 8.056832666725374,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 24664,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 26404,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 24,
+   "t": 0.2572928279676772,
+   "pelvis_drop_mm": 8.785353281374066,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 24910,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 26598,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 25,
+   "t": 0.26400366530423713,
+   "pelvis_drop_mm": 9.545892853622252,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 25077,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 26830,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 26,
+   "t": 0.27072339557047337,
+   "pelvis_drop_mm": 10.338361390822893,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 25251,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 27007,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 27,
+   "t": 0.27745734196558075,
+   "pelvis_drop_mm": 11.162667874102615,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 25497,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 27168,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 28,
+   "t": 0.2842095379214294,
+   "pelvis_drop_mm": 12.01871805299778,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 25683,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 27414,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 29,
+   "t": 0.29098300550373263,
+   "pelvis_drop_mm": 12.906416444321508,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 25835,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 27667,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 30,
+   "t": 0.29777995729327045,
+   "pelvis_drop_mm": 13.82566454914632,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 25931,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 27844,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 31,
+   "t": 0.3046019791974965,
+   "pelvis_drop_mm": 14.776362719865945,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 26130,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 28063,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 32,
+   "t": 0.31145015810081045,
+   "pelvis_drop_mm": 15.758409102524139,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 26323,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 28223,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 33,
+   "t": 0.318325199343492,
+   "pelvis_drop_mm": 16.77170098545854,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 26525,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 28444,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 34,
+   "t": 0.3252275008407343,
+   "pelvis_drop_mm": 17.81613315678669,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 26788,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 28621,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 35,
+   "t": 0.3321572301883939,
+   "pelvis_drop_mm": 18.891599217943504,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 26962,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 28801,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 36,
+   "t": 0.3391143759251889,
+   "pelvis_drop_mm": 19.997991137897582,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 27132,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 28992,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 37,
+   "t": 0.34609878942480704,
+   "pelvis_drop_mm": 21.13519894321402,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 27325,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 29188,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 38,
+   "t": 0.3531102182053373,
+   "pelvis_drop_mm": 22.30311080504197,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 27508,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 29391,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 39,
+   "t": 0.3601483341871552,
+   "pelvis_drop_mm": 23.501613087686863,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 27760,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 29579,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 40,
+   "t": 0.3672127480669056,
+   "pelvis_drop_mm": 24.73058885499854,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 27952,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 29725,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 41,
+   "t": 0.3743030351905975,
+   "pelvis_drop_mm": 25.989919608376322,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 28213,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 29935,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 42,
+   "t": 0.3814187446454023,
+   "pelvis_drop_mm": 27.279484345725137,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 28379,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30144,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 43,
+   "t": 0.3885594082702566,
+   "pelvis_drop_mm": 28.599159245889552,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 28504,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30362,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 44,
+   "t": 0.39572454791525685,
+   "pelvis_drop_mm": 29.948817351847296,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 28692,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30562,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 45,
+   "t": 0.40291368209171197,
+   "pelvis_drop_mm": 31.32832851840482,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 28885,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30706,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 46,
+   "t": 0.410126330261117,
+   "pelvis_drop_mm": 32.737559140939204,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 29147,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30879,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 47,
+   "t": 0.4173620169438783,
+   "pelvis_drop_mm": 34.176372094743726,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 29378,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31000,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 48,
+   "t": 0.424620272200162,
+   "pelvis_drop_mm": 35.64462612618682,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 29529,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31165,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 49,
+   "t": 0.4319006257581132,
+   "pelvis_drop_mm": 37.14217385924867,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 29718,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31359,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 50,
+   "t": 0.4392026393101001,
+   "pelvis_drop_mm": 38.66886863699819,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30000,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31561,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 51,
+   "t": 0.44652586249077164,
+   "pelvis_drop_mm": 40.22455416628251,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30202,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31722,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 52,
+   "t": 0.4538698585607054,
+   "pelvis_drop_mm": 41.809070023488395,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30344,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31839,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 53,
+   "t": 0.46123420370141943,
+   "pelvis_drop_mm": 43.42225109857314,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30575,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32027,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 54,
+   "t": 0.4686184782783309,
+   "pelvis_drop_mm": 45.06392556245439,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30758,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32223,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 55,
+   "t": 0.47602227140679304,
+   "pelvis_drop_mm": 46.733915588917775,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30959,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32419,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 56,
+   "t": 0.4834451775519702,
+   "pelvis_drop_mm": 48.43203642403268,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31174,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32571,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 57,
+   "t": 0.49088679856602085,
+   "pelvis_drop_mm": 50.15809666380078,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31410,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32701,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 58,
+   "t": 0.4983467367121934,
+   "pelvis_drop_mm": 51.911896563492334,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31563,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32800,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 59,
+   "t": 0.5058245982843963,
+   "pelvis_drop_mm": 53.69322861003833,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31834,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32950,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 60,
+   "t": 0.5133199915606365,
+   "pelvis_drop_mm": 55.501876934202876,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32050,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33108,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 61,
+   "t": 0.5208325222910098,
+   "pelvis_drop_mm": 57.337616110301205,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32201,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33250,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 62,
+   "t": 0.5283617940417824,
+   "pelvis_drop_mm": 59.2002110134945,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32359,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33393,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 63,
+   "t": 0.5359074070716707,
+   "pelvis_drop_mm": 61.08941638653849,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32611,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33547,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 64,
+   "t": 0.5434689551606371,
+   "pelvis_drop_mm": 63.00497589369396,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32791,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33717,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 65,
+   "t": 0.5507247703020772,
+   "pelvis_drop_mm": 64.85887475910003,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32956,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33791,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 66,
+   "t": 0.5580120551022751,
+   "pelvis_drop_mm": 66.74043208321342,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33222,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33951,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 67,
+   "t": 0.5655578541972145,
+   "pelvis_drop_mm": 68.70566875787542,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33348,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34059,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 68,
+   "t": 0.5736269798426531,
+   "pelvis_drop_mm": 70.82006588096428,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33554,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34167,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 69,
+   "t": 0.5817462109969369,
+   "pelvis_drop_mm": 72.97276477894519,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33666,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34278,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 70,
+   "t": 0.589915997974192,
+   "pelvis_drop_mm": 75.16391339670707,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33914,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34427,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 71,
+   "t": 0.5981370494557043,
+   "pelvis_drop_mm": 77.39372006313555,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34098,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34578,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 72,
+   "t": 0.6064101620273412,
+   "pelvis_drop_mm": 79.6624173309434,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34286,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34655,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 73,
+   "t": 0.6147360261290898,
+   "pelvis_drop_mm": 81.97020496286646,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34417,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34720,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 74,
+   "t": 0.6231154165594004,
+   "pelvis_drop_mm": 84.31730658611134,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34651,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34862,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 75,
+   "t": 0.6315493146163342,
+   "pelvis_drop_mm": 86.7040009816044,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34878,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34937,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 76,
+   "t": 0.640038593662882,
+   "pelvis_drop_mm": 89.13053227084197,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35039,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35073,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 77,
+   "t": 0.6485840043343218,
+   "pelvis_drop_mm": 91.59710847379372,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35206,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35223,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 78,
+   "t": 0.6571869407358659,
+   "pelvis_drop_mm": 94.10411353439268,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35467,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35348,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 79,
+   "t": 0.6658481318138267,
+   "pelvis_drop_mm": 96.6517427191419,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35630,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35411,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 80,
+   "t": 0.6745688147282771,
+   "pelvis_drop_mm": 99.24033007056968,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35845,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35569,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 81,
+   "t": 0.6833501789050487,
+   "pelvis_drop_mm": 101.87019053333279,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36012,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35675,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 82,
+   "t": 0.6921936796797383,
+   "pelvis_drop_mm": 104.54171296475293,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36151,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35789,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 83,
+   "t": 0.7011003114384687,
+   "pelvis_drop_mm": 107.2551462537865,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36438,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35900,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 84,
+   "t": 0.7100717151110272,
+   "pelvis_drop_mm": 110.0109239373633,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36670,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36050,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 85,
+   "t": 0.7191092954017594,
+   "pelvis_drop_mm": 112.80940249734066,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36884,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36139,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 86,
+   "t": 0.7282147400700838,
+   "pelvis_drop_mm": 115.65101944621082,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37084,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36242,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 87,
+   "t": 0.73738960216882,
+   "pelvis_drop_mm": 118.5361604516363,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37308,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36355,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 88,
+   "t": 0.7466356234769613,
+   "pelvis_drop_mm": 121.46526368800669,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37531,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36412,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 89,
+   "t": 0.7559546890410691,
+   "pelvis_drop_mm": 124.43880122080805,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37742,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36521,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 90,
+   "t": 0.7653487434407383,
+   "pelvis_drop_mm": 127.4572541844336,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37977,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36570,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 91,
+   "t": 0.7748197394892943,
+   "pelvis_drop_mm": 130.52109752272784,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 38209,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36648,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 92,
+   "t": 0.7843700906484554,
+   "pelvis_drop_mm": 133.63093802913585,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 38572,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36763,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 93,
+   "t": 0.794001992043342,
+   "pelvis_drop_mm": 136.7873032577121,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 38867,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36829,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 94,
+   "t": 0.8037177372587389,
+   "pelvis_drop_mm": 139.99073704757436,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 39153,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36859,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 95,
+   "t": 0.8135201120230624,
+   "pelvis_drop_mm": 143.241927234954,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 39441,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36961,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 96,
+   "t": 0.8234116807900994,
+   "pelvis_drop_mm": 146.5414755814301,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 39696,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37097,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 97,
+   "t": 0.8333953224344256,
+   "pelvis_drop_mm": 149.89006546881734,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 40017,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37154,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 98,
+   "t": 0.8434741194419262,
+   "pelvis_drop_mm": 153.2884298606106,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 40308,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37200,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 99,
+   "t": 0.8536513549740781,
+   "pelvis_drop_mm": 156.73734700109614,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 40647,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37238,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 100,
+   "t": 0.8639305058740074,
+   "pelvis_drop_mm": 160.23763451870897,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 41064,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37297,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 101,
+   "t": 0.874315171409191,
+   "pelvis_drop_mm": 163.79012701908368,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 41350,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37359,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 102,
+   "t": 0.8847863168647848,
+   "pelvis_drop_mm": 167.3864532025155,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 42056,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37168,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 103,
+   "t": 0.89536956864622,
+   "pelvis_drop_mm": 171.0362228527136,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 42771,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 37026,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 104,
+   "t": 0.9060702486241333,
+   "pelvis_drop_mm": 174.7408046485313,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 43439,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36761,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 105,
+   "t": 0.9169174628260247,
+   "pelvis_drop_mm": 178.51109024734606,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 44104,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36506,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 106,
+   "t": 0.9279117259473693,
+   "pelvis_drop_mm": 182.34646479212174,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 44855,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 36156,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 107,
+   "t": 0.9390432255968943,
+   "pelvis_drop_mm": 186.2420812113929,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 45679,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35937,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 108,
+   "t": 0.950313889532117,
+   "pelvis_drop_mm": 190.19767340955195,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 46462,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35785,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 109,
+   "t": 0.9617306055551174,
+   "pelvis_drop_mm": 194.21494534109596,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 47261,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35623,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 110,
+   "t": 0.9732991084284275,
+   "pelvis_drop_mm": 198.2949562474775,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 47914,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35410,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 111,
+   "t": 0.9850264400842965,
+   "pelvis_drop_mm": 202.43924029289568,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 48703,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35185,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 112,
+   "t": 0.9969200628260202,
+   "pelvis_drop_mm": 206.64936895014336,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 49476,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 35052,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 113,
+   "t": 1.0089889691162481,
+   "pelvis_drop_mm": 210.9274045647321,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 50366,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34921,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 114,
+   "t": 1.021240887967658,
+   "pelvis_drop_mm": 215.27478149681102,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 51111,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34712,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 115,
+   "t": 1.0336758428627637,
+   "pelvis_drop_mm": 219.6895836455224,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 51880,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34453,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 116,
+   "t": 1.0463137516860705,
+   "pelvis_drop_mm": 224.17784307785428,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 52666,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34302,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 117,
+   "t": 1.0591701300313643,
+   "pelvis_drop_mm": 228.74353901728216,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 53406,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 34031,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 118,
+   "t": 1.0722528889839338,
+   "pelvis_drop_mm": 233.38741332914793,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 54387,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33775,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 119,
+   "t": 1.0855905114634041,
+   "pelvis_drop_mm": 238.1181655093571,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 55264,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33637,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 120,
+   "t": 1.099183445763493,
+   "pelvis_drop_mm": 242.932908191062,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 56204,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33441,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 121,
+   "t": 1.1130402628160607,
+   "pelvis_drop_mm": 247.83173165118637,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 57192,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 33182,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 122,
+   "t": 1.1271863199286987,
+   "pelvis_drop_mm": 252.8210084105781,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 58016,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32976,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 123,
+   "t": 1.1416366220680183,
+   "pelvis_drop_mm": 257.9020393521073,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 59380,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32859,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 124,
+   "t": 1.1564170980546091,
+   "pelvis_drop_mm": 263.08090545595786,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 60629,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32656,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 125,
+   "t": 1.1715389403697853,
+   "pelvis_drop_mm": 268.35815341923245,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 61025,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 32326,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 126,
+   "t": 1.1870451916939628,
+   "pelvis_drop_mm": 273.74345382632674,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 61557,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31984,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 127,
+   "t": 1.202983191092373,
+   "pelvis_drop_mm": 279.2475651089653,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 62870,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31760,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 128,
+   "t": 1.219371381355015,
+   "pelvis_drop_mm": 284.87072304388,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 64230,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31563,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 129,
+   "t": 1.2362200940967585,
+   "pelvis_drop_mm": 290.6078201692368,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 66010,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31402,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 130,
+   "t": 1.253602026393441,
+   "pelvis_drop_mm": 296.4770153359391,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 67761,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 31268,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 131,
+   "t": 1.2715422400648544,
+   "pelvis_drop_mm": 302.4777808496682,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 68415,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30926,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 132,
+   "t": 1.2901326783445588,
+   "pelvis_drop_mm": 308.62941747385617,
+   "tibia": {
+    "crossing_pairs": 0,
+    "tested_pairs": 69057,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   },
+   "fibula": {
+    "crossing_pairs": 0,
+    "tested_pairs": 30648,
+    "parallel_edge_pairs": 0,
+    "pair_ids_talus_other": []
+   }
+  },
+  {
+   "frame": 133,
+   "t": 1.3030565391932167,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 134,
+   "t": 1.3156985201118991,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 135,
+   "t": 1.3285017760043258,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 136,
+   "t": 1.3414741487717785,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 137,
+   "t": 1.3546242814300895,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 138,
+   "t": 1.36796172318912,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 139,
+   "t": 1.3814970532156028,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 140,
+   "t": 1.3952420272513373,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 141,
+   "t": 1.4092097524060467,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 142,
+   "t": 1.4234148969713887,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 143,
+   "t": 1.4378739441587443,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 144,
+   "t": 1.4526055014660244,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 145,
+   "t": 1.4676306812505893,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 146,
+   "t": 1.4829735735133853,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 147,
+   "t": 1.4986618396322913,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 148,
+   "t": 1.5147274669961837,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 149,
+   "t": 1.531207741073818,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 150,
+   "t": 1.5481465165156991,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 151,
+   "t": 1.5655959077089974,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 152,
+   "t": 1.5836185810219914,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 153,
+   "t": 1.602290932550306,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 154,
+   "t": 1.6217076082311024,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 155,
+   "t": 1.6419881306795618,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 156,
+   "t": 1.663286971206265,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 157,
+   "t": 1.6858095429105877,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 158,
+   "t": 1.7098390138946018,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 159,
+   "t": 1.7357844942728733,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 160,
+   "t": 1.7642760071709962,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 161,
+   "t": 1.7963775700467093,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 162,
+   "t": 1.8341704200429145,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 163,
+   "t": 1.8830446857232042,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 164,
+   "t": 2.0,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 165,
+   "t": 2.6169553142767956,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 166,
+   "t": 2.6658295799570855,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 167,
+   "t": 2.703622429953291,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 168,
+   "t": 2.735723992829004,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 169,
+   "t": 2.764215505727127,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 170,
+   "t": 2.7901609861053984,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 171,
+   "t": 2.8141904570894125,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 172,
+   "t": 2.836713028793735,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 173,
+   "t": 2.858011869320438,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 174,
+   "t": 2.8782923917688974,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 175,
+   "t": 2.8977090674496937,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 176,
+   "t": 2.9163814189780086,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 177,
+   "t": 2.9344040922910026,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 178,
+   "t": 2.951853483484301,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 179,
+   "t": 2.968792258926182,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 180,
+   "t": 2.9852725330038163,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 181,
+   "t": 3.001338160367709,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 182,
+   "t": 3.0170264264866145,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 183,
+   "t": 3.032369318749411,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 184,
+   "t": 3.0473944985339756,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 185,
+   "t": 3.0621260558412557,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 186,
+   "t": 3.076585103028611,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 187,
+   "t": 3.0907902475939535,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 188,
+   "t": 3.1047579727486627,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 189,
+   "t": 3.118502946784397,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 190,
+   "t": 3.13203827681088,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 191,
+   "t": 3.1453757185699107,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 192,
+   "t": 3.1585258512282213,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 193,
+   "t": 3.171498223995674,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 194,
+   "t": 3.184301479888101,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 195,
+   "t": 3.196943460806783,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 196,
+   "t": 3.209867321655441,
+   "duplicate_of": 132
+  },
+  {
+   "frame": 197,
+   "t": 3.2284577599351456,
+   "duplicate_of": 131
+  },
+  {
+   "frame": 198,
+   "t": 3.246397973606559,
+   "duplicate_of": 130
+  },
+  {
+   "frame": 199,
+   "t": 3.2637799059032417,
+   "duplicate_of": 129
+  },
+  {
+   "frame": 200,
+   "t": 3.280628618644985,
+   "duplicate_of": 128
+  },
+  {
+   "frame": 201,
+   "t": 3.2970168089076273,
+   "duplicate_of": 127
+  },
+  {
+   "frame": 202,
+   "t": 3.312954808306037,
+   "duplicate_of": 126
+  },
+  {
+   "frame": 203,
+   "t": 3.3284610596302144,
+   "duplicate_of": 125
+  },
+  {
+   "frame": 204,
+   "t": 3.343582901945391,
+   "duplicate_of": 124
+  },
+  {
+   "frame": 205,
+   "t": 3.3583633779319815,
+   "duplicate_of": 123
+  },
+  {
+   "frame": 206,
+   "t": 3.3728136800713013,
+   "duplicate_of": 122
+  },
+  {
+   "frame": 207,
+   "t": 3.3869597371839393,
+   "duplicate_of": 121
+  },
+  {
+   "frame": 208,
+   "t": 3.400816554236507,
+   "duplicate_of": 120
+  },
+  {
+   "frame": 209,
+   "t": 3.414409488536596,
+   "duplicate_of": 119
+  },
+  {
+   "frame": 210,
+   "t": 3.427747111016066,
+   "duplicate_of": 118
+  },
+  {
+   "frame": 211,
+   "t": 3.4408298699686357,
+   "duplicate_of": 117
+  },
+  {
+   "frame": 212,
+   "t": 3.4536862483139297,
+   "duplicate_of": 116
+  },
+  {
+   "frame": 213,
+   "t": 3.4663241571372363,
+   "duplicate_of": 115
+  },
+  {
+   "frame": 214,
+   "t": 3.478759112032342,
+   "duplicate_of": 114
+  },
+  {
+   "frame": 215,
+   "t": 3.491011030883752,
+   "duplicate_of": 113
+  },
+  {
+   "frame": 216,
+   "t": 3.50307993717398,
+   "duplicate_of": 112
+  },
+  {
+   "frame": 217,
+   "t": 3.5149735599157035,
+   "duplicate_of": 111
+  },
+  {
+   "frame": 218,
+   "t": 3.5267008915715725,
+   "duplicate_of": 110
+  },
+  {
+   "frame": 219,
+   "t": 3.5382693944448826,
+   "duplicate_of": 109
+  },
+  {
+   "frame": 220,
+   "t": 3.549686110467883,
+   "duplicate_of": 108
+  },
+  {
+   "frame": 221,
+   "t": 3.5609567744031057,
+   "duplicate_of": 107
+  },
+  {
+   "frame": 222,
+   "t": 3.5720882740526307,
+   "duplicate_of": 106
+  },
+  {
+   "frame": 223,
+   "t": 3.583082537173975,
+   "duplicate_of": 105
+  },
+  {
+   "frame": 224,
+   "t": 3.5939297513758666,
+   "duplicate_of": 104
+  },
+  {
+   "frame": 225,
+   "t": 3.60463043135378,
+   "duplicate_of": 103
+  },
+  {
+   "frame": 226,
+   "t": 3.6152136831352153,
+   "duplicate_of": 102
+  },
+  {
+   "frame": 227,
+   "t": 3.625684828590809,
+   "duplicate_of": 101
+  },
+  {
+   "frame": 228,
+   "t": 3.6360694941259926,
+   "duplicate_of": 100
+  },
+  {
+   "frame": 229,
+   "t": 3.646348645025922,
+   "duplicate_of": 99
+  },
+  {
+   "frame": 230,
+   "t": 3.656525880558074,
+   "duplicate_of": 98
+  },
+  {
+   "frame": 231,
+   "t": 3.6666046775655743,
+   "duplicate_of": 97
+  },
+  {
+   "frame": 232,
+   "t": 3.6765883192099005,
+   "duplicate_of": 96
+  },
+  {
+   "frame": 233,
+   "t": 3.6864798879769376,
+   "duplicate_of": 95
+  },
+  {
+   "frame": 234,
+   "t": 3.6962822627412613,
+   "duplicate_of": 94
+  },
+  {
+   "frame": 235,
+   "t": 3.705998007956658,
+   "duplicate_of": 93
+  },
+  {
+   "frame": 236,
+   "t": 3.7156299093515446,
+   "duplicate_of": 92
+  },
+  {
+   "frame": 237,
+   "t": 3.725180260510706,
+   "duplicate_of": 91
+  },
+  {
+   "frame": 238,
+   "t": 3.734651256559262,
+   "duplicate_of": 90
+  },
+  {
+   "frame": 239,
+   "t": 3.744045310958931,
+   "duplicate_of": 89
+  },
+  {
+   "frame": 240,
+   "t": 3.753364376523039,
+   "duplicate_of": 88
+  },
+  {
+   "frame": 241,
+   "t": 3.76261039783118,
+   "duplicate_of": 87
+  },
+  {
+   "frame": 242,
+   "t": 3.771785259929916,
+   "duplicate_of": 86
+  },
+  {
+   "frame": 243,
+   "t": 3.7808907045982405,
+   "duplicate_of": 85
+  },
+  {
+   "frame": 244,
+   "t": 3.7899282848889726,
+   "duplicate_of": 84
+  },
+  {
+   "frame": 245,
+   "t": 3.7988996885615314,
+   "duplicate_of": 83
+  },
+  {
+   "frame": 246,
+   "t": 3.8078063203202617,
+   "duplicate_of": 82
+  },
+  {
+   "frame": 247,
+   "t": 3.816649821094951,
+   "duplicate_of": 81
+  },
+  {
+   "frame": 248,
+   "t": 3.825431185271723,
+   "duplicate_of": 80
+  },
+  {
+   "frame": 249,
+   "t": 3.834151868186173,
+   "duplicate_of": 79
+  },
+  {
+   "frame": 250,
+   "t": 3.842813059264134,
+   "duplicate_of": 78
+  },
+  {
+   "frame": 251,
+   "t": 3.851415995665678,
+   "duplicate_of": 77
+  },
+  {
+   "frame": 252,
+   "t": 3.859961406337118,
+   "duplicate_of": 76
+  },
+  {
+   "frame": 253,
+   "t": 3.8684506853836655,
+   "duplicate_of": 75
+  },
+  {
+   "frame": 254,
+   "t": 3.8768845834405994,
+   "duplicate_of": 74
+  },
+  {
+   "frame": 255,
+   "t": 3.8852639738709103,
+   "duplicate_of": 73
+  },
+  {
+   "frame": 256,
+   "t": 3.893589837972659,
+   "duplicate_of": 72
+  },
+  {
+   "frame": 257,
+   "t": 3.9018629505442957,
+   "duplicate_of": 71
+  },
+  {
+   "frame": 258,
+   "t": 3.910084002025808,
+   "duplicate_of": 70
+  },
+  {
+   "frame": 259,
+   "t": 3.918253789003063,
+   "duplicate_of": 69
+  },
+  {
+   "frame": 260,
+   "t": 3.926373020157347,
+   "duplicate_of": 68
+  },
+  {
+   "frame": 261,
+   "t": 3.9344421458027856,
+   "duplicate_of": 67
+  },
+  {
+   "frame": 262,
+   "t": 3.9419879448977246,
+   "duplicate_of": 66
+  },
+  {
+   "frame": 263,
+   "t": 3.949275229697923,
+   "duplicate_of": 65
+  },
+  {
+   "frame": 264,
+   "t": 3.956531044839363,
+   "duplicate_of": 64
+  },
+  {
+   "frame": 265,
+   "t": 3.9640925929283295,
+   "duplicate_of": 63
+  },
+  {
+   "frame": 266,
+   "t": 3.9716382059582176,
+   "duplicate_of": 62
+  },
+  {
+   "frame": 267,
+   "t": 3.97916747770899,
+   "duplicate_of": 61
+  },
+  {
+   "frame": 268,
+   "t": 3.9866800084393637,
+   "duplicate_of": 60
+  },
+  {
+   "frame": 269,
+   "t": 3.9941754017156037,
+   "duplicate_of": 59
+  },
+  {
+   "frame": 270,
+   "t": 4.001653263287807,
+   "duplicate_of": 58
+  },
+  {
+   "frame": 271,
+   "t": 4.009113201433979,
+   "duplicate_of": 57
+  },
+  {
+   "frame": 272,
+   "t": 4.01655482244803,
+   "duplicate_of": 56
+  },
+  {
+   "frame": 273,
+   "t": 4.023977728593207,
+   "duplicate_of": 55
+  },
+  {
+   "frame": 274,
+   "t": 4.031381521721669,
+   "duplicate_of": 54
+  },
+  {
+   "frame": 275,
+   "t": 4.038765796298581,
+   "duplicate_of": 53
+  },
+  {
+   "frame": 276,
+   "t": 4.046130141439295,
+   "duplicate_of": 52
+  },
+  {
+   "frame": 277,
+   "t": 4.0534741375092285,
+   "duplicate_of": 51
+  },
+  {
+   "frame": 278,
+   "t": 4.0607973606899,
+   "duplicate_of": 50
+  },
+  {
+   "frame": 279,
+   "t": 4.0680993742418865,
+   "duplicate_of": 49
+  },
+  {
+   "frame": 280,
+   "t": 4.075379727799838,
+   "duplicate_of": 48
+  },
+  {
+   "frame": 281,
+   "t": 4.082637983056122,
+   "duplicate_of": 47
+  },
+  {
+   "frame": 282,
+   "t": 4.089873669738883,
+   "duplicate_of": 46
+  },
+  {
+   "frame": 283,
+   "t": 4.097086317908288,
+   "duplicate_of": 45
+  },
+  {
+   "frame": 284,
+   "t": 4.104275452084743,
+   "duplicate_of": 44
+  },
+  {
+   "frame": 285,
+   "t": 4.111440591729743,
+   "duplicate_of": 43
+  },
+  {
+   "frame": 286,
+   "t": 4.118581255354598,
+   "duplicate_of": 42
+  },
+  {
+   "frame": 287,
+   "t": 4.125696964809403,
+   "duplicate_of": 41
+  },
+  {
+   "frame": 288,
+   "t": 4.132787251933094,
+   "duplicate_of": 40
+  },
+  {
+   "frame": 289,
+   "t": 4.139851665812845,
+   "duplicate_of": 39
+  },
+  {
+   "frame": 290,
+   "t": 4.146889781794663,
+   "duplicate_of": 38
+  },
+  {
+   "frame": 291,
+   "t": 4.153901210575193,
+   "duplicate_of": 37
+  },
+  {
+   "frame": 292,
+   "t": 4.160885624074811,
+   "duplicate_of": 36
+  },
+  {
+   "frame": 293,
+   "t": 4.167842769811606,
+   "duplicate_of": 35
+  },
+  {
+   "frame": 294,
+   "t": 4.174772499159266,
+   "duplicate_of": 34
+  },
+  {
+   "frame": 295,
+   "t": 4.181674800656508,
+   "duplicate_of": 33
+  },
+  {
+   "frame": 296,
+   "t": 4.1885498418991896,
+   "duplicate_of": 32
+  },
+  {
+   "frame": 297,
+   "t": 4.195398020802504,
+   "duplicate_of": 31
+  },
+  {
+   "frame": 298,
+   "t": 4.202220042706729,
+   "duplicate_of": 30
+  },
+  {
+   "frame": 299,
+   "t": 4.209016994496268,
+   "duplicate_of": 29
+  },
+  {
+   "frame": 300,
+   "t": 4.21579046207857,
+   "duplicate_of": 28
+  },
+  {
+   "frame": 301,
+   "t": 4.22254265803442,
+   "duplicate_of": 27
+  },
+  {
+   "frame": 302,
+   "t": 4.2292766044295265,
+   "duplicate_of": 26
+  },
+  {
+   "frame": 303,
+   "t": 4.235996334695763,
+   "duplicate_of": 25
+  },
+  {
+   "frame": 304,
+   "t": 4.242707172032323,
+   "duplicate_of": 24
+  },
+  {
+   "frame": 305,
+   "t": 4.2494160205924185,
+   "duplicate_of": 23
+  },
+  {
+   "frame": 306,
+   "t": 4.2561318881743935,
+   "duplicate_of": 22
+  },
+  {
+   "frame": 307,
+   "t": 4.262866264006233,
+   "duplicate_of": 21
+  },
+  {
+   "frame": 308,
+   "t": 4.269633805797771,
+   "duplicate_of": 20
+  },
+  {
+   "frame": 309,
+   "t": 4.276453058067306,
+   "duplicate_of": 19
+  },
+  {
+   "frame": 310,
+   "t": 4.283347276550742,
+   "duplicate_of": 18
+  },
+  {
+   "frame": 311,
+   "t": 4.290345552088288,
+   "duplicate_of": 17
+  },
+  {
+   "frame": 312,
+   "t": 4.297483738182947,
+   "duplicate_of": 16
+  },
+  {
+   "frame": 313,
+   "t": 4.304805735176538,
+   "duplicate_of": 15
+  },
+  {
+   "frame": 314,
+   "t": 4.312364664087847,
+   "duplicate_of": 14
+  },
+  {
+   "frame": 315,
+   "t": 4.320224008899712,
+   "duplicate_of": 13
+  },
+  {
+   "frame": 316,
+   "t": 4.328458524031607,
+   "duplicate_of": 12
+  },
+  {
+   "frame": 317,
+   "t": 4.337155355021087,
+   "duplicate_of": 11
+  },
+  {
+   "frame": 318,
+   "t": 4.3464141307709845,
+   "duplicate_of": 10
+  },
+  {
+   "frame": 319,
+   "t": 4.356347753480735,
+   "duplicate_of": 9
+  },
+  {
+   "frame": 320,
+   "t": 4.367083014829186,
+   "duplicate_of": 8
+  },
+  {
+   "frame": 321,
+   "t": 4.378763332101775,
+   "duplicate_of": 7
+  },
+  {
+   "frame": 322,
+   "t": 4.39155671036129,
+   "duplicate_of": 6
+  },
+  {
+   "frame": 323,
+   "t": 4.402021457991272,
+   "duplicate_of": 5
+  },
+  {
+   "frame": 324,
+   "t": 4.4126460017362525,
+   "duplicate_of": 4
+  },
+  {
+   "frame": 325,
+   "t": 4.424546707707603,
+   "duplicate_of": 3
+  },
+  {
+   "frame": 326,
+   "t": 4.438515057443121,
+   "duplicate_of": 2
+  },
+  {
+   "frame": 327,
+   "t": 4.456581721346173,
+   "duplicate_of": 1
+  },
+  {
+   "frame": 328,
+   "t": 4.5,
+   "duplicate_of": 0
+  }
+ ],
+ "method": "exact segment-triangle crossing on all triangle pairs whose bounding spheres are within MARGIN; whole meshes (no ROI, no sampling)"
+}
