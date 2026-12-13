@@ -1,0 +1,618 @@
+{
+  "pipeline": "9936071bef94ae6cfff5a3120ed484ea755d8079",
+  "lower": "9ac9c89ccf5bf45157ca49bfce58f40f0cced02f",
+  "upper": "eedef776b13b8c27151698ec2cf9e58aa9085359",
+  "lowerBlob": "8359dfa070fdf9c068b50ee1ee4e4c1908fe7d41",
+  "solverK": "rot - 22.64067272628008",
+  "displayedK": "solverK - 0.25",
+  "floorY": -0.9638010885490839,
+  "supportRecount": {
+    "bone-only": {
+      "minMm": 9.69186265393407,
+      "maxMm": 13.283436367441336,
+      "allSixFrames": 0
+    },
+    "nominal": {
+      "minMm": -0.0009495905954892692,
+      "maxMm": 0.2508849801113877,
+      "allSixFrames": 329
+    },
+    "medial-thick": {
+      "minMm": -2.3556252973545577,
+      "maxMm": 2.7957029442904346,
+      "allSixFrames": 0
+    },
+    "vhm-donor-median": {
+      "minMm": -5.025976808806121,
+      "maxMm": -1.3751799012055033,
+      "allSixFrames": 0
+    }
+  },
+  "intervals": [
+    {
+      "start": 1.2715422400648544,
+      "end": 1.2901326783445588,
+      "depthMmSec": 330.90325960221435,
+      "kneeDegSec": 54.43297950612255
+    },
+    {
+      "start": 1.2901326783445588,
+      "end": 1.3030565391932167,
+      "depthMmSec": 264.3898363810504,
+      "kneeDegSec": 38.68812933341991
+    },
+    {
+      "start": 3.196943460806783,
+      "end": 3.209867321655441,
+      "depthMmSec": -264.3898363810504,
+      "kneeDegSec": -38.68812933341991
+    },
+    {
+      "start": 3.209867321655441,
+      "end": 3.2284577599351456,
+      "depthMmSec": -330.90325960221037,
+      "kneeDegSec": -54.4329795061219
+    }
+  ],
+  "crossingColumns": [
+    "hits",
+    "tested",
+    "parallel"
+  ],
+  "controlsA": {
+    "25.75": {
+      "tibia": [
+        0,
+        41669,
+        0
+      ],
+      "fibula": [
+        0,
+        37473,
+        0
+      ]
+    },
+    "26.0": {
+      "tibia": [
+        0,
+        42045,
+        0
+      ],
+      "fibula": [
+        8,
+        37562,
+        0
+      ]
+    }
+  },
+  "samplesB": [
+    {
+      "t": 0.874315171409191,
+      "left": 101,
+      "alpha": 0.0,
+      "leftSolverK": 25.5,
+      "leftDisplayK": 25.25,
+      "depth": 163.79012701908368,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          41290,
+          0
+        ],
+        "fibula": [
+          0,
+          37348,
+          0
+        ]
+      }
+    },
+    {
+      "t": 0.8795507441369879,
+      "left": 101,
+      "alpha": 0.49999999999999467,
+      "leftSolverK": 25.5,
+      "leftDisplayK": 25.25,
+      "depth": 165.58829011079956,
+      "translationErrorM": 1.1102230246251565e-16,
+      "rotationErrorRad": 1.453153996601713e-12,
+      "right": {
+        "tibia": [
+          0,
+          41686,
+          0
+        ],
+        "fibula": [
+          0,
+          37255,
+          0
+        ]
+      }
+    },
+    {
+      "t": 0.8847863168647848,
+      "left": 102,
+      "alpha": 0.0,
+      "leftSolverK": 25.75,
+      "leftDisplayK": 25.5,
+      "depth": 167.3864532025155,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          41993,
+          0
+        ],
+        "fibula": [
+          0,
+          37162,
+          0
+        ]
+      }
+    },
+    {
+      "t": 0.8900779427555023,
+      "left": 102,
+      "alpha": 0.4999999999999948,
+      "leftSolverK": 25.75,
+      "leftDisplayK": 25.5,
+      "depth": 169.21133802761452,
+      "translationErrorM": 1.1102230246251565e-16,
+      "rotationErrorRad": 1.4687489370340465e-12,
+      "right": {
+        "tibia": [
+          0,
+          42396,
+          0
+        ],
+        "fibula": [
+          0,
+          37111,
+          0
+        ]
+      }
+    },
+    {
+      "t": 0.89536956864622,
+      "left": 103,
+      "alpha": 0.0,
+      "leftSolverK": 26.0,
+      "leftDisplayK": 25.75,
+      "depth": 171.0362228527136,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          42703,
+          0
+        ],
+        "fibula": [
+          0,
+          37016,
+          0
+        ]
+      }
+    },
+    {
+      "t": 0.9007199086351767,
+      "left": 103,
+      "alpha": 0.5000000000000052,
+      "leftSolverK": 26.0,
+      "leftDisplayK": 25.75,
+      "depth": 172.88851375062248,
+      "translationErrorM": 1.1102230246251565e-16,
+      "rotationErrorRad": 1.4841294155003987e-12,
+      "right": {
+        "tibia": [
+          0,
+          43079,
+          0
+        ],
+        "fibula": [
+          0,
+          36887,
+          0
+        ]
+      }
+    },
+    {
+      "t": 0.9060702486241333,
+      "left": 104,
+      "alpha": 0.0,
+      "leftSolverK": 26.25,
+      "leftDisplayK": 26.0,
+      "depth": 174.7408046485313,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          43374,
+          0
+        ],
+        "fibula": [
+          0,
+          36752,
+          0
+        ]
+      }
+    },
+    {
+      "t": 1.2715422400648544,
+      "left": 131,
+      "alpha": 0.0,
+      "leftSolverK": 33.0,
+      "leftDisplayK": 32.75,
+      "depth": 302.4777808496682,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          68333,
+          0
+        ],
+        "fibula": [
+          0,
+          30922,
+          0
+        ]
+      }
+    },
+    {
+      "t": 1.2808374592047067,
+      "left": 131,
+      "alpha": 0.500000000000006,
+      "leftSolverK": 33.0,
+      "leftDisplayK": 32.75,
+      "depth": 305.55359916176224,
+      "translationErrorM": 1.1102230246251565e-16,
+      "rotationErrorRad": 1.849363869509124e-12,
+      "right": {
+        "tibia": [
+          0,
+          68679,
+          0
+        ],
+        "fibula": [
+          0,
+          30805,
+          0
+        ]
+      }
+    },
+    {
+      "t": 1.2901326783445588,
+      "left": 132,
+      "alpha": 0.0,
+      "leftSolverK": 33.25,
+      "leftDisplayK": 33.0,
+      "depth": 308.62941747385617,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          68977,
+          0
+        ],
+        "fibula": [
+          0,
+          30640,
+          0
+        ]
+      }
+    },
+    {
+      "t": 1.2965946087688878,
+      "left": 132,
+      "alpha": 0.5,
+      "leftSolverK": 33.25,
+      "leftDisplayK": 33.0,
+      "depth": 310.33788620145026,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 1.8524754213239403e-12,
+      "right": {
+        "tibia": [
+          0,
+          68977,
+          0
+        ],
+        "fibula": [
+          0,
+          30640,
+          0
+        ]
+      }
+    },
+    {
+      "t": 1.3030565391932167,
+      "left": 133,
+      "alpha": 0.0,
+      "leftSolverK": 33.25,
+      "leftDisplayK": 33.0,
+      "depth": 312.04635492904424,
+      "translationErrorM": 1.1102230246251565e-16,
+      "rotationErrorRad": 1.8487017472423872e-12,
+      "right": {
+        "tibia": [
+          0,
+          68977,
+          0
+        ],
+        "fibula": [
+          0,
+          30640,
+          0
+        ]
+      }
+    },
+    {
+      "t": 3.196943460806783,
+      "left": 195,
+      "alpha": 0.0,
+      "leftSolverK": 33.25,
+      "leftDisplayK": 33.0,
+      "depth": 312.0463549290443,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          68977,
+          0
+        ],
+        "fibula": [
+          0,
+          30640,
+          0
+        ]
+      }
+    },
+    {
+      "t": 3.203405391231112,
+      "left": 195,
+      "alpha": 0.5,
+      "leftSolverK": 33.25,
+      "leftDisplayK": 33.0,
+      "depth": 310.33788620145026,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 1.8451392757440344e-12,
+      "right": {
+        "tibia": [
+          0,
+          68977,
+          0
+        ],
+        "fibula": [
+          0,
+          30640,
+          0
+        ]
+      }
+    },
+    {
+      "t": 3.209867321655441,
+      "left": 196,
+      "alpha": 0.0,
+      "leftSolverK": 33.25,
+      "leftDisplayK": 33.0,
+      "depth": 308.62941747385617,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          68977,
+          0
+        ],
+        "fibula": [
+          0,
+          30640,
+          0
+        ]
+      }
+    },
+    {
+      "t": 3.2191625407952933,
+      "left": 196,
+      "alpha": 0.5,
+      "leftSolverK": 33.25,
+      "leftDisplayK": 33.0,
+      "depth": 305.5535991617622,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 1.839273850411105e-12,
+      "right": {
+        "tibia": [
+          0,
+          68679,
+          0
+        ],
+        "fibula": [
+          0,
+          30805,
+          0
+        ]
+      }
+    },
+    {
+      "t": 3.2284577599351456,
+      "left": 197,
+      "alpha": 0.0,
+      "leftSolverK": 33.0,
+      "leftDisplayK": 32.75,
+      "depth": 302.4777808496682,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          68333,
+          0
+        ],
+        "fibula": [
+          0,
+          30922,
+          0
+        ]
+      }
+    },
+    {
+      "t": 3.5939297513758666,
+      "left": 224,
+      "alpha": 0.0,
+      "leftSolverK": 26.25,
+      "leftDisplayK": 26.0,
+      "depth": 174.7408046485313,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          43374,
+          0
+        ],
+        "fibula": [
+          0,
+          36752,
+          0
+        ]
+      }
+    },
+    {
+      "t": 3.5992800913648235,
+      "left": 224,
+      "alpha": 0.5000000000000208,
+      "leftSolverK": 26.25,
+      "leftDisplayK": 26.0,
+      "depth": 172.88851375062237,
+      "translationErrorM": 1.1102230246251565e-16,
+      "rotationErrorRad": 1.482033801778783e-12,
+      "right": {
+        "tibia": [
+          0,
+          43079,
+          0
+        ],
+        "fibula": [
+          0,
+          36887,
+          0
+        ]
+      }
+    },
+    {
+      "t": 3.60463043135378,
+      "left": 225,
+      "alpha": 0.0,
+      "leftSolverK": 26.0,
+      "leftDisplayK": 25.75,
+      "depth": 171.0362228527136,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          42703,
+          0
+        ],
+        "fibula": [
+          0,
+          37016,
+          0
+        ]
+      }
+    },
+    {
+      "t": 3.6099220572444977,
+      "left": 225,
+      "alpha": 0.5,
+      "leftSolverK": 26.0,
+      "leftDisplayK": 25.75,
+      "depth": 169.21133802761454,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 1.4668038105739717e-12,
+      "right": {
+        "tibia": [
+          0,
+          42396,
+          0
+        ],
+        "fibula": [
+          0,
+          37111,
+          0
+        ]
+      }
+    },
+    {
+      "t": 3.6152136831352153,
+      "left": 226,
+      "alpha": 0.0,
+      "leftSolverK": 25.75,
+      "leftDisplayK": 25.5,
+      "depth": 167.3864532025155,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          41993,
+          0
+        ],
+        "fibula": [
+          0,
+          37162,
+          0
+        ]
+      }
+    },
+    {
+      "t": 3.6204492558630124,
+      "left": 226,
+      "alpha": 0.5000000000000212,
+      "leftSolverK": 25.75,
+      "leftDisplayK": 25.5,
+      "depth": 165.5882901107995,
+      "translationErrorM": 1.1102230246251565e-16,
+      "rotationErrorRad": 1.4514105995083564e-12,
+      "right": {
+        "tibia": [
+          0,
+          41686,
+          0
+        ],
+        "fibula": [
+          0,
+          37255,
+          0
+        ]
+      }
+    },
+    {
+      "t": 3.625684828590809,
+      "left": 227,
+      "alpha": 0.0,
+      "leftSolverK": 25.5,
+      "leftDisplayK": 25.25,
+      "depth": 163.79012701908368,
+      "translationErrorM": 0.0,
+      "rotationErrorRad": 0.0,
+      "right": {
+        "tibia": [
+          0,
+          41290,
+          0
+        ],
+        "fibula": [
+          0,
+          37348,
+          0
+        ]
+      }
+    }
+  ]
+}
