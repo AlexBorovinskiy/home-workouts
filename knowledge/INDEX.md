@@ -22,3 +22,5 @@
 - [KB-BIO-004](biomechanics/knee-matched-depth.md) — Matched-depth comparison (proposed)
 
 - [KB-VAL-008](validation/tripod-source-sync.md) — 333 mm source synchronization (verified_within_scope)
+
+- [KB-VAL-010](validation/c06-plateau.md) — c06 plateau and rejected boundary pose (verified_within_scope; archival check only)
