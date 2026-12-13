@@ -1,0 +1,66 @@
+{
+  "scope": "synthetic I/O only",
+  "pilot": "af08353e9637fe28960a8a49901f4639961afc4b",
+  "claude": "751a2d12717f5976f87a3c89166bef57849a613f",
+  "trajectory": "30e58d4082af49b1647e159bde86184be10ba068",
+  "mtu_sha256": "3ab24d133067d64b5df6a52bbaaae9c6f443dc8dded0641dbcbb84920c6e75f5",
+  "registry_sha256": "29be9bcd5a3fe9f2a22ab0f64fae9028550e93f56d1e18674f50f79274c25587",
+  "frames": 309,
+  "length_pairs": 1545,
+  "edge": {
+    "path": [
+      "join",
+      "heel"
+    ],
+    "members": [
+      "gastroc_med",
+      "gastroc_lat",
+      "soleus"
+    ]
+  },
+  "member_checks": 927,
+  "rejected": [
+    "display column order",
+    "missing soleus membership"
+  ],
+  "tolerance_m": 1e-12,
+  "max_abs_m": {
+    "length_by_id": {
+      "gastroc_med": 2.220446049250313e-16,
+      "gastroc_lat": 1.6653345369377348e-16,
+      "soleus": 1.1102230246251565e-16,
+      "tibialis_ant": 1.6653345369377348e-16,
+      "tibialis_post": 1.1102230246251565e-16
+    },
+    "world_component": 1.1102230246251565e-16,
+    "local_component": 1.97758476261356e-16,
+    "edge": 1.1102230246251565e-16,
+    "member_minus_edge_vs_prefix": 2.220446049250313e-16,
+    "csv": 2.220446049250313e-16,
+    "csv_delta": 2.7755575615628914e-16,
+    "published_claude": 2.220446049250313e-16
+  },
+  "tibialis_ant": {
+    "status": "INVALID SYNTHETIC / comparison only",
+    "published_tibia_hits_by_frame": {
+      "0": 1,
+      "60": 1,
+      "102": 1,
+      "168": 1
+    },
+    "rescanned": false
+  },
+  "viewer": {
+    "entry": "loopback /index.html",
+    "frames": 309,
+    "white_when_alone": [
+      "gastroc_med",
+      "gastroc_lat",
+      "soleus"
+    ],
+    "max_L_m": 2.220446049250313e-16,
+    "max_point_component_m": 4.9982362831935134e-09,
+    "max_display_L_mm": 0.004994215644046562,
+    "max_display_delta_mm": 0.004987724345819178
+  }
+}
