@@ -26,3 +26,5 @@
 - [KB-VAL-010](validation/c06-plateau.md) — c06 plateau and rejected boundary pose (verified_within_scope; archival check only)
 
 - [KB-DEC-002](decisions/codex-63-01.md) — CODEX-63-01, KINEMATICS and MUSCLE execution/handoff (verified_within_scope; execution reports only)
+
+- [KB-VAL-011](validation/ankle-fibular-sensitivity.md) — Historical ANKLE-01 fibular sensitivity rejection (verified_within_scope; DEV reports only)
