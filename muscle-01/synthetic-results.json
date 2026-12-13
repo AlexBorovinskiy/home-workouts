@@ -1,0 +1,56 @@
+{
+  "c06": {
+    "samples": 309,
+    "range_m": {
+      "gastroc_med": 0.05139790746075218,
+      "gastroc_lat": 0.04805288700894239,
+      "soleus": 0.025225804897014314,
+      "tibialis_ant": 0.013482989998617578,
+      "tibialis_post": 0.0039080712474108825
+    },
+    "max_step_m": {
+      "gastroc_med": 0.0004193692679599348,
+      "gastroc_lat": 0.00040504402491503555,
+      "soleus": 0.00028286354749551545,
+      "tibialis_ant": 0.0001530308355454646,
+      "tibialis_post": 0.00011100750387071923
+    },
+    "max_point_step_m": 0.0023413016670791285
+  },
+  "knee": {
+    "samples": 309,
+    "range_m": {
+      "gastroc_med": 0.07662371235659787,
+      "gastroc_lat": 0.07327869190502317,
+      "soleus": 0.0,
+      "tibialis_ant": 0.0,
+      "tibialis_post": 0.0
+    },
+    "max_step_m": {
+      "gastroc_med": 0.000673430048563961,
+      "gastroc_lat": 0.0006698530060642582,
+      "soleus": 0.0,
+      "tibialis_ant": 0.0,
+      "tibialis_post": 0.0
+    },
+    "max_point_step_m": 0.0009611929452566308
+  },
+  "ankle_complex": {
+    "samples": 309,
+    "range_m": {
+      "gastroc_med": 0.025225804896423787,
+      "gastroc_lat": 0.025225804896423787,
+      "soleus": 0.025225804896423787,
+      "tibialis_ant": 0.013482989998580608,
+      "tibialis_post": 0.00390807124715592
+    },
+    "max_step_m": {
+      "gastroc_med": 0.0002828635474861896,
+      "gastroc_lat": 0.0002828635474863006,
+      "soleus": 0.0002828635474861896,
+      "tibialis_ant": 0.00015303083554418784,
+      "tibialis_post": 0.00011100750386705549
+    },
+    "max_point_step_m": 0.0005251488574207999
+  }
+}

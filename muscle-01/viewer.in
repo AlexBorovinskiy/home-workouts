@@ -1,0 +1,86 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>c06 · Синтетические пути</title>
+<style>
+body{background:#101c28;color:#ecf5ff;font:16px system-ui;margin:3vh auto;padding:0 3%;max-width:960px}
+strong{color:#ffcb76}h1{font-size:24px}main{display:grid;grid-template-columns:38% 62%;background:#172737;border-radius:16px}
+canvas{width:100%}section{padding:14px}label{display:block;padding:6px;font:15px monospace}output{float:right}
+button,select{background:#294562;color:white;border:0;padding:10px;border-radius:7px}
+#seek{width:100%;accent-color:#68ddce}small{color:#acc3d5}
+@media(max-width:660px){main{display:block}#leg{display:block;width:200px;margin:auto}label{font-size:13px}}
+</style>
+<strong>СИНТЕТИЧЕСКИЙ ТЕСТ · НЕ АНАТОМИЯ ДОНОРА</strong>
+<h1>Правая нога / c06 · 309 поз</h1>
+<main><div><canvas id="leg" width="400" height="550"></canvas></div>
+<section><small>Условная длина MTU / изменение от старта, мм</small>
+<div id="rows"></div><p>Общий ахиллов участок выделен белым</p>
+<canvas id="chart" width="610" height="250"></canvas>
+<button id="play">Старт</button> <select id="view"><option value=".78">Под углом</option><option value="0">Сбоку</option><option value="1.5708">Спереди</option><option value="-1.5708">Сзади</option></select>
+<span id="stamp"></span><input id="seek" aria-label="Кадр" type="range" min="0" max="308" value="0">
+<small>Точки на тестовой сетке. Без обводов и контроля пересечений. Цвет обозначает путь.</small></section></main>
+<script>
+const data=__DATA__, {t,reg,points,L}=data, names=Object.keys(reg.muscles)
+const colors=['#ff997d','#ffd16e','#6be6c0','#85c5ff','#d7a4ff']
+const boxes=names.map((n,i)=>{
+ rows.insertAdjacentHTML('beforeend','<label style="color:'+colors[i]+'"><input type="checkbox" checked> '+n+'<output></output></label>')
+ return rows.lastChild.firstChild
+})
+const a=leg.getContext('2d'), g=chart.getContext('2d')
+function line(ctx,coords,color,width=3){
+ ctx.beginPath()
+ for(const p of coords)ctx.lineTo(...p)
+ ctx.strokeStyle=color; ctx.lineWidth=width; ctx.stroke()
+}
+const all=Object.values(points).flat()
+const extent=v=>[Math.min(...v),Math.max(...v)]
+const [lo,hi]=extent(L.flat().map(x=>1000*x))
+const X=i=>55+535*t[i]/t.at(-1), Y=l=>210-185*(l*1000-lo)/(hi-lo)
+function draw(){
+ const i=+seek.value, angle=+view.value
+ stamp.textContent=' '+(i+1)+'/309 · '+t[i].toFixed(3)+' с'
+ const proj=([x,y,z])=>x*Math.cos(angle)+z*Math.sin(angle)
+ const [left,right]=extent(all.map(proj)), [bottom,top]=extent(all.map(p=>p[1]))
+ const scale=Math.min(310/(right-left),470/(top-bottom))
+ const xy=k=>{let p=points[k][i];return [200+scale*(proj(p)-(left+right)/2),275-scale*(p[1]-(top+bottom)/2)]}
+ a.clearRect(0,0,400,550);g.clearRect(0,0,610,250)
+ g.font='16px monospace';g.fillStyle='#afc5db'
+ for(let j=0;j<=4;j++){
+  const y=210-j*185/4
+  line(g,[[55,y],[590,y]],'#364961',1)
+  g.fillText(Math.round(lo+j*(hi-lo)/4),8,y+5)
+ }
+ g.fillText('0 с',55,240);g.fillText('4.5 с',540,240)
+ line(g,[[X(i),12],[X(i),218]],'#fff',1)
+ names.forEach((name,j)=>{
+  const box=boxes[j], color=colors[j], value=L[i][j]
+  box.nextElementSibling.value=box.checked?(value*1000).toFixed(2)+' / '+((value-L[0][j])*1000).toFixed(2):'—'
+  if(!box.checked)return
+  const path=reg.muscles[name].path
+  line(a,path.map(xy),color,5)
+  for(const k of path){
+   const [x,y]=xy(k)
+   a.fillStyle=color;a.beginPath();a.arc(x,y,6,0,7);a.fill()
+   a.font='16px monospace';a.textAlign=['gm','foot2','back','sol'].includes(k)?'right':'left';a.fillText(k,x+(a.textAlign==='right'?-9:9),y+(k==='heel'?21:-5))
+  }
+  line(g,L.map((v,k)=>[X(k),Y(v[j])]),color)
+  g.fillStyle=color;g.beginPath();g.arc(X(i),Y(value),5,0,7);g.fill()
+ })
+ if(boxes.slice(0,3).some(b=>b.checked))line(a,reg.achilles.path.map(xy),'white',4)
+}
+let running=false,start
+function tick(now){
+ if(!running)return
+ const time=(now-start)/1000
+ while(+seek.value<308 && t[+seek.value+1]<=time)seek.stepUp()
+ draw()
+ if(+seek.value===308)stopPlay()
+ else requestAnimationFrame(tick)
+}
+function stopPlay(){running=false;play.textContent='Старт'}
+play.onclick=()=>{
+ if(running)return stopPlay()
+ if(+seek.value===308)seek.value=0
+ running=true;play.textContent='Пауза';start=performance.now()-1000*t[+seek.value];requestAnimationFrame(tick)
+}
+seek.oninput=()=>{stopPlay();draw()}
+view.onchange=draw;boxes.forEach(b=>b.onchange=draw);draw()
+</script></html>
