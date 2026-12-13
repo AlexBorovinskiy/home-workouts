@@ -59,15 +59,17 @@ def _w(M, v, point=True):
 def _circle_wrap(p, q, R, s):
     """2D: p, q outside circle radius R at origin, travel direction s (+1 ccw). Returns planar length, tangent angles, arc angle,
     or None if the straight segment does not cross the circle."""
-    d = q - p; t = -(p @ d) / (d @ d)
+    rp, rq = np.linalg.norm(p), np.linalg.norm(q)
+    if rp <= R or rq <= R: raise ValueError('path point inside the wrap obstacle')   # checked first (QA 7680515146)
+    d = q - p; dd = d @ d
+    if dd < 1e-24: return None                         # no transverse displacement: projection is one point outside the circle -> straight
+    t = -(p @ d) / dd
     if s == 0:                                         # two-sided (sphere plane): wrap only if the segment crosses the circle
         if np.linalg.norm(p + np.clip(t, 0, 1) * d) >= R: return None
     else:                                              # one-sided (cylinder): the allowed side is the one travelled with direction s;
         delta = s * (p[0] * d[1] - p[1] * d[0]) / np.linalg.norm(d)   # signed clearance of the line on the allowed side
         if not (0 < t < 1) or delta >= R: return None  # path already clears the obstacle on the allowed side -> straight
         s = int(s)
-    rp, rq = np.linalg.norm(p), np.linalg.norm(q)
-    if rp <= R or rq <= R: raise ValueError('path point inside the wrap obstacle')
     ap, aq = np.arccos(R / rp), np.arccos(R / rq)
     tp = np.arctan2(p[1], p[0]) + s * ap; tq = np.arctan2(q[1], q[0]) - s * aq
     th = (s * (tq - tp)) % (2 * np.pi)
@@ -89,7 +91,9 @@ def _wrap_segment(P, Q, w, M, n_arc=12):
             pts.append(c + R * np.cos(ang) * e1 + R * np.sin(ang) * e2 + z * a)
         return L, pts + [Q], True
     if w['type'] == 'sphere':
-        u = P - c; v = Q - c; n = np.cross(u, v)
+        u = P - c; v = Q - c
+        if np.linalg.norm(u) <= R or np.linalg.norm(v) <= R: raise ValueError('path point inside the wrap obstacle')
+        n = np.cross(u, v)
         if np.linalg.norm(n) < 1e-12: raise ValueError('degenerate sphere wrap (P, Q, centre collinear)')
         e1 = u / np.linalg.norm(u); e2 = np.cross(n / np.linalg.norm(n), e1)
         p2, q2 = np.array([u @ e1, u @ e2]), np.array([v @ e1, v @ e2])

@@ -41,6 +41,20 @@ R = lambda y: reg({'p': dict(body='A', xyz=[d, Rc + y, 0]), 'q': dict(body='A', 
 ys = np.linspace(-0.002, 0.002, 401); Ls = np.array([mtu.path_length(R(y), 'm', {'A': I})[0] for y in ys]); g = np.diff(Ls) / np.diff(ys)
 check('wrap_engagement_continuous', np.abs(np.diff(Ls)).max() < 1e-4 and np.abs(np.diff(g)).max() < 0.05, max_step_m=float(np.abs(np.diff(Ls)).max()), max_slope_jump=float(np.abs(np.diff(g)).max()))
 
+# 4b. QA 7680515146: endpoints inside the obstacle must be rejected before any clearance shortcut; pure axial path handled
+def cylL(pxy, qxy, dzz):
+    r = reg({'p': dict(body='A', xyz=[pxy[0], pxy[1], 0]), 'q': dict(body='A', xyz=[qxy[0], qxy[1], dzz])}, {'m': dict(path=['p', {'wrap': 'cyl'}, 'q'])}, W)
+    return mtu.path_length(r, 'm', {'A': I})[0]
+for name, args in (('neg_inside_axial_zero_transverse', ((0.01, 0), (0.01, 0), 0.1)), ('neg_inside_endpoint_early_return', ((0.01, 0), (0.04, 0), 0.0))):
+    try: cylL(*args); caught = False
+    except ValueError: caught = True
+    check(name, caught)
+check('axial_outside_straight', abs(cylL((0.03, 0), (0.03, 0), 0.1) - 0.1) < 1e-15, L=cylL((0.03, 0), (0.03, 0), 0.1))
+try:
+    mtu.path_length(reg({'p': dict(body='A', xyz=[0.01, 0, 0]), 'q': dict(body='A', xyz=[-0.05, 0.001, 0])}, {'m': dict(path=['p', {'wrap': 's'}, 'q'])}, {'s': dict(type='sphere', body='A', center=[0, 0, 0], radius=Rc)}), 'm', {'A': I}); caught = False
+except ValueError: caught = True
+check('neg_sphere_inside_endpoint', caught)
+
 # 5. moment arm, hinge without wrap: L(q) = sqrt(a^2 + b^2 - 2ab cos(q0+q)), r = -dL/dq = -ab sin(q0)/L
 a_, b_, q0 = 0.3, 0.05, 0.7
 R = reg({'o': dict(body='P', xyz=[0, a_, 0]), 'i': dict(body='D', xyz=[b_ * np.sin(q0), b_ * np.cos(q0), 0])}, {'m': dict(path=['o', 'i'])})

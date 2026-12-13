@@ -37,6 +37,19 @@
    "max_step_m": 8.038191021408903e-07,
    "max_slope_jump": 0.0004055392327506624
   },
+  "neg_inside_axial_zero_transverse": {
+   "passed": true
+  },
+  "neg_inside_endpoint_early_return": {
+   "passed": true
+  },
+  "axial_outside_straight": {
+   "passed": true,
+   "L": 0.1
+  },
+  "neg_sphere_inside_endpoint": {
+   "passed": true
+  },
   "moment_arm_hinge_analytic": {
    "passed": true,
    "r": -0.03664042865614281,
