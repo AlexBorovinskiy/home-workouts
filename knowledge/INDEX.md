@@ -25,4 +25,4 @@
 
 - [KB-VAL-010](validation/c06-plateau.md) — c06 plateau and rejected boundary pose (verified_within_scope; archival check only)
 
-- [KB-DEC-002](decisions/codex-63-01.md) — CODEX-63-01 and first KINEMATICS diagnostic (verified_within_scope; execution reports only)
+- [KB-DEC-002](decisions/codex-63-01.md) — CODEX-63-01, KINEMATICS and MUSCLE execution/handoff (verified_within_scope; execution reports only)
