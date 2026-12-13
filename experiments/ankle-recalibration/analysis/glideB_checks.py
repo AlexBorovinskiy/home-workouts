@@ -42,7 +42,8 @@ def roof_gap(Mtal):
         T = Tt[idx[:, j]]; Q = ctri(P, T[:, 0], T[:, 1], T[:, 2]); d = np.linalg.norm(Q - P, axis=1); m = d < best
         best[m] = d[m]; sg[m] = np.sign(((P - Q) * tfn[idx[:, j]]).sum(1))[m]
     s = sg * best; return float(s.min() * 1000), float(np.median(s) * 1000)
-def kval(F, f): return f['joints']['talocrural_rot_deg'] - F[0]['joints']['talocrural_rot_deg']
+ROT0 = float(os.environ.get('ROT0', '22.64067272628008'))   # stance talocrural rot (solver k = 0); the first exported row is solver k = 0.25 (solver k = 0 dropped by export, NORD 7675958792)
+def kval(F, f): return f['joints']['talocrural_rot_deg'] - ROT0
 out = dict(landmark={}, roof={}, clinical={}, interp={}, equal_depth={}, transition={})
 # (1)(2)(3)
 for key in 'ABC':
