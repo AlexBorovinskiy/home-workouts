@@ -1,0 +1,31 @@
+{
+  "zip_sha256": "6c8afdca9c1c6a2690fa0fd1ceb1121d603e1bdd98ab5928468f55408734ea61",
+  "candidate": "9936071bef94ae6cfff5a3120ed484ea755d8079",
+  "source": "30e58d4082af49b1647e159bde86184be10ba068",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "width": 446,
+  "height": 408,
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "floor": -0.9638010885490839,
+  "elapsed_ms": 37464.29999999999,
+  "play_samples_including_start": 5,
+  "distinct_full_body_poses": 4,
+  "represented_lower_bracket_rows": 5,
+  "unrepresented_lower_bracket_rows": 304,
+  "slider_samples": 17,
+  "registration_max_distance_mm": {
+    "r-heel:as_stored": 0.0,
+    "r-heel:reflected": 0.0,
+    "r-mt1:as_stored": 1.83e-05,
+    "r-mt1:reflected": 1.83e-05,
+    "r-mt5:as_stored": 1.67e-05,
+    "r-mt5:reflected": 1.67e-05,
+    "l-heel:as_stored": 125.8373034,
+    "l-heel:reflected": 19.4044885,
+    "l-mt1:as_stored": 101.665928,
+    "l-mt1:reflected": 11.4791407,
+    "l-mt5:as_stored": 217.2608969,
+    "l-mt5:reflected": 15.3092653
+  }
+}
