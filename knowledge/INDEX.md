@@ -24,3 +24,5 @@
 - [KB-VAL-008](validation/tripod-source-sync.md) — 333 mm source synchronization (verified_within_scope)
 
 - [KB-VAL-010](validation/c06-plateau.md) — c06 plateau and rejected boundary pose (verified_within_scope; archival check only)
+
+- [KB-DEC-002](decisions/codex-63-01.md) — CODEX-63-01 and first KINEMATICS diagnostic (verified_within_scope; execution reports only)
