@@ -1,0 +1,249 @@
+{
+  "status": "SYNTHETIC ONLY",
+  "side": "R",
+  "units": "m",
+  "frame": "data_sym local",
+  "source": "build.py GRID + manifest.json frame 0",
+  "license": "project fixture, no external geometry",
+  "registration": "inverse first transform of knee + grid * step_m",
+  "step_m": 0.02577248796077599,
+  "uncertainty": "anatomical error unknown",
+  "points": {
+    "gm": {
+      "body": "femur",
+      "xyz": [
+        -0.036184442662689525,
+        -0.4346023298248915,
+        0.09159279708841683
+      ],
+      "grid": [
+        -2,
+        1,
+        -1
+      ]
+    },
+    "gl": {
+      "body": "femur",
+      "xyz": [
+        -0.040200369874985986,
+        -0.42904003052643025,
+        0.14267917196337
+      ],
+      "grid": [
+        -2,
+        1,
+        1
+      ]
+    },
+    "sol": {
+      "body": "fibula",
+      "xyz": [
+        -0.027978830200958347,
+        -0.09914232862369828,
+        0.08061593673937567
+      ],
+      "grid": [
+        -2,
+        -4,
+        1
+      ]
+    },
+    "join": {
+      "body": "tibia",
+      "xyz": [
+        -0.03207138764614911,
+        -0.3593929929585985,
+        0.08245944550330045
+      ],
+      "grid": [
+        -3,
+        -14,
+        0
+      ]
+    },
+    "heel": {
+      "body": "calcaneus",
+      "xyz": [
+        -0.009134410558466715,
+        -0.005690661081390231,
+        0.09610228606650495
+      ],
+      "grid": [
+        -4,
+        -19,
+        0
+      ]
+    },
+    "ta": {
+      "body": "tibia",
+      "xyz": [
+        0.04693765796710823,
+        -0.06712601894543072,
+        0.08278090133526188
+      ],
+      "grid": [
+        1,
+        -3,
+        1
+      ]
+    },
+    "front": {
+      "body": "tibia",
+      "xyz": [
+        0.07243588734554239,
+        -0.3990498313638123,
+        0.12059353118026779
+      ],
+      "grid": [
+        1,
+        -16,
+        1
+      ]
+    },
+    "foot1": {
+      "body": "forefoot",
+      "xyz": [
+        0.1567964992289496,
+        -0.04168726917298112,
+        0.025105968149061197
+      ],
+      "grid": [
+        3,
+        -19,
+        -1
+      ]
+    },
+    "tp": {
+      "body": "tibia",
+      "xyz": [
+        0.003447302398894717,
+        -0.12804053042054933,
+        0.03411196984694941
+      ],
+      "grid": [
+        -1,
+        -5,
+        -1
+      ]
+    },
+    "back": {
+      "body": "tibia",
+      "xyz": [
+        -0.024267797434514723,
+        -0.4387542143656756,
+        0.06563351690431247
+      ],
+      "grid": [
+        -3,
+        -17,
+        -1
+      ]
+    },
+    "foot2": {
+      "body": "forefoot",
+      "xyz": [
+        0.13108466670971267,
+        -0.02227454810848647,
+        0.00806219507207959
+      ],
+      "grid": [
+        2,
+        -19,
+        -2
+      ]
+    }
+  },
+  "achilles": {
+    "path": [
+      "join",
+      "heel"
+    ],
+    "members": [
+      "gastroc_med",
+      "gastroc_lat",
+      "soleus"
+    ]
+  },
+  "muscles": {
+    "gastroc_med": {
+      "path": [
+        "gm",
+        "join",
+        "heel"
+      ],
+      "donor_registration": null,
+      "wrap": null,
+      "Fmax": null,
+      "optimal_fiber_length": null,
+      "tendon_slack_length": null,
+      "pennation": null,
+      "activation_dynamics": null,
+      "fiber_length": null,
+      "tendon_length": null
+    },
+    "gastroc_lat": {
+      "path": [
+        "gl",
+        "join",
+        "heel"
+      ],
+      "donor_registration": null,
+      "wrap": null,
+      "Fmax": null,
+      "optimal_fiber_length": null,
+      "tendon_slack_length": null,
+      "pennation": null,
+      "activation_dynamics": null,
+      "fiber_length": null,
+      "tendon_length": null
+    },
+    "soleus": {
+      "path": [
+        "sol",
+        "join",
+        "heel"
+      ],
+      "donor_registration": null,
+      "wrap": null,
+      "Fmax": null,
+      "optimal_fiber_length": null,
+      "tendon_slack_length": null,
+      "pennation": null,
+      "activation_dynamics": null,
+      "fiber_length": null,
+      "tendon_length": null
+    },
+    "tibialis_ant": {
+      "path": [
+        "ta",
+        "front",
+        "foot1"
+      ],
+      "donor_registration": null,
+      "wrap": null,
+      "Fmax": null,
+      "optimal_fiber_length": null,
+      "tendon_slack_length": null,
+      "pennation": null,
+      "activation_dynamics": null,
+      "fiber_length": null,
+      "tendon_length": null
+    },
+    "tibialis_post": {
+      "path": [
+        "tp",
+        "back",
+        "foot2"
+      ],
+      "donor_registration": null,
+      "wrap": null,
+      "Fmax": null,
+      "optimal_fiber_length": null,
+      "tendon_slack_length": null,
+      "pennation": null,
+      "activation_dynamics": null,
+      "fiber_length": null,
+      "tendon_length": null
+    }
+  }
+}

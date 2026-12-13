@@ -1,0 +1,166 @@
+"""MUSCLE-02-FUNCTIONAL (#3 7679366599): functional muscle-tendon path mechanics, independent of the source of attachments.
+
+Contract (inputs):
+  registry  JSON, units 'm'. points{id: {body, xyz (bone-local metres, same local buffers as the pose matrices)}},
+            wraps{id: {type 'cylinder'|'sphere', body, center[3], axis[3] (cylinder), radius, side (+1/-1, cylinder only)}},
+            muscles{id: {path: [pointId | {"wrap": wrapId}, ...], shared_edges: [edgeId,...] (optional)}},
+            shared{edgeId: {path: [pointId, pointId], members: [muscleId,...]}} (optional; MUSCLE-01A 'achilles' is accepted).
+            Physiological fields (Fmax, optimal_fiber_length, tendon_slack_length, pennation, activation_dynamics) may be null.
+  pose      {body: 4x4 local->world} (column-vector convention; the frames JSON stores them column-major).
+Outputs:
+  path_length(reg, muscle, pose) -> L (m) and the polyline (with wrap tangent points / arcs sampled) and wrap engagement flags;
+  moment_arm(reg, muscle, pose, coordinate, h) -> r = -dL/dq (m per rad), central differences, step study, and a flag when a wrap
+     engages/disengages inside [q-h, q+h] (non-differentiable transition);
+  MTUState: path length always; fiber/tendon lengths, activation and force are None unless the required parameters are given.
+     No parameter is invented; force/activation are never derived from length.
+Geometry: straight segments between consecutive points; a wrap item between two points is a one-sided obstacle that is used
+only when needed: cylinder = one-sided obstacle (wrap whenever the straight line does not clear it by R on the allowed side,
+so a line passing on the forbidden side is wrapped around the allowed side); sphere = wrap when the segment crosses it. Cylinder: exact geodesic (tangent lines + helical arc,
+unrolled). Sphere: great-circle geodesic in the plane of (P, Q, centre). Both are C1 at engagement.
+This module makes no anatomical claim; attachments must come from the verified registration (ANATOMY / CODEX), not from here."""
+import json
+import numpy as np
+
+class RegistryError(ValueError): pass
+
+def load_registry(path_or_dict):
+    R = json.load(open(path_or_dict)) if isinstance(path_or_dict, str) else dict(path_or_dict)
+    R.setdefault('wraps', {}); R.setdefault('shared', {})
+    if 'achilles' in R and not R['shared']:          # MUSCLE-01A format: one shared edge, members keep their identity
+        a = R['achilles']; R['shared'] = {'achilles': dict(path=list(a['path']), members=list(a['members']))}
+    return R
+
+def validate(R, bodies, max_local_m=1.0):
+    """Negative-control friendly checks: units, known bodies, plausible local coordinates, path references, shared-edge membership."""
+    if R.get('units') != 'm': raise RegistryError('units must be metres, got %r' % R.get('units'))
+    for pid, p in R['points'].items():
+        if p['body'] not in bodies: raise RegistryError('point %s: unknown body %r' % (pid, p['body']))
+        if not np.all(np.isfinite(p['xyz'])) or np.linalg.norm(p['xyz']) > max_local_m: raise RegistryError('point %s: implausible local coordinates (units?)' % pid)
+    for wid, w in R['wraps'].items():
+        if w['body'] not in bodies: raise RegistryError('wrap %s: unknown body %r' % (wid, w['body']))
+        if not (0 < w['radius'] < 0.2): raise RegistryError('wrap %s: implausible radius' % wid)
+    for mid, m in R['muscles'].items():
+        items = m['path']
+        if not isinstance(items[0], str) or not isinstance(items[-1], str): raise RegistryError('muscle %s: path must start and end at points' % mid)
+        for a, b in zip(items, items[1:]):
+            if isinstance(a, dict) and isinstance(b, dict): raise RegistryError('muscle %s: two consecutive wraps are not supported' % mid)
+        for it in items:
+            if isinstance(it, str) and it not in R['points']: raise RegistryError('muscle %s: unknown point %s' % (mid, it))
+            if isinstance(it, dict) and it['wrap'] not in R['wraps']: raise RegistryError('muscle %s: unknown wrap %s' % (mid, it['wrap']))
+    for eid, e in R['shared'].items():
+        for mid in e['members']:
+            p = [x for x in R['muscles'][mid]['path'] if isinstance(x, str)]
+            if not any(p[i:i + len(e['path'])] == e['path'] for i in range(len(p))): raise RegistryError('shared %s not contained in %s' % (eid, mid))
+    return True
+
+def _w(M, v, point=True):
+    v = np.asarray(v, float); return M[:3, :3] @ v + (M[:3, 3] if point else 0)
+
+def _circle_wrap(p, q, R, s):
+    """2D: p, q outside circle radius R at origin, travel direction s (+1 ccw). Returns planar length, tangent angles, arc angle,
+    or None if the straight segment does not cross the circle."""
+    d = q - p; t = -(p @ d) / (d @ d)
+    if s == 0:                                         # two-sided (sphere plane): wrap only if the segment crosses the circle
+        if np.linalg.norm(p + np.clip(t, 0, 1) * d) >= R: return None
+    else:                                              # one-sided (cylinder): the allowed side is the one travelled with direction s;
+        delta = s * (p[0] * d[1] - p[1] * d[0]) / np.linalg.norm(d)   # signed clearance of the line on the allowed side
+        if not (0 < t < 1) or delta >= R: return None  # path already clears the obstacle on the allowed side -> straight
+        s = int(s)
+    rp, rq = np.linalg.norm(p), np.linalg.norm(q)
+    if rp <= R or rq <= R: raise ValueError('path point inside the wrap obstacle')
+    ap, aq = np.arccos(R / rp), np.arccos(R / rq)
+    tp = np.arctan2(p[1], p[0]) + s * ap; tq = np.arctan2(q[1], q[0]) - s * aq
+    th = (s * (tq - tp)) % (2 * np.pi)
+    return np.sqrt(rp * rp - R * R) + R * th + np.sqrt(rq * rq - R * R), tp, th
+
+def _wrap_segment(P, Q, w, M, n_arc=12):
+    """Exact geodesic P->Q over a one-sided obstacle; returns (length, polyline points, engaged)."""
+    c = _w(M, w['center']); R = float(w['radius'])
+    if w['type'] == 'cylinder':
+        a = _w(M, w['axis'], point=False); a /= np.linalg.norm(a)
+        e1 = np.cross(a, [1.0, 0, 0]); e1 = e1 if np.linalg.norm(e1) > 1e-6 else np.cross(a, [0, 1.0, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(a, e1)
+        loc = lambda X: np.array([(X - c) @ e1, (X - c) @ e2, (X - c) @ a]); p3, q3 = loc(P), loc(Q)
+        res = _circle_wrap(p3[:2], q3[:2], R, int(w.get('side', 1)))
+        if res is None: return float(np.linalg.norm(Q - P)), [P, Q], False
+        Lxy, tp, th = res; L = float(np.hypot(Lxy, q3[2] - p3[2]))
+        lp = np.sqrt(p3[:2] @ p3[:2] - R * R); s = int(w.get('side', 1)); pts = [P]
+        for u in np.linspace(0, 1, n_arc):
+            ang = tp + s * th * u; z = p3[2] + (q3[2] - p3[2]) * (lp + R * th * u) / Lxy
+            pts.append(c + R * np.cos(ang) * e1 + R * np.sin(ang) * e2 + z * a)
+        return L, pts + [Q], True
+    if w['type'] == 'sphere':
+        u = P - c; v = Q - c; n = np.cross(u, v)
+        if np.linalg.norm(n) < 1e-12: raise ValueError('degenerate sphere wrap (P, Q, centre collinear)')
+        e1 = u / np.linalg.norm(u); e2 = np.cross(n / np.linalg.norm(n), e1)
+        p2, q2 = np.array([u @ e1, u @ e2]), np.array([v @ e1, v @ e2])
+        if np.linalg.norm(p2 + np.clip(-(p2 @ (q2 - p2)) / ((q2 - p2) @ (q2 - p2)), 0, 1) * (q2 - p2)) >= R: return float(np.linalg.norm(Q - P)), [P, Q], False
+        res = _circle_wrap(p2, q2, R, +1)            # in this basis q lies at positive angle (< pi): ccw is the shorter way
+        if res is None: return float(np.linalg.norm(Q - P)), [P, Q], False
+        L, tp, th = res; pts = [P] + [c + R * (np.cos(tp + th * x) * e1 + np.sin(tp + th * x) * e2) for x in np.linspace(0, 1, n_arc)] + [Q]
+        return float(L), pts, True
+    raise RegistryError('unknown wrap type %r' % w['type'])
+
+def path_length(R, mid, pose):
+    items = R['muscles'][mid]['path']; L = 0.0; poly = []; engaged = {}
+    X = lambda pid: _w(pose[R['points'][pid]['body']], R['points'][pid]['xyz'])
+    i = 0
+    while i < len(items) - 1:
+        a = items[i]
+        if isinstance(items[i + 1], dict):
+            wid = items[i + 1]['wrap']; w = R['wraps'][wid]; b = items[i + 2]
+            l, pts, eng = _wrap_segment(X(a), X(b), w, pose[w['body']]); engaged[wid] = eng; i += 2
+        else:
+            b = items[i + 1]; pts = [X(a), X(b)]; l = float(np.linalg.norm(pts[1] - pts[0])); i += 1
+        L += l; poly += pts if not poly else pts[1:]
+    return L, np.array(poly), engaged
+
+def shared_edge_lengths(R, pose):
+    """Each shared edge is computed once; members keep their own identity and include it in their own path length."""
+    out = {}
+    for eid, e in R['shared'].items():
+        P = [_w(pose[R['points'][p]['body']], R['points'][p]['xyz']) for p in e['path']]
+        out[eid] = dict(length=float(sum(np.linalg.norm(b - a) for a, b in zip(P, P[1:]))), members=list(e['members']))
+    return out
+
+# ---------------- coordinates ----------------
+def rotate_bodies(pose, bodies, axis_point, axis_dir, q):
+    """Generalized-coordinate perturbation: rotate the listed (distal) bodies by q (rad) about a world axis; others unchanged."""
+    a = np.asarray(axis_dir, float); a = a / np.linalg.norm(a); K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]])
+    Rm = np.eye(3) + np.sin(q) * K + (1 - np.cos(q)) * K @ K; T = np.eye(4); T[:3, :3] = Rm; T[:3, 3] = axis_point - Rm @ axis_point
+    return {b: (T @ M if b in bodies else M) for b, M in pose.items()}
+
+def moment_arm(R, mid, pose, coord, steps=(1e-2, 3e-3, 1e-3, 3e-4)):
+    """r = -dL/dq (m/rad) by central differences for each step; coord = dict(bodies, point, dir). Returns per-step values, the
+    chosen value (smallest step), the spread across steps, and whether a wrap changes engagement inside the largest bracket."""
+    f = lambda q: path_length(R, mid, rotate_bodies(pose, coord['bodies'], coord['point'], coord['dir'], q))
+    vals = []; eng_change = False; e0 = f(0.0)[2]
+    for h in steps:
+        (lp, _, ep), (lm, _, em) = f(h), f(-h); vals.append(-(lp - lm) / (2 * h)); eng_change |= (ep != e0) or (em != e0)
+    return dict(r=vals[-1], per_step=dict(zip(steps, vals)), spread=float(np.ptp(vals)), nondifferentiable_bracket=bool(eng_change))
+
+# ---------------- Hill-type MTU interface (no invented parameters) ----------------
+HILL_FIELDS = ('Fmax', 'optimal_fiber_length', 'tendon_slack_length', 'pennation', 'activation_dynamics')
+class MTUState:
+    """Separates path length (always known from geometry) from fiber/tendon lengths, activation and force (require parameters)."""
+    def __init__(s, muscle, path_length, params):
+        s.muscle, s.path_length = muscle, float(path_length); s.params = {k: params.get(k) for k in HILL_FIELDS}
+        s.fiber_length = s.tendon_length = s.activation = s.force = None
+    def rigid_tendon_split(s):
+        """Kinematic split under the rigid-tendon assumption; only when tendon_slack_length and pennation (rad, at optimal length) exist."""
+        Lts, a0, l0 = s.params['tendon_slack_length'], s.params['pennation'], s.params['optimal_fiber_length']
+        if Lts is None or a0 is None or l0 is None: raise ValueError('%s: tendon_slack_length / pennation / optimal_fiber_length not available - not assumed' % s.muscle)
+        h = l0 * np.sin(a0); x = s.path_length - Lts                      # constant-thickness pennation model
+        if x <= 0: raise ValueError('%s: path shorter than tendon slack length' % s.muscle)
+        s.tendon_length = Lts; s.fiber_length = float(np.hypot(x, h)); return s
+    def force_from(s, *_):
+        raise NotImplementedError('force requires activation dynamics and force-length-velocity parameters; not derived from length')
+
+# ---------------- path-bone crossing (geometric check) ----------------
+def segment_mesh_crossings(poly, tris):
+    """Count polyline-segment / triangle intersections (Moller-Trumbore). tris: (n,3,3) world. Used to flag unintended bone crossing."""
+    hits = 0
+    for P0, P1 in zip(poly, poly[1:]):
+        d = P1 - P0; e1 = tris[:, 1] - tris[:, 0]; e2 = tris[:, 2] - tris[:, 0]; h = np.cross(d, e2); a = (e1 * h).sum(1)
+        ok = np.abs(a) > 1e-24; f = np.where(ok, 1 / np.where(ok, a, 1), 0); s = P0 - tris[:, 0]; u = f * (s * h).sum(1); q = np.cross(s, e1)
+        v = f * (d * q).sum(1); t = f * (e2 * q).sum(1); hits += int((ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t >= 0) & (t <= 1)).sum())
+    return hits

@@ -1,0 +1,133 @@
+"""Executed checks for mtu.py (MUSCLE-02-FUNCTIONAL). Synthetic and c06-transform tests only; no anatomical validation.
+Run: python3 test_mtu.py [--c06]   (--c06 needs experiments/ankle-recalibration/results/squat_frames_tripod_sup.json and data_sym)
+Writes results.json next to this file."""
+import os, sys, json, copy
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import mtu
+OUT = {}; FAIL = []
+def check(name, cond, **info):
+    OUT[name] = dict(passed=bool(cond), **{k: (float(v) if isinstance(v, (np.floating, float)) else v) for k, v in info.items()})
+    print(('PASS ' if cond else 'FAIL ') + name, {k: (round(v, 9) if isinstance(v, float) else v) for k, v in info.items()})
+    if not cond: FAIL.append(name)
+I = np.eye(4)
+def reg(points, muscles, wraps=None, shared=None):
+    return mtu.load_registry(dict(units='m', points=points, muscles=muscles, wraps=wraps or {}, shared=shared or {}))
+
+# 1. straight + via: analytic sums
+R = reg({'a': dict(body='A', xyz=[0, 0, 0]), 'v': dict(body='A', xyz=[0.03, 0.04, 0]), 'b': dict(body='B', xyz=[0.03, 0.04, 0.12])}, {'m': dict(path=['a', 'v', 'b'])})
+L = mtu.path_length(R, 'm', {'A': I, 'B': I})[0]; check('straight_via_analytic', abs(L - 0.17) < 1e-12, L=L, expected=0.17)
+
+# 2. cylinder wrap, symmetric points at distance d, planar: L = 2 sqrt(d^2-R^2) + R (pi - 2 acos(R/d)); with axial offset dz: hypot(Lxy, dz)
+Rc, d, dz = 0.02, 0.05, 0.03
+W = {'cyl': dict(type='cylinder', body='A', center=[0, 0, 0], axis=[0, 0, 1], radius=Rc, side=1)}
+for name, zq in (('cylinder_planar_analytic', 0.0), ('cylinder_helical_analytic', dz)):
+    R = reg({'p': dict(body='A', xyz=[d, 0, 0]), 'q': dict(body='A', xyz=[-d, 0, zq])}, {'m': dict(path=['p', {'wrap': 'cyl'}, 'q'])}, W)
+    Lxy = 2 * np.sqrt(d * d - Rc * Rc) + Rc * (np.pi - 2 * np.arccos(Rc / d)); L, poly, eng = mtu.path_length(R, 'm', {'A': I})
+    check(name, eng['cyl'] and abs(L - np.hypot(Lxy, zq)) < 1e-12, L=L, expected=float(np.hypot(Lxy, zq)))
+    # every sampled arc point lies on the cylinder surface (no penetration of the obstacle)
+    rr = np.hypot(poly[1:-1, 0], poly[1:-1, 1]); check(name + '_on_surface', np.abs(rr - Rc).max() < 1e-12, max_dev=float(np.abs(rr - Rc).max()))
+# side: opposite side gives the same length for the symmetric case but the path goes the other way
+W2 = {'cyl': dict(W['cyl'], side=-1)}; R2 = reg({'p': dict(body='A', xyz=[d, 0, 0]), 'q': dict(body='A', xyz=[-d, 0, 0])}, {'m': dict(path=['p', {'wrap': 'cyl'}, 'q'])}, W2)
+poly2 = mtu.path_length(R2, 'm', {'A': I})[1]; check('cylinder_side_flips_route', np.sign(poly2[len(poly2) // 2, 1]) == -1 and np.sign(mtu.path_length(reg({'p': dict(body='A', xyz=[d, 0, 0]), 'q': dict(body='A', xyz=[-d, 0, 0])}, {'m': dict(path=['p', {'wrap': 'cyl'}, 'q'])}, W), 'm', {'A': I})[1][7, 1]) == 1)
+
+# 3. sphere wrap analytic (same planar formula in the great-circle plane)
+R = reg({'p': dict(body='A', xyz=[d, 0, 0]), 'q': dict(body='A', xyz=[-d, 0.001, 0])}, {'m': dict(path=['p', {'wrap': 's'}, 'q'])}, {'s': dict(type='sphere', body='A', center=[0, 0, 0], radius=Rc)})
+L = mtu.path_length(R, 'm', {'A': I})[0]; dq = np.hypot(d, 0.001); ang = np.pi - np.arctan2(0.001, d)
+exp = np.sqrt(d * d - Rc * Rc) + np.sqrt(dq * dq - Rc * Rc) + Rc * (ang - np.arccos(Rc / d) - np.arccos(Rc / dq)); check('sphere_analytic', abs(L - exp) < 1e-12, L=L, expected=float(exp))
+
+# 4. conditional wrap engagement is continuous (C0 and C1): sweep q's height across the tangent configuration
+R = lambda y: reg({'p': dict(body='A', xyz=[d, Rc + y, 0]), 'q': dict(body='A', xyz=[-d, Rc + y, 0])}, {'m': dict(path=['p', {'wrap': 'cyl'}, 'q'])}, W)
+ys = np.linspace(-0.002, 0.002, 401); Ls = np.array([mtu.path_length(R(y), 'm', {'A': I})[0] for y in ys]); g = np.diff(Ls) / np.diff(ys)
+check('wrap_engagement_continuous', np.abs(np.diff(Ls)).max() < 1e-4 and np.abs(np.diff(g)).max() < 0.05, max_step_m=float(np.abs(np.diff(Ls)).max()), max_slope_jump=float(np.abs(np.diff(g)).max()))
+
+# 5. moment arm, hinge without wrap: L(q) = sqrt(a^2 + b^2 - 2ab cos(q0+q)), r = -dL/dq = -ab sin(q0)/L
+a_, b_, q0 = 0.3, 0.05, 0.7
+R = reg({'o': dict(body='P', xyz=[0, a_, 0]), 'i': dict(body='D', xyz=[b_ * np.sin(q0), b_ * np.cos(q0), 0])}, {'m': dict(path=['o', 'i'])})
+coord = dict(bodies={'D'}, point=np.zeros(3), dir=[0, 0, -1.0])        # positive q increases the angle between the arms
+mr = mtu.moment_arm(R, 'm', {'P': I, 'D': I}, coord); Lq = np.sqrt(a_ * a_ + b_ * b_ - 2 * a_ * b_ * np.cos(q0)); rexp = -a_ * b_ * np.sin(q0) / Lq
+check('moment_arm_hinge_analytic', abs(mr['r'] - rexp) < 1e-8 and mr['spread'] < 1e-5, r=mr['r'], expected=float(rexp), spread=mr['spread'])
+
+# 6. pulley: path wrapped on a cylinder centred on the joint axis -> |r| = wrap radius exactly, independent of step
+R = reg({'o': dict(body='P', xyz=[0.0, 0.3, 0]), 'i': dict(body='D', xyz=[0.0, -0.3, 0])}, {'m': dict(path=['o', {'wrap': 'pul'}, 'i'])}, {'pul': dict(type='cylinder', body='P', center=[0, 0, 0], axis=[0, 0, 1], radius=Rc, side=1)})
+mr = mtu.moment_arm(R, 'm', {'P': I, 'D': I}, dict(bodies={'D'}, point=np.zeros(3), dir=[0, 0, 1.0]))
+check('moment_arm_pulley_equals_radius', abs(abs(mr['r']) - Rc) < 1e-7 and mr['spread'] < 1e-7, r=mr['r'], expected_abs=Rc)
+
+# 7. non-differentiable bracket is flagged when a wrap engages inside the step: find the engagement angle by bisection, test there
+R = reg({'o': dict(body='P', xyz=[0.0, 0.3, 0]), 'i': dict(body='D', xyz=[0.0, -0.05, 0])}, {'m': dict(path=['o', {'wrap': 'pul'}, 'i'])}, {'pul': dict(type='cylinder', body='P', center=[0, 0, 0], axis=[0, 0, 1], radius=Rc, side=-1)})
+co = dict(bodies={'D'}, point=np.zeros(3), dir=[0, 0, 1.0]); eng = lambda q: mtu.path_length(R, 'm', mtu.rotate_bodies({'P': I, 'D': I}, co['bodies'], co['point'], co['dir'], q))[2]['pul']
+lo, hi = 0.0, np.pi / 2
+assert eng(lo) != eng(hi)
+for _ in range(60):
+    mid = (lo + hi) / 2; (lo, hi) = (mid, hi) if eng(mid) == eng(lo) else (lo, mid)
+pose_b = mtu.rotate_bodies({'P': I, 'D': I}, co['bodies'], co['point'], co['dir'], (lo + hi) / 2)
+mr_b = mtu.moment_arm(R, 'm', pose_b, co); mr_far = mtu.moment_arm(R, 'm', mtu.rotate_bodies({'P': I, 'D': I}, co['bodies'], co['point'], co['dir'], (lo + hi) / 2 + 0.3), co)
+check('nondifferentiable_flagged', mr_b['nondifferentiable_bracket'] and not mr_far['nondifferentiable_bracket'], engage_angle_rad=(lo + hi) / 2, spread_at_engagement=mr_b['spread'])
+
+# 8. shared edge: computed once, identities preserved, length contribution identical for all members
+pts = {'gm': dict(body='F', xyz=[0, 0.4, 0.01]), 'gl': dict(body='F', xyz=[0, 0.4, -0.01]), 'sol': dict(body='T', xyz=[0, 0.3, 0]), 'join': dict(body='T', xyz=[0, 0.1, 0]), 'heel': dict(body='C', xyz=[-0.02, 0, 0])}
+mus = {m: dict(path=[o, 'join', 'heel']) for m, o in (('gastroc_med', 'gm'), ('gastroc_lat', 'gl'), ('soleus', 'sol'))}
+R = mtu.load_registry(dict(units='m', points=pts, muscles=mus, achilles=dict(path=['join', 'heel'], members=list(mus))))
+pose = {'F': I, 'T': I, 'C': I}; sh = mtu.shared_edge_lengths(R, pose)
+own = {m: mtu.path_length(R, m, pose)[0] - np.linalg.norm(np.array(pts['join']['xyz']) - np.array(pts[mus[m]['path'][0]]['xyz'])) for m in mus}
+check('shared_edge_once_identities_kept', len(sh) == 1 and all(abs(v - sh['achilles']['length']) < 1e-15 for v in own.values()) and len(R['muscles']) == 3, shared=sh['achilles']['length'], actuators=len(R['muscles']))
+
+# 9. MTU interface: nothing invented
+st = mtu.MTUState('soleus', 0.3, {})
+try: st.rigid_tendon_split(); ok = False
+except ValueError: ok = True
+try: st.force_from(0.5); ok2 = False
+except NotImplementedError: ok2 = True
+check('mtu_no_invented_parameters', ok and ok2 and st.fiber_length is None and st.force is None)
+st2 = mtu.MTUState('x', 0.30, dict(tendon_slack_length=0.20, pennation=0.0, optimal_fiber_length=0.08)).rigid_tendon_split()
+check('rigid_tendon_split_arithmetic', abs(st2.fiber_length - 0.10) < 1e-12 and st2.tendon_length == 0.20, fiber=st2.fiber_length)
+
+# 10. negative controls on validation and on the result
+good = mtu.load_registry(dict(units='m', points=pts, muscles=mus, achilles=dict(path=['join', 'heel'], members=list(mus))))
+for name, mut in (('neg_wrong_body', lambda r: r['points']['heel'].update(body='Xbone')), ('neg_units_mm', lambda r: r.update(units='mm')),
+                  ('neg_mm_numbers', lambda r: r['points']['gm'].update(xyz=[0, 400.0, 10.0])), ('neg_shared_not_in_path', lambda r: r['muscles']['soleus'].update(path=['sol', 'heel']))):
+    r = copy.deepcopy(good); mut(r)
+    try: mtu.validate(r, {'F', 'T', 'C'}); caught = False
+    except mtu.RegistryError: caught = True
+    check(name, caught)
+r = copy.deepcopy(good); r['points']['heel']['xyz'] = [-0.021, 0, 0]
+check('neg_displaced_point_detected', abs(mtu.path_length(r, 'soleus', pose)[0] - mtu.path_length(good, 'soleus', pose)[0]) > 1e-4)   # 1 mm shift, ~0.2 mm along the path
+
+# 11. bone-crossing detector on a synthetic closed box
+def box(c, h):
+    v = np.array([[x, y, z] for x in (-h, h) for y in (-h, h) for z in (-h, h)]) + c
+    F = [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)]
+    return v[np.array(F)]
+B = box(np.zeros(3), 0.01)
+check('crossing_detector', mtu.segment_mesh_crossings(np.array([[-0.05, 0.001, 0.002], [0.05, 0.001, 0.002]]), B) == 2 and mtu.segment_mesh_crossings(np.array([[-0.05, 0.03, 0], [0.05, 0.03, 0]]), B) == 0)
+
+# 12. c06 transforms with the MUSCLE-01A synthetic registry: uni- vs bi-articular separation, signed moment arms, continuity
+if '--c06' in sys.argv:
+    ROOT = os.path.abspath(os.path.join(HERE, '..', 'ankle-recalibration')); os.chdir(ROOT); sys.path.insert(0, os.path.join(ROOT, 'analysis')); os.environ.setdefault('ANKLE_DATA', os.path.join(ROOT, 'data_sym'))
+    for k in ('TC_SPACE_MM', 'TC_GLIDE_MM'): os.environ.setdefault(k, {'TC_SPACE_MM': '1', 'TC_GLIDE_MM': '2'}[k])
+    os.environ.setdefault('TC_AXIS', 'fit'); os.environ.setdefault('TC_AXIS_R0', '20.924932399158468')
+    import chain as _c; _c.STJ_CHOICE['r'] = [-0.862, -0.5, 0.088]
+    from squat_sym import setup, kc, ka
+    C, _, _ = setup(); A0 = C.A0; fit = C.tc_axis_fit(); Lc = C.L.c
+    F = json.load(open(os.path.join(ROOT, 'results', os.environ.get('FRAMES', 'squat_frames_tripod_sup.json'))))['frames']
+    R = mtu.load_registry(os.path.join(HERE, 'registry.muscle01a.synthetic.json')); bodies = set(F[0]['bones_right'])
+    mtu.validate(R, bodies); mat = lambda v: np.array(v, float).reshape(4, 4).T
+    rows = []; prevL = None; maxstep = 0
+    for i, f in enumerate(F):
+        pose = {b: mat(v) for b, v in f['bones_right'].items()}; Wt = pose['tibia'] @ np.linalg.inv(A0[0])
+        knee = dict(bodies={'femur', 'patella'}, point=Wt[:3, :3] @ kc + Wt[:3, 3], dir=-(Wt[:3, :3] @ ka))            # + = knee flexion
+        ankle = dict(bodies={'talus', 'calcaneus', 'forefoot'}, point=Wt[:3, :3] @ Lc + Wt[:3, 3], dir=Wt[:3, :3] @ fit)  # + = dorsiflexion (fit axis)
+        row = dict(i=i, t=f['t'])
+        for m in R['muscles']:
+            L = mtu.path_length(R, m, pose)[0]; row[m] = dict(L=L, r_knee=mtu.moment_arm(R, m, pose, knee)['r'] if i % 8 == 0 else None, r_ankle=mtu.moment_arm(R, m, pose, ankle)['r'] if i % 8 == 0 else None)
+        if prevL: maxstep = max(maxstep, max(abs(row[m]['L'] - prevL[m]) for m in R['muscles']))
+        prevL = {m: row[m]['L'] for m in R['muscles']}; rows.append(row)
+    s = [r for r in rows if r['soleus']['r_knee'] is not None]
+    rk = {m: max(abs(r[m]['r_knee']) for r in s) for m in R['muscles']}; ra = {m: [min(r[m]['r_ankle'] for r in s), max(r[m]['r_ankle'] for r in s)] for m in R['muscles']}
+    check('c06_uniarticular_knee_zero', all(rk[m] < 1e-12 for m in ('soleus', 'tibialis_ant', 'tibialis_post')) and min(rk['gastroc_med'], rk['gastroc_lat']) > 1e-3, r_knee_max_abs=rk)
+    check('c06_ankle_signs_fixture', ra['soleus'][1] < 0 and ra['gastroc_med'][1] < 0 and ra['tibialis_ant'][0] > 0, r_ankle_range=ra, convention='+q = dorsiflexion about the fit axis; -dL/dq; plantarflexors negative')
+    check('c06_length_continuity', maxstep < 5e-3, max_length_step_m=maxstep, frames=len(F))
+    OUT['c06_rows'] = rows
+json.dump(dict(status='synthetic + c06 transforms; no anatomical validation', checks=OUT, failed=FAIL), open(os.path.join(HERE, 'results.json'), 'w'), indent=1, default=float)
+print('FAILED:', FAIL) if FAIL else print('ALL PASS', len([k for k in OUT if k != 'c06_rows']))
+sys.exit(1 if FAIL else 0)

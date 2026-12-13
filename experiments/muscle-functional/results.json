@@ -1,0 +1,9092 @@
+{
+ "status": "synthetic + c06 transforms; no anatomical validation",
+ "checks": {
+  "straight_via_analytic": {
+   "passed": true,
+   "L": 0.16999999999999998,
+   "expected": 0.17
+  },
+  "cylinder_planar_analytic": {
+   "passed": true,
+   "L": 0.10811218774181633,
+   "expected": 0.10811218774181633
+  },
+  "cylinder_planar_analytic_on_surface": {
+   "passed": true,
+   "max_dev": 3.469446951953614e-18
+  },
+  "cylinder_helical_analytic": {
+   "passed": true,
+   "L": 0.112197349069939,
+   "expected": 0.112197349069939
+  },
+  "cylinder_helical_analytic_on_surface": {
+   "passed": true,
+   "max_dev": 3.469446951953614e-18
+  },
+  "cylinder_side_flips_route": {
+   "passed": true
+  },
+  "sphere_analytic": {
+   "passed": true,
+   "L": 0.10772140547191364,
+   "expected": 0.10772140547191364
+  },
+  "wrap_engagement_continuous": {
+   "passed": true,
+   "max_step_m": 8.038191021408903e-07,
+   "max_slope_jump": 0.0004055392327506624
+  },
+  "moment_arm_hinge_analytic": {
+   "passed": true,
+   "r": -0.03664042865614281,
+   "expected": -0.03664042944584997,
+   "spread": 8.766927073189379e-07
+  },
+  "moment_arm_pulley_equals_radius": {
+   "passed": true,
+   "r": -0.020000000000020005,
+   "expected_abs": 0.02
+  },
+  "nondifferentiable_flagged": {
+   "passed": true,
+   "engage_angle_rad": 0.4782329944777133,
+   "spread_at_engagement": 9.626378318916204e-05
+  },
+  "shared_edge_once_identities_kept": {
+   "passed": true,
+   "shared": 0.10198039027185571,
+   "actuators": 3
+  },
+  "mtu_no_invented_parameters": {
+   "passed": true
+  },
+  "rigid_tendon_split_arithmetic": {
+   "passed": true,
+   "fiber": 0.09999999999999998
+  },
+  "neg_wrong_body": {
+   "passed": true
+  },
+  "neg_units_mm": {
+   "passed": true
+  },
+  "neg_mm_numbers": {
+   "passed": true
+  },
+  "neg_shared_not_in_path": {
+   "passed": true
+  },
+  "neg_displaced_point_detected": {
+   "passed": true
+  },
+  "crossing_detector": {
+   "passed": true
+  },
+  "c06_uniarticular_knee_zero": {
+   "passed": true,
+   "r_knee_max_abs": {
+    "gastroc_med": 0.05398932894936278,
+    "gastroc_lat": 0.060349244631237774,
+    "soleus": 0.0,
+    "tibialis_ant": 0.0,
+    "tibialis_post": 0.0
+   }
+  },
+  "c06_ankle_signs_fixture": {
+   "passed": true,
+   "r_ankle_range": {
+    "gastroc_med": [
+     -0.061021412974815455,
+     -0.044523115167819746
+    ],
+    "gastroc_lat": [
+     -0.061021412974815455,
+     -0.044523115167819746
+    ],
+    "soleus": [
+     -0.06102141297490797,
+     -0.044523115167819746
+    ],
+    "tibialis_ant": [
+     0.029757826803441155,
+     0.042384149081531326
+    ],
+    "tibialis_post": [
+     -0.026837621047622516,
+     -0.016999415669386824
+    ]
+   },
+   "convention": "+q = dorsiflexion about the fit axis; -dL/dq; plantarflexors negative"
+  },
+  "c06_length_continuity": {
+   "passed": true,
+   "max_length_step_m": 0.0004193692679599348,
+   "frames": 309
+  },
+  "c06_rows": [
+   {
+    "i": 0,
+    "t": 0.0,
+    "gastroc_med": {
+     "L": 0.5197161030310058,
+     "r_knee": 0.052787682694825186,
+     "r_ankle": -0.061021412974815455
+    },
+    "gastroc_lat": {
+     "L": 0.5197161030310058,
+     "r_knee": 0.05295393806670213,
+     "r_ankle": -0.061021412974815455
+    },
+    "soleus": {
+     "L": 0.39170378845956627,
+     "r_knee": -0.0,
+     "r_ankle": -0.06102141297490797
+    },
+    "tibialis_ant": {
+     "L": 0.44130503358732687,
+     "r_knee": -0.0,
+     "r_ankle": 0.042384149081531326
+    },
+    "tibialis_post": {
+     "L": 0.45469757835221364,
+     "r_knee": -0.0,
+     "r_ankle": -0.026837621047622516
+    }
+   },
+   {
+    "i": 1,
+    "t": 0.04600057115760408,
+    "gastroc_med": {
+     "L": 0.5193615987515827,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5193591323063874,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3919866520070618,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4411659713150319,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4546440150315265,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 2,
+    "t": 0.06514330234580755,
+    "gastroc_med": {
+     "L": 0.5190046613499453,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5189999858312174,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.392268825345944,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4410281898491912,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45458973142512005,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 3,
+    "t": 0.0799446999904826,
+    "gastroc_med": {
+     "L": 0.5186453763956355,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5186387525488789,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39255030893437237,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4408916736322622,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4545347949820493,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 4,
+    "t": 0.09255606894908806,
+    "gastroc_med": {
+     "L": 0.5182838281151703,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5182755202410505,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3928311031740827,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.44075640680315165,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45447927175138114,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 5,
+    "t": 0.10381590658169386,
+    "gastroc_med": {
+     "L": 0.517920099555659,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5179103754482205,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39311120842115155,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4406223732000884,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4544232264300347,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 6,
+    "t": 0.11490726555326641,
+    "gastroc_med": {
+     "L": 0.5175858341965798,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5175427230143097,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3933858958933811,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4404848741828165,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4543872359613,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 7,
+    "t": 0.12846800445453585,
+    "gastroc_med": {
+     "L": 0.5172919133778713,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5171704044323514,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39365583151828154,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.44033950541721584,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45438578675037666,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 8,
+    "t": 0.1408503211898227,
+    "gastroc_med": {
+     "L": 0.5169933388768624,
+     "r_knee": 0.05398932894936278,
+     "r_ankle": -0.05984405436865182
+    },
+    "gastroc_lat": {
+     "L": 0.5167942507987314,
+     "r_knee": 0.0552288769347283,
+     "r_ankle": -0.05984405436865182
+    },
+    "soleus": {
+     "L": 0.3939280083047858,
+     "r_knee": -0.0,
+     "r_ankle": -0.05984405436865182
+    },
+    "tibialis_ant": {
+     "L": 0.4401919603059228,
+     "r_knee": -0.0,
+     "r_ankle": 0.0411568451141875
+    },
+    "tibialis_post": {
+     "L": 0.4543925089464056,
+     "r_knee": -0.0,
+     "r_ankle": -0.0257924697942095
+    }
+   },
+   {
+    "i": 9,
+    "t": 0.1522320810156614,
+    "gastroc_med": {
+     "L": 0.5166892119536391,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5164149559281764,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3942018077749726,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4400426351036108,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4544063251077979,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 10,
+    "t": 0.16276512673106153,
+    "gastroc_med": {
+     "L": 0.5163789748847769,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5160330457192881,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39447668962609284,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43989191900202423,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45442614284356564,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 11,
+    "t": 0.17258371795842137,
+    "gastroc_med": {
+     "L": 0.516062333972811,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5156489078751186,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3947522037163574,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4397401748285968,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45445091685487093,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 12,
+    "t": 0.18180742921571943,
+    "gastroc_med": {
+     "L": 0.5157391945656191,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5152628227621217,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3950279886955108,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4395877284513139,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4544796878341376,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 13,
+    "t": 0.19054179888058612,
+    "gastroc_med": {
+     "L": 0.515409604812024,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5148749942156441,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3953037610501986,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.439434866645243,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4545115971619041,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 14,
+    "t": 0.19887916163431293,
+    "gastroc_med": {
+     "L": 0.5150737116775809,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5144855672890818,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3955793063063347,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4392818358096975,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4545458958416571,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 15,
+    "t": 0.20689874055268115,
+    "gastroc_med": {
+     "L": 0.5147317293397444,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5140946557213214,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39585446049398787,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4391288483954945,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45458193345329934,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 16,
+    "t": 0.2146678302116579,
+    "gastroc_med": {
+     "L": 0.5143839125138285,
+     "r_knee": 0.053423725889419536,
+     "r_ankle": -0.058642275497788894
+    },
+    "gastroc_lat": {
+     "L": 0.5137023481578847,
+     "r_knee": 0.05800561189817089,
+     "r_ankle": -0.05864227549797393
+    },
+    "soleus": {
+     "L": 0.39612910314401234,
+     "r_knee": -0.0,
+     "r_ankle": -0.05864227549788141
+    },
+    "tibialis_ant": {
+     "L": 0.43897608484367323,
+     "r_knee": -0.0,
+     "r_ankle": 0.0402938672749061
+    },
+    "tibialis_post": {
+     "L": 0.4546191539539024,
+     "r_knee": -0.0,
+     "r_ankle": -0.024933910798552453
+    }
+   },
+   {
+    "i": 17,
+    "t": 0.22224275413902186,
+    "gastroc_med": {
+     "L": 0.5140305392790638,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5133087196706732,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39640314611096883,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.438823698642499,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45465708389492887,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 18,
+    "t": 0.22967007200225778,
+    "gastroc_med": {
+     "L": 0.5136718977750885,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5129138378274651,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3966765261513857,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4386718205961525,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4546953209167332,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 19,
+    "t": 0.23698782097881194,
+    "gastroc_med": {
+     "L": 0.5133082786143776,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.512517768264734,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39694919767177905,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4385205629369781,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45473352291057734,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 20,
+    "t": 0.2442268749751371,
+    "gastroc_med": {
+     "L": 0.5129399656427478,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5121205722410958,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39722113126766134,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4383700213116727,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4547714006298334,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 21,
+    "t": 0.25141192600539103,
+    "gastroc_med": {
+     "L": 0.512567238071958,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5117223167155652,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3974923046769262,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43822027970467364,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45480870593664385,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 22,
+    "t": 0.25856267458509424,
+    "gastroc_med": {
+     "L": 0.5121903632560165,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5113230685572553,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39776270453810036,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43807141130501526,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.454845226560807,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 23,
+    "t": 0.2656947027859498,
+    "gastroc_med": {
+     "L": 0.5118095979034832,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5109228972640674,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3980323225949616,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43792348068979686,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4548807803323506,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 24,
+    "t": 0.2728202351183482,
+    "gastroc_med": {
+     "L": 0.5114251871831088,
+     "r_knee": 0.05326135265289652,
+     "r_ankle": -0.05741675482617837
+    },
+    "gastroc_lat": {
+     "L": 0.5105218757323942,
+     "r_knee": 0.059564573112920925,
+     "r_ankle": -0.05741675482617837
+    },
+    "soleus": {
+     "L": 0.3983011540693663,
+     "r_knee": -0.0,
+     "r_ankle": -0.05741675482599333
+    },
+    "tibialis_ant": {
+     "L": 0.4377765460230686,
+     "r_knee": -0.0,
+     "r_ankle": 0.03944644200374696
+    },
+    "tibialis_post": {
+     "L": 0.45491520826964094,
+     "r_knee": -0.0,
+     "r_ankle": -0.02411615020292413
+    }
+   },
+   {
+    "i": 25,
+    "t": 0.2799488666412746,
+    "gastroc_med": {
+     "L": 0.5110373639658564,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5101200766928617,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39856919850870065,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4376306585134709,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4549483749179537,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 26,
+    "t": 0.2870879629435344,
+    "gastroc_med": {
+     "L": 0.5106463511390685,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5097175791719655,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3988364552226884,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4374858667546563,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4549801569028804,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 27,
+    "t": 0.29424321432654316,
+    "gastroc_med": {
+     "L": 0.5102523605520188,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5093144627670958,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3991029259118737,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43734221485827207,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4550104466183649,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 28,
+    "t": 0.30141894432621485,
+    "gastroc_med": {
+     "L": 0.5098555946063352,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5089108095545757,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39936861283249214,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4371997440442883,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45503914790295147,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 29,
+    "t": 0.30861840483775743,
+    "gastroc_med": {
+     "L": 0.5094562460349985,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5085067034947096,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3996335191493732,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43705849348103654,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4550661729260538,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 30,
+    "t": 0.3158439900923321,
+    "gastroc_med": {
+     "L": 0.5090544998446994,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5081022308309638,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.399897647879467,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4369185005238264,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4550914417240801,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 31,
+    "t": 0.32309743050328504,
+    "gastroc_med": {
+     "L": 0.5086505331546665,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5076974794111913,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40016100242035124,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43677980125177024,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45511488004916845,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 32,
+    "t": 0.3303799279918839,
+    "gastroc_med": {
+     "L": 0.508244516450068,
+     "r_knee": 0.0532341625908428,
+     "r_ankle": -0.05617090745905588
+    },
+    "gastroc_lat": {
+     "L": 0.5072925389118171,
+     "r_knee": 0.06026418656287132,
+     "r_ankle": -0.05617090745887084
+    },
+    "soleus": {
+     "L": 0.4004235859644646,
+     "r_knee": -0.0,
+     "r_ankle": -0.056170907458963366
+    },
+    "tibialis_ant": {
+     "L": 0.43664243076056997,
+     "r_knee": -0.0,
+     "r_ankle": 0.038516173118026874
+    },
+    "tibialis_post": {
+     "L": 0.4551364185931386,
+     "r_knee": -0.0,
+     "r_ankle": -0.02330574377623629
+    }
+   },
+   {
+    "i": 33,
+    "t": 0.33769228059313894,
+    "gastroc_med": {
+     "L": 0.5078366136928119,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5068875003188844,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40068540192281815,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43650642347846447,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45515599166601817,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 34,
+    "t": 0.34503496103117254,
+    "gastroc_med": {
+     "L": 0.5074269836435709,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5064824562939694,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40094645325170863,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4363718133319515,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4551735369024747,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 35,
+    "t": 0.3524081985327998,
+    "gastroc_med": {
+     "L": 0.5070157798092761,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5060775007848384,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40120674293670056,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4362386341187278,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4551889938240623,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 36,
+    "t": 0.35981203320710636,
+    "gastroc_med": {
+     "L": 0.5066031511800433,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5056727289407463,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4014662737735947,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4361069195418473,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45520230375885573,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 37,
+    "t": 0.367246360497362,
+    "gastroc_med": {
+     "L": 0.5061892429210264,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5052682370912593,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4017250483643391,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43597670321105364,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45521340975188285,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 38,
+    "t": 0.37471096653502334,
+    "gastroc_med": {
+     "L": 0.5057741964440735,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5048641228534099,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4019830691003945,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.435848019222993,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45522225487207046,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 39,
+    "t": 0.38220555814763946,
+    "gastroc_med": {
+     "L": 0.5053581499162341,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5044604847430049,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4022403381469223,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43572090188109025,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45522878296617275,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 40,
+    "t": 0.3897297781081437,
+    "gastroc_med": {
+     "L": 0.5049412391487118,
+     "r_knee": 0.05310290798199447,
+     "r_ankle": -0.0549056548213948
+    },
+    "gastroc_lat": {
+     "L": 0.5040574229978254,
+     "r_knee": 0.060270871822994586,
+     "r_ankle": -0.0549056548213948
+    },
+    "soleus": {
+     "L": 0.4024968574279762,
+     "r_knee": -0.0,
+     "r_ankle": -0.0549056548213948
+    },
+    "tibialis_ant": {
+     "L": 0.43559538614874826,
+     "r_knee": -0.0,
+     "r_ankle": 0.03747133398448085
+    },
+    "tibialis_post": {
+     "L": 0.45523293736534287,
+     "r_knee": -0.0,
+     "r_ankle": -0.02249635982452351
+    }
+   },
+   {
+    "i": 41,
+    "t": 0.3972832326499292,
+    "gastroc_med": {
+     "L": 0.504523597184956,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5036550383414735,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40275262869665757,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43547150722959693,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4552346619898501,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 42,
+    "t": 0.4048655011311085,
+    "gastroc_med": {
+     "L": 0.5041053548603078,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.503253432676551,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4030076536080439,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43534930110235703,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45523389982009865,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 43,
+    "t": 0.41247614562305335,
+    "gastroc_med": {
+     "L": 0.5036866411176141,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.502852708970964,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4032619336207952,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4352288044816025,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45523059304569924,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 44,
+    "t": 0.42011471864369027,
+    "gastroc_med": {
+     "L": 0.5032675833433302,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5024529712045118,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40351546998687904,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43511005475664666,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4552246832282987,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 45,
+    "t": 0.4277807702512879,
+    "gastroc_med": {
+     "L": 0.502848307460755,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5020543244040498,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4037682638041376,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43499309022850047,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4552161106378262,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 46,
+    "t": 0.4354738526299538,
+    "gastroc_med": {
+     "L": 0.5024289381927951,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5016568745931937,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40402031602052496,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43487795006689123,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4552048143735426,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 47,
+    "t": 0.4431935244901865,
+    "gastroc_med": {
+     "L": 0.5020095991708038,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5012607287694677,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4042716274824123,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43476467442343136,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4551907320515657,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 48,
+    "t": 0.4509393516050815,
+    "gastroc_med": {
+     "L": 0.5015904132054264,
+     "r_knee": 0.0527363148962919,
+     "r_ankle": -0.05362166719387792
+    },
+    "gastroc_lat": {
+     "L": 0.5008659949847041,
+     "r_knee": 0.059638300437721746,
+     "r_ankle": -0.05362166719387792
+    },
+    "soleus": {
+     "L": 0.4045221988680704,
+     "r_knee": -0.0,
+     "r_ankle": -0.05362166719387792
+    },
+    "tibialis_ant": {
+     "L": 0.43465330448332795,
+     "r_knee": -0.0,
+     "r_ankle": 0.03629666253797866
+    },
+    "tibialis_post": {
+     "L": 0.4551737997068987,
+     "r_knee": -0.0,
+     "r_ankle": -0.021689035399711603
+    }
+   },
+   {
+    "i": 49,
+    "t": 0.4587109005663203,
+    "gastroc_med": {
+     "L": 0.5011715030104236,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.500472782834299,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4047720305089928,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4345438824905,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4551539518051021,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 50,
+    "t": 0.4665077732911433,
+    "gastroc_med": {
+     "L": 0.5007529890075728,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5000812013470894,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4050211232387872,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4344364517861554,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4551311208459945,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 51,
+    "t": 0.4743295600647165,
+    "gastroc_med": {
+     "L": 0.500334992743087,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4996913620216924,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40526947721741036,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43433105695734686,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45510523742768494,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 52,
+    "t": 0.48217586698658166,
+    "gastroc_med": {
+     "L": 0.4999176350499035,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4993033769749641,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40551709257393576,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4342277437736579,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4550762301916985,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 53,
+    "t": 0.4900463152606849,
+    "gastroc_med": {
+     "L": 0.49950103632057613,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4989173592295503,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4057639695379916,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4341265593998049,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4550440252561754,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 54,
+    "t": 0.4979405318983506,
+    "gastroc_med": {
+     "L": 0.4990853170113362,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4985334229594502,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4060101080529949,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43402755230953255,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45500854659521606,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 55,
+    "t": 0.5058581546341754,
+    "gastroc_med": {
+     "L": 0.4986705974953377,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.49815168326133186,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4062555080307009,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43393077229012617,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4549697159578311,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 56,
+    "t": 0.5137988283298702,
+    "gastroc_med": {
+     "L": 0.498256998195016,
+     "r_knee": 0.052066440998088666,
+     "r_ankle": -0.05231961947960163
+    },
+    "gastroc_lat": {
+     "L": 0.49777225637227207,
+     "r_knee": 0.05837553144076117,
+     "r_ankle": -0.052319619479509104
+    },
+    "soleus": {
+     "L": 0.4065001692601059,
+     "r_knee": -0.0,
+     "r_ankle": -0.05231961947960163
+    },
+    "tibialis_ant": {
+     "L": 0.4338362707357423,
+     "r_knee": -0.0,
+     "r_ankle": 0.03498022175492851
+    },
+    "tibialis_post": {
+     "L": 0.45492745217993036,
+     "r_knee": -0.0,
+     "r_ankle": -0.020887310256031043
+    }
+   },
+   {
+    "i": 57,
+    "t": 0.5217622071922998,
+    "gastroc_med": {
+     "L": 0.4978446395542788,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.497395259474686,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40674409154750435,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43374410055168816,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4548816714107452,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 58,
+    "t": 0.529747947347783,
+    "gastroc_med": {
+     "L": 0.4974336423772379,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4970208108256253,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.406987274439257,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43365431604800475,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45483228748511717,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 59,
+    "t": 0.5377557107507607,
+    "gastroc_med": {
+     "L": 0.4970241276148458,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4966490297571111,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40722971749136294,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43356697333864225,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45477921086578343,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 60,
+    "t": 0.5457851630312259,
+    "gastroc_med": {
+     "L": 0.496616216473256,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4962800366109605,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40747142022593447,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4334821302412836,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45472234893761065,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 61,
+    "t": 0.5538359686963641,
+    "gastroc_med": {
+     "L": 0.4962100306051026,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4959139527885347,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40771238198827553,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43339984622166516,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45466160620717055,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 62,
+    "t": 0.5619077915295536,
+    "gastroc_med": {
+     "L": 0.49580569204518343,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.49555090077388464,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40795260205913675,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4333201826342232,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45459688369874474,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 63,
+    "t": 0.5700002934166404,
+    "gastroc_med": {
+     "L": 0.49540332323822084,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.49519100406738825,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40819207967296667,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4332432027025212,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4545280790215829,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 64,
+    "t": 0.5781131309730646,
+    "gastroc_med": {
+     "L": 0.4950030471347797,
+     "r_knee": 0.051062740101896306,
+     "r_ankle": -0.051000217120752055
+    },
+    "gastroc_lat": {
+     "L": 0.4948343872110201,
+     "r_knee": 0.05647377624605025,
+     "r_ankle": -0.051000217120752055
+    },
+    "soleus": {
+     "L": 0.40843081395102937,
+     "r_knee": -0.0,
+     "r_ankle": -0.051000217120752055
+    },
+    "tibialis_ant": {
+     "L": 0.4331689715423983,
+     "r_knee": -0.0,
+     "r_ankle": 0.03350984853212058
+    },
+    "tibialis_post": {
+     "L": 0.45445508635092924,
+     "r_knee": -0.0,
+     "r_ankle": -0.02009627938504011
+    }
+   },
+   {
+    "i": 65,
+    "t": 0.5859010684739759,
+    "gastroc_med": {
+     "L": 0.4946234986522954,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4944692553032075,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4086453021934545,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.433050648083553,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4544960912668743,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 66,
+    "t": 0.59372592980203,
+    "gastroc_med": {
+     "L": 0.4942448410015944,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.49410475401208953,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4088586706349244,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43293105923255604,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45454134038514393,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 67,
+    "t": 0.6018317716578975,
+    "gastroc_med": {
+     "L": 0.49385923455637415,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4937295763087609,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4090791566960992,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43280222748569247,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45460762349210104,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 68,
+    "t": 0.6105036906951828,
+    "gastroc_med": {
+     "L": 0.49345802759838797,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.49333030196126093,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4093151039336823,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4326531253998921,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45471863099597176,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 69,
+    "t": 0.619233632916444,
+    "gastroc_med": {
+     "L": 0.4930567520543827,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4929323643443301,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40955042216656323,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4325043150789332,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45482945066638897,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 70,
+    "t": 0.6280222624616162,
+    "gastroc_med": {
+     "L": 0.4926555649575237,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.49253590341108977,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40978509764235993,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4323558188228291,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4549400403754842,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 71,
+    "t": 0.6368705292921824,
+    "gastroc_med": {
+     "L": 0.4922546157861435,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4921410468212909,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41001912398112195,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4322076468422481,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4550503850899404,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 72,
+    "t": 0.6457794866890454,
+    "gastroc_med": {
+     "L": 0.49185405140026567,
+     "r_knee": 0.04819108138940746,
+     "r_ankle": -0.04967896509379862
+    },
+    "gastroc_lat": {
+     "L": 0.4917479215699144,
+     "r_knee": 0.054834505602655945,
+     "r_ankle": -0.049678965093706104
+    },
+    "soleus": {
+     "L": 0.410252497924925,
+     "r_knee": -0.0,
+     "r_ankle": -0.049678965093706104
+    },
+    "tibialis_ant": {
+     "L": 0.43205981013326844,
+     "r_knee": -0.0,
+     "r_ankle": 0.03278264966904976
+    },
+    "tibialis_post": {
+     "L": 0.45516046752612327,
+     "r_knee": -0.0,
+     "r_ankle": -0.0194684917438163
+    }
+   },
+   {
+    "i": 73,
+    "t": 0.6547500828168749,
+    "gastroc_med": {
+     "L": 0.4914540241066633,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4913566584222869,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41048520910091374,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4319123161508796,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.455270280463043,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 74,
+    "t": 0.6637833663130218,
+    "gastroc_med": {
+     "L": 0.4910546836327101,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4909673896049006,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4107172511334267,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43176517723164387,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4553798047203605,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 75,
+    "t": 0.6728806188308891,
+    "gastroc_med": {
+     "L": 0.4906561738212992,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4905802423016021,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4109486245968987,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43161840372921967,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45548902446137607,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 76,
+    "t": 0.682043016779418,
+    "gastroc_med": {
+     "L": 0.4902586444335171,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4901953480454315,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.411179322595453,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4314720029408857,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4555979326814282,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 77,
+    "t": 0.6912716155992947,
+    "gastroc_med": {
+     "L": 0.48986225065716077,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48981284726134366,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41140933325468315,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43132598897437135,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4557065081999889,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 78,
+    "t": 0.7005681782124986,
+    "gastroc_med": {
+     "L": 0.4894671278531193,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4894328568099416,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41163866549896205,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4311803602055393,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.455814761040812,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 79,
+    "t": 0.7099337624368213,
+    "gastroc_med": {
+     "L": 0.4890734360247334,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4890555251820228,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4118673041495482,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43103513531192494,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4559226608437553,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 80,
+    "t": 0.7193699894632903,
+    "gastroc_med": {
+     "L": 0.48868132019458255,
+     "r_knee": 0.0445708629874068,
+     "r_ankle": -0.04832603666108752
+    },
+    "gastroc_lat": {
+     "L": 0.48868098337475685,
+     "r_knee": 0.05251234030852666,
+     "r_ankle": -0.04832603666108752
+    },
+    "soleus": {
+     "L": 0.41209524977267087,
+     "r_knee": -0.0,
+     "r_ankle": -0.04832603666108752
+    },
+    "tibialis_ant": {
+     "L": 0.43089032138780037,
+     "r_knee": -0.0,
+     "r_ankle": 0.03207925441867099
+    },
+    "tibialis_post": {
+     "L": 0.4560302002167155,
+     "r_knee": -0.0,
+     "r_ankle": -0.01883607965510089
+    }
+   },
+   {
+    "i": 81,
+    "t": 0.7288784443322824,
+    "gastroc_med": {
+     "L": 0.4882909295607989,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4883093660927379,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4123224979875631,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4307459242783617,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4561373756319015,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 82,
+    "t": 0.7384610166417765,
+    "gastroc_med": {
+     "L": 0.4879024071486381,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48794080192490075,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41254905142944365,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43060194573754657,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45624419121618387,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 83,
+    "t": 0.7481191141138136,
+    "gastroc_med": {
+     "L": 0.48751591407143147,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4875754424919221,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4127748963920632,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43045840300863236,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45635062033684126,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 84,
+    "t": 0.7578548640855693,
+    "gastroc_med": {
+     "L": 0.487131593546567,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4872134190244656,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4130000385130099,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4303152995939386,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4564566630020078,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 85,
+    "t": 0.7676701582600981,
+    "gastroc_med": {
+     "L": 0.4867495990084739,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48685487277922623,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4132244707912862,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43017264107828157,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4565623170488128,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 86,
+    "t": 0.777567217636629,
+    "gastroc_med": {
+     "L": 0.486370078847,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4864999428065985,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4134481954882979,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4300304351107865,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45666757422409576,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 87,
+    "t": 0.7875481405299619,
+    "gastroc_med": {
+     "L": 0.4859931901512794,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48614877586729094,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4136712068608518,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4298886890162836,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4567724285248068,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 88,
+    "t": 0.7976152557902012,
+    "gastroc_med": {
+     "L": 0.4856190868281549,
+     "r_knee": 0.04040013387440756,
+     "r_ankle": -0.04695666973299669
+    },
+    "gastroc_lat": {
+     "L": 0.4858015171915536,
+     "r_knee": 0.0494283227046403,
+     "r_ankle": -0.04695666973299669
+    },
+    "soleus": {
+     "L": 0.41389350245765666,
+     "r_knee": -0.0,
+     "r_ankle": -0.046956669732904174
+    },
+    "tibialis_ant": {
+     "L": 0.4297474110574682,
+     "r_knee": -0.0,
+     "r_ankle": 0.031302019336173124
+    },
+    "tibialis_post": {
+     "L": 0.4568768714496386,
+     "r_knee": -0.0,
+     "r_ankle": -0.018184210948679613
+    }
+   },
+   {
+    "i": 89,
+    "t": 0.8077710758189086,
+    "gastroc_med": {
+     "L": 0.48524792302145336,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4854583114561378,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4141150810165376,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42960660591160194,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.456980902025464,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 90,
+    "t": 0.8180182077651738,
+    "gastroc_med": {
+     "L": 0.4848798559869335,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4851193077876141,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.414335940930473,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42946628066753234,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45708451425421814,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 91,
+    "t": 0.8283592998458326,
+    "gastroc_med": {
+     "L": 0.48451504633943665,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4847846601050556,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41455607724843613,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42932644592402547,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45718769539169796,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 92,
+    "t": 0.8387975383547949,
+    "gastroc_med": {
+     "L": 0.4841536466768044,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48445451124919287,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4147754941724918,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4291870990258791,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4572904591397932,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 93,
+    "t": 0.8493359094880054,
+    "gastroc_med": {
+     "L": 0.48379582137138877,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48412901973854083,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41499418743414695,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42904825013042797,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45739279363272767,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 94,
+    "t": 0.8599775480485008,
+    "gastroc_med": {
+     "L": 0.4834417377262803,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4838083474824324,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4152121525222904,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4289099100857963,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4574946857738337,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 95,
+    "t": 0.8707261729976737,
+    "gastroc_med": {
+     "L": 0.48309155394433523,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4834926443103318,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4154293922428065,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4287720759698886,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45759614996887876,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 96,
+    "t": 0.8815853103224435,
+    "gastroc_med": {
+     "L": 0.48274544213670073,
+     "r_knee": 0.03561706805738085,
+     "r_ankle": -0.04557167946395158
+    },
+    "gastroc_lat": {
+     "L": 0.48318207938577,
+     "r_knee": 0.04557299853297226,
+     "r_ankle": -0.04557167946395158
+    },
+    "soleus": {
+     "L": 0.41564590308181254,
+     "r_knee": -0.0,
+     "r_ankle": -0.04557167946395158
+    },
+    "tibialis_ant": {
+     "L": 0.4286347625630465,
+     "r_knee": -0.0,
+     "r_ankle": 0.030448639952625665
+    },
+    "tibialis_post": {
+     "L": 0.4576971649632967,
+     "r_knee": -0.0,
+     "r_ankle": -0.017513782625359447
+    }
+   },
+   {
+    "i": 97,
+    "t": 0.8925588845928533,
+    "gastroc_med": {
+     "L": 0.4824035710209834,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4828768142902893,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41586168206686747,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42849797096023395,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45779773771412546,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 98,
+    "t": 0.9036511032990565,
+    "gastroc_med": {
+     "L": 0.4820661117119148,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48257701599055725,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41607672965296083,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42836170788112116,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45789786311789804,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 99,
+    "t": 0.9148664598459318,
+    "gastroc_med": {
+     "L": 0.48173323755986963,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48228285401015625,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.416291046682816,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42822597943031127,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4579975373522087,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 100,
+    "t": 0.9262097327057912,
+    "gastroc_med": {
+     "L": 0.4814051240877639,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4819944981816787,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41650463160961787,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4280907857870323,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45809676891752993,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 101,
+    "t": 0.9376859141823127,
+    "gastroc_med": {
+     "L": 0.4810819534361765,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4817121289438524,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4167174841119089,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42795613756063183,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4581955450476394,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 102,
+    "t": 0.9493000112226093,
+    "gastroc_med": {
+     "L": 0.4807639160173821,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48143593287238334,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 103,
+    "t": 0.9608045383816816,
+    "gastroc_med": {
+     "L": 0.4804107446330816,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48113591209993994,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 104,
+    "t": 0.9721352540955811,
+    "gastroc_med": {
+     "L": 0.48006155165968334,
+     "r_knee": 0.030899040470433462,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.480839838659719,
+     "r_knee": 0.0412246831923054,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 105,
+    "t": 0.9835715733370292,
+    "gastroc_med": {
+     "L": 0.4797163698846174,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48054774375205056,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 106,
+    "t": 0.9951150964401589,
+    "gastroc_med": {
+     "L": 0.4793752312982884,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48025965861987846,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 107,
+    "t": 1.006767603849502,
+    "gastroc_med": {
+     "L": 0.4790381677481549,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4799756142065523,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 108,
+    "t": 1.0185310653568407,
+    "gastroc_med": {
+     "L": 0.4787052109249619,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47969564114560065,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 109,
+    "t": 1.030407650439211,
+    "gastroc_med": {
+     "L": 0.478376392349238,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47941976975067413,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 110,
+    "t": 1.0423997398339224,
+    "gastroc_med": {
+     "L": 0.4780517433580383,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4791480300056514,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 111,
+    "t": 1.0545099385057777,
+    "gastroc_med": {
+     "L": 0.477731295091927,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4788804515549026,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 112,
+    "t": 1.0667410901846057,
+    "gastroc_med": {
+     "L": 0.4774150784821898,
+     "r_knee": 0.027909746232734903,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.4786170636937054,
+     "r_knee": 0.03732781674509189,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 113,
+    "t": 1.0790962936784807,
+    "gastroc_med": {
+     "L": 0.4771031242382686,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4783578953588122,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 114,
+    "t": 1.0915789212004703,
+    "gastroc_med": {
+     "L": 0.47679546283540974,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4781029751191622,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 115,
+    "t": 1.1041926389854673,
+    "gastroc_med": {
+     "L": 0.4764921245025207,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4778523311667377,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 116,
+    "t": 1.1169414305201255,
+    "gastroc_med": {
+     "L": 0.4761931392102274,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4776059913075611,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 117,
+    "t": 1.1298296227646565,
+    "gastroc_med": {
+     "L": 0.4758985366591289,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4773639829528306,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 118,
+    "t": 1.1428619158125624,
+    "gastroc_med": {
+     "L": 0.4756083462682422,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4771263331101929,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 119,
+    "t": 1.1560434165159506,
+    "gastroc_med": {
+     "L": 0.47532259716363395,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4768930683751524,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 120,
+    "t": 1.1693796767034144,
+    "gastroc_med": {
+     "L": 0.475041318167236,
+     "r_knee": 0.02458392965374682,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.47666421492261396,
+     "r_knee": 0.03321000678328338,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 121,
+    "t": 1.182876736738979,
+    "gastroc_med": {
+     "L": 0.47476453778583944,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47643979849856116,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 122,
+    "t": 1.1965411753202317,
+    "gastroc_med": {
+     "L": 0.47449228420026557,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47621984441186554,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 123,
+    "t": 1.2103801665987628,
+    "gastroc_med": {
+     "L": 0.4742245852547122,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.476004377526232,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 124,
+    "t": 1.2244015459365756,
+    "gastroc_med": {
+     "L": 0.47396146844626996,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4757934222522743,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 125,
+    "t": 1.2386138859009035,
+    "gastroc_med": {
+     "L": 0.47370296091460956,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4755870025397252,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 126,
+    "t": 1.2530265844643942,
+    "gastroc_med": {
+     "L": 0.47344908943183844,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4753851418697806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 127,
+    "t": 1.2676499678411002,
+    "gastroc_med": {
+     "L": 0.4731998803925241,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47518786324757606,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 128,
+    "t": 1.2824954109826352,
+    "gastroc_med": {
+     "L": 0.4729553598038851,
+     "r_knee": 0.020956471227332834,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.47499518919479927,
+     "r_knee": 0.02890005592346793,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 129,
+    "t": 1.2975754795265593,
+    "gastroc_med": {
+     "L": 0.4727155532761461,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47480714174243666,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 130,
+    "t": 1.3129040979903135,
+    "gastroc_med": {
+     "L": 0.47248048601306225,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47462374242365735,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 131,
+    "t": 1.3284967503228005,
+    "gastroc_med": {
+     "L": 0.472250182802606,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47444501226683344,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 132,
+    "t": 1.3443707206810895,
+    "gastroc_med": {
+     "L": 0.47202466800782206,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47427097178869887,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 133,
+    "t": 1.3605453846629827,
+    "gastroc_med": {
+     "L": 0.4718039655578481,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4741016409876481,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 134,
+    "t": 1.377042564447328,
+    "gastroc_med": {
+     "L": 0.4715880989391005,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4739370393371743,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 135,
+    "t": 1.3938869657437702,
+    "gastroc_med": {
+     "L": 0.47137709118663235,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4737771857794505,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 136,
+    "t": 1.4111067206916332,
+    "gastroc_med": {
+     "L": 0.4711709648756532,
+     "r_knee": 0.01706319019338191,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.473622098719053,
+     "r_knee": 0.024429440496539133,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 137,
+    "t": 1.4287340697339383,
+    "gastroc_med": {
+     "L": 0.4709697421132249,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4734717960168304,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 138,
+    "t": 1.446806228377871,
+    "gastroc_med": {
+     "L": 0.47077344453012365,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47332629498391804,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 139,
+    "t": 1.4653665038068753,
+    "gastroc_med": {
+     "L": 0.47058209327287454,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47318561237589785,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 140,
+    "t": 1.4844657551068479,
+    "gastroc_med": {
+     "L": 0.47039570899596206,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4730497643871109,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 141,
+    "t": 1.5041643354706173,
+    "gastroc_med": {
+     "L": 0.4702143118542116,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47291876664511595,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 142,
+    "t": 1.524534725759553,
+    "gastroc_med": {
+     "L": 0.47003792149535,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47279263420530193,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 143,
+    "t": 1.545665185483821,
+    "gastroc_med": {
+     "L": 0.4698665570527413,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4726713815456503,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 144,
+    "t": 1.5676649460397964,
+    "gastroc_med": {
+     "L": 0.4697002371383048,
+     "r_knee": 0.012941221887348883,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.4725550225616551,
+     "r_knee": 0.019832232067603282,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 145,
+    "t": 1.59067182421234,
+    "gastroc_med": {
+     "L": 0.4695389798356132,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47244357056139535,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 146,
+    "t": 1.6148637932951215,
+    "gastroc_med": {
+     "L": 0.4693828026931728,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4723370382607645,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 147,
+    "t": 1.6404773554035335,
+    "gastroc_med": {
+     "L": 0.46923172271788877,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47223543777885707,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 148,
+    "t": 1.6678383410610496,
+    "gastroc_med": {
+     "L": 0.469085756368719,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4721387806335151,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 149,
+    "t": 1.6974172548424042,
+    "gastroc_med": {
+     "L": 0.46894491955051343,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4720470777370325,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 150,
+    "t": 1.7299383428396977,
+    "gastroc_med": {
+     "L": 0.46880922760804544,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.471960339392021,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 151,
+    "t": 1.7666242701158565,
+    "gastroc_med": {
+     "L": 0.46867869532023426,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4718785752874359,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 152,
+    "t": 1.8098657316566746,
+    "gastroc_med": {
+     "L": 0.4685533368945627,
+     "r_knee": 0.008629100184768628,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.47180179449476617,
+     "r_knee": 0.015144851604753653,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 153,
+    "t": 1.8658521239184946,
+    "gastroc_med": {
+     "L": 0.4684331659616883,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4717300054643849,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 154,
+    "t": 2.0,
+    "gastroc_med": {
+     "L": 0.46831819557025367,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4716632160220634,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 155,
+    "t": 2.6341478760815056,
+    "gastroc_med": {
+     "L": 0.4684331659616883,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4717300054643849,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 156,
+    "t": 2.6901342683433254,
+    "gastroc_med": {
+     "L": 0.4685533368945627,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47180179449476617,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 157,
+    "t": 2.7333757298841435,
+    "gastroc_med": {
+     "L": 0.46867869532023426,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4718785752874359,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 158,
+    "t": 2.7700616571603023,
+    "gastroc_med": {
+     "L": 0.46880922760804544,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.471960339392021,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 159,
+    "t": 2.8025827451575958,
+    "gastroc_med": {
+     "L": 0.46894491955051343,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4720470777370325,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 160,
+    "t": 2.8321616589389507,
+    "gastroc_med": {
+     "L": 0.469085756368719,
+     "r_knee": 0.010806470100525416,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.4721387806335151,
+     "r_knee": 0.017497454746033075,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 161,
+    "t": 2.8595226445964665,
+    "gastroc_med": {
+     "L": 0.46923172271788877,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47223543777885707,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 162,
+    "t": 2.8851362067048782,
+    "gastroc_med": {
+     "L": 0.4693828026931728,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4723370382607645,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 163,
+    "t": 2.90932817578766,
+    "gastroc_med": {
+     "L": 0.4695389798356132,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47244357056139535,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 164,
+    "t": 2.9323350539602036,
+    "gastroc_med": {
+     "L": 0.4697002371383048,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4725550225616551,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 165,
+    "t": 2.954334814516179,
+    "gastroc_med": {
+     "L": 0.4698665570527413,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4726713815456503,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 166,
+    "t": 2.975465274240447,
+    "gastroc_med": {
+     "L": 0.47003792149535,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47279263420530193,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 167,
+    "t": 2.9958356645293827,
+    "gastroc_med": {
+     "L": 0.4702143118542116,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47291876664511595,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 168,
+    "t": 3.015534244893152,
+    "gastroc_med": {
+     "L": 0.47039570899596206,
+     "r_knee": 0.015028415565054855,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.4730497643871109,
+     "r_knee": 0.02214443531896778,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 169,
+    "t": 3.0346334961931247,
+    "gastroc_med": {
+     "L": 0.47058209327287454,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47318561237589785,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 170,
+    "t": 3.053193771622129,
+    "gastroc_med": {
+     "L": 0.47077344453012365,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47332629498391804,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 171,
+    "t": 3.071265930266062,
+    "gastroc_med": {
+     "L": 0.4709697421132249,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4734717960168304,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 172,
+    "t": 3.0888932793083668,
+    "gastroc_med": {
+     "L": 0.4711709648756532,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.473622098719053,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 173,
+    "t": 3.1061130342562295,
+    "gastroc_med": {
+     "L": 0.47137709118663235,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4737771857794505,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 174,
+    "t": 3.1229574355526717,
+    "gastroc_med": {
+     "L": 0.4715880989391005,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4739370393371743,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 175,
+    "t": 3.1394546153370175,
+    "gastroc_med": {
+     "L": 0.4718039655578481,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4741016409876481,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 176,
+    "t": 3.1556292793189105,
+    "gastroc_med": {
+     "L": 0.47202466800782206,
+     "r_knee": 0.019040770683579716,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.47427097178869887,
+     "r_knee": 0.02668276046715231,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 177,
+    "t": 3.1715032496771993,
+    "gastroc_med": {
+     "L": 0.472250182802606,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47444501226683344,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 178,
+    "t": 3.1870959020096867,
+    "gastroc_med": {
+     "L": 0.47248048601306225,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47462374242365735,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 179,
+    "t": 3.202424520473441,
+    "gastroc_med": {
+     "L": 0.4727155532761461,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47480714174243666,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 180,
+    "t": 3.2175045890173646,
+    "gastroc_med": {
+     "L": 0.4729553598038851,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47499518919479927,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 181,
+    "t": 3.2323500321589,
+    "gastroc_med": {
+     "L": 0.4731998803925241,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47518786324757606,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 182,
+    "t": 3.2469734155356056,
+    "gastroc_med": {
+     "L": 0.47344908943183844,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4753851418697806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 183,
+    "t": 3.2613861140990963,
+    "gastroc_med": {
+     "L": 0.47370296091460956,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4755870025397252,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 184,
+    "t": 3.2755984540634246,
+    "gastroc_med": {
+     "L": 0.47396146844626996,
+     "r_knee": 0.022805694984880574,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.4757934222522743,
+     "r_knee": 0.03107714436225336,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 185,
+    "t": 3.289619833401237,
+    "gastroc_med": {
+     "L": 0.4742245852547122,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.476004377526232,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 186,
+    "t": 3.303458824679768,
+    "gastroc_med": {
+     "L": 0.47449228420026557,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47621984441186554,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 187,
+    "t": 3.317123263261021,
+    "gastroc_med": {
+     "L": 0.47476453778583944,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47643979849856116,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 188,
+    "t": 3.3306203232965856,
+    "gastroc_med": {
+     "L": 0.475041318167236,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47666421492261396,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 189,
+    "t": 3.3439565834840494,
+    "gastroc_med": {
+     "L": 0.47532259716363395,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4768930683751524,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 190,
+    "t": 3.3571380841874374,
+    "gastroc_med": {
+     "L": 0.4756083462682422,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4771263331101929,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 191,
+    "t": 3.3701703772353433,
+    "gastroc_med": {
+     "L": 0.4758985366591289,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4773639829528306,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 192,
+    "t": 3.3830585694798745,
+    "gastroc_med": {
+     "L": 0.4761931392102274,
+     "r_knee": 0.026286738482872444,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.4776059913075611,
+     "r_knee": 0.035294791787913546,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 193,
+    "t": 3.3958073610145325,
+    "gastroc_med": {
+     "L": 0.4764921245025207,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4778523311667377,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 194,
+    "t": 3.4084210787995297,
+    "gastroc_med": {
+     "L": 0.47679546283540974,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4781029751191622,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 195,
+    "t": 3.4209037063215195,
+    "gastroc_med": {
+     "L": 0.4771031242382686,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4783578953588122,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 196,
+    "t": 3.433258909815394,
+    "gastroc_med": {
+     "L": 0.4774150784821898,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4786170636937054,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 197,
+    "t": 3.4454900614942225,
+    "gastroc_med": {
+     "L": 0.477731295091927,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4788804515549026,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 198,
+    "t": 3.4576002601660774,
+    "gastroc_med": {
+     "L": 0.4780517433580383,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4791480300056514,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 199,
+    "t": 3.4695923495607888,
+    "gastroc_med": {
+     "L": 0.478376392349238,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.47941976975067413,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 200,
+    "t": 3.4814689346431593,
+    "gastroc_med": {
+     "L": 0.4787052109249619,
+     "r_knee": 0.029448619471572627,
+     "r_ankle": -0.044523115167819746
+    },
+    "gastroc_lat": {
+     "L": 0.47969564114560065,
+     "r_knee": 0.0393055656450203,
+     "r_ankle": -0.044523115167819746
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": -0.0,
+     "r_ankle": -0.044523115167819746
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": -0.0,
+     "r_ankle": 0.029757826803441155
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": -0.0,
+     "r_ankle": -0.016999415669386824
+    }
+   },
+   {
+    "i": 201,
+    "t": 3.493232396150498,
+    "gastroc_med": {
+     "L": 0.4790381677481549,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4799756142065523,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 202,
+    "t": 3.504884903559841,
+    "gastroc_med": {
+     "L": 0.4793752312982884,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48025965861987846,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 203,
+    "t": 3.516428426662971,
+    "gastroc_med": {
+     "L": 0.4797163698846174,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48054774375205056,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 204,
+    "t": 3.527864745904419,
+    "gastroc_med": {
+     "L": 0.48006155165968334,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.480839838659719,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 205,
+    "t": 3.5391954616183186,
+    "gastroc_med": {
+     "L": 0.4804107446330816,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48113591209993994,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 206,
+    "t": 3.5506999887773905,
+    "gastroc_med": {
+     "L": 0.4807639160173821,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48143593287238334,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4169295933565806,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42782204358870934,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45829385799778755,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 207,
+    "t": 3.5623140858176874,
+    "gastroc_med": {
+     "L": 0.4810819534361765,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4817121289438524,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4167174841119089,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42795613756063183,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4581955450476394,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 208,
+    "t": 3.573790267294209,
+    "gastroc_med": {
+     "L": 0.4814051240877639,
+     "r_knee": 0.03297617843169472,
+     "r_ankle": -0.04487355129432584
+    },
+    "gastroc_lat": {
+     "L": 0.4819944981816787,
+     "r_knee": 0.043349079979770895,
+     "r_ankle": -0.04487355129432584
+    },
+    "soleus": {
+     "L": 0.41650463160961787,
+     "r_knee": -0.0,
+     "r_ankle": -0.04487355129432584
+    },
+    "tibialis_ant": {
+     "L": 0.4280907857870323,
+     "r_knee": -0.0,
+     "r_ankle": 0.02999296074927364
+    },
+    "tibialis_post": {
+     "L": 0.45809676891752993,
+     "r_knee": -0.0,
+     "r_ankle": -0.017171936728122006
+    }
+   },
+   {
+    "i": 209,
+    "t": 3.585133540154068,
+    "gastroc_med": {
+     "L": 0.48173323755986963,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48228285401015625,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.416291046682816,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42822597943031127,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4579975373522087,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 210,
+    "t": 3.5963488967009436,
+    "gastroc_med": {
+     "L": 0.4820661117119148,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48257701599055725,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41607672965296083,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42836170788112116,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45789786311789804,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 211,
+    "t": 3.6074411154071466,
+    "gastroc_med": {
+     "L": 0.4824035710209834,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4828768142902893,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41586168206686747,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42849797096023395,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45779773771412546,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 212,
+    "t": 3.6184146896775564,
+    "gastroc_med": {
+     "L": 0.48274544213670073,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48318207938577,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41564590308181254,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4286347625630465,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4576971649632967,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 213,
+    "t": 3.629273827002326,
+    "gastroc_med": {
+     "L": 0.48309155394433523,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4834926443103318,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4154293922428065,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4287720759698886,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45759614996887876,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 214,
+    "t": 3.6400224519514994,
+    "gastroc_med": {
+     "L": 0.4834417377262803,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4838083474824324,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4152121525222904,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4289099100857963,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4574946857738337,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 215,
+    "t": 3.6506640905119947,
+    "gastroc_med": {
+     "L": 0.48379582137138877,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48412901973854083,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41499418743414695,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42904825013042797,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45739279363272767,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 216,
+    "t": 3.661202461645205,
+    "gastroc_med": {
+     "L": 0.4841536466768044,
+     "r_knee": 0.03808903666154458,
+     "r_ankle": -0.04626608149001695
+    },
+    "gastroc_lat": {
+     "L": 0.48445451124919287,
+     "r_knee": 0.0475982491490723,
+     "r_ankle": -0.04626608149020199
+    },
+    "soleus": {
+     "L": 0.4147754941724918,
+     "r_knee": -0.0,
+     "r_ankle": -0.04626608149001695
+    },
+    "tibialis_ant": {
+     "L": 0.4291870990258791,
+     "r_knee": -0.0,
+     "r_ankle": 0.03088494675645981
+    },
+    "tibialis_post": {
+     "L": 0.4572904591397932,
+     "r_knee": -0.0,
+     "r_ankle": -0.017851252619068468
+    }
+   },
+   {
+    "i": 217,
+    "t": 3.6716407001541675,
+    "gastroc_med": {
+     "L": 0.48451504633943665,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4847846601050556,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41455607724843613,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42932644592402547,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45718769539169796,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 218,
+    "t": 3.681981792234826,
+    "gastroc_med": {
+     "L": 0.4848798559869335,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4851193077876141,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.414335940930473,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42946628066753234,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45708451425421814,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 219,
+    "t": 3.6922289241810913,
+    "gastroc_med": {
+     "L": 0.48524792302145336,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4854583114561378,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4141150810165376,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.42960660591160194,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.456980902025464,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 220,
+    "t": 3.702384744209799,
+    "gastroc_med": {
+     "L": 0.4856190868281549,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4858015171915536,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41389350245765666,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4297474110574682,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4568768714496386,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 221,
+    "t": 3.712451859470038,
+    "gastroc_med": {
+     "L": 0.4859931901512794,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48614877586729094,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4136712068608518,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4298886890162836,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4567724285248068,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 222,
+    "t": 3.722432782363371,
+    "gastroc_med": {
+     "L": 0.486370078847,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4864999428065985,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4134481954882979,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4300304351107865,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45666757422409576,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 223,
+    "t": 3.732329841739902,
+    "gastroc_med": {
+     "L": 0.4867495990084739,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48685487277922623,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4132244707912862,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43017264107828157,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4565623170488128,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 224,
+    "t": 3.7421451359144307,
+    "gastroc_med": {
+     "L": 0.487131593546567,
+     "r_knee": 0.04255818246793701,
+     "r_ankle": -0.04764335415583891
+    },
+    "gastroc_lat": {
+     "L": 0.4872134190244656,
+     "r_knee": 0.05106579509565427,
+     "r_ankle": -0.04764335415583891
+    },
+    "soleus": {
+     "L": 0.4130000385130099,
+     "r_knee": -0.0,
+     "r_ankle": -0.047643354155746394
+    },
+    "tibialis_ant": {
+     "L": 0.4303152995939386,
+     "r_knee": -0.0,
+     "r_ankle": 0.03170003782110298
+    },
+    "tibialis_post": {
+     "L": 0.4564566630020078,
+     "r_knee": -0.0,
+     "r_ankle": -0.01851252695870646
+    }
+   },
+   {
+    "i": 225,
+    "t": 3.7518808858861865,
+    "gastroc_med": {
+     "L": 0.48751591407143147,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4875754424919221,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4127748963920632,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43045840300863236,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45635062033684126,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 226,
+    "t": 3.7615389833582236,
+    "gastroc_med": {
+     "L": 0.4879024071486381,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48794080192490075,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41254905142944365,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43060194573754657,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45624419121618387,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 227,
+    "t": 3.7711215556677176,
+    "gastroc_med": {
+     "L": 0.4882909295607989,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4883093660927379,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4123224979875631,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4307459242783617,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4561373756319015,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 228,
+    "t": 3.7806300105367097,
+    "gastroc_med": {
+     "L": 0.48868132019458255,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48868098337475685,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41209524977267087,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43089032138780037,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4560302002167155,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 229,
+    "t": 3.790066237563179,
+    "gastroc_med": {
+     "L": 0.4890734360247334,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4890555251820228,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4118673041495482,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43103513531192494,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4559226608437553,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 230,
+    "t": 3.7994318217875014,
+    "gastroc_med": {
+     "L": 0.4894671278531193,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4894328568099416,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41163866549896205,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4311803602055393,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.455814761040812,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 231,
+    "t": 3.8087283844007054,
+    "gastroc_med": {
+     "L": 0.48986225065716077,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.48981284726134366,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41140933325468315,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43132598897437135,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4557065081999889,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 232,
+    "t": 3.817956983220582,
+    "gastroc_med": {
+     "L": 0.4902586444335171,
+     "r_knee": 0.04644589883343968,
+     "r_ankle": -0.049004611930951
+    },
+    "gastroc_lat": {
+     "L": 0.4901953480454315,
+     "r_knee": 0.05376868541684399,
+     "r_ankle": -0.04900461193076596
+    },
+    "soleus": {
+     "L": 0.411179322595453,
+     "r_knee": -0.0,
+     "r_ankle": -0.049004611930951
+    },
+    "tibialis_ant": {
+     "L": 0.4314720029408857,
+     "r_knee": -0.0,
+     "r_ankle": 0.03243998441324984
+    },
+    "tibialis_post": {
+     "L": 0.4555979326814282,
+     "r_knee": -0.0,
+     "r_ankle": -0.019154762033827637
+    }
+   },
+   {
+    "i": 233,
+    "t": 3.827119381169111,
+    "gastroc_med": {
+     "L": 0.4906561738212992,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4905802423016021,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4109486245968987,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43161840372921967,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45548902446137607,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 234,
+    "t": 3.8362166336869783,
+    "gastroc_med": {
+     "L": 0.4910546836327101,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4909673896049006,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4107172511334267,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43176517723164387,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4553798047203605,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 235,
+    "t": 3.845249917183125,
+    "gastroc_med": {
+     "L": 0.4914540241066633,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4913566584222869,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41048520910091374,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4319123161508796,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.455270280463043,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 236,
+    "t": 3.8542205133109544,
+    "gastroc_med": {
+     "L": 0.49185405140026567,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4917479215699144,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.410252497924925,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43205981013326844,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45516046752612327,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 237,
+    "t": 3.8631294707078174,
+    "gastroc_med": {
+     "L": 0.4922546157861435,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4921410468212909,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.41001912398112195,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4322076468422481,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4550503850899404,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 238,
+    "t": 3.871977737538384,
+    "gastroc_med": {
+     "L": 0.4926555649575237,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.49253590341108977,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40978509764235993,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4323558188228291,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4549400403754842,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 239,
+    "t": 3.880766367083556,
+    "gastroc_med": {
+     "L": 0.4930567520543827,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4929323643443301,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40955042216656323,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4325043150789332,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45482945066638897,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 240,
+    "t": 3.889496309304817,
+    "gastroc_med": {
+     "L": 0.49345802759838797,
+     "r_knee": 0.04981427827159084,
+     "r_ankle": -0.050348966161573035
+    },
+    "gastroc_lat": {
+     "L": 0.49333030196126093,
+     "r_knee": 0.055708248337486374,
+     "r_ankle": -0.050348966161573035
+    },
+    "soleus": {
+     "L": 0.4093151039336823,
+     "r_knee": -0.0,
+     "r_ankle": -0.05034896616148051
+    },
+    "tibialis_ant": {
+     "L": 0.4326531253998921,
+     "r_knee": -0.0,
+     "r_ankle": 0.03310781329738759
+    },
+    "tibialis_post": {
+     "L": 0.45471863099597176,
+     "r_knee": -0.0,
+     "r_ankle": -0.019777224428233858
+    }
+   },
+   {
+    "i": 241,
+    "t": 3.8981682283421026,
+    "gastroc_med": {
+     "L": 0.49385923455637415,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4937295763087609,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4090791566960992,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43280222748569247,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45460762349210104,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 242,
+    "t": 3.90627407019797,
+    "gastroc_med": {
+     "L": 0.4942448410015944,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.49410475401208953,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4088586706349244,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43293105923255604,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45454134038514393,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 243,
+    "t": 3.914098931526024,
+    "gastroc_med": {
+     "L": 0.4946234986522954,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4944692553032075,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4086453021934545,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.433050648083553,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4544960912668743,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 244,
+    "t": 3.9218868690269355,
+    "gastroc_med": {
+     "L": 0.4950030471347797,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4948343872110201,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40843081395102937,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4331689715423983,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45445508635092924,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 245,
+    "t": 3.9299997065833594,
+    "gastroc_med": {
+     "L": 0.49540332323822084,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.49519100406738825,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40819207967296667,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4332432027025212,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4545280790215829,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 246,
+    "t": 3.9380922084704464,
+    "gastroc_med": {
+     "L": 0.49580569204518343,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.49555090077388464,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40795260205913675,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4333201826342232,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45459688369874474,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 247,
+    "t": 3.9461640313036357,
+    "gastroc_med": {
+     "L": 0.4962100306051026,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4959139527885347,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40771238198827553,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43339984622166516,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45466160620717055,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 248,
+    "t": 3.954214836968774,
+    "gastroc_med": {
+     "L": 0.496616216473256,
+     "r_knee": 0.05160711897433946,
+     "r_ankle": -0.051662042023596186
+    },
+    "gastroc_lat": {
+     "L": 0.4962800366109605,
+     "r_knee": 0.057505406145889434,
+     "r_ankle": -0.051662042023596186
+    },
+    "soleus": {
+     "L": 0.40747142022593447,
+     "r_knee": -0.0,
+     "r_ankle": -0.051662042023596186
+    },
+    "tibialis_ant": {
+     "L": 0.4334821302412836,
+     "r_knee": -0.0,
+     "r_ankle": 0.0342650831903583
+    },
+    "tibialis_post": {
+     "L": 0.45472234893761065,
+     "r_knee": -0.0,
+     "r_ankle": -0.020490079064017234
+    }
+   },
+   {
+    "i": 249,
+    "t": 3.9622442892492393,
+    "gastroc_med": {
+     "L": 0.4970241276148458,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4966490297571111,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40722971749136294,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43356697333864225,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45477921086578343,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 250,
+    "t": 3.970252052652217,
+    "gastroc_med": {
+     "L": 0.4974336423772379,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4970208108256253,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.406987274439257,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43365431604800475,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45483228748511717,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 251,
+    "t": 3.9782377928077004,
+    "gastroc_med": {
+     "L": 0.4978446395542788,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.497395259474686,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40674409154750435,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43374410055168816,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4548816714107452,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 252,
+    "t": 3.98620117167013,
+    "gastroc_med": {
+     "L": 0.498256998195016,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.49777225637227207,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4065001692601059,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4338362707357423,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45492745217993036,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 253,
+    "t": 3.9941418453658244,
+    "gastroc_med": {
+     "L": 0.4986705974953377,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.49815168326133186,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4062555080307009,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43393077229012617,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4549697159578311,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 254,
+    "t": 4.002059468101649,
+    "gastroc_med": {
+     "L": 0.4990853170113362,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4985334229594502,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4060101080529949,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43402755230953255,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45500854659521606,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 255,
+    "t": 4.009953684739315,
+    "gastroc_med": {
+     "L": 0.49950103632057613,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4989173592295503,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4057639695379916,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4341265593998049,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4550440252561754,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 256,
+    "t": 4.017824133013418,
+    "gastroc_med": {
+     "L": 0.4999176350499035,
+     "r_knee": 0.052441898780730696,
+     "r_ankle": -0.05297285761614775
+    },
+    "gastroc_lat": {
+     "L": 0.4993033769749641,
+     "r_knee": 0.059085997149987975,
+     "r_ankle": -0.05297285761614775
+    },
+    "soleus": {
+     "L": 0.40551709257393576,
+     "r_knee": -0.0,
+     "r_ankle": -0.052972857615962717
+    },
+    "tibialis_ant": {
+     "L": 0.4342277437736579,
+     "r_knee": -0.0,
+     "r_ankle": 0.035656899503115166
+    },
+    "tibialis_post": {
+     "L": 0.4550762301916985,
+     "r_knee": -0.0,
+     "r_ankle": -0.021287189583366988
+    }
+   },
+   {
+    "i": 257,
+    "t": 4.025670439935284,
+    "gastroc_med": {
+     "L": 0.500334992743087,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.4996913620216924,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40526947721741036,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43433105695734686,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45510523742768494,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 258,
+    "t": 4.033492226708857,
+    "gastroc_med": {
+     "L": 0.5007529890075728,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5000812013470894,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4050211232387872,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4344364517861554,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4551311208459945,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 259,
+    "t": 4.04128909943368,
+    "gastroc_med": {
+     "L": 0.5011715030104236,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.500472782834299,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4047720305089928,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4345438824905,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4551539518051021,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 260,
+    "t": 4.049060648394919,
+    "gastroc_med": {
+     "L": 0.5015904132054264,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5008659949847041,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4045221988680704,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43465330448332795,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4551737997068987,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 261,
+    "t": 4.056806475509814,
+    "gastroc_med": {
+     "L": 0.5020095991708038,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5012607287694677,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4042716274824123,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43476467442343136,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4551907320515657,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 262,
+    "t": 4.064526147370046,
+    "gastroc_med": {
+     "L": 0.5024289381927951,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5016568745931937,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40402031602052496,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43487795006689123,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4552048143735426,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 263,
+    "t": 4.072219229748712,
+    "gastroc_med": {
+     "L": 0.502848307460755,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5020543244040498,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4037682638041376,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43499309022850047,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4552161106378262,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 264,
+    "t": 4.07988528135631,
+    "gastroc_med": {
+     "L": 0.5032675833433302,
+     "r_knee": 0.05295435563138866,
+     "r_ankle": -0.054265961317486365
+    },
+    "gastroc_lat": {
+     "L": 0.5024529712045118,
+     "r_knee": 0.060033308950657734,
+     "r_ankle": -0.054265961317486365
+    },
+    "soleus": {
+     "L": 0.40351546998687904,
+     "r_knee": -0.0,
+     "r_ankle": -0.054265961317486365
+    },
+    "tibialis_ant": {
+     "L": 0.43511005475664666,
+     "r_knee": -0.0,
+     "r_ankle": 0.03690099044264169
+    },
+    "tibialis_post": {
+     "L": 0.4552246832282987,
+     "r_knee": -0.0,
+     "r_ankle": -0.022092258387488666
+    }
+   },
+   {
+    "i": 265,
+    "t": 4.087523854376947,
+    "gastroc_med": {
+     "L": 0.5036866411176141,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.502852708970964,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4032619336207952,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4352288044816025,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45523059304569924,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 266,
+    "t": 4.095134498868892,
+    "gastroc_med": {
+     "L": 0.5041053548603078,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.503253432676551,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4030076536080439,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43534930110235703,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45523389982009865,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 267,
+    "t": 4.102716767350071,
+    "gastroc_med": {
+     "L": 0.504523597184956,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5036550383414735,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40275262869665757,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43547150722959693,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4552346619898501,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 268,
+    "t": 4.110270221891856,
+    "gastroc_med": {
+     "L": 0.5049412391487118,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5040574229978254,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4024968574279762,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43559538614874826,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45523293736534287,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 269,
+    "t": 4.117794441852361,
+    "gastroc_med": {
+     "L": 0.5053581499162341,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5044604847430049,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4022403381469223,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43572090188109025,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45522878296617275,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 270,
+    "t": 4.125289033464977,
+    "gastroc_med": {
+     "L": 0.5057741964440735,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5048641228534099,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4019830691003945,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.435848019222993,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45522225487207046,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 271,
+    "t": 4.132753639502638,
+    "gastroc_med": {
+     "L": 0.5061892429210264,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5052682370912593,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4017250483643391,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43597670321105364,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45521340975188285,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 272,
+    "t": 4.140187966792894,
+    "gastroc_med": {
+     "L": 0.5066031511800433,
+     "r_knee": 0.053191687462798384,
+     "r_ankle": -0.055540664316011686
+    },
+    "gastroc_lat": {
+     "L": 0.5056727289407463,
+     "r_knee": 0.060349244631237774,
+     "r_ankle": -0.055540664316011686
+    },
+    "soleus": {
+     "L": 0.4014662737735947,
+     "r_knee": -0.0,
+     "r_ankle": -0.055540664315826646
+    },
+    "tibialis_ant": {
+     "L": 0.4361069195418473,
+     "r_knee": -0.0,
+     "r_ankle": 0.038009180951352015
+    },
+    "tibialis_post": {
+     "L": 0.45520230375885573,
+     "r_knee": -0.0,
+     "r_ankle": -0.022900942582744964
+    }
+   },
+   {
+    "i": 273,
+    "t": 4.1475918014672,
+    "gastroc_med": {
+     "L": 0.5070157798092761,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5060775007848384,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40120674293670056,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4362386341187278,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4551889938240623,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 274,
+    "t": 4.154965038968827,
+    "gastroc_med": {
+     "L": 0.5074269836435709,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5064824562939694,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40094645325170863,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4363718133319515,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4551735369024747,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 275,
+    "t": 4.162307719406861,
+    "gastroc_med": {
+     "L": 0.5078366136928119,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5068875003188844,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40068540192281815,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43650642347846447,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45515599166601817,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 276,
+    "t": 4.169620072008116,
+    "gastroc_med": {
+     "L": 0.508244516450068,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5072925389118171,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.4004235859644646,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43664243076056997,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4551364185931386,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 277,
+    "t": 4.176902569496715,
+    "gastroc_med": {
+     "L": 0.5086505331546665,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5076974794111913,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.40016100242035124,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43677980125177024,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45511488004916845,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 278,
+    "t": 4.184156009907668,
+    "gastroc_med": {
+     "L": 0.5090544998446994,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5081022308309638,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.399897647879467,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4369185005238264,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4550914417240801,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 279,
+    "t": 4.191381595162243,
+    "gastroc_med": {
+     "L": 0.5094562460349985,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5085067034947096,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3996335191493732,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43705849348103654,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4550661729260538,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 280,
+    "t": 4.1985810556737855,
+    "gastroc_med": {
+     "L": 0.5098555946063352,
+     "r_knee": 0.0532489035583635,
+     "r_ankle": -0.05679630114459785
+    },
+    "gastroc_lat": {
+     "L": 0.5089108095545757,
+     "r_knee": 0.06000749060060725,
+     "r_ankle": -0.05679630114478289
+    },
+    "soleus": {
+     "L": 0.39936861283249214,
+     "r_knee": -0.0,
+     "r_ankle": -0.05679630114478289
+    },
+    "tibialis_ant": {
+     "L": 0.4371997440442883,
+     "r_knee": -0.0,
+     "r_ankle": 0.038994323165730815
+    },
+    "tibialis_post": {
+     "L": 0.45503914790295147,
+     "r_knee": -0.0,
+     "r_ankle": -0.02371070877314289
+    }
+   },
+   {
+    "i": 281,
+    "t": 4.205756785673457,
+    "gastroc_med": {
+     "L": 0.5102523605520188,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5093144627670958,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3991029259118737,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43734221485827207,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4550104466183649,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 282,
+    "t": 4.212912037056466,
+    "gastroc_med": {
+     "L": 0.5106463511390685,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5097175791719655,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3988364552226884,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4374858667546563,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4549801569028804,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 283,
+    "t": 4.220051133358726,
+    "gastroc_med": {
+     "L": 0.5110373639658564,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5101200766928617,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39856919850870065,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4376306585134709,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4549483749179537,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 284,
+    "t": 4.227179764881652,
+    "gastroc_med": {
+     "L": 0.5114251871831088,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5105218757323942,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3983011540693663,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4377765460230686,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45491520826964094,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 285,
+    "t": 4.23430529721405,
+    "gastroc_med": {
+     "L": 0.5118095979034832,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5109228972640674,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3980323225949616,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43792348068979686,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4548807803323506,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 286,
+    "t": 4.241437325414906,
+    "gastroc_med": {
+     "L": 0.5121903632560165,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5113230685572553,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39776270453810036,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43807141130501526,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.454845226560807,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 287,
+    "t": 4.248588073994609,
+    "gastroc_med": {
+     "L": 0.512567238071958,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5117223167155652,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3974923046769262,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43822027970467364,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45480870593664385,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 288,
+    "t": 4.255773125024863,
+    "gastroc_med": {
+     "L": 0.5129399656427478,
+     "r_knee": 0.05330556938335877,
+     "r_ankle": -0.05803214957596688
+    },
+    "gastroc_lat": {
+     "L": 0.5121205722410958,
+     "r_knee": 0.05891064645861348,
+     "r_ankle": -0.05803214957615192
+    },
+    "soleus": {
+     "L": 0.39722113126766134,
+     "r_knee": -0.0,
+     "r_ankle": -0.05803214957596688
+    },
+    "tibialis_ant": {
+     "L": 0.4383700213116727,
+     "r_knee": -0.0,
+     "r_ankle": 0.039876999425222014
+    },
+    "tibialis_post": {
+     "L": 0.4547714006298334,
+     "r_knee": -0.0,
+     "r_ankle": -0.02452308217780012
+    }
+   },
+   {
+    "i": 289,
+    "t": 4.263012179021188,
+    "gastroc_med": {
+     "L": 0.5133082786143776,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.512517768264734,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39694919767177905,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4385205629369781,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45473352291057734,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 290,
+    "t": 4.270329927997742,
+    "gastroc_med": {
+     "L": 0.5136718977750885,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5129138378274651,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3966765261513857,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4386718205961525,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4546953209167332,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 291,
+    "t": 4.277757245860978,
+    "gastroc_med": {
+     "L": 0.5140305392790638,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5133087196706732,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39640314611096883,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.438823698642499,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45465708389492887,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 292,
+    "t": 4.285332169788342,
+    "gastroc_med": {
+     "L": 0.5143839125138285,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5137023481578847,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39612910314401234,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43897608484367323,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4546191539539024,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 293,
+    "t": 4.293101259447319,
+    "gastroc_med": {
+     "L": 0.5147317293397444,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5140946557213214,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39585446049398787,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4391288483954945,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45458193345329934,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 294,
+    "t": 4.301120838365687,
+    "gastroc_med": {
+     "L": 0.5150737116775809,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5144855672890818,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3955793063063347,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4392818358096975,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4545458958416571,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 295,
+    "t": 4.309458201119414,
+    "gastroc_med": {
+     "L": 0.515409604812024,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5148749942156441,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3953037610501986,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.439434866645243,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4545115971619041,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 296,
+    "t": 4.318192570784281,
+    "gastroc_med": {
+     "L": 0.5157391945656191,
+     "r_knee": 0.053654985664082964,
+     "r_ankle": -0.05924664899292776
+    },
+    "gastroc_lat": {
+     "L": 0.5152628227621217,
+     "r_knee": 0.056792708849802885,
+     "r_ankle": -0.05924664899292776
+    },
+    "soleus": {
+     "L": 0.3950279886955108,
+     "r_knee": -0.0,
+     "r_ankle": -0.05924664899283524
+    },
+    "tibialis_ant": {
+     "L": 0.4395877284513139,
+     "r_knee": -0.0,
+     "r_ankle": 0.04071168983016405
+    },
+    "tibialis_post": {
+     "L": 0.4544796878341376,
+     "r_knee": -0.0,
+     "r_ankle": -0.0253537721463711
+    }
+   },
+   {
+    "i": 297,
+    "t": 4.327416282041579,
+    "gastroc_med": {
+     "L": 0.516062333972811,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5156489078751186,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3947522037163574,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4397401748285968,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45445091685487093,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 298,
+    "t": 4.3372348732689385,
+    "gastroc_med": {
+     "L": 0.5163789748847769,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5160330457192881,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39447668962609284,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.43989191900202423,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45442614284356564,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 299,
+    "t": 4.347767918984339,
+    "gastroc_med": {
+     "L": 0.5166892119536391,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5164149559281764,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3942018077749726,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4400426351036108,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4544063251077979,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 300,
+    "t": 4.359149678810177,
+    "gastroc_med": {
+     "L": 0.5169933388768624,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5167942507987314,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3939280083047858,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4401919603059228,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4543925089464056,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 301,
+    "t": 4.371531995545464,
+    "gastroc_med": {
+     "L": 0.5172919133778713,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5171704044323514,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39365583151828154,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.44033950541721584,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45438578675037666,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 302,
+    "t": 4.385092734446734,
+    "gastroc_med": {
+     "L": 0.5175858341965798,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5175427230143097,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3933858958933811,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4404848741828165,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4543872359613,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 303,
+    "t": 4.396184093418306,
+    "gastroc_med": {
+     "L": 0.517920099555659,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5179103754482205,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39311120842115155,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4406223732000884,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4544232264300347,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 304,
+    "t": 4.407443931050912,
+    "gastroc_med": {
+     "L": 0.5182838281151703,
+     "r_knee": 0.05380900258959247,
+     "r_ankle": -0.06043448055474225
+    },
+    "gastroc_lat": {
+     "L": 0.5182755202410505,
+     "r_knee": 0.05382944087769145,
+     "r_ankle": -0.06043448055455721
+    },
+    "soleus": {
+     "L": 0.3928311031740827,
+     "r_knee": -0.0,
+     "r_ankle": -0.06043448055455721
+    },
+    "tibialis_ant": {
+     "L": 0.44075640680315165,
+     "r_knee": -0.0,
+     "r_ankle": 0.04172062000475559
+    },
+    "tibialis_post": {
+     "L": 0.45447927175138114,
+     "r_knee": -0.0,
+     "r_ankle": -0.026286954510623687
+    }
+   },
+   {
+    "i": 305,
+    "t": 4.420055300009517,
+    "gastroc_med": {
+     "L": 0.5186453763956355,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5186387525488789,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39255030893437237,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4408916736322622,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4545347949820493,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 306,
+    "t": 4.434856697654192,
+    "gastroc_med": {
+     "L": 0.5190046613499453,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5189999858312174,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.392268825345944,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4410281898491912,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45458973142512005,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 307,
+    "t": 4.453999428842396,
+    "gastroc_med": {
+     "L": 0.5193615987515827,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5193591323063874,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.3919866520070618,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.4411659713150319,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.4546440150315265,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   },
+   {
+    "i": 308,
+    "t": 4.5,
+    "gastroc_med": {
+     "L": 0.5197161030310058,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "gastroc_lat": {
+     "L": 0.5197161030310058,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "soleus": {
+     "L": 0.39170378845956627,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_ant": {
+     "L": 0.44130503358732687,
+     "r_knee": null,
+     "r_ankle": null
+    },
+    "tibialis_post": {
+     "L": 0.45469757835221364,
+     "r_knee": null,
+     "r_ankle": null
+    }
+   }
+  ]
+ },
+ "failed": []
+}
