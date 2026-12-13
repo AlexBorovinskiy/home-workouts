@@ -1,0 +1,63 @@
+{
+  "zipSha256": "b274da33a9a152c428e96026855df1bcf52172b8d04d547f4e100a14a96cc47b",
+  "baseCommit": "3b8ebf3f0bc864300eb6eed2d1e644ac2e5d598c",
+  "trajectoryCommit": "9ac9c89ccf5bf45157ca49bfce58f40f0cced02f",
+  "armSchedule": "arms_forward_ramp",
+  "lumbarControl": "control_95_5",
+  "holdSamplesSeconds": [
+    2.05,
+    2.25,
+    2.45,
+    2.5
+  ],
+  "afterHoldSampleSeconds": 2.6,
+  "directFile": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR",
+  "wallClockEnd": 4.5,
+  "drawCalls": 161,
+  "holdDepth": 423.75877643046954,
+  "depthAfter": 420.56828761895514,
+  "renderedTriangles": 4523166,
+  "frameCount": 329,
+  "meshCount": 160,
+  "negativeDepthAt225": 422.2467357161243,
+  "upperCommit": "eedef776b13b8c27151698ec2cf9e58aa9085359",
+  "audit": "audit.json",
+  "movieSHA256": "19851482dea4ab0c9028bedd9eec3bf94c50d2626b5b188a7619e16adbc0bf02",
+  "movieFrames": 91,
+  "solverK": "rot - 22.64067272628008",
+  "displayedK": "solverK - 0.25",
+  "candidate": "diagnostic only",
+  "entry": "http index.html",
+  "renderedHold": "PASS",
+  "negativeControl": "PASS",
+  "returnPose": "PASS",
+  "bilateralPatellaAndGroupMotion": "PASS",
+  "externalRequests": 0,
+  "realTimeSmoothness": "NOT RUN",
+  "meanAbsoluteLumaChange": {
+    "down": [
+      13.026890754699707,
+      14.64785385131836,
+      12.258118629455566,
+      14.003886222839355
+    ],
+    "hold": [
+      0.004291716497391462,
+      0.0047869146801531315,
+      0.003496398450806737,
+      0.0031362546142190695
+    ],
+    "up": [
+      13.033432960510254,
+      14.64803409576416,
+      12.272073745727539,
+      14.001980781555176
+    ],
+    "returnPose": [
+      0.27289915084838867,
+      0.2575179934501648,
+      0.15775810182094574,
+      0.24435774981975555
+    ]
+  }
+}
