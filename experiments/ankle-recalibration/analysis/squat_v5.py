@@ -83,6 +83,41 @@ for fl in np.arange(L1['knee_flex'],150,F_STEP):
 ok2=[q for q in stage2 if q['trunk']<=60 and q['hip_flex']<=120 and q['residual_mm']<0.5]
 D2=ok2[-1] if ok2 else None
 print('stage2 deepest:',{k:round(v,1) for k,v in D2.items()} if D2 else None)
+# ---- BLEND (C1 transition; PHYSICS-01 #3 7688527986): replaces the corner coupled -> free-trunk. Parameter = knee flexion f.
+# From the stage-1 pose where k >= kmax - W (kmax = last accepted k), k(f) follows a cubic Hermite from (f_a, k_a, slope s_a) to
+# (f_a + 2W/s_a, kmax, 0), then stays at kmax. At each f the free unknowns are subtalar, heel roll, tibial rotation and trunk pitch,
+# with the stage-1 residuals (knee drift band, IR-coupling, hip z, COM over support, heel-roll and u regularisers, support band) but
+# the trunk is FREE (balance decides it) instead of tied to the shank. Stage-1 poses satisfy these equations, so the curve is
+# continued with matching slope (C1). Off unless SQ_BLEND_W (deg) is set. Same stop rules as stage 2 (trunk 60 / hip flexion 120).
+blend=[]
+if os.environ.get('SQ_BLEND_W'):
+    Wb=float(os.environ['SQ_BLEND_W']); kmax=ok1[-1]['k']; ia=next(i for i,r in enumerate(ok1) if r['k']>=kmax-Wb)
+    ra,rp=ok1[ia],ok1[ia-1]; sa=(ra['k']-rp['k'])/(ra['knee_flex']-rp['knee_flex']); fa=ra['knee_flex']; Dl=2*(kmax-ra['k'])/sa
+    def k_of(fl):
+        if fl>=fa+Dl: return kmax
+        x=(fl-fa)/Dl; h00,h10,h01=2*x**3-3*x**2+1,x**3-2*x**2+x,-2*x**3+3*x**2; return h00*ra['k']+h10*Dl*sa+h01*kmax
+    hist=[(r['knee_flex'],np.array([r['stj'],r['heel_roll'],r['tibrot'],r['trunk']])) for r in (ok1[ia-2],ok1[ia-1])]   # C1 continuation: deviation from the step-scaled linear extrapolation
+    WS=float(os.environ.get('SQ_BLEND_SMOOTH','0.2')); TW=float(os.environ.get('SQ_BLEND_TIE','10'))
+    def tie(fl):   # stage-1 coaching cue (trunk parallel to shank change) released smoothly over the blend window -> C1 hand-over
+        x=min(1.0,max(0.0,(fl-fa)/float(os.environ.get('SQ_BLEND_TIE_LEN','6')))); return 1-(3*x*x-2*x**3)
+    xb=np.array([ra['stj'],ra['heel_roll'],ra['tibrot'],ra['trunk']]); fl=fa
+    print('blend: from k %.2f (knee %.1f, slope %.3f deg/deg) to kmax %.2f at knee %.1f'%(ra['k'],fa,sa,kmax,fa+Dl))
+    while True:
+        k=k_of(fl); rot=rot0+k
+        def resb(v):
+            phi,psi,u,thb=v; s=state2(C,rot,phi,psi,-fl,u); ev,ir=rear(s); lat=(s['K']-K0)@C.lat*1000
+            cm=com(s,rot,phi,psi,thb); Hw=W_(s['H']); hg=heel_gap(s)
+            return [(lat-np.clip(lat,-5,DR))/10, ir-CC*ev, (Hw[2]-H0[2])*1000*float(os.environ.get('HIPZ_W','0.1')), (cm[0]-SUPw[0])*1000/10, 0.5*(psi-psi0)/15, 0.05*u, 50*max(0.0,-hg)+50*max(0.0,hg-SMAX) if SQS else 0.0]+list(WS*(np.array(v)-(hist[-1][1]+(hist[-1][1]-hist[-2][1])*(fl-hist[-1][0])/(hist[-1][0]-hist[-2][0]))))+[TW*tie(fl)*(thb-(shank(C,s['Tt'])[0]-SH0))]
+        xb=least_squares(resb,xb,bounds=([-10,-float(os.environ.get('SQ_PSI_MAX','40')),-float(os.environ.get('SQ_U_MAX','20')),-20],[float(os.environ.get('SQ_PHI_MAX','40')),float(os.environ.get('SQ_PSI_MAX','40')),float(os.environ.get('SQ_U_MAX','20')),89])).x
+        phi,psi,u,thb=xb; s=state2(C,rot,phi,psi,-fl,u); g=C.gaps3(rot,phi,psi); ev,ir=rear(s); Hw=W_(s['H']); Kw=W_(s['K']); rr=resb(xb); hf=hipflex(Hw,Kw,thb)
+        blend.append(dict(k=float(k),shank=shank(C,s['Tt'])[0],shank_from_standing=shank(C,s['Tt'])[0]-SH0,stj=float(phi),heel_roll=float(psi),knee_flex=float(fl),tibrot=float(u),
+            eversion=ev,tibial_IR=ir,knee_lat_mm=float((s['K']-K0)@C.lat*1000),pelvis_drop_mm=float((Hw0[1]-Hw[1])*1000),trunk=float(thb),hip_flex=hf,
+            residual=[float(q) for q in rr[:4]],heel_gap_mm=heel_gap(s),support_band_residual=float(rr[6]),min_gap=float(min(g[q] for q in KEYS)),limiter=min(KEYS,key=lambda q:g[q])))
+        hist=[hist[-1],(fl,xb.copy())]
+        if thb>60 or hf>120 or blend[-1]['min_gap']<0 or max(map(abs,blend[-1]['residual']))>=0.5: break
+        fl+=F_STEP
+    blend_start_index=ia; print('blend rows %d, last: knee %.1f trunk %.1f hip %.1f drop %.1f gap %.3f res %s'%(len(blend),blend[-1]['knee_flex'],blend[-1]['trunk'],blend[-1]['hip_flex'],blend[-1]['pelvis_drop_mm'],blend[-1]['min_gap'],np.round(blend[-1]['residual'],3)))
+
 # stage 3 contacts (femur-tibia; femur-pelvis with pelvis following the hip and pitching with the trunk)
 from symmetric import unique_surface, sgap
 from scipy.spatial import cKDTree
@@ -106,4 +141,4 @@ if D2:
         T=np.eye(4); T[:3,3]=-H0; B=np.eye(4); B[:3,3]=Hw; return tf(B@Rz(-np.radians(D2['trunk']*share))@T,PEL0)
     contacts=dict(femur_tibia=gap(femw,tibw),femur_pelvis_share1=gap(femw,pel(1.0)),femur_pelvis_share05=gap(femw,pel(0.5)),pelvis_hip_offset_mm=float(np.linalg.norm(Hw0-H0)*1000))
     print('stage3 contacts mm',contacts)
-json.dump(dict(grounding=GND,support=SUP_INFO,standing_file=SFILE,A_stand=A_ST,coupling=CC,knee_drift_mm=DR,standing=SV,stage1=stage1,stage2=stage2,deepest=D2,contacts=contacts),open(os.path.join(ROOT,'results',f'squat_v5_A{int(A_ST)}'+os.environ.get('TAG','')+'.json'),'w'),indent=1)
+json.dump(dict(grounding=GND,support=SUP_INFO,standing_file=SFILE,A_stand=A_ST,coupling=CC,knee_drift_mm=DR,standing=SV,stage1=stage1,stage2=stage2,deepest=D2,contacts=contacts,blend=blend,blend_from_stage1_ok_index=(blend_start_index if blend else None),blend_W_deg=os.environ.get('SQ_BLEND_W')),open(os.path.join(ROOT,'results',f'squat_v5_A{int(A_ST)}'+os.environ.get('TAG','')+'.json'),'w'),indent=1)
