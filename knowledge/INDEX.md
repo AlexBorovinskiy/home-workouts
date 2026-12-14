@@ -28,3 +28,5 @@
 - [KB-DEC-002](decisions/codex-63-01.md) — CODEX-63-01, KINEMATICS and MUSCLE execution/handoff (verified_within_scope; execution reports only)
 
 - [KB-VAL-011](validation/ankle-fibular-sensitivity.md) — Historical ANKLE-01 fibular sensitivity rejection (verified_within_scope; DEV reports only)
+
+- [KB-VAL-012](validation/ankle-coupled-search.md) — Historical ANKLE-01 coupled search (verified_within_scope; DEV reports only)
