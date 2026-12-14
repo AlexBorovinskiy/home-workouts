@@ -196,6 +196,11 @@ if __name__ == '__main__':
                 'negative_peak0.2_R8': dict(cand, S_PK=0.20, R=8.0)}
     res = {k: run(p, frames, trunk_rows, flex_of) for k, p in variants.items()}
     summ = {k: summary(v) for k, v in res.items()}
+    # carry the lower-chain bottom hold onto every row (shared timebase; QA/TRAINER #7704194281, #7704202526)
+    for v in res.values():
+        for r, f in zip(v, frames):
+            assert abs(r['t'] - f['t']) < 1e-12
+            if f.get('hold_until') is not None: r['hold_until'] = f['hold_until']
     # contacts with the CT meshes: every 8th row plus the bottom row, right side (left is the exact mirror)
     import squat_sym as Q; H0 = Q.H0
     pick = sorted(set(list(range(0, len(frames), 8)) + [max(range(len(frames)), key=lambda i: frames[i]['pelvis_drop_mm'])]))
