@@ -40,3 +40,5 @@
 - [KB-VAL-015](validation/source-7226699211.md) — SUBTALAR-01/MIDFOOT-01 run #26 repaired Hermite and STRATEGY-02 context (verified_within_scope)
 
 - [KB-VAL-016](validation/source-7711467349.md) — B-s3 hold-aware COP support consistency (verified_within_scope)
+
+- [KB-VAL-017](validation/source-7226958920.md) — LOWER-01 integrated lower limb run #27 retry (verified_within_scope)
