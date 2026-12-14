@@ -118,7 +118,7 @@ if os.environ.get('SQ_BLEND_W'):
             residual=[float(q) for q in rr[:4]],heel_gap_mm=heel_gap(s),support_band_residual=float(rr[6]),min_gap=float(min(g[q] for q in KEYS)),limiter=min(KEYS,key=lambda q:g[q])))
         hist=[hist[-1],(fl,xb.copy())]
         if thb>60 or hf>120 or blend[-1]['min_gap']<0 or max(map(abs,blend[-1]['residual']))>=0.5: break
-        fl+=float(os.environ.get('SQ_BLEND_STEP',F_STEP))
+        fl+=(float(os.environ['SQ_BLEND_FINE_STEP']) if os.environ.get('SQ_BLEND_FINE_FROM') and fl>=float(os.environ['SQ_BLEND_FINE_FROM'])-1e-9 else float(os.environ.get('SQ_BLEND_STEP',F_STEP)))   # PHYSICS-06: denser keys near the bottom
     blend_start_index=ia; print('blend rows %d, last: knee %.1f trunk %.1f hip %.1f drop %.1f gap %.3f res %s'%(len(blend),blend[-1]['knee_flex'],blend[-1]['trunk'],blend[-1]['hip_flex'],blend[-1]['pelvis_drop_mm'],blend[-1]['min_gap'],np.round(blend[-1]['residual'],3)))
 
 # stage 3 contacts (femur-tibia; femur-pelvis with pelvis following the hip and pitching with the trunk)
