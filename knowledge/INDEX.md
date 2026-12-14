@@ -38,3 +38,5 @@
 - [KB-VAL-014](validation/source-7225723000.md) — SUBTALAR-01/MIDFOOT-01 Hermite sensitivity (verified_within_scope; DEV reports only)
 
 - [KB-VAL-015](validation/source-7226699211.md) — SUBTALAR-01/MIDFOOT-01 run #26 repaired Hermite and STRATEGY-02 context (verified_within_scope)
+
+- [KB-VAL-016](validation/source-7711467349.md) — B-s3 hold-aware COP support consistency (verified_within_scope)
