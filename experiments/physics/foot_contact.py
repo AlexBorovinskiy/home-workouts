@@ -2,7 +2,9 @@
 (heel, MT1, MT5 = lowest nominal-skin point of each plantar.json region, world, per frame). No tissue stiffness is assumed.
 
 Per frame (bilateral symmetric motion, each foot carries half): total vertical reaction per kg Fz = g + a_y(COM); per-foot F = Fz/2.
-Sagittal centre of pressure from whole-body dynamics on a flat floor: x_cop = x_com - (y_com - y_floor) a_x / (g + a_y).
+Sagittal centre of pressure from whole-body moment balance about the COM on a flat floor (no external moment about z):
+x_cop = x_com - h a_x/(g + a_y) + (dH_z/dt)/(m (g + a_y)), H_z = angular momentum of the segment model about the COM
+(ANATOMY 7691847648; POINT_MASS=1 drops the last term). Endpoints: second differences set to zero at t=0 and t=T (rest).
 With three point supports, sum f = F and sum f x_i = F x_cop fix two equations; the medio-lateral COP z of each foot is NOT
 determined by the bilateral sagittal model (it needs the frontal-plane load sharing), so the solution is a one-parameter family
 f(z). Reported: the admissible z interval (all f_i >= 0), empty -> the COP lies outside the support polygon (the motion cannot be
@@ -47,13 +49,30 @@ def d2(t, X):
     for i in range(1, len(t) - 1):
         h1, h2 = t[i] - t[i - 1], t[i + 1] - t[i]; out[i] = 2 * (h1 * X[i + 1] - (h1 + h2) * X[i] + h2 * X[i - 1]) / (h1 * h2 * (h1 + h2))
     return out
-def analyse(F, floor_y):
+def hdot_per_kg(F):
+    """dH_z/dt of the bilateral segment model about the whole-body COM (ANATOMY 7691847648): H = sum m (r - r_c) x v + I w,
+    same segments/masses/inertias as inverse_dynamics.py (HAT 0.678, 2 thighs 0.100, 2 shanks 0.0465; feet static), per kg."""
+    sys.path.insert(0, HERE); import inverse_dynamics as ID
+    R = ID.kinematics(F); t = np.array([r['t'] for r in R]); m = dict(hat=ID.M_HAT, thigh=2 * ID.M_TH, shank=2 * ID.M_SH)
+    P = {k: np.array([r[k] for r in R])[:, :2] for k in m}; M = sum(m.values()); rc = sum(m[k] * P[k] for k in m) / M
+    Lth = np.array([np.linalg.norm(r['K'] - r['H']) for r in R]); Lsh = np.array([np.linalg.norm(r['A'] - r['K']) for r in R])
+    phi = dict(thigh=np.unwrap([ID.ang2d(r['K'] - r['H']) for r in R]), shank=np.unwrap([ID.ang2d(r['A'] - r['K']) for r in R]), hat=np.array([-r['th'] for r in R]))
+    I = dict(hat=ID.M_HAT * ID.K_HAT ** 2 * np.ones(len(R)), thigh=2 * ID.M_TH * (ID.K_TH * Lth) ** 2, shank=2 * ID.M_SH * (ID.K_SH * Lsh) ** 2)
+    def d1(x): return np.gradient(x, t, axis=0)
+    H = np.zeros(len(R))
+    for k in m:
+        d = P[k] - rc; v = d1(P[k]); H += m[k] * (d[:, 0] * v[:, 1] - d[:, 1] * v[:, 0]) + I[k] * d1(phi[k])
+    return d1(H), float(M)
+def analyse(F, floor_y, use_hdot=True):
     t = np.array([f['t'] for f in F]); C = np.array([f['com'] for f in F]); a = d2(t, C); rows = []
+    Hd, Mm = hdot_per_kg(F) if use_hdot else (np.zeros(len(F)), 1.0)
     for i, f in enumerate(F):
-        pts = supports(f); Fz = G + a[i, 1]; Ff = Fz / 2; xc = C[i, 0] - (C[i, 1] - floor_y) * a[i, 0] / Fz
+        pts = supports(f); Fz = G + a[i, 1]
+        if not Fz > 0: raise ValueError('non-positive vertical reaction at t=%.4f' % f['t'])      # ANATOMY 7691847648
+        Ff = Fz / 2; xc = C[i, 0] - (C[i, 1] - floor_y) * a[i, 0] / Fz + Hd[i] / (Mm * Fz)
         iv, zs, fv = family(pts, Ff, xc); heel, mt = pts[0], (pts[1] + pts[2]) / 2
         frac = float((xc - heel[0]) / (mt[0] - heel[0]))                    # 0 = heel point, 1 = MT1/MT5 midpoint (along x)
-        rows.append(dict(t=float(t[i]), depth_mm=f['pelvis_drop_mm'], phase=f['phase'], Fz_per_kg=float(Fz), x_cop=float(xc), cop_fraction_heel_to_MT=frac,
+        rows.append(dict(t=float(t[i]), depth_mm=f['pelvis_drop_mm'], phase=f['phase'], Fz_per_kg=float(Fz), x_cop=float(xc), hdot_term_m=float(Hd[i] / (Mm * Fz)), friction_ratio_required=float(abs(a[i, 0]) / Fz), cop_fraction_heel_to_MT=frac,
                          admissible_z=(None if iv is None else [float(iv[0]), float(iv[1])]), feasible=iv is not None,
                          minnorm_share=(None if fv is None else dict(zip(ZONES, (fv / Ff).tolist()))), margin_mm=(None if iv is None else max(margin(pts, xc, z) for z in np.linspace(min(pts[:, 2]), max(pts[:, 2]), 201)) * 1000)))
     return rows
@@ -76,12 +95,12 @@ if __name__ == '__main__':
         floor = D.get('floor', {}).get('y_m')
         if floor is None:   # c05/r5: no registered floor -> stance-fixed nominal floor (lowest support at t=0), as plantar_gaps.py
             floor = float(min(supports(D['frames'][0])[:, 1]))
-        rows = analyse(D['frames'], floor); desc = [r for r in rows if r['t'] <= 2.0]
+        rows = analyse(D['frames'], floor, use_hdot=not os.environ.get('POINT_MASS')); desc = [r for r in rows if r['t'] <= 2.0]
         inf = [r for r in rows if not r['feasible']]; mm = [r['margin_mm'] for r in rows if r['margin_mm'] is not None]
         b = max(rows, key=lambda r: r['depth_mm'])
-        summ = dict(frames=fn, floor_y_m=floor, n=len(rows), infeasible_frames=len(inf), first_infeasible_t=(inf[0]['t'] if inf else None),
+        summ = dict(frames=fn, model=('point mass' if os.environ.get('POINT_MASS') else 'segment angular momentum'), floor_y_m=floor, max_hdot_term_mm=max(abs(r['hdot_term_m']) for r in rows) * 1000, max_friction_ratio=max(r['friction_ratio_required'] for r in rows), n=len(rows), infeasible_frames=len(inf), first_infeasible_t=(inf[0]['t'] if inf else None),
                     cop_fraction_range=[min(r['cop_fraction_heel_to_MT'] for r in rows), max(r['cop_fraction_heel_to_MT'] for r in rows)],
                     min_margin_mm=(min(mm) if mm else None), Fz_per_kg_range=[min(r['Fz_per_kg'] for r in rows), max(r['Fz_per_kg'] for r in rows)],
                     bottom=dict(t=b['t'], cop_fraction=b['cop_fraction_heel_to_MT'], minnorm_share=b['minnorm_share'], admissible_z=b['admissible_z']))
-        json.dump(dict(summary=summ, tests=T, rows=rows), open(os.path.join(HERE, 'results', 'foot_contact_%s.json' % os.path.splitext(fn)[0]), 'w'), indent=1)
+        json.dump(dict(summary=summ, tests=T, rows=rows), open(os.path.join(HERE, 'results', 'foot_contact_%s%s.json' % (os.path.splitext(fn)[0], '_pointmass' if os.environ.get('POINT_MASS') else '')), 'w'), indent=1)
         print(fn, json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in summ.items() if k != 'bottom'}), '| bottom', {k: (np.round(v, 3).tolist() if isinstance(v, (list, float)) else ({a: round(c, 3) for a, c in v.items()} if isinstance(v, dict) else v)) for k, v in summ['bottom'].items()})
