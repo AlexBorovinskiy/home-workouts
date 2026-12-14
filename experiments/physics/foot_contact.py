@@ -95,12 +95,15 @@ if __name__ == '__main__':
         floor = D.get('floor', {}).get('y_m')
         if floor is None:   # c05/r5: no registered floor -> stance-fixed nominal floor (lowest support at t=0), as plantar_gaps.py
             floor = float(min(supports(D['frames'][0])[:, 1]))
-        rows = analyse(D['frames'], floor, use_hdot=not os.environ.get('POINT_MASS')); desc = [r for r in rows if r['t'] <= 2.0]
+        FR = D['frames']
+        if os.environ.get('HOLD_AWARE'):   # QA #7710913932: explicit bottom hold -> duplicate the hold row at t=hold_until before differencing
+            FR = [g for f in FR for g in ([f] + ([dict(f, t=f['hold_until'], hold_copy=True)] if f.get('hold_until') is not None else []))]
+        rows = analyse(FR, floor, use_hdot=not os.environ.get('POINT_MASS')); desc = [r for r in rows if r['t'] <= 2.0]
         inf = [r for r in rows if not r['feasible']]; mm = [r['margin_mm'] for r in rows if r['margin_mm'] is not None]
         b = max(rows, key=lambda r: r['depth_mm'])
         summ = dict(frames=fn, model=('point mass' if os.environ.get('POINT_MASS') else 'segment angular momentum'), floor_y_m=floor, max_hdot_term_mm=max(abs(r['hdot_term_m']) for r in rows) * 1000, max_friction_ratio=max(r['friction_ratio_required'] for r in rows), n=len(rows), infeasible_frames=len(inf), first_infeasible_t=(inf[0]['t'] if inf else None),
                     cop_fraction_range=[min(r['cop_fraction_heel_to_MT'] for r in rows), max(r['cop_fraction_heel_to_MT'] for r in rows)],
                     min_margin_mm=(min(mm) if mm else None), Fz_per_kg_range=[min(r['Fz_per_kg'] for r in rows), max(r['Fz_per_kg'] for r in rows)],
                     bottom=dict(t=b['t'], cop_fraction=b['cop_fraction_heel_to_MT'], minnorm_share=b['minnorm_share'], admissible_z=b['admissible_z']))
-        json.dump(dict(summary=summ, tests=T, rows=rows), open(os.path.join(HERE, 'results', 'foot_contact_%s%s.json' % (os.path.splitext(fn)[0], '_pointmass' if os.environ.get('POINT_MASS') else '')), 'w'), indent=1)
+        json.dump(dict(summary=summ, tests=T, rows=rows), open(os.path.join(HERE, 'results', 'foot_contact_%s%s.json' % (os.path.splitext(fn)[0], ('_pointmass' if os.environ.get('POINT_MASS') else '') + ('_hold' if os.environ.get('HOLD_AWARE') else ''))), 'w'), indent=1)
         print(fn, json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in summ.items() if k != 'bottom'}), '| bottom', {k: (np.round(v, 3).tolist() if isinstance(v, (list, float)) else ({a: round(c, 3) for a, c in v.items()} if isinstance(v, dict) else v)) for k, v in summ['bottom'].items()})
