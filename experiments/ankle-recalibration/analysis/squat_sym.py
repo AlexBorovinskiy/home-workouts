@@ -32,6 +32,8 @@ def solve_leg(C,Htarget,x0,h0):
     return r.x,np.abs(r.fun).max()
 
 MASS=dict(hat=0.678,thigh=0.100,shank=0.0465)
+if os.environ.get('SQ_BILATERAL'):   # PHYSICS-05: both thighs/shanks move with the HAT (feet static, excluded)
+    MASS=dict(hat=0.678,thigh=0.200,shank=0.093)
 HAT_COM=0.34   # m above hip along trunk (Winter-type HAT incl. head/arms)
 
 TAX=None
