@@ -32,3 +32,5 @@
 - [KB-VAL-012](validation/ankle-coupled-search.md) — Historical ANKLE-01 coupled search (verified_within_scope; DEV reports only)
 
 - [KB-VAL-013](validation/subtalar-bounded-glide.md) — SUBTALAR-01 bounded glide (verified_within_scope; independent QA report, partial geometric PASS)
+
+- [KB-BIO-005](biomechanics/physics-inverse-dynamics.md) — PHYSICS-01 and B-s (verified_within_scope; author reports only)
