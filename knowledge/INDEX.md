@@ -36,3 +36,5 @@
 - [KB-BIO-005](biomechanics/physics-inverse-dynamics.md) — PHYSICS-01 and B-s (verified_within_scope; author reports only)
 
 - [KB-VAL-014](validation/source-7225723000.md) — SUBTALAR-01/MIDFOOT-01 Hermite sensitivity (verified_within_scope; DEV reports only)
+
+- [KB-VAL-015](validation/source-7226699211.md) — SUBTALAR-01/MIDFOOT-01 run #26 repaired Hermite and STRATEGY-02 context (verified_within_scope)
