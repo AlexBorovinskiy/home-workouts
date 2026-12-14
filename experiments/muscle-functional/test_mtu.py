@@ -26,7 +26,8 @@ for name, zq in (('cylinder_planar_analytic', 0.0), ('cylinder_helical_analytic'
     Lxy = 2 * np.sqrt(d * d - Rc * Rc) + Rc * (np.pi - 2 * np.arccos(Rc / d)); L, poly, eng = mtu.path_length(R, 'm', {'A': I})
     check(name, eng['cyl'] and abs(L - np.hypot(Lxy, zq)) < 1e-12, L=L, expected=float(np.hypot(Lxy, zq)))
     # every sampled arc point lies on the cylinder surface (no penetration of the obstacle)
-    rr = np.hypot(poly[1:-1, 0], poly[1:-1, 1]); check(name + '_on_surface', np.abs(rr - Rc).max() < 1e-12, max_dev=float(np.abs(rr - Rc).max()))
+    rr = np.hypot(poly[1:-1, 0], poly[1:-1, 1]); mids = (poly[1:-2] + poly[2:-1]) / 2; rm = np.hypot(mids[:, 0], mids[:, 1])
+    check(name + '_polyline_outside_within_tol', rr.min() >= Rc - 1e-15 and (rr - Rc).max() <= mtu.SAGITTA_TOL + 1e-15 and rm.min() >= Rc - 1e-12, vertex_max_offset=float((rr - Rc).max()), chord_mid_min_radius=float(rm.min()))
 # side: opposite side gives the same length for the symmetric case but the path goes the other way
 W2 = {'cyl': dict(W['cyl'], side=-1)}; R2 = reg({'p': dict(body='A', xyz=[d, 0, 0]), 'q': dict(body='A', xyz=[-d, 0, 0])}, {'m': dict(path=['p', {'wrap': 'cyl'}, 'q'])}, W2)
 poly2 = mtu.path_length(R2, 'm', {'A': I})[1]; check('cylinder_side_flips_route', np.sign(poly2[len(poly2) // 2, 1]) == -1 and np.sign(mtu.path_length(reg({'p': dict(body='A', xyz=[d, 0, 0]), 'q': dict(body='A', xyz=[-d, 0, 0])}, {'m': dict(path=['p', {'wrap': 'cyl'}, 'q'])}, W), 'm', {'A': I})[1][7, 1]) == 1)
@@ -35,6 +36,17 @@ poly2 = mtu.path_length(R2, 'm', {'A': I})[1]; check('cylinder_side_flips_route'
 R = reg({'p': dict(body='A', xyz=[d, 0, 0]), 'q': dict(body='A', xyz=[-d, 0.001, 0])}, {'m': dict(path=['p', {'wrap': 's'}, 'q'])}, {'s': dict(type='sphere', body='A', center=[0, 0, 0], radius=Rc)})
 L = mtu.path_length(R, 'm', {'A': I})[0]; dq = np.hypot(d, 0.001); ang = np.pi - np.arctan2(0.001, d)
 exp = np.sqrt(d * d - Rc * Rc) + np.sqrt(dq * dq - Rc * Rc) + Rc * (ang - np.arccos(Rc / d) - np.arccos(Rc / dq)); check('sphere_analytic', abs(L - exp) < 1e-12, L=L, expected=float(exp))
+
+# 3b. QA 7682399506: chord penetration case (theta = pi/3) and collinear same-side sphere endpoints
+Rq = reg({'p': dict(body='A', xyz=[0.04, 0, 0]), 'q': dict(body='A', xyz=[-0.04, 0, 0])}, {'m': dict(path=['p', {'wrap': 'cyl'}, 'q'])}, W)
+L, poly, _ = mtu.path_length(Rq, 'm', {'A': I}); arc = poly[1:-1]; mids = (arc[:-1] + arc[1:]) / 2
+check('qa_chord_no_penetration', np.hypot(mids[:, 0], mids[:, 1]).min() >= Rc - 1e-12 and abs(L - (2 * np.sqrt(0.04**2 - Rc**2) + Rc * (np.pi - 2 * np.arccos(Rc / 0.04)))) < 1e-12, L=L, chord_mid_min=float(np.hypot(mids[:, 0], mids[:, 1]).min()))
+Rs = reg({'p': dict(body='A', xyz=[0.03, 0, 0]), 'q': dict(body='A', xyz=[0.06, 0, 0])}, {'m': dict(path=['p', {'wrap': 's'}, 'q'])}, {'s': dict(type='sphere', body='A', center=[0, 0, 0], radius=Rc)})
+check('sphere_collinear_same_side_straight', abs(mtu.path_length(Rs, 'm', {'A': I})[0] - 0.03) < 1e-15)
+try:
+    mtu.path_length(reg({'p': dict(body='A', xyz=[0.03, 0, 0]), 'q': dict(body='A', xyz=[-0.06, 0, 0])}, {'m': dict(path=['p', {'wrap': 's'}, 'q'])}, {'s': dict(type='sphere', body='A', center=[0, 0, 0], radius=Rc)}), 'm', {'A': I}); caught = False
+except ValueError: caught = True
+check('neg_sphere_collinear_through_centre', caught)
 
 # 4. conditional wrap engagement is continuous (C0 and C1): sweep q's height across the tangent configuration
 R = lambda y: reg({'p': dict(body='A', xyz=[d, Rc + y, 0]), 'q': dict(body='A', xyz=[-d, Rc + y, 0])}, {'m': dict(path=['p', {'wrap': 'cyl'}, 'q'])}, W)

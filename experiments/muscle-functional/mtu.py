@@ -17,6 +17,8 @@ Geometry: straight segments between consecutive points; a wrap item between two 
 only when needed: cylinder = one-sided obstacle (wrap whenever the straight line does not clear it by R on the allowed side,
 so a line passing on the forbidden side is wrapped around the allowed side); sphere = wrap when the segment crosses it. Cylinder: exact geodesic (tangent lines + helical arc,
 unrolled). Sphere: great-circle geodesic in the plane of (P, Q, centre). Both are C1 at engagement.
+Polyline (for display / crossing scans): arc vertices on the circumscribed radius so chords never enter the obstacle; vertex offset
+<= SAGITTA_TOL (1e-5 m). The returned length is the analytic geodesic, not the polyline length.
 This module makes no anatomical claim; attachments must come from the verified registration (ANATOMY / CODEX), not from here."""
 import json
 import numpy as np
@@ -75,7 +77,13 @@ def _circle_wrap(p, q, R, s):
     th = (s * (tq - tp)) % (2 * np.pi)
     return np.sqrt(rp * rp - R * R) + R * th + np.sqrt(rq * rq - R * R), tp, th
 
-def _wrap_segment(P, Q, w, M, n_arc=12):
+SAGITTA_TOL = 1e-5   # m; arc polyline tolerance (QA 7682399506)
+def _arc_samples(R, th, tol=SAGITTA_TOL):
+    """Number of arc vertices and the vertex radius: chords of the returned polyline stay OUTSIDE the obstacle (vertices on the
+    circumscribed radius R/cos(dphi/2)); max vertex offset = R(1/cos(dphi/2)-1) <= tol. Length is always the analytic geodesic."""
+    n = max(2, int(np.ceil(th / (2 * np.arccos(1 / (1 + tol / R))))) + 1); dphi = th / (n - 1)
+    return n, R / np.cos(dphi / 2)
+def _wrap_segment(P, Q, w, M):
     """Exact geodesic P->Q over a one-sided obstacle; returns (length, polyline points, engaged)."""
     c = _w(M, w['center']); R = float(w['radius'])
     if w['type'] == 'cylinder':
@@ -85,22 +93,24 @@ def _wrap_segment(P, Q, w, M, n_arc=12):
         res = _circle_wrap(p3[:2], q3[:2], R, int(w.get('side', 1)))
         if res is None: return float(np.linalg.norm(Q - P)), [P, Q], False
         Lxy, tp, th = res; L = float(np.hypot(Lxy, q3[2] - p3[2]))
-        lp = np.sqrt(p3[:2] @ p3[:2] - R * R); s = int(w.get('side', 1)); pts = [P]
+        lp = np.sqrt(p3[:2] @ p3[:2] - R * R); s = int(w.get('side', 1)); pts = [P]; n_arc, Rv = _arc_samples(R, th)
         for u in np.linspace(0, 1, n_arc):
             ang = tp + s * th * u; z = p3[2] + (q3[2] - p3[2]) * (lp + R * th * u) / Lxy
-            pts.append(c + R * np.cos(ang) * e1 + R * np.sin(ang) * e2 + z * a)
+            pts.append(c + Rv * np.cos(ang) * e1 + Rv * np.sin(ang) * e2 + z * a)
         return L, pts + [Q], True
     if w['type'] == 'sphere':
         u = P - c; v = Q - c
         if np.linalg.norm(u) <= R or np.linalg.norm(v) <= R: raise ValueError('path point inside the wrap obstacle')
         n = np.cross(u, v)
-        if np.linalg.norm(n) < 1e-12: raise ValueError('degenerate sphere wrap (P, Q, centre collinear)')
+        if np.linalg.norm(n) < 1e-12:                  # collinear with the centre (QA 7682399506)
+            if u @ v > 0: return float(np.linalg.norm(Q - P)), [P, Q], False      # same side: segment clears the sphere
+            raise ValueError('sphere wrap undefined: P and Q on opposite sides through the centre (geodesic not unique)')
         e1 = u / np.linalg.norm(u); e2 = np.cross(n / np.linalg.norm(n), e1)
         p2, q2 = np.array([u @ e1, u @ e2]), np.array([v @ e1, v @ e2])
         if np.linalg.norm(p2 + np.clip(-(p2 @ (q2 - p2)) / ((q2 - p2) @ (q2 - p2)), 0, 1) * (q2 - p2)) >= R: return float(np.linalg.norm(Q - P)), [P, Q], False
         res = _circle_wrap(p2, q2, R, +1)            # in this basis q lies at positive angle (< pi): ccw is the shorter way
         if res is None: return float(np.linalg.norm(Q - P)), [P, Q], False
-        L, tp, th = res; pts = [P] + [c + R * (np.cos(tp + th * x) * e1 + np.sin(tp + th * x) * e2) for x in np.linspace(0, 1, n_arc)] + [Q]
+        L, tp, th = res; n_arc, Rv = _arc_samples(R, th); pts = [P] + [c + Rv * (np.cos(tp + th * x) * e1 + np.sin(tp + th * x) * e2) for x in np.linspace(0, 1, n_arc)] + [Q]
         return float(L), pts, True
     raise RegistryError('unknown wrap type %r' % w['type'])
 

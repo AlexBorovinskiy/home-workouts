@@ -11,18 +11,20 @@
    "L": 0.10811218774181633,
    "expected": 0.10811218774181633
   },
-  "cylinder_planar_analytic_on_surface": {
+  "cylinder_planar_analytic_polyline_outside_within_tol": {
    "passed": true,
-   "max_dev": 3.469446951953614e-18
+   "vertex_max_offset": 8.64321945859281e-06,
+   "chord_mid_min_radius": 0.02
   },
   "cylinder_helical_analytic": {
    "passed": true,
    "L": 0.112197349069939,
    "expected": 0.112197349069939
   },
-  "cylinder_helical_analytic_on_surface": {
+  "cylinder_helical_analytic_polyline_outside_within_tol": {
    "passed": true,
-   "max_dev": 3.469446951953614e-18
+   "vertex_max_offset": 8.64321945859281e-06,
+   "chord_mid_min_radius": 0.02
   },
   "cylinder_side_flips_route": {
    "passed": true
@@ -31,6 +33,17 @@
    "passed": true,
    "L": 0.10772140547191364,
    "expected": 0.10772140547191364
+  },
+  "qa_chord_no_penetration": {
+   "passed": true,
+   "L": 0.09022598332668705,
+   "chord_mid_min": 0.019999999999999997
+  },
+  "sphere_collinear_same_side_straight": {
+   "passed": true
+  },
+  "neg_sphere_collinear_through_centre": {
+   "passed": true
   },
   "wrap_engagement_continuous": {
    "passed": true,
