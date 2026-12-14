@@ -1,9 +1,9 @@
 {
   "date": "2026-12-14",
   "issue": 3,
-  "observed_count": 601,
-  "observed_latest_id": 7704110075,
-  "observed_latest_date": "2026-12-14T15:25:49Z",
+  "observed_count": 610,
+  "observed_latest_id": 7707513479,
+  "observed_latest_date": "2026-12-14T17:16:17Z",
   "archived_comment_ids": [
     7614299428,
     7614442208,
@@ -51,7 +51,9 @@
     7689647818,
     7225723000,
     7225805453,
-    7226518278
+    7226518278,
+    7226699211,
+    7226914478
   ],
   "contiguous_cursor": null,
   "covered_intervals": [],
@@ -71,8 +73,8 @@
     "6f6408b746c848094780bcb32937aeacb934014a",
     "30e58d4082af49b1647e159bde86184be10ba068"
   ],
-  "next": "Oldest unreviewed historical source; independent MUSCLE QA pending.",
-  "observed_count_note": "601 comments observed in this pass; three DEV reports about runs #24/#25 archived. Historical gaps remain.",
+  "next": "Historical #7226958920 LOWER-01 integration; fresh lane next; independent MUSCLE QA pending.",
+  "observed_count_note": "Observed by READER; only explicitly archived/reviewed IDs covered; historical cursor unchanged.",
   "reviewed_comment_ids": [
     7614299428,
     7614442208,
@@ -120,26 +122,14 @@
     7689647818,
     7225723000,
     7225805453,
-    7226518278
+    7226518278,
+    7226699211,
+    7226914478
   ],
-  "pending_publish": {
+  "reviewed_only": [],
+  "next_lane": "fresh",
+  "last_publication": {
     "token": "ARCHIVE-TXN-7226699211-2",
-    "ids": [
-      7226699211,
-      7226914478
-    ],
-    "skips": [],
-    "id": "KB-VAL-015",
-    "path": "knowledge/validation/source-7226699211.md",
-    "card": "# KB-VAL-015 — SUBTALAR-01/MIDFOOT-01 run #26 repaired Hermite and STRATEGY-02 context\n\n```json\n{\"subject\":\"SUBTALAR-01/MIDFOOT-01 run #26 repaired Hermite and STRATEGY-02 context\",\"precise_claim\":\"DEV reports sampled geometric PASS after local collision-constrained C1 repair in isolated ranges R −15..9°, L −15..8°; independent practical/anatomical assessment pending.\",\"evidence_type\":\"synthetic\",\"status\":\"verified_within_scope\",\"applicability\":{\"exercise\":\"isolated diagnostic, intended lower limb integration\",\"joint\":\"subtalar/midfoot\",\"model_version\":\"e00410bff52b23833ab548c5e5ff3586718078f9\",\"side\":\"R/L\",\"coordinate_system\":\"diagnostic angle; anatomical-frame search directions as reported\",\"units\":\"degrees; mm; mm/deg\"},\"method\":\"Archival reading of DEV method and result reports; no geometry recalculation.\",\"limitations\":\"Author reports only; discrete sampled clearance is not continuous proof, physiological or practical acceptance. DEV had not inspected images at result time. STRATEGY-02 approval is reported by DEV, not independently verified here.\",\"author\":\"DEV\",\"reviewer\":null,\"related_ids\":[\"KB-VAL-014\",\"KB-VAL-013\"],\"supersedes\":[],\"id\":\"KB-VAL-015\",\"sources\":[\"https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7226699211\",\"https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7226914478\"],\"date\":\"2026-12-14\"}\n```\n\n## Evidence — 2026-11-27\n\n- DEV #7226699211: generalized per-interval vector bump 16t²(1−t)², zero value and derivative at knots, preserves frozen #24 integer poses and C1. Search all intervals at 1/32°, tested magnitudes .0125–.25 mm, 26 anatomical-frame directions plus linear midpoint direction; rank by regional median/P95 gap deviations. Bounds ≤3 mm glide, ≤1.25 mm foot-normal. Full 1/8° sweep, 63 pairs/side, extra 1/32° checks on repaired intervals. Limited search, no continuous proof. SHA e00410bff52b23833ab548c5e5ff3586718078f9.\n- DEV #7226914478: [run #26](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46057918435), same SHA. R193/L185 sampled poses, zero hits and zero extra interval failures after repair; bump R .0125 mm [−14,−13]°, L .05 mm [3,4]°. Numerical derivative jumps ~1e−7 mm/deg. R ranked repaired-rot-0.3, L repaired-rigid; three positive coupling candidates also clear. Independent practical assessment required; DEV images not yet reviewed. Integration not yet performed in this report.\n- Same source reports owner-approved STRATEGY-02 on 27 Nov: virtual trainer rather than orthopedic simulator; high anatomical fidelity and functional smoothness, separate strict geometry from practical suitability, NOT TESTED where evidence missing. Local defects require demonstrated absence of functional/visual impact; no arbitrary universal mm threshold or disabled tests. This is a reported historical decision, not a new gate or a change enacted by Archivist. Proposed reversible #22/#26 integration and functional checks. QA/ANATOMY requested to verify independently.\n\nNo contradiction with #25: repaired trajectory differs from original smoothing. No claim of independent acceptance.\n",
-    "oldSha": null,
-    "index": "# Knowledge index\n\n- [KB-DEC-001](decisions/release.md) — Release and roles (verified_within_scope)\n- [RELEASE-04-CROSSING](experiments/ankle-crossing.md) — Four fixed ankle poses (verified_within_scope)\n- [KB-ANK-001](anatomy/c05-ankle.md) — c05 provenance and sampled clearance (unresolved)\n- [KB-VAL-001](validation/c05.md) — c05 launch and visual acceptance (unresolved)\n- [KB-MATH-001](mathematical_models/motion-core.md) — ENGINE-01A contract (proposed)\n\n- [KB-VAL-003](validation/c05-ankle-crossing.md) — Whole-mesh ankle report (verified_within_scope; archival check only)\n\n- [KB-VAL-004](validation/c05-ankle-crossing-revision.md) — Corrected c05 crossing report (verified_within_scope)\n- [KB-VAL-005](validation/c05-visual-samples.md) — Independent QA visual samples (unresolved)\n\n- [KB-BIO-001](biomechanics/c05-plantar-support.md) — r5 plantar support (verified_within_scope; saved-data consistency only)\n\n- [KB-VAL-006](validation/c05-ascent-qa.md) — QA ascent samples (unresolved)\n- [KB-VAL-007](validation/c05-descent-trainer.md) — Trainer descent samples (unresolved)\n- [KB-BIO-002](biomechanics/c05-knee-foot-alignment.md) — Knee relative to foot axis (unresolved)\n\n- [KB-BIO-003](biomechanics/c05-projection-validity.md) — Shank projection validity (unresolved)\n\n- [KB-BIO-004](biomechanics/knee-matched-depth.md) — Matched-depth comparison (proposed)\n\n- [KB-VAL-008](validation/tripod-source-sync.md) — 333 mm source synchronization (verified_within_scope)\n\n- [KB-VAL-010](validation/c06-plateau.md) — c06 plateau and rejected boundary pose (verified_within_scope; archival check only)\n\n- [KB-DEC-002](decisions/codex-63-01.md) — CODEX-63-01, KINEMATICS and MUSCLE execution/handoff (verified_within_scope; execution reports only)\n\n- [KB-VAL-011](validation/ankle-fibular-sensitivity.md) — Historical ANKLE-01 fibular sensitivity rejection (verified_within_scope; DEV reports only)\n\n- [KB-VAL-012](validation/ankle-coupled-search.md) — Historical ANKLE-01 coupled search (verified_within_scope; DEV reports only)\n\n- [KB-VAL-013](validation/subtalar-bounded-glide.md) — SUBTALAR-01 bounded glide (verified_within_scope; independent QA report, partial geometric PASS)\n\n- [KB-BIO-005](biomechanics/physics-inverse-dynamics.md) — PHYSICS-01 and B-s (verified_within_scope; author reports only)\n\n- [KB-VAL-014](validation/source-7225723000.md) — SUBTALAR-01/MIDFOOT-01 Hermite sensitivity (verified_within_scope; DEV reports only)\n\n- [KB-VAL-015](validation/source-7226699211.md) — SUBTALAR-01/MIDFOOT-01 run #26 repaired Hermite and STRATEGY-02 context (verified_within_scope)\n",
-    "indexSha": "1add31208bc4cb73cbacb17b4cc732f9a8ac5b29",
-    "observed_count": 610,
-    "observed_latest_id": 7707513479,
-    "observed_latest_date": "2026-12-14T17:16:17Z",
-    "lane": "history",
-    "next": "Historical #7226958920 LOWER-01 integration; fresh lane next; independent MUSCLE QA pending.",
-    "conflicts": "No contradiction: #25 original smoothing FAIL and #26 repaired sampled PASS refer to different trajectories."
+    "report": "RESULT | ARCHIVIST | ARCHIVE-TXN-7226699211-2 | KB-VAL-015 | reviewed 2, archived 2, skipped 0 | 49/610 source IDs, 23 cards | No contradiction: #25 original smoothing FAIL and #26 repaired sampled PASS refer to different trajectories. | Next: Historical #7226958920 LOWER-01 integration; fresh lane next; independent MUSCLE QA pending. | sequential journaled commits; no engineering changes."
   }
 }
