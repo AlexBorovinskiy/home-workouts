@@ -1,0 +1,75 @@
+{
+ "schema": "claude-physics-derived-inputs/1",
+ "purpose": "QA #7707513479 / NORD #7707873346: minimal derived inputs for independent Hdot and support reconstruction; no source meshes/CT published",
+ "frame": "bone-local metres, same column-major local->world matrices as frames bones_right; symmetric world data_sym (+X anterior,+Y up,+Z right); right side only (left = mirror S M S)",
+ "sources": {
+  "plantar_json_sha256": "71bcc8be527db1a189ca3c406ac15fcd710530d5461570be80c81a8f2c0710fd",
+  "talus_r_npy_positions_sha256_float32_bytes": "197d1c836840ce05509076de42f5b19ffe0ecfe939fca6e45703ff01251a1a49",
+  "frames": {
+   "squat_frames_glideB.json": "11e180beac8c0dcfe097bbe5854368b10cd96d5a8722a7c440ee79d363c8b6ec",
+   "squat_frames_glideBs2.json": "47706cb620663d8ca7c528851ae48fda4d994067fe9f70c605a973aa561cdcb6",
+   "squat_frames_glideBs3.json": "57937776501e7bf948acc5147a52e31456ae117c7ad72e6470923e1ba9ca0afe"
+  }
+ },
+ "talus_local_centroid_m": [
+  0.04063953392595902,
+  -0.024343848812715656,
+  0.10565729847451165
+ ],
+ "talus_centroid_rule": "arithmetic mean of talus_r.npy vertex positions (float64), body bones_right.talus; used as ankle joint centre in inverse_dynamics.py",
+ "support_rule": "per frame and zone: world point = M_body * p for each candidate p; support = candidate with minimum world Y. Candidates = region vertices + nominal_mm/1000 * region normal (plantar.json calibration.morphologiesMm.nominal).",
+ "limitation": "In every frame of all listed sources the same single patch candidate is the lowest for each zone, so the support point is a fixed bone-local point per zone (given here). QA can reproduce all per-frame support points exactly; that no unpublished patch vertex is lower is the author claim (full-patch argmin in foot_contact.supports).",
+ "zones": {
+  "heel": {
+   "body": "calcaneus",
+   "mesh": "CALCANEUS_RIGHT.stl",
+   "nominal_mm": 14,
+   "normal_local": [
+    -0.2829540329756171,
+    -0.943079277655861,
+    -0.1747526574302468
+   ],
+   "n_patch_candidates": 537,
+   "support_point_local_m": [
+    0.029853025346383885,
+    -0.03706516259604627,
+    0.06677197914576903
+   ],
+   "selected_in_every_frame_of_sources": true
+  },
+  "mt1": {
+   "body": "forefoot",
+   "mesh": "METATARSAL_1_RIGHT.stl",
+   "nominal_mm": 15,
+   "normal_local": [
+    0.07060832496921016,
+    -0.982022850824742,
+    -0.17505880412903707
+   ],
+   "n_patch_candidates": 241,
+   "support_point_local_m": [
+    0.17052506904549,
+    -0.0914080078767739,
+    0.05247065108754526
+   ],
+   "selected_in_every_frame_of_sources": true
+  },
+  "mt5": {
+   "body": "forefoot",
+   "mesh": "METATARSAL_5_RIGHT.stl",
+   "nominal_mm": 10.4,
+   "normal_local": [
+    -0.19955813155230526,
+    -0.974109101173769,
+    -0.1062450523167305
+   ],
+   "n_patch_candidates": 279,
+   "support_point_local_m": [
+    0.13747584755854975,
+    -0.1064594551026085,
+    0.11204790560047921
+   ],
+   "selected_in_every_frame_of_sources": true
+  }
+ }
+}
