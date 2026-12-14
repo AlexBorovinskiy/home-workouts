@@ -110,7 +110,7 @@ if os.environ.get('SQ_BLEND_W'):
         def resb(v):
             phi,psi,u,thb=v; s=state2(C,rot,phi,psi,-fl,u); ev,ir=rear(s); lat=(s['K']-K0)@C.lat*1000
             cm=com(s,rot,phi,psi,thb); Hw=W_(s['H']); hg=heel_gap(s)
-            return [(lat-np.clip(lat,-5,DR))/10, ir-CC*ev, (Hw[2]-H0[2])*1000*float(os.environ.get('HIPZ_W','0.1')), (cm[0]-SUPw[0])*1000/10, 0.5*(psi-psi0)/15, 0.05*u, 50*max(0.0,-hg)+50*max(0.0,hg-SMAX) if SQS else 0.0]+list(WS*(np.array(v)-(hist[-1][1]+(hist[-1][1]-hist[-2][1])*(fl-hist[-1][0])/(hist[-1][0]-hist[-2][0]))))+[TW*tie(fl)*(thb-(shank(C,s['Tt'])[0]-SH0))]
+            return [(lat-np.clip(lat,-5,DR))/10, ir-CC*ev, (Hw[2]-H0[2])*1000*float(os.environ.get('HIPZ_W','0.1')), (cm[0]-SUPw[0])*1000/10, 0.5*(psi-psi0)/15, 0.05*u, 50*max(0.0,-hg)+50*max(0.0,hg-SMAX) if SQS else 0.0]+list(np.array([WS,WS,WS,WS*float(os.environ.get('SQ_BLEND_SMOOTH_TRUNK_X','1'))])*(np.array(v)-(hist[-1][1]+(hist[-1][1]-hist[-2][1])*(fl-hist[-1][0])/(hist[-1][0]-hist[-2][0]))))+[TW*tie(fl)*(thb-(shank(C,s['Tt'])[0]-SH0))]
         xb=least_squares(resb,xb,bounds=([-10,-float(os.environ.get('SQ_PSI_MAX','40')),-float(os.environ.get('SQ_U_MAX','20')),-20],[float(os.environ.get('SQ_PHI_MAX','40')),float(os.environ.get('SQ_PSI_MAX','40')),float(os.environ.get('SQ_U_MAX','20')),89])).x
         phi,psi,u,thb=xb; s=state2(C,rot,phi,psi,-fl,u); g=C.gaps3(rot,phi,psi); ev,ir=rear(s); Hw=W_(s['H']); Kw=W_(s['K']); rr=resb(xb); hf=hipflex(Hw,Kw,thb)
         blend.append(dict(k=float(k),shank=shank(C,s['Tt'])[0],shank_from_standing=shank(C,s['Tt'])[0]-SH0,stj=float(phi),heel_roll=float(psi),knee_flex=float(fl),tibrot=float(u),
