@@ -44,3 +44,5 @@
 - [KB-VAL-017](validation/source-7226958920.md) — LOWER-01 integrated lower limb run #27 retry (verified_within_scope)
 
 - [KB-VAL-018](validation/source-7714750228.md) — PHYSICS-04 arm schedule versus world-anchor agreement (verified_within_scope)
+
+- [KB-VAL-019](validation/source-7227723753.md) — Historical SQUAT-01 run #28 functional failure despite sampled collision PASS (verified_within_scope)
