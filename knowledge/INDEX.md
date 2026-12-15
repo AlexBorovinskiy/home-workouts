@@ -50,3 +50,5 @@
 - [KB-VAL-020](validation/source-7721856312.md) — PHYSICS-07d/08 hip overlap and rejected pivot explanation (unresolved)
 
 - [KB-VAL-021](validation/source-7228374701.md) — Historical SQUAT-01 run #29 standing initialization failure (verified_within_scope)
+
+- [KB-VAL-022](validation/source-7731122382.md) — MUSCLE-01/02 single-segment terminal contact key collision (verified_within_scope)
