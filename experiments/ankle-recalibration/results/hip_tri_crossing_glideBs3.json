@@ -1,0 +1,52 @@
+[
+ {
+  "t": 0.0,
+  "pelvis_pitch_deg": 0.18799736882078832,
+  "femur_tris": 27488,
+  "pelvis_tris": 19365,
+  "tested_pairs": 309842,
+  "crossing_pairs": 13,
+  "parallel_edge_pairs": 0,
+  "location_first50": {
+   "radius_mm": [
+    26.028399391068795,
+    26.082611509019227
+   ],
+   "mean_direction": [
+    -0.761,
+    0.645,
+    -0.066
+   ]
+  }
+ },
+ {
+  "t": 0.5882069554056134,
+  "pelvis_pitch_deg": 12.083165576560418,
+  "femur_tris": 27488,
+  "pelvis_tris": 19365,
+  "tested_pairs": 302335,
+  "crossing_pairs": 116,
+  "parallel_edge_pairs": 0,
+  "location_first50": {
+   "radius_mm": [
+    26.05009658561975,
+    26.295474949549696
+   ],
+   "mean_direction": [
+    -0.545,
+    0.816,
+    -0.138
+   ]
+  }
+ },
+ {
+  "t": 2.0,
+  "pelvis_pitch_deg": 17.342771235958825,
+  "femur_tris": 27488,
+  "pelvis_tris": 19365,
+  "tested_pairs": 295395,
+  "crossing_pairs": 0,
+  "parallel_edge_pairs": 0,
+  "location_first50": []
+ }
+]
