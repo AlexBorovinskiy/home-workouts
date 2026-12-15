@@ -48,3 +48,5 @@
 - [KB-VAL-019](validation/source-7227723753.md) — Historical SQUAT-01 run #28 functional failure despite sampled collision PASS (verified_within_scope)
 
 - [KB-VAL-020](validation/source-7721856312.md) — PHYSICS-07d/08 hip overlap and rejected pivot explanation (unresolved)
+
+- [KB-VAL-021](validation/source-7228374701.md) — Historical SQUAT-01 run #29 standing initialization failure (verified_within_scope)
