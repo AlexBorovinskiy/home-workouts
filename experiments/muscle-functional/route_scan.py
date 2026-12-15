@@ -53,10 +53,31 @@ def winding(P, tris):
     return float(2 * np.arctan2(num, den).sum() / (4 * np.pi))
 
 
-def inside_parity(P, tris, ray=np.array([0.5773502691896258, 0.5773502691896257, 0.5773502691896258])):
-    """Inside test for a closed mesh: parity of crossings of a 10 m ray (oblique direction to avoid axis-aligned degeneracy);
-    checked against the winding number in the self-test."""
-    X, _ = hits_on_segment(P, P + 10.0 * ray, tris); return len(X) % 2 == 1
+RAYS = np.array([[1, 1, 1], [0.8, -0.35, 0.49], [-0.31, 0.77, 0.56], [0.13, 0.42, -0.9], [-0.66, -0.52, 0.54]], float)
+RAYS /= np.linalg.norm(RAYS, axis=1)[:, None]     # first ray (1,1,1) is deliberately axis-diagonal: the cube control must force a retry
+
+
+def ray_crossings(P, d, tris, eps=1e-9):
+    """Ray P + s d (s in [0, 10 m]): returns hit count, or None if any hit is degenerate (on an edge/vertex: a barycentric
+    coordinate within eps, or a near-parallel triangle within reach), in which case the caller retries another direction."""
+    e1 = tris[:, 1] - tris[:, 0]; e2 = tris[:, 2] - tris[:, 0]; h = np.cross(d, e2); a = (e1 * h).sum(1)
+    ok = np.abs(a) > 1e-24; f = np.where(ok, 1 / np.where(ok, a, 1), 0); sv = P - tris[:, 0]; u = f * (sv * h).sum(1); q = np.cross(sv, e1)
+    v = f * (d * q).sum(1); t = f * (e2 * q).sum(1); w = 1 - u - v
+    hit = ok & (u >= -eps) & (v >= -eps) & (w >= -eps) & (t >= 0) & (t <= 10.0)
+    if (hit & ((np.abs(u) <= eps) | (np.abs(v) <= eps) | (np.abs(w) <= eps))).any(): return None
+    return int(hit.sum())
+
+
+def inside_robust(P, tris):
+    """Parity inside test with retries over fixed oblique rays; None (UNKNOWN) if every ray is degenerate (NORD #7736555738)."""
+    for d in RAYS:
+        n = ray_crossings(P, d, tris)
+        if n is not None: return n % 2 == 1
+    return None
+
+
+def inside_parity(P, tris):
+    r = inside_robust(P, tris); return bool(r) if r is not None else False
 
 
 def closed_mesh(F):
@@ -65,15 +86,22 @@ def closed_mesh(F):
     return bool((cnt == 2).all())
 
 
-def interior_length(P0, P1, X, tris):
-    """Length (m) of the segment inside the solid: inside state at P0 from the winding number, toggled at each crossing."""
+def interior_length(P0, P1, X, tris, tol=1e-9):
+    """Length (m) of the segment inside the solid. Crossing parameters are clustered (a segment through a shared edge or
+    vertex hits several triangles at the same t, NORD #7736555738), then EACH sub-interval between distinct crossings is
+    classified by a robust inside test at its midpoint (no toggling, so tangencies and duplicate hits cannot flip the state).
+    Returns None (UNKNOWN) if any sub-interval cannot be classified."""
     d = P1 - P0; Lg = float(np.linalg.norm(d))
     if Lg == 0: return 0.0
-    ts = np.sort(np.linalg.norm(X - P0, axis=1) / Lg) if len(X) else np.zeros(0); inside = inside_parity(P0, tris)
-    knots = np.r_[0.0, ts, 1.0]; L = 0.0
+    ts = np.sort(np.linalg.norm(X - P0, axis=1) / Lg) if len(X) else np.zeros(0)
+    u = [];
+    for t in ts:
+        if not u or t - u[-1] > tol: u.append(float(t))
+    knots = [0.0] + [t for t in u if tol < t < 1 - tol] + [1.0]; L = 0.0
     for t0, t1 in zip(knots[:-1], knots[1:]):
-        if inside: L += (t1 - t0) * Lg
-        inside = not inside
+        ins = inside_robust(P0 + 0.5 * (t0 + t1) * d, tris)
+        if ins is None: return None
+        if ins: L += (t1 - t0) * Lg
     return L
 
 
@@ -126,7 +154,8 @@ def scan(R, frames, muscles, S, label):
                     if (np.minimum(poly[k], poly[k + 1]) > hi).any() or (np.maximum(poly[k], poly[k + 1]) < lo).any(): continue   # segment outside the mesh AABB: cannot be inside
                     X, _ = hits_on_segment(poly[k], poly[k + 1], T[m])
                     li = interior_length(poly[k], poly[k + 1], X, T[m])
-                    if li > 0: inner.append(dict(segment=k, mesh=m, interior_mm=li * 1000))
+                    if li is None: inner.append(dict(segment=k, mesh=m, interior_mm='UNKNOWN (degenerate inside test)'))
+                    elif li > 0: inner.append(dict(segment=k, mesh=m, interior_mm=li * 1000))
             r['muscles'][mu] = dict(length_m=L, wraps_engaged=eng, undeclared_crossings=hits, excluded_declared_contact=excl, interior_intervals=inner,
                                     interior_total_mm=float(sum(x['interior_mm'] for x in inner if not isinstance(x['interior_mm'], str))))
         rows.append(r)
@@ -175,6 +204,14 @@ def selftest(S, F):
     for q in (v - 0.004 * n, v + 0.004 * n, w_in + 0.002 * t1):
         qw = M[:3, :3] @ q + M[:3, 3]; out.setdefault('parity_matches_winding', dict(ok=True))
         out['parity_matches_winding']['ok'] &= (winding(qw, TT) > 0.5) == inside_parity(qw, TT)
+    CV = np.array([[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)], float)
+    CF = np.array([[0, 2, 3], [0, 3, 1], [4, 5, 7], [4, 7, 6], [0, 1, 5], [0, 5, 4], [2, 6, 7], [2, 7, 3], [0, 4, 6], [0, 6, 2], [1, 3, 7], [1, 7, 5]])
+    CT = CV[CF]; A, B = np.array([-1, .5, .5]), np.array([2, .5, .5]); XA, _ = hits_on_segment(A, B, CT)
+    out['cube_shared_edge_transverse_interior_1'] = dict(hits=int(len(XA)), interior=interior_length(A, B, XA, CT), ok=interior_length(A, B, XA, CT) is not None and abs(interior_length(A, B, XA, CT) - 1) < 1e-9)
+    out['cube_centre_inside_despite_diagonal_ray_through_vertex'] = dict(first_ray_degenerate=ray_crossings(np.array([.5, .5, .5]), RAYS[0], CT) is None, inside=inside_robust(np.array([.5, .5, .5]), CT),
+                                                                         ok=ray_crossings(np.array([.5, .5, .5]), RAYS[0], CT) is None and inside_robust(np.array([.5, .5, .5]), CT) is True)
+    A2, B2 = np.array([-1, 0, .5]), np.array([2, 0, .5]); XB, _ = hits_on_segment(A2, B2, CT); li = interior_length(A2, B2, XB, CT)
+    out['cube_face_grazing_segment_not_full_interior'] = dict(hits=int(len(XB)), interior=li, ok=li is None or li < 1e-9)
     for k, (Rr, expect) in icases.items():
         q = scan(Rr, [f], ['c'], {'tibia': S['tibia']}, 'selftest')[0]['muscles']['c']; got = q['interior_total_mm'] > 1e-6
         out[k] = dict(expected_interior=expect, interior_mm=q['interior_total_mm'], ok=got == expect)

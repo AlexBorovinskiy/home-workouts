@@ -79,6 +79,21 @@
   "parity_matches_winding": {
    "ok": true
   },
+  "cube_shared_edge_transverse_interior_1": {
+   "hits": 4,
+   "interior": 1.0,
+   "ok": true
+  },
+  "cube_centre_inside_despite_diagonal_ray_through_vertex": {
+   "first_ray_degenerate": true,
+   "inside": true,
+   "ok": true
+  },
+  "cube_face_grazing_segment_not_full_interior": {
+   "hits": 2,
+   "interior": null,
+   "ok": true
+  },
   "interior_double_declared_chord_reported": {
    "expected_interior": true,
    "interior_mm": 47.921801300928,
@@ -10458,7 +10473,7 @@
        "interior_mm": 14.013996725787502
       }
      ],
-     "interior_total_mm": 44.45986950101936
+     "interior_total_mm": 44.45986950101937
     },
     "tibialis_post": {
      "length_m": 0.4600551820503023,
@@ -10678,7 +10693,7 @@
        "interior_mm": 13.980730704300175
       }
      ],
-     "interior_total_mm": 44.53691759167465
+     "interior_total_mm": 44.53691759167466
     },
     "tibialis_post": {
      "length_m": 0.46010109115761405,
@@ -11338,7 +11353,7 @@
        "interior_mm": 13.882333090065536
       }
      ],
-     "interior_total_mm": 44.76336791188369
+     "interior_total_mm": 44.7633679118837
     },
     "tibialis_post": {
      "length_m": 0.46023336527794245,
@@ -11778,7 +11793,7 @@
        "interior_mm": 13.804810409722922
       }
      ],
-     "interior_total_mm": 44.9054998428482
+     "interior_total_mm": 44.905499842848194
     },
     "tibialis_post": {
      "length_m": 0.46034020919120855,
@@ -12768,7 +12783,7 @@
        "interior_mm": 13.636940977631369
       }
      ],
-     "interior_total_mm": 45.18007173394193
+     "interior_total_mm": 45.18007173394192
     },
     "tibialis_post": {
      "length_m": 0.4605864951340299,
@@ -13868,7 +13883,7 @@
        "interior_mm": 13.451588700705525
       }
      ],
-     "interior_total_mm": 45.410812007430025
+     "interior_total_mm": 45.41081200743003
     },
     "tibialis_post": {
      "length_m": 0.4608383848938402,
@@ -15298,7 +15313,7 @@
        "interior_mm": 13.232417851474732
       }
      ],
-     "interior_total_mm": 45.65308093108581
+     "interior_total_mm": 45.6530809310858
     },
     "tibialis_post": {
      "length_m": 0.4611396293278465,
@@ -15738,7 +15753,7 @@
        "interior_mm": 13.172267434463414
       }
      ],
-     "interior_total_mm": 45.70437684812526
+     "interior_total_mm": 45.70437684812525
     },
     "tibialis_post": {
      "length_m": 0.46122749469925595,
@@ -16288,7 +16303,7 @@
        "interior_mm": 13.078354925393786
       }
      ],
-     "interior_total_mm": 45.7419524543879
+     "interior_total_mm": 45.74195245438789
     },
     "tibialis_post": {
      "length_m": 0.46137032306480064,
@@ -16508,7 +16523,7 @@
        "interior_mm": 13.030055645299075
       }
      ],
-     "interior_total_mm": 45.75056850463358
+     "interior_total_mm": 45.750568504633584
     },
     "tibialis_post": {
      "length_m": 0.46144405286793005,
@@ -16838,7 +16853,7 @@
        "interior_mm": 12.945028519722198
       }
      ],
-     "interior_total_mm": 45.75470768910337
+     "interior_total_mm": 45.75470768910336
     },
     "tibialis_post": {
      "length_m": 0.461573935848004,
@@ -17185,7 +17200,7 @@
        "interior_mm": 12.846521601963703
       }
      ],
-     "interior_total_mm": 45.7444645133112
+     "interior_total_mm": 45.74446451331121
     },
     "tibialis_post": {
      "length_m": 0.4617242666016762,
@@ -17312,7 +17327,7 @@
        "interior_mm": 12.811271410361394
       }
      ],
-     "interior_total_mm": 45.739128172763124
+     "interior_total_mm": 45.73912817276313
     },
     "tibialis_post": {
      "length_m": 0.4617780036675818,
@@ -17947,7 +17962,7 @@
        "interior_mm": 12.625695254883661
       }
      ],
-     "interior_total_mm": 45.700510347519824
+     "interior_total_mm": 45.70051034751983
     },
     "tibialis_post": {
      "length_m": 0.46206036210760437,
@@ -18582,7 +18597,7 @@
        "interior_mm": 12.448989105226643
       }
      ],
-     "interior_total_mm": 45.6551992102678
+     "interior_total_mm": 45.655199210267796
     },
     "tibialis_post": {
      "length_m": 0.46232818463460146,
@@ -18963,7 +18978,7 @@
        "interior_mm": 12.363013772485713
       }
      ],
-     "interior_total_mm": 45.62956384330475
+     "interior_total_mm": 45.629563843304744
     },
     "tibialis_post": {
      "length_m": 0.4624579314850184,
@@ -19217,7 +19232,7 @@
        "interior_mm": 12.319118154935826
       }
      ],
-     "interior_total_mm": 45.61595182246593
+     "interior_total_mm": 45.61595182246594
     },
     "tibialis_post": {
      "length_m": 0.462523910196043,
@@ -22579,7 +22594,7 @@
        "interior_mm": 13.260720646378216
       }
      ],
-     "interior_total_mm": 45.91433748136033
+     "interior_total_mm": 45.91433748136032
     },
     "tibialis_post": {
      "length_m": 0.4610611683048681,
