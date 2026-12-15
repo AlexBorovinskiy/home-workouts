@@ -21,7 +21,10 @@ mat = lambda v: np.array(v, float).reshape(4, 4).T
 FOOT = ('navicular', 'cuboid', 'medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform', 'metatarsal_1', 'metatarsal_2', 'metatarsal_3',
         'metatarsal_4', 'metatarsal_5', 'phalange_foot_1', 'phalange_foot_2', 'phalange_foot_3', 'phalange_foot_4', 'phalange_foot_5')
 MESHES = {'tibia': 'tibia', 'fibula': 'fibula', 'talus': 'talus', 'calcaneus': 'calcaneus', **{m: 'forefoot' for m in FOOT}}   # mesh -> frames body
-NOT_SCANNED = ['femur', 'patella', 'pelvis']   # separate buffers; reported as not checked, never as 0 crossings
+NOT_SCANNED = ['femur', 'patella', 'pelvis']
+import hashlib
+from squat_sym import mesh as _mesh
+HASH = {m: hashlib.sha256(np.asarray(_mesh(m, 'r'), '<f4').tobytes()).hexdigest() for m in MESHES}   # positions float32 LE, as ANATOMY bindings   # separate buffers; reported as not checked, never as 0 crossings
 TERM = float(os.environ.get('TERMINAL_MM', '5')) / 1000   # declared terminal contact: crossings within this distance of the attachment point
 
 
@@ -30,7 +33,7 @@ def hits_on_segment(P0, P1, tris):
     d = P1 - P0; e1 = tris[:, 1] - tris[:, 0]; e2 = tris[:, 2] - tris[:, 0]; h = np.cross(d, e2); a = (e1 * h).sum(1)
     ok = np.abs(a) > 1e-24; f = np.where(ok, 1 / np.where(ok, a, 1), 0); s = P0 - tris[:, 0]; u = f * (s * h).sum(1); q = np.cross(s, e1)
     v = f * (d * q).sum(1); t = f * (e2 * q).sum(1); m = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t >= 0) & (t <= 1)
-    return P0 + t[m][:, None] * d
+    return P0 + t[m][:, None] * d, np.nonzero(m)[0]
 
 
 def unique_descent(F):
@@ -42,11 +45,24 @@ def unique_descent(F):
     return out
 
 
-def declared(R, pid):
-    """Declared terminal contact of a path endpoint: registry point may carry declared_contact = {meshes: [...], radius_mm: r};
-    default: every mesh of the point's body, radius TERMINAL_MM. Applied ONLY to the terminal segment of that endpoint."""
-    p = R['points'][pid]; d = p.get('declared_contact') or {}
-    return set(d.get('meshes') or [m for m, b in MESHES.items() if b == p['body']]), float(d.get('radius_mm', TERM * 1000)) / 1000
+def declared(R, pid, synthetic, hashes):
+    """Declared terminal contact of a path endpoint (ANATOMY #7728089430). Registered paths: the point must carry
+    declared_contact = {meshes: {mesh: {faces: [triangle ids], mesh_sha256: positions-float32-LE hash}}, radius_mm: optional};
+    absent -> NO contact authorised; explicit empty meshes -> none. Triangle ids index the mesh buffer (data_sym, 9 floats/triangle).
+    Synthetic fixture only (registry status contains SYNTHETIC): fallback = every mesh of the point's body, any face, TERMINAL_MM.
+    Returns {mesh: set(faces) | None(any)}, radius_m | None, source."""
+    p = R['points'][pid]
+    if 'declared_contact' not in p:
+        return ({m: None for m, b in MESHES.items() if b == p['body']}, TERM, 'synthetic_fallback') if synthetic else ({}, None, 'none_declared')
+    d = p['declared_contact']; ms = d.get('meshes')
+    if ms is None: raise mtu.RegistryError('declared_contact of %s has no meshes field (use {} for none)' % pid)
+    out = {}
+    for m, spec in ms.items():
+        if m not in MESHES: raise mtu.RegistryError('unknown mesh %s in %s' % (m, pid))
+        if spec.get('mesh_sha256') != hashes[m]: raise mtu.RegistryError('mesh hash mismatch for %s in %s' % (m, pid))
+        if not spec.get('faces'): raise mtu.RegistryError('no approved faces for %s in %s' % (m, pid))
+        out[m] = set(int(i) for i in spec['faces'])
+    return out, (None if d.get('radius_mm') is None else float(d['radius_mm']) / 1000), 'declared'
 
 
 def scan(R, frames, muscles, S, label):
@@ -57,15 +73,20 @@ def scan(R, frames, muscles, S, label):
         r = dict(t=f['t'], drop_mm=f.get('pelvis_drop_mm'), source=label, muscles={})
         for mu in muscles:
             L, poly, eng = mtu.path_length(R, mu, pose); items = R['muscles'][mu]['path']
-            (om, orad), (im, irad) = declared(R, items[0]), declared(R, items[-1]); last = len(poly) - 2; hits = []
+            syn = 'SYNTHETIC' in str(R.get('status', '')).upper()
+            ends = {0: (declared(R, items[0], syn, HASH), 0), len(poly) - 2: (declared(R, items[-1], syn, HASH), -1)}; hits, excl = [], []
             for k in range(len(poly) - 1):
                 for m in S:
-                    X = hits_on_segment(poly[k], poly[k + 1], T[m])
-                    if k == 0 and m in om: X = X[np.linalg.norm(X - poly[0], axis=1) > orad]          # declared origin contact (terminal segment only)
-                    if k == last and m in im: X = X[np.linalg.norm(X - poly[-1], axis=1) > irad]      # declared insertion contact (terminal segment only)
-                    if len(X): hits.append(dict(segment=k, mesh=m, body=MESHES[m], crossings=int(len(X)),
-                                                nearest_to_endpoint_mm=float(min(np.linalg.norm(X - poly[0], axis=1).min(), np.linalg.norm(X - poly[-1], axis=1).min()) * 1000)))
-            r['muscles'][mu] = dict(length_m=L, wraps_engaged=eng, undeclared_crossings=hits)
+                    X, tri = hits_on_segment(poly[k], poly[k + 1], T[m]); keep = np.ones(len(X), bool)
+                    for kk, ((dm, rad, src), e) in ends.items():
+                        if k != kk or m not in dm: continue
+                        dist = np.linalg.norm(X - poly[e], axis=1)
+                        ok = np.array([(dm[m] is None or int(j) in dm[m]) for j in tri], bool) & ((dist <= rad) if rad is not None else True)
+                        for j, dd in zip(tri[ok & keep], dist[ok & keep]): excl.append(dict(segment=k, mesh=m, face=int(j), endpoint='origin' if e == 0 else 'insertion', dist_mm=float(dd * 1000), reason=src))
+                        keep &= ~ok
+                    if keep.any(): hits.append(dict(segment=k, mesh=m, body=MESHES[m], crossings=int(keep.sum()), faces=[int(j) for j in tri[keep]][:20],
+                                                    nearest_to_endpoint_mm=float(min(np.linalg.norm(X[keep] - poly[0], axis=1).min(), np.linalg.norm(X[keep] - poly[-1], axis=1).min()) * 1000)))
+            r['muscles'][mu] = dict(length_m=L, wraps_engaged=eng, undeclared_crossings=hits, excluded_declared_contact=excl)
         rows.append(r)
     return rows
 
@@ -77,11 +98,21 @@ def selftest(S, F):
     f = F[0]; M = mat(f['bones_right']['tibia']); V, N, _ = S['tibia']; i = int(np.argmax(V[:, 0])); v, n = V[i], N[i]
     t1 = np.cross(n, [0, 1, 0.]); t1 /= np.linalg.norm(t1); loc = lambda x: x                               # points are tibia-local already
     ins = v + 0.15 * np.array([0, -1, 0.]) + 0.03 * n
-    def reg(path_pts):
-        P = {('p%d' % k): dict(body='tibia', xyz=list(map(float, x))) for k, x in enumerate(path_pts)}; return dict(points=P, wraps={}, muscles={'c': dict(path=list(P))})
-    cases = {'terminal_within_radius_not_counted': (reg([v - 0.0005 * n, v + 0.02 * n, ins]), False),
-             'nonterminal_near_origin_counted': (reg([v + 0.002 * n, v + 0.02 * n, v - 0.004 * n + 0.001 * t1, v + 0.03 * n + 0.001 * t1, ins]), True),
-             'shaft_chord_counted': (reg([v + 0.001 * n, v - 0.2 * n]), True)}
+    def reg(path_pts, dc=None, status='REGISTERED TEST'):
+        P = {('p%d' % k): dict(body='tibia', xyz=list(map(float, x))) for k, x in enumerate(path_pts)}
+        if dc is not None: P['p0']['declared_contact'] = dc
+        return dict(status=status, points=P, wraps={}, muscles={'c': dict(path=list(P))})
+    term = [v - 0.0005 * n, v + 0.02 * n, ins]
+    TT = (S['tibia'][0] @ M[:3, :3].T + M[:3, 3])[S['tibia'][2]]; P0w, P1w = (M[:3, :3] @ term[0] + M[:3, 3]), (M[:3, :3] @ term[1] + M[:3, 3])
+    _, hit_faces = hits_on_segment(P0w, P1w, TT); hf = [int(j) for j in hit_faces]
+    other = [j for j in range(len(TT)) if j not in hf][:5]
+    cases = {'synthetic_fallback_terminal_not_counted': (reg(term, status='SYNTHETIC ONLY'), False),
+             'registered_absent_declaration_counted': (reg(term), True),
+             'registered_explicit_empty_counted': (reg(term, dict(meshes={})), True),
+             'registered_declared_face_not_counted': (reg(term, dict(meshes={'tibia': dict(faces=hf, mesh_sha256=HASH['tibia'])})), False),
+             'registered_same_mesh_outside_footprint_counted': (reg(term, dict(meshes={'tibia': dict(faces=other, mesh_sha256=HASH['tibia'])})), True),
+             'nonterminal_near_origin_counted': (reg([v + 0.002 * n, v + 0.02 * n, v - 0.004 * n + 0.001 * t1, v + 0.03 * n + 0.001 * t1, ins], status='SYNTHETIC ONLY'), True),
+             'shaft_chord_counted': (reg([v + 0.001 * n, v - 0.2 * n], status='SYNTHETIC ONLY'), True)}
     out = {}
     for k, (Rr, expect) in cases.items():
         hit = bool(scan(Rr, [f], ['c'], {'tibia': S['tibia']}, 'selftest')[0]['muscles']['c']['undeclared_crossings'])
@@ -107,5 +138,5 @@ if __name__ == '__main__':
         print(m, {k: v for k, v in summ[m].items() if k != 'first'})
     status = R.get('status', 'unknown')
     json.dump(dict(registry=os.path.basename(reg), registry_status=status, frames=os.environ.get('FRAMES', 'squat_frames_glideBs3.json'), mid=os.environ.get('MID'),
-                   declared_contact_rule='only on the terminal segment of an endpoint: crossings with its declared meshes (default: meshes of its body) within its declared radius (default TERMINAL_MM) are not counted', terminal_mm=TERM * 1000, coverage=dict(scanned_meshes=MESHES, not_scanned=NOT_SCANNED), selftest=ST, summary=summ, rows=rows),
+                   declared_contact_rule='only on the terminal segment of an endpoint: crossings with its declared meshes (default: meshes of its body) within its declared radius (default TERMINAL_MM) are not counted', terminal_mm=TERM * 1000, coverage=dict(scanned_meshes=MESHES, not_scanned=NOT_SCANNED, mesh_positions_f32le_sha256=HASH), selftest=ST, summary=summ, rows=rows),
               open(os.path.join(HERE, os.environ.get('OUT', 'route_scan.json')), 'w'), indent=1)
