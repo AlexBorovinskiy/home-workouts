@@ -10,12 +10,20 @@ import tempfile
 import zipfile
 from playwright.sync_api import sync_playwright
 
-exact_only = sys.argv[3:] == ["--exact-only"]
+full = sys.argv[3:] == ["--rotation-all"]
+rigidity = full or sys.argv[3:] == ["--rotation-probes"]
+exact_only = rigidity or sys.argv[3:] == ["--exact-only"]
 if sys.argv[3:] and not exact_only:
     raise SystemExit("Unexpected arguments")
 archive, output = map(Path, sys.argv[1:3])
+if rigidity:
+    from repro import ZIP, MANIFEST, HERE, pinned
+    pinned(HERE / "manifest.json", MANIFEST)
+    raw = pinned(archive, ZIP)
+    import io
+    archive = io.BytesIO(raw)
 report = {
-    "zipSha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+    "zipSha256": hashlib.sha256(raw if rigidity else archive.read_bytes()).hexdigest(),
     "baseCommit": "3b8ebf3f0bc864300eb6eed2d1e644ac2e5d598c",
     "trajectoryCommit": "37f43f8822f8504c379a03f24c4a7acb0d34f2b9",
     "armSchedule": "arms_forward_ramp",
@@ -86,6 +94,16 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
                 probes.add(times[i])
             for i in (115,116,238,239,240,241,363,364):
                 probes.add(((2.5 if i==240 else times[i])+times[i+1])/2)
+        if rigidity:
+            probes.update([.75,.755,.76,.765,.77,1.8,1.9,2.55,2.7,3.73,3.74,3.75])
+            for i in (6,117,118,361,362,473):
+                probes.add((times[i]+times[i+1])/2)
+            for i in (6,116,363,473):
+                probes.update((times[i],times[i+1]))
+                for u in (.25,.75):
+                    probes.add(times[i]+u*(times[i+1]-times[i]))
+        if full:
+            probes.update(((2.5 if i==240 else times[i])+times[i+1])/2 for i in range(480))
         samples={}
         for t in sorted(probes):
             s=page.evaluate("t=>sample(t)",t)
