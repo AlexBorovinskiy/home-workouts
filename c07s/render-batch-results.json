@@ -1,0 +1,1793 @@
+{
+ "build": "e2ff8610f7ae7a05cd8df418d4fe26fcaa8c7ca2",
+ "zipSHA256": "4ed958ad87af63d93f3b952bd9983042b554972ccf9127e204ef995b795ccc35",
+ "manifestSHA256": "797af5b24fbc2a721998a72946dedf3d27822133eebc33c97f35683d3cd4544f",
+ "sourceViewerSHA256": "7181bde93b164b4faf481e4805c64f7a5dad8b897b416f696244d8c4ad342da3",
+ "environment": {
+  "browser": "156.0.8078.79",
+  "platform": [
+   "Linux",
+   "x86_64"
+  ],
+  "context": {
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "buffer": [
+    446,
+    308
+   ],
+   "context": {
+    "alpha": true,
+    "antialias": true,
+    "depth": true,
+    "desynchronized": false,
+    "failIfMajorPerformanceCaveat": false,
+    "powerPreference": "default",
+    "premultipliedAlpha": true,
+    "preserveDrawingBuffer": false,
+    "stencil": false,
+    "xrCompatible": false
+   },
+   "view": "oblique",
+   "visible": "visible",
+   "viewport": [
+    480,
+    480
+   ],
+   "dpr": 1
+  }
+ },
+ "matchedContext": true,
+ "complete": true,
+ "runs": [
+  {
+   "pair": 1,
+   "arm": "original",
+   "order": 0,
+   "action": "bottom",
+   "complete": true,
+   "viewerHash": "ca5508afe1e5db09b1cdcad82290173979cd2298000f3f27c2a5ea1aadb36a9b",
+   "updates": [
+    [
+     10,
+     2,
+     240,
+     425.944553,
+     161,
+     4523166,
+     false
+    ]
+   ],
+   "trusted": true,
+   "readyToClickMs": 25126.6,
+   "handlerReturnMs": 12.5,
+   "firstPoseMs": 10,
+   "holdUpdates": null,
+   "observationMs": 25029.8,
+   "traceComplete": true,
+   "DrawFrame": [
+    18.281
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    19.3
+   ],
+   "Display::FrameDisplayed": [
+    10001.19
+   ],
+   "end": [
+    240,
+    2,
+    false,
+    false
+   ],
+   "rafIntervalsMs": {
+    "count": 905,
+    "minimum": 2.1,
+    "median": 16.7,
+    "p95": 17.0,
+    "maximum": 9978.3
+   },
+   "rafGapsOver250Ms": [
+    [
+     24.3,
+     10002.6,
+     9978.3
+    ]
+   ],
+   "timerTicksInsideGaps": [
+    100
+   ],
+   "longGpuSchedulerMs": [
+    [
+     28.183,
+     10001.312,
+     9973.129
+    ]
+   ],
+   "render": {
+    "click": 3,
+    "throughUpdates": [
+     3
+    ],
+    "helper": 3,
+    "renderer": 3,
+    "threeFrameDelta": 3,
+    "suppressed": 0,
+    "firstChangedTick": null,
+    "atFirstChangedTick": null,
+    "singleSubmission": false,
+    "calls": [
+     [
+      0.8,
+      3.7,
+      0,
+      2,
+      240
+     ],
+     [
+      3.9,
+      7.5,
+      0,
+      2,
+      240
+     ],
+     [
+      7.6,
+      9.7,
+      0,
+      2,
+      240
+     ]
+    ]
+   },
+   "ticks": [],
+   "holdTicks": null,
+   "maxAbs": {
+    "initial": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    },
+    "first": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0
+    },
+    "final": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    }
+   },
+   "sizes": {
+    "matrixScalars": 2560,
+    "camera": 98,
+    "orbit": 38,
+    "preset": 4
+   },
+   "stateEqual": true,
+   "counterAgreement": true
+  },
+  {
+   "pair": 1,
+   "arm": "original",
+   "order": 1,
+   "action": "play",
+   "complete": true,
+   "viewerHash": "ca5508afe1e5db09b1cdcad82290173979cd2298000f3f27c2a5ea1aadb36a9b",
+   "updates": [
+    [
+     11.9,
+     0.007766,
+     0,
+     0.002941,
+     161,
+     4523166,
+     true
+    ],
+    [
+     27.6,
+     0.0245,
+     0,
+     0.009278,
+     161,
+     4523166,
+     true
+    ],
+    [
+     10451.7,
+     4.5,
+     480,
+     0,
+     161,
+     4523166,
+     false
+    ]
+   ],
+   "trusted": true,
+   "readyToClickMs": 25080.2,
+   "handlerReturnMs": 3.3,
+   "firstPoseMs": 11.9,
+   "playStopMs": 10452,
+   "hostPlayStopMs": 10455.604,
+   "holdUpdates": 0,
+   "observationMs": 25014,
+   "traceComplete": true,
+   "DrawFrame": [
+    15.709,
+    29.51,
+    10456.336,
+    13835.022
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    16.407,
+    10448.437,
+    13829.788,
+    17061.573
+   ],
+   "Display::FrameDisplayed": [
+    10446.202,
+    13828.454,
+    17060.977,
+    17099.294
+   ],
+   "stopToLastDisplayMs": 6647.294,
+   "end": [
+    480,
+    4.5,
+    false,
+    false
+   ],
+   "rafIntervalsMs": {
+    "count": 481,
+    "minimum": 1.1,
+    "median": 16.7,
+    "p95": 16.9,
+    "maximum": 10424.2
+   },
+   "rafGapsOver250Ms": [
+    [
+     27.8,
+     10452,
+     10424.2
+    ],
+    [
+     10452,
+     13830.4,
+     3378.4
+    ],
+    [
+     13830.4,
+     17093.2,
+     3262.8
+    ]
+   ],
+   "timerTicksInsideGaps": [
+    104,
+    34,
+    32
+   ],
+   "longGapPartsMs": [
+    [
+     10424.2,
+     0
+    ],
+    [
+     0,
+     3378.4
+    ],
+    [
+     0,
+     3262.8
+    ]
+   ],
+   "longGpuSchedulerMs": [
+    [
+     16.76,
+     10446.417,
+     10429.657
+    ],
+    [
+     10450.03,
+     13828.544,
+     3378.514
+    ],
+    [
+     13836.858,
+     17061.133,
+     3224.275
+    ]
+   ],
+   "render": {
+    "click": 2,
+    "throughUpdates": [
+     3,
+     4,
+     5
+    ],
+    "helper": 5,
+    "renderer": 5,
+    "threeFrameDelta": 5,
+    "suppressed": 0,
+    "firstChangedTick": 1,
+    "atFirstChangedTick": 1,
+    "singleSubmission": false,
+    "calls": [
+     [
+      0.8,
+      1.9,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      2.6,
+      0,
+      0,
+      0
+     ],
+     [
+      9.9,
+      11.8,
+      1,
+      0.007766,
+      0
+     ],
+     [
+      26,
+      27.6,
+      2,
+      0.0245,
+      0
+     ],
+     [
+      10449.8,
+      10451.6,
+      3,
+      4.5,
+      480
+     ]
+    ]
+   },
+   "ticks": [
+    [
+     8.9,
+     0.007766,
+     0
+    ],
+    [
+     25.3,
+     0.0245,
+     0
+    ],
+    [
+     10449.3,
+     4.5,
+     480
+    ]
+   ],
+   "holdTicks": 0,
+   "maxAbs": {
+    "initial": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    },
+    "first": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0
+    },
+    "final": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    }
+   },
+   "sizes": {
+    "matrixScalars": 2560,
+    "camera": 98,
+    "orbit": 38,
+    "preset": 4
+   },
+   "stateEqual": true,
+   "counterAgreement": true
+  },
+  {
+   "pair": 2,
+   "arm": "batch",
+   "order": 0,
+   "action": "bottom",
+   "complete": true,
+   "viewerHash": "b78c7a762d542bf17833b5ae5322d4b958127b746355d7731147b88c5dba83ae",
+   "updates": [
+    [
+     4.5,
+     2,
+     240,
+     425.944553,
+     161,
+     4523166,
+     false
+    ]
+   ],
+   "trusted": true,
+   "readyToClickMs": 25119.8,
+   "handlerReturnMs": 5,
+   "firstPoseMs": 4.5,
+   "holdUpdates": null,
+   "observationMs": 25023.5,
+   "traceComplete": true,
+   "DrawFrame": [
+    11.873
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    16.428
+   ],
+   "Display::FrameDisplayed": [
+    3476.35
+   ],
+   "end": [
+    240,
+    2,
+    false,
+    false
+   ],
+   "rafIntervalsMs": {
+    "count": 1296,
+    "minimum": 0.9,
+    "median": 16.7,
+    "p95": 17.0,
+    "maximum": 3455.8
+   },
+   "rafGapsOver250Ms": [
+    [
+     22.6,
+     3478.4,
+     3455.8
+    ]
+   ],
+   "timerTicksInsideGaps": [
+    34
+   ],
+   "longGpuSchedulerMs": [
+    [
+     18.883,
+     3476.482,
+     3457.599
+    ]
+   ],
+   "render": {
+    "click": 1,
+    "throughUpdates": [
+     1
+    ],
+    "helper": 1,
+    "renderer": 1,
+    "threeFrameDelta": 1,
+    "suppressed": 3,
+    "firstChangedTick": null,
+    "atFirstChangedTick": null,
+    "singleSubmission": true,
+    "calls": [
+     [
+      2.2,
+      4.3,
+      0,
+      2,
+      240
+     ]
+    ]
+   },
+   "ticks": [],
+   "holdTicks": null,
+   "maxAbs": {
+    "initial": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    },
+    "first": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0
+    },
+    "final": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    }
+   },
+   "sizes": {
+    "matrixScalars": 2560,
+    "camera": 98,
+    "orbit": 38,
+    "preset": 4
+   },
+   "stateEqual": true,
+   "counterAgreement": true
+  },
+  {
+   "pair": 2,
+   "arm": "batch",
+   "order": 1,
+   "action": "play",
+   "complete": true,
+   "viewerHash": "b78c7a762d542bf17833b5ae5322d4b958127b746355d7731147b88c5dba83ae",
+   "updates": [
+    [
+     14.8,
+     0.0112,
+     0,
+     0.004242,
+     161,
+     4523166,
+     true
+    ],
+    [
+     32.1,
+     0.0278,
+     0,
+     0.010528,
+     161,
+     4523166,
+     true
+    ],
+    [
+     3314.1,
+     3.2944,
+     323,
+     281.546034,
+     161,
+     4523166,
+     true
+    ],
+    [
+     3318.7,
+     3.3111,
+     327,
+     275.831278,
+     161,
+     4523166,
+     true
+    ],
+    [
+     6983.4,
+     4.5,
+     480,
+     0,
+     161,
+     4523166,
+     false
+    ]
+   ],
+   "trusted": true,
+   "readyToClickMs": 25075.1,
+   "handlerReturnMs": 1,
+   "firstPoseMs": 14.8,
+   "playStopMs": 6983.8,
+   "hostPlayStopMs": 6986.295,
+   "holdUpdates": 0,
+   "observationMs": 25007.6,
+   "traceComplete": true,
+   "DrawFrame": [
+    17.993,
+    34.296,
+    3318.239,
+    6979.252,
+    10703.431,
+    14355.24
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    19.748,
+    3308.308,
+    6978.734,
+    10703.373,
+    14354.198,
+    17902.167
+   ],
+   "Display::FrameDisplayed": [
+    3306.58,
+    6976.943,
+    10701.387,
+    14351.757,
+    17900.381,
+    17910.078
+   ],
+   "stopToLastDisplayMs": 10926.278,
+   "end": [
+    480,
+    4.5,
+    false,
+    false
+   ],
+   "rafIntervalsMs": {
+    "count": 434,
+    "minimum": 2.5,
+    "median": 16.7,
+    "p95": 17.2,
+    "maximum": 3720.4
+   },
+   "rafGapsOver250Ms": [
+    [
+     32.2,
+     3314.2,
+     3282.0
+    ],
+    [
+     3318.9,
+     6984.1,
+     3665.2
+    ],
+    [
+     6984.1,
+     10704.5,
+     3720.4
+    ],
+    [
+     10704.5,
+     14353.7,
+     3649.2
+    ],
+    [
+     14353.7,
+     17902.4,
+     3548.7
+    ]
+   ],
+   "timerTicksInsideGaps": [
+    33,
+    36,
+    38,
+    36,
+    36
+   ],
+   "longGapPartsMs": [
+    [
+     3282.0,
+     0
+    ],
+    [
+     3664.9,
+     0.3
+    ],
+    [
+     0,
+     3720.4
+    ],
+    [
+     0,
+     3649.2
+    ],
+    [
+     0,
+     3548.7
+    ]
+   ],
+   "longGpuSchedulerMs": [
+    [
+     20.86,
+     3306.667,
+     3285.807
+    ],
+    [
+     3312.388,
+     6977.045,
+     3664.657
+    ],
+    [
+     6982.042,
+     10701.563,
+     3719.521
+    ],
+    [
+     10706.321,
+     14351.979,
+     3645.658
+    ],
+    [
+     14356.252,
+     17900.512,
+     3544.26
+    ]
+   ],
+   "render": {
+    "click": 0,
+    "throughUpdates": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "helper": 5,
+    "renderer": 5,
+    "threeFrameDelta": 5,
+    "suppressed": 2,
+    "firstChangedTick": 1,
+    "atFirstChangedTick": 1,
+    "singleSubmission": true,
+    "calls": [
+     [
+      13.1,
+      14.7,
+      1,
+      0.0112,
+      0
+     ],
+     [
+      30.6,
+      32.1,
+      2,
+      0.0278,
+      0
+     ],
+     [
+      3309.8,
+      3314,
+      3,
+      3.2944,
+      323
+     ],
+     [
+      3317.6,
+      3318.7,
+      4,
+      3.3111,
+      327
+     ],
+     [
+      6981,
+      6983.4,
+      5,
+      4.5,
+      480
+     ]
+    ]
+   },
+   "ticks": [
+    [
+     12.3,
+     0.0112,
+     0
+    ],
+    [
+     28.8,
+     0.0278,
+     0
+    ],
+    [
+     3309.1,
+     3.2944,
+     323
+    ],
+    [
+     3316.1,
+     3.3111,
+     327
+    ],
+    [
+     6980.3,
+     4.5,
+     480
+    ]
+   ],
+   "holdTicks": 0,
+   "maxAbs": {
+    "initial": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    },
+    "first": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0
+    },
+    "final": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    }
+   },
+   "sizes": {
+    "matrixScalars": 2560,
+    "camera": 98,
+    "orbit": 38,
+    "preset": 4
+   },
+   "stateEqual": true,
+   "counterAgreement": true
+  },
+  {
+   "pair": 3,
+   "arm": "batch",
+   "order": 0,
+   "action": "play",
+   "complete": true,
+   "viewerHash": "b78c7a762d542bf17833b5ae5322d4b958127b746355d7731147b88c5dba83ae",
+   "updates": [
+    [
+     12,
+     0.0083,
+     0,
+     0.003143,
+     161,
+     4523166,
+     true
+    ],
+    [
+     30.1,
+     0.0249,
+     0,
+     0.00943,
+     161,
+     4523166,
+     true
+    ],
+    [
+     3239.2,
+     3.2248,
+     308,
+     304.571926,
+     161,
+     4523166,
+     true
+    ],
+    [
+     3244.5,
+     3.2415,
+     311,
+     299.178117,
+     161,
+     4523166,
+     true
+    ],
+    [
+     6420.6,
+     4.5,
+     480,
+     0,
+     161,
+     4523166,
+     false
+    ]
+   ],
+   "trusted": true,
+   "readyToClickMs": 25079.9,
+   "handlerReturnMs": 1.3,
+   "firstPoseMs": 12,
+   "playStopMs": 6422,
+   "hostPlayStopMs": 6423.639,
+   "holdUpdates": 0,
+   "observationMs": 25008.4,
+   "traceComplete": true,
+   "DrawFrame": [
+    20.569,
+    33.854,
+    3243.0,
+    6417.988,
+    9740.119,
+    13154.195
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    21.303,
+    3236.655,
+    6417.448,
+    9739.425,
+    13153.504,
+    16736.249
+   ],
+   "Display::FrameDisplayed": [
+    3234.587,
+    6415.231,
+    9737.503,
+    13150.834,
+    16735.336,
+    16746.161
+   ],
+   "stopToLastDisplayMs": 10324.161,
+   "end": [
+    480,
+    4.5,
+    false,
+    false
+   ],
+   "rafIntervalsMs": {
+    "count": 504,
+    "minimum": 1.6,
+    "median": 16.7,
+    "p95": 17.0,
+    "maximum": 3552.3
+   },
+   "rafGapsOver250Ms": [
+    [
+     30.4,
+     3239.4,
+     3209.0
+    ],
+    [
+     3244.7,
+     6422.1,
+     3177.4
+    ],
+    [
+     6422.1,
+     9740.5,
+     3318.4
+    ],
+    [
+     9740.5,
+     13184.6,
+     3444.1
+    ],
+    [
+     13184.6,
+     16736.9,
+     3552.3
+    ]
+   ],
+   "timerTicksInsideGaps": [
+    32,
+    32,
+    33,
+    34,
+    36
+   ],
+   "longGapPartsMs": [
+    [
+     3209.0,
+     0
+    ],
+    [
+     3177.3,
+     0.1
+    ],
+    [
+     0,
+     3318.4
+    ],
+    [
+     0,
+     3444.1
+    ],
+    [
+     0,
+     3552.3
+    ]
+   ],
+   "longGpuSchedulerMs": [
+    [
+     22.309,
+     3234.706,
+     3212.397
+    ],
+    [
+     3237.864,
+     6415.335,
+     3177.471
+    ],
+    [
+     6419.83,
+     9737.621,
+     3317.791
+    ],
+    [
+     9741.364,
+     13150.973,
+     3409.609
+    ],
+    [
+     13155.485,
+     16735.765,
+     3580.28
+    ]
+   ],
+   "render": {
+    "click": 0,
+    "throughUpdates": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "helper": 5,
+    "renderer": 5,
+    "threeFrameDelta": 5,
+    "suppressed": 2,
+    "firstChangedTick": 1,
+    "atFirstChangedTick": 1,
+    "singleSubmission": true,
+    "calls": [
+     [
+      10.3,
+      11.9,
+      1,
+      0.0083,
+      0
+     ],
+     [
+      27.8,
+      30.1,
+      2,
+      0.0249,
+      0
+     ],
+     [
+      3238.2,
+      3239.1,
+      3,
+      3.2248,
+      308
+     ],
+     [
+      3243.8,
+      3244.5,
+      4,
+      3.2415,
+      311
+     ],
+     [
+      6418.9,
+      6420.2,
+      5,
+      4.5,
+      480
+     ]
+    ]
+   },
+   "ticks": [
+    [
+     9.4,
+     0.0083,
+     0
+    ],
+    [
+     26.5,
+     0.0249,
+     0
+    ],
+    [
+     3237.5,
+     3.2248,
+     308
+    ],
+    [
+     3243.4,
+     3.2415,
+     311
+    ],
+    [
+     6418.4,
+     4.5,
+     480
+    ]
+   ],
+   "holdTicks": 0,
+   "maxAbs": {
+    "initial": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    },
+    "first": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0
+    },
+    "final": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    }
+   },
+   "sizes": {
+    "matrixScalars": 2560,
+    "camera": 98,
+    "orbit": 38,
+    "preset": 4
+   },
+   "stateEqual": true,
+   "counterAgreement": true
+  },
+  {
+   "pair": 3,
+   "arm": "batch",
+   "order": 1,
+   "action": "bottom",
+   "complete": true,
+   "viewerHash": "b78c7a762d542bf17833b5ae5322d4b958127b746355d7731147b88c5dba83ae",
+   "updates": [
+    [
+     3.4,
+     2,
+     240,
+     425.944553,
+     161,
+     4523166,
+     false
+    ]
+   ],
+   "trusted": true,
+   "readyToClickMs": 25066.4,
+   "handlerReturnMs": 3.6,
+   "firstPoseMs": 3.4,
+   "holdUpdates": null,
+   "observationMs": 25009.8,
+   "traceComplete": true,
+   "DrawFrame": [
+    15.994
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    16.555
+   ],
+   "Display::FrameDisplayed": [
+    3021.66
+   ],
+   "end": [
+    240,
+    2,
+    false,
+    false
+   ],
+   "rafIntervalsMs": {
+    "count": 1322,
+    "minimum": 5.5,
+    "median": 16.7,
+    "p95": 17,
+    "maximum": 2993.8
+   },
+   "rafGapsOver250Ms": [
+    [
+     29.1,
+     3022.9,
+     2993.8
+    ]
+   ],
+   "timerTicksInsideGaps": [
+    30
+   ],
+   "longGpuSchedulerMs": [
+    [
+     16.795,
+     3021.761,
+     3004.966
+    ]
+   ],
+   "render": {
+    "click": 1,
+    "throughUpdates": [
+     1
+    ],
+    "helper": 1,
+    "renderer": 1,
+    "threeFrameDelta": 1,
+    "suppressed": 3,
+    "firstChangedTick": null,
+    "atFirstChangedTick": null,
+    "singleSubmission": true,
+    "calls": [
+     [
+      0.7,
+      2.4,
+      0,
+      2,
+      240
+     ]
+    ]
+   },
+   "ticks": [],
+   "holdTicks": null,
+   "maxAbs": {
+    "initial": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    },
+    "first": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0
+    },
+    "final": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    }
+   },
+   "sizes": {
+    "matrixScalars": 2560,
+    "camera": 98,
+    "orbit": 38,
+    "preset": 4
+   },
+   "stateEqual": true,
+   "counterAgreement": true
+  },
+  {
+   "pair": 4,
+   "arm": "original",
+   "order": 0,
+   "action": "play",
+   "complete": true,
+   "viewerHash": "ca5508afe1e5db09b1cdcad82290173979cd2298000f3f27c2a5ea1aadb36a9b",
+   "updates": [
+    [
+     19.3,
+     0.009666,
+     0,
+     0.003661,
+     161,
+     4523166,
+     true
+    ],
+    [
+     35.6,
+     0.0263,
+     0,
+     0.00996,
+     161,
+     4523166,
+     true
+    ],
+    [
+     9850.2,
+     4.5,
+     480,
+     0,
+     161,
+     4523166,
+     false
+    ]
+   ],
+   "trusted": true,
+   "readyToClickMs": 25108.4,
+   "handlerReturnMs": 10.3,
+   "firstPoseMs": 19.3,
+   "playStopMs": 9850.4,
+   "hostPlayStopMs": 9850.242,
+   "holdUpdates": 0,
+   "observationMs": 25038.3,
+   "traceComplete": true,
+   "DrawFrame": [
+    29.341,
+    39.776,
+    9853.742,
+    13157.962
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    30.534,
+    9844.941,
+    13155.424,
+    16432.8
+   ],
+   "Display::FrameDisplayed": [
+    9843.984,
+    13153.674,
+    16431.105,
+    16437.954
+   ],
+   "stopToLastDisplayMs": 6587.554,
+   "end": [
+    480,
+    4.5,
+    false,
+    false
+   ],
+   "rafIntervalsMs": {
+    "count": 521,
+    "minimum": 7,
+    "median": 16.7,
+    "p95": 16.9,
+    "maximum": 9814.7
+   },
+   "rafGapsOver250Ms": [
+    [
+     35.7,
+     9850.4,
+     9814.7
+    ],
+    [
+     9850.4,
+     13156.1,
+     3305.7
+    ],
+    [
+     13156.1,
+     16433.1,
+     3277.0
+    ]
+   ],
+   "timerTicksInsideGaps": [
+    98,
+    33,
+    33
+   ],
+   "longGapPartsMs": [
+    [
+     9814.7,
+     0
+    ],
+    [
+     0,
+     3305.7
+    ],
+    [
+     0,
+     3277.0
+    ]
+   ],
+   "longGpuSchedulerMs": [
+    [
+     35.547,
+     9844.222,
+     9808.675
+    ],
+    [
+     9848.126,
+     13153.799,
+     3305.673
+    ],
+    [
+     13158.638,
+     16431.287,
+     3272.649
+    ]
+   ],
+   "render": {
+    "click": 2,
+    "throughUpdates": [
+     3,
+     4,
+     5
+    ],
+    "helper": 5,
+    "renderer": 5,
+    "threeFrameDelta": 5,
+    "suppressed": 0,
+    "firstChangedTick": 1,
+    "atFirstChangedTick": 1,
+    "singleSubmission": false,
+    "calls": [
+     [
+      0.6,
+      7.9,
+      0,
+      0,
+      0
+     ],
+     [
+      8,
+      9.8,
+      0,
+      0,
+      0
+     ],
+     [
+      17.6,
+      18.5,
+      1,
+      0.009666,
+      0
+     ],
+     [
+      32.4,
+      35.5,
+      2,
+      0.0263,
+      0
+     ],
+     [
+      9846.9,
+      9849.9,
+      3,
+      4.5,
+      480
+     ]
+    ]
+   },
+   "ticks": [
+    [
+     14.7,
+     0.009666,
+     0
+    ],
+    [
+     31.1,
+     0.0263,
+     0
+    ],
+    [
+     9846.3,
+     4.5,
+     480
+    ]
+   ],
+   "holdTicks": 0,
+   "maxAbs": {
+    "initial": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    },
+    "first": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0
+    },
+    "final": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    }
+   },
+   "sizes": {
+    "matrixScalars": 2560,
+    "camera": 98,
+    "orbit": 38,
+    "preset": 4
+   },
+   "stateEqual": true,
+   "counterAgreement": true
+  },
+  {
+   "pair": 4,
+   "arm": "original",
+   "order": 1,
+   "action": "bottom",
+   "complete": true,
+   "viewerHash": "ca5508afe1e5db09b1cdcad82290173979cd2298000f3f27c2a5ea1aadb36a9b",
+   "updates": [
+    [
+     4,
+     2,
+     240,
+     425.944553,
+     161,
+     4523166,
+     false
+    ]
+   ],
+   "trusted": true,
+   "readyToClickMs": 25066.9,
+   "handlerReturnMs": 4.4,
+   "firstPoseMs": 4,
+   "holdUpdates": null,
+   "observationMs": 25012,
+   "traceComplete": true,
+   "DrawFrame": [
+    16.028
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    16.445
+   ],
+   "Display::FrameDisplayed": [
+    10005.68
+   ],
+   "end": [
+    240,
+    2,
+    false,
+    false
+   ],
+   "rafIntervalsMs": {
+    "count": 904,
+    "minimum": 0.8,
+    "median": 16.7,
+    "p95": 17.0,
+    "maximum": 9978.7
+   },
+   "rafGapsOver250Ms": [
+    [
+     29,
+     10007.7,
+     9978.7
+    ]
+   ],
+   "timerTicksInsideGaps": [
+    100
+   ],
+   "longGpuSchedulerMs": [
+    [
+     16.642,
+     10005.831,
+     9989.189
+    ]
+   ],
+   "render": {
+    "click": 3,
+    "throughUpdates": [
+     3
+    ],
+    "helper": 3,
+    "renderer": 3,
+    "threeFrameDelta": 3,
+    "suppressed": 0,
+    "firstChangedTick": null,
+    "atFirstChangedTick": null,
+    "singleSubmission": false,
+    "calls": [
+     [
+      1.2,
+      2.2,
+      0,
+      2,
+      240
+     ],
+     [
+      2.4,
+      3,
+      0,
+      2,
+      240
+     ],
+     [
+      3,
+      4,
+      0,
+      2,
+      240
+     ]
+    ]
+   },
+   "ticks": [],
+   "holdTicks": null,
+   "maxAbs": {
+    "initial": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    },
+    "first": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0
+    },
+    "final": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    }
+   },
+   "sizes": {
+    "matrixScalars": 2560,
+    "camera": 98,
+    "orbit": 38,
+    "preset": 4
+   },
+   "stateEqual": true,
+   "counterAgreement": true
+  },
+  {
+   "pair": 5,
+   "arm": "extra",
+   "order": 0,
+   "action": "bottom",
+   "complete": true,
+   "viewerHash": "41f035ec42922afc311f5f8720459463691f5266a48dd5d6399324d09af793dd",
+   "updates": [
+    [
+     6.2,
+     2,
+     240,
+     425.944553,
+     161,
+     4523166,
+     false
+    ]
+   ],
+   "trusted": true,
+   "readyToClickMs": 25143.2,
+   "handlerReturnMs": 6.7,
+   "firstPoseMs": 6.2,
+   "holdUpdates": null,
+   "observationMs": 25024.7,
+   "traceComplete": true,
+   "DrawFrame": [
+    13.717
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    15.434
+   ],
+   "Display::FrameDisplayed": [
+    7047.107
+   ],
+   "end": [
+    240,
+    2,
+    false,
+    false
+   ],
+   "rafIntervalsMs": {
+    "count": 1082,
+    "minimum": 7.8,
+    "median": 16.7,
+    "p95": 17.0,
+    "maximum": 7025.8
+   },
+   "rafGapsOver250Ms": [
+    [
+     23.4,
+     7049.2,
+     7025.8
+    ]
+   ],
+   "timerTicksInsideGaps": [
+    70
+   ],
+   "longGpuSchedulerMs": [
+    [
+     21.618,
+     7047.588,
+     7025.97
+    ]
+   ],
+   "render": {
+    "click": 2,
+    "throughUpdates": [
+     2
+    ],
+    "helper": 2,
+    "renderer": 2,
+    "threeFrameDelta": 2,
+    "suppressed": 3,
+    "firstChangedTick": null,
+    "atFirstChangedTick": null,
+    "singleSubmission": false,
+    "calls": [
+     [
+      2.8,
+      5,
+      0,
+      2,
+      240
+     ],
+     [
+      5,
+      6,
+      0,
+      2,
+      240
+     ]
+    ]
+   },
+   "ticks": [],
+   "holdTicks": null,
+   "maxAbs": {
+    "initial": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    },
+    "first": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0
+    },
+    "final": {
+     "camera": 0.0,
+     "orbit": 0.0,
+     "preset": 0,
+     "pose": 0.0,
+     "endpoint": 0,
+     "vsKey": 0
+    }
+   },
+   "sizes": {
+    "matrixScalars": 2560,
+    "camera": 98,
+    "orbit": 38,
+    "preset": 4
+   },
+   "stateEqual": true,
+   "counterAgreement": true
+  }
+ ],
+ "batchMinusOriginal": [
+  {
+   "originalPair": 1,
+   "batchPair": 2,
+   "action": "bottom",
+   "order": 0,
+   "throughFirst": -2,
+   "totalCalls": -2,
+   "maxRafGapMs": -6522.5,
+   "firstDisplayMs": -6524.84,
+   "lastDisplayMs": -6524.84
+  },
+  {
+   "originalPair": 1,
+   "batchPair": 2,
+   "action": "play",
+   "order": 1,
+   "throughFirst": -2,
+   "totalCalls": 0,
+   "maxRafGapMs": -6703.8,
+   "firstDisplayMs": -7139.622,
+   "lastDisplayMs": 810.784,
+   "playStopMs": -3468.2,
+   "postStopMs": 4278.984
+  },
+  {
+   "originalPair": 4,
+   "batchPair": 3,
+   "action": "bottom",
+   "order": 1,
+   "throughFirst": -2,
+   "totalCalls": -2,
+   "maxRafGapMs": -6984.9,
+   "firstDisplayMs": -6984.02,
+   "lastDisplayMs": -6984.02
+  },
+  {
+   "originalPair": 4,
+   "batchPair": 3,
+   "action": "play",
+   "order": 0,
+   "throughFirst": -2,
+   "totalCalls": 0,
+   "maxRafGapMs": -6262.4,
+   "firstDisplayMs": -6609.397,
+   "lastDisplayMs": 308.207,
+   "playStopMs": -3428.4,
+   "postStopMs": 3736.607
+  }
+ ],
+ "stateEqual": true,
+ "counterAgreement": true,
+ "batchSingleSubmission": true,
+ "extraRenderDetected": true
+}
