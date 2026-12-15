@@ -10,7 +10,10 @@ import tempfile
 import zipfile
 from playwright.sync_api import sync_playwright
 
-archive, output = map(Path, sys.argv[1:])
+exact_only = sys.argv[3:] == ["--exact-only"]
+if sys.argv[3:] and not exact_only:
+    raise SystemExit("Unexpected arguments")
+archive, output = map(Path, sys.argv[1:3])
 report = {
     "zipSha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
     "baseCommit": "3b8ebf3f0bc864300eb6eed2d1e644ac2e5d598c",
@@ -27,7 +30,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     server = ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=root))
     Thread(target=server.serve_forever,daemon=True).start()
     origin = f"http://127.0.0.1:{server.server_port}/"
-    for negative in (False, True):
+    for negative in ((False,) if exact_only else (False, True)):
         browser = pw.chromium.launch(executable_path="/usr/bin/chromium",args=["--no-sandbox","--use-angle=swiftshader","--enable-unsafe-swiftshader"])
         if negative:
             replay = root/"replay-data.js"
