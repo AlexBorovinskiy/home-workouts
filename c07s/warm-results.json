@@ -1,0 +1,1788 @@
+[
+ {
+  "config": [
+   "e2ff8610f7ae7a05cd8df418d4fe26fcaa8c7ca2",
+   "4ed958ad87af63d93f3b952bd9983042b554972ccf9127e204ef995b795ccc35",
+   "cold",
+   "Linux",
+   "x86_64",
+   "156.0.8078.79",
+   {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "buffer": [
+     446,
+     308
+    ],
+    "context": {
+     "alpha": true,
+     "antialias": true,
+     "depth": true,
+     "desynchronized": false,
+     "failIfMajorPerformanceCaveat": false,
+     "powerPreference": "default",
+     "premultipliedAlpha": true,
+     "preserveDrawingBuffer": false,
+     "stencil": false,
+     "xrCompatible": false
+    },
+    "visibility": "visible"
+   }
+  ],
+  "completed": true,
+  "contextLost": false,
+  "trustedClick": true,
+  "armedMs": 12.599999999627471,
+  "clickToEndMs": 9958.099999999627,
+  "hostReceiptDeltaMs": 9960.599,
+  "endPlaybackTime": 4.5,
+  "observerRafCount": 4,
+  "rafWallGapsMs": {
+   "count": 3,
+   "minimum": 8.1,
+   "median": 13.3,
+   "p95": 9849.8,
+   "maximum": 9849.8
+  },
+  "updates": [
+   [
+    86.5,
+    0.07233000000018563,
+    2,
+    0.13229561845711543,
+    161,
+    4523166
+   ],
+   [
+    95,
+    0.08890000000018716,
+    4,
+    0.29147779492814074,
+    161,
+    4523166
+   ],
+   [
+    108.3,
+    0.10560000000018732,
+    5,
+    0.5465866825022829,
+    161,
+    4523166
+   ],
+   [
+    9957.6,
+    4.5,
+    480,
+    0,
+    161,
+    4523166
+   ]
+  ],
+  "observerRaf": [
+   [
+    87.1,
+    72.63,
+    0.07233000000018563
+   ],
+   [
+    95.2,
+    89.2,
+    0.08890000000018716
+   ],
+   [
+    108.5,
+    105.9,
+    0.10560000000018732
+   ],
+   [
+    9958.3,
+    9938.9,
+    4.5
+   ]
+  ],
+  "progressSteps": 4,
+  "firstUpdateMs": 86.5,
+  "lastUpdateMs": 9957.6,
+  "wallStepsMs": {
+   "count": 4,
+   "minimum": 8.5,
+   "median": 49.9,
+   "p95": 9849.3,
+   "maximum": 9849.3
+  },
+  "simulationStepsS": {
+   "count": 4,
+   "minimum": 0.01657,
+   "median": 0.044515,
+   "p95": 4.3944,
+   "maximum": 4.3944
+  },
+  "longestWallStep": [
+   9849.3,
+   4.3944,
+   0.10560000000018732,
+   4.5,
+   474
+  ],
+  "largestTimeJump": [
+   9849.3,
+   4.3944,
+   0.10560000000018732,
+   4.5,
+   474
+  ],
+  "skippedInteriorKeys": 476,
+  "windowCounts": {
+   "0.75-0.77": 0,
+   "1.8-2": 0,
+   "2-2.5": 0,
+   "2.5-2.7": 0,
+   "3.73-3.75": 0
+  },
+  "holdRafSamples": 0,
+  "traceComplete": true,
+  "duringClickToEnd": {
+   "FireAnimationFrame": [
+    83.556,
+    87.051,
+    92.025,
+    95.24,
+    106.308,
+    108.492,
+    9949.526
+   ],
+   "DrawFrame": [
+    93.519,
+    108.135,
+    9947.889
+   ],
+   "DirectRenderer::DrawFrame": [
+    93.111,
+    9948.036
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    93.363,
+    9948.26
+   ],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [
+    82.807,
+    9945.602
+   ],
+   "FramePresented": []
+  },
+  "afterEnd": {
+   "FireAnimationFrame": [
+    9958.312
+   ],
+   "DrawFrame": [],
+   "DirectRenderer::DrawFrame": [],
+   "SkiaRenderer::SwapBuffers": [],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [],
+   "FramePresented": []
+  },
+  "displayGapsMs": {
+   "count": 1,
+   "minimum": 9862.795,
+   "median": 9862.795,
+   "p95": 9862.795,
+   "maximum": 9862.795
+  },
+  "traceDurationMs": 9958.065,
+  "phase": "cold",
+  "initialState": {
+   "width": 480,
+   "height": 480,
+   "visibility": "visible",
+   "index": 0,
+   "t": 0,
+   "playing": false
+  },
+  "navigationMs": {
+   "loadMs": 4488.2,
+   "domMs": 4487.7,
+   "initialSubmittedMs": 4487.1,
+   "nowMs": 4518,
+   "click": 16965
+  },
+  "initialCallsAndTriangles": [
+   161,
+   4523166
+  ],
+  "readyToProbeInstalledMs": 12367.3,
+  "readyToClickMs": 12447,
+  "probeInstalledToClickMs": 79.7,
+  "loadToClickMs": 12476.8,
+  "beforeClickMs": {
+   "DrawFrame": [
+    -12468.632
+   ],
+   "DirectRenderer::DrawFrame": [
+    -6323.91,
+    -82.692,
+    -11.841
+   ],
+   "Display::FrameDisplayed": [
+    -6326.443,
+    -85.34,
+    -12.256
+   ],
+   "initial-submit": [
+    -12477.904
+   ]
+  }
+ },
+ {
+  "config": [
+   "e2ff8610f7ae7a05cd8df418d4fe26fcaa8c7ca2",
+   "4ed958ad87af63d93f3b952bd9983042b554972ccf9127e204ef995b795ccc35",
+   "repeat",
+   "Linux",
+   "x86_64",
+   "156.0.8078.79",
+   {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "buffer": [
+     446,
+     308
+    ],
+    "context": {
+     "alpha": true,
+     "antialias": true,
+     "depth": true,
+     "desynchronized": false,
+     "failIfMajorPerformanceCaveat": false,
+     "powerPreference": "default",
+     "premultipliedAlpha": true,
+     "preserveDrawingBuffer": false,
+     "stencil": false,
+     "xrCompatible": false
+    },
+    "visibility": "visible"
+   }
+  ],
+  "completed": true,
+  "contextLost": false,
+  "trustedClick": true,
+  "armedMs": 3.6000000005587935,
+  "clickToEndMs": 9865.400000000373,
+  "hostReceiptDeltaMs": 9866.629,
+  "endPlaybackTime": 4.5,
+  "observerRafCount": 3,
+  "rafWallGapsMs": {
+   "count": 2,
+   "minimum": 17.8,
+   "median": 4927.549999999999,
+   "p95": 9837.3,
+   "maximum": 9837.3
+  },
+  "updates": [
+   [
+    10.2,
+    0.007899999999807505,
+    0,
+    0.0029918311374209946,
+    161,
+    4523166
+   ],
+   [
+    27.9,
+    0.024499999999804345,
+    0,
+    0.009278463654179123,
+    161,
+    4523166
+   ],
+   [
+    9865.1,
+    4.5,
+    480,
+    0,
+    161,
+    4523166
+   ]
+  ],
+  "observerRaf": [
+   [
+    10.4,
+    8.2,
+    0.007899999999807505
+   ],
+   [
+    28.2,
+    24.8,
+    0.024499999999804345
+   ],
+   [
+    9865.5,
+    9857.8,
+    4.5
+   ]
+  ],
+  "progressSteps": 3,
+  "firstUpdateMs": 10.2,
+  "lastUpdateMs": 9865.1,
+  "wallStepsMs": {
+   "count": 3,
+   "minimum": 10.2,
+   "median": 17.7,
+   "p95": 9837.2,
+   "maximum": 9837.2
+  },
+  "simulationStepsS": {
+   "count": 3,
+   "minimum": 0.0079,
+   "median": 0.0166,
+   "p95": 4.4755,
+   "maximum": 4.4755
+  },
+  "longestWallStep": [
+   9837.2,
+   4.4755,
+   0.024499999999804345,
+   4.5,
+   479
+  ],
+  "largestTimeJump": [
+   9837.2,
+   4.4755,
+   0.024499999999804345,
+   4.5,
+   479
+  ],
+  "skippedInteriorKeys": 479,
+  "windowCounts": {
+   "0.75-0.77": 0,
+   "1.8-2": 0,
+   "2-2.5": 0,
+   "2.5-2.7": 0,
+   "3.73-3.75": 0
+  },
+  "holdRafSamples": 0,
+  "traceComplete": true,
+  "duringClickToEnd": {
+   "FireAnimationFrame": [
+    8.823,
+    10.354,
+    25.594,
+    28.198,
+    9862.596
+   ],
+   "DrawFrame": [
+    15.741,
+    31.76
+   ],
+   "DirectRenderer::DrawFrame": [
+    16.567,
+    9861.236
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    16.78,
+    9863.043
+   ],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [
+    9860.671
+   ],
+   "FramePresented": []
+  },
+  "afterEnd": {
+   "FireAnimationFrame": [
+    9865.457
+   ],
+   "DrawFrame": [
+    9870.508
+   ],
+   "DirectRenderer::DrawFrame": [],
+   "SkiaRenderer::SwapBuffers": [],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [],
+   "FramePresented": []
+  },
+  "displayGapsMs": null,
+  "traceDurationMs": 9865.322,
+  "phase": "repeat",
+  "initialState": {
+   "width": 480,
+   "height": 480,
+   "visibility": "visible",
+   "index": 0,
+   "t": 0,
+   "playing": false
+  },
+  "navigationMs": {
+   "loadMs": 4488.2,
+   "domMs": 4487.7,
+   "initialSubmittedMs": 4487.1,
+   "nowMs": 33898.4,
+   "click": 58944.4
+  },
+  "readyToProbeInstalledMs": 25025.4,
+  "readyToClickMs": 25046.0,
+  "probeInstalledToClickMs": 20.6,
+  "loadToClickMs": 54456.2,
+  "beforeClickMs": {
+   "DrawFrame": [
+    -21957.862
+   ],
+   "DirectRenderer::DrawFrame": [
+    -21960.759,
+    -21953.091
+   ],
+   "Display::FrameDisplayed": [
+    -21961.244,
+    -21953.282,
+    -12444.767
+   ],
+   "initial-submit": []
+  }
+ },
+ {
+  "config": [
+   "e2ff8610f7ae7a05cd8df418d4fe26fcaa8c7ca2",
+   "4ed958ad87af63d93f3b952bd9983042b554972ccf9127e204ef995b795ccc35",
+   "settled",
+   "Linux",
+   "x86_64",
+   "156.0.8078.79",
+   {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "buffer": [
+     446,
+     308
+    ],
+    "context": {
+     "alpha": true,
+     "antialias": true,
+     "depth": true,
+     "desynchronized": false,
+     "failIfMajorPerformanceCaveat": false,
+     "powerPreference": "default",
+     "premultipliedAlpha": true,
+     "preserveDrawingBuffer": false,
+     "stencil": false,
+     "xrCompatible": false
+    },
+    "visibility": "visible"
+   }
+  ],
+  "completed": true,
+  "contextLost": false,
+  "trustedClick": true,
+  "armedMs": 6.2999999998137355,
+  "clickToEndMs": 9746.5,
+  "hostReceiptDeltaMs": 9750.963,
+  "endPlaybackTime": 4.5,
+  "observerRafCount": 3,
+  "rafWallGapsMs": {
+   "count": 2,
+   "minimum": 16.7,
+   "median": 4867.3,
+   "p95": 9717.9,
+   "maximum": 9717.9
+  },
+  "updates": [
+   [
+    11.8,
+    0.006566000000375993,
+    0,
+    0.002486628259482256,
+    161,
+    4523166
+   ],
+   [
+    28.3,
+    0.023200000000372256,
+    0,
+    0.008786137011515455,
+    161,
+    4523166
+   ],
+   [
+    9746.2,
+    4.5,
+    480,
+    0,
+    161,
+    4523166
+   ]
+  ],
+  "observerRaf": [
+   [
+    12.1,
+    6.866,
+    0.006566000000375993
+   ],
+   [
+    28.8,
+    23.5,
+    0.023200000000372256
+   ],
+   [
+    9746.7,
+    9739.8,
+    4.5
+   ]
+  ],
+  "progressSteps": 3,
+  "firstUpdateMs": 11.8,
+  "lastUpdateMs": 9746.2,
+  "wallStepsMs": {
+   "count": 3,
+   "minimum": 11.8,
+   "median": 16.5,
+   "p95": 9717.9,
+   "maximum": 9717.9
+  },
+  "simulationStepsS": {
+   "count": 3,
+   "minimum": 0.006566,
+   "median": 0.016634,
+   "p95": 4.4768,
+   "maximum": 4.4768
+  },
+  "longestWallStep": [
+   9717.9,
+   4.4768,
+   0.023200000000372256,
+   4.5,
+   479
+  ],
+  "largestTimeJump": [
+   9717.9,
+   4.4768,
+   0.023200000000372256,
+   4.5,
+   479
+  ],
+  "skippedInteriorKeys": 479,
+  "windowCounts": {
+   "0.75-0.77": 0,
+   "1.8-2": 0,
+   "2-2.5": 0,
+   "2.5-2.7": 0,
+   "3.73-3.75": 0
+  },
+  "holdRafSamples": 0,
+  "traceComplete": true,
+  "duringClickToEnd": {
+   "FireAnimationFrame": [
+    8.224,
+    12.114,
+    25.341,
+    28.81,
+    9744.194
+   ],
+   "DrawFrame": [
+    21.238,
+    33.743
+   ],
+   "DirectRenderer::DrawFrame": [
+    21.692,
+    9743.439
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    22.567,
+    9743.659
+   ],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [
+    9742.881
+   ],
+   "FramePresented": []
+  },
+  "afterEnd": {
+   "FireAnimationFrame": [
+    9746.729
+   ],
+   "DrawFrame": [
+    9750.065
+   ],
+   "DirectRenderer::DrawFrame": [],
+   "SkiaRenderer::SwapBuffers": [],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [],
+   "FramePresented": []
+  },
+  "displayGapsMs": null,
+  "traceDurationMs": 9746.55,
+  "phase": "settled",
+  "initialState": {
+   "width": 480,
+   "height": 480,
+   "visibility": "visible",
+   "index": 0,
+   "t": 0,
+   "playing": false
+  },
+  "navigationMs": {
+   "loadMs": 7326.9,
+   "domMs": 7326.3,
+   "initialSubmittedMs": 7325.8,
+   "nowMs": 7390.5,
+   "click": 32471.3
+  },
+  "initialCallsAndTriangles": [
+   161,
+   4523166
+  ],
+  "readyToProbeInstalledMs": 25024.3,
+  "readyToClickMs": 25080.8,
+  "probeInstalledToClickMs": 56.5,
+  "loadToClickMs": 25144.4,
+  "beforeClickMs": {
+   "DrawFrame": [
+    -25134.867
+   ],
+   "DirectRenderer::DrawFrame": [
+    -24515.369,
+    -15421.929,
+    -15351.826
+   ],
+   "Display::FrameDisplayed": [
+    -24517.906,
+    -15422.797,
+    -15352.038,
+    -15263.876
+   ],
+   "initial-submit": [
+    -25145.473
+   ]
+  }
+ },
+ {
+  "config": [
+   "e2ff8610f7ae7a05cd8df418d4fe26fcaa8c7ca2",
+   "4ed958ad87af63d93f3b952bd9983042b554972ccf9127e204ef995b795ccc35",
+   "settled",
+   "Linux",
+   "x86_64",
+   "156.0.8078.79",
+   {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "buffer": [
+     446,
+     308
+    ],
+    "context": {
+     "alpha": true,
+     "antialias": true,
+     "depth": true,
+     "desynchronized": false,
+     "failIfMajorPerformanceCaveat": false,
+     "powerPreference": "default",
+     "premultipliedAlpha": true,
+     "preserveDrawingBuffer": false,
+     "stencil": false,
+     "xrCompatible": false
+    },
+    "visibility": "visible"
+   }
+  ],
+  "completed": true,
+  "contextLost": false,
+  "trustedClick": true,
+  "armedMs": 8,
+  "clickToEndMs": 9529.900000000373,
+  "hostReceiptDeltaMs": 9532.544,
+  "endPlaybackTime": 4.5,
+  "observerRafCount": 3,
+  "rafWallGapsMs": {
+   "count": 2,
+   "minimum": 16.2,
+   "median": 4757.150000000001,
+   "p95": 9498.1,
+   "maximum": 9498.1
+  },
+  "updates": [
+   [
+    15.2,
+    0.007199999999443207,
+    0,
+    0.0027267321757329386,
+    161,
+    4523166
+   ],
+   [
+    31.4,
+    0.023899999999443367,
+    0,
+    0.009051235972713765,
+    161,
+    4523166
+   ],
+   [
+    9529.4,
+    4.5,
+    480,
+    0,
+    161,
+    4523166
+   ]
+  ],
+  "observerRaf": [
+   [
+    15.7,
+    7.5,
+    0.007199999999443207
+   ],
+   [
+    31.9,
+    24.2,
+    0.023899999999443367
+   ],
+   [
+    9530,
+    9507.2,
+    4.5
+   ]
+  ],
+  "progressSteps": 3,
+  "firstUpdateMs": 15.2,
+  "lastUpdateMs": 9529.4,
+  "wallStepsMs": {
+   "count": 3,
+   "minimum": 15.2,
+   "median": 16.2,
+   "p95": 9498.0,
+   "maximum": 9498.0
+  },
+  "simulationStepsS": {
+   "count": 3,
+   "minimum": 0.0072,
+   "median": 0.0167,
+   "p95": 4.4761,
+   "maximum": 4.4761
+  },
+  "longestWallStep": [
+   9498.0,
+   4.4761,
+   0.023899999999443367,
+   4.5,
+   479
+  ],
+  "largestTimeJump": [
+   9498.0,
+   4.4761,
+   0.023899999999443367,
+   4.5,
+   479
+  ],
+  "skippedInteriorKeys": 479,
+  "windowCounts": {
+   "0.75-0.77": 0,
+   "1.8-2": 0,
+   "2-2.5": 0,
+   "2.5-2.7": 0,
+   "3.73-3.75": 0
+  },
+  "holdRafSamples": 0,
+  "traceComplete": true,
+  "duringClickToEnd": {
+   "FireAnimationFrame": [
+    11.202,
+    15.58,
+    25.033,
+    31.892,
+    9525.151
+   ],
+   "DrawFrame": [
+    21.683,
+    39.188
+   ],
+   "DirectRenderer::DrawFrame": [
+    24.814,
+    9524.049
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    25.073,
+    9526.606
+   ],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [
+    9523.265
+   ],
+   "FramePresented": []
+  },
+  "afterEnd": {
+   "FireAnimationFrame": [
+    9529.967
+   ],
+   "DrawFrame": [
+    9534.87
+   ],
+   "DirectRenderer::DrawFrame": [],
+   "SkiaRenderer::SwapBuffers": [],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [],
+   "FramePresented": []
+  },
+  "displayGapsMs": null,
+  "traceDurationMs": 9529.81,
+  "phase": "settled",
+  "initialState": {
+   "width": 480,
+   "height": 480,
+   "visibility": "visible",
+   "index": 0,
+   "t": 0,
+   "playing": false
+  },
+  "navigationMs": {
+   "loadMs": 4524.1,
+   "domMs": 4523.6,
+   "initialSubmittedMs": 4521.9,
+   "nowMs": 4579.3,
+   "click": 29681.3
+  },
+  "initialCallsAndTriangles": [
+   161,
+   4523166
+  ],
+  "readyToProbeInstalledMs": 25031.5,
+  "readyToClickMs": 25102.0,
+  "probeInstalledToClickMs": 70.5,
+  "loadToClickMs": 25157.2,
+  "beforeClickMs": {
+   "DrawFrame": [
+    -19607.706
+   ],
+   "DirectRenderer::DrawFrame": [
+    -19609.252,
+    -19601.666,
+    -12776.594,
+    -12664.896
+   ],
+   "Display::FrameDisplayed": [
+    -19609.608,
+    -19605.305,
+    -12777.801,
+    -12665.941,
+    -12650.463
+   ],
+   "initial-submit": [
+    -25159.457
+   ]
+  }
+ },
+ {
+  "config": [
+   "e2ff8610f7ae7a05cd8df418d4fe26fcaa8c7ca2",
+   "4ed958ad87af63d93f3b952bd9983042b554972ccf9127e204ef995b795ccc35",
+   "cold",
+   "Linux",
+   "x86_64",
+   "156.0.8078.79",
+   {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "buffer": [
+     446,
+     308
+    ],
+    "context": {
+     "alpha": true,
+     "antialias": true,
+     "depth": true,
+     "desynchronized": false,
+     "failIfMajorPerformanceCaveat": false,
+     "powerPreference": "default",
+     "premultipliedAlpha": true,
+     "preserveDrawingBuffer": false,
+     "stencil": false,
+     "xrCompatible": false
+    },
+    "visibility": "visible"
+   }
+  ],
+  "completed": true,
+  "contextLost": false,
+  "trustedClick": true,
+  "armedMs": 9.600000000558794,
+  "clickToEndMs": 9485.800000000745,
+  "hostReceiptDeltaMs": 9487.684,
+  "endPlaybackTime": 4.5,
+  "observerRafCount": 4,
+  "rafWallGapsMs": {
+   "count": 3,
+   "minimum": 5.4,
+   "median": 2008.8,
+   "p95": 7382.9,
+   "maximum": 7382.9
+  },
+  "updates": [
+   [
+    90.4,
+    0.0734000000001842,
+    2,
+    0.13870009053217094,
+    161,
+    4523166
+   ],
+   [
+    96.1,
+    0.09010000000018792,
+    4,
+    0.3084139631042372,
+    161,
+    4523166
+   ],
+   [
+    2104.7,
+    2.0900000000001846,
+    240,
+    425.94455304033505,
+    161,
+    4523166
+   ],
+   [
+    9485.6,
+    4.5,
+    480,
+    0,
+    161,
+    4523166
+   ]
+  ],
+  "observerRaf": [
+   [
+    90.8,
+    74.4,
+    0.0734000000001842
+   ],
+   [
+    96.2,
+    91.1,
+    0.09010000000018792
+   ],
+   [
+    2105,
+    2091.0,
+    2.0900000000001846
+   ],
+   [
+    9487.9,
+    9457.3,
+    4.5
+   ]
+  ],
+  "progressSteps": 4,
+  "firstUpdateMs": 90.4,
+  "lastUpdateMs": 9485.6,
+  "wallStepsMs": {
+   "count": 4,
+   "minimum": 5.7,
+   "median": 1049.5,
+   "p95": 7380.9,
+   "maximum": 7380.9
+  },
+  "simulationStepsS": {
+   "count": 4,
+   "minimum": 0.0167,
+   "median": 1.03665,
+   "p95": 2.41,
+   "maximum": 2.41
+  },
+  "longestWallStep": [
+   7380.9,
+   2.41,
+   2.0900000000001846,
+   4.5,
+   239
+  ],
+  "largestTimeJump": [
+   7380.9,
+   2.41,
+   2.0900000000001846,
+   4.5,
+   239
+  ],
+  "skippedInteriorKeys": 476,
+  "windowCounts": {
+   "0.75-0.77": 0,
+   "1.8-2": 0,
+   "2-2.5": 1,
+   "2.5-2.7": 0,
+   "3.73-3.75": 0
+  },
+  "holdRafSamples": 1,
+  "traceComplete": true,
+  "duringClickToEnd": {
+   "FireAnimationFrame": [
+    87.865,
+    90.716,
+    93.878,
+    96.175,
+    2101.912,
+    2104.949,
+    9481.89
+   ],
+   "DrawFrame": [
+    95.931,
+    2100.09,
+    9484.762
+   ],
+   "DirectRenderer::DrawFrame": [
+    86.465,
+    2099.78,
+    9475.482
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    86.734,
+    2099.983,
+    9475.873
+   ],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [
+    86.122,
+    2099.441,
+    9469.919
+   ],
+   "FramePresented": []
+  },
+  "afterEnd": {
+   "FireAnimationFrame": [
+    9487.812
+   ],
+   "DrawFrame": [],
+   "DirectRenderer::DrawFrame": [],
+   "SkiaRenderer::SwapBuffers": [],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [],
+   "FramePresented": []
+  },
+  "displayGapsMs": {
+   "count": 2,
+   "minimum": 2013.319,
+   "median": 4691.8985,
+   "p95": 7370.478,
+   "maximum": 7370.478
+  },
+  "traceDurationMs": 9485.788,
+  "phase": "cold",
+  "initialState": {
+   "width": 480,
+   "height": 480,
+   "visibility": "visible",
+   "index": 0,
+   "t": 0,
+   "playing": false
+  },
+  "navigationMs": {
+   "loadMs": 3986.5,
+   "domMs": 3986,
+   "initialSubmittedMs": 3985.3,
+   "nowMs": 4026.5,
+   "click": 17049.3
+  },
+  "initialCallsAndTriangles": [
+   161,
+   4523166
+  ],
+  "readyToProbeInstalledMs": 12952.1,
+  "readyToClickMs": 13022.8,
+  "probeInstalledToClickMs": 70.7,
+  "loadToClickMs": 13062.8,
+  "beforeClickMs": {
+   "DrawFrame": [
+    -13049.989,
+    -7.166
+   ],
+   "DirectRenderer::DrawFrame": [
+    -13047.116,
+    -117.36,
+    -76.919,
+    -22.96
+   ],
+   "Display::FrameDisplayed": [
+    -118.066,
+    -78.319,
+    -25.653
+   ],
+   "initial-submit": [
+    -13064.023
+   ]
+  }
+ },
+ {
+  "config": [
+   "e2ff8610f7ae7a05cd8df418d4fe26fcaa8c7ca2",
+   "4ed958ad87af63d93f3b952bd9983042b554972ccf9127e204ef995b795ccc35",
+   "repeat",
+   "Linux",
+   "x86_64",
+   "156.0.8078.79",
+   {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "buffer": [
+     446,
+     308
+    ],
+    "context": {
+     "alpha": true,
+     "antialias": true,
+     "depth": true,
+     "desynchronized": false,
+     "failIfMajorPerformanceCaveat": false,
+     "powerPreference": "default",
+     "premultipliedAlpha": true,
+     "preserveDrawingBuffer": false,
+     "stencil": false,
+     "xrCompatible": false
+    },
+    "visibility": "visible"
+   }
+  ],
+  "completed": true,
+  "contextLost": false,
+  "trustedClick": true,
+  "armedMs": 3.1000000005587935,
+  "clickToEndMs": 10555.900000000373,
+  "hostReceiptDeltaMs": 10557.016,
+  "endPlaybackTime": 4.5,
+  "observerRafCount": 3,
+  "rafWallGapsMs": {
+   "count": 2,
+   "minimum": 17.0,
+   "median": 5271.25,
+   "p95": 10525.5,
+   "maximum": 10525.5
+  },
+  "updates": [
+   [
+    12.3,
+    0.010265999999447217,
+    0,
+    0.0038878656273238603,
+    161,
+    4523166
+   ],
+   [
+    30.6,
+    0.02689999999944348,
+    0,
+    0.010187374379357059,
+    161,
+    4523166
+   ],
+   [
+    10555.6,
+    4.5,
+    480,
+    0,
+    161,
+    4523166
+   ]
+  ],
+  "observerRaf": [
+   [
+    13.9,
+    10.566,
+    0.010265999999447217
+   ],
+   [
+    30.9,
+    27.2,
+    0.02689999999944348
+   ],
+   [
+    10556.4,
+    10543.5,
+    4.5
+   ]
+  ],
+  "progressSteps": 3,
+  "firstUpdateMs": 12.3,
+  "lastUpdateMs": 10555.6,
+  "wallStepsMs": {
+   "count": 3,
+   "minimum": 12.3,
+   "median": 18.3,
+   "p95": 10525.0,
+   "maximum": 10525.0
+  },
+  "simulationStepsS": {
+   "count": 3,
+   "minimum": 0.010266,
+   "median": 0.016634,
+   "p95": 4.4731,
+   "maximum": 4.4731
+  },
+  "longestWallStep": [
+   10525.0,
+   4.4731,
+   0.02689999999944348,
+   4.5,
+   479
+  ],
+  "largestTimeJump": [
+   10525.0,
+   4.4731,
+   0.02689999999944348,
+   4.5,
+   479
+  ],
+  "skippedInteriorKeys": 479,
+  "windowCounts": {
+   "0.75-0.77": 0,
+   "1.8-2": 0,
+   "2-2.5": 0,
+   "2.5-2.7": 0,
+   "3.73-3.75": 0
+  },
+  "holdRafSamples": 0,
+  "traceComplete": true,
+  "duringClickToEnd": {
+   "FireAnimationFrame": [
+    10.99,
+    13.737,
+    27.97,
+    30.78,
+    10551.346
+   ],
+   "DrawFrame": [
+    16.39,
+    33.462
+   ],
+   "DirectRenderer::DrawFrame": [
+    16.735,
+    10550.998
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    16.946,
+    10551.196
+   ],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [
+    10547.862
+   ],
+   "FramePresented": []
+  },
+  "afterEnd": {
+   "FireAnimationFrame": [
+    10556.312
+   ],
+   "DrawFrame": [
+    10590.715
+   ],
+   "DirectRenderer::DrawFrame": [],
+   "SkiaRenderer::SwapBuffers": [],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [],
+   "FramePresented": []
+  },
+  "displayGapsMs": null,
+  "traceDurationMs": 10555.812,
+  "phase": "repeat",
+  "initialState": {
+   "width": 480,
+   "height": 480,
+   "visibility": "visible",
+   "index": 0,
+   "t": 0,
+   "playing": false
+  },
+  "navigationMs": {
+   "loadMs": 3986.5,
+   "domMs": 3986,
+   "initialSubmittedMs": 3985.3,
+   "nowMs": 33144.7,
+   "click": 58194.8
+  },
+  "readyToProbeInstalledMs": 25025.3,
+  "readyToClickMs": 25050.1,
+  "probeInstalledToClickMs": 24.8,
+  "loadToClickMs": 54208.3,
+  "beforeClickMs": {
+   "DrawFrame": [
+    -21760.178
+   ],
+   "DirectRenderer::DrawFrame": [
+    -21777.865,
+    -21760.218
+   ],
+   "Display::FrameDisplayed": [
+    -21782.187,
+    -21762.086,
+    -12342.614
+   ],
+   "initial-submit": []
+  }
+ },
+ {
+  "config": [
+   "e2ff8610f7ae7a05cd8df418d4fe26fcaa8c7ca2",
+   "4ed958ad87af63d93f3b952bd9983042b554972ccf9127e204ef995b795ccc35",
+   "immediate",
+   "Linux",
+   "x86_64",
+   "156.0.8078.79",
+   {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "buffer": [
+     446,
+     308
+    ],
+    "context": {
+     "alpha": true,
+     "antialias": true,
+     "depth": true,
+     "desynchronized": false,
+     "failIfMajorPerformanceCaveat": false,
+     "powerPreference": "default",
+     "premultipliedAlpha": true,
+     "preserveDrawingBuffer": false,
+     "stencil": false,
+     "xrCompatible": false
+    },
+    "visibility": "visible"
+   }
+  ],
+  "completed": true,
+  "contextLost": false,
+  "trustedClick": true,
+  "armedMs": 4,
+  "clickToEndMs": 13072.799999999814,
+  "hostReceiptDeltaMs": 13073.725,
+  "endPlaybackTime": 4.5,
+  "observerRafCount": 4,
+  "rafWallGapsMs": {
+   "count": 3,
+   "minimum": 10.1,
+   "median": 41.1,
+   "p95": 9550.4,
+   "maximum": 9550.4
+  },
+  "updates": [
+   [
+    3470.5,
+    3.452427999999813,
+    362,
+    225.93210419777185,
+    161,
+    4523166
+   ],
+   [
+    3480.6,
+    3.4690999999998127,
+    364,
+    219.98458721208723,
+    161,
+    4523166
+   ],
+   [
+    3522.4,
+    3.502399999999813,
+    367,
+    208.1037547772818,
+    161,
+    4523166
+   ],
+   [
+    13072.6,
+    4.5,
+    480,
+    0,
+    161,
+    4523166
+   ]
+  ],
+  "observerRaf": [
+   [
+    3471.4,
+    3452.828,
+    3.452427999999813
+   ],
+   [
+    3481.5,
+    3469.5,
+    3.4690999999998127
+   ],
+   [
+    3522.6,
+    3502.8,
+    3.502399999999813
+   ],
+   [
+    13073,
+    13069.1,
+    4.5
+   ]
+  ],
+  "progressSteps": 4,
+  "firstUpdateMs": 3470.5,
+  "lastUpdateMs": 13072.6,
+  "wallStepsMs": {
+   "count": 4,
+   "minimum": 10.1,
+   "median": 1756.15,
+   "p95": 9550.2,
+   "maximum": 9550.2
+  },
+  "simulationStepsS": {
+   "count": 4,
+   "minimum": 0.016672,
+   "median": 0.5154500000000001,
+   "p95": 3.452428,
+   "maximum": 3.452428
+  },
+  "longestWallStep": [
+   9550.2,
+   0.9976,
+   3.502399999999813,
+   4.5,
+   112
+  ],
+  "largestTimeJump": [
+   3470.5,
+   3.452428,
+   0,
+   3.452427999999813,
+   361
+  ],
+  "skippedInteriorKeys": 476,
+  "windowCounts": {
+   "0.75-0.77": 0,
+   "1.8-2": 0,
+   "2-2.5": 0,
+   "2.5-2.7": 0,
+   "3.73-3.75": 0
+  },
+  "holdRafSamples": 0,
+  "traceComplete": true,
+  "duringClickToEnd": {
+   "FireAnimationFrame": [
+    3465.57,
+    3471.229,
+    3477.337,
+    3481.37,
+    3520.654,
+    3522.552,
+    13069.656
+   ],
+   "DrawFrame": [
+    3481.905,
+    3520.548,
+    13071.406
+   ],
+   "DirectRenderer::DrawFrame": [
+    3464.452,
+    3519.308,
+    13063.776
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    3464.699,
+    3519.484,
+    13063.957
+   ],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [
+    3463.858,
+    3519.0,
+    13059.402
+   ],
+   "FramePresented": []
+  },
+  "afterEnd": {
+   "FireAnimationFrame": [
+    13072.977
+   ],
+   "DrawFrame": [],
+   "DirectRenderer::DrawFrame": [],
+   "SkiaRenderer::SwapBuffers": [],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [],
+   "FramePresented": []
+  },
+  "displayGapsMs": {
+   "count": 2,
+   "minimum": 55.142,
+   "median": 4797.772,
+   "p95": 9540.402,
+   "maximum": 9540.402
+  },
+  "traceDurationMs": 13072.815,
+  "phase": "immediate",
+  "initialState": {
+   "width": 480,
+   "height": 480,
+   "visibility": "visible",
+   "index": 0,
+   "t": 0,
+   "playing": false
+  },
+  "navigationMs": {
+   "loadMs": 4209.2,
+   "domMs": 4208.7,
+   "initialSubmittedMs": 4208,
+   "nowMs": 4245.5,
+   "click": 14196.8
+  },
+  "initialCallsAndTriangles": [
+   161,
+   4523166
+  ],
+  "readyToProbeInstalledMs": 4.5,
+  "readyToClickMs": 9951.3,
+  "probeInstalledToClickMs": 9946.8,
+  "loadToClickMs": 9987.6,
+  "beforeClickMs": {
+   "DrawFrame": [
+    -9968.852
+   ],
+   "DirectRenderer::DrawFrame": [
+    -9985.37,
+    -20.459
+   ],
+   "Display::FrameDisplayed": [
+    -24.127
+   ],
+   "initial-submit": [
+    -9988.858
+   ]
+  }
+ },
+ {
+  "config": [
+   "e2ff8610f7ae7a05cd8df418d4fe26fcaa8c7ca2",
+   "4ed958ad87af63d93f3b952bd9983042b554972ccf9127e204ef995b795ccc35",
+   "immediate",
+   "Linux",
+   "x86_64",
+   "156.0.8078.79",
+   {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "buffer": [
+     446,
+     308
+    ],
+    "context": {
+     "alpha": true,
+     "antialias": true,
+     "depth": true,
+     "desynchronized": false,
+     "failIfMajorPerformanceCaveat": false,
+     "powerPreference": "default",
+     "premultipliedAlpha": true,
+     "preserveDrawingBuffer": false,
+     "stencil": false,
+     "xrCompatible": false
+    },
+    "visibility": "visible"
+   }
+  ],
+  "completed": true,
+  "contextLost": false,
+  "trustedClick": true,
+  "armedMs": 18.799999999813735,
+  "clickToEndMs": 9623.899999999441,
+  "hostReceiptDeltaMs": 9623.141,
+  "endPlaybackTime": 4.5,
+  "observerRafCount": 4,
+  "rafWallGapsMs": {
+   "count": 3,
+   "minimum": 8.3,
+   "median": 95.6,
+   "p95": 9468.8,
+   "maximum": 9468.8
+  },
+  "updates": [
+   [
+    51.4,
+    0.03400000000056025,
+    0,
+    0.012876235275502353,
+    161,
+    4523166
+   ],
+   [
+    59.9,
+    0.050700000000556855,
+    1,
+    0.036927078325293,
+    161,
+    4523166
+   ],
+   [
+    155.4,
+    0.13400000000056167,
+    8,
+    1.0297792075312948,
+    161,
+    4523166
+   ],
+   [
+    9623.2,
+    4.5,
+    480,
+    0,
+    161,
+    4523166
+   ]
+  ],
+  "observerRaf": [
+   [
+    51.7,
+    34.4,
+    0.03400000000056025
+   ],
+   [
+    60,
+    51.1,
+    0.050700000000556855
+   ],
+   [
+    155.6,
+    134.4,
+    0.13400000000056167
+   ],
+   [
+    9624.4,
+    9584,
+    4.5
+   ]
+  ],
+  "progressSteps": 4,
+  "firstUpdateMs": 51.4,
+  "lastUpdateMs": 9623.2,
+  "wallStepsMs": {
+   "count": 4,
+   "minimum": 8.5,
+   "median": 73.45,
+   "p95": 9467.8,
+   "maximum": 9467.8
+  },
+  "simulationStepsS": {
+   "count": 4,
+   "minimum": 0.0167,
+   "median": 0.05865,
+   "p95": 4.366,
+   "maximum": 4.366
+  },
+  "longestWallStep": [
+   9467.8,
+   4.366,
+   0.13400000000056167,
+   4.5,
+   471
+  ],
+  "largestTimeJump": [
+   9467.8,
+   4.366,
+   0.13400000000056167,
+   4.5,
+   471
+  ],
+  "skippedInteriorKeys": 477,
+  "windowCounts": {
+   "0.75-0.77": 0,
+   "1.8-2": 0,
+   "2-2.5": 0,
+   "2.5-2.7": 0,
+   "3.73-3.75": 0
+  },
+  "holdRafSamples": 0,
+  "traceComplete": true,
+  "duringClickToEnd": {
+   "FireAnimationFrame": [
+    48.769,
+    51.715,
+    54.968,
+    60.091,
+    152.487,
+    155.573,
+    9585.111
+   ],
+   "DrawFrame": [
+    59.754,
+    154.942,
+    9621.094
+   ],
+   "DirectRenderer::DrawFrame": [
+    46.817,
+    151.677,
+    9583.464
+   ],
+   "SkiaRenderer::SwapBuffers": [
+    47.01,
+    151.87,
+    9583.735
+   ],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [
+    46.058,
+    151.078,
+    9581.244
+   ],
+   "FramePresented": []
+  },
+  "afterEnd": {
+   "FireAnimationFrame": [
+    9624.415
+   ],
+   "DrawFrame": [],
+   "DirectRenderer::DrawFrame": [],
+   "SkiaRenderer::SwapBuffers": [],
+   "AnimationFrame::Presentation": [],
+   "Display::FrameDisplayed": [],
+   "FramePresented": []
+  },
+  "displayGapsMs": {
+   "count": 2,
+   "minimum": 105.02,
+   "median": 4767.593,
+   "p95": 9430.166,
+   "maximum": 9430.166
+  },
+  "traceDurationMs": 9623.967,
+  "phase": "immediate",
+  "initialState": {
+   "width": 480,
+   "height": 480,
+   "visibility": "visible",
+   "index": 0,
+   "t": 0,
+   "playing": false
+  },
+  "navigationMs": {
+   "loadMs": 3751.5,
+   "domMs": 3751.1,
+   "initialSubmittedMs": 3750.5,
+   "nowMs": 3798.1,
+   "click": 16858.5
+  },
+  "initialCallsAndTriangles": [
+   161,
+   4523166
+  ],
+  "readyToProbeInstalledMs": 34.2,
+  "readyToClickMs": 13060.4,
+  "probeInstalledToClickMs": 13026.2,
+  "loadToClickMs": 13107.0,
+  "beforeClickMs": {
+   "DrawFrame": [
+    -13092.968,
+    -9.783
+   ],
+   "DirectRenderer::DrawFrame": [
+    -13086.767,
+    -37.171,
+    -19.13
+   ],
+   "Display::FrameDisplayed": [
+    -39.992,
+    -19.807
+   ],
+   "initial-submit": [
+    -13107.91
+   ]
+  }
+ }
+]
