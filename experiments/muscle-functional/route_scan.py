@@ -74,14 +74,14 @@ def scan(R, frames, muscles, S, label):
         for mu in muscles:
             L, poly, eng = mtu.path_length(R, mu, pose); items = R['muscles'][mu]['path']
             syn = 'SYNTHETIC' in str(R.get('status', '')).upper()
-            ends = {0: (declared(R, items[0], syn, HASH), 0), len(poly) - 2: (declared(R, items[-1], syn, HASH), -1)}; hits, excl = [], []
+            ends = [(0, declared(R, items[0], syn, HASH), 0), (len(poly) - 2, declared(R, items[-1], syn, HASH), -1)]; hits, excl = [], []   # list, not dict: a one-segment path has both endpoints on segment 0 (ANATOMY #7731122382)
             for k in range(len(poly) - 1):
                 for m in S:
                     X, tri = hits_on_segment(poly[k], poly[k + 1], T[m]); keep = np.ones(len(X), bool)
-                    for kk, ((dm, rad, src), e) in ends.items():
+                    for kk, (dm, rad, src), e in ends:
                         if k != kk or m not in dm: continue
-                        dist = np.linalg.norm(X - poly[e], axis=1)
-                        ok = np.array([(dm[m] is None or int(j) in dm[m]) for j in tri], bool) & ((dist <= rad) if rad is not None else True)
+                        dist = np.linalg.norm(X - poly[e], axis=1); other = np.linalg.norm(X - poly[-1 - e], axis=1)   # e=0 -> other end -1; e=-1 -> other end 0
+                        ok = np.array([(dm[m] is None or int(j) in dm[m]) for j in tri], bool) & ((dist <= rad) if rad is not None else True) & (dist <= other)   # attribution: an endpoint excuses only hits nearer to it than to the other path end
                         for j, dd in zip(tri[ok & keep], dist[ok & keep]): excl.append(dict(segment=k, mesh=m, face=int(j), endpoint='origin' if e == 0 else 'insertion', dist_mm=float(dd * 1000), reason=src))
                         keep &= ~ok
                     if keep.any(): hits.append(dict(segment=k, mesh=m, body=MESHES[m], crossings=int(keep.sum()), faces=[int(j) for j in tri[keep]][:20],
@@ -106,7 +106,19 @@ def selftest(S, F):
     TT = (S['tibia'][0] @ M[:3, :3].T + M[:3, 3])[S['tibia'][2]]; P0w, P1w = (M[:3, :3] @ term[0] + M[:3, 3]), (M[:3, :3] @ term[1] + M[:3, 3])
     _, hit_faces = hits_on_segment(P0w, P1w, TT); hf = [int(j) for j in hit_faces]
     other = [j for j in range(len(TT)) if j not in hf][:5]
-    cases = {'synthetic_fallback_terminal_not_counted': (reg(term, status='SYNTHETIC ONLY'), False),
+    a, b = v + 0.0005 * n, v - 0.2 * n; Xh, fh = hits_on_segment(M[:3, :3] @ a + M[:3, 3], M[:3, :3] @ b + M[:3, 3], TT)
+    o = np.argsort(np.linalg.norm(Xh - (M[:3, :3] @ a + M[:3, 3]), axis=1)); f_in, f_out = int(fh[o[0]]), int(fh[o[-1]])
+    Xl = (Xh[o[-1]] - M[:3, 3]) @ M[:3, :3]; ins2 = Xl + 0.0005 * (b - a) / np.linalg.norm(b - a)          # just beyond the exit (tibia local)
+    def reg2(do, di):
+        Rr = reg([a, ins2]); P = Rr['points']
+        if do is not None: P['p0']['declared_contact'] = dict(meshes={'tibia': dict(faces=do, mesh_sha256=HASH['tibia'])})
+        if di is not None: P['p1']['declared_contact'] = dict(meshes={'tibia': dict(faces=di, mesh_sha256=HASH['tibia'])})
+        return Rr
+    cases = {'registered_two_point_both_declared_not_counted': (reg2([f_in], [f_out]), False),
+             'registered_two_point_origin_only_counted': (reg2([f_in], None), True),
+             'registered_two_point_insertion_only_counted': (reg2(None, [f_out]), True),
+             'registered_two_point_swapped_faces_counted': (reg2([f_out], [f_in]), True),
+             'synthetic_fallback_terminal_not_counted': (reg(term, status='SYNTHETIC ONLY'), False),
              'registered_absent_declaration_counted': (reg(term), True),
              'registered_explicit_empty_counted': (reg(term, dict(meshes={})), True),
              'registered_declared_face_not_counted': (reg(term, dict(meshes={'tibia': dict(faces=hf, mesh_sha256=HASH['tibia'])})), False),

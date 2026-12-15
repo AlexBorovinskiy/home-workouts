@@ -55,6 +55,26 @@
   }
  },
  "selftest": {
+  "registered_two_point_both_declared_not_counted": {
+   "expected": false,
+   "flagged": false,
+   "ok": true
+  },
+  "registered_two_point_origin_only_counted": {
+   "expected": true,
+   "flagged": true,
+   "ok": true
+  },
+  "registered_two_point_insertion_only_counted": {
+   "expected": true,
+   "flagged": true,
+   "ok": true
+  },
+  "registered_two_point_swapped_faces_counted": {
+   "expected": true,
+   "flagged": true,
+   "ok": true
+  },
   "synthetic_fallback_terminal_not_counted": {
    "expected": false,
    "flagged": false,
