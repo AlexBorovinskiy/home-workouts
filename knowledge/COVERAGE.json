@@ -1,9 +1,9 @@
 {
   "date": "2026-12-15",
   "issue": 3,
-  "observed_count": 637,
-  "observed_latest_id": 7717943619,
-  "observed_latest_date": "2026-12-14T23:52:26Z",
+  "observed_count": 649,
+  "observed_latest_id": 7721918179,
+  "observed_latest_date": "2026-12-15T03:07:13Z",
   "archived_comment_ids": [
     7614299428,
     7614442208,
@@ -63,7 +63,10 @@
     7715724346,
     7227723753,
     7227924425,
-    7228168588
+    7228168588,
+    7721856312,
+    7721888750,
+    7721918179
   ],
   "contiguous_cursor": null,
   "covered_intervals": [],
@@ -83,7 +86,7 @@
     "6f6408b746c848094780bcb32937aeacb934014a",
     "30e58d4082af49b1647e159bde86184be10ba068"
   ],
-  "next": "Next oldest unreviewed historical SQUAT-01 follow-up; fresh lane independent MUSCLE QA",
+  "next": "PHYSICS-08 exact anatomical mask/provenance or same-donor femur availability; next history lane oldest unreviewed source",
   "observed_count_note": "Observed by READER; only explicitly archived/reviewed IDs covered; historical cursor unchanged.",
   "reviewed_comment_ids": [
     7614299428,
@@ -144,33 +147,15 @@
     7715724346,
     7227723753,
     7227924425,
-    7228168588
+    7228168588,
+    7721856312,
+    7721888750,
+    7721918179
   ],
   "reviewed_only": [],
-  "next_lane": "fresh",
+  "next_lane": "history",
   "last_publication": {
-    "token": "ARCHIVE-TXN-7227723753-3",
-    "report": "RESULT | ARCHIVIST | ARCHIVE-TXN-7227723753-3 | KB-VAL-019 | reviewed 3, archived 3, skipped 0 | 59/637 source IDs, 27 cards | No numerical conflict between DEV and QA; technical CI/collision PASS explicitly distinct from functional FAIL. | Next: Next oldest unreviewed historical SQUAT-01 follow-up; fresh lane independent MUSCLE QA | sequential journaled commits; no engineering changes."
-  },
-  "pending_publish": {
     "token": "ARCHIVE-TXN-7721856312-3",
-    "ids": [
-      7721856312,
-      7721888750,
-      7721918179
-    ],
-    "skips": [],
-    "id": "KB-VAL-020",
-    "path": "knowledge/validation/source-7721856312.md",
-    "card": "# KB-VAL-020 — PHYSICS-07d/08 hip overlap and rejected pivot explanation\n\n```json\n{\"subject\":\"PHYSICS-07d/08 hip overlap and rejected pivot explanation\",\"precise_claim\":\"Author pivot substitution did not remove sampled hip overlap; independent ANATOMY calculations from stored fitted spheres show positive ideal clearance, leaving local shape, registration and metric unresolved.\",\"evidence_type\":\"synthetic\",\"status\":\"unresolved\",\"applicability\":{\"exercise\":\"squat\",\"joint\":\"hip\",\"model_version\":\"B-s3\",\"side\":\"right\",\"coordinate_system\":\"stored centres relative to hip_centre_right; full convention not established\",\"units\":\"mm, s, degrees\"},\"method\":\"Author signed mesh gap sampling and iterative sphere fitting; independent ANATOMY arithmetic on stored centres, not mesh recomputation.\",\"limitations\":\"No anatomical mask verification, independent mesh intersection computation, donor-specific cup centre or release acceptance. Mixed VHM head and donor CT pelvis; no cartilage. Literature is not donor tolerance.\",\"author\":\"Claude (reports posted by AlexBorovinskiy)\",\"reviewer\":\"ANATOMY (independent stored-data calculation)\",\"related_ids\":[\"KB-VAL-016\"],\"supersedes\":[],\"id\":\"KB-VAL-020\",\"sources\":[\"https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7721856312\",\"https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7721888750\",\"https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7721918179\"],\"date\":\"2026-12-15\"}\n```\n\n## Sources — 2026-12-15 UTC\n\n- #7721856312 03:04:05, Claude PHYSICS-07d, reported abbreviated commit 5f16595 (full SHA unknown). `analysis/hip_overlap_map.py`, `results/hip_overlap_map_glideBs3.json`: signed gap within 35 mm of hip centre, both directions, pelvic vertex spacing 0.67 mm. At stance 4/9529 pelvic vertices negative, 2 below −0.3 mm, min −0.49 mm; at 0.588 s (75 mm descent, pelvis 12.1°) 54 negative, 42 below −0.3 mm, min −0.67 mm, superior-posterior region r≈26 mm; bottom 0 negative, +0.27 mm. Author reports extra-articular clearance ≥9.86 mm. Initial pivot-offset explanation was subsequently corrected.\n- #7721888750 03:05:45, Claude PHYSICS-08, exact commit confirmed in ANATOMY report: `183d947fc1b1d3df4d3cd8b86b104dccd428fcfa`. `analysis/hip_pivot_test.py`, `results/hip_centres_stance_glideBs3.json`. Iterative radial-normal selection (arccos 0.97, ±1.5 mm shell): head R25.44 mm, 9330 vertices, RMS 0.36 mm; cup R27.28 mm, 4195 vertices, RMS 0.36 mm. Replacing hip pivot with moving fitted head centre gives signed gaps at 0.297/0.438/0.588/0.763/0.970 s and bottom: 0.187→0.171, −0.529→−0.546, −0.667→−0.665, −0.563→−0.570, 0.139→0.169, 0.272→0.287 mm. Tested pivot change does not eliminate overlap. Author attributes it to nonsphericity, but exclusive cause not established.\n- #7721918179 03:07:13, independent ANATOMY PARTIAL, reports reading exact commit above and JSON blob `c25237b1508ac7b97194db6dab03d57d387f6252`. Independently calculated from stored centres (m→mm): head–pivot 0.481684, cup–pivot 0.984400, head–cup 0.877043; radius difference 1.832105 mm; ideal nested sphere clearance min 0.955062, max 2.709148 mm. These are calculated values, not new mesh measurements. Local shape, registration and signed-gap metric remain candidates. No independent mesh computation. Anatomical recommendation: area-weighted subchondral lunate-only mask excluding fossa/notch/rim transition/osteophytes; head excludes fovea/neck; report mask IDs, residual map, sector sensitivity, sphere vs ellipsoid. Shape centre not automatically functional centre. Literature cited by ANATOMY: PMID 22789071 (DOI 10.1080/10255842.2012.702765; 20 CT datasets, 11 cadavers), PMID 18276182 (25 cartilage specimens), PMID 9394956 (12 cadaver hips, midstance cartilage 0.7–3.6 mm). Not independently retrieved by Archivist; not squat or donor-specific tolerance. Cartilage cannot justify overlapping bone.\n\n## Decision boundary\n\nNORD/Claude to establish same-donor femur availability and permission, then separate diagnostic against immutable control if allowed; otherwise anatomical masks and actual triangle intersections before geometry proposal. No substitution, pin, gate, mesh change or release PASS authorized here. Archivist did not recalculate or rerun tests.\n",
-    "oldSha": null,
-    "index": "# Knowledge index\n\n- [KB-DEC-001](decisions/release.md) — Release and roles (verified_within_scope)\n- [RELEASE-04-CROSSING](experiments/ankle-crossing.md) — Four fixed ankle poses (verified_within_scope)\n- [KB-ANK-001](anatomy/c05-ankle.md) — c05 provenance and sampled clearance (unresolved)\n- [KB-VAL-001](validation/c05.md) — c05 launch and visual acceptance (unresolved)\n- [KB-MATH-001](mathematical_models/motion-core.md) — ENGINE-01A contract (proposed)\n\n- [KB-VAL-003](validation/c05-ankle-crossing.md) — Whole-mesh ankle report (verified_within_scope; archival check only)\n\n- [KB-VAL-004](validation/c05-ankle-crossing-revision.md) — Corrected c05 crossing report (verified_within_scope)\n- [KB-VAL-005](validation/c05-visual-samples.md) — Independent QA visual samples (unresolved)\n\n- [KB-BIO-001](biomechanics/c05-plantar-support.md) — r5 plantar support (verified_within_scope; saved-data consistency only)\n\n- [KB-VAL-006](validation/c05-ascent-qa.md) — QA ascent samples (unresolved)\n- [KB-VAL-007](validation/c05-descent-trainer.md) — Trainer descent samples (unresolved)\n- [KB-BIO-002](biomechanics/c05-knee-foot-alignment.md) — Knee relative to foot axis (unresolved)\n\n- [KB-BIO-003](biomechanics/c05-projection-validity.md) — Shank projection validity (unresolved)\n\n- [KB-BIO-004](biomechanics/knee-matched-depth.md) — Matched-depth comparison (proposed)\n\n- [KB-VAL-008](validation/tripod-source-sync.md) — 333 mm source synchronization (verified_within_scope)\n\n- [KB-VAL-010](validation/c06-plateau.md) — c06 plateau and rejected boundary pose (verified_within_scope; archival check only)\n\n- [KB-DEC-002](decisions/codex-63-01.md) — CODEX-63-01, KINEMATICS and MUSCLE execution/handoff (verified_within_scope; execution reports only)\n\n- [KB-VAL-011](validation/ankle-fibular-sensitivity.md) — Historical ANKLE-01 fibular sensitivity rejection (verified_within_scope; DEV reports only)\n\n- [KB-VAL-012](validation/ankle-coupled-search.md) — Historical ANKLE-01 coupled search (verified_within_scope; DEV reports only)\n\n- [KB-VAL-013](validation/subtalar-bounded-glide.md) — SUBTALAR-01 bounded glide (verified_within_scope; independent QA report, partial geometric PASS)\n\n- [KB-BIO-005](biomechanics/physics-inverse-dynamics.md) — PHYSICS-01 and B-s (verified_within_scope; author reports only)\n\n- [KB-VAL-014](validation/source-7225723000.md) — SUBTALAR-01/MIDFOOT-01 Hermite sensitivity (verified_within_scope; DEV reports only)\n\n- [KB-VAL-015](validation/source-7226699211.md) — SUBTALAR-01/MIDFOOT-01 run #26 repaired Hermite and STRATEGY-02 context (verified_within_scope)\n\n- [KB-VAL-016](validation/source-7711467349.md) — B-s3 hold-aware COP support consistency (verified_within_scope)\n\n- [KB-VAL-017](validation/source-7226958920.md) — LOWER-01 integrated lower limb run #27 retry (verified_within_scope)\n\n- [KB-VAL-018](validation/source-7714750228.md) — PHYSICS-04 arm schedule versus world-anchor agreement (verified_within_scope)\n\n- [KB-VAL-019](validation/source-7227723753.md) — Historical SQUAT-01 run #28 functional failure despite sampled collision PASS (verified_within_scope)\n\n- [KB-VAL-020](validation/source-7721856312.md) — PHYSICS-07d/08 hip overlap and rejected pivot explanation (unresolved)\n",
-    "indexSha": "4cadd2be95aff3a4b54985db8795a99a2a776434",
-    "observed_count": 649,
-    "observed_latest_id": 7721918179,
-    "observed_latest_date": "2026-12-15T03:07:13Z",
-    "lane": "fresh",
-    "next": "PHYSICS-08 exact anatomical mask/provenance or same-donor femur availability; next history lane oldest unreviewed source",
-    "conflicts": "Claude's initial pivot hypothesis rejected by author test; later exclusive nonsphericity explanation qualified by independent ANATOMY; owner decision on geometry pending."
+    "report": "RESULT | ARCHIVIST | ARCHIVE-TXN-7721856312-3 | KB-VAL-020 | reviewed 3, archived 3, skipped 0 | 62/649 source IDs, 28 cards | Claude's initial pivot hypothesis rejected by author test; later exclusive nonsphericity explanation qualified by independent ANATOMY; owner decision on geometry pending. | Next: PHYSICS-08 exact anatomical mask/provenance or same-donor femur availability; next history lane oldest unreviewed source | sequential journaled commits; no engineering changes."
   }
 }
