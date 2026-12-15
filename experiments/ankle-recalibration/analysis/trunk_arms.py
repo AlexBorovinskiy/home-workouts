@@ -24,7 +24,7 @@ def com_x(f,th,flex):
     legs_x=f['com'][0]*(M['hat']+M['thigh']+M['shank'])-M['hat']*(H[0]+HAT_COM*np.sin(np.radians(f['pelvis']['trunk_pitch_deg'])))
     u=unit_trunk(th); sh=H+SH_LEN*u
     if flex is None: armdir=-u                                                   # arms along the trunk (the leg solve's HAT)
-    else: a=np.radians(flex); armdir=np.array([np.sin(a)*1.0,-np.cos(a),0.0])   # world-referenced shoulder flexion
+    else: a=np.radians(flex); armdir=np.array([np.sin(a)*1.0,-np.cos(a),0.0])   # world-referenced arm angle from vertical-down (+ forward); NOT trunk-relative: shoulder_flexion_deg is this world angle (legacy name), shoulder_flexion_rel_trunk_deg = world + trunk pitch (TRAINER #7746196136)
     arm=sh+ARM_COM*armdir; ht=H+X_HT*u
     return (legs_x+M['ht']*ht[0]+M['arms']*arm[0])/(M['hat']+M['thigh']+M['shank']), sh, sh+ARM_LEN*armdir
 fr=F['frames']; D=max(f['pelvis_drop_mm'] for f in fr)   # all 337 rows (descent, bottom with hold_until, ascent)
@@ -36,7 +36,7 @@ for f in fr:
         try: th=brentq(g,-30,80)
         except ValueError: th=float('nan')
         _,sh,hand=com_x(f,th,flex) if th==th else (0,np.zeros(3),np.zeros(3))
-        rows.append(dict(t=f['t'],direction=f['direction'],hold_until=f.get('hold_until'),drop_mm=f['pelvis_drop_mm'],schedule=sched,shoulder_flexion_deg=flex if flex is not None else 'along_trunk',trunk_pitch_deg=th,trunk_pitch_legs_deg=th0,
+        rows.append(dict(t=f['t'],direction=f['direction'],hold_until=f.get('hold_until'),drop_mm=f['pelvis_drop_mm'],schedule=sched,shoulder_flexion_deg=flex if flex is not None else 'along_trunk',arm_world_angle_deg=(flex if flex is not None else -th),shoulder_flexion_rel_trunk_deg=((flex + th) if flex is not None else 0.0),trunk_pitch_deg=th,trunk_pitch_legs_deg=th0,
                          shoulder=sh.tolist(),hand=hand.tolist()))
 def last(s): return max([r for r in rows if r['schedule']==s],key=lambda r:r['drop_mm'])
 summ={s:dict(bottom_trunk_pitch_deg=last(s)['trunk_pitch_deg'],legs_solve_trunk_deg=last(s)['trunk_pitch_legs_deg'],shoulder_bottom=last(s)['shoulder'],hand_bottom=last(s)['hand']) for s in ('arms_hanging','arms_forward_ramp','arms_forward_full')}
