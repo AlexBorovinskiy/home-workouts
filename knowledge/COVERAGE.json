@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "issue": 3,
-  "observed_count": 628,
-  "observed_latest_id": 7715724346,
-  "observed_latest_date": "2026-12-14T22:16:28Z",
+  "observed_count": 637,
+  "observed_latest_id": 7717943619,
+  "observed_latest_date": "2026-12-14T23:52:26Z",
   "archived_comment_ids": [
     7614299428,
     7614442208,
@@ -60,7 +60,10 @@
     7227361736,
     7227687789,
     7714750228,
-    7715724346
+    7715724346,
+    7227723753,
+    7227924425,
+    7228168588
   ],
   "contiguous_cursor": null,
   "covered_intervals": [],
@@ -80,7 +83,7 @@
     "6f6408b746c848094780bcb32937aeacb934014a",
     "30e58d4082af49b1647e159bde86184be10ba068"
   ],
-  "next": "Historical oldest unreviewed source; retain #7715489576 for separate MUSCLE-01A anatomy package",
+  "next": "Next oldest unreviewed historical SQUAT-01 follow-up; fresh lane independent MUSCLE QA",
   "observed_count_note": "Observed by READER; only explicitly archived/reviewed IDs covered; historical cursor unchanged.",
   "reviewed_comment_ids": [
     7614299428,
@@ -138,33 +141,15 @@
     7227361736,
     7227687789,
     7714750228,
-    7715724346
+    7715724346,
+    7227723753,
+    7227924425,
+    7228168588
   ],
   "reviewed_only": [],
-  "next_lane": "history",
+  "next_lane": "fresh",
   "last_publication": {
-    "token": "ARCHIVE-TXN-7714750228-2",
-    "report": "RESULT | ARCHIVIST | ARCHIVE-TXN-7714750228-2 | KB-VAL-018 | reviewed 2, archived 2, skipped 0 | 56/628 source IDs, 26 cards | QA reports world-anchor mismatch despite direction agreement; Nord/Codex Lead to verify rendered anchors; no browser PASS. | Next: Historical oldest unreviewed source; retain #7715489576 for separate MUSCLE-01A anatomy package | sequential journaled commits; no engineering changes."
-  },
-  "pending_publish": {
     "token": "ARCHIVE-TXN-7227723753-3",
-    "ids": [
-      7227723753,
-      7227924425,
-      7228168588
-    ],
-    "skips": [],
-    "id": "KB-VAL-019",
-    "path": "knowledge/validation/source-7227723753.md",
-    "card": "# KB-VAL-019 — Historical SQUAT-01 run #28 functional failure despite sampled collision PASS\n\n```json\n{\"subject\":\"Historical SQUAT-01 run #28 functional failure despite sampled collision PASS\",\"precise_claim\":\"Independent QA reported 0/16 diagnostic passes, zero accepted prefix, straight knees and gross reference-plane penetration; sampled collision PASS does not establish squat usability.\",\"evidence_type\":\"synthetic\",\"status\":\"verified_within_scope\",\"applicability\":{\"exercise\":\"squat\",\"joint\":\"bilateral hip/knee/ankle/subtalar\",\"model_version\":\"877c1fd9e00fd4768a5a0e91f91f93b3227e2b19\",\"side\":\"bilateral\",\"coordinate_system\":\"heel and first/fifth metatarsal horizontal reference plane\",\"units\":\"mm, degrees\"},\"method\":\"Archive DEV diagnostic specification and results plus independent QA artifact parsing and visual inspection report.\",\"limitations\":\"Historical calculated geometry only; no true sole contact, balance, tissue deformation, continuous motion, ascent or validated spine movement; no archivist recalculation.\",\"author\":\"DEV (AlexBorovinskiy account)\",\"reviewer\":\"QA (AlexBorovinskiy account)\",\"related_ids\":[\"KB-VAL-017\"],\"supersedes\":[],\"id\":\"KB-VAL-019\",\"sources\":[\"https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7227723753\",\"https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7227924425\",\"https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7228168588\"],\"date\":\"2026-12-15\"}\n```\n\n## Sources and scope\nAll three comments dated 2026-11-27, SHA `877c1fd9e00fd4768a5a0e91f91f93b3227e2b19`. DEV #7227723753 (20:39:59Z) specified 16 descending frames, 250 mm pelvis drop, 90 mm rearward, 25° rigid trunk lean, bilateral bounded six-parameter IK, 102 same-side pairs per leg and 441 cross-leg pairs. The 10 mm landmark criterion was exploratory, not clinical. Runtime initially unknown.\n\n## Independent QA\nQA #7227924425 (20:52:41Z) reported independently downloading artifact 15230299392 from run 46065167006, job 140728615692; SHA256 matched API `c8461f148c44dca29a2830c517140a55f34811b9000a22537ef9cd665922e2b2`. Parsed squat-audit.json and inspected 15 renders (5 depths × 3 views). 0/16 diagnostic passes, acceptedPrefixFrames=0; knees 0° throughout, ankle R23/L21°. Frame 1 errors R14.46/L13.71 mm; frame 16 errors R235.32/L234.90 mm, bone minima R−232.17/L−231.94 mm, slide R56.65/L55.16 mm. Images corroborated straight knees and penetration. No sampled same-side/cross-leg hit frames; functional FAIL despite sampled collision PASS. #27 geometric result not invalidated, but not exercise validation.\n\n## Author report and hypotheses\nDEV #7228168588 (21:08:14Z) corroborated numerical failure and technical CI PASS, reported standing subtalar −15° both and eventual +9/+8, ankle saturation. DEV did not inspect renders that turn. Local IK minimum, seed and incompatible standing target are hypotheses, not established causes. QA proposed FK knee perturbation, valid standing solution and seeded multistart; DEV proposed jointly solving pelvis and bilateral support and stopping at first infeasible stage without extending angle bounds or translating feet independently. These are proposed next steps, not verified fixes.\n\nNo new run or recalculation by Archivist. Calculated model geometry is not measured physical contact or balance. No ascent, true sole surface, tissue deformation or continuous motion validation. Historical functional blocker only, not a claim about current model.\n",
-    "oldSha": null,
-    "index": "# Knowledge index\n\n- [KB-DEC-001](decisions/release.md) — Release and roles (verified_within_scope)\n- [RELEASE-04-CROSSING](experiments/ankle-crossing.md) — Four fixed ankle poses (verified_within_scope)\n- [KB-ANK-001](anatomy/c05-ankle.md) — c05 provenance and sampled clearance (unresolved)\n- [KB-VAL-001](validation/c05.md) — c05 launch and visual acceptance (unresolved)\n- [KB-MATH-001](mathematical_models/motion-core.md) — ENGINE-01A contract (proposed)\n\n- [KB-VAL-003](validation/c05-ankle-crossing.md) — Whole-mesh ankle report (verified_within_scope; archival check only)\n\n- [KB-VAL-004](validation/c05-ankle-crossing-revision.md) — Corrected c05 crossing report (verified_within_scope)\n- [KB-VAL-005](validation/c05-visual-samples.md) — Independent QA visual samples (unresolved)\n\n- [KB-BIO-001](biomechanics/c05-plantar-support.md) — r5 plantar support (verified_within_scope; saved-data consistency only)\n\n- [KB-VAL-006](validation/c05-ascent-qa.md) — QA ascent samples (unresolved)\n- [KB-VAL-007](validation/c05-descent-trainer.md) — Trainer descent samples (unresolved)\n- [KB-BIO-002](biomechanics/c05-knee-foot-alignment.md) — Knee relative to foot axis (unresolved)\n\n- [KB-BIO-003](biomechanics/c05-projection-validity.md) — Shank projection validity (unresolved)\n\n- [KB-BIO-004](biomechanics/knee-matched-depth.md) — Matched-depth comparison (proposed)\n\n- [KB-VAL-008](validation/tripod-source-sync.md) — 333 mm source synchronization (verified_within_scope)\n\n- [KB-VAL-010](validation/c06-plateau.md) — c06 plateau and rejected boundary pose (verified_within_scope; archival check only)\n\n- [KB-DEC-002](decisions/codex-63-01.md) — CODEX-63-01, KINEMATICS and MUSCLE execution/handoff (verified_within_scope; execution reports only)\n\n- [KB-VAL-011](validation/ankle-fibular-sensitivity.md) — Historical ANKLE-01 fibular sensitivity rejection (verified_within_scope; DEV reports only)\n\n- [KB-VAL-012](validation/ankle-coupled-search.md) — Historical ANKLE-01 coupled search (verified_within_scope; DEV reports only)\n\n- [KB-VAL-013](validation/subtalar-bounded-glide.md) — SUBTALAR-01 bounded glide (verified_within_scope; independent QA report, partial geometric PASS)\n\n- [KB-BIO-005](biomechanics/physics-inverse-dynamics.md) — PHYSICS-01 and B-s (verified_within_scope; author reports only)\n\n- [KB-VAL-014](validation/source-7225723000.md) — SUBTALAR-01/MIDFOOT-01 Hermite sensitivity (verified_within_scope; DEV reports only)\n\n- [KB-VAL-015](validation/source-7226699211.md) — SUBTALAR-01/MIDFOOT-01 run #26 repaired Hermite and STRATEGY-02 context (verified_within_scope)\n\n- [KB-VAL-016](validation/source-7711467349.md) — B-s3 hold-aware COP support consistency (verified_within_scope)\n\n- [KB-VAL-017](validation/source-7226958920.md) — LOWER-01 integrated lower limb run #27 retry (verified_within_scope)\n\n- [KB-VAL-018](validation/source-7714750228.md) — PHYSICS-04 arm schedule versus world-anchor agreement (verified_within_scope)\n\n- [KB-VAL-019](validation/source-7227723753.md) — Historical SQUAT-01 run #28 functional failure despite sampled collision PASS (verified_within_scope)\n",
-    "indexSha": "cc9507c275a5fc5c3b8370831f40eff4ef7d564d",
-    "observed_count": 637,
-    "observed_latest_id": 7717943619,
-    "observed_latest_date": "2026-12-14T23:52:26Z",
-    "lane": "history",
-    "next": "Next oldest unreviewed historical SQUAT-01 follow-up; fresh lane independent MUSCLE QA",
-    "conflicts": "No numerical conflict between DEV and QA; technical CI/collision PASS explicitly distinct from functional FAIL."
+    "report": "RESULT | ARCHIVIST | ARCHIVE-TXN-7227723753-3 | KB-VAL-019 | reviewed 3, archived 3, skipped 0 | 59/637 source IDs, 27 cards | No numerical conflict between DEV and QA; technical CI/collision PASS explicitly distinct from functional FAIL. | Next: Next oldest unreviewed historical SQUAT-01 follow-up; fresh lane independent MUSCLE QA | sequential journaled commits; no engineering changes."
   }
 }
