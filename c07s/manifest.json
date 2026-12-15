@@ -1,0 +1,468 @@
+{
+  "build": "c07s diagnostic",
+  "source": "37f43f8822f8504c379a03f24c4a7acb0d34f2b9",
+  "blobs": {
+    "squat_frames": "af2ecb306e64e439389fb40684bd9c12d6551e62",
+    "trunk_arms": "d5c28d59b0721ae26d10e26864ff89c01281a6d7",
+    "lumbopelvic": "927a26701a0df3745af8883f4e6c0c3f0e82038f"
+  },
+  "parent": "30aaeb8ba7ce7d840b0dad693869e99fc9aeda10",
+  "base": "3b8ebf3f0bc864300eb6eed2d1e644ac2e5d598c",
+  "registration": "30e58d4082af49b1647e159bde86184be10ba068",
+  "frames": 481,
+  "meshCount": 160,
+  "floorY": -0.9638010885490839,
+  "depthMm": 425.94455304033505,
+  "arm": "arms_forward_ramp",
+  "lumbar": "candidate",
+  "hip": "Known pre-rig overlap; cause unknown. No release acceptance.",
+  "lowerMatrices": 20202,
+  "forefootSourceMatrices": 962,
+  "plantedMeshes": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "returnPairs": 240,
+  "exactReturnMeshes": 160,
+  "unchangedViewer": true,
+  "unchangedGeometryShards": 13,
+  "maxRegisteredErrorMm": {
+    "shoulder": 1.1443916996305594e-13,
+    "hand": 2.3714374201337735e-13,
+    "links": 7.410741937918042e-14
+  },
+  "negativeControlsMm": {
+    "absoluteTrunkShoulder": 14.219840686958374,
+    "absoluteTrunkHand": 14.219840686958374,
+    "advanceBeforeRotation": 10.087642346470188
+  },
+  "keySecants": [
+    {
+      "key": 114,
+      "start": 1.0177077854490537,
+      "end": 1.030073189294792,
+      "mmPerS": 357.0285454310414,
+      "kneeDegPerS": 67.99577927732172
+    },
+    {
+      "key": 115,
+      "start": 1.030073189294792,
+      "end": 1.0426409595433488,
+      "mmPerS": 356.7969846542088,
+      "kneeDegPerS": 67.39697437584168
+    },
+    {
+      "key": 116,
+      "start": 1.0426409595433488,
+      "end": 1.0463717970871265,
+      "mmPerS": 356.60241222073245,
+      "kneeDegPerS": 67.00908229492656
+    },
+    {
+      "key": 117,
+      "start": 1.0463717970871265,
+      "end": 1.0501131791132816,
+      "mmPerS": 356.56666999040283,
+      "kneeDegPerS": 66.82022799390893
+    },
+    {
+      "key": 238,
+      "start": 1.876208418765953,
+      "end": 1.912813243230413,
+      "mmPerS": 51.11883243864051,
+      "kneeDegPerS": 6.829700829264371
+    },
+    {
+      "key": 239,
+      "start": 1.912813243230413,
+      "end": 2.0,
+      "mmPerS": 21.020659286494094,
+      "kneeDegPerS": 2.8674079557826437
+    },
+    {
+      "key": 240,
+      "start": 2.5,
+      "end": 2.587186756769587,
+      "mmPerS": -21.020659286494094,
+      "kneeDegPerS": -2.8674079557826437
+    },
+    {
+      "key": 241,
+      "start": 2.587186756769587,
+      "end": 2.6237915812340473,
+      "mmPerS": -51.1188324386402,
+      "kneeDegPerS": -6.82970082926433
+    },
+    {
+      "key": 362,
+      "start": 3.4498868208867184,
+      "end": 3.4536282029128733,
+      "mmPerS": -356.566669990424,
+      "kneeDegPerS": -66.8202279939129
+    },
+    {
+      "key": 363,
+      "start": 3.4536282029128733,
+      "end": 3.457359040456651,
+      "mmPerS": -356.60241222071124,
+      "kneeDegPerS": -67.00908229492258
+    },
+    {
+      "key": 364,
+      "start": 3.457359040456651,
+      "end": 3.469926810705208,
+      "mmPerS": -356.7969846542088,
+      "kneeDegPerS": -67.39697437584168
+    },
+    {
+      "key": 365,
+      "start": 3.469926810705208,
+      "end": 3.482292214550946,
+      "mmPerS": -357.0285454310478,
+      "kneeDegPerS": -67.99577927732294
+    }
+  ],
+  "traceSamples": 105,
+  "mirrorMaxElement20Hz": 7.771561172376096e-16,
+  "browserProbes": [
+    {
+      "t": 0,
+      "depthMm": 0,
+      "left": 0,
+      "u": 0,
+      "shoulderMm": 1.3877787807814457e-14,
+      "handMm": 3.925231146709438e-14,
+      "linksMm": 3.1031676915590914e-14
+    },
+    {
+      "t": 1.030073189294792,
+      "depthMm": 219.6895836455224,
+      "left": 115,
+      "u": 0,
+      "shoulderMm": 2.7755575615628914e-14,
+      "handMm": 1.2412670766236365e-13,
+      "linksMm": 3.469446951953614e-14
+    },
+    {
+      "t": 1.0363570744190704,
+      "depthMm": 221.93165490977833,
+      "left": 115,
+      "u": 0.5,
+      "shoulderMm": 0.0019268373959675036,
+      "handMm": 0.004670654300891465,
+      "linksMm": 3.050276418364262e-05
+    },
+    {
+      "t": 1.0426409595433488,
+      "depthMm": 224.1737261740343,
+      "left": 116,
+      "u": 0,
+      "shoulderMm": 2.7755575615628914e-14,
+      "handMm": 1.1102230246251565e-13,
+      "linksMm": 3.1031676915590914e-14
+    },
+    {
+      "t": 1.0445063783152375,
+      "depthMm": 224.83893900789167,
+      "left": 116,
+      "u": 0.49999999999997025,
+      "shoulderMm": 0.00016967275169930415,
+      "handMm": 0.0004111417056000765,
+      "linksMm": 2.6933852769299455e-06
+    },
+    {
+      "t": 1.0463717970871265,
+      "depthMm": 225.5041518417491,
+      "left": 117,
+      "u": 0,
+      "shoulderMm": 2.7755575615628914e-14,
+      "handMm": 5.551115123125783e-14,
+      "linksMm": 2.7755575615628914e-14
+    },
+    {
+      "t": 1.894510830998183,
+      "depthMm": 423.17623198786487,
+      "left": 238,
+      "u": 0.500000000000003,
+      "shoulderMm": 0.0003356039211387251,
+      "handMm": 0.000813298878066965,
+      "linksMm": 7.147800546774714e-05
+    },
+    {
+      "t": 1.912813243230413,
+      "depthMm": 424.11182993198713,
+      "left": 239,
+      "u": 0,
+      "shoulderMm": 2.907926436840384e-14,
+      "handMm": 5.2909066017292616e-14,
+      "linksMm": 3.1031676915590914e-14
+    },
+    {
+      "t": 1.9564066216152065,
+      "depthMm": 425.02819148616106,
+      "left": 239,
+      "u": 0.5,
+      "shoulderMm": 0.00032194931855719286,
+      "handMm": 0.0007801981248355684,
+      "linksMm": 7.152912859470944e-05
+    },
+    {
+      "t": 1.999,
+      "depthMm": 425.9235323810486,
+      "left": 239,
+      "u": 0.9885303681768707,
+      "shoulderMm": 1.4686133682551395e-05,
+      "handMm": 3.5365133057424167e-05,
+      "linksMm": 3.235748283336811e-06
+    },
+    {
+      "t": 2,
+      "depthMm": 425.94455304033505,
+      "left": 240,
+      "u": 0,
+      "shoulderMm": 2.7809732887839817e-14,
+      "handMm": 1.2836953722228372e-13,
+      "linksMm": 5.721958498152797e-14
+    },
+    {
+      "t": 2.05,
+      "depthMm": 425.94455304033505,
+      "left": 240,
+      "u": 0,
+      "shoulderMm": 2.7809732887839817e-14,
+      "handMm": 1.2836953722228372e-13,
+      "linksMm": 5.721958498152797e-14
+    },
+    {
+      "t": 2.25,
+      "depthMm": 425.94455304033505,
+      "left": 240,
+      "u": 0,
+      "shoulderMm": 2.7809732887839817e-14,
+      "handMm": 1.2836953722228372e-13,
+      "linksMm": 5.721958498152797e-14
+    },
+    {
+      "t": 2.45,
+      "depthMm": 425.94455304033505,
+      "left": 240,
+      "u": 0,
+      "shoulderMm": 2.7809732887839817e-14,
+      "handMm": 1.2836953722228372e-13,
+      "linksMm": 5.721958498152797e-14
+    },
+    {
+      "t": 2.5,
+      "depthMm": 425.94455304033505,
+      "left": 240,
+      "u": 0,
+      "shoulderMm": 2.7809732887839817e-14,
+      "handMm": 1.2836953722228372e-13,
+      "linksMm": 5.721958498152797e-14
+    },
+    {
+      "t": 2.501,
+      "depthMm": 425.9235323810486,
+      "left": 240,
+      "u": 0.011469631823129312,
+      "shoulderMm": 1.4686133682551395e-05,
+      "handMm": 3.5365133057424167e-05,
+      "linksMm": 3.235748283336811e-06
+    },
+    {
+      "t": 2.5435933783847933,
+      "depthMm": 425.0281914861611,
+      "left": 240,
+      "u": 0.49999999999999745,
+      "shoulderMm": 0.0003219493185868311,
+      "handMm": 0.0007801981249365796,
+      "linksMm": 7.152912856654119e-05
+    },
+    {
+      "t": 2.587186756769587,
+      "depthMm": 424.11182993198713,
+      "left": 241,
+      "u": 0,
+      "shoulderMm": 2.907926436840384e-14,
+      "handMm": 5.2909066017292616e-14,
+      "linksMm": 3.1031676915590914e-14
+    },
+    {
+      "t": 2.6,
+      "depthMm": 423.4568318982961,
+      "left": 241,
+      "u": 0.3500424716652718,
+      "shoulderMm": 0.0003054246487162458,
+      "handMm": 0.0007401415661853092,
+      "linksMm": 6.504784580497412e-05
+    },
+    {
+      "t": 2.6054891690018174,
+      "depthMm": 423.1762319878648,
+      "left": 241,
+      "u": 0.5000000000000061,
+      "shoulderMm": 0.000335603921186775,
+      "handMm": 0.0008132988779536388,
+      "linksMm": 7.147800549479714e-05
+    },
+    {
+      "t": 3.4536282029128733,
+      "depthMm": 225.5041518417491,
+      "left": 363,
+      "u": 0,
+      "shoulderMm": 2.7755575615628914e-14,
+      "handMm": 5.551115123125783e-14,
+      "linksMm": 2.7755575615628914e-14
+    },
+    {
+      "t": 3.455493621684762,
+      "depthMm": 224.83893900789178,
+      "left": 363,
+      "u": 0.4999999999999405,
+      "shoulderMm": 0.00016967275165036922,
+      "handMm": 0.00041114170567559913,
+      "linksMm": 2.6933852751402788e-06
+    },
+    {
+      "t": 3.457359040456651,
+      "depthMm": 224.1737261740343,
+      "left": 364,
+      "u": 0,
+      "shoulderMm": 2.7755575615628914e-14,
+      "handMm": 1.1102230246251565e-13,
+      "linksMm": 3.1031676915590914e-14
+    },
+    {
+      "t": 3.4636429255809293,
+      "depthMm": 221.93165490977842,
+      "left": 364,
+      "u": 0.49999999999998235,
+      "shoulderMm": 0.001926837395948235,
+      "handMm": 0.004670654300866168,
+      "linksMm": 3.0502764186169334e-05
+    },
+    {
+      "t": 3.469926810705208,
+      "depthMm": 219.6895836455224,
+      "left": 365,
+      "u": 0,
+      "shoulderMm": 2.7755575615628914e-14,
+      "handMm": 1.2412670766236365e-13,
+      "linksMm": 3.469446951953614e-14
+    },
+    {
+      "t": 4.5,
+      "depthMm": 0,
+      "left": 479,
+      "u": 1.0,
+      "shoulderMm": 1.3877787807814457e-14,
+      "handMm": 3.925231146709438e-14,
+      "linksMm": 3.1031676915590914e-14
+    }
+  ],
+  "browser": {
+    "zipSha256": "4ed958ad87af63d93f3b952bd9983042b554972ccf9127e204ef995b795ccc35",
+    "baseCommit": "3b8ebf3f0bc864300eb6eed2d1e644ac2e5d598c",
+    "trajectoryCommit": "37f43f8822f8504c379a03f24c4a7acb0d34f2b9",
+    "armSchedule": "arms_forward_ramp",
+    "lumbarControl": "candidate",
+    "holdSamplesSeconds": [
+      2.05,
+      2.25,
+      2.45,
+      2.5
+    ],
+    "afterHoldSampleSeconds": 2.6,
+    "directFile": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR",
+    "wallClockEnd": 4.5,
+    "browser": "156.0.8078.79",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "entry": "http index.html",
+    "holdDepth": 425.94455304033505,
+    "depthAfter": 423.4568318982961,
+    "drawCalls": 161,
+    "triangles": 4523166,
+    "meshCount": 160,
+    "frameCount": 481,
+    "externalRequests": 0,
+    "ignoredHoldDepth225": 425.1642548271947
+  },
+  "markerConvention": "Sagittal virtual registrations on c05 humeri, capitates and lumbar bodies. Probe differences are versus linear LP landmark chords, not anatomical surface errors.",
+  "browserMirrorPairs": 11,
+  "browserMirrorMaxElement": 7.771561172376096e-16,
+  "browserSecantsMmPerS": [
+    {
+      "start": 1.999,
+      "end": 2,
+      "mmPerS": 21.02065928648021
+    },
+    {
+      "start": 2,
+      "end": 2.5,
+      "mmPerS": 0.0
+    },
+    {
+      "start": 2.5,
+      "end": 2.501,
+      "mmPerS": -21.02065928648021
+    }
+  ],
+  "movieMethod": "CPU rasterization of same meshes at viewer trace poses. Four orthographic views. 20 Hz including endpoint at 4.5 s. No hardware FPS inference.",
+  "knownLimit": "Pre-rig hip overlap reported in #7724284879. No mesh change, independent contact test or clinical/release assessment.",
+  "movieSHA256": "626e37b4b73f59d8b0abc4887e13fb0652f27c9a825f93949651402b98ba66b6",
+  "movieFrames": 91,
+  "meanAbsoluteLumaChange": {
+    "down": [
+      13.093276977539062,
+      14.562350273132324,
+      12.334228515625,
+      13.795183181762695
+    ],
+    "hold": [
+      0.0053421370685100555,
+      0.004861944820731878,
+      0.005627250764518976,
+      0.004726890940219164
+    ],
+    "up": [
+      13.091146469116211,
+      14.56406021118164,
+      12.338775634765625,
+      13.786930084228516
+    ],
+    "returnPose": [
+      0.27451980113983154,
+      0.24696879088878632,
+      0.15885354578495026,
+      0.25634753704071045
+    ]
+  }
+}
