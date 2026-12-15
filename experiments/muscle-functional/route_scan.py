@@ -22,6 +22,7 @@ FOOT = ('navicular', 'cuboid', 'medial_cuneiform', 'intermediate_cuneiform', 'la
         'metatarsal_4', 'metatarsal_5', 'phalange_foot_1', 'phalange_foot_2', 'phalange_foot_3', 'phalange_foot_4', 'phalange_foot_5')
 MESHES = {'tibia': 'tibia', 'fibula': 'fibula', 'talus': 'talus', 'calcaneus': 'calcaneus', **{m: 'forefoot' for m in FOOT}}   # mesh -> frames body
 NOT_SCANNED = ['femur', 'patella', 'pelvis']
+CLOSED = {}
 import hashlib
 from squat_sym import mesh as _mesh
 HASH = {m: hashlib.sha256(np.asarray(_mesh(m, 'r'), '<f4').tobytes()).hexdigest() for m in MESHES}   # positions float32 LE, as ANATOMY bindings   # separate buffers; reported as not checked, never as 0 crossings
@@ -43,6 +44,37 @@ def unique_descent(F):
         k = json.dumps(f['bones_right'], sort_keys=True)
         if k != last: out.append(f); last = k
     return out
+
+
+def winding(P, tris):
+    """Generalised winding number of point P w.r.t. a closed triangle mesh (Van Oosterom-Strackee solid angles / 4 pi)."""
+    a, b, c = tris[:, 0] - P, tris[:, 1] - P, tris[:, 2] - P; la, lb, lc = (np.linalg.norm(x, axis=1) for x in (a, b, c))
+    num = np.einsum('ij,ij->i', a, np.cross(b, c)); den = la * lb * lc + np.einsum('ij,ij->i', a, b) * lc + np.einsum('ij,ij->i', b, c) * la + np.einsum('ij,ij->i', c, a) * lb
+    return float(2 * np.arctan2(num, den).sum() / (4 * np.pi))
+
+
+def inside_parity(P, tris, ray=np.array([0.5773502691896258, 0.5773502691896257, 0.5773502691896258])):
+    """Inside test for a closed mesh: parity of crossings of a 10 m ray (oblique direction to avoid axis-aligned degeneracy);
+    checked against the winding number in the self-test."""
+    X, _ = hits_on_segment(P, P + 10.0 * ray, tris); return len(X) % 2 == 1
+
+
+def closed_mesh(F):
+    """Every undirected edge shared by exactly two faces (watertight) -> interior classification is meaningful."""
+    E = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1); _, cnt = np.unique(E, axis=0, return_counts=True)
+    return bool((cnt == 2).all())
+
+
+def interior_length(P0, P1, X, tris):
+    """Length (m) of the segment inside the solid: inside state at P0 from the winding number, toggled at each crossing."""
+    d = P1 - P0; Lg = float(np.linalg.norm(d))
+    if Lg == 0: return 0.0
+    ts = np.sort(np.linalg.norm(X - P0, axis=1) / Lg) if len(X) else np.zeros(0); inside = inside_parity(P0, tris)
+    knots = np.r_[0.0, ts, 1.0]; L = 0.0
+    for t0, t1 in zip(knots[:-1], knots[1:]):
+        if inside: L += (t1 - t0) * Lg
+        inside = not inside
+    return L
 
 
 def declared(R, pid, synthetic, hashes):
@@ -86,7 +118,17 @@ def scan(R, frames, muscles, S, label):
                         keep &= ~ok
                     if keep.any(): hits.append(dict(segment=k, mesh=m, body=MESHES[m], crossings=int(keep.sum()), faces=[int(j) for j in tri[keep]][:20],
                                                     nearest_to_endpoint_mm=float(min(np.linalg.norm(X[keep] - poly[0], axis=1).min(), np.linalg.norm(X[keep] - poly[-1], axis=1).min()) * 1000)))
-            r['muscles'][mu] = dict(length_m=L, wraps_engaged=eng, undeclared_crossings=hits, excluded_declared_contact=excl)
+            inner = []
+            for k in range(len(poly) - 1):
+                for m in S:
+                    if not (CLOSED[m] if m in CLOSED else closed_mesh(S[m][2])): inner.append(dict(segment=k, mesh=m, interior_mm='UNKNOWN (mesh not closed)')); continue
+                    lo, hi = T[m].reshape(-1, 3).min(0), T[m].reshape(-1, 3).max(0)
+                    if (np.minimum(poly[k], poly[k + 1]) > hi).any() or (np.maximum(poly[k], poly[k + 1]) < lo).any(): continue   # segment outside the mesh AABB: cannot be inside
+                    X, _ = hits_on_segment(poly[k], poly[k + 1], T[m])
+                    li = interior_length(poly[k], poly[k + 1], X, T[m])
+                    if li > 0: inner.append(dict(segment=k, mesh=m, interior_mm=li * 1000))
+            r['muscles'][mu] = dict(length_m=L, wraps_engaged=eng, undeclared_crossings=hits, excluded_declared_contact=excl, interior_intervals=inner,
+                                    interior_total_mm=float(sum(x['interior_mm'] for x in inner if not isinstance(x['interior_mm'], str))))
         rows.append(r)
     return rows
 
@@ -125,7 +167,17 @@ def selftest(S, F):
              'registered_same_mesh_outside_footprint_counted': (reg(term, dict(meshes={'tibia': dict(faces=other, mesh_sha256=HASH['tibia'])})), True),
              'nonterminal_near_origin_counted': (reg([v + 0.002 * n, v + 0.02 * n, v - 0.004 * n + 0.001 * t1, v + 0.03 * n + 0.001 * t1, ins], status='SYNTHETIC ONLY'), True),
              'shaft_chord_counted': (reg([v + 0.001 * n, v - 0.2 * n], status='SYNTHETIC ONLY'), True)}
+    w_in = v - 0.004 * n
+    icases = {'interior_double_declared_chord_reported': (reg2([f_in], [f_out]), True),
+              'interior_wholly_internal_segment_reported': (reg([w_in, w_in + 0.003 * t1], status='SYNTHETIC ONLY'), True),
+              'interior_external_touch_zero': (reg([v + 0.0000001 * n, v + 0.03 * n], status='SYNTHETIC ONLY'), False)}
     out = {}
+    for q in (v - 0.004 * n, v + 0.004 * n, w_in + 0.002 * t1):
+        qw = M[:3, :3] @ q + M[:3, 3]; out.setdefault('parity_matches_winding', dict(ok=True))
+        out['parity_matches_winding']['ok'] &= (winding(qw, TT) > 0.5) == inside_parity(qw, TT)
+    for k, (Rr, expect) in icases.items():
+        q = scan(Rr, [f], ['c'], {'tibia': S['tibia']}, 'selftest')[0]['muscles']['c']; got = q['interior_total_mm'] > 1e-6
+        out[k] = dict(expected_interior=expect, interior_mm=q['interior_total_mm'], ok=got == expect)
     for k, (Rr, expect) in cases.items():
         hit = bool(scan(Rr, [f], ['c'], {'tibia': S['tibia']}, 'selftest')[0]['muscles']['c']['undeclared_crossings'])
         out[k] = dict(expected=expect, flagged=hit, ok=hit == expect)
@@ -137,6 +189,7 @@ if __name__ == '__main__':
     F = json.load(open(os.path.join(ROOT, 'results', os.environ.get('FRAMES', 'squat_frames_glideBs3.json'))))['frames']
     muscles = [m for m in os.environ.get('MUSCLES', ','.join(R['muscles'])).split(',') if m]
     S = {m: surf(m, 'r') for m in MESHES}
+    CLOSED.update({m: closed_mesh(S[m][2]) for m in S}); print('closed meshes', CLOSED)
     ST = selftest(S, F); print('selftest', ST); assert all(v['ok'] for v in ST.values())
     rows = scan(R, unique_descent(F), muscles, S, 'keys')
     if os.environ.get('MID'):
@@ -146,9 +199,10 @@ if __name__ == '__main__':
         bad = [(r['source'], r['t'], h) for r in rows for h in r['muscles'][m]['undeclared_crossings']]
         Ls = [r['muscles'][m]['length_m'] for r in rows]
         summ[m] = dict(poses=len(rows), poses_with_undeclared_crossing=len({(s, t) for s, t, _ in bad}), first=bad[0] if bad else None,
-                       length_range_m=[min(Ls), max(Ls)], meshes_hit=sorted({h['mesh'] for _, _, h in bad}))
+                       length_range_m=[min(Ls), max(Ls)], meshes_hit=sorted({h['mesh'] for _, _, h in bad}),
+                       poses_with_interior=sum(1 for r in rows if r['muscles'][m]['interior_total_mm'] > 0), max_interior_mm=max(r['muscles'][m]['interior_total_mm'] for r in rows))
         print(m, {k: v for k, v in summ[m].items() if k != 'first'})
     status = R.get('status', 'unknown')
     json.dump(dict(registry=os.path.basename(reg), registry_status=status, frames=os.environ.get('FRAMES', 'squat_frames_glideBs3.json'), mid=os.environ.get('MID'),
-                   declared_contact_rule='only on the terminal segment of an endpoint: crossings with its declared meshes (default: meshes of its body) within its declared radius (default TERMINAL_MM) are not counted', terminal_mm=TERM * 1000, coverage=dict(scanned_meshes=MESHES, not_scanned=NOT_SCANNED, mesh_positions_f32le_sha256=HASH), selftest=ST, summary=summ, rows=rows),
+                   declared_contact_rule='only on the terminal segment of an endpoint: crossings with its declared meshes (default: meshes of its body) within its declared radius (default TERMINAL_MM) are not counted', terminal_mm=TERM * 1000, coverage=dict(closed_meshes=CLOSED, scanned_meshes=MESHES, not_scanned=NOT_SCANNED, mesh_positions_f32le_sha256=HASH), selftest=ST, summary=summ, rows=rows),
               open(os.path.join(HERE, os.environ.get('OUT', 'route_scan.json')), 'w'), indent=1)
