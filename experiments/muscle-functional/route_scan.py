@@ -105,6 +105,15 @@ def interior_length(P0, P1, X, tris, tol=1e-9):
     return L
 
 
+def occupancy(inner):
+    """Aggregate interior intervals without hiding UNKNOWN (ANATOMY #7737676358): complete = every scanned segment/mesh classified;
+    unknown = only UNKNOWN entries; partial = numeric plus UNKNOWN (known subtotal is then a LOWER bound)."""
+    num = [x['interior_mm'] for x in inner if not isinstance(x['interior_mm'], str)]; unk = sum(isinstance(x['interior_mm'], str) for x in inner)
+    status = 'complete' if unk == 0 else ('unknown' if not num else 'partial')
+    return dict(occupancy_status=status, interior_known_mm=float(sum(num)), interior_unknown_entries=int(unk),
+                interior_total_mm=(float(sum(num)) if status == 'complete' else None))
+
+
 def declared(R, pid, synthetic, hashes):
     """Declared terminal contact of a path endpoint (ANATOMY #7728089430). Registered paths: the point must carry
     declared_contact = {meshes: {mesh: {faces: [triangle ids], mesh_sha256: positions-float32-LE hash}}, radius_mm: optional};
@@ -144,7 +153,12 @@ def scan(R, frames, muscles, S, label):
                         ok = np.array([(dm[m] is None or int(j) in dm[m]) for j in tri], bool) & ((dist <= rad) if rad is not None else True) & (dist <= other)   # attribution: an endpoint excuses only hits nearer to it than to the other path end
                         for j, dd in zip(tri[ok & keep], dist[ok & keep]): excl.append(dict(segment=k, mesh=m, face=int(j), endpoint='origin' if e == 0 else 'insertion', dist_mm=float(dd * 1000), reason=src))
                         keep &= ~ok
-                    if keep.any(): hits.append(dict(segment=k, mesh=m, body=MESHES[m], crossings=int(keep.sum()), faces=[int(j) for j in tri[keep]][:20],
+                    if keep.any():
+                        Lk = np.linalg.norm(poly[k + 1] - poly[k]); tk = np.linalg.norm(X[keep] - poly[k], axis=1) / max(Lk, 1e-300); o = np.argsort(tk); ev = []
+                        for tt, ff in zip(tk[o], tri[keep][o]):   # one event per distinct t: a crossing through a shared edge/vertex hits several faces (NORD #7736555738)
+                            if ev and tt - ev[-1]['t'] <= 1e-9: ev[-1]['faces'].append(int(ff))
+                            else: ev.append(dict(t=float(tt), faces=[int(ff)]))
+                        hits.append(dict(segment=k, mesh=m, body=MESHES[m], crossings=len(ev), triangle_hits=int(keep.sum()), events=ev[:20], faces=[int(j) for j in tri[keep]][:20],
                                                     nearest_to_endpoint_mm=float(min(np.linalg.norm(X[keep] - poly[0], axis=1).min(), np.linalg.norm(X[keep] - poly[-1], axis=1).min()) * 1000)))
             inner = []
             for k in range(len(poly) - 1):
@@ -156,10 +170,15 @@ def scan(R, frames, muscles, S, label):
                     li = interior_length(poly[k], poly[k + 1], X, T[m])
                     if li is None: inner.append(dict(segment=k, mesh=m, interior_mm='UNKNOWN (degenerate inside test)'))
                     elif li > 0: inner.append(dict(segment=k, mesh=m, interior_mm=li * 1000))
-            r['muscles'][mu] = dict(length_m=L, wraps_engaged=eng, undeclared_crossings=hits, excluded_declared_contact=excl, interior_intervals=inner,
-                                    interior_total_mm=float(sum(x['interior_mm'] for x in inner if not isinstance(x['interior_mm'], str))))
+            r['muscles'][mu] = dict(length_m=L, wraps_engaged=eng, undeclared_crossings=hits, excluded_declared_contact=excl, interior_intervals=inner, **occupancy(inner))
         rows.append(r)
     return rows
+
+
+def scan_events_cube(CT):
+    """(triangle hits, distinct events) for the cube transverse segment through the face diagonals: expected (4, 2)."""
+    A, B = np.array([-1, .5, .5]), np.array([2, .5, .5]); X, tri = hits_on_segment(A, B, CT); t = np.sort(np.linalg.norm(X - A, axis=1) / 3.0)
+    return int(len(X)), int(1 + (np.diff(t) > 1e-9).sum()) if len(t) else 0
 
 
 def selftest(S, F):
@@ -211,10 +230,16 @@ def selftest(S, F):
     out['cube_centre_inside_despite_diagonal_ray_through_vertex'] = dict(first_ray_degenerate=ray_crossings(np.array([.5, .5, .5]), RAYS[0], CT) is None, inside=inside_robust(np.array([.5, .5, .5]), CT),
                                                                          ok=ray_crossings(np.array([.5, .5, .5]), RAYS[0], CT) is None and inside_robust(np.array([.5, .5, .5]), CT) is True)
     A2, B2 = np.array([-1, 0, .5]), np.array([2, 0, .5]); XB, _ = hits_on_segment(A2, B2, CT); li = interior_length(A2, B2, XB, CT)
+    U = 'UNKNOWN (test)'; a1, a2, a3 = occupancy([dict(interior_mm=U)]), occupancy([]), occupancy([dict(interior_mm=3.0), dict(interior_mm=U)])
+    out['occupancy_unknown_only_not_zero'] = dict(r=a1, ok=a1['occupancy_status'] == 'unknown' and a1['interior_total_mm'] is None)
+    out['occupancy_empty_is_known_zero'] = dict(r=a2, ok=a2['occupancy_status'] == 'complete' and a2['interior_total_mm'] == 0.0)
+    out['occupancy_mixed_is_partial_lower_bound'] = dict(r=a3, ok=a3['occupancy_status'] == 'partial' and a3['interior_total_mm'] is None and a3['interior_known_mm'] == 3.0)
+    ev = scan_events_cube(CT); out['cube_shared_edge_counted_as_two_events'] = dict(r=ev, ok=ev == (4, 2))
     out['cube_face_grazing_segment_not_full_interior'] = dict(hits=int(len(XB)), interior=li, ok=li is None or li < 1e-9)
     for k, (Rr, expect) in icases.items():
-        q = scan(Rr, [f], ['c'], {'tibia': S['tibia']}, 'selftest')[0]['muscles']['c']; got = q['interior_total_mm'] > 1e-6
-        out[k] = dict(expected_interior=expect, interior_mm=q['interior_total_mm'], ok=got == expect)
+        q = scan(Rr, [f], ['c'], {'tibia': S['tibia']}, 'selftest')[0]['muscles']['c']
+        ok = (q['occupancy_status'] == 'complete' and (q['interior_known_mm'] > 1e-6) == expect)   # a known zero is required for the negative
+        out[k] = dict(expected_interior=expect, status=q['occupancy_status'], interior_mm=q['interior_known_mm'], ok=ok)
     for k, (Rr, expect) in cases.items():
         hit = bool(scan(Rr, [f], ['c'], {'tibia': S['tibia']}, 'selftest')[0]['muscles']['c']['undeclared_crossings'])
         out[k] = dict(expected=expect, flagged=hit, ok=hit == expect)
@@ -237,7 +262,8 @@ if __name__ == '__main__':
         Ls = [r['muscles'][m]['length_m'] for r in rows]
         summ[m] = dict(poses=len(rows), poses_with_undeclared_crossing=len({(s, t) for s, t, _ in bad}), first=bad[0] if bad else None,
                        length_range_m=[min(Ls), max(Ls)], meshes_hit=sorted({h['mesh'] for _, _, h in bad}),
-                       poses_with_interior=sum(1 for r in rows if r['muscles'][m]['interior_total_mm'] > 0), max_interior_mm=max(r['muscles'][m]['interior_total_mm'] for r in rows))
+                       poses_with_known_interior=sum(1 for r in rows if r['muscles'][m]['interior_known_mm'] > 0), max_known_interior_mm=max(r['muscles'][m]['interior_known_mm'] for r in rows),
+                       poses_with_unknown=sum(1 for r in rows if r['muscles'][m]['occupancy_status'] != 'complete'), occupancy_complete_all=all(r['muscles'][m]['occupancy_status'] == 'complete' for r in rows))
         print(m, {k: v for k, v in summ[m].items() if k != 'first'})
     status = R.get('status', 'unknown')
     json.dump(dict(registry=os.path.basename(reg), registry_status=status, frames=os.environ.get('FRAMES', 'squat_frames_glideBs3.json'), mid=os.environ.get('MID'),
