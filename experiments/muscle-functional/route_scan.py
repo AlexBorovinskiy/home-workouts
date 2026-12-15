@@ -18,7 +18,10 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'analysis')); os
 import mtu
 from geom import surf
 mat = lambda v: np.array(v, float).reshape(4, 4).T
-BODIES = ('tibia', 'fibula', 'talus', 'calcaneus')
+FOOT = ('navicular', 'cuboid', 'medial_cuneiform', 'intermediate_cuneiform', 'lateral_cuneiform', 'metatarsal_1', 'metatarsal_2', 'metatarsal_3',
+        'metatarsal_4', 'metatarsal_5', 'phalange_foot_1', 'phalange_foot_2', 'phalange_foot_3', 'phalange_foot_4', 'phalange_foot_5')
+MESHES = {'tibia': 'tibia', 'fibula': 'fibula', 'talus': 'talus', 'calcaneus': 'calcaneus', **{m: 'forefoot' for m in FOOT}}   # mesh -> frames body
+NOT_SCANNED = ['femur', 'patella', 'pelvis']   # separate buffers; reported as not checked, never as 0 crossings
 TERM = float(os.environ.get('TERMINAL_MM', '5')) / 1000   # declared terminal contact: crossings within this distance of the attachment point
 
 
@@ -39,31 +42,59 @@ def unique_descent(F):
     return out
 
 
+def declared(R, pid):
+    """Declared terminal contact of a path endpoint: registry point may carry declared_contact = {meshes: [...], radius_mm: r};
+    default: every mesh of the point's body, radius TERMINAL_MM. Applied ONLY to the terminal segment of that endpoint."""
+    p = R['points'][pid]; d = p.get('declared_contact') or {}
+    return set(d.get('meshes') or [m for m, b in MESHES.items() if b == p['body']]), float(d.get('radius_mm', TERM * 1000)) / 1000
+
+
 def scan(R, frames, muscles, S, label):
     rows = []
     for f in frames:
         pose = {b: mat(v) for b, v in f['bones_right'].items()}
-        T = {b: (S[b][0] @ pose[b][:3, :3].T + pose[b][:3, 3])[S[b][2]] for b in S}
+        T = {m: (S[m][0] @ pose[MESHES[m]][:3, :3].T + pose[MESHES[m]][:3, 3])[S[m][2]] for m in S}
         r = dict(t=f['t'], drop_mm=f.get('pelvis_drop_mm'), source=label, muscles={})
-        for m in muscles:
-            L, poly, eng = mtu.path_length(R, m, pose); items = R['muscles'][m]['path']
-            o_body = R['points'][items[0]]['body']; i_body = R['points'][items[-1]]['body']; hits = []
+        for mu in muscles:
+            L, poly, eng = mtu.path_length(R, mu, pose); items = R['muscles'][mu]['path']
+            (om, orad), (im, irad) = declared(R, items[0]), declared(R, items[-1]); last = len(poly) - 2; hits = []
             for k in range(len(poly) - 1):
-                for b in S:
-                    X = hits_on_segment(poly[k], poly[k + 1], T[b])
-                    if b == o_body: X = X[np.linalg.norm(X - poly[0], axis=1) > TERM]      # declared origin contact
-                    if b == i_body: X = X[np.linalg.norm(X - poly[-1], axis=1) > TERM]     # declared insertion contact
-                    if len(X): hits.append(dict(segment=k, body=b, crossings=int(len(X)), nearest_to_endpoint_mm=float(min(np.linalg.norm(X - poly[0], axis=1).min(), np.linalg.norm(X - poly[-1], axis=1).min()) * 1000)))
-            r['muscles'][m] = dict(length_m=L, wraps_engaged=eng, undeclared_crossings=hits)
+                for m in S:
+                    X = hits_on_segment(poly[k], poly[k + 1], T[m])
+                    if k == 0 and m in om: X = X[np.linalg.norm(X - poly[0], axis=1) > orad]          # declared origin contact (terminal segment only)
+                    if k == last and m in im: X = X[np.linalg.norm(X - poly[-1], axis=1) > irad]      # declared insertion contact (terminal segment only)
+                    if len(X): hits.append(dict(segment=k, mesh=m, body=MESHES[m], crossings=int(len(X)),
+                                                nearest_to_endpoint_mm=float(min(np.linalg.norm(X - poly[0], axis=1).min(), np.linalg.norm(X - poly[-1], axis=1).min()) * 1000)))
+            r['muscles'][mu] = dict(length_m=L, wraps_engaged=eng, undeclared_crossings=hits)
         rows.append(r)
     return rows
+
+
+def selftest(S, F):
+    """Controls on the real tibia mesh at the first frame: (1) terminal-segment crossing within 1 mm of the origin -> not counted;
+    (2) NON-terminal segment crossing ~1 mm from the origin (inside the 5 mm radius) -> must be counted; (3) straight chord through
+    the tibia shaft from a tibia origin -> counted."""
+    f = F[0]; M = mat(f['bones_right']['tibia']); V, N, _ = S['tibia']; i = int(np.argmax(V[:, 0])); v, n = V[i], N[i]
+    t1 = np.cross(n, [0, 1, 0.]); t1 /= np.linalg.norm(t1); loc = lambda x: x                               # points are tibia-local already
+    ins = v + 0.15 * np.array([0, -1, 0.]) + 0.03 * n
+    def reg(path_pts):
+        P = {('p%d' % k): dict(body='tibia', xyz=list(map(float, x))) for k, x in enumerate(path_pts)}; return dict(points=P, wraps={}, muscles={'c': dict(path=list(P))})
+    cases = {'terminal_within_radius_not_counted': (reg([v - 0.0005 * n, v + 0.02 * n, ins]), False),
+             'nonterminal_near_origin_counted': (reg([v + 0.002 * n, v + 0.02 * n, v - 0.004 * n + 0.001 * t1, v + 0.03 * n + 0.001 * t1, ins]), True),
+             'shaft_chord_counted': (reg([v + 0.001 * n, v - 0.2 * n]), True)}
+    out = {}
+    for k, (Rr, expect) in cases.items():
+        hit = bool(scan(Rr, [f], ['c'], {'tibia': S['tibia']}, 'selftest')[0]['muscles']['c']['undeclared_crossings'])
+        out[k] = dict(expected=expect, flagged=hit, ok=hit == expect)
+    return out
 
 
 if __name__ == '__main__':
     reg = os.environ.get('REGISTRY', os.path.join(HERE, 'registry.muscle01a.synthetic.json')); R = mtu.load_registry(reg)
     F = json.load(open(os.path.join(ROOT, 'results', os.environ.get('FRAMES', 'squat_frames_glideBs3.json'))))['frames']
     muscles = [m for m in os.environ.get('MUSCLES', ','.join(R['muscles'])).split(',') if m]
-    S = {b: surf(b, 'r') for b in BODIES}
+    S = {m: surf(m, 'r') for m in MESHES}
+    ST = selftest(S, F); print('selftest', ST); assert all(v['ok'] for v in ST.values())
     rows = scan(R, unique_descent(F), muscles, S, 'keys')
     if os.environ.get('MID'):
         rows += scan(R, json.load(open(os.path.join(ROOT, 'results', os.environ['MID'])))['frames'], muscles, S, 'mid')
@@ -72,9 +103,9 @@ if __name__ == '__main__':
         bad = [(r['source'], r['t'], h) for r in rows for h in r['muscles'][m]['undeclared_crossings']]
         Ls = [r['muscles'][m]['length_m'] for r in rows]
         summ[m] = dict(poses=len(rows), poses_with_undeclared_crossing=len({(s, t) for s, t, _ in bad}), first=bad[0] if bad else None,
-                       length_range_m=[min(Ls), max(Ls)], bodies_hit=sorted({h['body'] for _, _, h in bad}))
+                       length_range_m=[min(Ls), max(Ls)], meshes_hit=sorted({h['mesh'] for _, _, h in bad}))
         print(m, {k: v for k, v in summ[m].items() if k != 'first'})
     status = R.get('status', 'unknown')
     json.dump(dict(registry=os.path.basename(reg), registry_status=status, frames=os.environ.get('FRAMES', 'squat_frames_glideBs3.json'), mid=os.environ.get('MID'),
-                   declared_contact_rule='crossings with the origin (insertion) body within TERMINAL_MM of the origin (insertion) point are declared terminal contact and not counted', terminal_mm=TERM * 1000, summary=summ, rows=rows),
+                   declared_contact_rule='only on the terminal segment of an endpoint: crossings with its declared meshes (default: meshes of its body) within its declared radius (default TERMINAL_MM) are not counted', terminal_mm=TERM * 1000, coverage=dict(scanned_meshes=MESHES, not_scanned=NOT_SCANNED), selftest=ST, summary=summ, rows=rows),
               open(os.path.join(HERE, os.environ.get('OUT', 'route_scan.json')), 'w'), indent=1)
