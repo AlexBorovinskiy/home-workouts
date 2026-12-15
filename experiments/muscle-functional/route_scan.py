@@ -105,12 +105,12 @@ def interior_length(P0, P1, X, tris, tol=1e-9):
     return L
 
 
-def occupancy(inner):
+def occupancy(inner, classified_zero=0):
     """Aggregate interior intervals without hiding UNKNOWN (ANATOMY #7737676358): complete = every scanned segment/mesh classified;
     unknown = only UNKNOWN entries; partial = numeric plus UNKNOWN (known subtotal is then a LOWER bound)."""
     num = [x['interior_mm'] for x in inner if not isinstance(x['interior_mm'], str)]; unk = sum(isinstance(x['interior_mm'], str) for x in inner)
-    status = 'complete' if unk == 0 else ('unknown' if not num else 'partial')
-    return dict(occupancy_status=status, interior_known_mm=float(sum(num)), interior_unknown_entries=int(unk),
+    status = 'complete' if unk == 0 else ('unknown' if not num and classified_zero == 0 else 'partial')   # classified zeros count as known evidence (ANATOMY #7739477113)
+    return dict(occupancy_status=status, interior_known_mm=float(sum(num)), interior_unknown_entries=int(unk), classified_pairs=int(len(num) + classified_zero),
                 interior_total_mm=(float(sum(num)) if status == 'complete' else None))
 
 
@@ -160,7 +160,7 @@ def scan(R, frames, muscles, S, label):
                             else: ev.append(dict(t=float(tt), faces=[int(ff)]))
                         hits.append(dict(segment=k, mesh=m, body=MESHES[m], crossings=len(ev), triangle_hits=int(keep.sum()), events=ev[:20], faces=[int(j) for j in tri[keep]][:20],
                                                     nearest_to_endpoint_mm=float(min(np.linalg.norm(X[keep] - poly[0], axis=1).min(), np.linalg.norm(X[keep] - poly[-1], axis=1).min()) * 1000)))
-            inner = []
+            inner = []; zero_pairs = 0
             for k in range(len(poly) - 1):
                 for m in S:
                     if not (CLOSED[m] if m in CLOSED else closed_mesh(S[m][2])): inner.append(dict(segment=k, mesh=m, interior_mm='UNKNOWN (mesh not closed)')); continue
@@ -170,7 +170,8 @@ def scan(R, frames, muscles, S, label):
                     li = interior_length(poly[k], poly[k + 1], X, T[m])
                     if li is None: inner.append(dict(segment=k, mesh=m, interior_mm='UNKNOWN (degenerate inside test)'))
                     elif li > 0: inner.append(dict(segment=k, mesh=m, interior_mm=li * 1000))
-            r['muscles'][mu] = dict(length_m=L, wraps_engaged=eng, undeclared_crossings=hits, excluded_declared_contact=excl, interior_intervals=inner, **occupancy(inner))
+                    else: zero_pairs += 1
+            r['muscles'][mu] = dict(length_m=L, wraps_engaged=eng, undeclared_crossings=hits, excluded_declared_contact=excl, interior_intervals=inner, **occupancy(inner, zero_pairs))
         rows.append(r)
     return rows
 
@@ -233,6 +234,8 @@ def selftest(S, F):
     U = 'UNKNOWN (test)'; a1, a2, a3 = occupancy([dict(interior_mm=U)]), occupancy([]), occupancy([dict(interior_mm=3.0), dict(interior_mm=U)])
     out['occupancy_unknown_only_not_zero'] = dict(r=a1, ok=a1['occupancy_status'] == 'unknown' and a1['interior_total_mm'] is None)
     out['occupancy_empty_is_known_zero'] = dict(r=a2, ok=a2['occupancy_status'] == 'complete' and a2['interior_total_mm'] == 0.0)
+    a4 = occupancy([dict(interior_mm=U)], classified_zero=1)
+    out['occupancy_known_zero_plus_unknown_is_partial'] = dict(r=a4, ok=a4['occupancy_status'] == 'partial' and a4['interior_known_mm'] == 0.0 and a4['interior_total_mm'] is None)
     out['occupancy_mixed_is_partial_lower_bound'] = dict(r=a3, ok=a3['occupancy_status'] == 'partial' and a3['interior_total_mm'] is None and a3['interior_known_mm'] == 3.0)
     ev = scan_events_cube(CT); out['cube_shared_edge_counted_as_two_events'] = dict(r=ev, ok=ev == (4, 2))
     out['cube_face_grazing_segment_not_full_interior'] = dict(hits=int(len(XB)), interior=li, ok=li is None or li < 1e-9)
