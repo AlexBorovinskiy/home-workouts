@@ -1,0 +1,403 @@
+import { Surface, colors } from './surface.js'
+
+const $ = id => document.getElementById(id)
+const canvas=$('surface'), overlay=$('overlay'), main=document.querySelector('main')
+const ctx=overlay.getContext('2d')
+const names={
+  tibia: ['posterior','posteromedial','exclude','uncertain'],
+  fibula: ['head','posterior','exclude','uncertain'],
+  calcaneus: ['middle','lower','exclude','uncertain']
+}
+const titles={
+  posterior:'Задняя поверхность', posteromedial:'Заднемедиальная зона',
+  head:'Область головки', middle:'Задняя · среднее окно', lower:'Задняя · нижнее окно',
+  exclude:'Исключить из кандидатов', uncertain:'Требует уточнения'
+}
+const caution={
+  tibia:'Проверьте камбаловидную линию и медиальный край. Уточните границу суставной поверхности.',
+  fibula:'Проверьте головку и заднюю поверхность. Исключите суставные участки.',
+  calcaneus:'Задняя зона общего ахиллова сухожилия. Отделите верхнюю зону и подошвенную опору. Разделение пучков неизвестно.'
+}
+const help={
+  inspect:'Клик показывает ID ближайшей грани. Перетаскивание сдвигает вид.',
+  add:'Переносит видимые грани в активную область, включая ранее исключённые.',
+  erase:'Снимает только метку активной области. Прошлые правки можно отменить.',
+  mark:'Введите название и нажмите на поверхность. Сохраняется точка внутри выбранной грани.'
+}
+const axisLetters=['A','S','L'], inverseLetters=['P','I','M']
+const letter=v=>v.map((x,i)=>x===1?axisLetters[i]:x===-1?inverseLetters[i]:'').join('')
+const views={posterior:'Сзади',medial:'Медиально',lateral:'Латерально',anterior:'Спереди',superior:'Сверху',inferior:'Снизу'}
+const buffers={}, layers={}, histories={}
+let doc, bone, active=1, surface, view='posterior', mode='inspect', focus=-1
+let drag=null, dirty=false, ratio=1
+const keys=key=>names[key].map(label=>'R.'+key+'.'+label)
+const noteKey=()=>keys(bone)[active-1]
+const marks=()=>doc.landmarks[bone]
+const history=()=>histories[bone]
+const flags=()=>layers[bone]
+const buttons=(data,value)=>document.querySelectorAll('[data-'+data+']').forEach(b=>
+  b.setAttribute('aria-pressed',String(b.dataset[data]===value)))
+function status(message,error=false){
+  $('status').textContent=message
+  $('status').classList.toggle('error',error)
+}
+async function request(url,body) {
+  const init={headers:{'X-SOL':'1'}}
+  if(body!==undefined) Object.assign(init,{method:'POST',body})
+  const response=await fetch(url,init)
+  if(!response.ok) throw Error(await response.text())
+  return response
+}
+async function verify(name,meta){
+  const buf=await (await request('/positions/'+name)).arrayBuffer()
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',buf))
+  const hash=Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')
+  if(hash!==meta.mesh_sha256 || buf.byteLength!==meta.faceCount*36) throw Error('SHA-256 / '+name)
+  buffers[name]=new Float32Array(buf)
+}
+function session(value) {
+  doc=value
+  for(const b of Object.keys(names)){
+    layers[b]=new Uint8Array(doc.meta.bones[b].faceCount)
+    keys(b).forEach((k,j)=>{ for(const f of doc.patches[b][k]) layers[b][f]=j+1 })
+    histories[b]={past:[],future:[]}
+  }
+  dirty=false
+  chooseBone('tibia')
+}
+function serialize(){
+  for(const b of Object.keys(names)){
+    const ids=keys(b)
+    for(const k of ids) doc.patches[b][k]=[]
+    layers[b].forEach((v,i)=>{ if(v) doc.patches[b][ids[v-1]].push(i) })
+  }
+  return JSON.stringify(doc)
+}
+async function transfer(action){
+  main.inert=true
+  $('save').disabled=$('open').disabled=true
+  try {await action()}
+  catch(e){status('Отказ · '+e.message,true)}
+  finally {main.inert=false; $('save').disabled=$('open').disabled=false}
+}
+$('save').onclick=()=>transfer(async()=>{
+  const response=await request('/validate',serialize())
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(await response.blob())
+  a.download='SOL-right.review.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  dirty=false
+  status('JSON проверен и передан браузеру для скачивания. Ориентиры храните локально.')
+})
+$('open').onclick=()=>$('file').click()
+$('file').onchange=()=>{
+  const file=$('file').files[0]
+  $('file').value=''
+  if(!file) return
+  transfer(async()=>{
+    if(file.size>4194304) throw Error('Файл больше 4 МиБ')
+    const next=await (await request('/validate',file)).json()
+    if(dirty && !confirm('Заменить несохранённую разметку загруженным файлом?')) return
+    session(next)
+    status('Открыто · '+file.name+' · Проверены все три кости')
+  })
+}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
+
+function chooseBone(name){
+  bone=name
+  const b=doc.meta.bones[bone]
+  surface=new Surface(canvas,buffers[bone],b.localToStanding)
+  surface.labels=flags()
+  buttons('bone',bone)
+  $('total').textContent=b.faceCount.toLocaleString('ru')+' граней'
+  $('source').textContent=b.mesh+' · '+b.body+' / '+b.rigBody+' · м · кадр 0'
+  $('hash').textContent='SHA-256 · '+b.mesh_sha256
+  $('transform').textContent=(b.approximateReference ?
+    'Приближённый перенос по вершинам пяточной кости.' :
+    'Обращена исходная матрица покоя коленного отчёта.')+' Независимая ошибка и неопределённость неизвестны.'
+  $('description').textContent=caution[bone]
+  $('face').max=b.faceCount-1
+  $('face').value=$('label').value=''
+  focus=-1
+  $('groups').replaceChildren()
+  names[bone].forEach((code,i)=>{
+    const button=document.createElement('button')
+    const dot=document.createElement('span')
+    dot.className='dot'
+    dot.style.backgroundColor='rgb('+colors[i+1].join(',')+')'
+    button.append(dot,document.createTextNode(titles[code]),document.createElement('span'))
+    button.onclick=()=>{selectGroup(i+1);updatePanel()}
+    $('groups').append(button)
+  })
+  selectGroup(1)
+  setMode('inspect')
+  updatePanel()
+  resize(false)
+  setView('posterior',true)
+  $('readout').textContent='Наведите на поверхность · локальные координаты в метрах'
+}
+function selectGroup(label){
+  active=label
+  Array.from($('groups').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===label)))
+  $('note').value=doc.notes[noteKey()]
+}
+function resize(draw=true){
+  if(!surface) return
+  ratio=Math.min(window.devicePixelRatio||1,1.5)
+  const {width,height}=canvas.getBoundingClientRect()
+  canvas.width=overlay.width=Math.max(1,Math.round(width*ratio))
+  canvas.height=overlay.height=Math.max(1,Math.round(height*ratio))
+  if(draw) project()
+}
+function setView(id,initial=false){
+  view=id
+  buttons('view',id)
+  const axes=doc.meta.views[id]
+  $('axisTop').textContent=letter(axes[1])+' ↑'
+  $('axisLeft').textContent='← '+letter(axes[0].map(v=>-v))
+  $('axisRight').textContent=letter(axes[0])+' →'
+  $('orientation').textContent='R · '+views[id]
+  surface.orient(axes)
+  const selected=initial && bone!=='calcaneus' ? indices(v=>v===1||v===2) : null
+  surface.fit(selected)
+  project()
+}
+function project(){
+  surface.raster()
+  recolor()
+  const mm=[.1,.2,.5,1,2,5,10,20,50,100].filter(v=>surface.scale*v/1000/ratio<120).pop()||.1
+  $('scale').style.width=surface.scale*mm/1000/ratio+'px'
+  $('scale').textContent=mm+' мм'
+}
+function recolor(){
+  surface.color($('colors').checked,focus)
+  overlayMarks()
+}
+function overlayMarks(cursor){
+  ctx.clearRect(0,0,overlay.width,overlay.height)
+  ctx.save()
+  ctx.scale(ratio,ratio)
+  ctx.font='bold 12px system-ui'
+  for(const [i,m] of marks().entries()){
+    const [x,y]=surface.screen(m)
+    if(surface.face(x,y)!==m.face) continue
+    ctx.fillStyle='#0c1823'; ctx.strokeStyle='white'; ctx.lineWidth=1.5
+    ctx.beginPath();ctx.arc(x/ratio,y/ratio,10,0,7);ctx.fill();ctx.stroke()
+    ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText(i+1,x/ratio,y/ratio+4)
+  }
+  if(cursor && (mode==='add'||mode==='erase')){
+    ctx.strokeStyle='white';ctx.lineWidth=1.5
+    ctx.beginPath();ctx.arc(cursor[0]/ratio,cursor[1]/ratio,Math.max(2,+$('radius').value),0,7);ctx.stroke()
+  }
+  ctx.restore()
+}
+function indices(test){
+  const ids=[]
+  flags().forEach((v,i)=>{if(test(v)) ids.push(i)})
+  return ids
+}
+function setMode(next){
+  mode=next
+  buttons('mode',mode)
+  canvas.style.cursor=mode==='inspect'?'grab':'crosshair'
+  $('help').textContent=help[mode]
+  if(mode==='add'||mode==='erase') {
+    $('colors').checked=true
+    focus=-1
+    recolor()
+  }
+}
+function updatePanel(){
+  const counts=[0,0,0,0,0]
+  for(const v of flags()) counts[v]++
+  Array.from($('groups').children).forEach((el,i)=>el.lastChild.textContent=counts[i+1])
+  $('clear').disabled=$('focus').disabled=!counts[active]
+  $('undo').disabled=!history().past.length
+  $('redo').disabled=!history().future.length
+  $('marks').replaceChildren()
+  marks().forEach((m,i)=>{
+    const li=document.createElement('li'), show=document.createElement('button'), del=document.createElement('button')
+    show.textContent=(i+1)+'. '+m.label+' · #'+m.face
+    show.onclick=()=>{setView(m.view);locate(m.face)}
+    del.textContent='×'
+    del.setAttribute('aria-label','Снять ориентир '+m.label)
+    del.onclick=()=>commit({marks:[marks(),marks().filter((_,j)=>i!==j)]})
+    li.append(show,del)
+    $('marks').append(li)
+  })
+}
+function apply(change,which){
+  if(change.faces) for(const row of change.faces) flags()[row[0]]=row[1+which]
+  if(change.marks) doc.landmarks[bone]=change.marks[which]
+  if(change.note){
+    doc.notes[change.key]=change.note[which]
+    $('note').value=doc.notes[noteKey()]
+  }
+  dirty=true
+  focus=-1
+  updatePanel()
+  recolor()
+  status('Есть правки · Скачайте JSON перед закрытием')
+}
+function commit(change){
+  const h=history()
+  h.past.push(change)
+  if(h.past.length>50) h.past.shift()
+  h.future=[]
+  apply(change,1)
+}
+function modify(ids,next){
+  $('colors').checked=true
+  const changes=[]
+  for(const i of ids) if(flags()[i]!==next && (next||flags()[i]===active)) changes.push([i,flags()[i],next])
+  if(changes.length) commit({faces:changes})
+  else status('Нет изменений в активной области')
+}
+function step(back){
+  const h=history(), from=back?h.past:h.future, to=back?h.future:h.past
+  if(!from.length) return
+  const change=from.pop()
+  to.push(change)
+  apply(change,back?0:1)
+}
+function locate(id){
+  $('face').value=id
+  focus=id
+  surface.fit([id])
+  project()
+  status(surface.ids.includes(id)?'Белым выделена грань #'+id:'Грань #'+id+' скрыта. Смените вид и повторите поиск.')
+}
+function byId(action){
+  const id=$('face').valueAsNumber
+  if(!Number.isInteger(id)||id<0||id>=flags().length) return status('Неверный индекс · 0…'+(flags().length-1),true)
+  action(id)
+}
+$('locate').onclick=()=>byId(locate)
+$('assign').onclick=()=>byId(id=>modify([id],active))
+$('remove').onclick=()=>byId(id=>modify([id],0))
+$('undo').onclick=()=>step(true)
+$('redo').onclick=()=>step(false)
+$('clear').onclick=()=>modify(indices(v=>v===active),0)
+$('note').onchange=()=>{
+  const key=noteKey(),before=doc.notes[key],after=$('note').value
+  if(before!==after) commit({key,note:[before,after]})
+}
+$('radius').oninput=()=>$('size').value=+$('radius').value ? $('radius').value+' px' : 'Одна грань'
+$('radius').oninput()
+$('all').onclick=()=>{surface.fit();focus=-1;project()}
+$('focus').onclick=()=>{surface.fit(indices(v=>v===active));focus=-1;project()}
+$('plus').onclick=()=>{surface.magnify(1.5);project()}
+$('minus').onclick=()=>{surface.magnify(1/1.5);project()}
+$('colors').onchange=()=>{
+  focus=-1
+  if(!$('colors').checked) setMode('inspect')
+  recolor()
+}
+for(const btn of document.querySelectorAll('[data-view]')) btn.onclick=()=>setView(btn.dataset.view)
+for(const btn of document.querySelectorAll('[data-mode]')) btn.onclick=()=>setMode(btn.dataset.mode)
+for(const btn of document.querySelectorAll('[data-bone]')) btn.onclick=()=>chooseBone(btn.dataset.bone)
+
+function mouse(e){
+  const r=canvas.getBoundingClientRect()
+  return [(e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height]
+}
+function inspect(x,y){
+  const h=surface.hit(x,y)
+  if(!h) {
+    $('readout').textContent='За пределами поверхности'
+    return
+  }
+  const channel=flags()[h.face]
+  const name=channel ? titles[names[bone][channel-1]] : 'Без метки'
+  $('readout').textContent='#'+h.face+' · '+name+' · XYZ, м  '+h.localM.map(x=>x.toFixed(6)).join('  ')
+}
+function dab(x,y) {
+  const r=+$('radius').value*ratio
+  const touch=id=>{
+    if(id<0 || drag.changed.has(id)) return
+    const old=flags()[id], next=mode==='erase'?0:active
+    if(old===next || (!next && old!==active)) return
+    drag.changed.set(id,[id,old,next])
+    flags()[id]=next
+  }
+  if(!r) return touch(surface.face(x,y))
+  for(let j=Math.floor(y-r);j<=y+r;j++) for(let i=Math.floor(x-r);i<=x+r;i++){
+    if((i+.5-x)**2+(j+.5-y)**2<=r*r) touch(surface.face(i,j))
+  }
+}
+function pin(x,y){
+  const hit=surface.hit(x,y), label=$('label').value.trim()
+  if(!hit) return status('Укажите видимую грань',true)
+  if(!label||marks().some(m=>m.label===label)||marks().length>=100)
+    return status('Нужно уникальное название. Лимит 100 ориентиров на кость.',true)
+  commit({marks:[marks(),[...marks(),{...hit,label,view}]]})
+  $('label').value=''
+}
+canvas.onpointerdown=e=>{
+  if(drag||!e.isPrimary||e.button!==0) return
+  const [x,y]=mouse(e)
+  if(!e.shiftKey && mode==='mark') return pin(x,y)
+  canvas.setPointerCapture(e.pointerId)
+  drag={x,y,lastX:x,lastY:y,cx:surface.cx,cy:surface.cy,pan:e.shiftKey||mode==='inspect',changed:new Map()}
+  if(!drag.pan){dab(x,y);recolor()}
+}
+canvas.onpointermove=e=>{
+  if(!e.isPrimary) return
+  const [x,y]=mouse(e)
+  if(drag){
+    if(drag.pan){
+      surface.cx=drag.cx-(x-drag.x)/surface.scale
+      surface.cy=drag.cy-(y-drag.y)/surface.scale
+      project()
+    }else{
+      const dx=x-drag.lastX,dy=y-drag.lastY
+      const steps=Math.ceil(Math.hypot(dx,dy)/Math.max(1,+$('radius').value*ratio/2))
+      for(let k=1;k<=steps;k++) dab(drag.lastX+dx*k/steps,drag.lastY+dy*k/steps)
+      drag.lastX=x;drag.lastY=y
+      recolor()
+    }
+  }
+  inspect(x,y)
+  overlayMarks([x,y])
+}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  if(!drag || !e.isPrimary) return
+  const [x,y]=mouse(e)
+  const old=drag
+  drag=null
+  if(old.changed.size) commit({faces:[...old.changed.values()]})
+  if(old.pan && Math.hypot(old.x-x,old.y-y)<3 && e.type==='pointerup'){
+    focus=surface.face(x,y)
+    $('face').value=focus>=0?focus:''
+    inspect(x,y)
+    recolor()
+  }
+}
+canvas.onpointerleave=()=>overlayMarks()
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault()
+  if(drag) return
+  surface.magnify(e.deltaY<0?1.2:1/1.2,...mouse(e))
+  project()
+},{passive:false})
+window.addEventListener('resize',()=>resize())
+window.addEventListener('keydown',e=>{
+  if(main.inert || drag || e.target.matches('input,textarea')) return
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z'){
+    e.preventDefault()
+    step(!e.shiftKey)
+  }
+})
+async function start(){
+  $('save').disabled=$('open').disabled=true
+  if(new Uint8Array(new Uint32Array([1]).buffer)[0]!==1) throw Error('Требуется little-endian')
+  const initial=await (await request('/session')).json()
+  for(const name of Object.keys(names)) await verify(name,initial.meta.bones[name])
+  session(initial)
+  main.inert=false
+  $('save').disabled=$('open').disabled=false
+  status('3 буфера проверены · Показаны исходные подсказки для разметки')
+}
+start().catch(e=>status('Вход заблокирован · '+e.message,true))

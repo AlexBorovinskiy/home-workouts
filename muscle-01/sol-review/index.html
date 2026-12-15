@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOL · Разметка правой ноги</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">R</div>
+  <div><h1>SOL · Правая нога</h1><span>Камбаловидная мышца · Разметка поверхности</span></div>
+  <div class="actions">
+    <button id="open">Открыть JSON</button><input type="file" accept=".json" id="file" hidden>
+    <button id="save" class="accent">Скачать JSON ↓</button>
+  </div>
+</header>
+<div class="notice"><b>Только кандидаты</b> · Прикрепления не подтверждены. Правки хранятся в памяти до закрытия вкладки.</div>
+<div id="status" role="status">Сверяю исходные буферы…</div>
+<main inert>
+<section class="workspace">
+  <div class="bones" role="group" aria-label="Кость">
+    <button data-bone="tibia">Большеберцовая</button>
+    <button data-bone="fibula">Малоберцовая</button>
+    <button data-bone="calcaneus">Пяточная</button>
+  </div>
+  <div class="dark">
+    <div class="views" role="group" aria-label="Направление взгляда">
+      <button data-view="posterior">Сзади</button>
+      <button data-view="medial">Медиально</button>
+      <button data-view="lateral">Латерально</button>
+      <button data-view="anterior">Спереди</button>
+      <button data-view="superior">Сверху</button>
+      <button data-view="inferior">Снизу</button>
+    </div>
+    <div id="stage">
+      <canvas id="surface" aria-label="Ортографическая проекция правой кости"></canvas>
+      <canvas id="overlay" aria-hidden="true"></canvas>
+      <div id="axisTop"></div><div id="axisLeft"></div><div id="axisRight"></div>
+      <div id="scale"></div>
+      <div class="zoom">
+        <button id="plus" aria-label="Приблизить">+</button>
+        <button id="minus" aria-label="Отдалить">−</button>
+      </div>
+    </div>
+    <div class="viewtools">
+      <button id="all">Вся кость</button><button id="focus">К области</button>
+      <label><input id="colors" type="checkbox" checked> Маски</label>
+      <span id="orientation"></span>
+    </div>
+  </div>
+  <div class="readout" id="readout">Наведите на поверхность</div>
+  <p class="hint">Колесо меняет масштаб. Shift + перетаскивание сдвигает вид. Кисть выбирает видимые грани целиком.</p>
+  <details open>
+    <summary>Буфер и система координат</summary>
+    <div id="source"></div><div id="hash"></div><div id="transform"></div>
+    <div>A / P · спереди / сзади · M / L · медиально / латерально · S / I · сверху / снизу</div>
+  </details>
+</section>
+<aside>
+  <div class="split"><h2>Области</h2><small id="total"></small></div>
+  <div id="groups" role="group" aria-label="Активная область"></div>
+  <p class="hint" id="description"></p>
+  <label for="note">Пометка к области</label>
+  <textarea id="note" rows="2" maxlength="500" placeholder="Что проверить или исключить"></textarea>
+  <div class="split"><h2>Инструменты</h2>
+    <div><button id="undo" title="Отменить правку" aria-label="Отменить">↶</button>
+    <button id="redo" title="Вернуть правку" aria-label="Повторить">↷</button></div>
+  </div>
+  <div class="mode" role="group" aria-label="Инструмент">
+    <button data-mode="inspect">Осмотр</button><button data-mode="add">Кисть</button>
+    <button data-mode="erase">Снять</button><button data-mode="mark">Ориентир</button>
+  </div>
+  <div id="help" class="hint"></div>
+  <div class="split"><label for="radius">Радиус кисти</label><output id="size"></output></div>
+  <input type="range" min="0" max="35" value="0" id="radius">
+  <div class="faceTools">
+    <input id="face" type="number" min="0" placeholder="ID грани" aria-label="ID грани">
+    <button id="locate">Найти</button><button id="assign">В область</button><button id="remove">Снять</button>
+  </div>
+  <button class="link" id="clear">Очистить активную область</button>
+  <h2>Ориентиры</h2>
+  <input id="label" type="text" maxlength="80" placeholder="Название перед выбором точки" aria-label="Название ориентира">
+  <ol id="marks"></ol>
+</aside>
+</main>
+<footer>BoneHub Educational Atlas · Visible Human Male · CC BY 4.0 · Локальная разметка по исходным индексам · SOL-review/1</footer>
+</body></html>
