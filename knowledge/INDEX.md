@@ -46,3 +46,5 @@
 - [KB-VAL-018](validation/source-7714750228.md) — PHYSICS-04 arm schedule versus world-anchor agreement (verified_within_scope)
 
 - [KB-VAL-019](validation/source-7227723753.md) — Historical SQUAT-01 run #28 functional failure despite sampled collision PASS (verified_within_scope)
+
+- [KB-VAL-020](validation/source-7721856312.md) — PHYSICS-07d/08 hip overlap and rejected pivot explanation (unresolved)
