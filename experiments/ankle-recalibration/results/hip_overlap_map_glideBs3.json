@@ -1,0 +1,125 @@
+[
+ {
+  "t": 0.0,
+  "pelvis_pitch_deg": 0.18799736882078832,
+  "pelvis_vs_femur": {
+   "n": 9529,
+   "n_negative": 4,
+   "n_below_minus_0p3mm": 2,
+   "min_mm": -0.4913308457648437,
+   "deepest_radius_from_hip_mm": [
+    26.1,
+    26.07,
+    26.03,
+    26.05,
+    26.03
+   ],
+   "deepest_mean_direction": [
+    -0.769,
+    0.628,
+    -0.034
+   ]
+  },
+  "femur_vs_pelvis": {
+   "n": 13661,
+   "n_negative": 1,
+   "n_below_minus_0p3mm": 0,
+   "min_mm": -0.0917986928011499,
+   "deepest_radius_from_hip_mm": [
+    26.07,
+    25.95,
+    25.89,
+    25.87,
+    26.07
+   ],
+   "deepest_mean_direction": [
+    -0.765,
+    0.627,
+    -0.015
+   ]
+  },
+  "pelvis_vertex_spacing_median_mm": 0.671154974651905
+ },
+ {
+  "t": 0.5882069554056134,
+  "pelvis_pitch_deg": 12.083165576560418,
+  "pelvis_vs_femur": {
+   "n": 9529,
+   "n_negative": 54,
+   "n_below_minus_0p3mm": 42,
+   "min_mm": -0.6666078307370853,
+   "deepest_radius_from_hip_mm": [
+    26.04,
+    26.08,
+    26.07,
+    26.08,
+    26.03
+   ],
+   "deepest_mean_direction": [
+    -0.534,
+    0.834,
+    -0.13
+   ]
+  },
+  "femur_vs_pelvis": {
+   "n": 13661,
+   "n_negative": 48,
+   "n_below_minus_0p3mm": 37,
+   "min_mm": -0.5558497998560425,
+   "deepest_radius_from_hip_mm": [
+    26.45,
+    26.46,
+    26.45,
+    26.41,
+    26.3
+   ],
+   "deepest_mean_direction": [
+    -0.569,
+    0.807,
+    -0.13
+   ]
+  },
+  "pelvis_vertex_spacing_median_mm": 0.6711780687716107
+ },
+ {
+  "t": 2.0,
+  "pelvis_pitch_deg": 17.342771235958825,
+  "pelvis_vs_femur": {
+   "n": 9529,
+   "n_negative": 0,
+   "n_below_minus_0p3mm": 0,
+   "min_mm": 0.2721966201112704,
+   "deepest_radius_from_hip_mm": [
+    26.62,
+    26.61,
+    26.63,
+    26.6,
+    26.12
+   ],
+   "deepest_mean_direction": [
+    -0.803,
+    0.339,
+    -0.228
+   ]
+  },
+  "femur_vs_pelvis": {
+   "n": 13661,
+   "n_negative": 0,
+   "n_below_minus_0p3mm": 0,
+   "min_mm": 0.2721966201112704,
+   "deepest_radius_from_hip_mm": [
+    26.45,
+    26.45,
+    26.47,
+    25.81,
+    25.79
+   ],
+   "deepest_mean_direction": [
+    -0.747,
+    0.415,
+    -0.221
+   ]
+  },
+  "pelvis_vertex_spacing_median_mm": 0.6710841974000273
+ }
+]
