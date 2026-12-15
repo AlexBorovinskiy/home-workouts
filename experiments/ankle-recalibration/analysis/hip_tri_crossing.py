@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); ROO
 os.environ.setdefault('ANKLE_DATA', os.path.join(ROOT, 'data_sym'))
 import numpy as np
 import lumbopelvic as LP, squat_sym as Q
-from tri_crossing import crossing
+from tri_geom import crossing
 c = LP._ct(); F = json.load(open(os.path.join(ROOT, 'results', 'squat_frames_glideBs3.json')))['frames']
 L = json.load(open(os.path.join(ROOT, 'results', 'lumbopelvic_glideBs3.json')))['rows']['candidate']
 RMM = float(os.environ.get('R_MM', '35')) / 1000; out = []
