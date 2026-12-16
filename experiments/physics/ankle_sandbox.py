@@ -87,9 +87,10 @@ def tests(P=SYN):
 
 
 def demo(P=SYN, Kp=4.0, Kd=1.0, dt=1e-3, T=2.0):
-    """Muscle-driven correction from a 3 deg forward lean with a SYNTHETIC feedback excitation u = clip(Kp q + Kd q', 0, 1)
-    held per step (zero-order hold). Shows motion caused by muscle force returning the body towards upright; gains, like all
-    parameters, are synthetic and carry no physiological meaning. Reports the activation needed to hold the final lean."""
+    """TRANSIENT CROSSING ONLY (QA #7779402800): synthetic feedback u = clip(Kp q + Kd q', 0, 1) about q = 0 moves the body from
+    3 deg towards vertical, but a single plantarflexor with non-negative excitation cannot restore the backward side, so the
+    trace crosses 0 and then diverges backwards on a longer horizon. Kept as the force->moment->motion illustration; it is NOT a
+    stable hold. See hold_test() for the stability claim actually tested."""
     s = np.array([np.radians(3), 0.0, 0.0]); rows = []
     for i in range(int(round(T / dt)) + 1):
         if i % 50 == 0: rows.append((i * dt, float(np.degrees(s[0])), float(s[2])))
@@ -100,6 +101,38 @@ def demo(P=SYN, Kp=4.0, Kd=1.0, dt=1e-3, T=2.0):
                 gains=dict(Kp=Kp, Kd=Kd), t_s=t, q_deg=q, a=a, q_end_deg=q[-1], a_end=a[-1])
 
 
+def simulate_fb(P, q0, v0, qref, Kp, Kd, T, dt=1e-3):
+    """Feedback excitation u = clip(a_ref + Kp (q - qref) + Kd q', 0, 1) with a_ref the static activation at qref (zero-order hold)."""
+    lm = P['l_opt0'] + P['r'] * qref; x = lm / P['l_opt0']
+    a_ref = (P['m'] * P['g'] * P['L'] * np.sin(qref) / P['r'] / P['Fmax'] - f_pe(x, P['pe_k'], P['pe_strain0'])) / f_l(x, P['fl_width'])
+    s = np.array([q0, v0, a_ref]); tr = []
+    for i in range(int(round(T / dt)) + 1):
+        tr.append((i * dt, s[0], s[1], s[2])); u = float(np.clip(a_ref + Kp * (s[0] - qref) + Kd * s[1], 0, 1)); f = lambda z: rhs(P, z, u)
+        k1 = f(s); k2 = f(s + 0.5 * dt * k1); k3 = f(s + 0.5 * dt * k2); k4 = f(s + dt * k3); s = s + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+    return np.array(tr), a_ref
+
+
+def hold_test(P=SYN, qref_deg=3.0, Kp=4.0, Kd=1.0, T=10.0):
+    """Stability claim, tested as QA asked: a FORWARD-lean reference (the plantarflexor works against gravity on both sides of it,
+    since a_ref > 0 leaves room to reduce activation), perturbations on BOTH sides, multi-second terminal angle AND speed check,
+    and the same check at three time steps. Synthetic gains/parameters; no physiological claim."""
+    qref = np.radians(qref_deg); out = {}
+    for lab, dq in (('forward_+2deg', 2.0), ('backward_-2deg', -2.0), ('forward_+0.5deg', 0.5), ('backward_-0.5deg', -0.5)):
+        res = {}
+        for dt in (2e-3, 1e-3, 5e-4):
+            tr, a_ref = simulate_fb(P, qref + np.radians(dq), 0.0, qref, Kp, Kd, T, dt)
+            last = tr[tr[:, 0] >= T - 2.0]
+            res[dt] = dict(q_end_err_deg=float(np.degrees(abs(tr[-1, 1] - qref))), max_err_last2s_deg=float(np.degrees(np.abs(last[:, 1] - qref).max())),
+                           max_speed_last2s_dps=float(np.degrees(np.abs(last[:, 2]).max())), min_q_deg=float(np.degrees(tr[:, 1].min())), a_ref=float(a_ref))
+        ok = all(r['max_err_last2s_deg'] < 0.01 and r['max_speed_last2s_dps'] < 0.01 for r in res.values())
+        out[lab] = dict(by_dt={str(k): v for k, v in res.items()}, ok=bool(ok))
+    # negative control: reference at vertical (qref = 0) with backward perturbation must FAIL (unilateral actuator)
+    tr, _ = simulate_fb(P, np.radians(-1.0), 0.0, 0.0, Kp, Kd, 4.0, 1e-3)
+    out['negative_control_vertical_ref_backward'] = dict(q_end_deg=float(np.degrees(tr[-1, 1])), diverged=bool(abs(tr[-1, 1]) > np.radians(5)), ok=bool(abs(tr[-1, 1]) > np.radians(5)))
+    return dict(qref_deg=qref_deg, gains=dict(Kp=Kp, Kd=Kd), T_s=T, cases=out, ok=bool(all(v['ok'] for v in out.values())))
+
+
 if __name__ == '__main__':
     T = tests(); print(json.dumps({k: v['ok'] for k, v in T.items()})); assert all(v['ok'] for v in T.values())
-    json.dump(dict(parameters=SYN, tests=T, demo=demo()), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results', 'ankle_sandbox_synthetic.json'), 'w'), indent=1)
+    H = hold_test(); print('hold_test', H['ok'], {k: v['ok'] for k, v in H['cases'].items()})
+    json.dump(dict(parameters=SYN, tests=T, demo=demo(), demo_label='transient crossing, not a stable hold (QA #7779402800)', hold_test=H), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results', 'ankle_sandbox_synthetic.json'), 'w'), indent=1)
