@@ -1,4 +1,6 @@
-"""MVP-11 lumbopelvic rhythm: a reusable, parameterised pelvis / lumbar / thoracic split of the trunk pitch.
+"""LIMITATION (SHOULDER-01, #7783914032/#7783950753): the "shoulder" here is a model proxy point SH_LEN above the hip line on the trunk axis, NOT the anatomical glenohumeral centre; the arm is a rigid 0.62 m rod and the shoulder girdle does not move relative to the thorax. Arm schedules are valid for whole-body balance (arm mass 0.10 BW) but NOT for judging shoulder technique or for rotating arm meshes about this point.
+
+MVP-11 lumbopelvic rhythm: a reusable, parameterised pelvis / lumbar / thoracic split of the trunk pitch.
 
 Input (frozen control): results/squat_frames_v5d_r5.json (legs, hips, COM support point; cc7d6f6) and
 results/trunk_arms_r5.json (world trunk pitch with arms forward). The legs, hip centres, timing and arm schedule are not

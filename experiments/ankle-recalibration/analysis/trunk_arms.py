@@ -1,4 +1,6 @@
-"""MVP-02: trunk/pelvis contract and arms-forward balance for frames r4.
+"""LIMITATION (SHOULDER-01, #7783914032/#7783950753): the "shoulder" here is a model proxy point SH_LEN above the hip line on the trunk axis, NOT the anatomical glenohumeral centre; the arm is a rigid 0.62 m rod and the shoulder girdle does not move relative to the thorax. Arm schedules are valid for whole-body balance (arm mass 0.10 BW) but NOT for judging shoulder technique or for rotating arm meshes about this point.
+
+MVP-02: trunk/pelvis contract and arms-forward balance for frames r4.
 Legs/pelvis kinematics are taken as given (results/squat_frames_v5d_r4.json). The HAT segment of the leg solve
 (0.678 BW, COM 0.34 m above the hip line along the trunk) is split into head+trunk (0.578 BW) and arms (0.10 BW,
 Winter/Dempster), with the shoulder line SH_LEN above the hip line along the trunk and the whole-arm COM ARM_COM from
