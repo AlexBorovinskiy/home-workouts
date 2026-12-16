@@ -1,0 +1,402 @@
+{
+ "LP": [
+  {
+   "key": 18,
+   "t": 0.2160647710610196,
+   "drop_mm": 4.897227517044883,
+   "pelvis_pitch_deg": 3.6577095241524242,
+   "signed_min_mm": 0.32105139775431346,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.04790576668063,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.393,
+    0.87,
+    0.298
+   ],
+   "extra_articular_clearance_mm": 17.154255507016334,
+   "extra_min_radius_mm": 28.03898634802057,
+   "extra_min_dir": [
+    -0.364,
+    -0.922,
+    0.135
+   ]
+  },
+  {
+   "key": 19,
+   "t": 0.2229398975610855,
+   "drop_mm": 5.464521271403303,
+   "pelvis_pitch_deg": 3.849013840217941,
+   "signed_min_mm": 0.27484541109503285,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.146723363725005,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.441,
+    0.864,
+    0.243
+   ],
+   "extra_articular_clearance_mm": 17.292027874138995,
+   "extra_min_radius_mm": 28.039168776527273,
+   "extra_min_dir": [
+    -0.358,
+    -0.924,
+    0.134
+   ]
+  },
+  {
+   "key": 105,
+   "t": 0.9139183164897082,
+   "drop_mm": 178.51109024734606,
+   "pelvis_pitch_deg": 16.61619181082749,
+   "signed_min_mm": 0.1303265130355252,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.415125747452965,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.7,
+    0.669,
+    -0.249
+   ],
+   "extra_articular_clearance_mm": 21.51730552369418,
+   "extra_min_radius_mm": 28.049701510029074,
+   "extra_min_dir": [
+    0.156,
+    0.153,
+    0.976
+   ]
+  },
+  {
+   "key": 106,
+   "t": 0.9248600521274216,
+   "drop_mm": 182.34646479212174,
+   "pelvis_pitch_deg": 16.723530573585965,
+   "signed_min_mm": -0.45382375433641536,
+   "signed_min_side": "pelvis vertex vs femur surface",
+   "signed_min_radius_mm": 26.478761565321147,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.728,
+    0.645,
+    -0.23
+   ],
+   "extra_articular_clearance_mm": 21.413156913449264,
+   "extra_min_radius_mm": 28.050085744582347,
+   "extra_min_dir": [
+    0.153,
+    0.157,
+    0.976
+   ]
+  },
+  {
+   "key": 161,
+   "t": 1.2248271410431872,
+   "drop_mm": 288.0433398230258,
+   "pelvis_pitch_deg": 18.350397717615763,
+   "signed_min_mm": 0.18454809671195369,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.4025816198104,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.829,
+    0.488,
+    -0.272
+   ],
+   "extra_articular_clearance_mm": 17.65515635727991,
+   "extra_min_radius_mm": 28.0058081934445,
+   "extra_min_dir": [
+    0.534,
+    0.165,
+    0.829
+   ]
+  },
+  {
+   "key": 181,
+   "t": 1.3234462050514806,
+   "drop_mm": 319.6024760945494,
+   "pelvis_pitch_deg": 18.20661737713441,
+   "signed_min_mm": 0.30376800358167705,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.22361547487745,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.961,
+    0.176,
+    -0.213
+   ],
+   "extra_articular_clearance_mm": 16.03163488231941,
+   "extra_min_radius_mm": 28.006003806306875,
+   "extra_min_dir": [
+    0.894,
+    -0.069,
+    0.443
+   ]
+  },
+  {
+   "key": 239,
+   "t": 1.912813243230413,
+   "drop_mm": 424.11182993198713,
+   "pelvis_pitch_deg": 17.342471203877988,
+   "signed_min_mm": 0.22354865242268968,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.453484120665912,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.949,
+    0.148,
+    -0.28
+   ],
+   "extra_articular_clearance_mm": 9.966569570318553,
+   "extra_min_radius_mm": 28.005664384246863,
+   "extra_min_dir": [
+    0.891,
+    0.18,
+    0.417
+   ]
+  },
+  {
+   "key": 240,
+   "t": 2.0,
+   "drop_mm": 425.94455304033505,
+   "pelvis_pitch_deg": 17.342771235958825,
+   "signed_min_mm": 0.2721966201112704,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.45388341102591,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.949,
+    0.144,
+    -0.28
+   ],
+   "extra_articular_clearance_mm": 9.864249084446337,
+   "extra_min_radius_mm": 28.005665373823742,
+   "extra_min_dir": [
+    0.89,
+    0.184,
+    0.417
+   ]
+  },
+  {
+   "key": 241,
+   "t": 2.587186756769587,
+   "drop_mm": 424.11182993198713,
+   "pelvis_pitch_deg": 17.342471203877988,
+   "signed_min_mm": 0.22354865242268968,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.453484120665912,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.949,
+    0.148,
+    -0.28
+   ],
+   "extra_articular_clearance_mm": 9.966569570318553,
+   "extra_min_radius_mm": 28.005664384246863,
+   "extra_min_dir": [
+    0.891,
+    0.18,
+    0.417
+   ]
+  }
+ ],
+ "lp2": [
+  {
+   "key": 18,
+   "t": 0.2160647710610196,
+   "drop_mm": 4.897227517044883,
+   "pelvis_pitch_deg": 3.8502706041586556,
+   "signed_min_mm": 0.31066058649271455,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 25.609860317488153,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.681,
+    0.688,
+    0.25
+   ],
+   "extra_articular_clearance_mm": 17.21013826208262,
+   "extra_min_radius_mm": 28.03898634802057,
+   "extra_min_dir": [
+    -0.364,
+    -0.922,
+    0.135
+   ]
+  },
+  {
+   "key": 19,
+   "t": 0.2229398975610855,
+   "drop_mm": 5.464521271403303,
+   "pelvis_pitch_deg": 4.0516566276143156,
+   "signed_min_mm": 0.29064411227478804,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.146723363725005,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.441,
+    0.864,
+    0.243
+   ],
+   "extra_articular_clearance_mm": 17.351475816195006,
+   "extra_min_radius_mm": 28.039168776527273,
+   "extra_min_dir": [
+    -0.358,
+    -0.924,
+    0.134
+   ]
+  },
+  {
+   "key": 105,
+   "t": 0.9139183164897082,
+   "drop_mm": 178.51109024734606,
+   "pelvis_pitch_deg": 17.513712564942416,
+   "signed_min_mm": -0.4518108011103675,
+   "signed_min_side": "pelvis vertex vs femur surface",
+   "signed_min_radius_mm": 26.491944074965655,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.742,
+    0.628,
+    -0.236
+   ],
+   "extra_articular_clearance_mm": 21.45989340607263,
+   "extra_min_radius_mm": 28.049701510029074,
+   "extra_min_dir": [
+    0.156,
+    0.153,
+    0.976
+   ]
+  },
+  {
+   "key": 106,
+   "t": 0.9248600521274216,
+   "drop_mm": 182.34646479212174,
+   "pelvis_pitch_deg": 17.62761514109745,
+   "signed_min_mm": 0.14220056258678643,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.414565741606545,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.706,
+    0.662,
+    -0.252
+   ],
+   "extra_articular_clearance_mm": 21.35650753283411,
+   "extra_min_radius_mm": 28.050085744582347,
+   "extra_min_dir": [
+    0.153,
+    0.157,
+    0.976
+   ]
+  },
+  {
+   "key": 161,
+   "t": 1.2248271410431872,
+   "drop_mm": 288.0433398230258,
+   "pelvis_pitch_deg": 19.42816821211374,
+   "signed_min_mm": 0.20040708570310353,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.392978835977324,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.857,
+    0.452,
+    -0.246
+   ],
+   "extra_articular_clearance_mm": 17.35486076002918,
+   "extra_min_radius_mm": 28.005984417976983,
+   "extra_min_dir": [
+    0.886,
+    -0.14,
+    0.442
+   ]
+  },
+  {
+   "key": 181,
+   "t": 1.3234462050514806,
+   "drop_mm": 319.6024760945494,
+   "pelvis_pitch_deg": 19.500200840268185,
+   "signed_min_mm": 0.22415619554231728,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.37904845129571,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.941,
+    0.228,
+    -0.25
+   ],
+   "extra_articular_clearance_mm": 15.535724379635504,
+   "extra_min_radius_mm": 28.006003806306875,
+   "extra_min_dir": [
+    0.894,
+    -0.069,
+    0.443
+   ]
+  },
+  {
+   "key": 239,
+   "t": 1.912813243230413,
+   "drop_mm": 424.11182993198713,
+   "pelvis_pitch_deg": 19.332694947419714,
+   "signed_min_mm": 0.2114852240701342,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.467965646959247,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.954,
+    0.114,
+    -0.279
+   ],
+   "extra_articular_clearance_mm": 9.2398310049481,
+   "extra_min_radius_mm": 28.005664384246863,
+   "extra_min_dir": [
+    0.891,
+    0.18,
+    0.417
+   ]
+  },
+  {
+   "key": 240,
+   "t": 2.0,
+   "drop_mm": 425.94455304033505,
+   "pelvis_pitch_deg": 19.333502982839086,
+   "signed_min_mm": 0.23870064934973856,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.46840217590931,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.954,
+    0.11,
+    -0.279
+   ],
+   "extra_articular_clearance_mm": 9.13773303396417,
+   "extra_min_radius_mm": 28.005665373823742,
+   "extra_min_dir": [
+    0.89,
+    0.184,
+    0.417
+   ]
+  },
+  {
+   "key": 241,
+   "t": 2.587186756769587,
+   "drop_mm": 424.11182993198713,
+   "pelvis_pitch_deg": 19.332694947419714,
+   "signed_min_mm": 0.2114852240701342,
+   "signed_min_side": "femur vertex vs pelvis surface",
+   "signed_min_radius_mm": 26.467965646959247,
+   "signed_min_region": "head (<= NECK_R)",
+   "signed_min_dir": [
+    -0.954,
+    0.114,
+    -0.279
+   ],
+   "extra_articular_clearance_mm": 9.2398310049481,
+   "extra_min_radius_mm": 28.005664384246863,
+   "extra_min_dir": [
+    0.891,
+    0.18,
+    0.417
+   ]
+  }
+ ]
+}

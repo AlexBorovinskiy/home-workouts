@@ -1,0 +1,3621 @@
+{
+ "keys": [
+  {
+   "t": 0.0,
+   "drop_mm": 0.0,
+   "pelvis_pitch_deg": 0.19789196717977475,
+   "articular_min_gap_mm": -0.489507916177048,
+   "extra_articular_clearance_mm": 15.587481259010382
+  },
+  {
+   "t": 0.043301539790020716,
+   "drop_mm": 0.016398847474077827,
+   "pelvis_pitch_deg": 0.4005615270569649,
+   "articular_min_gap_mm": -0.2409169981549684,
+   "extra_articular_clearance_mm": 15.71945081737908
+  },
+  {
+   "t": 0.061319563569055824,
+   "drop_mm": 0.06639278419782665,
+   "pelvis_pitch_deg": 0.6025106204030237,
+   "articular_min_gap_mm": -0.41718700842667844,
+   "extra_articular_clearance_mm": 15.8574035075103
+  },
+  {
+   "t": 0.07525026234386781,
+   "drop_mm": 0.14977481344026836,
+   "pelvis_pitch_deg": 0.8037425769081619,
+   "articular_min_gap_mm": 0.08374962686484044,
+   "extra_articular_clearance_mm": 15.999210824287552
+  },
+  {
+   "t": 0.08711885239834301,
+   "drop_mm": 0.2663396154854204,
+   "pelvis_pitch_deg": 1.0042598668767173,
+   "articular_min_gap_mm": 0.1700470523119995,
+   "extra_articular_clearance_mm": 16.14490353021658
+  },
+  {
+   "t": 0.09771468958359524,
+   "drop_mm": 0.41588368259863273,
+   "pelvis_pitch_deg": 1.20406414999767,
+   "articular_min_gap_mm": 0.14694556815365484,
+   "extra_articular_clearance_mm": 16.29482899572745
+  },
+  {
+   "t": 0.10815112644059319,
+   "drop_mm": 0.5888728908160292,
+   "pelvis_pitch_deg": 1.402939701531091,
+   "articular_min_gap_mm": 0.1436001392756903,
+   "extra_articular_clearance_mm": 16.386941416872162
+  },
+  {
+   "t": 0.12090983998234292,
+   "drop_mm": 0.7782429002486726,
+   "pelvis_pitch_deg": 1.6031456630195873,
+   "articular_min_gap_mm": 0.13163965967747604,
+   "extra_articular_clearance_mm": 16.382800798398303
+  },
+  {
+   "t": 0.13255845072750305,
+   "drop_mm": 0.9963969289253672,
+   "pelvis_pitch_deg": 1.8054539571802657,
+   "articular_min_gap_mm": 0.07209715667069845,
+   "extra_articular_clearance_mm": 16.39008727859617
+  },
+  {
+   "t": 0.1432645174721238,
+   "drop_mm": 1.244319708619386,
+   "pelvis_pitch_deg": 2.0092927740778173,
+   "articular_min_gap_mm": 0.1752968910163512,
+   "extra_articular_clearance_mm": 16.41139009956195
+  },
+  {
+   "t": 0.15317107620026973,
+   "drop_mm": 1.5227984717056733,
+   "pelvis_pitch_deg": 2.2141485618924968,
+   "articular_min_gap_mm": 0.11197767634667492,
+   "extra_articular_clearance_mm": 16.44741177206918
+  },
+  {
+   "t": 0.16240458070100186,
+   "drop_mm": 1.8324388273161172,
+   "pelvis_pitch_deg": 2.4195797661063114,
+   "articular_min_gap_mm": 0.19381950366255188,
+   "extra_articular_clearance_mm": 16.498237057334343
+  },
+  {
+   "t": 0.17107763137236753,
+   "drop_mm": 2.1736905631748495,
+   "pelvis_pitch_deg": 2.6252189746534498,
+   "articular_min_gap_mm": 0.1614961299845896,
+   "extra_articular_clearance_mm": 16.564134296726774
+  },
+  {
+   "t": 0.17928958990778282,
+   "drop_mm": 2.546875933221709,
+   "pelvis_pitch_deg": 2.830766102400853,
+   "articular_min_gap_mm": 0.24033310217279058,
+   "extra_articular_clearance_mm": 16.645109461941068
+  },
+  {
+   "t": 0.18712736728842586,
+   "drop_mm": 2.952218482428114,
+   "pelvis_pitch_deg": 3.035982345506808,
+   "articular_min_gap_mm": 0.2955351078975279,
+   "extra_articular_clearance_mm": 16.73984103867178
+  },
+  {
+   "t": 0.19466551601552817,
+   "drop_mm": 3.389861591809547,
+   "pelvis_pitch_deg": 3.2406760594743247,
+   "articular_min_gap_mm": 0.27718946588930876,
+   "extra_articular_clearance_mm": 16.84683347101169
+  },
+  {
+   "t": 0.2019673479533043,
+   "drop_mm": 3.8598900732215653,
+   "pelvis_pitch_deg": 3.444696767357687,
+   "articular_min_gap_mm": 0.29842419472958087,
+   "extra_articular_clearance_mm": 16.95830796394499
+  },
+  {
+   "t": 0.20908583952640136,
+   "drop_mm": 4.362343428106534,
+   "pelvis_pitch_deg": 3.647925987890856,
+   "articular_min_gap_mm": 0.26602443496791384,
+   "extra_articular_clearance_mm": 17.079715834872662
+  },
+  {
+   "t": 0.2160647710610196,
+   "drop_mm": 4.897227517044883,
+   "pelvis_pitch_deg": 3.8502706041586556,
+   "articular_min_gap_mm": 0.31066058649271455,
+   "extra_articular_clearance_mm": 17.21013826208262
+  },
+  {
+   "t": 0.2229398975610855,
+   "drop_mm": 5.464521271403303,
+   "pelvis_pitch_deg": 4.0516566276143156,
+   "articular_min_gap_mm": 0.29064411227478804,
+   "extra_articular_clearance_mm": 17.351475816195006
+  },
+  {
+   "t": 0.22974022948652195,
+   "drop_mm": 6.064188597602639,
+   "pelvis_pitch_deg": 4.2520269271957165,
+   "articular_min_gap_mm": 0.23403845837810627,
+   "extra_articular_clearance_mm": 17.500667330133446
+  },
+  {
+   "t": 0.23648895787331897,
+   "drop_mm": 6.696173805791909,
+   "pelvis_pitch_deg": 4.451334163323276,
+   "articular_min_gap_mm": 0.2814924510533071,
+   "extra_articular_clearance_mm": 17.657362656976833
+  },
+  {
+   "t": 0.2432045752123432,
+   "drop_mm": 7.360412816489379,
+   "pelvis_pitch_deg": 4.649540888893323,
+   "articular_min_gap_mm": 0.31555348199631644,
+   "extra_articular_clearance_mm": 17.8116055705262
+  },
+  {
+   "t": 0.24990169765785372,
+   "drop_mm": 8.056832666725374,
+   "pelvis_pitch_deg": 4.846616429007812,
+   "articular_min_gap_mm": 0.19228364465029285,
+   "extra_articular_clearance_mm": 17.973138012044526
+  },
+  {
+   "t": 0.2565917814296678,
+   "drop_mm": 8.785353281374066,
+   "pelvis_pitch_deg": 5.042534952235815,
+   "articular_min_gap_mm": 0.2155319001911304,
+   "extra_articular_clearance_mm": 18.134543639143494
+  },
+  {
+   "t": 0.26328380801013557,
+   "drop_mm": 9.545892853622252,
+   "pelvis_pitch_deg": 5.237275845276923,
+   "articular_min_gap_mm": 0.26062425059844707,
+   "extra_articular_clearance_mm": 18.29829084914763
+  },
+  {
+   "t": 0.26998466092416595,
+   "drop_mm": 10.338361390822893,
+   "pelvis_pitch_deg": 5.430819663472424,
+   "articular_min_gap_mm": 0.18990787240133716,
+   "extra_articular_clearance_mm": 18.467307816788022
+  },
+  {
+   "t": 0.27669964700843025,
+   "drop_mm": 11.162667874102615,
+   "pelvis_pitch_deg": 5.623149978106491,
+   "articular_min_gap_mm": 0.239052295533841,
+   "extra_articular_clearance_mm": 18.64075714663972
+  },
+  {
+   "t": 0.2834327868145443,
+   "drop_mm": 12.01871805299778,
+   "pelvis_pitch_deg": 5.814251755450396,
+   "articular_min_gap_mm": 0.1603558542741762,
+   "extra_articular_clearance_mm": 18.81813936073383
+  },
+  {
+   "t": 0.29018709225499345,
+   "drop_mm": 12.906416444321508,
+   "pelvis_pitch_deg": 6.004111140767774,
+   "articular_min_gap_mm": 0.1541752249876736,
+   "extra_articular_clearance_mm": 19.001005473395352
+  },
+  {
+   "t": 0.29696476793803217,
+   "drop_mm": 13.82566454914632,
+   "pelvis_pitch_deg": 6.192714764242528,
+   "articular_min_gap_mm": 0.12111977542912625,
+   "extra_articular_clearance_mm": 19.179759331128214
+  },
+  {
+   "t": 0.30376739348123855,
+   "drop_mm": 14.776362719865945,
+   "pelvis_pitch_deg": 6.380049752538145,
+   "articular_min_gap_mm": 0.15927648916271592,
+   "extra_articular_clearance_mm": 19.351538982726932
+  },
+  {
+   "t": 0.3105960508152754,
+   "drop_mm": 15.758409102524139,
+   "pelvis_pitch_deg": 6.566103277842265,
+   "articular_min_gap_mm": 0.157499206347206,
+   "extra_articular_clearance_mm": 19.512829446289953
+  },
+  {
+   "t": 0.3174514413413619,
+   "drop_mm": 16.77170098545854,
+   "pelvis_pitch_deg": 6.750862613351215,
+   "articular_min_gap_mm": 0.20698309109682683,
+   "extra_articular_clearance_mm": 19.67814183300852
+  },
+  {
+   "t": 0.3243339598491978,
+   "drop_mm": 17.81613315678669,
+   "pelvis_pitch_deg": 6.934314699132382,
+   "articular_min_gap_mm": 0.13427211177307463,
+   "extra_articular_clearance_mm": 19.847079709619756
+  },
+  {
+   "t": 0.3312437714105533,
+   "drop_mm": 18.891599217943504,
+   "pelvis_pitch_deg": 7.116446223391649,
+   "articular_min_gap_mm": 0.11580587204455492,
+   "extra_articular_clearance_mm": 20.02004225769766
+  },
+  {
+   "t": 0.33818086250099905,
+   "drop_mm": 19.997991137897582,
+   "pelvis_pitch_deg": 7.297243464353598,
+   "articular_min_gap_mm": 0.14546477236774955,
+   "extra_articular_clearance_mm": 20.168750506662523
+  },
+  {
+   "t": 0.34514508277675654,
+   "drop_mm": 21.13519894321402,
+   "pelvis_pitch_deg": 7.476692261141693,
+   "articular_min_gap_mm": -0.2861066234815251,
+   "extra_articular_clearance_mm": 20.29897182125242
+  },
+  {
+   "t": 0.35213617829215815,
+   "drop_mm": 22.30311080504197,
+   "pelvis_pitch_deg": 7.654777785364005,
+   "articular_min_gap_mm": -0.46971054916831323,
+   "extra_articular_clearance_mm": 20.432954607691954
+  },
+  {
+   "t": 0.3591538196789132,
+   "drop_mm": 23.501613087686863,
+   "pelvis_pitch_deg": 7.831484589088581,
+   "articular_min_gap_mm": -0.4671113357648235,
+   "extra_articular_clearance_mm": 20.571203878237164
+  },
+  {
+   "t": 0.3661976164808153,
+   "drop_mm": 24.73058885499854,
+   "pelvis_pitch_deg": 8.006796464423228,
+   "articular_min_gap_mm": -0.506814561748171,
+   "extra_articular_clearance_mm": 20.713349535987653
+  },
+  {
+   "t": 0.3732671429532699,
+   "drop_mm": 25.989919608376322,
+   "pelvis_pitch_deg": 8.180696536858655,
+   "articular_min_gap_mm": -0.4674794113113397,
+   "extra_articular_clearance_mm": 20.840600807078474
+  },
+  {
+   "t": 0.3803619471295816,
+   "drop_mm": 27.279484345725137,
+   "pelvis_pitch_deg": 8.353167136525357,
+   "articular_min_gap_mm": -0.45621595763409395,
+   "extra_articular_clearance_mm": 20.968886999552453
+  },
+  {
+   "t": 0.38748155980585575,
+   "drop_mm": 28.599159245889552,
+   "pelvis_pitch_deg": 8.524189733673191,
+   "articular_min_gap_mm": -0.5402156976615953,
+   "extra_articular_clearance_mm": 21.102398560353276
+  },
+  {
+   "t": 0.3946255017794071,
+   "drop_mm": 29.948817351847296,
+   "pelvis_pitch_deg": 8.693744929746071,
+   "articular_min_gap_mm": -0.5231911696502538,
+   "extra_articular_clearance_mm": 21.2375064685099
+  },
+  {
+   "t": 0.4017932904792306,
+   "drop_mm": 31.32832851840482,
+   "pelvis_pitch_deg": 8.861812387493597,
+   "articular_min_gap_mm": -0.5763167531835272,
+   "extra_articular_clearance_mm": 21.376797070655837
+  },
+  {
+   "t": 0.40898444424203295,
+   "drop_mm": 32.737559140939204,
+   "pelvis_pitch_deg": 9.02837082409743,
+   "articular_min_gap_mm": -0.5607798141873448,
+   "extra_articular_clearance_mm": 21.517624892166886
+  },
+  {
+   "t": 0.4161984864082679,
+   "drop_mm": 34.176372094743726,
+   "pelvis_pitch_deg": 9.193397977130738,
+   "articular_min_gap_mm": -0.5456793930505314,
+   "extra_articular_clearance_mm": 21.661958752615153
+  },
+  {
+   "t": 0.4234349458009119,
+   "drop_mm": 35.64462612618682,
+   "pelvis_pitch_deg": 9.3568705383586,
+   "articular_min_gap_mm": -0.5630257542954837,
+   "extra_articular_clearance_mm": 21.808685379912287
+  },
+  {
+   "t": 0.43069335087073174,
+   "drop_mm": 37.14217385924867,
+   "pelvis_pitch_deg": 9.518764069723826,
+   "articular_min_gap_mm": -0.5450146787014102,
+   "extra_articular_clearance_mm": 21.95844224893925
+  },
+  {
+   "t": 0.437973261894211,
+   "drop_mm": 38.66886863699819,
+   "pelvis_pitch_deg": 9.679053261756167,
+   "articular_min_gap_mm": -0.5798258359197194,
+   "extra_articular_clearance_mm": 22.110001040253252
+  },
+  {
+   "t": 0.44527422708327813,
+   "drop_mm": 40.22455416628251,
+   "pelvis_pitch_deg": 9.837711473739782,
+   "articular_min_gap_mm": -0.5488433291933164,
+   "extra_articular_clearance_mm": 22.264460941150137
+  },
+  {
+   "t": 0.4525958081906761,
+   "drop_mm": 41.809070023488395,
+   "pelvis_pitch_deg": 9.994710942644943,
+   "articular_min_gap_mm": -0.5456390748471026,
+   "extra_articular_clearance_mm": 22.419898862394536
+  },
+  {
+   "t": 0.45993757980575806,
+   "drop_mm": 43.42225109857314,
+   "pelvis_pitch_deg": 10.152273960488298,
+   "articular_min_gap_mm": -0.5772321889846456,
+   "extra_articular_clearance_mm": 22.578485622379546
+  },
+  {
+   "t": 0.467299120642992,
+   "drop_mm": 45.06392556245439,
+   "pelvis_pitch_deg": 10.310568902860787,
+   "articular_min_gap_mm": -0.5896465042718375,
+   "extra_articular_clearance_mm": 22.73640695008779
+  },
+  {
+   "t": 0.4746800180929609,
+   "drop_mm": 46.733915588917775,
+   "pelvis_pitch_deg": 10.467525745373528,
+   "articular_min_gap_mm": -0.550557898862602,
+   "extra_articular_clearance_mm": 22.895093229773057
+  },
+  {
+   "t": 0.482079864831576,
+   "drop_mm": 48.43203642403268,
+   "pelvis_pitch_deg": 10.623137581016092,
+   "articular_min_gap_mm": -0.5562337638079936,
+   "extra_articular_clearance_mm": 23.056761481179446
+  },
+  {
+   "t": 0.4894982608498229,
+   "drop_mm": 50.15809666380078,
+   "pelvis_pitch_deg": 10.777397424605883,
+   "articular_min_gap_mm": -0.5711934873578258,
+   "extra_articular_clearance_mm": 23.22001500860842
+  },
+  {
+   "t": 0.49693480649852034,
+   "drop_mm": 51.911896563492334,
+   "pelvis_pitch_deg": 10.930298126213255,
+   "articular_min_gap_mm": -0.5681857090775853,
+   "extra_articular_clearance_mm": 23.383868841575378
+  },
+  {
+   "t": 0.504389106095667,
+   "drop_mm": 53.69322861003833,
+   "pelvis_pitch_deg": 11.081832404718709,
+   "articular_min_gap_mm": -0.6108068434456256,
+   "extra_articular_clearance_mm": 23.549554263297633
+  },
+  {
+   "t": 0.5118607658852777,
+   "drop_mm": 55.501876934202876,
+   "pelvis_pitch_deg": 11.231992866324411,
+   "articular_min_gap_mm": -0.5562418538729333,
+   "extra_articular_clearance_mm": 23.716359712232396
+  },
+  {
+   "t": 0.5193493895387876,
+   "drop_mm": 57.337616110301205,
+   "pelvis_pitch_deg": 11.380771967088943,
+   "articular_min_gap_mm": -0.5423587373685385,
+   "extra_articular_clearance_mm": 23.884736590550876
+  },
+  {
+   "t": 0.5268545784973865,
+   "drop_mm": 59.2002110134945,
+   "pelvis_pitch_deg": 11.528162016033257,
+   "articular_min_gap_mm": -0.5611826797042138,
+   "extra_articular_clearance_mm": 24.053787664315983
+  },
+  {
+   "t": 0.5343759308512351,
+   "drop_mm": 61.08941638653849,
+   "pelvis_pitch_deg": 11.674155200398143,
+   "articular_min_gap_mm": -0.5846126923014916,
+   "extra_articular_clearance_mm": 24.137800334744675
+  },
+  {
+   "t": 0.5419130381779408,
+   "drop_mm": 63.00497589369396,
+   "pelvis_pitch_deg": 11.818743561955717,
+   "articular_min_gap_mm": -0.629001589823106,
+   "extra_articular_clearance_mm": 24.065246165372997
+  },
+  {
+   "t": 0.549145276935304,
+   "drop_mm": 64.85887475910003,
+   "pelvis_pitch_deg": 11.96273112976997,
+   "articular_min_gap_mm": -0.6181342896167411,
+   "extra_articular_clearance_mm": 24.018859277659296
+  },
+  {
+   "t": 0.5564087585044878,
+   "drop_mm": 66.74043208321342,
+   "pelvis_pitch_deg": 12.10603118382236,
+   "articular_min_gap_mm": -0.6267862474560245,
+   "extra_articular_clearance_mm": 23.974810051385187
+  },
+  {
+   "t": 0.5639297756524936,
+   "drop_mm": 68.70566875787542,
+   "pelvis_pitch_deg": 12.254066619884792,
+   "articular_min_gap_mm": -0.6174900808919911,
+   "extra_articular_clearance_mm": 23.93609408403969
+  },
+  {
+   "t": 0.5719722462222596,
+   "drop_mm": 70.82006588096428,
+   "pelvis_pitch_deg": 12.412905250347327,
+   "articular_min_gap_mm": -0.626894728004638,
+   "extra_articular_clearance_mm": 23.90674542885334
+  },
+  {
+   "t": 0.5800644921468149,
+   "drop_mm": 72.97276477894519,
+   "pelvis_pitch_deg": 12.57071867501676,
+   "articular_min_gap_mm": -0.6070807195093519,
+   "extra_articular_clearance_mm": 23.878818856886536
+  },
+  {
+   "t": 0.5882069554056134,
+   "drop_mm": 75.16391339670707,
+   "pelvis_pitch_deg": 12.72749417015009,
+   "articular_min_gap_mm": -0.6288513337824773,
+   "extra_articular_clearance_mm": 23.85352690903381
+  },
+  {
+   "t": 0.5964003351987587,
+   "drop_mm": 77.39372006313555,
+   "pelvis_pitch_deg": 12.883225146603504,
+   "articular_min_gap_mm": -0.6628453816690588,
+   "extra_articular_clearance_mm": 23.81362135417459
+  },
+  {
+   "t": 0.6046454180227469,
+   "drop_mm": 79.6624173309434,
+   "pelvis_pitch_deg": 13.037906257550627,
+   "articular_min_gap_mm": -0.585970989042976,
+   "extra_articular_clearance_mm": 23.7760417437386
+  },
+  {
+   "t": 0.6129428842594595,
+   "drop_mm": 81.97020496286646,
+   "pelvis_pitch_deg": 13.191530078388684,
+   "articular_min_gap_mm": -0.5890916736807578,
+   "extra_articular_clearance_mm": 23.740545297022983
+  },
+  {
+   "t": 0.6212934980207014,
+   "drop_mm": 84.31730658611134,
+   "pelvis_pitch_deg": 13.344089863952538,
+   "articular_min_gap_mm": -0.621398422913994,
+   "extra_articular_clearance_mm": 23.704999831259226
+  },
+  {
+   "t": 0.6296982288390711,
+   "drop_mm": 86.7040009816044,
+   "pelvis_pitch_deg": 13.495582285732242,
+   "articular_min_gap_mm": -0.6432425669994173,
+   "extra_articular_clearance_mm": 23.66957697129376
+  },
+  {
+   "t": 0.6381579382888993,
+   "drop_mm": 89.13053227084197,
+   "pelvis_pitch_deg": 13.646001668128772,
+   "articular_min_gap_mm": -0.5869693348037806,
+   "extra_articular_clearance_mm": 23.637225831302622
+  },
+  {
+   "t": 0.6466733652395851,
+   "drop_mm": 91.59710847379372,
+   "pelvis_pitch_deg": 13.79533880916952,
+   "articular_min_gap_mm": -0.5892664931930147,
+   "extra_articular_clearance_mm": 23.60795713313627
+  },
+  {
+   "t": 0.6552458893303129,
+   "drop_mm": 94.10411353439268,
+   "pelvis_pitch_deg": 13.943596604511557,
+   "articular_min_gap_mm": -0.6085080114509566,
+   "extra_articular_clearance_mm": 23.578036411033054
+  },
+  {
+   "t": 0.6638762269116526,
+   "drop_mm": 96.6517427191419,
+   "pelvis_pitch_deg": 14.090763559635079,
+   "articular_min_gap_mm": -0.5489244028097182,
+   "extra_articular_clearance_mm": 23.545675738869768
+  },
+  {
+   "t": 0.6725656002559517,
+   "drop_mm": 99.24033007056968,
+   "pelvis_pitch_deg": 14.236837160236803,
+   "articular_min_gap_mm": -0.5763800829313841,
+   "extra_articular_clearance_mm": 23.511479260140145
+  },
+  {
+   "t": 0.6813151835319147,
+   "drop_mm": 101.87019053333279,
+   "pelvis_pitch_deg": 14.381813104535881,
+   "articular_min_gap_mm": -0.6462963716438442,
+   "extra_articular_clearance_mm": 23.48014910514838
+  },
+  {
+   "t": 0.6901264152773897,
+   "drop_mm": 104.54171296475293,
+   "pelvis_pitch_deg": 14.52569064820598,
+   "articular_min_gap_mm": -0.5410591464895569,
+   "extra_articular_clearance_mm": 23.4511033002714
+  },
+  {
+   "t": 0.6990002741539836,
+   "drop_mm": 107.2551462537865,
+   "pelvis_pitch_deg": 14.668459069582926,
+   "articular_min_gap_mm": -0.606222731345508,
+   "extra_articular_clearance_mm": 23.42429811114946
+  },
+  {
+   "t": 0.7079383823510449,
+   "drop_mm": 110.0109239373633,
+   "pelvis_pitch_deg": 14.810118131422104,
+   "articular_min_gap_mm": -0.6344454271251365,
+   "extra_articular_clearance_mm": 23.400839066153168
+  },
+  {
+   "t": 0.7169421259962133,
+   "drop_mm": 112.80940249734066,
+   "pelvis_pitch_deg": 14.950661801584301,
+   "articular_min_gap_mm": -0.5840916024049703,
+   "extra_articular_clearance_mm": 23.3797254261037
+  },
+  {
+   "t": 0.7260131724639571,
+   "drop_mm": 115.65101944621082,
+   "pelvis_pitch_deg": 15.090086899458429,
+   "articular_min_gap_mm": -0.6122891473805475,
+   "extra_articular_clearance_mm": 23.30905793892151
+  },
+  {
+   "t": 0.7351530541219249,
+   "drop_mm": 118.5361604516363,
+   "pelvis_pitch_deg": 15.228387025197211,
+   "articular_min_gap_mm": -0.5639317334571539,
+   "extra_articular_clearance_mm": 23.210810347766834
+  },
+  {
+   "t": 0.7443634904894405,
+   "drop_mm": 121.46526368800669,
+   "pelvis_pitch_deg": 15.365556087792143,
+   "articular_min_gap_mm": -0.6145087468864899,
+   "extra_articular_clearance_mm": 23.11295141257386
+  },
+  {
+   "t": 0.7536463428707525,
+   "drop_mm": 124.43880122080805,
+   "pelvis_pitch_deg": 15.501588721098832,
+   "articular_min_gap_mm": -0.561400926255019,
+   "extra_articular_clearance_mm": 23.01541635513032
+  },
+  {
+   "t": 0.7630035308668374,
+   "drop_mm": 127.4572541844336,
+   "pelvis_pitch_deg": 15.636478244546993,
+   "articular_min_gap_mm": -0.5583233829959028,
+   "extra_articular_clearance_mm": 22.916897739441097
+  },
+  {
+   "t": 0.7724369812066179,
+   "drop_mm": 130.52109752272784,
+   "pelvis_pitch_deg": 15.77021488643931,
+   "articular_min_gap_mm": -0.5944619415908866,
+   "extra_articular_clearance_mm": 22.81968950270797
+  },
+  {
+   "t": 0.7819490782710037,
+   "drop_mm": 133.63093802913585,
+   "pelvis_pitch_deg": 15.90279415610835,
+   "articular_min_gap_mm": -0.5112269554708687,
+   "extra_articular_clearance_mm": 22.721884516914525
+  },
+  {
+   "t": 0.7915419876989805,
+   "drop_mm": 136.7873032577121,
+   "pelvis_pitch_deg": 16.03420438523188,
+   "articular_min_gap_mm": -0.5548918813606727,
+   "extra_articular_clearance_mm": 22.62486287251264
+  },
+  {
+   "t": 0.8012179718443476,
+   "drop_mm": 139.99073704757436,
+   "pelvis_pitch_deg": 16.164432297350388,
+   "articular_min_gap_mm": -0.5320319539275801,
+   "extra_articular_clearance_mm": 22.52821486491996
+  },
+  {
+   "t": 0.8109797817101988,
+   "drop_mm": 143.241927234954,
+   "pelvis_pitch_deg": 16.293468145183382,
+   "articular_min_gap_mm": -0.4973670676673358,
+   "extra_articular_clearance_mm": 22.430928603158616
+  },
+  {
+   "t": 0.8208299463183784,
+   "drop_mm": 146.5414755814301,
+   "pelvis_pitch_deg": 16.42129424335018,
+   "articular_min_gap_mm": -0.5305129593139126,
+   "extra_articular_clearance_mm": 22.33454933505487
+  },
+  {
+   "t": 0.8307713060647368,
+   "drop_mm": 149.89006546881734,
+   "pelvis_pitch_deg": 16.547893398954166,
+   "articular_min_gap_mm": -0.5026818079063601,
+   "extra_articular_clearance_mm": 22.23671886767469
+  },
+  {
+   "t": 0.8408069021868463,
+   "drop_mm": 153.2884298606106,
+   "pelvis_pitch_deg": 16.673245499430806,
+   "articular_min_gap_mm": -0.5263867399545723,
+   "extra_articular_clearance_mm": 22.140538250006486
+  },
+  {
+   "t": 0.8509399736509615,
+   "drop_mm": 156.73734700109614,
+   "pelvis_pitch_deg": 16.79732716535448,
+   "articular_min_gap_mm": -0.4153143387844927,
+   "extra_articular_clearance_mm": 22.04473621978725
+  },
+  {
+   "t": 0.8611739499815408,
+   "drop_mm": 160.23763451870897,
+   "pelvis_pitch_deg": 16.92011125437811,
+   "articular_min_gap_mm": -0.5627130707563176,
+   "extra_articular_clearance_mm": 21.947475800191683
+  },
+  {
+   "t": 0.8715123800977731,
+   "drop_mm": 163.79012701908368,
+   "pelvis_pitch_deg": 17.041564161937227,
+   "articular_min_gap_mm": -0.4985077732593499,
+   "extra_articular_clearance_mm": 21.85147136922364
+  },
+  {
+   "t": 0.8819362790577494,
+   "drop_mm": 167.3864532025155,
+   "pelvis_pitch_deg": 17.16182547131241,
+   "articular_min_gap_mm": -0.46357523661214917,
+   "extra_articular_clearance_mm": 21.755078004916456
+  },
+  {
+   "t": 0.8924711201629608,
+   "drop_mm": 171.0362228527136,
+   "pelvis_pitch_deg": 17.280676093030927,
+   "articular_min_gap_mm": -0.46956682165587355,
+   "extra_articular_clearance_mm": 21.659476032443635
+  },
+  {
+   "t": 0.9031221584474064,
+   "drop_mm": 174.7408046485313,
+   "pelvis_pitch_deg": 17.398058278862777,
+   "articular_min_gap_mm": -0.3433686066022979,
+   "extra_articular_clearance_mm": 21.562245940532264
+  },
+  {
+   "t": 0.9139183164897082,
+   "drop_mm": 178.51109024734606,
+   "pelvis_pitch_deg": 17.513712564942416,
+   "articular_min_gap_mm": -0.4518108011103675,
+   "extra_articular_clearance_mm": 21.45989340607263
+  },
+  {
+   "t": 0.9248600521274216,
+   "drop_mm": 182.34646479212174,
+   "pelvis_pitch_deg": 17.62761514109745,
+   "articular_min_gap_mm": 0.14220056258678643,
+   "extra_articular_clearance_mm": 21.35650753283411
+  },
+  {
+   "t": 0.9359375430664796,
+   "drop_mm": 186.2420812113929,
+   "pelvis_pitch_deg": 17.73979912122953,
+   "articular_min_gap_mm": 0.15529327094242615,
+   "extra_articular_clearance_mm": 21.253394764131233
+  },
+  {
+   "t": 0.9471526482815851,
+   "drop_mm": 190.19767340955195,
+   "pelvis_pitch_deg": 17.850202028524,
+   "articular_min_gap_mm": 0.19471260873400698,
+   "extra_articular_clearance_mm": 21.149785838159204
+  },
+  {
+   "t": 0.9585121573747585,
+   "drop_mm": 194.21494534109596,
+   "pelvis_pitch_deg": 17.95870020500656,
+   "articular_min_gap_mm": 0.15552813250341874,
+   "extra_articular_clearance_mm": 21.046453216634866
+  },
+  {
+   "t": 0.9700217063847381,
+   "drop_mm": 198.2949562474775,
+   "pelvis_pitch_deg": 18.065172365929726,
+   "articular_min_gap_mm": 0.1650727112517346,
+   "extra_articular_clearance_mm": 20.942173812668077
+  },
+  {
+   "t": 0.9816882250387863,
+   "drop_mm": 202.43924029289568,
+   "pelvis_pitch_deg": 18.16946478701257,
+   "articular_min_gap_mm": 0.1536424420529837,
+   "extra_articular_clearance_mm": 20.839665520348447
+  },
+  {
+   "t": 0.9935190534161337,
+   "drop_mm": 206.64936895014336,
+   "pelvis_pitch_deg": 18.271407330048458,
+   "articular_min_gap_mm": 0.1368685500763354,
+   "extra_articular_clearance_mm": 20.736143156334563
+  },
+  {
+   "t": 1.0055230447243841,
+   "drop_mm": 210.9274045647321,
+   "pelvis_pitch_deg": 18.370804833535313,
+   "articular_min_gap_mm": 0.1478208375027009,
+   "extra_articular_clearance_mm": 20.631703128922734
+  },
+  {
+   "t": 1.0177077854490537,
+   "drop_mm": 215.27478149681102,
+   "pelvis_pitch_deg": 18.467436516281857,
+   "articular_min_gap_mm": 0.0876641317757715,
+   "extra_articular_clearance_mm": 20.5293339882228
+  },
+  {
+   "t": 1.030073189294792,
+   "drop_mm": 219.6895836455224,
+   "pelvis_pitch_deg": 18.56112472644663,
+   "articular_min_gap_mm": 0.13528488459543098,
+   "extra_articular_clearance_mm": 20.364279142655665
+  },
+  {
+   "t": 1.0426409595433488,
+   "drop_mm": 224.1737261740343,
+   "pelvis_pitch_deg": 18.652561138339493,
+   "articular_min_gap_mm": 0.2683933680253695,
+   "extra_articular_clearance_mm": 20.158139423071745
+  },
+  {
+   "t": 1.0463717970871265,
+   "drop_mm": 225.5041518417491,
+   "pelvis_pitch_deg": 18.678895404051698,
+   "articular_min_gap_mm": 0.2361800160894297,
+   "extra_articular_clearance_mm": 20.098142426602532
+  },
+  {
+   "t": 1.0501131791132816,
+   "drop_mm": 226.83820397197718,
+   "pelvis_pitch_deg": 18.704877980736363,
+   "articular_min_gap_mm": 0.15988120589987415,
+   "extra_articular_clearance_mm": 20.037616450067105
+  },
+  {
+   "t": 1.0538649248055658,
+   "drop_mm": 228.17583536720227,
+   "pelvis_pitch_deg": 18.73048480124435,
+   "articular_min_gap_mm": 0.11214722466472815,
+   "extra_articular_clearance_mm": 19.977674088842257
+  },
+  {
+   "t": 1.057626964870557,
+   "drop_mm": 229.51704034825292,
+   "pelvis_pitch_deg": 18.75569453268744,
+   "articular_min_gap_mm": 0.12903100402616835,
+   "extra_articular_clearance_mm": 19.918246785297125
+  },
+  {
+   "t": 1.0613993875101335,
+   "drop_mm": 230.8618740304398,
+   "pelvis_pitch_deg": 18.780488780241512,
+   "articular_min_gap_mm": 0.11813551540498284,
+   "extra_articular_clearance_mm": 19.85807374847822
+  },
+  {
+   "t": 1.0651822970323268,
+   "drop_mm": 232.21039383205377,
+   "pelvis_pitch_deg": 18.804850951350485,
+   "articular_min_gap_mm": 0.10121758740455446,
+   "extra_articular_clearance_mm": 19.799072124723423
+  },
+  {
+   "t": 1.0689760586229753,
+   "drop_mm": 233.562752508313,
+   "pelvis_pitch_deg": 18.828764735348845,
+   "articular_min_gap_mm": 0.15062868252759085,
+   "extra_articular_clearance_mm": 19.738280218904595
+  },
+  {
+   "t": 1.0727815956705866,
+   "drop_mm": 234.91931198173438,
+   "pelvis_pitch_deg": 18.852212934173874,
+   "articular_min_gap_mm": 0.18572560405070754,
+   "extra_articular_clearance_mm": 19.679329485528715
+  },
+  {
+   "t": 1.0765979057582078,
+   "drop_mm": 236.27968382228775,
+   "pelvis_pitch_deg": 18.875190934419592,
+   "articular_min_gap_mm": 0.2297672735617394,
+   "extra_articular_clearance_mm": 19.620499331056795
+  },
+  {
+   "t": 1.0804251344266296,
+   "drop_mm": 237.6439080108045,
+   "pelvis_pitch_deg": 18.897692001366195,
+   "articular_min_gap_mm": 0.20856413881585503,
+   "extra_articular_clearance_mm": 19.56045697318957
+  },
+  {
+   "t": 1.0842634615096935,
+   "drop_mm": 239.01202297676895,
+   "pelvis_pitch_deg": 18.919712899754956,
+   "articular_min_gap_mm": 0.21784627607559048,
+   "extra_articular_clearance_mm": 19.501016101731736
+  },
+  {
+   "t": 1.0881131358174971,
+   "drop_mm": 240.38407784716242,
+   "pelvis_pitch_deg": 18.94125420143475,
+   "articular_min_gap_mm": 0.2029827578884427,
+   "extra_articular_clearance_mm": 19.442074297769796
+  },
+  {
+   "t": 1.0919745181971392,
+   "drop_mm": 241.76014763967075,
+   "pelvis_pitch_deg": 18.962320642873276,
+   "articular_min_gap_mm": 0.19662146373170722,
+   "extra_articular_clearance_mm": 19.38305259756577
+  },
+  {
+   "t": 1.0958479107129695,
+   "drop_mm": 243.1402658840593,
+   "pelvis_pitch_deg": 18.982922769099563,
+   "articular_min_gap_mm": 0.18960221517693354,
+   "extra_articular_clearance_mm": 19.324354219481684
+  },
+  {
+   "t": 1.0997335868259912,
+   "drop_mm": 244.5244307718862,
+   "pelvis_pitch_deg": 19.00307804070212,
+   "articular_min_gap_mm": 0.13489625643433995,
+   "extra_articular_clearance_mm": 19.26578002573475
+  },
+  {
+   "t": 1.1036334151943201,
+   "drop_mm": 245.91322311609048,
+   "pelvis_pitch_deg": 19.022804860170922,
+   "articular_min_gap_mm": 0.13114114533584842,
+   "extra_articular_clearance_mm": 19.205995574299195
+  },
+  {
+   "t": 1.10754869279199,
+   "drop_mm": 247.30695999560277,
+   "pelvis_pitch_deg": 19.042131487855556,
+   "articular_min_gap_mm": 0.18159845814321587,
+   "extra_articular_clearance_mm": 19.146617299147117
+  },
+  {
+   "t": 1.111480665232016,
+   "drop_mm": 248.70588605468325,
+   "pelvis_pitch_deg": 19.06109077618302,
+   "articular_min_gap_mm": 0.21253235047869914,
+   "extra_articular_clearance_mm": 19.087722074674073
+  },
+  {
+   "t": 1.1154300546746418,
+   "drop_mm": 250.10999094187707,
+   "pelvis_pitch_deg": 19.079715547560845,
+   "articular_min_gap_mm": 0.17075128110793203,
+   "extra_articular_clearance_mm": 19.028457872355293
+  },
+  {
+   "t": 1.1193967070697486,
+   "drop_mm": 251.51889090298053,
+   "pelvis_pitch_deg": 19.098033310922204,
+   "articular_min_gap_mm": 0.14182383438616245,
+   "extra_articular_clearance_mm": 18.968120228425388
+  },
+  {
+   "t": 1.1233797024342267,
+   "drop_mm": 252.9319054835994,
+   "pelvis_pitch_deg": 19.116063209629196,
+   "articular_min_gap_mm": 0.16872759110472746,
+   "extra_articular_clearance_mm": 18.90826028485965
+  },
+  {
+   "t": 1.1273809881515682,
+   "drop_mm": 254.34946246209523,
+   "pelvis_pitch_deg": 19.13380699673753,
+   "articular_min_gap_mm": 0.22020445045457368,
+   "extra_articular_clearance_mm": 18.84902199054368
+  },
+  {
+   "t": 1.1313967531485614,
+   "drop_mm": 255.7698774209855,
+   "pelvis_pitch_deg": 19.15127881486039,
+   "articular_min_gap_mm": 0.21627991122617787,
+   "extra_articular_clearance_mm": 18.789152455605844
+  },
+  {
+   "t": 1.1354266866188993,
+   "drop_mm": 257.1928585337441,
+   "pelvis_pitch_deg": 19.168413295691845,
+   "articular_min_gap_mm": 0.2245662485771249,
+   "extra_articular_clearance_mm": 18.728126548056036
+  },
+  {
+   "t": 1.139471210246476,
+   "drop_mm": 258.618449292208,
+   "pelvis_pitch_deg": 19.18516394953855,
+   "articular_min_gap_mm": 0.2170598995669165,
+   "extra_articular_clearance_mm": 18.668558058939652
+  },
+  {
+   "t": 1.1435311876501213,
+   "drop_mm": 260.04690229100055,
+   "pelvis_pitch_deg": 19.201519822673248,
+   "articular_min_gap_mm": 0.20044700047641298,
+   "extra_articular_clearance_mm": 18.608165358250684
+  },
+  {
+   "t": 1.1476077691086408,
+   "drop_mm": 261.47860298684697,
+   "pelvis_pitch_deg": 19.21746896169948,
+   "articular_min_gap_mm": 0.18298633828785135,
+   "extra_articular_clearance_mm": 18.548353269225828
+  },
+  {
+   "t": 1.1517022627265174,
+   "drop_mm": 262.9140057625732,
+   "pelvis_pitch_deg": 19.232999398523166,
+   "articular_min_gap_mm": 0.1693310367298331,
+   "extra_articular_clearance_mm": 18.488861376515317
+  },
+  {
+   "t": 1.155814755411729,
+   "drop_mm": 264.35310658040623,
+   "pelvis_pitch_deg": 19.248103242062538,
+   "articular_min_gap_mm": 0.1331164903383552,
+   "extra_articular_clearance_mm": 18.42949421443788
+  },
+  {
+   "t": 1.159938456540311,
+   "drop_mm": 265.79333439613504,
+   "pelvis_pitch_deg": 19.2627909338537,
+   "articular_min_gap_mm": 0.12472770341827066,
+   "extra_articular_clearance_mm": 18.368913549799323
+  },
+  {
+   "t": 1.1640842246325303,
+   "drop_mm": 267.23867834102765,
+   "pelvis_pitch_deg": 19.277028202453586,
+   "articular_min_gap_mm": 0.17400287353948066,
+   "extra_articular_clearance_mm": 18.309594260933274
+  },
+  {
+   "t": 1.1682531540040504,
+   "drop_mm": 268.6894416964286,
+   "pelvis_pitch_deg": 19.290808776342143,
+   "articular_min_gap_mm": 0.1979368586191076,
+   "extra_articular_clearance_mm": 18.24759025186615
+  },
+  {
+   "t": 1.172446129413092,
+   "drop_mm": 270.1458120253157,
+   "pelvis_pitch_deg": 19.30412853184489,
+   "articular_min_gap_mm": 0.19833809518091394,
+   "extra_articular_clearance_mm": 18.185277259365634
+  },
+  {
+   "t": 1.1766638089642005,
+   "drop_mm": 271.6078545138148,
+   "pelvis_pitch_deg": 19.316985360289014,
+   "articular_min_gap_mm": 0.20247468977628047,
+   "extra_articular_clearance_mm": 18.123430414797312
+  },
+  {
+   "t": 1.180906642082142,
+   "drop_mm": 273.0755224792446,
+   "pelvis_pitch_deg": 19.32937887143917,
+   "articular_min_gap_mm": 0.1975044303300572,
+   "extra_articular_clearance_mm": 18.06149955014812
+  },
+  {
+   "t": 1.1851749005091667,
+   "drop_mm": 274.54867402703866,
+   "pelvis_pitch_deg": 19.341310039890324,
+   "articular_min_gap_mm": 0.17235138525698296,
+   "extra_articular_clearance_mm": 17.99902808487167
+  },
+  {
+   "t": 1.189468747175464,
+   "drop_mm": 276.0271060505393,
+   "pelvis_pitch_deg": 19.352780760868754,
+   "articular_min_gap_mm": 0.13723337786414913,
+   "extra_articular_clearance_mm": 17.936671207333905
+  },
+  {
+   "t": 1.1937908309941232,
+   "drop_mm": 277.5115141356306,
+   "pelvis_pitch_deg": 19.363788032163043,
+   "articular_min_gap_mm": 0.13875878350575602,
+   "extra_articular_clearance_mm": 17.8730763440433
+  },
+  {
+   "t": 1.1981429583397472,
+   "drop_mm": 279.0022713544853,
+   "pelvis_pitch_deg": 19.374331384453,
+   "articular_min_gap_mm": 0.15153217480124292,
+   "extra_articular_clearance_mm": 17.81028225492227
+  },
+  {
+   "t": 1.202521160004672,
+   "drop_mm": 280.49764053112654,
+   "pelvis_pitch_deg": 19.384422714207943,
+   "articular_min_gap_mm": 0.16680527569595208,
+   "extra_articular_clearance_mm": 17.747428123533847
+  },
+  {
+   "t": 1.206925913915099,
+   "drop_mm": 281.99752846171555,
+   "pelvis_pitch_deg": 19.394064214215277,
+   "articular_min_gap_mm": 0.2096043892670114,
+   "extra_articular_clearance_mm": 17.684184714031943
+  },
+  {
+   "t": 1.211357908798204,
+   "drop_mm": 283.5019299511048,
+   "pelvis_pitch_deg": 19.4032577839844,
+   "articular_min_gap_mm": 0.1893277581338645,
+   "extra_articular_clearance_mm": 17.61527158462225
+  },
+  {
+   "t": 1.215818040700338,
+   "drop_mm": 285.01092484748864,
+   "pelvis_pitch_deg": 19.412005135680047,
+   "articular_min_gap_mm": 0.2050512131151548,
+   "extra_articular_clearance_mm": 17.528632376771455
+  },
+  {
+   "t": 1.2203073823365962,
+   "drop_mm": 286.5246623166748,
+   "pelvis_pitch_deg": 19.420307977175483,
+   "articular_min_gap_mm": 0.20308372657598903,
+   "extra_articular_clearance_mm": 17.441686185687438
+  },
+  {
+   "t": 1.2248271410431872,
+   "drop_mm": 288.0433398230258,
+   "pelvis_pitch_deg": 19.42816821211374,
+   "articular_min_gap_mm": 0.20040708570310353,
+   "extra_articular_clearance_mm": 17.35486076002918
+  },
+  {
+   "t": 1.2293786090998167,
+   "drop_mm": 289.5671787166149,
+   "pelvis_pitch_deg": 19.435588134523332,
+   "articular_min_gap_mm": 0.1568311193609203,
+   "extra_articular_clearance_mm": 17.266980656733217
+  },
+  {
+   "t": 1.233963102162677,
+   "drop_mm": 291.0963947520968,
+   "pelvis_pitch_deg": 19.442570617455942,
+   "articular_min_gap_mm": 0.1500866416440599,
+   "extra_articular_clearance_mm": 17.18024260597043
+  },
+  {
+   "t": 1.2385819367415098,
+   "drop_mm": 292.63118498959153,
+   "pelvis_pitch_deg": 19.4491191871424,
+   "articular_min_gap_mm": 0.18023873057695083,
+   "extra_articular_clearance_mm": 17.09150154316467
+  },
+  {
+   "t": 1.2432369146755018,
+   "drop_mm": 294.1718867806703,
+   "pelvis_pitch_deg": 19.455237289569222,
+   "articular_min_gap_mm": 0.20645822822063753,
+   "extra_articular_clearance_mm": 17.00297682760289
+  },
+  {
+   "t": 1.2479285694817939,
+   "drop_mm": 295.7183723740318,
+   "pelvis_pitch_deg": 19.460931203933917,
+   "articular_min_gap_mm": 0.2669250831225978,
+   "extra_articular_clearance_mm": 16.913970556909483
+  },
+  {
+   "t": 1.252658005885936,
+   "drop_mm": 297.27069169422737,
+   "pelvis_pitch_deg": 19.466206693212744,
+   "articular_min_gap_mm": 0.26074125105166907,
+   "extra_articular_clearance_mm": 16.8243751146959
+  },
+  {
+   "t": 1.2574262840108377,
+   "drop_mm": 298.82885818524386,
+   "pelvis_pitch_deg": 19.471070060801928,
+   "articular_min_gap_mm": 0.21438749963558362,
+   "extra_articular_clearance_mm": 16.73437749066274
+  },
+  {
+   "t": 1.2622344330931308,
+   "drop_mm": 300.392855329897,
+   "pelvis_pitch_deg": 19.47552806776565,
+   "articular_min_gap_mm": 0.20844423714750118,
+   "extra_articular_clearance_mm": 16.643793588001508
+  },
+  {
+   "t": 1.2670834776539668,
+   "drop_mm": 301.9626486099517,
+   "pelvis_pitch_deg": 19.479587829735088,
+   "articular_min_gap_mm": 0.22218235753541865,
+   "extra_articular_clearance_mm": 16.55406883518368
+  },
+  {
+   "t": 1.2719744648075606,
+   "drop_mm": 303.5381976667848,
+   "pelvis_pitch_deg": 19.483256722187043,
+   "articular_min_gap_mm": 0.2274335067662681,
+   "extra_articular_clearance_mm": 16.463217486263126
+  },
+  {
+   "t": 1.27690849383433,
+   "drop_mm": 305.11946912590923,
+   "pelvis_pitch_deg": 19.486542292842866,
+   "articular_min_gap_mm": 0.2005218192616468,
+   "extra_articular_clearance_mm": 16.37201246029331
+  },
+  {
+   "t": 1.2818867391658912,
+   "drop_mm": 306.7064461648064,
+   "pelvis_pitch_deg": 19.489452199608635,
+   "articular_min_gap_mm": 0.22042459027978512,
+   "extra_articular_clearance_mm": 16.28009566925208
+  },
+  {
+   "t": 1.2869104679321872,
+   "drop_mm": 308.29913536323585,
+   "pelvis_pitch_deg": 19.49199416965753,
+   "articular_min_gap_mm": 0.275918466217786,
+   "extra_articular_clearance_mm": 16.188873524739137
+  },
+  {
+   "t": 1.291981046994091,
+   "drop_mm": 309.897568677188,
+   "pelvis_pitch_deg": 19.494175987501684,
+   "articular_min_gap_mm": 0.29885949876154927,
+   "extra_articular_clearance_mm": 16.09636778903862
+  },
+  {
+   "t": 1.297099942827854,
+   "drop_mm": 311.50180213437903,
+   "pelvis_pitch_deg": 19.496005501796727,
+   "articular_min_gap_mm": 0.30243842348483646,
+   "extra_articular_clearance_mm": 16.003611842331097
+  },
+  {
+   "t": 1.302268824855189,
+   "drop_mm": 313.1119693835846,
+   "pelvis_pitch_deg": 19.497490393300357,
+   "articular_min_gap_mm": 0.2815173174069229,
+   "extra_articular_clearance_mm": 15.910921814904388
+  },
+  {
+   "t": 1.3074875549948326,
+   "drop_mm": 314.72754420228324,
+   "pelvis_pitch_deg": 19.498641671749716,
+   "articular_min_gap_mm": 0.22425654951416713,
+   "extra_articular_clearance_mm": 15.817508937882724
+  },
+  {
+   "t": 1.31275351320764,
+   "drop_mm": 316.34711764584006,
+   "pelvis_pitch_deg": 19.49947465941578,
+   "articular_min_gap_mm": 0.20401960690090712,
+   "extra_articular_clearance_mm": 15.72345957478824
+  },
+  {
+   "t": 1.3180728856355728,
+   "drop_mm": 317.97223552247647,
+   "pelvis_pitch_deg": 19.49999076549639,
+   "articular_min_gap_mm": 0.20917934888510686,
+   "extra_articular_clearance_mm": 15.629948464406379
+  },
+  {
+   "t": 1.3234462050514806,
+   "drop_mm": 319.6024760945494,
+   "pelvis_pitch_deg": 19.500200840268185,
+   "articular_min_gap_mm": 0.22415619554231728,
+   "extra_articular_clearance_mm": 15.535724379635504
+  },
+  {
+   "t": 1.328873935542175,
+   "drop_mm": 321.2373785577063,
+   "pelvis_pitch_deg": 19.500115951745798,
+   "articular_min_gap_mm": 0.2715308453933354,
+   "extra_articular_clearance_mm": 15.441738826958609
+  },
+  {
+   "t": 1.3343566240579536,
+   "drop_mm": 322.8765084791548,
+   "pelvis_pitch_deg": 19.499747055474568,
+   "articular_min_gap_mm": 0.2840739340382935,
+   "extra_articular_clearance_mm": 15.346554075752659
+  },
+  {
+   "t": 1.3398950223756712,
+   "drop_mm": 324.5195088779129,
+   "pelvis_pitch_deg": 19.499104749948692,
+   "articular_min_gap_mm": 0.30325237014736944,
+   "extra_articular_clearance_mm": 15.251532316459217
+  },
+  {
+   "t": 1.3454901607321317,
+   "drop_mm": 326.1661295838657,
+   "pelvis_pitch_deg": 19.498199149373082,
+   "articular_min_gap_mm": 0.2979697971271697,
+   "extra_articular_clearance_mm": 15.156676614614407
+  },
+  {
+   "t": 1.3511433683211038,
+   "drop_mm": 327.8162335612254,
+   "pelvis_pitch_deg": 19.497039874854178,
+   "articular_min_gap_mm": 0.2947371710524551,
+   "extra_articular_clearance_mm": 15.061990107552194
+  },
+  {
+   "t": 1.3568562483530286,
+   "drop_mm": 329.469784091838,
+   "pelvis_pitch_deg": 19.49563613994857,
+   "articular_min_gap_mm": 0.2641401143332826,
+   "extra_articular_clearance_mm": 14.966697498112273
+  },
+  {
+   "t": 1.3626306232031766,
+   "drop_mm": 331.12681981067686,
+   "pelvis_pitch_deg": 19.49399689252798,
+   "articular_min_gap_mm": 0.20557480390359142,
+   "extra_articular_clearance_mm": 14.87192650600451
+  },
+  {
+   "t": 1.3684684684992114,
+   "drop_mm": 332.7874257008594,
+   "pelvis_pitch_deg": 19.492130971106974,
+   "articular_min_gap_mm": 0.18902909828913458,
+   "extra_articular_clearance_mm": 14.77732851363874
+  },
+  {
+   "t": 1.3743718528451483,
+   "drop_mm": 334.45170698020803,
+   "pelvis_pitch_deg": 19.4900472410449,
+   "articular_min_gap_mm": 0.18971821209361397,
+   "extra_articular_clearance_mm": 14.682211992748247
+  },
+  {
+   "t": 1.380342896107685,
+   "drop_mm": 336.11977094675655,
+   "pelvis_pitch_deg": 19.487754686544033,
+   "articular_min_gap_mm": 0.21783709509631566,
+   "extra_articular_clearance_mm": 14.586899910536182
+  },
+  {
+   "t": 1.3863837531469507,
+   "drop_mm": 337.79171916424883,
+   "pelvis_pitch_deg": 19.485262448394966,
+   "articular_min_gap_mm": 0.2631349463678531,
+   "extra_articular_clearance_mm": 14.489910455209884
+  },
+  {
+   "t": 1.3924966216091599,
+   "drop_mm": 339.4676489227389,
+   "pelvis_pitch_deg": 19.482579814365426,
+   "articular_min_gap_mm": 0.31513489175271636,
+   "extra_articular_clearance_mm": 14.391778555828322
+  },
+  {
+   "t": 1.3986837688809197,
+   "drop_mm": 341.1476615328505,
+   "pelvis_pitch_deg": 19.479716175866283,
+   "articular_min_gap_mm": 0.31917080066946535,
+   "extra_articular_clearance_mm": 14.295600721900447
+  },
+  {
+   "t": 1.4049475710578534,
+   "drop_mm": 342.83187422526754,
+   "pelvis_pitch_deg": 19.476680967995584,
+   "articular_min_gap_mm": 0.28705400188816094,
+   "extra_articular_clearance_mm": 14.197793807489953
+  },
+  {
+   "t": 1.4112905545967047,
+   "drop_mm": 344.5204317701531,
+   "pelvis_pitch_deg": 19.473483612529044,
+   "articular_min_gap_mm": 0.2745232230613616,
+   "extra_articular_clearance_mm": 14.10015616934789
+  },
+  {
+   "t": 1.4177154334277224,
+   "drop_mm": 346.2135149499778,
+   "pelvis_pitch_deg": 19.470133477876697,
+   "articular_min_gap_mm": 0.2552449803620245,
+   "extra_articular_clearance_mm": 14.00138186037367
+  },
+  {
+   "t": 1.4242251373379515,
+   "drop_mm": 347.91134437262855,
+   "pelvis_pitch_deg": 19.466639863024284,
+   "articular_min_gap_mm": 0.19071968959706986,
+   "extra_articular_clearance_mm": 13.901217320796034
+  },
+  {
+   "t": 1.4308228294674492,
+   "drop_mm": 349.6141789791431,
+   "pelvis_pitch_deg": 19.46301200782627,
+   "articular_min_gap_mm": 0.1733666634621633,
+   "extra_articular_clearance_mm": 13.800159890378074
+  },
+  {
+   "t": 1.4375119152063398,
+   "drop_mm": 351.32231035965725,
+   "pelvis_pitch_deg": 19.45925912362851,
+   "articular_min_gap_mm": 0.19937402037375887,
+   "extra_articular_clearance_mm": 13.6984195073738
+  },
+  {
+   "t": 1.4442960454478893,
+   "drop_mm": 353.0360541822057,
+   "pelvis_pitch_deg": 19.455390437295144,
+   "articular_min_gap_mm": 0.24249123695506133,
+   "extra_articular_clearance_mm": 13.596363263755489
+  },
+  {
+   "t": 1.4511791186037397,
+   "drop_mm": 354.7557405281022,
+   "pelvis_pitch_deg": 19.451415239688163,
+   "articular_min_gap_mm": 0.2913794776575765,
+   "extra_articular_clearance_mm": 13.494513033081232
+  },
+  {
+   "t": 1.4581652855295753,
+   "drop_mm": 356.4817047141703,
+   "pelvis_pitch_deg": 19.44734293099483,
+   "articular_min_gap_mm": 0.3336240399012099,
+   "extra_articular_clearance_mm": 13.391462354799009
+  },
+  {
+   "t": 1.4652589613164526,
+   "drop_mm": 358.21427998506897,
+   "pelvis_pitch_deg": 19.443183056665138,
+   "articular_min_gap_mm": 0.3230061918911087,
+   "extra_articular_clearance_mm": 13.288159315721638
+  },
+  {
+   "t": 1.472464845223055,
+   "drop_mm": 359.9537923916466,
+   "pelvis_pitch_deg": 19.438945332825227,
+   "articular_min_gap_mm": 0.28654144551880556,
+   "extra_articular_clearance_mm": 13.185002313234518
+  },
+  {
+   "t": 1.4797879496297894,
+   "drop_mm": 361.7005579467404,
+   "pelvis_pitch_deg": 19.434639661270026,
+   "articular_min_gap_mm": 0.285087705802976,
+   "extra_articular_clearance_mm": 13.08072914634352
+  },
+  {
+   "t": 1.4872336370713761,
+   "drop_mm": 363.45488146503453,
+   "pelvis_pitch_deg": 19.430276137166214,
+   "articular_min_gap_mm": 0.2161735413967248,
+   "extra_articular_clearance_mm": 12.97614253158463
+  },
+  {
+   "t": 1.49480766481507,
+   "drop_mm": 365.2170566151407,
+   "pelvis_pitch_deg": 19.42586505199712,
+   "articular_min_gap_mm": 0.17514279888137488,
+   "extra_articular_clearance_mm": 12.870913137769215
+  },
+  {
+   "t": 1.5025162348652683,
+   "drop_mm": 366.98736614374803,
+   "pelvis_pitch_deg": 19.421416896446253,
+   "articular_min_gap_mm": 0.19635936443165194,
+   "extra_articular_clearance_mm": 12.764561880456373
+  },
+  {
+   "t": 1.51036604877643,
+   "drop_mm": 368.7660817626208,
+   "pelvis_pitch_deg": 19.416942365339185,
+   "articular_min_gap_mm": 0.23793696644278395,
+   "extra_articular_clearance_mm": 12.658640882811994
+  },
+  {
+   "t": 1.518364367230799,
+   "drop_mm": 370.5534633386359,
+   "pelvis_pitch_deg": 19.412452365878547,
+   "articular_min_gap_mm": 0.2960692486564506,
+   "extra_articular_clearance_mm": 12.550976495874748
+  },
+  {
+   "t": 1.526519074953171,
+   "drop_mm": 372.34975718415944,
+   "pelvis_pitch_deg": 19.40795802951838,
+   "articular_min_gap_mm": 0.30288116481552374,
+   "extra_articular_clearance_mm": 12.443747867905378
+  },
+  {
+   "t": 1.5348387532157604,
+   "drop_mm": 374.1551936880333,
+   "pelvis_pitch_deg": 19.403470725955945,
+   "articular_min_gap_mm": 0.2823933426977428,
+   "extra_articular_clearance_mm": 12.334608141323342
+  },
+  {
+   "t": 1.5433327625204245,
+   "drop_mm": 375.96998448626294,
+   "pelvis_pitch_deg": 19.39900207789305,
+   "articular_min_gap_mm": 0.27983030572116524,
+   "extra_articular_clearance_mm": 12.225666321309465
+  },
+  {
+   "t": 1.552011339773668,
+   "drop_mm": 377.7943197059504,
+   "pelvis_pitch_deg": 19.39456397407447,
+   "articular_min_gap_mm": 0.2332166374854128,
+   "extra_articular_clearance_mm": 12.114766939565932
+  },
+  {
+   "t": 1.560885714211085,
+   "drop_mm": 379.6283655212648,
+   "pelvis_pitch_deg": 19.390168579462518,
+   "articular_min_gap_mm": 0.17252536045461564,
+   "extra_articular_clearance_mm": 12.004079348288235
+  },
+  {
+   "t": 1.5699682474538512,
+   "drop_mm": 381.47226226466677,
+   "pelvis_pitch_deg": 19.38582834156871,
+   "articular_min_gap_mm": 0.18061561394299763,
+   "extra_articular_clearance_mm": 11.892702216065153
+  },
+  {
+   "t": 1.5792726046633019,
+   "drop_mm": 383.3261233844224,
+   "pelvis_pitch_deg": 19.381555992027724,
+   "articular_min_gap_mm": 0.21698156603730798,
+   "extra_articular_clearance_mm": 11.77900882926911
+  },
+  {
+   "t": 1.5888139630960096,
+   "drop_mm": 385.1900347985144,
+   "pelvis_pitch_deg": 19.377364545182054,
+   "articular_min_gap_mm": 0.2810889538918491,
+   "extra_articular_clearance_mm": 11.663496602648816
+  },
+  {
+   "t": 1.5986092702671857,
+   "drop_mm": 387.0640551995301,
+   "pelvis_pitch_deg": 19.373267292043362,
+   "articular_min_gap_mm": 0.34268498654011076,
+   "extra_articular_clearance_mm": 11.546333270783421
+  },
+  {
+   "t": 1.6086775632252057,
+   "drop_mm": 388.9482166881103,
+   "pelvis_pitch_deg": 19.36927779206973,
+   "articular_min_gap_mm": 0.2799749988838609,
+   "extra_articular_clearance_mm": 11.430360318030242
+  },
+  {
+   "t": 1.6190403670066438,
+   "drop_mm": 390.84252567406423,
+   "pelvis_pitch_deg": 19.365409863123958,
+   "articular_min_gap_mm": 0.2101547049199715,
+   "extra_articular_clearance_mm": 11.313362851071302
+  },
+  {
+   "t": 1.6297221968536597,
+   "drop_mm": 392.74696392840923,
+   "pelvis_pitch_deg": 19.36167757012227,
+   "articular_min_gap_mm": 0.20105720578979086,
+   "extra_articular_clearance_mm": 11.195348409049195
+  },
+  {
+   "t": 1.6407511981160927,
+   "drop_mm": 394.6614895880525,
+   "pelvis_pitch_deg": 19.35809521301763,
+   "articular_min_gap_mm": 0.21770163067831844,
+   "extra_articular_clearance_mm": 11.07670320989057
+  },
+  {
+   "t": 1.6521599860311917,
+   "drop_mm": 396.5860413669592,
+   "pelvis_pitch_deg": 19.35467730593225,
+   "articular_min_gap_mm": 0.22282055560473865,
+   "extra_articular_clearance_mm": 10.957559308532176
+  },
+  {
+   "t": 1.6639869349094942,
+   "drop_mm": 398.5205886678807,
+   "pelvis_pitch_deg": 19.35143844926877,
+   "articular_min_gap_mm": 0.21640009242141475,
+   "extra_articular_clearance_mm": 10.83731728796384
+  },
+  {
+   "t": 1.6762776190465065,
+   "drop_mm": 400.4651214643356,
+   "pelvis_pitch_deg": 19.348393377893288,
+   "articular_min_gap_mm": 0.26972022541884144,
+   "extra_articular_clearance_mm": 10.715981896214641
+  },
+  {
+   "t": 1.6890866416454764,
+   "drop_mm": 402.4196080824461,
+   "pelvis_pitch_deg": 19.34555707013333,
+   "articular_min_gap_mm": 0.2814125086061453,
+   "extra_articular_clearance_mm": 10.59516635074694
+  },
+  {
+   "t": 1.7024804040796735,
+   "drop_mm": 404.38399469071294,
+   "pelvis_pitch_deg": 19.34294473892405,
+   "articular_min_gap_mm": 0.26735743864721206,
+   "extra_articular_clearance_mm": 10.47379229314768
+  },
+  {
+   "t": 1.7165410833706294,
+   "drop_mm": 406.35820700968435,
+   "pelvis_pitch_deg": 19.340571816650673,
+   "articular_min_gap_mm": 0.25831182706179917,
+   "extra_articular_clearance_mm": 10.350643554871377
+  },
+  {
+   "t": 1.7313725135009086,
+   "drop_mm": 408.34215261398276,
+   "pelvis_pitch_deg": 19.338453938757173,
+   "articular_min_gap_mm": 0.2169907832144104,
+   "extra_articular_clearance_mm": 10.226587211773017
+  },
+  {
+   "t": 1.747109213558337,
+   "drop_mm": 410.3357233871655,
+   "pelvis_pitch_deg": 19.336606927617694,
+   "articular_min_gap_mm": 0.1812098231332906,
+   "extra_articular_clearance_mm": 10.10423693308901
+  },
+  {
+   "t": 1.7639253508111254,
+   "drop_mm": 412.33981923854066,
+   "pelvis_pitch_deg": 19.335045476655367,
+   "articular_min_gap_mm": 0.2313676727635232,
+   "extra_articular_clearance_mm": 9.977634489196298
+  },
+  {
+   "t": 1.7820371638726664,
+   "drop_mm": 414.35363152942654,
+   "pelvis_pitch_deg": 19.333787109126057,
+   "articular_min_gap_mm": 0.29669681494753763,
+   "extra_articular_clearance_mm": 9.847569903280705
+  },
+  {
+   "t": 1.8017191892607751,
+   "drop_mm": 416.36642567854807,
+   "pelvis_pitch_deg": 19.332858286105818,
+   "articular_min_gap_mm": 0.2948542012588466,
+   "extra_articular_clearance_mm": 9.71602197403855
+  },
+  {
+   "t": 1.8233767323738304,
+   "drop_mm": 418.361748785419,
+   "pelvis_pitch_deg": 19.33228182302086,
+   "articular_min_gap_mm": 0.2291135089862676,
+   "extra_articular_clearance_mm": 9.588369100112887
+  },
+  {
+   "t": 1.8477172080519964,
+   "drop_mm": 420.3233611434209,
+   "pelvis_pitch_deg": 19.332067648815567,
+   "articular_min_gap_mm": 0.2254062998232543,
+   "extra_articular_clearance_mm": 9.465595966446068
+  },
+  {
+   "t": 1.876208418765953,
+   "drop_mm": 422.24063404374255,
+   "pelvis_pitch_deg": 19.332210587419716,
+   "articular_min_gap_mm": 0.23213358223228522,
+   "extra_articular_clearance_mm": 9.349032302864265
+  },
+  {
+   "t": 1.912813243230413,
+   "drop_mm": 424.11182993198713,
+   "pelvis_pitch_deg": 19.332694947419714,
+   "articular_min_gap_mm": 0.2114852240701342,
+   "extra_articular_clearance_mm": 9.2398310049481
+  },
+  {
+   "t": 2.0,
+   "drop_mm": 425.94455304033505,
+   "pelvis_pitch_deg": 19.333502982839086,
+   "articular_min_gap_mm": 0.23870064934973856,
+   "extra_articular_clearance_mm": 9.13773303396417
+  }
+ ],
+ "mid": [
+  {
+   "t": 0.021650769895010358,
+   "u": 0.5,
+   "drop_mm": 0.008199423737038913,
+   "pelvis_pitch_deg": 0.29922674711836983,
+   "articular_min_gap_mm": -0.4235197752171553,
+   "extra_articular_clearance_mm": 15.652803231370413
+  },
+  {
+   "t": 0.05231055167953827,
+   "u": 0.5,
+   "drop_mm": 0.04139581583595224,
+   "pelvis_pitch_deg": 0.5015360737299943,
+   "articular_min_gap_mm": -0.3836274234201782,
+   "extra_articular_clearance_mm": 15.788419711928102
+  },
+  {
+   "t": 0.06828491295646182,
+   "u": 0.5,
+   "drop_mm": 0.1080837988190475,
+   "pelvis_pitch_deg": 0.7031265986555928,
+   "articular_min_gap_mm": -0.37010809231899494,
+   "extra_articular_clearance_mm": 15.927599505261295
+  },
+  {
+   "t": 0.08118455737110541,
+   "u": 0.5,
+   "drop_mm": 0.20805721446284436,
+   "pelvis_pitch_deg": 0.9040012218924396,
+   "articular_min_gap_mm": 0.15624979999987715,
+   "extra_articular_clearance_mm": 16.070969945837113
+  },
+  {
+   "t": 0.09241677099096912,
+   "u": 0.5,
+   "drop_mm": 0.34111164904202657,
+   "pelvis_pitch_deg": 1.1041620084371937,
+   "articular_min_gap_mm": 0.14362102910089838,
+   "extra_articular_clearance_mm": 16.21910419844449
+  },
+  {
+   "t": 0.1029329080120942,
+   "u": 0.5,
+   "drop_mm": 0.502378286707331,
+   "pelvis_pitch_deg": 1.3035019257643805,
+   "articular_min_gap_mm": 0.1415944914182767,
+   "extra_articular_clearance_mm": 16.34887228526788
+  },
+  {
+   "t": 0.11453048321146805,
+   "u": 0.5,
+   "drop_mm": 0.6835578955323509,
+   "pelvis_pitch_deg": 1.503042682275339,
+   "articular_min_gap_mm": 0.20915544458607457,
+   "extra_articular_clearance_mm": 16.385343298204027
+  },
+  {
+   "t": 0.126734145354923,
+   "u": 0.5,
+   "drop_mm": 0.8873199145870199,
+   "pelvis_pitch_deg": 1.7042998100999265,
+   "articular_min_gap_mm": 0.11067971810588471,
+   "extra_articular_clearance_mm": 16.38689607582839
+  },
+  {
+   "t": 0.1379114840998134,
+   "u": 0.5,
+   "drop_mm": 1.1203583187723767,
+   "pelvis_pitch_deg": 1.9073733656290415,
+   "articular_min_gap_mm": 0.16537835408541074,
+   "extra_articular_clearance_mm": 16.401452771020004
+  },
+  {
+   "t": 0.14821779683619676,
+   "u": 0.5,
+   "drop_mm": 1.3835590901625296,
+   "pelvis_pitch_deg": 2.111720667985157,
+   "articular_min_gap_mm": 0.13124404748406535,
+   "extra_articular_clearance_mm": 16.429624158817514
+  },
+  {
+   "t": 0.1577878284506358,
+   "u": 0.5,
+   "drop_mm": 1.6776186495108951,
+   "pelvis_pitch_deg": 2.316864163999404,
+   "articular_min_gap_mm": 0.16914490828871684,
+   "extra_articular_clearance_mm": 16.47272227046884
+  },
+  {
+   "t": 0.16674110603668468,
+   "u": 0.5,
+   "drop_mm": 2.0030646952454836,
+   "pelvis_pitch_deg": 2.5223993703798806,
+   "articular_min_gap_mm": 0.19537144110643148,
+   "extra_articular_clearance_mm": 16.531621517564446
+  },
+  {
+   "t": 0.17518361064007518,
+   "u": 0.5,
+   "drop_mm": 2.360283248198279,
+   "pelvis_pitch_deg": 2.7279925385271513,
+   "articular_min_gap_mm": 0.23979366130070637,
+   "extra_articular_clearance_mm": 16.604594454547815
+  },
+  {
+   "t": 0.18320847859810435,
+   "u": 0.5,
+   "drop_mm": 2.7495472078249117,
+   "pelvis_pitch_deg": 2.9333742239538303,
+   "articular_min_gap_mm": 0.2910429521565582,
+   "extra_articular_clearance_mm": 16.691889437687998
+  },
+  {
+   "t": 0.190896441651977,
+   "u": 0.5,
+   "drop_mm": 3.1710400371188303,
+   "pelvis_pitch_deg": 3.1383292024905662,
+   "articular_min_gap_mm": 0.2789444389121196,
+   "extra_articular_clearance_mm": 16.79251747058791
+  },
+  {
+   "t": 0.19831643198441623,
+   "u": 0.5,
+   "drop_mm": 3.6248758325155563,
+   "pelvis_pitch_deg": 3.342686413416006,
+   "articular_min_gap_mm": 0.26487166703896037,
+   "extra_articular_clearance_mm": 16.90329225328604
+  },
+  {
+   "t": 0.20552659373985283,
+   "u": 0.5,
+   "drop_mm": 4.11111675066405,
+   "pelvis_pitch_deg": 3.5463113776242716,
+   "articular_min_gap_mm": 0.3054324802636425,
+   "extra_articular_clearance_mm": 17.018134504110602
+  },
+  {
+   "t": 0.2125753052937105,
+   "u": 0.5,
+   "drop_mm": 4.629785472575708,
+   "pelvis_pitch_deg": 3.749098296024756,
+   "articular_min_gap_mm": 0.28580762760989986,
+   "extra_articular_clearance_mm": 17.144715978983147
+  },
+  {
+   "t": 0.21950233431105254,
+   "u": 0.5,
+   "drop_mm": 5.180874394224093,
+   "pelvis_pitch_deg": 3.9509636158864856,
+   "articular_min_gap_mm": 0.26986848648924944,
+   "extra_articular_clearance_mm": 17.281386142320876
+  },
+  {
+   "t": 0.22634006352380373,
+   "u": 0.5,
+   "drop_mm": 5.764354934502971,
+   "pelvis_pitch_deg": 4.151841777405016,
+   "articular_min_gap_mm": 0.28239157211219573,
+   "extra_articular_clearance_mm": 17.426109519912927
+  },
+  {
+   "t": 0.23311459367992046,
+   "u": 0.5,
+   "drop_mm": 6.380181201697274,
+   "pelvis_pitch_deg": 4.351680545259496,
+   "articular_min_gap_mm": 0.2637081720387068,
+   "extra_articular_clearance_mm": 17.579730686219285
+  },
+  {
+   "t": 0.2398467665428311,
+   "u": 0.5,
+   "drop_mm": 7.028293311140644,
+   "pelvis_pitch_deg": 4.5504375261083,
+   "articular_min_gap_mm": 0.31993280544514197,
+   "extra_articular_clearance_mm": 17.734498921593474
+  },
+  {
+   "t": 0.24655313643509846,
+   "u": 0.5,
+   "drop_mm": 7.7086227416073765,
+   "pelvis_pitch_deg": 4.748078658950568,
+   "articular_min_gap_mm": 0.21657331322210727,
+   "extra_articular_clearance_mm": 17.892831888776023
+  },
+  {
+   "t": 0.25324673954376076,
+   "u": 0.5,
+   "drop_mm": 8.42109297404972,
+   "pelvis_pitch_deg": 4.944575690621814,
+   "articular_min_gap_mm": 0.23141305062592657,
+   "extra_articular_clearance_mm": 18.055230516390537
+  },
+  {
+   "t": 0.2599377947199017,
+   "u": 0.5,
+   "drop_mm": 9.16562306749816,
+   "pelvis_pitch_deg": 5.139905398756369,
+   "articular_min_gap_mm": 0.2531402773167521,
+   "extra_articular_clearance_mm": 18.215812746073112
+  },
+  {
+   "t": 0.26663423446715073,
+   "u": 0.5,
+   "drop_mm": 9.942127122222573,
+   "pelvis_pitch_deg": 5.334047754374673,
+   "articular_min_gap_mm": 0.18245547402038229,
+   "extra_articular_clearance_mm": 18.382246951882678
+  },
+  {
+   "t": 0.27334215396629813,
+   "u": 0.5,
+   "drop_mm": 10.750514632462753,
+   "pelvis_pitch_deg": 5.526984820789457,
+   "articular_min_gap_mm": 0.2096497078462073,
+   "extra_articular_clearance_mm": 18.55361875753622
+  },
+  {
+   "t": 0.28006621691148725,
+   "u": 0.5,
+   "drop_mm": 11.590692963550197,
+   "pelvis_pitch_deg": 5.718700866778443,
+   "articular_min_gap_mm": 0.21783020910792067,
+   "extra_articular_clearance_mm": 18.72970539010157
+  },
+  {
+   "t": 0.28680993953476885,
+   "u": 0.5,
+   "drop_mm": 12.462567248659644,
+   "pelvis_pitch_deg": 5.909181448109085,
+   "articular_min_gap_mm": 0.1914445089314367,
+   "extra_articular_clearance_mm": 18.909778740112216
+  },
+  {
+   "t": 0.29357593009651284,
+   "u": 0.5,
+   "drop_mm": 13.366040496733913,
+   "pelvis_pitch_deg": 6.098412952505152,
+   "articular_min_gap_mm": 0.18315021157508896,
+   "extra_articular_clearance_mm": 19.09042875369749
+  },
+  {
+   "t": 0.30036608070963533,
+   "u": 0.5,
+   "drop_mm": 14.301013634506132,
+   "pelvis_pitch_deg": 6.286382258390336,
+   "articular_min_gap_mm": 0.12912397143830817,
+   "extra_articular_clearance_mm": 19.270170523376283
+  },
+  {
+   "t": 0.307181722148257,
+   "u": 0.5,
+   "drop_mm": 15.267385911195042,
+   "pelvis_pitch_deg": 6.473076515190205,
+   "articular_min_gap_mm": 0.15086749152815884,
+   "extra_articular_clearance_mm": 19.432050355019157
+  },
+  {
+   "t": 0.3140237460783186,
+   "u": 0.5,
+   "drop_mm": 16.26505504399134,
+   "pelvis_pitch_deg": 6.65848294559674,
+   "articular_min_gap_mm": 0.14328991590478551,
+   "extra_articular_clearance_mm": 19.595653625230263
+  },
+  {
+   "t": 0.32089270059527986,
+   "u": 0.5,
+   "drop_mm": 17.293917071122614,
+   "pelvis_pitch_deg": 6.842588656241798,
+   "articular_min_gap_mm": 0.15991872935962903,
+   "extra_articular_clearance_mm": 19.762002555409204
+  },
+  {
+   "t": 0.3277888656298755,
+   "u": 0.5,
+   "drop_mm": 18.3538661873651,
+   "pelvis_pitch_deg": 7.025380461262015,
+   "articular_min_gap_mm": 0.1402925514772602,
+   "extra_articular_clearance_mm": 19.933181457057977
+  },
+  {
+   "t": 0.3347123169557762,
+   "u": 0.5,
+   "drop_mm": 19.444795177920543,
+   "pelvis_pitch_deg": 7.206844843872624,
+   "articular_min_gap_mm": 0.11412712210513372,
+   "extra_articular_clearance_mm": 20.102230945842802
+  },
+  {
+   "t": 0.3416629726388778,
+   "u": 0.5,
+   "drop_mm": 20.566595040555804,
+   "pelvis_pitch_deg": 7.386967862747646,
+   "articular_min_gap_mm": 0.0760263112349913,
+   "extra_articular_clearance_mm": 20.232787771337883
+  },
+  {
+   "t": 0.3486406305344574,
+   "u": 0.5,
+   "drop_mm": 21.719154874127995,
+   "pelvis_pitch_deg": 7.565735023252849,
+   "articular_min_gap_mm": -0.14874138630522576,
+   "extra_articular_clearance_mm": 20.366091573986402
+  },
+  {
+   "t": 0.3556449989855357,
+   "u": 0.5,
+   "drop_mm": 22.902361946364415,
+   "pelvis_pitch_deg": 7.743131187226293,
+   "articular_min_gap_mm": -0.5491029047455449,
+   "extra_articular_clearance_mm": 20.50141919477771
+  },
+  {
+   "t": 0.3626757180798642,
+   "u": 0.5,
+   "drop_mm": 24.116100971342703,
+   "pelvis_pitch_deg": 7.919140526755905,
+   "articular_min_gap_mm": -0.4694443523997274,
+   "extra_articular_clearance_mm": 20.641843740325132
+  },
+  {
+   "t": 0.3697323797170426,
+   "u": 0.5,
+   "drop_mm": 25.36025423168743,
+   "pelvis_pitch_deg": 8.093746500640941,
+   "articular_min_gap_mm": -0.4402328929101069,
+   "extra_articular_clearance_mm": 20.778019275185972
+  },
+  {
+   "t": 0.37681454504142575,
+   "u": 0.5,
+   "drop_mm": 26.63470197705073,
+   "pelvis_pitch_deg": 8.266931836692006,
+   "articular_min_gap_mm": -0.4780889038662166,
+   "extra_articular_clearance_mm": 20.905076632244146
+  },
+  {
+   "t": 0.3839217534677187,
+   "u": 0.5,
+   "drop_mm": 27.939321795807345,
+   "pelvis_pitch_deg": 8.438678435099273,
+   "articular_min_gap_mm": -0.49201016249666496,
+   "extra_articular_clearance_mm": 21.035222532695016
+  },
+  {
+   "t": 0.3910535307926314,
+   "u": 0.5,
+   "drop_mm": 29.273988298868424,
+   "pelvis_pitch_deg": 8.608967331709632,
+   "articular_min_gap_mm": -0.5710253934808839,
+   "extra_articular_clearance_mm": 21.169664593469594
+  },
+  {
+   "t": 0.3982093961293188,
+   "u": 0.5,
+   "drop_mm": 30.638572935126057,
+   "pelvis_pitch_deg": 8.777778658619834,
+   "articular_min_gap_mm": -0.544530072631442,
+   "extra_articular_clearance_mm": 21.306793611428258
+  },
+  {
+   "t": 0.4053888673606318,
+   "u": 0.5,
+   "drop_mm": 32.032943829672014,
+   "pelvis_pitch_deg": 8.945091605795513,
+   "articular_min_gap_mm": -0.5209040218696761,
+   "extra_articular_clearance_mm": 21.446259650577762
+  },
+  {
+   "t": 0.41259146532515045,
+   "u": 0.5,
+   "drop_mm": 33.45696561784146,
+   "pelvis_pitch_deg": 9.110884400614083,
+   "articular_min_gap_mm": -0.5119091716310675,
+   "extra_articular_clearance_mm": 21.58987489542262
+  },
+  {
+   "t": 0.4198167161045899,
+   "u": 0.5,
+   "drop_mm": 34.910499110465274,
+   "pelvis_pitch_deg": 9.275134257744668,
+   "articular_min_gap_mm": -0.5002289475829919,
+   "extra_articular_clearance_mm": 21.735849649829657
+  },
+  {
+   "t": 0.42706414833582185,
+   "u": 0.5,
+   "drop_mm": 36.39339999271775,
+   "pelvis_pitch_deg": 9.437817304041213,
+   "articular_min_gap_mm": -0.6483810607968161,
+   "extra_articular_clearance_mm": 21.883315608015167
+  },
+  {
+   "t": 0.43433330638247136,
+   "u": 0.5,
+   "drop_mm": 37.905521248123435,
+   "pelvis_pitch_deg": 9.598908665739996,
+   "articular_min_gap_mm": -0.6015621331167722,
+   "extra_articular_clearance_mm": 22.03491041506636
+  },
+  {
+   "t": 0.44162374448874453,
+   "u": 0.5,
+   "drop_mm": 39.44671140164035,
+   "pelvis_pitch_deg": 9.758382367747974,
+   "articular_min_gap_mm": -0.5376997303328307,
+   "extra_articular_clearance_mm": 22.187310562571565
+  },
+  {
+   "t": 0.4489350176369771,
+   "u": 0.5,
+   "drop_mm": 41.01681209488545,
+   "pelvis_pitch_deg": 9.916211208192362,
+   "articular_min_gap_mm": -0.509184642344991,
+   "extra_articular_clearance_mm": 22.34241495452092
+  },
+  {
+   "t": 0.45626669399821707,
+   "u": 0.5,
+   "drop_mm": 42.615660561030765,
+   "pelvis_pitch_deg": 10.07349245156662,
+   "articular_min_gap_mm": -0.5516738166706832,
+   "extra_articular_clearance_mm": 22.4995905962753
+  },
+  {
+   "t": 0.46361835022437503,
+   "u": 0.5,
+   "drop_mm": 44.24308833051377,
+   "pelvis_pitch_deg": 10.231421431674542,
+   "articular_min_gap_mm": -0.6244109223900536,
+   "extra_articular_clearance_mm": 22.65677677870355
+  },
+  {
+   "t": 0.4709895693679764,
+   "u": 0.5,
+   "drop_mm": 45.898920575686084,
+   "pelvis_pitch_deg": 10.389047324117158,
+   "articular_min_gap_mm": -0.5657596662894961,
+   "extra_articular_clearance_mm": 22.815697490981954
+  },
+  {
+   "t": 0.4783799414622685,
+   "u": 0.5,
+   "drop_mm": 47.58297600647523,
+   "pelvis_pitch_deg": 10.54533166319481,
+   "articular_min_gap_mm": -0.5398268240834287,
+   "extra_articular_clearance_mm": 22.975726343251914
+  },
+  {
+   "t": 0.48578906284069945,
+   "u": 0.5,
+   "drop_mm": 49.29506654391673,
+   "pelvis_pitch_deg": 10.700267502810988,
+   "articular_min_gap_mm": -0.565088488645801,
+   "extra_articular_clearance_mm": 23.13850472696972
+  },
+  {
+   "t": 0.4932165336741716,
+   "u": 0.5,
+   "drop_mm": 51.034996613646555,
+   "pelvis_pitch_deg": 10.85384777540957,
+   "articular_min_gap_mm": -0.5966121017880799,
+   "extra_articular_clearance_mm": 23.301591061556287
+  },
+  {
+   "t": 0.5006619562970936,
+   "u": 0.5,
+   "drop_mm": 52.80256258676533,
+   "pelvis_pitch_deg": 11.006065265465981,
+   "articular_min_gap_mm": -0.609394781730196,
+   "extra_articular_clearance_mm": 23.466366996192654
+  },
+  {
+   "t": 0.5081249359904724,
+   "u": 0.5,
+   "drop_mm": 54.59755277212061,
+   "pelvis_pitch_deg": 11.15691263552156,
+   "articular_min_gap_mm": -0.600722897848914,
+   "extra_articular_clearance_mm": 23.633270806217237
+  },
+  {
+   "t": 0.5156050777120327,
+   "u": 0.5,
+   "drop_mm": 56.41974652225204,
+   "pelvis_pitch_deg": 11.306382416706677,
+   "articular_min_gap_mm": -0.588293294199412,
+   "extra_articular_clearance_mm": 23.80078656263276
+  },
+  {
+   "t": 0.523101984018087,
+   "u": 0.5,
+   "drop_mm": 58.268913561897854,
+   "pelvis_pitch_deg": 11.4544669915611,
+   "articular_min_gap_mm": -0.6231861680108124,
+   "extra_articular_clearance_mm": 23.969198630742742
+  },
+  {
+   "t": 0.5306152546743108,
+   "u": 0.5,
+   "drop_mm": 60.1448137000165,
+   "pelvis_pitch_deg": 11.6011586082157,
+   "articular_min_gap_mm": -0.5942474232169623,
+   "extra_articular_clearance_mm": 24.13891907273397
+  },
+  {
+   "t": 0.538144484514588,
+   "u": 0.5,
+   "drop_mm": 62.04719614011623,
+   "pelvis_pitch_deg": 11.74644938117693,
+   "articular_min_gap_mm": -0.6395631321456883,
+   "extra_articular_clearance_mm": 24.101019169321454
+  },
+  {
+   "t": 0.5455291575566223,
+   "u": 0.5,
+   "drop_mm": 63.93192532639699,
+   "pelvis_pitch_deg": 11.890737345862844,
+   "articular_min_gap_mm": -0.6386125585987157,
+   "extra_articular_clearance_mm": 24.041062414128042
+  },
+  {
+   "t": 0.5527770177198958,
+   "u": 0.5,
+   "drop_mm": 65.79965342115673,
+   "pelvis_pitch_deg": 12.034381156796165,
+   "articular_min_gap_mm": -0.6424476632380194,
+   "extra_articular_clearance_mm": 23.99598537255763
+  },
+  {
+   "t": 0.5601692670784907,
+   "u": 0.5,
+   "drop_mm": 67.72305042054441,
+   "pelvis_pitch_deg": 12.180048901853576,
+   "articular_min_gap_mm": -0.6691853256012047,
+   "extra_articular_clearance_mm": 23.955017470250368
+  },
+  {
+   "t": 0.5679510109373767,
+   "u": 0.5,
+   "drop_mm": 69.76286731941985,
+   "pelvis_pitch_deg": 12.333485935116059,
+   "articular_min_gap_mm": -0.5864077079984523,
+   "extra_articular_clearance_mm": 23.921079783320824
+  },
+  {
+   "t": 0.5760183691845373,
+   "u": 0.5,
+   "drop_mm": 71.89641532995473,
+   "pelvis_pitch_deg": 12.491811962682043,
+   "articular_min_gap_mm": -0.637062791253736,
+   "extra_articular_clearance_mm": 23.892531238862073
+  },
+  {
+   "t": 0.5841357237762141,
+   "u": 0.5,
+   "drop_mm": 74.06833908782613,
+   "pelvis_pitch_deg": 12.649106422583426,
+   "articular_min_gap_mm": -0.6125406108985798,
+   "extra_articular_clearance_mm": 23.86641210990877
+  },
+  {
+   "t": 0.592303645302186,
+   "u": 0.5,
+   "drop_mm": 76.27881672992132,
+   "pelvis_pitch_deg": 12.805359658376798,
+   "articular_min_gap_mm": -0.5898016615778577,
+   "extra_articular_clearance_mm": 23.83358388912587
+  },
+  {
+   "t": 0.6005228766107528,
+   "u": 0.5,
+   "drop_mm": 78.52806869703947,
+   "pelvis_pitch_deg": 12.960565702077066,
+   "articular_min_gap_mm": -0.6516387035773799,
+   "extra_articular_clearance_mm": 23.79389932314584
+  },
+  {
+   "t": 0.6087941511411032,
+   "u": 0.5,
+   "drop_mm": 80.81631114690492,
+   "pelvis_pitch_deg": 13.114718167969656,
+   "articular_min_gap_mm": -0.61216827751852,
+   "extra_articular_clearance_mm": 23.75757961156818
+  },
+  {
+   "t": 0.6171181911400805,
+   "u": 0.5,
+   "drop_mm": 83.14375577448891,
+   "pelvis_pitch_deg": 13.26780997117061,
+   "articular_min_gap_mm": -0.6370125587459079,
+   "extra_articular_clearance_mm": 23.722421588025103
+  },
+  {
+   "t": 0.6254958634298863,
+   "u": 0.5,
+   "drop_mm": 85.51065378385786,
+   "pelvis_pitch_deg": 13.41983607484239,
+   "articular_min_gap_mm": -0.5823967719690725,
+   "extra_articular_clearance_mm": 23.68708610192482
+  },
+  {
+   "t": 0.6339280835639852,
+   "u": 0.5,
+   "drop_mm": 87.91726662622318,
+   "pelvis_pitch_deg": 13.570791976930508,
+   "articular_min_gap_mm": -0.6152609202606657,
+   "extra_articular_clearance_mm": 23.653034075991176
+  },
+  {
+   "t": 0.6424156517642422,
+   "u": 0.5,
+   "drop_mm": 90.36382037231785,
+   "pelvis_pitch_deg": 13.720670238649145,
+   "articular_min_gap_mm": -0.6088891524735853,
+   "extra_articular_clearance_mm": 23.62195193035495
+  },
+  {
+   "t": 0.6509596272849489,
+   "u": 0.5,
+   "drop_mm": 92.8506110040932,
+   "pelvis_pitch_deg": 13.869467706840538,
+   "articular_min_gap_mm": -0.6053387481402478,
+   "extra_articular_clearance_mm": 23.59397306517068
+  },
+  {
+   "t": 0.6595610581209828,
+   "u": 0.5,
+   "drop_mm": 95.37792812676729,
+   "pelvis_pitch_deg": 14.017180082073317,
+   "articular_min_gap_mm": -0.5911006682452642,
+   "extra_articular_clearance_mm": 23.5629928065176
+  },
+  {
+   "t": 0.6682209135838022,
+   "u": 0.5,
+   "drop_mm": 97.94603639485578,
+   "pelvis_pitch_deg": 14.16380035993594,
+   "articular_min_gap_mm": -0.6011139658999772,
+   "extra_articular_clearance_mm": 23.52808623751623
+  },
+  {
+   "t": 0.6769403918939332,
+   "u": 0.5,
+   "drop_mm": 100.55526030195124,
+   "pelvis_pitch_deg": 14.309325132386341,
+   "articular_min_gap_mm": -0.6129184285041497,
+   "extra_articular_clearance_mm": 23.495426874181288
+  },
+  {
+   "t": 0.6857207994046521,
+   "u": 0.5,
+   "drop_mm": 103.20595174904287,
+   "pelvis_pitch_deg": 14.45375187637093,
+   "articular_min_gap_mm": -0.5909703884290588,
+   "extra_articular_clearance_mm": 23.465343658254834
+  },
+  {
+   "t": 0.6945633447156867,
+   "u": 0.5,
+   "drop_mm": 105.89842960926973,
+   "pelvis_pitch_deg": 14.597074858894453,
+   "articular_min_gap_mm": -0.6077466577448225,
+   "extra_articular_clearance_mm": 23.43775097998953
+  },
+  {
+   "t": 0.7034693282525142,
+   "u": 0.5,
+   "drop_mm": 108.63303509557491,
+   "pelvis_pitch_deg": 14.739288600502515,
+   "articular_min_gap_mm": -0.5908282322299676,
+   "extra_articular_clearance_mm": 23.412737665638343
+  },
+  {
+   "t": 0.7124402541736291,
+   "u": 0.5,
+   "drop_mm": 111.41016321735198,
+   "pelvis_pitch_deg": 14.880389966503202,
+   "articular_min_gap_mm": -0.6229879613604153,
+   "extra_articular_clearance_mm": 23.38983456546883
+  },
+  {
+   "t": 0.7214776492300852,
+   "u": 0.5,
+   "drop_mm": 114.23021097177573,
+   "pelvis_pitch_deg": 15.020374350521365,
+   "articular_min_gap_mm": -0.5942297535465617,
+   "extra_articular_clearance_mm": 23.357577400064425
+  },
+  {
+   "t": 0.730583113292941,
+   "u": 0.5,
+   "drop_mm": 117.09358994892357,
+   "pelvis_pitch_deg": 15.159236962327821,
+   "articular_min_gap_mm": -0.5885116821270407,
+   "extra_articular_clearance_mm": 23.259819152349397
+  },
+  {
+   "t": 0.7397582723056827,
+   "u": 0.5,
+   "drop_mm": 120.0007120698215,
+   "pelvis_pitch_deg": 15.296971556494677,
+   "articular_min_gap_mm": -0.5962834896255365,
+   "extra_articular_clearance_mm": 23.161536153718302
+  },
+  {
+   "t": 0.7490049166800965,
+   "u": 0.5,
+   "drop_mm": 122.95203245440737,
+   "pelvis_pitch_deg": 15.433572404445489,
+   "articular_min_gap_mm": -0.5826242356785376,
+   "extra_articular_clearance_mm": 23.06409631873748
+  },
+  {
+   "t": 0.758324936868795,
+   "u": 0.5,
+   "drop_mm": 125.94802770262082,
+   "pelvis_pitch_deg": 15.569033482822913,
+   "articular_min_gap_mm": -0.5708949115205026,
+   "extra_articular_clearance_mm": 22.966052991317433
+  },
+  {
+   "t": 0.7677202560367276,
+   "u": 0.5,
+   "drop_mm": 128.98917585358072,
+   "pelvis_pitch_deg": 15.703346565493153,
+   "articular_min_gap_mm": -0.5790207250176767,
+   "extra_articular_clearance_mm": 22.86838074722388
+  },
+  {
+   "t": 0.7771930297388108,
+   "u": 0.5,
+   "drop_mm": 132.07601777593186,
+   "pelvis_pitch_deg": 15.836504521273831,
+   "articular_min_gap_mm": -0.5328602068084999,
+   "extra_articular_clearance_mm": 22.771496503304306
+  },
+  {
+   "t": 0.7867455329849922,
+   "u": 0.5,
+   "drop_mm": 135.20912064342397,
+   "pelvis_pitch_deg": 15.968499270670115,
+   "articular_min_gap_mm": -0.555936147412616,
+   "extra_articular_clearance_mm": 22.674100423170067
+  },
+  {
+   "t": 0.7963799797716641,
+   "u": 0.5,
+   "drop_mm": 138.38902015264324,
+   "pelvis_pitch_deg": 16.099318341291134,
+   "articular_min_gap_mm": -0.5676451356261221,
+   "extra_articular_clearance_mm": 22.576141964472157
+  },
+  {
+   "t": 0.8060988767772732,
+   "u": 0.5,
+   "drop_mm": 141.6163321412642,
+   "pelvis_pitch_deg": 16.228950221266885,
+   "articular_min_gap_mm": -0.5236430081649138,
+   "extra_articular_clearance_mm": 22.47896236484239
+  },
+  {
+   "t": 0.8159048640142885,
+   "u": 0.5,
+   "drop_mm": 144.89170140819203,
+   "pelvis_pitch_deg": 16.35738119426678,
+   "articular_min_gap_mm": -0.5651353820103738,
+   "extra_articular_clearance_mm": 22.38215724634246
+  },
+  {
+   "t": 0.8258006261915576,
+   "u": 0.5,
+   "drop_mm": 148.21577052512373,
+   "pelvis_pitch_deg": 16.484593821152174,
+   "articular_min_gap_mm": -0.5008372989304979,
+   "extra_articular_clearance_mm": 22.285247564252
+  },
+  {
+   "t": 0.8357891041257915,
+   "u": 0.5,
+   "drop_mm": 151.58924766471398,
+   "pelvis_pitch_deg": 16.610569449192486,
+   "articular_min_gap_mm": -0.5025723828464914,
+   "extra_articular_clearance_mm": 22.188163375998457
+  },
+  {
+   "t": 0.8458734379189039,
+   "u": 0.5,
+   "drop_mm": 155.01288843085337,
+   "pelvis_pitch_deg": 16.735286332392644,
+   "articular_min_gap_mm": -0.5458159030295745,
+   "extra_articular_clearance_mm": 22.09239919067189
+  },
+  {
+   "t": 0.8560569618162512,
+   "u": 0.5,
+   "drop_mm": 158.48749075990256,
+   "pelvis_pitch_deg": 16.858719209866294,
+   "articular_min_gap_mm": -0.497726832710463,
+   "extra_articular_clearance_mm": 21.994793156563205
+  },
+  {
+   "t": 0.8663431650396569,
+   "u": 0.5,
+   "drop_mm": 162.01388076889634,
+   "pelvis_pitch_deg": 16.98083770815767,
+   "articular_min_gap_mm": -0.4769800834416508,
+   "extra_articular_clearance_mm": 21.898830836371157
+  },
+  {
+   "t": 0.8767243295777613,
+   "u": 0.5,
+   "drop_mm": 165.5882901107996,
+   "pelvis_pitch_deg": 17.10169481662482,
+   "articular_min_gap_mm": -0.505589754643044,
+   "extra_articular_clearance_mm": 21.803735230459942
+  },
+  {
+   "t": 0.8872036996103552,
+   "u": 0.5,
+   "drop_mm": 169.21133802761454,
+   "pelvis_pitch_deg": 17.22125078217167,
+   "articular_min_gap_mm": -0.49985797983027,
+   "extra_articular_clearance_mm": 21.70681459818551
+  },
+  {
+   "t": 0.8977966393051836,
+   "u": 0.5,
+   "drop_mm": 172.88851375062245,
+   "pelvis_pitch_deg": 17.339367185946852,
+   "articular_min_gap_mm": -0.27904121559368267,
+   "extra_articular_clearance_mm": 21.61213483207987
+  },
+  {
+   "t": 0.9085202374685573,
+   "u": 0.5,
+   "drop_mm": 176.6259474479387,
+   "pelvis_pitch_deg": 17.455885421902597,
+   "articular_min_gap_mm": -0.45006443983056915,
+   "extra_articular_clearance_mm": 21.51142377900635
+  },
+  {
+   "t": 0.9193891843085649,
+   "u": 0.5,
+   "drop_mm": 180.4287775197339,
+   "pelvis_pitch_deg": 17.570663853019933,
+   "articular_min_gap_mm": 0.12136309158882634,
+   "extra_articular_clearance_mm": 21.407627098770202
+  },
+  {
+   "t": 0.9303987975969505,
+   "u": 0.5,
+   "drop_mm": 184.29427300175732,
+   "pelvis_pitch_deg": 17.68370713116349,
+   "articular_min_gap_mm": 0.16451747627531832,
+   "extra_articular_clearance_mm": 21.30501037314932
+  },
+  {
+   "t": 0.9415450956740323,
+   "u": 0.5,
+   "drop_mm": 188.21987731047244,
+   "pelvis_pitch_deg": 17.795000574876767,
+   "articular_min_gap_mm": 0.16388715629970507,
+   "extra_articular_clearance_mm": 21.201486127156265
+  },
+  {
+   "t": 0.9528324028281718,
+   "u": 0.5,
+   "drop_mm": 192.20630937532394,
+   "pelvis_pitch_deg": 17.90445111676528,
+   "articular_min_gap_mm": 0.18407878747970663,
+   "extra_articular_clearance_mm": 21.097378225741707
+  },
+  {
+   "t": 0.9642669318797483,
+   "u": 0.5,
+   "drop_mm": 196.25495079428674,
+   "pelvis_pitch_deg": 18.011936285468146,
+   "articular_min_gap_mm": 0.11687172455304728,
+   "extra_articular_clearance_mm": 20.9944008964295
+  },
+  {
+   "t": 0.9758549657117621,
+   "u": 0.5,
+   "drop_mm": 200.3670982701866,
+   "pelvis_pitch_deg": 18.11731857647115,
+   "articular_min_gap_mm": 0.09266067126888267,
+   "extra_articular_clearance_mm": 20.891462418892566
+  },
+  {
+   "t": 0.98760363922746,
+   "u": 0.5,
+   "drop_mm": 204.54430462151953,
+   "pelvis_pitch_deg": 18.220436058530513,
+   "articular_min_gap_mm": 0.08444524853418467,
+   "extra_articular_clearance_mm": 20.787504660252033
+  },
+  {
+   "t": 0.9995210490702588,
+   "u": 0.5,
+   "drop_mm": 208.7883867574377,
+   "pelvis_pitch_deg": 18.321106081791886,
+   "articular_min_gap_mm": 0.09677293009927959,
+   "extra_articular_clearance_mm": 20.684069957336746
+  },
+  {
+   "t": 1.011615415086719,
+   "u": 0.5,
+   "drop_mm": 213.10109303077155,
+   "pelvis_pitch_deg": 18.419120674908584,
+   "articular_min_gap_mm": 0.20060159520802176,
+   "extra_articular_clearance_mm": 20.5803245358279
+  },
+  {
+   "t": 1.023890487371923,
+   "u": 0.5,
+   "drop_mm": 217.4821825711667,
+   "pelvis_pitch_deg": 18.514280621364243,
+   "articular_min_gap_mm": 0.0759736796529031,
+   "extra_articular_clearance_mm": 20.467174230948423
+  },
+  {
+   "t": 1.0363570744190704,
+   "u": 0.5,
+   "drop_mm": 221.93165490977833,
+   "pelvis_pitch_deg": 18.60684293239306,
+   "articular_min_gap_mm": 0.1726064888699132,
+   "extra_articular_clearance_mm": 20.26153010016765
+  },
+  {
+   "t": 1.0445063783152375,
+   "u": 0.5,
+   "drop_mm": 224.8389390078917,
+   "pelvis_pitch_deg": 18.665728271195597,
+   "articular_min_gap_mm": 0.26822005890686196,
+   "extra_articular_clearance_mm": 20.128327724875703
+  },
+  {
+   "t": 1.048242488100204,
+   "u": 0.5,
+   "drop_mm": 226.17117790686314,
+   "pelvis_pitch_deg": 18.69188669239403,
+   "articular_min_gap_mm": 0.19666723163759883,
+   "extra_articular_clearance_mm": 20.06820594871401
+  },
+  {
+   "t": 1.0519890519594237,
+   "u": 0.5,
+   "drop_mm": 227.50701966958974,
+   "pelvis_pitch_deg": 18.717681390990357,
+   "articular_min_gap_mm": 0.12962252890604126,
+   "extra_articular_clearance_mm": 20.00838869074668
+  },
+  {
+   "t": 1.0557459448380615,
+   "u": 0.5,
+   "drop_mm": 228.8464378577276,
+   "pelvis_pitch_deg": 18.743089666965894,
+   "articular_min_gap_mm": 0.11127443551868721,
+   "extra_articular_clearance_mm": 19.947852440801736
+  },
+  {
+   "t": 1.0595131761903454,
+   "u": 0.5,
+   "drop_mm": 230.18945718934634,
+   "pelvis_pitch_deg": 18.768091656464478,
+   "articular_min_gap_mm": 0.1382099851674947,
+   "extra_articular_clearance_mm": 19.88780837598751
+  },
+  {
+   "t": 1.0632908422712302,
+   "u": 0.5,
+   "drop_mm": 231.53613393124678,
+   "pelvis_pitch_deg": 18.792669865796,
+   "articular_min_gap_mm": 0.10021476937058586,
+   "extra_articular_clearance_mm": 19.82855781442512
+  },
+  {
+   "t": 1.067079177827651,
+   "u": 0.5,
+   "drop_mm": 232.8865731701834,
+   "pelvis_pitch_deg": 18.816807843349665,
+   "articular_min_gap_mm": 0.12156479753613204,
+   "extra_articular_clearance_mm": 19.768564869509365
+  },
+  {
+   "t": 1.0708788271467808,
+   "u": 0.5,
+   "drop_mm": 234.2410322450237,
+   "pelvis_pitch_deg": 18.84048883476136,
+   "articular_min_gap_mm": 0.16319620093618434,
+   "extra_articular_clearance_mm": 19.708693234205054
+  },
+  {
+   "t": 1.074689750714397,
+   "u": 0.5,
+   "drop_mm": 235.59949790201108,
+   "pelvis_pitch_deg": 18.863701934296735,
+   "articular_min_gap_mm": 0.20382345301755417,
+   "extra_articular_clearance_mm": 19.649801881952893
+  },
+  {
+   "t": 1.0785115200924187,
+   "u": 0.5,
+   "drop_mm": 236.96179591654612,
+   "pelvis_pitch_deg": 18.886441467892894,
+   "articular_min_gap_mm": 0.21924415613648254,
+   "extra_articular_clearance_mm": 19.591227986014555
+  },
+  {
+   "t": 1.0823442979681617,
+   "u": 0.5,
+   "drop_mm": 238.32796549378673,
+   "pelvis_pitch_deg": 18.908702450560575,
+   "articular_min_gap_mm": 0.20877978829378366,
+   "extra_articular_clearance_mm": 19.53124750239982
+  },
+  {
+   "t": 1.0861882986635953,
+   "u": 0.5,
+   "drop_mm": 239.69805041196568,
+   "pelvis_pitch_deg": 18.93048355059485,
+   "articular_min_gap_mm": 0.21348770456398677,
+   "extra_articular_clearance_mm": 19.472044474065875
+  },
+  {
+   "t": 1.0900438270073183,
+   "u": 0.5,
+   "drop_mm": 241.0721127434166,
+   "pelvis_pitch_deg": 18.951787422154013,
+   "articular_min_gap_mm": 0.2022943400098047,
+   "extra_articular_clearance_mm": 19.413642342435374
+  },
+  {
+   "t": 1.0939112144550545,
+   "u": 0.5,
+   "drop_mm": 242.45020676186502,
+   "pelvis_pitch_deg": 18.97262170598642,
+   "articular_min_gap_mm": 0.1995219286193873,
+   "extra_articular_clearance_mm": 19.354030846312092
+  },
+  {
+   "t": 1.0977907487694805,
+   "u": 0.5,
+   "drop_mm": 243.83234832797274,
+   "pelvis_pitch_deg": 18.99300040490084,
+   "articular_min_gap_mm": 0.15705413079572442,
+   "extra_articular_clearance_mm": 19.293856561092166
+  },
+  {
+   "t": 1.1016835010101556,
+   "u": 0.5,
+   "drop_mm": 245.21882694398835,
+   "pelvis_pitch_deg": 19.01294145043652,
+   "articular_min_gap_mm": 0.1240201596515668,
+   "extra_articular_clearance_mm": 19.235344577105963
+  },
+  {
+   "t": 1.105591053993155,
+   "u": 0.5,
+   "drop_mm": 246.61009155584662,
+   "pelvis_pitch_deg": 19.03246817401324,
+   "articular_min_gap_mm": 0.15084429057805923,
+   "extra_articular_clearance_mm": 19.175622779977708
+  },
+  {
+   "t": 1.109514679012003,
+   "u": 0.5,
+   "drop_mm": 248.00642302514302,
+   "pelvis_pitch_deg": 19.05161113201929,
+   "articular_min_gap_mm": 0.2032978111047999,
+   "extra_articular_clearance_mm": 19.118001176901295
+  },
+  {
+   "t": 1.113455359953329,
+   "u": 0.5,
+   "drop_mm": 249.40793849828015,
+   "pelvis_pitch_deg": 19.07040316187193,
+   "articular_min_gap_mm": 0.19971229306180535,
+   "extra_articular_clearance_mm": 19.057829598356697
+  },
+  {
+   "t": 1.117413380872195,
+   "u": 0.5,
+   "drop_mm": 250.8144409224288,
+   "pelvis_pitch_deg": 19.088874429241525,
+   "articular_min_gap_mm": 0.14967965793654187,
+   "extra_articular_clearance_mm": 18.998272868868895
+  },
+  {
+   "t": 1.1213882047519876,
+   "u": 0.5,
+   "drop_mm": 252.22539819328995,
+   "pelvis_pitch_deg": 19.1070482602757,
+   "articular_min_gap_mm": 0.14908051515875423,
+   "extra_articular_clearance_mm": 18.93884296888279
+  },
+  {
+   "t": 1.1253803452928974,
+   "u": 0.5,
+   "drop_mm": 253.6406839728473,
+   "pelvis_pitch_deg": 19.12493510318336,
+   "articular_min_gap_mm": 0.1973347409859889,
+   "extra_articular_clearance_mm": 18.87904576508038
+  },
+  {
+   "t": 1.1293888706500648,
+   "u": 0.5,
+   "drop_mm": 255.05966994154036,
+   "pelvis_pitch_deg": 19.142542905798962,
+   "articular_min_gap_mm": 0.21354390649231855,
+   "extra_articular_clearance_mm": 18.81885004456966
+  },
+  {
+   "t": 1.1334117198837304,
+   "u": 0.5,
+   "drop_mm": 256.4813679773648,
+   "pelvis_pitch_deg": 19.15984605527612,
+   "articular_min_gap_mm": 0.22949727667232597,
+   "extra_articular_clearance_mm": 18.75910096459846
+  },
+  {
+   "t": 1.1374489484326875,
+   "u": 0.5,
+   "drop_mm": 257.90565391297605,
+   "pelvis_pitch_deg": 19.1767886226152,
+   "articular_min_gap_mm": 0.21923047233448445,
+   "extra_articular_clearance_mm": 18.698327251388
+  },
+  {
+   "t": 1.1415011989482986,
+   "u": 0.5,
+   "drop_mm": 259.3326757916043,
+   "pelvis_pitch_deg": 19.193341886105898,
+   "articular_min_gap_mm": 0.2037130334563707,
+   "extra_articular_clearance_mm": 18.637676598760894
+  },
+  {
+   "t": 1.145569478379381,
+   "u": 0.5,
+   "drop_mm": 260.76275263892376,
+   "pelvis_pitch_deg": 19.209494392186365,
+   "articular_min_gap_mm": 0.19819434906172445,
+   "extra_articular_clearance_mm": 18.577802453465825
+  },
+  {
+   "t": 1.1496550159175791,
+   "u": 0.5,
+   "drop_mm": 262.19630437471005,
+   "pelvis_pitch_deg": 19.225234180111322,
+   "articular_min_gap_mm": 0.18104419349983392,
+   "extra_articular_clearance_mm": 18.518446182117987
+  },
+  {
+   "t": 1.1537585090691231,
+   "u": 0.5,
+   "drop_mm": 263.6335561714897,
+   "pelvis_pitch_deg": 19.24055132029285,
+   "articular_min_gap_mm": 0.15829087149926885,
+   "extra_articular_clearance_mm": 18.459016577271925
+  },
+  {
+   "t": 1.15787660597602,
+   "u": 0.5,
+   "drop_mm": 265.07322048827064,
+   "pelvis_pitch_deg": 19.255447087958117,
+   "articular_min_gap_mm": 0.12078493283521381,
+   "extra_articular_clearance_mm": 18.398866432473493
+  },
+  {
+   "t": 1.1620113405864205,
+   "u": 0.5,
+   "drop_mm": 266.5160063685813,
+   "pelvis_pitch_deg": 19.269909568153643,
+   "articular_min_gap_mm": 0.14475496537253948,
+   "extra_articular_clearance_mm": 18.3396900191906
+  },
+  {
+   "t": 1.1661686893182903,
+   "u": 0.5,
+   "drop_mm": 267.9640600187281,
+   "pelvis_pitch_deg": 19.283918489397863,
+   "articular_min_gap_mm": 0.20296551431210683,
+   "extra_articular_clearance_mm": 18.278211674012294
+  },
+  {
+   "t": 1.170349641708571,
+   "u": 0.5,
+   "drop_mm": 269.41762686087213,
+   "pelvis_pitch_deg": 19.297468654093514,
+   "articular_min_gap_mm": 0.1937291924310915,
+   "extra_articular_clearance_mm": 18.21684651634306
+  },
+  {
+   "t": 1.1745549691886463,
+   "u": 0.5,
+   "drop_mm": 270.8768332695653,
+   "pelvis_pitch_deg": 19.310556946066953,
+   "articular_min_gap_mm": 0.21230873745558246,
+   "extra_articular_clearance_mm": 18.154589887959432
+  },
+  {
+   "t": 1.1787852255231712,
+   "u": 0.5,
+   "drop_mm": 272.34168849652974,
+   "pelvis_pitch_deg": 19.323182115864093,
+   "articular_min_gap_mm": 0.1952588026184737,
+   "extra_articular_clearance_mm": 18.09279859502117
+  },
+  {
+   "t": 1.1830407712956543,
+   "u": 0.5,
+   "drop_mm": 273.81209825314164,
+   "pelvis_pitch_deg": 19.335344455664746,
+   "articular_min_gap_mm": 0.20550912388505466,
+   "extra_articular_clearance_mm": 18.02957312306648
+  },
+  {
+   "t": 1.1873218238423153,
+   "u": 0.5,
+   "drop_mm": 275.287890038789,
+   "pelvis_pitch_deg": 19.34704540037954,
+   "articular_min_gap_mm": 0.14916098685648263,
+   "extra_articular_clearance_mm": 17.967000974007867
+  },
+  {
+   "t": 1.1916297890847936,
+   "u": 0.5,
+   "drop_mm": 276.769310093085,
+   "pelvis_pitch_deg": 19.3582843965159,
+   "articular_min_gap_mm": 0.14222868908907416,
+   "extra_articular_clearance_mm": 17.904859312488327
+  },
+  {
+   "t": 1.195966894666935,
+   "u": 0.5,
+   "drop_mm": 278.25689274505794,
+   "pelvis_pitch_deg": 19.369059708308022,
+   "articular_min_gap_mm": 0.1372479508043913,
+   "extra_articular_clearance_mm": 17.841322456589342
+  },
+  {
+   "t": 1.2003320591722095,
+   "u": 0.5,
+   "drop_mm": 279.7499559428059,
+   "pelvis_pitch_deg": 19.379377049330472,
+   "articular_min_gap_mm": 0.15815814869933764,
+   "extra_articular_clearance_mm": 17.779094465129536
+  },
+  {
+   "t": 1.2047235369598854,
+   "u": 0.5,
+   "drop_mm": 281.24758449642104,
+   "pelvis_pitch_deg": 19.38924346421161,
+   "articular_min_gap_mm": 0.1863384018392588,
+   "extra_articular_clearance_mm": 17.715791486693465
+  },
+  {
+   "t": 1.2091419113566515,
+   "u": 0.5,
+   "drop_mm": 282.74972920641017,
+   "pelvis_pitch_deg": 19.39866099909984,
+   "articular_min_gap_mm": 0.19414685163556106,
+   "extra_articular_clearance_mm": 17.653450795807622
+  },
+  {
+   "t": 1.213587974749271,
+   "u": 0.5,
+   "drop_mm": 284.25642739929674,
+   "pelvis_pitch_deg": 19.407631459832224,
+   "articular_min_gap_mm": 0.19476652689825347,
+   "extra_articular_clearance_mm": 17.571935920666206
+  },
+  {
+   "t": 1.218062711518467,
+   "u": 0.5,
+   "drop_mm": 285.7677935820817,
+   "pelvis_pitch_deg": 19.416156556427765,
+   "articular_min_gap_mm": 0.20624257562394535,
+   "extra_articular_clearance_mm": 17.485361191579656
+  },
+  {
+   "t": 1.2225672616898917,
+   "u": 0.5,
+   "drop_mm": 287.2840010698503,
+   "pelvis_pitch_deg": 19.42423809464461,
+   "articular_min_gap_mm": 0.1961173118314727,
+   "extra_articular_clearance_mm": 17.398610375544347
+  },
+  {
+   "t": 1.2271028750715018,
+   "u": 0.5,
+   "drop_mm": 288.80525926982034,
+   "pelvis_pitch_deg": 19.431878173318538,
+   "articular_min_gap_mm": 0.18037183815661895,
+   "extra_articular_clearance_mm": 17.310967303995433
+  },
+  {
+   "t": 1.2316708556312468,
+   "u": 0.5,
+   "drop_mm": 290.33178673435583,
+   "pelvis_pitch_deg": 19.439079375989635,
+   "articular_min_gap_mm": 0.1459794506086561,
+   "extra_articular_clearance_mm": 17.223909747789573
+  },
+  {
+   "t": 1.2362725194520934,
+   "u": 0.5,
+   "drop_mm": 291.86378987084413,
+   "pelvis_pitch_deg": 19.44584490229917,
+   "articular_min_gap_mm": 0.1691892431568625,
+   "extra_articular_clearance_mm": 17.135996060923922
+  },
+  {
+   "t": 1.2409094257085058,
+   "u": 0.5,
+   "drop_mm": 293.4015358851309,
+   "pelvis_pitch_deg": 19.452178238355813,
+   "articular_min_gap_mm": 0.187344602270785,
+   "extra_articular_clearance_mm": 17.04740569705551
+  },
+  {
+   "t": 1.2455827420786478,
+   "u": 0.5,
+   "drop_mm": 294.94512957735105,
+   "pelvis_pitch_deg": 19.458084246751568,
+   "articular_min_gap_mm": 0.23392520172057094,
+   "extra_articular_clearance_mm": 16.958415993246565
+  },
+  {
+   "t": 1.2502932876838648,
+   "u": 0.5,
+   "drop_mm": 296.4945320341296,
+   "pelvis_pitch_deg": 19.463568948573332,
+   "articular_min_gap_mm": 0.2884458354700241,
+   "extra_articular_clearance_mm": 16.86867125768951
+  },
+  {
+   "t": 1.2550421449483868,
+   "u": 0.5,
+   "drop_mm": 298.0497749397356,
+   "pelvis_pitch_deg": 19.468638377007338,
+   "articular_min_gap_mm": 0.23421571253867174,
+   "extra_articular_clearance_mm": 16.78003084025773
+  },
+  {
+   "t": 1.259830358551984,
+   "u": 0.5,
+   "drop_mm": 299.61085675757045,
+   "pelvis_pitch_deg": 19.47329906428379,
+   "articular_min_gap_mm": 0.20574255758105853,
+   "extra_articular_clearance_mm": 16.689216458539953
+  },
+  {
+   "t": 1.2646589553735488,
+   "u": 0.5,
+   "drop_mm": 301.1777519699243,
+   "pelvis_pitch_deg": 19.47755794875037,
+   "articular_min_gap_mm": 0.22046088088365742,
+   "extra_articular_clearance_mm": 16.599505203469178
+  },
+  {
+   "t": 1.2695289712307636,
+   "u": 0.5,
+   "drop_mm": 302.75042313836826,
+   "pelvis_pitch_deg": 19.481422275961066,
+   "articular_min_gap_mm": 0.2202135327358492,
+   "extra_articular_clearance_mm": 16.508666481578715
+  },
+  {
+   "t": 1.2744414793209453,
+   "u": 0.5,
+   "drop_mm": 304.328833396347,
+   "pelvis_pitch_deg": 19.484899507514953,
+   "articular_min_gap_mm": 0.20865521800328748,
+   "extra_articular_clearance_mm": 16.417389591527638
+  },
+  {
+   "t": 1.2793976165001106,
+   "u": 0.5,
+   "drop_mm": 305.9129576453578,
+   "pelvis_pitch_deg": 19.487997246225753,
+   "articular_min_gap_mm": 0.2045213925241063,
+   "extra_articular_clearance_mm": 16.326281726100415
+  },
+  {
+   "t": 1.2843986035490391,
+   "u": 0.5,
+   "drop_mm": 307.50279076402114,
+   "pelvis_pitch_deg": 19.490723184633083,
+   "articular_min_gap_mm": 0.2442969504517133,
+   "extra_articular_clearance_mm": 16.234905142932043
+  },
+  {
+   "t": 1.289445757463139,
+   "u": 0.5,
+   "drop_mm": 309.0983520202119,
+   "pelvis_pitch_deg": 19.493085078579607,
+   "articular_min_gap_mm": 0.301174368099285,
+   "extra_articular_clearance_mm": 16.14240490137699
+  },
+  {
+   "t": 1.2945404949109727,
+   "u": 0.5,
+   "drop_mm": 310.6996854057835,
+   "pelvis_pitch_deg": 19.495090744649204,
+   "articular_min_gap_mm": 0.30183770473551164,
+   "extra_articular_clearance_mm": 16.050846800091293
+  },
+  {
+   "t": 1.2996843838415215,
+   "u": 0.5,
+   "drop_mm": 312.3068857589818,
+   "pelvis_pitch_deg": 19.496747947548542,
+   "articular_min_gap_mm": 0.31216341874088854,
+   "extra_articular_clearance_mm": 15.957208559143426
+  },
+  {
+   "t": 1.3048781899250108,
+   "u": 0.5,
+   "drop_mm": 313.9197567929339,
+   "pelvis_pitch_deg": 19.49806603252504,
+   "articular_min_gap_mm": 0.24980592466953144,
+   "extra_articular_clearance_mm": 15.86379998613199
+  },
+  {
+   "t": 1.3101205341012363,
+   "u": 0.5,
+   "drop_mm": 315.5373309240616,
+   "pelvis_pitch_deg": 19.49905816558275,
+   "articular_min_gap_mm": 0.20781482141560687,
+   "extra_articular_clearance_mm": 15.770543839703205
+  },
+  {
+   "t": 1.3154131994216063,
+   "u": 0.5,
+   "drop_mm": 317.15967658415826,
+   "pelvis_pitch_deg": 19.499732712456087,
+   "articular_min_gap_mm": 0.20339370688397343,
+   "extra_articular_clearance_mm": 15.677363649542613
+  },
+  {
+   "t": 1.3207595453435266,
+   "u": 0.5,
+   "drop_mm": 318.7873558085129,
+   "pelvis_pitch_deg": 19.500095802882285,
+   "articular_min_gap_mm": 0.21562467391280865,
+   "extra_articular_clearance_mm": 15.583062150938119
+  },
+  {
+   "t": 1.3261600702968277,
+   "u": 0.5,
+   "drop_mm": 320.41992732612783,
+   "pelvis_pitch_deg": 19.50015839600699,
+   "articular_min_gap_mm": 0.2444872184798373,
+   "extra_articular_clearance_mm": 15.487638038125745
+  },
+  {
+   "t": 1.3316152798000642,
+   "u": 0.5,
+   "drop_mm": 322.05694351843056,
+   "pelvis_pitch_deg": 19.499931503610185,
+   "articular_min_gap_mm": 0.2889671261579797,
+   "extra_articular_clearance_mm": 15.393654699258386
+  },
+  {
+   "t": 1.3371258232168124,
+   "u": 0.5,
+   "drop_mm": 323.6980086785338,
+   "pelvis_pitch_deg": 19.49942590271163,
+   "articular_min_gap_mm": 0.2897274581395374,
+   "extra_articular_clearance_mm": 15.29855192493718
+  },
+  {
+   "t": 1.3426925915539014,
+   "u": 0.5,
+   "drop_mm": 325.3428192308893,
+   "pelvis_pitch_deg": 19.49865194966089,
+   "articular_min_gap_mm": 0.3130271553715481,
+   "extra_articular_clearance_mm": 15.204474801847008
+  },
+  {
+   "t": 1.3483167645266176,
+   "u": 0.5,
+   "drop_mm": 326.99118157254554,
+   "pelvis_pitch_deg": 19.49761951211363,
+   "articular_min_gap_mm": 0.29264654448668775,
+   "extra_articular_clearance_mm": 15.109702511962304
+  },
+  {
+   "t": 1.3539998083370661,
+   "u": 0.5,
+   "drop_mm": 328.6430088265317,
+   "pelvis_pitch_deg": 19.496338007401373,
+   "articular_min_gap_mm": 0.3030824970202063,
+   "extra_articular_clearance_mm": 15.015179352908206
+  },
+  {
+   "t": 1.3597434357781026,
+   "u": 0.5,
+   "drop_mm": 330.29830195125743,
+   "pelvis_pitch_deg": 19.494816516238274,
+   "articular_min_gap_mm": 0.23093938598688926,
+   "extra_articular_clearance_mm": 14.919463060043396
+  },
+  {
+   "t": 1.3655495458511941,
+   "u": 0.5,
+   "drop_mm": 331.9571227557681,
+   "pelvis_pitch_deg": 19.493063931817478,
+   "articular_min_gap_mm": 0.18989207461082017,
+   "extra_articular_clearance_mm": 14.825289777943642
+  },
+  {
+   "t": 1.3714201606721799,
+   "u": 0.5,
+   "drop_mm": 333.6195663405337,
+   "pelvis_pitch_deg": 19.491089106075936,
+   "articular_min_gap_mm": 0.18973929482319593,
+   "extra_articular_clearance_mm": 14.73000600814543
+  },
+  {
+   "t": 1.3773573744764165,
+   "u": 0.5,
+   "drop_mm": 335.2857389634823,
+   "pelvis_pitch_deg": 19.488900963794464,
+   "articular_min_gap_mm": 0.20189353630069612,
+   "extra_articular_clearance_mm": 14.634903928622165
+  },
+  {
+   "t": 1.3833633246273178,
+   "u": 0.5,
+   "drop_mm": 336.9557450555027,
+   "pelvis_pitch_deg": 19.4865085674695,
+   "articular_min_gap_mm": 0.2356968391811866,
+   "extra_articular_clearance_mm": 14.53816993297301
+  },
+  {
+   "t": 1.3894401873780553,
+   "u": 0.5,
+   "drop_mm": 338.62968404349385,
+   "pelvis_pitch_deg": 19.483921131380196,
+   "articular_min_gap_mm": 0.2963781368455071,
+   "extra_articular_clearance_mm": 14.441259536480857
+  },
+  {
+   "t": 1.3955901952450398,
+   "u": 0.5,
+   "drop_mm": 340.3076552277947,
+   "pelvis_pitch_deg": 19.481147995115855,
+   "articular_min_gap_mm": 0.323212004727563,
+   "extra_articular_clearance_mm": 14.344076303478055
+  },
+  {
+   "t": 1.4018156699693867,
+   "u": 0.5,
+   "drop_mm": 341.98976787905906,
+   "pelvis_pitch_deg": 19.478198571930932,
+   "articular_min_gap_mm": 0.30140670198254704,
+   "extra_articular_clearance_mm": 14.246186928438082
+  },
+  {
+   "t": 1.408119062827279,
+   "u": 0.5,
+   "drop_mm": 343.67615299771035,
+   "pelvis_pitch_deg": 19.475082290262314,
+   "articular_min_gap_mm": 0.27680498550422544,
+   "extra_articular_clearance_mm": 14.148520982774162
+  },
+  {
+   "t": 1.4145029940122136,
+   "u": 0.5,
+   "drop_mm": 345.36697336006546,
+   "pelvis_pitch_deg": 19.47180854520287,
+   "articular_min_gap_mm": 0.2837798442455158,
+   "extra_articular_clearance_mm": 14.051026083528521
+  },
+  {
+   "t": 1.420970285382837,
+   "u": 0.5,
+   "drop_mm": 347.0624296613032,
+   "pelvis_pitch_deg": 19.468386670450492,
+   "articular_min_gap_mm": 0.21789446987015715,
+   "extra_articular_clearance_mm": 13.951997348050222
+  },
+  {
+   "t": 1.4275239834027005,
+   "u": 0.5,
+   "drop_mm": 348.7627616758858,
+   "pelvis_pitch_deg": 19.464825935425274,
+   "articular_min_gap_mm": 0.17400000000000526,
+   "extra_articular_clearance_mm": 13.850870875147184
+  },
+  {
+   "t": 1.4341673723368946,
+   "u": 0.5,
+   "drop_mm": 350.4682446694002,
+   "pelvis_pitch_deg": 19.46113556572739,
+   "articular_min_gap_mm": 0.1878350340059305,
+   "extra_articular_clearance_mm": 13.74859792851624
+  },
+  {
+   "t": 1.4409039803271146,
+   "u": 0.5,
+   "drop_mm": 352.1791822709315,
+   "pelvis_pitch_deg": 19.457324780461825,
+   "articular_min_gap_mm": 0.2163654316197675,
+   "extra_articular_clearance_mm": 13.647815136497117
+  },
+  {
+   "t": 1.4477375820258145,
+   "u": 0.5,
+   "drop_mm": 353.8958973551539,
+   "pelvis_pitch_deg": 19.453402838491655,
+   "articular_min_gap_mm": 0.27599456516390514,
+   "extra_articular_clearance_mm": 13.545831277555433
+  },
+  {
+   "t": 1.4546722020666576,
+   "u": 0.5,
+   "drop_mm": 355.61872262113627,
+   "pelvis_pitch_deg": 19.449379085341498,
+   "articular_min_gap_mm": 0.3108858311342101,
+   "extra_articular_clearance_mm": 13.443174401903757
+  },
+  {
+   "t": 1.461712123423014,
+   "u": 0.5,
+   "drop_mm": 357.34799234961963,
+   "pelvis_pitch_deg": 19.445262993829985,
+   "articular_min_gap_mm": 0.3279298705516084,
+   "extra_articular_clearance_mm": 13.340200448269098
+  },
+  {
+   "t": 1.4688619032697539,
+   "u": 0.5,
+   "drop_mm": 359.0840361883578,
+   "pelvis_pitch_deg": 19.44106419474518,
+   "articular_min_gap_mm": 0.30202152241189767,
+   "extra_articular_clearance_mm": 13.23743936718882
+  },
+  {
+   "t": 1.4761263974264223,
+   "u": 0.5,
+   "drop_mm": 360.8271751691935,
+   "pelvis_pitch_deg": 19.436792497047627,
+   "articular_min_gap_mm": 0.28067953256338485,
+   "extra_articular_clearance_mm": 13.133084176993625
+  },
+  {
+   "t": 1.483510793350583,
+   "u": 0.5,
+   "drop_mm": 362.5777197058875,
+   "pelvis_pitch_deg": 19.43245789921812,
+   "articular_min_gap_mm": 0.2533041649874825,
+   "extra_articular_clearance_mm": 13.028415099312738
+  },
+  {
+   "t": 1.4910206509432231,
+   "u": 0.5,
+   "drop_mm": 364.3359690400876,
+   "pelvis_pitch_deg": 19.42807059458167,
+   "articular_min_gap_mm": 0.18894972876403354,
+   "extra_articular_clearance_mm": 12.923972493006945
+  },
+  {
+   "t": 1.4986619498401692,
+   "u": 0.5,
+   "drop_mm": 366.1022113794444,
+   "pelvis_pitch_deg": 19.423640974221687,
+   "articular_min_gap_mm": 0.17698305003586148,
+   "extra_articular_clearance_mm": 12.817471240459204
+  },
+  {
+   "t": 1.5064411418208492,
+   "u": 0.5,
+   "drop_mm": 367.8767239531844,
+   "pelvis_pitch_deg": 19.41917963089272,
+   "articular_min_gap_mm": 0.21529050141612133,
+   "extra_articular_clearance_mm": 12.712014553169743
+  },
+  {
+   "t": 1.5143652080036145,
+   "u": 0.5,
+   "drop_mm": 369.6597725506283,
+   "pelvis_pitch_deg": 19.414697365608866,
+   "articular_min_gap_mm": 0.27090404205180807,
+   "extra_articular_clearance_mm": 12.605000793335948
+  },
+  {
+   "t": 1.522441721091985,
+   "u": 0.5,
+   "drop_mm": 371.45161026139766,
+   "pelvis_pitch_deg": 19.410205197698463,
+   "articular_min_gap_mm": 0.29484233074645283,
+   "extra_articular_clearance_mm": 12.496875169417336
+  },
+  {
+   "t": 1.5306789140844657,
+   "u": 0.5,
+   "drop_mm": 373.25247543609635,
+   "pelvis_pitch_deg": 19.405714377737162,
+   "articular_min_gap_mm": 0.29778515745416284,
+   "extra_articular_clearance_mm": 12.388502936190452
+  },
+  {
+   "t": 1.5390857578680923,
+   "u": 0.5,
+   "drop_mm": 375.0625890871481,
+   "pelvis_pitch_deg": 19.4012364019245,
+   "articular_min_gap_mm": 0.2772471821317611,
+   "extra_articular_clearance_mm": 12.279966001581595
+  },
+  {
+   "t": 1.547672051147046,
+   "u": 0.5,
+   "drop_mm": 376.88215209610667,
+   "pelvis_pitch_deg": 19.39678302598376,
+   "articular_min_gap_mm": 0.2673181624955594,
+   "extra_articular_clearance_mm": 12.17061991025931
+  },
+  {
+   "t": 1.5564485269923765,
+   "u": 0.5,
+   "drop_mm": 378.7113426136076,
+   "pelvis_pitch_deg": 19.39236627676849,
+   "articular_min_gap_mm": 0.19641028486309842,
+   "extra_articular_clearance_mm": 12.058967990669851
+  },
+  {
+   "t": 1.5654269808324681,
+   "u": 0.5,
+   "drop_mm": 380.5503138929658,
+   "pelvis_pitch_deg": 19.387998460515615,
+   "articular_min_gap_mm": 0.16685622553565407,
+   "extra_articular_clearance_mm": 11.948389598602787
+  },
+  {
+   "t": 1.5746204260585765,
+   "u": 0.5,
+   "drop_mm": 382.39919282454457,
+   "pelvis_pitch_deg": 19.38369216679822,
+   "articular_min_gap_mm": 0.20308372657601842,
+   "extra_articular_clearance_mm": 11.835596900874929
+  },
+  {
+   "t": 1.5840432838796557,
+   "u": 0.5,
+   "drop_mm": 384.2580790914684,
+   "pelvis_pitch_deg": 19.379460268604888,
+   "articular_min_gap_mm": 0.2442969504516877,
+   "extra_articular_clearance_mm": 11.721228135310758
+  },
+  {
+   "t": 1.5937116166815977,
+   "u": 0.5,
+   "drop_mm": 386.12704499902225,
+   "pelvis_pitch_deg": 19.375315918612706,
+   "articular_min_gap_mm": 0.31768695283249315,
+   "extra_articular_clearance_mm": 11.6057065273942
+  },
+  {
+   "t": 1.6036434167461957,
+   "u": 0.5,
+   "drop_mm": 388.0061359438202,
+   "pelvis_pitch_deg": 19.371272542056545,
+   "articular_min_gap_mm": 0.3227646201181342,
+   "extra_articular_clearance_mm": 11.488755023935363
+  },
+  {
+   "t": 1.6138589651159247,
+   "u": 0.5,
+   "drop_mm": 389.8953711810873,
+   "pelvis_pitch_deg": 19.367343827596844,
+   "articular_min_gap_mm": 0.23952870391669243,
+   "extra_articular_clearance_mm": 11.371647461999503
+  },
+  {
+   "t": 1.6243812819301517,
+   "u": 0.5,
+   "drop_mm": 391.79474480123673,
+   "pelvis_pitch_deg": 19.363543716623113,
+   "articular_min_gap_mm": 0.19633135256499082,
+   "extra_articular_clearance_mm": 11.254007552867554
+  },
+  {
+   "t": 1.6352366974848762,
+   "u": 0.5,
+   "drop_mm": 393.7042267582309,
+   "pelvis_pitch_deg": 19.35988639156995,
+   "articular_min_gap_mm": 0.22341441314293334,
+   "extra_articular_clearance_mm": 11.135132733829474
+  },
+  {
+   "t": 1.6464555920736421,
+   "u": 0.5,
+   "drop_mm": 395.62376547750586,
+   "pelvis_pitch_deg": 19.356386259474938,
+   "articular_min_gap_mm": 0.21219330809429654,
+   "extra_articular_clearance_mm": 11.017471397739135
+  },
+  {
+   "t": 1.658073460470343,
+   "u": 0.5,
+   "drop_mm": 397.55331501741995,
+   "pelvis_pitch_deg": 19.35305787760051,
+   "articular_min_gap_mm": 0.21490695661145898,
+   "extra_articular_clearance_mm": 10.897096769323447
+  },
+  {
+   "t": 1.6701322769780003,
+   "u": 0.5,
+   "drop_mm": 399.4928550661082,
+   "pelvis_pitch_deg": 19.34991591358103,
+   "articular_min_gap_mm": 0.23595338522684858,
+   "extra_articular_clearance_mm": 10.776248419556767
+  },
+  {
+   "t": 1.6826821303459916,
+   "u": 0.5,
+   "drop_mm": 401.44236477339086,
+   "pelvis_pitch_deg": 19.34697522401331,
+   "articular_min_gap_mm": 0.28812150214797555,
+   "extra_articular_clearance_mm": 10.655173062883577
+  },
+  {
+   "t": 1.695783522862575,
+   "u": 0.5,
+   "drop_mm": 403.4018013865795,
+   "pelvis_pitch_deg": 19.344250904528693,
+   "articular_min_gap_mm": 0.26782270254780083,
+   "extra_articular_clearance_mm": 10.533653497243936
+  },
+  {
+   "t": 1.7095107437251515,
+   "u": 0.5,
+   "drop_mm": 405.3711008501987,
+   "pelvis_pitch_deg": 19.341758277787363,
+   "articular_min_gap_mm": 0.2632831175749902,
+   "extra_articular_clearance_mm": 10.41192057211349
+  },
+  {
+   "t": 1.7239567984357689,
+   "u": 0.5,
+   "drop_mm": 407.3501798118335,
+   "pelvis_pitch_deg": 19.339512877703925,
+   "articular_min_gap_mm": 0.2555719076893907,
+   "extra_articular_clearance_mm": 10.28893118841795
+  },
+  {
+   "t": 1.7392408635296228,
+   "u": 0.5,
+   "drop_mm": 409.3389380005741,
+   "pelvis_pitch_deg": 19.337530433187432,
+   "articular_min_gap_mm": 0.1887299658242001,
+   "extra_articular_clearance_mm": 10.16556373252363
+  },
+  {
+   "t": 1.7555172821847314,
+   "u": 0.5,
+   "drop_mm": 411.3377713128531,
+   "pelvis_pitch_deg": 19.33582620213653,
+   "articular_min_gap_mm": 0.19630078960616484,
+   "extra_articular_clearance_mm": 10.041378839581732
+  },
+  {
+   "t": 1.772981257341896,
+   "u": 0.5,
+   "drop_mm": 413.3467253839836,
+   "pelvis_pitch_deg": 19.33441629289071,
+   "articular_min_gap_mm": 0.2752653265487469,
+   "extra_articular_clearance_mm": 9.911681441612224
+  },
+  {
+   "t": 1.7918781765667209,
+   "u": 0.5,
+   "drop_mm": 415.3600286039873,
+   "pelvis_pitch_deg": 19.333322697615937,
+   "articular_min_gap_mm": 0.2970404012924832,
+   "extra_articular_clearance_mm": 9.782215188800551
+  },
+  {
+   "t": 1.8125479608173027,
+   "u": 0.5,
+   "drop_mm": 417.36408723198355,
+   "pelvis_pitch_deg": 19.33257005456334,
+   "articular_min_gap_mm": 0.25745873455758705,
+   "extra_articular_clearance_mm": 9.653039158731273
+  },
+  {
+   "t": 1.8355469702129135,
+   "u": 0.5,
+   "drop_mm": 419.34255496441995,
+   "pelvis_pitch_deg": 19.332174735918215,
+   "articular_min_gap_mm": 0.21893149613521445,
+   "extra_articular_clearance_mm": 9.52691209154364
+  },
+  {
+   "t": 1.8619628134089745,
+   "u": 0.5,
+   "drop_mm": 421.28199759358176,
+   "pelvis_pitch_deg": 19.33213911811764,
+   "articular_min_gap_mm": 0.23640008460234851,
+   "extra_articular_clearance_mm": 9.406584661820677
+  },
+  {
+   "t": 1.894510830998183,
+   "u": 0.5,
+   "drop_mm": 423.17623198786487,
+   "pelvis_pitch_deg": 19.332452767419717,
+   "articular_min_gap_mm": 0.21824298385058183,
+   "extra_articular_clearance_mm": 9.294384863991796
+  },
+  {
+   "t": 1.9564066216152065,
+   "u": 0.5,
+   "drop_mm": 425.02819148616106,
+   "pelvis_pitch_deg": 19.333098965129402,
+   "articular_min_gap_mm": 0.21814215548582058,
+   "extra_articular_clearance_mm": 9.188431204509246
+  }
+ ],
+ "keys_min": {
+  "articular_min_gap_mm": -0.6628453816690588,
+  "extra_articular_clearance_mm": 9.13773303396417
+ },
+ "mid_min": {
+  "articular_min_gap_mm": -0.6691853256012047,
+  "extra_articular_clearance_mm": 9.188431204509246
+ }
+}
