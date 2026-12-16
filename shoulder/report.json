@@ -1,0 +1,405 @@
+{
+  "schema": "shoulder-relative/1",
+  "pythonFcl": "0.7.0.10",
+  "viewerSha256": "7181bde93b164b4faf481e4805c64f7a5dad8b897b416f696244d8c4ad342da3",
+  "historicalMaxMarkerTravelMm": {
+    "44cbce772fdd6dd9e725359963a8c4114645a08d": {
+      "left": 0.07227085881000639,
+      "right": 0.0722707367612616
+    },
+    "3b8ebf3f0bc864300eb6eed2d1e644ac2e5d598c": {
+      "left": 0.7419942892864471,
+      "right": 0.7652041891804912
+    }
+  },
+  "anatomicalHeadToGlenoidMm": null,
+  "blocker": "No independently verified glenoid reference paired to a verified head centre.",
+  "buffers": {
+    "RA1H": {
+      "vertices": 309,
+      "triangles": 588,
+      "positionsF32LESha256": "d7d82f278b450eaaf4714db85c1a8eb8bb9899a79a2126788981caa57b08501b",
+      "indicesSha256": "6c74a5db764f6d82f0536be559c46029bb7442a638637c26a95bdac6e9305b77"
+    },
+    "RA_clavicle": {
+      "vertices": 91932,
+      "triangles": 30644,
+      "positionsF32LESha256": "e407c4fde82d6324efa626cef68027f03537523d36439ece9ebb6da1ebea278c",
+      "indicesSha256": null
+    },
+    "RA_scapula": {
+      "vertices": 398004,
+      "triangles": 132668,
+      "positionsF32LESha256": "61a209a812e3b5955c5d67b0d9fe889686dd483488bb47275e9b856002729a31",
+      "indicesSha256": null
+    }
+  },
+  "c07s": {
+    "commit": "e2ff8610f7ae7a05cd8df418d4fe26fcaa8c7ca2",
+    "zipSha256": "4ed958ad87af63d93f3b952bd9983042b554972ccf9127e204ef995b795ccc35",
+    "replaySha256": "65bd442a27febe685b64f340a74a78d74acf89ca38872fe078b1e1462a1bab66",
+    "sourceMaxAbs": {
+      "armHand": 2.220446049250313e-16,
+      "girdleSternum": 5.551115123125783e-16
+    },
+    "player": {
+      "chromium": "156.0.8078.79",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvasHeight": 358,
+      "views": [
+        "front",
+        "side"
+      ],
+      "keys": [
+        0,
+        113,
+        240
+      ],
+      "exactWorldMatricesPerView": 160,
+      "playHoldSeconds": 2.25,
+      "offOriginRequests": 0
+    },
+    "keys": [
+      {
+        "key": 0,
+        "seconds": 0.0,
+        "depthMm": 0.0
+      },
+      {
+        "key": 113,
+        "seconds": 1.0055230447243841,
+        "depthMm": 210.9274045647321
+      },
+      {
+        "key": 240,
+        "seconds": 2.0,
+        "depthMm": 425.94455304033505
+      }
+    ],
+    "left": {
+      "poses": [
+        {
+          "key": 0,
+          "humerusInScapulaDeg": 0.0,
+          "modelMarkerTravelMm": 0.0,
+          "projectionPx": {
+            "front": 0.0,
+            "side": 0.0
+          },
+          "HSintersect": false,
+          "HSmm": 2.41668,
+          "HCmm": 17.559668,
+          "SCmm": 1.492066
+        },
+        {
+          "key": 113,
+          "humerusInScapulaDeg": 63.815742,
+          "modelMarkerTravelMm": 58.538847,
+          "projectionPx": {
+            "front": 0.906,
+            "side": 9.413
+          },
+          "HSintersect": false,
+          "HSmm": 1.860061,
+          "HCmm": 44.568946,
+          "SCmm": 1.492066
+        },
+        {
+          "key": 240,
+          "humerusInScapulaDeg": 124.510988,
+          "modelMarkerTravelMm": 98.019646,
+          "projectionPx": {
+            "front": 2.595,
+            "side": 16.658
+          },
+          "HSintersect": false,
+          "HSmm": 10.727423,
+          "HCmm": 54.924256,
+          "SCmm": 1.492066
+        }
+      ],
+      "fixedPairMaxAbs": {
+        "S/T": 4.440892098500626e-16,
+        "C/T": 4.440892098500626e-16,
+        "C/S": 3.885780586188048e-16
+      },
+      "HSintersectionRuns": [
+        [
+          14,
+          108
+        ],
+        [
+          372,
+          466
+        ]
+      ],
+      "modelMarkerAxisRadiusMm": 55.376311,
+      "maxChordErrorMm": 5.105077605094266e-08
+    },
+    "right": {
+      "poses": [
+        {
+          "key": 0,
+          "humerusInScapulaDeg": 0.0,
+          "modelMarkerTravelMm": 0.0,
+          "projectionPx": {
+            "front": 0.0,
+            "side": 0.0
+          },
+          "HSintersect": false,
+          "HSmm": 2.403265,
+          "HCmm": 17.536443,
+          "SCmm": 1.487941
+        },
+        {
+          "key": 113,
+          "humerusInScapulaDeg": 63.815742,
+          "modelMarkerTravelMm": 51.752791,
+          "projectionPx": {
+            "front": 0.488,
+            "side": 9.215
+          },
+          "HSintersect": true,
+          "HSmm": 0.0,
+          "HCmm": 42.468097,
+          "SCmm": 1.487941
+        },
+        {
+          "key": 240,
+          "humerusInScapulaDeg": 124.510988,
+          "modelMarkerTravelMm": 86.656818,
+          "projectionPx": {
+            "front": 3.13,
+            "side": 16.411
+          },
+          "HSintersect": false,
+          "HSmm": 7.712424,
+          "HCmm": 53.009788,
+          "SCmm": 1.487941
+        }
+      ],
+      "fixedPairMaxAbs": {
+        "S/T": 4.440892098500626e-16,
+        "C/T": 4.440892098500626e-16,
+        "C/S": 3.3306690738754696e-16
+      },
+      "HSintersectionRuns": [
+        [
+          15,
+          117
+        ],
+        [
+          363,
+          465
+        ]
+      ],
+      "modelMarkerAxisRadiusMm": 48.956868,
+      "maxChordErrorMm": 2.1285359252942726e-08
+    }
+  },
+  "soft": {
+    "commit": "56f095c74a9af70a5d6ab3796c7ba8d635734cc8",
+    "zipSha256": "571a9e7dce273f34b92ff22ffa4686959208c697b73112e3b2c79843c7542f1c",
+    "replaySha256": "bd0ed3a9191d32a681f2f06d1601d30298e33baa5cd34bdc0d8ae79f27dd25d0",
+    "sourceMaxAbs": {
+      "armHand": 2.220446049250313e-16,
+      "girdleSternum": 4.440892098500626e-16
+    },
+    "player": {
+      "chromium": "156.0.8078.79",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvasHeight": 358,
+      "views": [
+        "front",
+        "side"
+      ],
+      "keys": [
+        0,
+        113,
+        240
+      ],
+      "exactWorldMatricesPerView": 160,
+      "playHoldSeconds": 2.25,
+      "offOriginRequests": 0
+    },
+    "keys": [
+      {
+        "key": 0,
+        "seconds": 0.0,
+        "depthMm": 0.0
+      },
+      {
+        "key": 113,
+        "seconds": 1.0049693791116094,
+        "depthMm": 210.92724653969208
+      },
+      {
+        "key": 240,
+        "seconds": 2.0,
+        "depthMm": 425.9443272690688
+      }
+    ],
+    "left": {
+      "poses": [
+        {
+          "key": 0,
+          "humerusInScapulaDeg": 0.0,
+          "modelMarkerTravelMm": 0.0,
+          "projectionPx": {
+            "front": 0.0,
+            "side": 0.0
+          },
+          "HSintersect": false,
+          "HSmm": 2.420337,
+          "HCmm": 17.561589,
+          "SCmm": 1.492066
+        },
+        {
+          "key": 113,
+          "humerusInScapulaDeg": 63.246362,
+          "modelMarkerTravelMm": 58.070973,
+          "projectionPx": {
+            "front": 0.856,
+            "side": 9.333
+          },
+          "HSintersect": false,
+          "HSmm": 1.693481,
+          "HCmm": 44.041528,
+          "SCmm": 1.492066
+        },
+        {
+          "key": 240,
+          "humerusInScapulaDeg": 123.163579,
+          "modelMarkerTravelMm": 97.406639,
+          "projectionPx": {
+            "front": 2.756,
+            "side": 16.513
+          },
+          "HSintersect": false,
+          "HSmm": 10.953565,
+          "HCmm": 55.60218,
+          "SCmm": 1.492066
+        }
+      ],
+      "fixedPairMaxAbs": {
+        "S/T": 4.440892098500626e-16,
+        "C/T": 3.3306690738754696e-16,
+        "C/S": 4.440892098500626e-16
+      },
+      "HSintersectionRuns": [
+        [
+          14,
+          108
+        ],
+        [
+          372,
+          466
+        ]
+      ],
+      "modelMarkerAxisRadiusMm": 55.376311,
+      "maxChordErrorMm": 5.087804311187938e-08
+    },
+    "right": {
+      "poses": [
+        {
+          "key": 0,
+          "humerusInScapulaDeg": 0.0,
+          "modelMarkerTravelMm": 0.0,
+          "projectionPx": {
+            "front": 0.0,
+            "side": 0.0
+          },
+          "HSintersect": false,
+          "HSmm": 2.406504,
+          "HCmm": 17.537874,
+          "SCmm": 1.487941
+        },
+        {
+          "key": 113,
+          "humerusInScapulaDeg": 63.246362,
+          "modelMarkerTravelMm": 51.339155,
+          "projectionPx": {
+            "front": 0.467,
+            "side": 9.137
+          },
+          "HSintersect": true,
+          "HSmm": 0.0,
+          "HCmm": 42.029983,
+          "SCmm": 1.487941
+        },
+        {
+          "key": 240,
+          "humerusInScapulaDeg": 123.163579,
+          "modelMarkerTravelMm": 86.114873,
+          "projectionPx": {
+            "front": 3.265,
+            "side": 16.263
+          },
+          "HSintersect": false,
+          "HSmm": 7.724581,
+          "HCmm": 53.714602,
+          "SCmm": 1.487941
+        }
+      ],
+      "fixedPairMaxAbs": {
+        "S/T": 3.3306690738754696e-16,
+        "C/T": 3.3306690738754696e-16,
+        "C/S": 3.3306690738754696e-16
+      },
+      "HSintersectionRuns": [
+        [
+          16,
+          119
+        ],
+        [
+          361,
+          464
+        ]
+      ],
+      "modelMarkerAxisRadiusMm": 48.956868,
+      "maxChordErrorMm": 2.07341770419589e-08
+    }
+  },
+  "comparisons": {
+    "left": [
+      {
+        "key": 0,
+        "relativeAngleDeltaDeg": 0.0,
+        "markerPositionDifferenceMm": 0.005061,
+        "travelDeltaMm": 0.0
+      },
+      {
+        "key": 113,
+        "relativeAngleDeltaDeg": -0.56938,
+        "markerPositionDifferenceMm": 0.555364,
+        "travelDeltaMm": -0.467874
+      },
+      {
+        "key": 240,
+        "relativeAngleDeltaDeg": -1.347409,
+        "markerPositionDifferenceMm": 1.3073,
+        "travelDeltaMm": -0.613007
+      }
+    ],
+    "right": [
+      {
+        "key": 0,
+        "relativeAngleDeltaDeg": -0.0,
+        "markerPositionDifferenceMm": 0.004475,
+        "travelDeltaMm": 0.0
+      },
+      {
+        "key": 113,
+        "relativeAngleDeltaDeg": -0.56938,
+        "markerPositionDifferenceMm": 0.490984,
+        "travelDeltaMm": -0.413636
+      },
+      {
+        "key": 240,
+        "relativeAngleDeltaDeg": -1.347409,
+        "markerPositionDifferenceMm": 1.155753,
+        "travelDeltaMm": -0.541945
+      }
+    ]
+  }
+}
