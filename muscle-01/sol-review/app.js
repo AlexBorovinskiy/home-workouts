@@ -1,4 +1,5 @@
 import { Surface, colors } from './surface.js'
+import { LabelTools, labelTitle, roleTitle, bit } from './labels.js'
 
 const $ = id => document.getElementById(id)
 const canvas=$('surface'), overlay=$('overlay'), main=document.querySelector('main')
@@ -19,7 +20,7 @@ const caution={
   calcaneus:'Задняя зона общего ахиллова сухожилия. Отделите верхнюю зону и подошвенную опору. Разделение пучков неизвестно.'
 }
 const help={
-  inspect:'Клик показывает ID ближайшей грани. Перетаскивание сдвигает вид.',
+  inspect:'Клик показывает ID видимой грани под указателем. Перетаскивание сдвигает вид.',
   add:'Переносит видимые грани в активную область, включая ранее исключённые.',
   erase:'Снимает только метку активной области. Прошлые правки можно отменить.',
   mark:'Введите название и нажмите на поверхность. Сохраняется точка внутри выбранной грани.'
@@ -28,10 +29,12 @@ const axisLetters=['A','S','L'], inverseLetters=['P','I','M']
 const letter=v=>v.map((x,i)=>x===1?axisLetters[i]:x===-1?inverseLetters[i]:'').join('')
 const views={posterior:'Сзади',medial:'Медиально',lateral:'Латерально',anterior:'Спереди',superior:'Сверху',inferior:'Снизу'}
 const buffers={}, layers={}, histories={}
-let doc, bone, active=1, surface, view='posterior', mode='inspect', focus=-1
+let doc, labels, bone, active=1, surface, view='posterior', mode='inspect', focus=-1
 let drag=null, dirty=false, ratio=1
 const keys=key=>names[key].map(label=>'R.'+key+'.'+label)
-const noteKey=()=>keys(bone)[active-1]
+const noteKey=()=>labels ? labels.key : keys(bone)[active-1]
+const channels=()=>labels ? labels.names : names[bone]
+const title=code=>labels ? labelTitle[code] : titles[code]
 const marks=()=>doc.landmarks[bone]
 const history=()=>histories[bone]
 const flags=()=>layers[bone]
@@ -57,15 +60,17 @@ async function verify(name,meta){
 }
 function session(value) {
   doc=value
+  labels=doc.meta.schema==='SOL-independent/1' ? new LabelTools(doc) : null
   for(const b of Object.keys(names)){
-    layers[b]=new Uint8Array(doc.meta.bones[b].faceCount)
-    keys(b).forEach((k,j)=>{ for(const f of doc.patches[b][k]) layers[b][f]=j+1 })
+    layers[b]=labels ? labels.layer(b) : new Uint8Array(doc.meta.bones[b].faceCount)
+    if(!labels) keys(b).forEach((k,j)=>{ for(const f of doc.patches[b][k]) layers[b][f]=j+1 })
     histories[b]={past:[],future:[]}
   }
   dirty=false
-  chooseBone('tibia')
+  chooseBone(labels?'calcaneus':'tibia')
 }
 function serialize(){
+  if(labels){ labels.store(layers); return JSON.stringify(doc) }
   for(const b of Object.keys(names)){
     const ids=keys(b)
     for(const k of ids) doc.patches[b][k]=[]
@@ -84,11 +89,12 @@ $('save').onclick=()=>transfer(async()=>{
   const response=await request('/validate',serialize())
   const a=document.createElement('a')
   a.href=URL.createObjectURL(await response.blob())
-  a.download='SOL-right.review.json'
+  a.download=labels?'SOL-'+labels.owner+'.draft.json':'SOL-right.review.json'
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   dirty=false
-  status('JSON проверен и передан браузеру для скачивания. Ориентиры храните локально.')
+  status(labels?'Черновик '+labels.owner+' передан браузеру · Проверен формат · Регистрация UNKNOWN':
+    'JSON проверен и передан браузеру для скачивания. Ориентиры храните локально.')
 })
 $('open').onclick=()=>$('file').click()
 $('file').onchange=()=>{
@@ -100,16 +106,16 @@ $('file').onchange=()=>{
     const next=await (await request('/validate',file)).json()
     if(dirty && !confirm('Заменить несохранённую разметку загруженным файлом?')) return
     session(next)
-    status('Открыто · '+file.name+' · Проверены все три кости')
+    status('Открыто · '+file.name+(labels?' · Только формат · UNKNOWN':' · Проверены все три кости'))
   })
 }
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
 
-function chooseBone(name){
+function chooseBone(name,part){
   bone=name
   const b=doc.meta.bones[bone]
   surface=new Surface(canvas,buffers[bone],b.localToStanding)
-  surface.labels=flags()
+  if(!labels) surface.labels=flags()
   buttons('bone',bone)
   $('total').textContent=b.faceCount.toLocaleString('ru')+' граней'
   $('source').textContent=b.mesh+' · '+b.body+' / '+b.rigBody+' · м · кадр 0'
@@ -117,18 +123,21 @@ function chooseBone(name){
   $('transform').textContent=(b.approximateReference ?
     'Приближённый перенос по вершинам пяточной кости.' :
     'Обращена исходная матрица покоя коленного отчёта.')+' Независимая ошибка и неопределённость неизвестны.'
-  $('description').textContent=caution[bone]
+  if(labels) labels.choose(bone,part)
+  else $('description').textContent=caution[bone]
   $('face').max=b.faceCount-1
   $('face').value=$('label').value=''
   focus=-1
   $('groups').replaceChildren()
-  names[bone].forEach((code,i)=>{
+  channels().forEach((code,i)=>{
     const button=document.createElement('button')
     const dot=document.createElement('span')
     dot.className='dot'
-    dot.style.backgroundColor='rgb('+colors[i+1].join(',')+')'
-    button.append(dot,document.createTextNode(titles[code]),document.createElement('span'))
-    button.onclick=()=>{selectGroup(i+1);updatePanel()}
+    const color=labels?(code.startsWith('exclude_')?3:1):i+1
+    dot.style.backgroundColor='rgb('+colors[color].join(',')+')'
+    button.dataset.label=code
+    button.append(dot,document.createTextNode(title(code)),document.createElement('span'))
+    button.onclick=()=>{selectGroup(i+1);updatePanel();recolor()}
     $('groups').append(button)
   })
   selectGroup(1)
@@ -160,7 +169,7 @@ function setView(id,initial=false){
   $('axisRight').textContent=letter(axes[0])+' →'
   $('orientation').textContent='R · '+views[id]
   surface.orient(axes)
-  const selected=initial && bone!=='calcaneus' ? indices(v=>v===1||v===2) : null
+  const selected=labels ? labels.part.faces : initial && bone!=='calcaneus' ? indices(v=>v===1||v===2) : null
   surface.fit(selected)
   project()
 }
@@ -172,6 +181,7 @@ function project(){
   $('scale').textContent=mm+' мм'
 }
 function recolor(){
+  if(labels) labels.paint(surface.labels,flags(),active)
   surface.color($('colors').checked,focus)
   overlayMarks()
 }
@@ -181,6 +191,7 @@ function overlayMarks(cursor){
   ctx.scale(ratio,ratio)
   ctx.font='bold 12px system-ui'
   for(const [i,m] of marks().entries()){
+    if(labels && m.component!==labels.key) continue
     const [x,y]=surface.screen(m)
     if(surface.face(x,y)!==m.face) continue
     ctx.fillStyle='#0c1823'; ctx.strokeStyle='white'; ctx.lineWidth=1.5
@@ -202,7 +213,8 @@ function setMode(next){
   mode=next
   buttons('mode',mode)
   canvas.style.cursor=mode==='inspect'?'grab':'crosshair'
-  $('help').textContent=help[mode]
+  $('help').textContent=labels && mode==='add' ?
+    'Только выбранный компонент. Снимите несовместимую подпись перед заменой.' : help[mode]
   if(mode==='add'||mode==='erase') {
     $('colors').checked=true
     focus=-1
@@ -210,17 +222,23 @@ function setMode(next){
   }
 }
 function updatePanel(){
-  const counts=[0,0,0,0,0]
-  for(const v of flags()) counts[v]++
+  const counts=labels ? labels.counts(flags()) : [0,0,0,0,0]
+  if(!labels) for(const v of flags()) counts[v]++
   Array.from($('groups').children).forEach((el,i)=>el.lastChild.textContent=counts[i+1])
-  $('clear').disabled=$('focus').disabled=!counts[active]
+  $('clear').disabled=!counts[active]
+  $('focus').disabled=!labels && !counts[active]
   $('undo').disabled=!history().past.length
   $('redo').disabled=!history().future.length
   $('marks').replaceChildren()
   marks().forEach((m,i)=>{
+    if(labels && m.component!==labels.key) return
     const li=document.createElement('li'), show=document.createElement('button'), del=document.createElement('button')
-    show.textContent=(i+1)+'. '+m.label+' · #'+m.face
-    show.onclick=()=>{setView(m.view);locate(m.face)}
+    show.textContent=(i+1)+'. '+m.label+' · #'+m.face+(labels?' · '+(labelTitle[m.category]||roleTitle[m.role]):'')
+    show.onclick=()=>{
+      setView(m.view);locate(m.face)
+      if(labels) status($('status').textContent+' · Неопределённость '+
+        (m.uncertaintyM===null?'UNKNOWN':m.uncertaintyM+' м · '+m.uncertaintyMethod))
+    }
     del.textContent='×'
     del.setAttribute('aria-label','Снять ориентир '+m.label)
     del.onclick=()=>commit({marks:[marks(),marks().filter((_,j)=>i!==j)]})
@@ -229,6 +247,8 @@ function updatePanel(){
   })
 }
 function apply(change,which){
+  if(labels && change.part!==labels.key) chooseBone(bone,change.part)
+  if(labels && change.active!==active) selectGroup(change.active)
   if(change.faces) for(const row of change.faces) flags()[row[0]]=row[1+which]
   if(change.marks) doc.landmarks[bone]=change.marks[which]
   if(change.note){
@@ -242,6 +262,7 @@ function apply(change,which){
   status('Есть правки · Скачайте JSON перед закрытием')
 }
 function commit(change){
+  if(labels) Object.assign(change,{part:labels.key,active})
   const h=history()
   h.past.push(change)
   if(h.past.length>50) h.past.shift()
@@ -251,7 +272,12 @@ function commit(change){
 function modify(ids,next){
   $('colors').checked=true
   const changes=[]
-  for(const i of ids) if(flags()[i]!==next && (next||flags()[i]===active)) changes.push([i,flags()[i],next])
+  for(const i of ids){
+    const old=flags()[i]
+    const value=labels ? labels.next(i,old,active,!!next) : (next||old===active?next:old)
+    if(value<0) return status('Вне компонента или конфликт подписей',true)
+    if(value!==old) changes.push([i,old,value])
+  }
   if(changes.length) commit({faces:changes})
   else status('Нет изменений в активной области')
 }
@@ -279,7 +305,8 @@ $('assign').onclick=()=>byId(id=>modify([id],active))
 $('remove').onclick=()=>byId(id=>modify([id],0))
 $('undo').onclick=()=>step(true)
 $('redo').onclick=()=>step(false)
-$('clear').onclick=()=>modify(indices(v=>v===active),0)
+$('clear').onclick=()=>modify(labels ? labels.part.faces.filter(f=>flags()[f]&bit(active)) : indices(v=>v===active),0)
+$('component').onchange=()=>chooseBone(bone,$('component').value)
 $('note').onchange=()=>{
   const key=noteKey(),before=doc.notes[key],after=$('note').value
   if(before!==after) commit({key,note:[before,after]})
@@ -287,7 +314,7 @@ $('note').onchange=()=>{
 $('radius').oninput=()=>$('size').value=+$('radius').value ? $('radius').value+' px' : 'Одна грань'
 $('radius').oninput()
 $('all').onclick=()=>{surface.fit();focus=-1;project()}
-$('focus').onclick=()=>{surface.fit(indices(v=>v===active));focus=-1;project()}
+$('focus').onclick=()=>{surface.fit(labels?labels.part.faces:indices(v=>v===active));focus=-1;project()}
 $('plus').onclick=()=>{surface.magnify(1.5);project()}
 $('minus').onclick=()=>{surface.magnify(1/1.5);project()}
 $('colors').onchange=()=>{
@@ -310,15 +337,19 @@ function inspect(x,y){
     return
   }
   const channel=flags()[h.face]
-  const name=channel ? titles[names[bone][channel-1]] : 'Без метки'
+  const name=labels ? (labels.selected.has(h.face) ?
+     labels.key+' '+labels.names.filter((_,i)=>channel&bit(i+1)).map(title).join(', ') : 'Вне компонента') :
+     channel ? titles[names[bone][channel-1]] : 'Без метки'
   $('readout').textContent='#'+h.face+' · '+name+' · XYZ, м  '+h.localM.map(x=>x.toFixed(6)).join('  ')
 }
 function dab(x,y) {
   const r=+$('radius').value*ratio
   const touch=id=>{
     if(id<0 || drag.changed.has(id)) return
-    const old=flags()[id], next=mode==='erase'?0:active
-    if(old===next || (!next && old!==active)) return
+    const old=flags()[id]
+    const next=labels ? labels.next(id,old,active,mode==='add') : mode==='erase'?0:active
+    if(next<0){drag.skipped=true;return}
+    if(old===next || (!labels && !next && old!==active)) return
     drag.changed.set(id,[id,old,next])
     flags()[id]=next
   }
@@ -332,7 +363,11 @@ function pin(x,y){
   if(!hit) return status('Укажите видимую грань',true)
   if(!label||marks().some(m=>m.label===label)||marks().length>=100)
     return status('Нужно уникальное название. Лимит 100 ориентиров на кость.',true)
-  commit({marks:[marks(),[...marks(),{...hit,label,view}]]})
+  let extra={}
+  try {if(labels) extra=labels.point(hit,active)}
+  catch(e){return status(e.message,true)}
+  commit({marks:[marks(),[...marks(),{...hit,label,view,...extra}]]})
+  if(labels) labels.clearFields()
   $('label').value=''
 }
 canvas.onpointerdown=e=>{
@@ -368,6 +403,7 @@ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
   const old=drag
   drag=null
   if(old.changed.size) commit({faces:[...old.changed.values()]})
+  if(old.skipped) status('Пропущены грани вне компонента или с конфликтом подписей',true)
   if(old.pan && Math.hypot(old.x-x,old.y-y)<3 && e.type==='pointerup'){
     focus=surface.face(x,y)
     $('face').value=focus>=0?focus:''
@@ -384,7 +420,7 @@ canvas.addEventListener('wheel',e=>{
 },{passive:false})
 window.addEventListener('resize',()=>resize())
 window.addEventListener('keydown',e=>{
-  if(main.inert || drag || e.target.matches('input,textarea')) return
+  if(main.inert || drag || e.target.matches('input,textarea,select')) return
   if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z'){
     e.preventDefault()
     step(!e.shiftKey)
@@ -398,6 +434,7 @@ async function start(){
   session(initial)
   main.inert=false
   $('save').disabled=$('open').disabled=false
-  status('3 буфера проверены · Показаны исходные подсказки для разметки')
+  status(labels?'3 буфера проверены · 6 масок · 9 компонентов · Черновик '+labels.owner+' · UNKNOWN':
+    '3 буфера проверены · Показаны исходные подсказки для разметки')
 }
 start().catch(e=>status('Вход заблокирован · '+e.message,true))

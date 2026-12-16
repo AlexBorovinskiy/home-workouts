@@ -16,7 +16,7 @@
     <button id="save" class="accent">Скачать JSON ↓</button>
   </div>
 </header>
-<div class="notice"><b>Только кандидаты</b> · Прикрепления не подтверждены. Правки хранятся в памяти до закрытия вкладки.</div>
+<div class="notice"><b id="reviewBadge">Только кандидаты</b> · Прикрепления не подтверждены. Правки хранятся в памяти до закрытия вкладки.</div>
 <div id="status" role="status">Сверяю исходные буферы…</div>
 <main inert>
 <section class="workspace">
@@ -59,6 +59,12 @@
   </details>
 </section>
 <aside>
+  <div id="searchTools" hidden>
+    <label for="component">Поисковая маска и компонент</label>
+    <select id="component"></select>
+    <p class="hint">Фиолетовый — поиск. Зелёный — текущая подпись, жёлтый — другие, красный — исключения. Маска сохраняется целиком.</p>
+    <div id="progress"></div>
+  </div>
   <div class="split"><h2>Области</h2><small id="total"></small></div>
   <div id="groups" role="group" aria-label="Активная область"></div>
   <p class="hint" id="description"></p>
@@ -81,9 +87,20 @@
   </div>
   <button class="link" id="clear">Очистить активную область</button>
   <h2>Ориентиры</h2>
+  <div id="pointTools" hidden>
+    <label for="role">Назначение новой точки</label>
+    <select id="role">
+      <option value="boundary">Граница выбранной области</option>
+      <option value="fit">Ориентир для подгонки</option>
+      <option value="heldOut">Независимый контроль · held-out</option>
+    </select>
+    <label for="uncertainty">Неопределённость, м · если известна</label>
+    <input type="number" min="0" step="any" id="uncertainty" placeholder="UNKNOWN">
+    <input type="text" id="uncertaintyMethod" maxlength="160" placeholder="Метод оценки неопределённости" aria-label="Метод оценки неопределённости">
+  </div>
   <input id="label" type="text" maxlength="80" placeholder="Название перед выбором точки" aria-label="Название ориентира">
   <ol id="marks"></ol>
 </aside>
 </main>
-<footer>BoneHub Educational Atlas · Visible Human Male · CC BY 4.0 · Локальная разметка по исходным индексам · SOL-review/1</footer>
+<footer>BoneHub Educational Atlas · Visible Human Male · CC BY 4.0 · Локальная разметка по исходным индексам · <span id="schema">SOL-review/1</span></footer>
 </body></html>

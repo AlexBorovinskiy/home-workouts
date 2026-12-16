@@ -1,4 +1,4 @@
-"""Review SOL surface candidates on loopback. Never writes mesh or session files."""
+"""Review SOL candidates on loopback. Only --kit writes local draft files."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -130,6 +130,7 @@ class Handler(BaseHTTPRequestHandler):
                   "/index.html": ("index.html", "text/html; charset=utf-8"),
                   "/style.css": ("style.css", "text/css"),
                   "/app.js": ("app.js", "text/javascript"),
+                  "/labels.js": ("labels.js", "text/javascript"),
                   "/surface.js": ("surface.js", "text/javascript")}
         if self.path == '/favicon.ico':
             return self.reply(204, 'image/x-icon', b'')
@@ -158,17 +159,48 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(200, "application/json", result)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8071, help="0 to choose a free port")
     opts = parser.add_mutually_exclusive_group()
     opts.add_argument("--check", type=Path, help="validate a local review JSON and exit")
     opts.add_argument("--verify", action="store_true", help="verify pinned inputs and exit")
-    args = parser.parse_args()
-    review = Review()
+    opts.add_argument("--kit", type=Path, help="write two empty independent drafts outside Git")
+    parser.add_argument("--soleus-html", type=Path, help="pinned local Soleus-3D.html, read as data only")
+    parser.add_argument("--reviewer", choices=("A", "B"), help="one fixed independent draft owner")
+    parser.add_argument("--require-filled", action="store_true", help="exit 3 if local fields are missing")
+    args = parser.parse_args(argv)
+    if args.require_filled and not (args.soleus_html and args.check):
+        parser.error("--require-filled needs --soleus-html and --check")
+    if args.soleus_html:
+        from independent import Independent, write_kit
+        from masks import read_source
+        if not args.verify and bool(args.kit) == bool(args.reviewer):
+            parser.error("choose --kit DIR or --reviewer A|B")
+        source = read_source(args.soleus_html)
+        if args.kit:
+            write_kit(args.kit, source)
+            print("Two private, empty drafts A/B. Anatomy and route UNKNOWN.")
+            return
+        if args.verify:
+            print("Verified HTML and three buffers. 6 masks,", len(source[2]), "components. Anatomy UNKNOWN.")
+            return
+        review = Independent(source, args.reviewer)
+    else:
+        if args.kit or args.reviewer:
+            parser.error("--kit / --reviewer require --soleus-html")
+        review = Review()
     if args.check:
-        result = review.validate(decode_json(args.check.read_bytes()))
-        print("Valid candidate file. Canonical SHA-256", sha(result))
+        with args.check.open("rb") as f:
+            result = review.validate(decode_json(f.read(LIMIT+1)))
+        if args.soleus_html:
+            missing = review.unknown(result)
+            print("FORMAT_ONLY", args.reviewer, "anatomy / registration / route UNKNOWN")
+            print("Unfilled fields ·", ", ".join(missing) or "none (no acceptance)")
+            if args.require_filled and missing:
+                raise SystemExit(3)
+        else:
+            print("Valid candidate file. Canonical SHA-256", sha(result))
     elif args.verify:
         for name, b in review.meta["bones"].items():
             print(name, b["faceCount"], b["mesh_sha256"])
