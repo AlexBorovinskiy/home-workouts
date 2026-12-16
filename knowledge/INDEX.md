@@ -58,3 +58,5 @@
 - [KB-VAL-024](validation/source-7764552663.md) — LP2 lumbar rhythm: zero crossing is not motion reversal (verified_within_scope)
 
 - [KB-VAL-025](validation/source-7231200484.md) — Historical SQUAT-01 run #32: repaired runtime, bilateral seed filter failure (verified_within_scope)
+
+- [KB-VAL-026](validation/source-7769445022.md) — PHYSICS-10 soft lateral knee barrier: independent depth and ascent diagnostics (verified_within_scope)
