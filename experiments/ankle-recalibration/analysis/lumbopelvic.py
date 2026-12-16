@@ -216,6 +216,8 @@ if __name__ == '__main__':
     tests = {
         'control_reproduces_95_5': max(abs(r['pelvis_pitch_deg'] - 0.95 * r['theta_target_deg']) for r in c) < 1e-9,
         'stance_and_return_zero': all(abs(r[k]) < 1e-6 for r in (d[0], d[-1]) for k in ('pelvis_pitch_deg', 'lumbar_flex_deg', 'thoracic_flex_deg')),
+        'cycle_closed_stance_equals_return': all(abs(d[0][k] - d[-1][k]) < 1e-9 for k in ('pelvis_pitch_deg', 'lumbar_flex_deg', 'thoracic_flex_deg')),   # stance need not be 0 when the input stance trunk is tilted (tripod: 0.198 deg)
+        'stance_input_trunk_pitch_deg': float(d[0]['theta_target_deg']),
         'balance_residual_below_0.01mm': all(summ[k]['max_com_residual_mm'] < 0.01 for k in ('control_95_5', 'candidate', 'changed_input_peak0.5_R3')),
         'continuity_step_below_1deg': summ['candidate']['max_step_deg'] < 1.0,
         'pelvis_peak_in_55_80pct': 0.55 <= summ['candidate']['pelvis_peak_at_descent_fraction'] <= 0.80,
