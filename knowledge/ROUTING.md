@@ -1,0 +1,16 @@
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+Use only when relevant to a changed task or defect. [INDEX](INDEX.md) remains authoritative for card IDs/paths; [PROJECT_STATE](PROJECT_STATE.md) gives operational context. Primary pinned inputs prevail. No mandatory reading.
+
+| Topic / aliases | Route (scope) | Critical limitation / primary source |
+|---|---|---|
+| Hold, pause, endpoint derivative, interpolation 2.0/2.5 s | [KB-VAL-028](validation/source-7775021855.md) — independent numerical sensitivity, LP2/soft | Secants do not prove discontinuity; sample actual runtime on both sides. [Trainer](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7775021855), [current integration](https://github.com/AlexBorovinskiy/home-workouts/blob/56f095c74a9af70a5d6ab3796c7ba8d635734cc8/bs3soft/checked.json). |
+| Lumbar rhythm, zero crossing | [KB-VAL-024](validation/source-7764552663.md) — LP2 diagnostic | Zero crossing is not reversal; no visual acceptance. [Source](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7764834688). |
+| Knee barrier, soft variant, depth | [KB-VAL-026](validation/source-7769445022.md) — PHYSICS-10 | Calculated comparison, not release or anatomy. [Integrated input](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7779429747). |
+| Hip overlap, pivot, clearance, COP | [KB-VAL-020](validation/source-7721856312.md) — unresolved pivot explanation | Latest contact/COP author report [#7772959398](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7772959398) not yet separately archived; joint overlap persists despite positive extra-articular margin. |
+| SOL registration, muscle attachments, terminal contacts | [KB-VAL-022](validation/source-7731122382.md) — single-segment terminal contact key collision | [Private review blocker](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7771069975); no anatomical approval from synthetic tests. |
+| Force-driven ankle, Hill, energy, stability | Fresh [Claude](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7778790635) / [independent QA](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7779402800), card pending | Synthetic causal dynamics supported; stable upright hold not demonstrated; don't infer physiology. |
+| Stance IK, seed width, green CI | [KB-VAL-025](validation/source-7231200484.md), [KB-VAL-027](validation/source-7232170997.md) — historical runs 32–33 | Pre-IK rejection is not anatomical impossibility. Not evidence about current B-s3soft. |
+
+## Pilot reuse
+- P0 B-s3soft + LP2: Nord explicitly included KB-VAL-028's limitation and requested actual marker sampling in [#7772317763](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7772317763); [#7779429747](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7779429747) retains it as next step. Observed change to planned test context only; executed reuse / prevented regression not yet evidenced. Do not count as confirmed execution or savings.
+- Confirmed executed reuse in reviewed pilot evidence: none yet. Record actual decision or artifact, task and card/source when evidenced; no speculative savings.
