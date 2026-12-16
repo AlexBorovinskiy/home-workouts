@@ -54,3 +54,5 @@
 - [KB-VAL-022](validation/source-7731122382.md) — MUSCLE-01/02 single-segment terminal contact key collision (verified_within_scope)
 
 - [KB-VAL-023](validation/source-7229501242.md) — Historical SQUAT-01 runs #30–31 runtime and syntax blockers (verified_within_scope)
+
+- [KB-VAL-024](validation/source-7764552663.md) — LP2 lumbar rhythm: zero crossing is not motion reversal (verified_within_scope)
