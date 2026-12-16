@@ -62,3 +62,5 @@
 - [KB-VAL-026](validation/source-7769445022.md) — PHYSICS-10 soft lateral knee barrier: independent depth and ascent diagnostics (verified_within_scope)
 
 - [KB-VAL-027](validation/source-7232170997.md) — Historical SQUAT-01 run #33: native stance versus leveled seed width (verified_within_scope)
+
+- [KB-VAL-028](validation/source-7775021855.md) — LP2 hold boundary: independent interpolation sensitivity diagnostic (verified_within_scope)
