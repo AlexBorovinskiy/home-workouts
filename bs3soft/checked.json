@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "schema": "bs3soft.lp2-inputs/1",
+    "variant": "B-s3soft + LP2 diagnostic",
+    "contract": "e2ff8610f7ae7a05cd8df418d4fe26fcaa8c7ca2",
+    "schedule": "arms_forward_ramp",
+    "lp_rows": "candidate",
+    "lower": {
+      "commit": "ce3834969e983154ebcfc791b783a2047335c30b",
+      "path": "experiments/ankle-recalibration/results/squat_frames_glideBs3soft.json",
+      "blob": "a32b4f95139f226bc43dcde38c171bcc09d69156"
+    },
+    "ramp": {
+      "commit": "049a2611b435b381e3facdc54cf79068f8ba36cd",
+      "path": "experiments/ankle-recalibration/results/trunk_arms_glideBs3soft.json",
+      "blob": "8bdba06ec201bf730e5530a4a7f48571bb10c9a9"
+    },
+    "lp": {
+      "commit": "049a2611b435b381e3facdc54cf79068f8ba36cd",
+      "path": "experiments/ankle-recalibration/results/lumbopelvic_glideBs3soft_lp2.json",
+      "blob": "bf1dc4766cb3c434503455a8b8e091ce81eee452"
+    }
+  },
+  "keys": 481,
+  "clockSha256": "64e883f9b709a7bc312d506d0d467c5ff775e945896968d25011266d96c8dbb0",
+  "viewerSha256": "7181bde93b164b4faf481e4805c64f7a5dad8b897b416f696244d8c4ad342da3",
+  "holdKey": 240,
+  "holdSeconds": [
+    2.0,
+    2.5
+  ],
+  "firstAscentKey": 241,
+  "firstAscentSeconds": 2.587224071521595,
+  "firstAscentIntervalSeconds": 0.08722407152159484,
+  "finalSeconds": 4.5,
+  "diagnosticSha256": "571a9e7dce273f34b92ff22ffa4686959208c697b73112e3b2c79843c7542f1c",
+  "saved": false
+}
