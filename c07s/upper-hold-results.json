@@ -1,0 +1,204 @@
+{
+ "build": "e2ff8610f7ae7a05cd8df418d4fe26fcaa8c7ca2",
+ "zipSHA256": "4ed958ad87af63d93f3b952bd9983042b554972ccf9127e204ef995b795ccc35",
+ "manifestSHA256": "797af5b24fbc2a721998a72946dedf3d27822133eebc33c97f35683d3cd4544f",
+ "source": "37f43f8822f8504c379a03f24c4a7acb0d34f2b9",
+ "rampBlob": "d5c28d59b0721ae26d10e26864ff89c01281a6d7",
+ "lpBlob": "927a26701a0df3745af8883f4e6c0c3f0e82038f",
+ "armSlots": {
+  "left": [
+   42,
+   45
+  ],
+  "right": [
+   72,
+   75
+  ]
+ },
+ "lumbarSlot": 102,
+ "thoraxSlot": 159,
+ "browser": {
+  "entry": "loopback index.html",
+  "chromium": "156.0.8078.79",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "trustedPlay": true,
+  "clock": "controlled tick",
+  "externalRequests": 0
+ },
+ "markerCheckMm": 1e-05,
+ "timesS": [
+  1.912813243230413,
+  2,
+  2.25,
+  2.5,
+  2.587186756769587
+ ],
+ "indices": [
+  239,
+  240,
+  240,
+  240,
+  241
+ ],
+ "exactMatricesPerSample": 6,
+ "maxAnchorOrVectorErrorMm": 1.3493260844555e-13,
+ "maxAngleErrorDeg": 2.842170943040401e-14,
+ "keys": [
+  {
+   "index": 239,
+   "rampPitchDeg": 27.81905341350367,
+   "lpPitchDeg": 34.1849142915663,
+   "livePitchDeg": 34.184914291566315,
+   "rampArmWorldDeg": 89.61275457433612,
+   "liveArmWorldDeg": {
+    "left": 89.61275457433612,
+    "right": 89.61275457433612
+   },
+   "liveRelativeDeg": {
+    "left": 123.79766886590245,
+    "right": 123.79766886590245
+   }
+  },
+  {
+   "index": 240,
+   "rampPitchDeg": 27.947263005167443,
+   "lpPitchDeg": 34.40514006392009,
+   "livePitchDeg": 34.40514006392011,
+   "rampArmWorldDeg": 90.0,
+   "liveArmWorldDeg": {
+    "left": 90.0,
+    "right": 89.99999999999999
+   },
+   "liveRelativeDeg": {
+    "left": 124.4051400639201,
+    "right": 124.40514006392009
+   }
+  },
+  {
+   "index": 241,
+   "rampPitchDeg": 27.81905341350367,
+   "lpPitchDeg": 34.1849142915663,
+   "livePitchDeg": 34.184914291566315,
+   "rampArmWorldDeg": 89.61275457433612,
+   "liveArmWorldDeg": {
+    "left": 89.61275457433612,
+    "right": 89.61275457433612
+   },
+   "liveRelativeDeg": {
+    "left": 123.79766886590245,
+    "right": 123.79766886590245
+   }
+  }
+ ],
+ "heldMarkerCount": 7,
+ "maxHeldDriftMm": 0.0,
+ "secants": {
+  "in": {
+   "dtS": 0.08718675676958698,
+   "ramp": {
+    "handMmS": 22.346307349990838,
+    "shoulderMmS": 28.4134716759925,
+    "armWorldDegS": 4.441562457556156,
+    "pitchDegS": 1.4705168125773784
+   },
+   "lp": {
+    "handMmS": 19.71499746053427,
+    "shoulderMmS": 31.63671274641668,
+    "armWorldDegS": 4.441562457556156,
+    "pitchDegS": 2.5259085268625694
+   },
+   "left": {
+    "handMmS": 19.714997460533123,
+    "shoulderMmS": 31.636712746416674,
+    "armWorldDegS": 4.441562457556156,
+    "pitchDegS": 2.5259085268625694
+   },
+   "right": {
+    "handMmS": 19.714997460533052,
+    "shoulderMmS": 31.636712746416563,
+    "armWorldDegS": 4.441562457555992,
+    "pitchDegS": 2.5259085268625694
+   }
+  },
+  "hold": {
+   "dtS": 0.5,
+   "ramp": {
+    "handMmS": 0.0,
+    "shoulderMmS": 0.0,
+    "armWorldDegS": 0.0,
+    "pitchDegS": 0.0
+   },
+   "lp": {
+    "handMmS": 0.0,
+    "shoulderMmS": 0.0,
+    "armWorldDegS": 0.0,
+    "pitchDegS": 0.0
+   },
+   "left": {
+    "handMmS": 0.0,
+    "shoulderMmS": 0.0,
+    "armWorldDegS": 0.0,
+    "pitchDegS": 0.0
+   },
+   "right": {
+    "handMmS": 0.0,
+    "shoulderMmS": 0.0,
+    "armWorldDegS": 0.0,
+    "pitchDegS": 0.0
+   }
+  },
+  "out": {
+   "dtS": 0.08718675676958698,
+   "ramp": {
+    "handMmS": 22.346307349990838,
+    "shoulderMmS": 28.4134716759925,
+    "armWorldDegS": -4.441562457556156,
+    "pitchDegS": -1.4705168125773784
+   },
+   "lp": {
+    "handMmS": 19.71499746053427,
+    "shoulderMmS": 31.63671274641668,
+    "armWorldDegS": -4.441562457556156,
+    "pitchDegS": -2.5259085268625694
+   },
+   "left": {
+    "handMmS": 19.714997460533123,
+    "shoulderMmS": 31.636712746416674,
+    "armWorldDegS": -4.441562457556156,
+    "pitchDegS": -2.5259085268625694
+   },
+   "right": {
+    "handMmS": 19.714997460533052,
+    "shoulderMmS": 31.636712746416563,
+    "armWorldDegS": -4.441562457555992,
+    "pitchDegS": -2.5259085268625694
+   }
+  }
+ },
+ "ignoredHoldOffline": {
+  "dtS": 0.587186756769587,
+  "factor": 6.7348159115652875,
+  "left": {
+   "handMmS": 2.9273253670791153,
+   "shoulderMmS": 4.697487379289592,
+   "armWorldDegS": -0.6594927784037766,
+   "pitchDegS": -0.3750523488734088,
+   "correctErrorMm": 1.0004911543353712e-13,
+   "ignoredErrorMm": 1.4636626835396578
+  },
+  "right": {
+   "handMmS": 2.9273253670791046,
+   "shoulderMmS": 4.697487379289576,
+   "armWorldDegS": -0.6594927784037524,
+   "pitchDegS": -0.3750523488734088,
+   "correctErrorMm": 1.062441071012484e-13,
+   "ignoredErrorMm": 1.4636626835396584
+  },
+  "ramp": {
+   "handMmS": 3.3180279377223796,
+   "shoulderMmS": 4.218893589533722,
+   "armWorldDegS": -0.6594927784037766,
+   "pitchDegS": -0.21834550964520794
+  }
+ }
+}
