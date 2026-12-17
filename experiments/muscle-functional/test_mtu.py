@@ -137,6 +137,19 @@ for eps in (1e-8, 1e-6, 1e-2):
 check('inactive_wrap_same_as_direct', all(_same) and sum(e == 'never' for e, _ in _st) >= 11 and sum(st == 'UNRESOLVED_LOCAL_SEGMENT' for _, st in _st) == 8,
       cases=len(_st), inactive=sum(e == 'never' for e, _ in _st), engaged_in_bracket_refused=sum(e != 'never' for e, _ in _st))
 
+# 10c. a repeated wrap id must not mask an earlier occurrence's transition (QA #7807259814): same verdict as distinct ids
+def _rep(y, wt, alias):
+    W = {'w': dict(type=wt, body='base', center=[0, 0, 0], radius=.05, axis=[0, 0, 1], side=-1)}
+    if alias: W['w2'] = dict(W['w'])
+    return reg({'A': dict(body='base', xyz=[-.2, y, 0]), 'B': dict(body='turn', xyz=[.2, y, 0]), 'C': dict(body='base', xyz=[.4, .2, .1]), 'D': dict(body='base', xyz=[.5, .3, .1])},
+               {'m': dict(path=['A', {'wrap': 'w'}, 'B', 'C', {'wrap': 'w2' if alias else 'w'}, 'D'])}, W)
+_res = []
+for y in (.03, .04995, .05, .05005, .07):
+    for wt in ('sphere', 'cylinder'):
+        a, b = (mtu.moment_arm(_rep(y, wt, al), 'm', _ps, _cd) for al in (False, True)); _res.append((y, a['status'], b['status'], a['r'] == b['r']))
+check('repeated_wrap_id_same_as_alias', all(sa == sb and eq for _, sa, sb, eq in _res) and sum(sa == 'NONDIFFERENTIABLE_BRACKET' for _, sa, _, _ in _res) == 6
+      and sum(sa == 'OK' for _, sa, _, _ in _res) == 4, verdicts=sorted({(y, sa) for y, sa, _, _ in _res}))
+
 # 11. bone-crossing detector on a synthetic closed box
 def box(c, h):
     v = np.array([[x, y, z] for x in (-h, h) for y in (-h, h) for z in (-h, h)]) + c

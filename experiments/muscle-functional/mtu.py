@@ -117,12 +117,17 @@ def _wrap_segment(P, Q, w, M):
 def path_length(R, mid, pose):
     items = R['muscles'][mid]['path']; L = 0.0; poly = []; engaged = {}
     X = lambda pid: _w(pose[R['points'][pid]['body']], R['points'][pid]['xyz'])
+    # engagement is kept PER OCCURRENCE (QA #7807259814): a wrap id used once keeps its plain key; a repeated id gets one key per
+    # occurrence 'wid#k' (k = item index), so a later occurrence can never overwrite the transition of an earlier one.
+    nocc = {}
+    for it in items:
+        if isinstance(it, dict): nocc[it['wrap']] = nocc.get(it['wrap'], 0) + 1
     i = 0
     while i < len(items) - 1:
         a = items[i]
         if isinstance(items[i + 1], dict):
             wid = items[i + 1]['wrap']; w = R['wraps'][wid]; b = items[i + 2]
-            l, pts, eng = _wrap_segment(X(a), X(b), w, pose[w['body']]); engaged[wid] = eng; i += 2
+            l, pts, eng = _wrap_segment(X(a), X(b), w, pose[w['body']]); engaged[wid if nocc[wid] == 1 else '%s#%d' % (wid, i + 1)] = eng; i += 2
         else:
             b = items[i + 1]; pts = [X(a), X(b)]; l = float(np.linalg.norm(pts[1] - pts[0])); i += 1
         L += l; poly += pts if not poly else pts[1:]
@@ -180,9 +185,11 @@ def moment_arm(R, mid, pose, coord, steps=(1e-2, 3e-3, 1e-3, 3e-4)):
                           r=rs[-1], spread=sp, length_m=ellen(0.0)[0], resolved=not bad)); local_unresolved |= bad
     status = 'OK'
     if Ltot <= 0 or seg.min() <= 1e-9 * max(Ltot, 1e-300): status = 'UNDEFINED_COLLAPSED_SEGMENT'
-    elif eng_change: status = 'NONDIFFERENTIABLE_BRACKET'
-    elif local_unresolved: status = 'UNRESOLVED_LOCAL_SEGMENT'
-    elif abs(vals[-1]) < 10 * float(np.ptp(vals)): status = 'UNRESOLVED_STEP_SPREAD'
+    eng_change = eng_change or any(e['engaged'] == 'mixed' for e in local)   # any element changing engagement vetoes, by construction
+    if status == 'OK':
+        if eng_change: status = 'NONDIFFERENTIABLE_BRACKET'
+        elif local_unresolved: status = 'UNRESOLVED_LOCAL_SEGMENT'
+        elif abs(vals[-1]) < 10 * float(np.ptp(vals)): status = 'UNRESOLVED_STEP_SPREAD'
     return dict(r=(vals[-1] if status == 'OK' else None), r_raw=vals[-1], status=status, per_step=dict(zip(steps, vals)), spread=float(np.ptp(vals)),
                 nondifferentiable_bracket=bool(eng_change), min_segment_m=float(seg.min()), path_length_m=Ltot, local_segments=local)
 
