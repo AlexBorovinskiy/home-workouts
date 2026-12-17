@@ -240,7 +240,7 @@ def main():
                  builder_reproduces_control_max_abs=float(rep), girdle_rigid_with_sternum_in_control_max_abs=float(rigid),
                  lumbopelvic_reproduces_lp2_with_zero_anchor_deg=float(lp_repro), fixed_point_lumbar_change_deg=hist,
                  rows_match_replay=len(frames) == NF, n_rows=NF, single_hold_at_key=[i for i, r in enumerate(frames) if 'holdUntil' in r] == [HOLD], hold_key=HOLD,
-                 stance_row0_identity=is_I(frames[0]), return_row480_identity=is_I(frames[-1]), all_deltas_rigid=all(rigid_ok(v) for v in allD),
+                 stance_row0_identity=is_I(frames[0]), return_last_row_identity=is_I(frames[-1]), all_deltas_rigid=all(rigid_ok(v) for v in allD),
                  sign_checks={s: sides[s].sign_checks() for s in 'LR'},
                  candidate_anchor_fixed_relative_to_scapula_by_construction=True)
     assert rep < 1e-9 and rigid < 1e-12 and lp_repro < 1e-9 and tests['rows_match_replay'] and tests['single_hold_at_key'] and tests['all_deltas_rigid']
