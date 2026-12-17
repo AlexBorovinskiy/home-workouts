@@ -64,3 +64,5 @@
 - [KB-VAL-027](validation/source-7232170997.md) — Historical SQUAT-01 run #33: native stance versus leveled seed width (verified_within_scope)
 
 - [KB-VAL-028](validation/source-7775021855.md) — LP2 hold boundary: independent interpolation sensitivity diagnostic (verified_within_scope)
+
+- [KB-VAL-029](validation/source-7234144421.md) — Historical SQUAT-01 run #34: native fallback reaches IK but fixed-knee contact fails (verified_within_scope)
