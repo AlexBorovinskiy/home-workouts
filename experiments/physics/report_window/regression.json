@@ -1,0 +1,122 @@
+{
+  "fixture": "ROADMAP-02 synthetic velocity regression only",
+  "source": {
+    "revision": "9ce82ed721fb529277b62e4a3eed65fe7a61b064",
+    "blob": "c5ff3ab7e7c71cffaa72f3fb2516aa4978655baa",
+    "function": "ankle_sandbox.simulate_fb(SYN, ...)"
+  },
+  "integration": "Full trace computed internally before reporting",
+  "q": "signed from vertical, positive forward, unwrapped",
+  "inclusive_reporting_bounds": {
+    "lower_deg": -5.0,
+    "upper_deg": null
+  },
+  "prefix_columns": [
+    "t_s",
+    "q_rad",
+    "qdot_rad_s",
+    "activation"
+  ],
+  "settings": {
+    "q0_deg": 3.0,
+    "qref_deg": 3.0,
+    "Kp": 4,
+    "Kd": 1,
+    "horizon_s": 10,
+    "terminal_window_s": 2,
+    "max_error_deg_lt": 0.01,
+    "max_speed_deg_s_lt": 0.01
+  },
+  "runs": [
+    {
+      "dt_ms": 2,
+      "v0_deg_s": -5,
+      "a_ref": 0.1491211467270395,
+      "status": "RECOVERED",
+      "computed_rows": 5001,
+      "included_rows": 5001,
+      "event": null,
+      "terminal": {
+        "max_error_deg": 1.222218706225035e-05,
+        "max_speed_deg_s": 1.0286865816434294e-05
+      }
+    },
+    {
+      "dt_ms": 2,
+      "v0_deg_s": -10,
+      "a_ref": 0.1491211467270395,
+      "status": "OUT_OF_REPORTING_DOMAIN",
+      "computed_rows": 5001,
+      "included_rows": 458,
+      "event": {
+        "index": 458,
+        "last_in_domain_s": 0.914,
+        "observed_s": 0.916,
+        "side": "lower",
+        "bound_deg": -5.0,
+        "observed_q_sign": -1
+      },
+      "terminal": null
+    },
+    {
+      "dt_ms": 1,
+      "v0_deg_s": -5,
+      "a_ref": 0.1491211467270395,
+      "status": "RECOVERED",
+      "computed_rows": 10001,
+      "included_rows": 10001,
+      "event": null,
+      "terminal": {
+        "max_error_deg": 1.168270500539826e-05,
+        "max_speed_deg_s": 1.154536374619125e-05
+      }
+    },
+    {
+      "dt_ms": 1,
+      "v0_deg_s": -10,
+      "a_ref": 0.1491211467270395,
+      "status": "OUT_OF_REPORTING_DOMAIN",
+      "computed_rows": 10001,
+      "included_rows": 915,
+      "event": {
+        "index": 915,
+        "last_in_domain_s": 0.914,
+        "observed_s": 0.915,
+        "side": "lower",
+        "bound_deg": -5.0,
+        "observed_q_sign": -1
+      },
+      "terminal": null
+    },
+    {
+      "dt_ms": 0.5,
+      "v0_deg_s": -5,
+      "a_ref": 0.1491211467270395,
+      "status": "RECOVERED",
+      "computed_rows": 20001,
+      "included_rows": 20001,
+      "event": null,
+      "terminal": {
+        "max_error_deg": 1.1421162899885624e-05,
+        "max_speed_deg_s": 1.2183535320580637e-05
+      }
+    },
+    {
+      "dt_ms": 0.5,
+      "v0_deg_s": -10,
+      "a_ref": 0.1491211467270395,
+      "status": "OUT_OF_REPORTING_DOMAIN",
+      "computed_rows": 20001,
+      "included_rows": 1830,
+      "event": {
+        "index": 1830,
+        "last_in_domain_s": 0.9145,
+        "observed_s": 0.915,
+        "side": "lower",
+        "bound_deg": -5.0,
+        "observed_q_sign": -1
+      },
+      "terminal": null
+    }
+  ]
+}
