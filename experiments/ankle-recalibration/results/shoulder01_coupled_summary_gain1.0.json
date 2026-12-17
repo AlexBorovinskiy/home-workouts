@@ -1,0 +1,124 @@
+{
+ "kind": "sensitivity",
+ "rhythm_gain": 1.0,
+ "tests": {
+  "control_replay_sha256": true,
+  "input_blobs": true,
+  "builder_reproduces_control_max_abs": 0.0,
+  "girdle_rigid_with_sternum_in_control_max_abs": 3.3306690738754696e-16,
+  "lumbopelvic_reproduces_lp2_with_zero_anchor_deg": 0.0,
+  "fixed_point_lumbar_change_deg": [
+   4.263477639335662,
+   0.9125525015760267,
+   0.19203897429879646,
+   0.04057172398033515,
+   0.008692776956638504,
+   0.0019332994325900188,
+   0.0004472797296993791,
+   0.00010519729157687507,
+   2.4949847198030284e-05,
+   5.947992134380797e-06,
+   1.4234784926347999e-06,
+   3.4178822283514876e-07
+  ],
+  "rows_481": true,
+  "hold_only_on_240": true,
+  "stance_row0_identity": true,
+  "return_row480_identity": true,
+  "all_deltas_rigid": true,
+  "sign_checks": {
+   "L": {
+    "elevation_raises_AC_mm": 19.707107075478902,
+    "upward_moves_AI_lateral_mm": 29.76922183480889,
+    "tilt_moves_AI_anterior_mm": 24.289940340616877
+   },
+   "R": {
+    "elevation_raises_AC_mm": 20.620442749167108,
+    "upward_moves_AI_lateral_mm": 28.394507386197603,
+    "tilt_moves_AI_anterior_mm": 23.173456892454674
+   }
+  },
+  "head_in_glenoid_by_construction": true
+ },
+ "balance": {
+  "candidate": {
+   "point": {
+    "infeasible_frames": 0,
+    "min_margin_mm": 23.12232921318484
+   },
+   "rigid_hat_spin": {
+    "infeasible_frames": 0,
+    "min_margin_mm": 15.447316653064549
+   }
+  },
+  "control": {
+   "point": {
+    "infeasible_frames": 0,
+    "min_margin_mm": 23.5487532344537
+   },
+   "rigid_hat_spin": {
+    "infeasible_frames": 0,
+    "min_margin_mm": 14.701285618310134
+   }
+  }
+ },
+ "hand_shift_mm": {
+  "L": {
+   "max": 103.55392246098279,
+   "bottom": 103.55392246098279,
+   "stance": 1.1775693440128312e-13,
+   "ret": 1.1775693440128312e-13
+  },
+  "R": {
+   "max": 94.0693667582637,
+   "bottom": 94.0693667582637,
+   "stance": 1.2719202621569003e-13,
+   "ret": 1.2719202621569003e-13
+  }
+ },
+ "control_head_vs_scapula_max_mm": {
+  "L": 101.31754506304013,
+  "R": 90.07338951077229
+ },
+ "lumbar_change_deg": {
+  "min": -3.509463876559604,
+  "max": -2.220446049250313e-16,
+  "bottom": -3.509463876559604
+ },
+ "bottom": {
+  "h_deg": {
+   "L": 105.48951943852425,
+   "R": 104.7194996383526
+  },
+  "angles": {
+   "L": {
+    "ret": 5.329560072359812,
+    "elev": 4.197217280781949,
+    "axial": 15.656526331549928,
+    "up": 25.163173146174753,
+    "tilt": 9.058742332622911,
+    "ir": 0.0
+   },
+   "R": {
+    "ret": 5.2751966744676935,
+    "elev": 4.1544041798924045,
+    "axial": 15.496824224994327,
+    "up": 24.906499879450866,
+    "tilt": 8.966339956602312,
+    "ir": 0.0
+   }
+  }
+ },
+ "landmarks": {
+  "head_radius_mm": {
+   "L": 23.683367806194457,
+   "R": 23.683367806194457
+  },
+  "head_fit_rms_mm": {
+   "L": 1.2942421865472087,
+   "R": 1.2942421865472087
+  }
+ },
+ "private_json_sha256": "e4ba7f63634b3db8bd3c487d5b221692aea5c78cfd210dd468817ed8e5000f09",
+ "private_json_bytes": 1848642
+}
