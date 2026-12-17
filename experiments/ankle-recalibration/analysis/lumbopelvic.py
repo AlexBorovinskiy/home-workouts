@@ -42,6 +42,10 @@ PELVIS_RETRO_LIMIT_DEG = 3.0     # allowed retroversion after the pelvis peak (l
 MASS = dict(pelvis=0.142, abdomen=0.139, upper=0.297, arms=0.100, thigh=0.100, shank=0.0465)
 M_HAT = 0.678; M_TOT = M_HAT + MASS['thigh'] + MASS['shank']
 HAT_COM = 0.34; SH_LEN = 0.52; ARM_COM = 0.32; ARM_LEN = 0.62
+# SHOULDER-01 hook: optional arm-anchor offset from the proxy shoulder in the THORAX frame, 'da,du' metres (da anterior,
+# du along the trunk axis up). Unset (default) = proxy shoulder, results byte-identical to before. To be filled ONLY from
+# accepted GH0 landmarks (ANATOMY/QA), never guessed; the value used is written to the output params.
+ARM_ANCHOR = np.array([float(v) for v in os.environ['ARM_ANCHOR_THORAX_M'].split(',')]) if os.environ.get('ARM_ANCHOR_THORAX_M') else np.zeros(2)
 X_HT = (M_HAT * HAT_COM - MASS['arms'] * (SH_LEN - ARM_COM)) / (M_HAT - MASS['arms'])   # 0.361 m
 PELVIS_COM = np.array([0.0, 0.05])        # pelvis COM in the pelvis frame relative to the hip axis (assumed)
 S1_REL = np.array([-0.0394, 0.1100])      # S1 superior endplate relative to the hip axis (CT sacrum, data_sym, standing)
@@ -93,7 +97,8 @@ def segments(H, pel, lum, tho):
     L1 = p; up = acc + tho; u = np.array([np.sin(np.radians(up)), np.cos(np.radians(up))])
     return dict(S1=S1, L1=L1, lumbar_pts=np.array(pts), u_up=u, up=up,
                 pelvis_com=H + rot(PELVIS_COM, pel), abdomen_com=np.array(pts).mean(0),
-                upper_com=L1 + D_UP * u, shoulder=H + (L1 - H) + (SH_LEN - (S1_REL + LUMB_LEN * LUMB_DIR0)[1]) * u)
+                upper_com=L1 + D_UP * u, shoulder=H + (L1 - H) + (SH_LEN - (S1_REL + LUMB_LEN * LUMB_DIR0)[1]) * u
+                         + ARM_ANCHOR[0] * np.array([u[1], -u[0]]) + ARM_ANCHOR[1] * u)
 
 
 def hat_com_x(H, pel, lum, tho, flex):
@@ -235,7 +240,7 @@ if __name__ == '__main__':
     out = dict(schema='claude-lumbopelvic/1', source=dict(frames='results/' + FR_IN, trunk='results/' + TA_IN, r5_commit='cc7d6f6'),
                frame='symmetric world (data_sym): metres, +X anterior, +Y up; pitch + = forward; pelvis rotates about the bilateral hip axis',
                params=dict(stance_com_calibration_mm=1000 * com_offset, DEFAULT=DEFAULT, pelvis_peak_theta_deg=theta_of(cand['S_PK']), candidate={k: v for k, v in cand.items() if not k.startswith('_')}, level_weights=LEVEL_WEIGHTS,
-                           mass=MASS, geometry=dict(S1_rel_hip_m=S1_REL.tolist(), lumbar_dir0=LUMB_DIR0.tolist(), lumbar_len_m=LUMB_LEN, upper_com_from_L1_m=D_UP)),
+                           mass=MASS, geometry=dict(arm_anchor_thorax_m=ARM_ANCHOR.tolist(), S1_rel_hip_m=S1_REL.tolist(), lumbar_dir0=LUMB_DIR0.tolist(), lumbar_len_m=LUMB_LEN, upper_com_from_L1_m=D_UP)),
                assumed=['segment masses/COMs (Winter)', 'level weights', 'lumbar column straight segment from S1 along registered L5->L1, length 0.17 m',
                         'same rhythm on ascent as descent (function of drop)', 'thorax rigid (T_BOT=0)'],
                computed=['pelvis/lumbar split per frame', 'balance (COM over support point)', 'hip flexion', 'femur-pelvis CT mesh gap'],
