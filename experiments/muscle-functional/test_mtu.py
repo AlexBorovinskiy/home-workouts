@@ -119,6 +119,24 @@ for name, mut in (('neg_wrong_body', lambda r: r['points']['heel'].update(body='
 r = copy.deepcopy(good); r['points']['heel']['xyz'] = [-0.021, 0, 0]
 check('neg_displaced_point_detected', abs(mtu.path_length(r, 'soleus', pose)[0] - mtu.path_length(good, 'soleus', pose)[0]) > 1e-4)   # 1 mm shift, ~0.2 mm along the path
 
+# 10b. inactive wrap must not change admissibility or the signed result of identical direct geometry (QA #7804275587)
+def _toy(eps, sign, wt):
+    B = np.array([.125, 0, 0]); A = B + [0, sign * eps, 0]; C = B + [.03, -.04, 0]
+    W = {'w': dict(type=wt, body='base', center=[-.3, 0, .3], radius=.01, axis=[0, 0, 1], side=1)} if wt else {}
+    return reg({'A': dict(body='base', xyz=list(A)), 'B': dict(body='turn', xyz=list(B)), 'C': dict(body='base', xyz=list(C))},
+               {'toy': dict(path=['A'] + ([{'wrap': 'w'}] if wt else []) + ['B', 'C'])}, W)
+_cd = dict(bodies=['turn'], point=np.zeros(3), dir=[0, 0, 1]); _ps = {'base': I, 'turn': I}
+_same = []; _st = []
+for eps in (1e-8, 1e-6, 1e-2):
+    for sign in (1, -1):
+        d = mtu.moment_arm(_toy(eps, sign, None), 'toy', _ps, _cd)
+        for wt in ('sphere', 'cylinder'):
+            w = mtu.moment_arm(_toy(eps, sign, wt), 'toy', _ps, _cd); eng = w['local_segments'][0]['engaged']
+            # verified inactive (never engaged at q=0 and all stencil points): identical status and signed r; otherwise must be refused
+            _same.append((w['status'] == d['status'] and w['r'] == d['r']) if eng == 'never' else w['r'] is None); _st.append((eng, w['status']))
+check('inactive_wrap_same_as_direct', all(_same) and sum(e == 'never' for e, _ in _st) >= 11 and sum(st == 'UNRESOLVED_LOCAL_SEGMENT' for _, st in _st) == 8,
+      cases=len(_st), inactive=sum(e == 'never' for e, _ in _st), engaged_in_bracket_refused=sum(e != 'never' for e, _ in _st))
+
 # 11. bone-crossing detector on a synthetic closed box
 def box(c, h):
     v = np.array([[x, y, z] for x in (-h, h) for y in (-h, h) for z in (-h, h)]) + c

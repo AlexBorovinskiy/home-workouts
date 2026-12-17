@@ -153,17 +153,31 @@ def moment_arm(R, mid, pose, coord, steps=(1e-2, 3e-3, 1e-3, 3e-4)):
     # conditioning (QA #7799777823 / #7801224383, NORD preflight 64425ac): a (near-)collapsed segment or a sum in which per-segment
     # rates cancel makes the finite answer unreliable even when the wrap flag is false; report it instead of a silent number.
     poly = f(0.0)[1]; seg = np.linalg.norm(np.diff(poly, axis=0), axis=1); Ltot = float(seg.sum())
-    # local conditioning of every STRAIGHT point-to-point segment (QA #7802708173): a short unresolved segment can be masked in the
-    # spread of the sum by a long well-resolved one. Analytic wrap primitives are not tessellated here and are not tested this way.
+    # local conditioning of every path ELEMENT (QA #7802708173, #7804275587): a short unresolved element can be masked in the spread
+    # of the sum by a long well-resolved one. Elements are straight point-to-point segments AND point-wrap-point primitives; a wrap
+    # primitive is assessed by its own analytic length (exact geodesic, or the direct segment when disengaged), never by tessellated
+    # pieces. Hence a verified-inactive wrap leaves admissibility and the signed result identical to the same direct geometry.
     items = R['muscles'][mid]['path']; local = []; local_unresolved = False
-    for a, b in zip(items, items[1:]):
-        if isinstance(a, dict) or isinstance(b, dict): continue
-        def seglen(q, a=a, b=b):
-            P = rotate_bodies(pose, coord['bodies'], coord['point'], coord['dir'], q)
-            return float(np.linalg.norm(_w(P[R['points'][b]['body']], R['points'][b]['xyz']) - _w(P[R['points'][a]['body']], R['points'][a]['xyz'])))
-        rs = [-(seglen(h) - seglen(-h)) / (2 * h) for h in steps]; sp = float(np.ptp(rs))
-        bad = sp > 0.1 * abs(rs[-1]) + 1e-12
-        local.append(dict(segment=[a, b], r=rs[-1], spread=sp, length_m=seglen(0.0), resolved=not bad)); local_unresolved |= bad
+    X = lambda P, pid: _w(P[R['points'][pid]['body']], R['points'][pid]['xyz'])
+    i = 0
+    while i < len(items) - 1:
+        a = items[i]
+        if isinstance(items[i + 1], dict):
+            wid = items[i + 1]['wrap']; b = items[i + 2]; i += 2
+            def ellen(q, a=a, b=b, wid=wid):
+                P = rotate_bodies(pose, coord['bodies'], coord['point'], coord['dir'], q)
+                l, _, e = _wrap_segment(X(P, a), X(P, b), R['wraps'][wid], P[R['wraps'][wid]['body']]); return l, bool(e)
+        else:
+            b = items[i + 1]; wid = None; i += 1
+            def ellen(q, a=a, b=b):
+                P = rotate_bodies(pose, coord['bodies'], coord['point'], coord['dir'], q)
+                return float(np.linalg.norm(X(P, b) - X(P, a))), False
+        rs = []; eng = [ellen(0.0)[1]]
+        for h in steps:
+            (lp, ep), (lm, em) = ellen(h), ellen(-h); rs.append(-(lp - lm) / (2 * h)); eng += [ep, em]
+        sp = float(np.ptp(rs)); bad = sp > 0.1 * abs(rs[-1]) + 1e-12
+        local.append(dict(segment=[a, b], wrap=wid, engaged=(None if wid is None else ('always' if all(eng) else 'never' if not any(eng) else 'mixed')),
+                          r=rs[-1], spread=sp, length_m=ellen(0.0)[0], resolved=not bad)); local_unresolved |= bad
     status = 'OK'
     if Ltot <= 0 or seg.min() <= 1e-9 * max(Ltot, 1e-300): status = 'UNDEFINED_COLLAPSED_SEGMENT'
     elif eng_change: status = 'NONDIFFERENTIABLE_BRACKET'
