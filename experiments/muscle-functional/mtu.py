@@ -153,12 +153,24 @@ def moment_arm(R, mid, pose, coord, steps=(1e-2, 3e-3, 1e-3, 3e-4)):
     # conditioning (QA #7799777823 / #7801224383, NORD preflight 64425ac): a (near-)collapsed segment or a sum in which per-segment
     # rates cancel makes the finite answer unreliable even when the wrap flag is false; report it instead of a silent number.
     poly = f(0.0)[1]; seg = np.linalg.norm(np.diff(poly, axis=0), axis=1); Ltot = float(seg.sum())
+    # local conditioning of every STRAIGHT point-to-point segment (QA #7802708173): a short unresolved segment can be masked in the
+    # spread of the sum by a long well-resolved one. Analytic wrap primitives are not tessellated here and are not tested this way.
+    items = R['muscles'][mid]['path']; local = []; local_unresolved = False
+    for a, b in zip(items, items[1:]):
+        if isinstance(a, dict) or isinstance(b, dict): continue
+        def seglen(q, a=a, b=b):
+            P = rotate_bodies(pose, coord['bodies'], coord['point'], coord['dir'], q)
+            return float(np.linalg.norm(_w(P[R['points'][b]['body']], R['points'][b]['xyz']) - _w(P[R['points'][a]['body']], R['points'][a]['xyz'])))
+        rs = [-(seglen(h) - seglen(-h)) / (2 * h) for h in steps]; sp = float(np.ptp(rs))
+        bad = sp > 0.1 * abs(rs[-1]) + 1e-12
+        local.append(dict(segment=[a, b], r=rs[-1], spread=sp, length_m=seglen(0.0), resolved=not bad)); local_unresolved |= bad
     status = 'OK'
     if Ltot <= 0 or seg.min() <= 1e-9 * max(Ltot, 1e-300): status = 'UNDEFINED_COLLAPSED_SEGMENT'
     elif eng_change: status = 'NONDIFFERENTIABLE_BRACKET'
+    elif local_unresolved: status = 'UNRESOLVED_LOCAL_SEGMENT'
     elif abs(vals[-1]) < 10 * float(np.ptp(vals)): status = 'UNRESOLVED_STEP_SPREAD'
     return dict(r=(vals[-1] if status == 'OK' else None), r_raw=vals[-1], status=status, per_step=dict(zip(steps, vals)), spread=float(np.ptp(vals)),
-                nondifferentiable_bracket=bool(eng_change), min_segment_m=float(seg.min()), path_length_m=Ltot)
+                nondifferentiable_bracket=bool(eng_change), min_segment_m=float(seg.min()), path_length_m=Ltot, local_segments=local)
 
 # ---------------- Hill-type MTU interface (no invented parameters) ----------------
 HILL_FIELDS = ('Fmax', 'optimal_fiber_length', 'tendon_slack_length', 'pennation', 'activation_dynamics')
