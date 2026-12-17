@@ -150,7 +150,15 @@ def moment_arm(R, mid, pose, coord, steps=(1e-2, 3e-3, 1e-3, 3e-4)):
     vals = []; eng_change = False; e0 = f(0.0)[2]
     for h in steps:
         (lp, _, ep), (lm, _, em) = f(h), f(-h); vals.append(-(lp - lm) / (2 * h)); eng_change |= (ep != e0) or (em != e0)
-    return dict(r=vals[-1], per_step=dict(zip(steps, vals)), spread=float(np.ptp(vals)), nondifferentiable_bracket=bool(eng_change))
+    # conditioning (QA #7799777823 / #7801224383, NORD preflight 64425ac): a (near-)collapsed segment or a sum in which per-segment
+    # rates cancel makes the finite answer unreliable even when the wrap flag is false; report it instead of a silent number.
+    poly = f(0.0)[1]; seg = np.linalg.norm(np.diff(poly, axis=0), axis=1); Ltot = float(seg.sum())
+    status = 'OK'
+    if Ltot <= 0 or seg.min() <= 1e-9 * max(Ltot, 1e-300): status = 'UNDEFINED_COLLAPSED_SEGMENT'
+    elif eng_change: status = 'NONDIFFERENTIABLE_BRACKET'
+    elif abs(vals[-1]) < 10 * float(np.ptp(vals)): status = 'UNRESOLVED_STEP_SPREAD'
+    return dict(r=(vals[-1] if status == 'OK' else None), r_raw=vals[-1], status=status, per_step=dict(zip(steps, vals)), spread=float(np.ptp(vals)),
+                nondifferentiable_bracket=bool(eng_change), min_segment_m=float(seg.min()), path_length_m=Ltot)
 
 # ---------------- Hill-type MTU interface (no invented parameters) ----------------
 HILL_FIELDS = ('Fmax', 'optimal_fiber_length', 'tendon_slack_length', 'pennation', 'activation_dynamics')
