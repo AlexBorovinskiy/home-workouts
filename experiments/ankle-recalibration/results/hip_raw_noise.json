@@ -1,0 +1,36 @@
+{
+ "note": "Hip pre-rig overlap (-0.67 mm, raw VHM femur/pelvis pair, right): is its size within the resolution of the surfaces?\nCompares the 38 known raw crossing triangles (hip_raw_vs_rig_glideBs3.json) with (a) mesh edge length, (b) each surface's own\ndeviation from its least-squares sphere (head; acetabulum), (c) the joint-space distribution between them. A resolution\nargument, not a proof of cause: the donor's true cartilage space and the segmentation pipeline are not available.\nVHM Male CT: axial images at 1 mm intervals, 512 x 512 (NLM). Output: summary only (no coordinates).",
+ "overlap_mm": -0.67,
+ "ct_slice_interval_mm": 1.0,
+ "mesh_edge_mm": {
+  "crossing_median": 0.881508961498613,
+  "head_median": 0.8442197206235339
+ },
+ "head_sphere": {
+  "R_mm": 25.321074734116312,
+  "residual_sd_mm": 0.8106671334454862,
+  "residual_p95_mm": 0.8920588968654328,
+  "crossing_vertices_residual_mean_mm": 0.8150931742262001,
+  "crossing_vertices_residual_max_mm": 0.886047046791908
+ },
+ "acetabulum_sphere": {
+  "R_mm": 28.343792147228015,
+  "residual_sd_mm": 1.287540280303128,
+  "residual_p5_mm": -1.6709085068213074,
+  "crossing_vertices_residual_mean_mm": -0.7365446864550852,
+  "crossing_vertices_residual_min_mm": -0.805894193871115
+ },
+ "centre_offset_head_acetabulum_mm": 1.905358199909148,
+ "joint_space_vs_head_sphere_mm": {
+  "p5": 1.0260065650079473,
+  "median": 2.1263881179006026,
+  "p95": 6.155956713043176,
+  "min": 0.6646285019298106,
+  "n": 7468
+ },
+ "crossing_direction_world": {
+  "anterior": -0.7897993951213809,
+  "superior": 0.6042864197955339,
+  "lateral": -0.10514199121472181
+ }
+}
