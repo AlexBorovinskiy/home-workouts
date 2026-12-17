@@ -1,0 +1,664 @@
+{
+  "schema": "roadmap02.hip-export/1",
+  "scope": "right only, sampled export, no acceptance",
+  "leftIdentity": "UNKNOWN",
+  "cause": "UNKNOWN",
+  "clinicalClearance": "UNKNOWN",
+  "commits": {
+    "build": "56f095c74a9af70a5d6ab3796c7ba8d635734cc8",
+    "adapter": "db4d44f232530da61d390a6ef22261e0165674df",
+    "sourceCommit": "049a2611b435b381e3facdc54cf79068f8ba36cd",
+    "controller": "bf1f491c312fc58d7d38d792ac14e5fbd1aa0b7f",
+    "donorArrays": "b1b581763ff0e81d5fd57ceab7972d336b751d5d",
+    "hip": "169b76f07659ab42af49269371012bfa35414e73",
+    "axial": "6309a8e16901ff50dd711ded0eb6657ea7ecd2bf",
+    "rawReport": "5c84789fa9eeaca64e7957a07150fde54df587c4",
+    "knowledge": "9ba0c766f855013138648c22fa7631d1a0fddd11"
+  },
+  "sha256": {
+    "index.html": "75ef3967958504e4f8a411583840b359224365a1aa639e0ee80e22ce0401d5ff",
+    "replay-data.js": "bd0ed3a9191d32a681f2f06d1601d30298e33baa5cd34bdc0d8ae79f27dd25d0",
+    "viewer.js": "c9aaaccd60165ca0505f3034a27efa1a44dfe29f25fa7c58046bf3322abd0dec",
+    "three-offline.js": "1e71e71b8384bdd161d29b0ccb2663b81535612d55df393ed01a344a8aa9218b",
+    "ct-geometry-01.js": "07f5707270382f30ac787d85ccaaeba4065ef750f1efb35d573b7f2db84af821",
+    "ct-geometry-06.js": "4e04a8e635ba84c322ce6f05a23eb6adeacf25c0790a21aa12ba6d954feb554c",
+    "zip": "5af02516d1e3a4566272c5bb545b92b227893de697d6c4c78bb4b1b2f9495f56",
+    "femurPositions": "8b9067fa2cc5728c3d445601e8a4db446d5841a1259ff97976b9d086e60b9593",
+    "pelvisPositions": "b632ad973beca89142a3a8e30589db5d8567957cc973ec36d719368911ca3cc4"
+  },
+  "sourceBlobs": {
+    "femur_right_world.npy": "975900c5a5dcee93189d40e48779b01b8ac17ca2",
+    "hip_right_world.npy": "75b71cbc41dc6356ccbf505e986ee9ec1352ff71",
+    "manifest-world.json": "9f638ea45baffe6538cab58c19a8b9f34099caa4",
+    "ct-hip.zip": "a88327a5f35b842a85da965fc10cbfc29739636e",
+    "ct-bilateral-axial-track.json": "5340da57e39fb939b08fafeba86af2205f2d4530",
+    "tri_geom.py": "66c80325b61e0b3788d2bc7617f9534b7c9b8fdc",
+    "hip_mid_glideBs3soft_lp2.json": "d3bc2a965f403f43d0698f5731d83ff7db298ee4",
+    "hip_raw_vs_rig_glideBs3.json": "f317ede33f68b42231fba46a70a1511308ad0422",
+    "hip_tri_crossing_glideBs3.json": "fdf99fe810970c151fdc9d7fd5dfd6b18123c866",
+    "lumbopelvic_glideBs3soft_lp2.json": "bf1dc4766cb3c434503455a8b8e091ce81eee452",
+    "lumbopelvic_r5.json": "0de37631ba7479eb6f0c37a2c475519e8ebd4657",
+    "squat_frames_glideBs3soft.json": "a32b4f95139f226bc43dcde38c171bcc09d69156",
+    "squat_frames_glideBs3soft_mid.json": "00815dcc250e916aadca5744fffa4db29d8eda37",
+    "squat_frames_v5d_r5.json": "85bf52bb3bce6464895726c453cdebf07c8142df",
+    "symplane.json": "0f9949155f45655284edbd31d232cb93b840be0d",
+    "squat-r5-frontal-c05.zip": "bdb796e4981658004197f34541ecdd5084b69aea",
+    "build_sym.py": "d84b4cff7dd69a7b846a441f20508f4c5160881e",
+    "hip_mid.py": "3c5627a6506d3fb9eb57a0e28adad448c4b0b8b0",
+    "interp_mid.py": "6419a2af0622c19a1257be025c61a6321715ab09",
+    "lumbopelvic.py": "b023045934d5ea2cd32dbb85663b2bc06f183cae",
+    "squat_sym.py": "b192f1e5b5b8a3f149ee44a0cc259aaa3ac184e1",
+    "symmetric.py": "e27c863acda9f514d1df8a2257b900bb62ddf5e7"
+  },
+  "registration": {
+    "femurTriangles": 217404,
+    "pelvisTriangles": 201832,
+    "rawFemurFloat32Identical": true,
+    "rawPelvisInDifferentFrame": true,
+    "pelvisCornerCount": 605496,
+    "pelvisUniqueVertices": 100916,
+    "pelvisBidirectionalNearestMismatches": 0,
+    "minSecondMinusFirstMm": 0.12807396113507746,
+    "maxPelvisRegistrationResidualMm": 6.921670360601211e-05,
+    "reportedPatchF": {
+      "faceCount": 19,
+      "corners": 57,
+      "residualMm": 0.0,
+      "unique": 19
+    },
+    "reportedPatchP": {
+      "faceCount": 18,
+      "corners": 54,
+      "residualMm": 6.180452252706439e-05,
+      "unique": 18
+    },
+    "meshTopology": {
+      "F": {
+        "nUnique": 108704,
+        "nEdges": 326106,
+        "degenerate": 0,
+        "notPaired": 0,
+        "badOrientation": 0
+      },
+      "P": {
+        "nUnique": 100916,
+        "nEdges": 302748,
+        "degenerate": 0,
+        "notPaired": 0,
+        "badOrientation": 0
+      }
+    }
+  },
+  "checks": {
+    "controls": {
+      "crossing": 1,
+      "separatedOverlappingBoxes": 0,
+      "ordersChecked": 2
+    },
+    "rawDonorPairs": 38,
+    "rawPairsRecoveredById": 38,
+    "rawReportedFaces": {
+      "F": 19,
+      "P": 18
+    },
+    "rawLoops": 1,
+    "rawContourDiameterMm": 2.537686731214609,
+    "rawPoseWithExportBuffersPairs": 38,
+    "rawPoseWithExportBuffersContourDiameterMm": 2.5381886397315205,
+    "integerSignBoxTests": 130705,
+    "integerDisagreements": 0,
+    "parallelCandidatePairs": 0,
+    "wrongHitMultiplicity": 0,
+    "maxCentroidWindingRoundingError": 7.244596774444677e-16
+  },
+  "phaseChecks": {
+    "samples": 54,
+    "exactAB": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "alphaRoundTrip": 2.892130979148533e-14,
+    "appliedPhaseVsRequested": [
+      3.3306690738754696e-16,
+      1.1190731261146574e-13,
+      1.6345221290055314e-13
+    ],
+    "ascentVsDescent": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "differentTime": [
+      [
+        239.5,
+        1.9563879642392026,
+        1.9479299957667846
+      ],
+      [
+        240.5,
+        2.5436120357607974,
+        2.552070004233215
+      ]
+    ]
+  },
+  "summary": {
+    "uniquePoses": 13,
+    "withCrossing": 11,
+    "exactPairSetsWorldVsPelvic": 13,
+    "samePairSetsUnderMatrixChange": 13,
+    "samePairSetsUnderBothChanges": 12,
+    "samePairCountUnderBothChanges": 13,
+    "scalarMatches": 9,
+    "maxRelativeLinearAbs": 1.9043426835452237e-09,
+    "maxRelativeTranslationDeltaMm": 8.721132885870942e-05,
+    "maxRelativeFemurVertexDeltaMm": 8.721205125786773e-05,
+    "maxWorldVertexDeltaMm": {
+      "F": 1.036407484831447e-06,
+      "P": 0.00012069449658314672
+    }
+  },
+  "rows": [
+    {
+      "phase": 0.0,
+      "reversePhase": 480.0,
+      "depthMm": 0.0,
+      "tA_s": 0,
+      "tB_s": 0,
+      "reverse_tA_s": 4.5,
+      "reverse_tB_s": 4.5,
+      "pairs": 13,
+      "loops": 1,
+      "femurFaces": 6,
+      "pelvisFaces": 6,
+      "contourDiameterMm": 0.905011,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 2,
+        "P": 2
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 1
+      },
+      "inputPath": "key",
+      "inputPairs": 13,
+      "pairSymmetricDifference": 0,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 2.7755575615628914e-17,
+      "relativeMatrixTranslationDeltaMm": 1.895521144006409e-06,
+      "maxFemurVertexDeltaInPLocalMm": 1.8955211440705804e-06,
+      "signedVertexProxyMm": {
+        "gapRef": -0.48460499378359123,
+        "gapSource": -0.48460499378359123,
+        "gapExport": -0.48460499378359123
+      }
+    },
+    {
+      "phase": 66.5,
+      "reversePhase": 413.5,
+      "depthMm": 67.934129,
+      "tA_s": 0.559875798,
+      "tB_s": 0.559875798,
+      "reverse_tA_s": 3.940124202,
+      "reverse_tB_s": 3.940124202,
+      "pairs": 115,
+      "loops": 1,
+      "femurFaces": 58,
+      "pelvisFaces": 56,
+      "contourDiameterMm": 8.372773,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 0,
+        "P": 7
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 13
+      },
+      "inputPath": "publishedMid",
+      "inputPairs": 115,
+      "pairSymmetricDifference": 0,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 5.92037530111611e-12,
+      "relativeMatrixTranslationDeltaMm": 6.778020711790101e-05,
+      "maxFemurVertexDeltaInPLocalMm": 6.77807444873379e-05,
+      "signedVertexProxyMm": {
+        "gapRef": -0.6664247894548985,
+        "gapSource": -0.6664247894548985,
+        "gapExport": -0.6664247894548985
+      }
+    },
+    {
+      "phase": 70.0,
+      "reversePhase": 410.0,
+      "depthMm": 75.239629,
+      "tA_s": 0.587389452,
+      "tB_s": 0.587389452,
+      "reverse_tA_s": 3.912610548,
+      "reverse_tB_s": 3.912610548,
+      "pairs": 112,
+      "loops": 1,
+      "femurFaces": 53,
+      "pelvisFaces": 59,
+      "contourDiameterMm": 8.240636,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 0,
+        "P": 4
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 18
+      },
+      "inputPath": "key",
+      "inputPairs": 112,
+      "pairSymmetricDifference": 0,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 0.0,
+      "relativeMatrixTranslationDeltaMm": 4.167083834838567e-05,
+      "maxFemurVertexDeltaInPLocalMm": 4.167083834838567e-05,
+      "signedVertexProxyMm": {
+        "gapRef": -0.6243885008550322,
+        "gapSource": -0.6243885008550322,
+        "gapExport": -0.6243885008550322
+      }
+    },
+    {
+      "phase": 70.25,
+      "reversePhase": 409.75,
+      "depthMm": 75.790306,
+      "tA_s": 0.589414394,
+      "tB_s": 0.589414394,
+      "reverse_tA_s": 3.910585606,
+      "reverse_tB_s": 3.910585606,
+      "pairs": 112,
+      "loops": 1,
+      "femurFaces": 53,
+      "pelvisFaces": 59,
+      "contourDiameterMm": 8.217266,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 0,
+        "P": 4
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 18
+      },
+      "inputPath": "derivedQuarter",
+      "inputPairs": 112,
+      "pairSymmetricDifference": 2,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 1.8478163443802487e-09,
+      "relativeMatrixTranslationDeltaMm": 5.91934232292985e-05,
+      "maxFemurVertexDeltaInPLocalMm": 5.923842024295124e-05,
+      "signedVertexProxyMm": null
+    },
+    {
+      "phase": 70.5,
+      "reversePhase": 409.5,
+      "depthMm": 76.340983,
+      "tA_s": 0.591439337,
+      "tB_s": 0.591439337,
+      "reverse_tA_s": 3.908560663,
+      "reverse_tB_s": 3.908560663,
+      "pairs": 114,
+      "loops": 1,
+      "femurFaces": 53,
+      "pelvisFaces": 60,
+      "contourDiameterMm": 8.20609,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 0,
+        "P": 3
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 18
+      },
+      "inputPath": "publishedMid",
+      "inputPairs": 114,
+      "pairSymmetricDifference": 0,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 5.897393684506369e-12,
+      "relativeMatrixTranslationDeltaMm": 6.985812464518327e-05,
+      "maxFemurVertexDeltaInPLocalMm": 6.985865651534948e-05,
+      "signedVertexProxyMm": {
+        "gapRef": -0.5960117448507194,
+        "gapSource": -0.5960117448507194,
+        "gapExport": -0.5960117448507194
+      }
+    },
+    {
+      "phase": 70.75,
+      "reversePhase": 409.25,
+      "depthMm": 76.89166,
+      "tA_s": 0.59346428,
+      "tB_s": 0.59346428,
+      "reverse_tA_s": 3.90653572,
+      "reverse_tB_s": 3.90653572,
+      "pairs": 111,
+      "loops": 1,
+      "femurFaces": 53,
+      "pelvisFaces": 58,
+      "contourDiameterMm": 8.197787,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 0,
+        "P": 0
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 18
+      },
+      "inputPath": "derivedQuarter",
+      "inputPairs": 111,
+      "pairSymmetricDifference": 0,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 1.8544812352416784e-09,
+      "relativeMatrixTranslationDeltaMm": 5.933237647648927e-05,
+      "maxFemurVertexDeltaInPLocalMm": 6.0255137410473094e-05,
+      "signedVertexProxyMm": null
+    },
+    {
+      "phase": 71.0,
+      "reversePhase": 409.0,
+      "depthMm": 77.442337,
+      "tA_s": 0.595489222,
+      "tB_s": 0.595489222,
+      "reverse_tA_s": 3.904510778,
+      "reverse_tB_s": 3.904510778,
+      "pairs": 111,
+      "loops": 1,
+      "femurFaces": 53,
+      "pelvisFaces": 57,
+      "contourDiameterMm": 8.191456,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 0,
+        "P": 0
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 18
+      },
+      "inputPath": "key",
+      "inputPairs": 111,
+      "pairSymmetricDifference": 0,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 0.0,
+      "relativeMatrixTranslationDeltaMm": 4.2070829901606694e-05,
+      "maxFemurVertexDeltaInPLocalMm": 4.2070829901606694e-05,
+      "signedVertexProxyMm": {
+        "gapRef": -0.668821351333822,
+        "gapSource": -0.668821351333822,
+        "gapExport": -0.668821351333822
+      }
+    },
+    {
+      "phase": 71.25,
+      "reversePhase": 408.75,
+      "depthMm": 78.004916,
+      "tA_s": 0.597536304,
+      "tB_s": 0.597536304,
+      "reverse_tA_s": 3.902463696,
+      "reverse_tB_s": 3.902463696,
+      "pairs": 111,
+      "loops": 1,
+      "femurFaces": 53,
+      "pelvisFaces": 57,
+      "contourDiameterMm": 8.183824,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 0,
+        "P": 0
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 18
+      },
+      "inputPath": "derivedQuarter",
+      "inputPairs": 111,
+      "pairSymmetricDifference": 0,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 1.8976256122016366e-09,
+      "relativeMatrixTranslationDeltaMm": 5.942810436043612e-05,
+      "maxFemurVertexDeltaInPLocalMm": 5.9473481524529774e-05,
+      "signedVertexProxyMm": null
+    },
+    {
+      "phase": 71.5,
+      "reversePhase": 408.5,
+      "depthMm": 78.567496,
+      "tA_s": 0.599583386,
+      "tB_s": 0.599583386,
+      "reverse_tA_s": 3.900416614,
+      "reverse_tB_s": 3.900416614,
+      "pairs": 111,
+      "loops": 1,
+      "femurFaces": 53,
+      "pelvisFaces": 58,
+      "contourDiameterMm": 8.176111,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 0,
+        "P": 0
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 18
+      },
+      "inputPath": "publishedMid",
+      "inputPairs": 111,
+      "pairSymmetricDifference": 0,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 5.891842569383243e-12,
+      "relativeMatrixTranslationDeltaMm": 7.002586223069638e-05,
+      "maxFemurVertexDeltaInPLocalMm": 7.00263961404326e-05,
+      "signedVertexProxyMm": {
+        "gapRef": -0.6473414863887558,
+        "gapSource": -0.6473414863887558,
+        "gapExport": -0.6473414863887558
+      }
+    },
+    {
+      "phase": 71.75,
+      "reversePhase": 408.25,
+      "depthMm": 79.130076,
+      "tA_s": 0.601630468,
+      "tB_s": 0.601630468,
+      "reverse_tA_s": 3.898369532,
+      "reverse_tB_s": 3.898369532,
+      "pairs": 113,
+      "loops": 1,
+      "femurFaces": 55,
+      "pelvisFaces": 58,
+      "contourDiameterMm": 8.169423,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 0,
+        "P": 0
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 18
+      },
+      "inputPath": "derivedQuarter",
+      "inputPairs": 113,
+      "pairSymmetricDifference": 0,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 1.9043426835452237e-09,
+      "relativeMatrixTranslationDeltaMm": 5.956821376559287e-05,
+      "maxFemurVertexDeltaInPLocalMm": 6.050618709875294e-05,
+      "signedVertexProxyMm": null
+    },
+    {
+      "phase": 72.0,
+      "reversePhase": 408.0,
+      "depthMm": 79.692656,
+      "tA_s": 0.603677549,
+      "tB_s": 0.603677549,
+      "reverse_tA_s": 3.896322451,
+      "reverse_tB_s": 3.896322451,
+      "pairs": 114,
+      "loops": 1,
+      "femurFaces": 56,
+      "pelvisFaces": 58,
+      "contourDiameterMm": 8.168291,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 0,
+        "P": 0
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 18
+      },
+      "inputPath": "key",
+      "inputPairs": 114,
+      "pairSymmetricDifference": 0,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 0.0,
+      "relativeMatrixTranslationDeltaMm": 4.2471728548042025e-05,
+      "maxFemurVertexDeltaInPLocalMm": 4.2471728548042025e-05,
+      "signedVertexProxyMm": {
+        "gapRef": -0.5858890679983674,
+        "gapSource": -0.5858890679983674,
+        "gapExport": -0.5858890679983674
+      }
+    },
+    {
+      "phase": 239.5,
+      "reversePhase": 240.5,
+      "depthMm": 425.027995,
+      "tA_s": 1.956387964,
+      "tB_s": 1.947929996,
+      "reverse_tA_s": 2.543612036,
+      "reverse_tB_s": 2.552070004,
+      "pairs": 0,
+      "loops": 0,
+      "femurFaces": 0,
+      "pelvisFaces": 0,
+      "contourDiameterMm": null,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 0,
+        "P": 0
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 0
+      },
+      "inputPath": "publishedMid",
+      "inputPairs": 0,
+      "pairSymmetricDifference": 0,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 5.365596855710919e-12,
+      "relativeMatrixTranslationDeltaMm": 8.721132885870942e-05,
+      "maxFemurVertexDeltaInPLocalMm": 8.721205125786773e-05,
+      "signedVertexProxyMm": {
+        "gapRef": 0.21843763412012238,
+        "gapSource": 0.21843763412012238,
+        "gapExport": 0.21843763412012238
+      }
+    },
+    {
+      "phase": 240.0,
+      "reversePhase": null,
+      "depthMm": 425.944327,
+      "tA_s": 2,
+      "tB_s": 2,
+      "pairs": 0,
+      "loops": 0,
+      "femurFaces": 0,
+      "pelvisFaces": 0,
+      "contourDiameterMm": null,
+      "commonRawPairs": 0,
+      "rawFacesCut": {
+        "F": 0,
+        "P": 0
+      },
+      "rawFaceCentroidsInsideOther": {
+        "F": 0,
+        "P": 0
+      },
+      "inputPath": "key",
+      "inputPairs": 0,
+      "pairSymmetricDifference": 0,
+      "matrixOnlySymmetricDifference": 0,
+      "relativeMatrixMaxLinearElementDelta": 0.0,
+      "relativeMatrixTranslationDeltaMm": 8.371934703104674e-05,
+      "maxFemurVertexDeltaInPLocalMm": 8.371934703104674e-05,
+      "signedVertexProxyMm": {
+        "gapRef": 0.23839672816544843,
+        "gapSource": 0.23839672816544843,
+        "gapExport": 0.23839672816544843
+      }
+    }
+  ],
+  "phase70p25": {
+    "EE-QE": {
+      "shared": 112,
+      "onlyA": 0,
+      "onlyB": 0,
+      "changedSegmentLengthsMm": [
+        [],
+        []
+      ],
+      "maxEndpointToOtherSegmentsMm": 0.00011097324870623273
+    },
+    "ER-QR": {
+      "shared": 112,
+      "onlyA": 0,
+      "onlyB": 0,
+      "changedSegmentLengthsMm": [
+        [],
+        []
+      ],
+      "maxEndpointToOtherSegmentsMm": 0.00011096740722033837
+    },
+    "EE-ER": {
+      "shared": 111,
+      "onlyA": 1,
+      "onlyB": 1,
+      "changedSegmentLengthsMm": [
+        [
+          2.4349044021637427e-05
+        ],
+        [
+          1.7826196993529485e-05
+        ]
+      ],
+      "maxEndpointToOtherSegmentsMm": 0.00016721757091046378
+    },
+    "QE-QR": {
+      "shared": 111,
+      "onlyA": 1,
+      "onlyB": 1,
+      "changedSegmentLengthsMm": [
+        [
+          5.339007753927189e-09
+        ],
+        [
+          4.609819729484064e-05
+        ]
+      ],
+      "maxEndpointToOtherSegmentsMm": 0.0001672126113342649
+    },
+    "EE-QR": {
+      "shared": 111,
+      "onlyA": 1,
+      "onlyB": 1,
+      "changedSegmentLengthsMm": [
+        [
+          2.4349044021637427e-05
+        ],
+        [
+          4.609819729484064e-05
+        ]
+      ],
+      "maxEndpointToOtherSegmentsMm": 0.00022042215938979835
+    }
+  }
+}
