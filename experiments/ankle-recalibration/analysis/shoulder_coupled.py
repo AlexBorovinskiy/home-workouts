@@ -1,7 +1,7 @@
 """P0 SHOULDER-01 (owner #7809709734, Codex contract shoulder01.coupled/1 #7809833957): coupled shoulder girdle + arms and
 the re-solved trunk/balance on the B-s3soft + LP2 control. kind = "sensitivity" until GH0 is accepted (ANATOMY/QA).
 
-Inputs (nothing modified):
+Inputs (nothing modified; PROFILE=soft (B-s3soft+LP2, 481 keys) or par (B-s3soft-par+LP2, 571 keys)):
   BASE_DIR    extracted B-s3soft + LP2 control, reproduced from git with bs3soft.build at 56f095c
               (replay-data.js SHA-256 must equal bd0ed3a9...; checked)
   BUILDER_DIR a clean checkout of 56f095c (c07s/c07 builders: pose_change, c05 registration) - used to recompute the trunk
@@ -20,7 +20,7 @@ Model (per side, in the sternum-mesh frame; the girdle is rigid with the sternum
   balance: the arm translation (sagittal part, mean of both sides, in the thorax frame) is fed per row into the lumbopelvic
   solver (pelvis unchanged by construction, lumbar re-solved for COM over support); iterated to a fixed point; then the
   articulated full-body COP (fullbody_cop) with both spin brackets.
-Output (private): shoulder01.coupled/1 JSON, 481 rows, deltas D (column-major, world of the control key -> world of the
+Output (private): shoulder01.coupled/1 JSON, one row per control key, deltas D (column-major, world of the control key -> world of the
 candidate key, M_new = D @ M_base). Public: summary only (no rows, no geometry).
 """
 import os, sys, json, hashlib, importlib.util, subprocess
@@ -31,10 +31,17 @@ sys.path.insert(0, os.path.abspath(os.path.join(ROOT, '..', 'physics')))
 BASE_DIR = os.environ.get('BASE_DIR', '/tmp/bspriv/x'); BUILDER_DIR = os.environ.get('BUILDER_DIR', '/tmp/bsw')
 RHYTHM_GAIN = float(os.environ.get('RHYTHM_GAIN', '1.0')); TILT_SLOPE = 0.12
 SC_SLOPE = dict(ret=2.824 / 40, elev=2.224 / 40, axial=8.296 / 40)
-BASE_REPLAY_SHA = 'bd0ed3a9191d32a681f2f06d1601d30298e33baa5cd34bdc0d8ae79f27dd25d0'
-PINS = dict(squat_frames=('squat_frames_glideBs3soft.json', 'a32b4f95139f226bc43dcde38c171bcc09d69156'),
-            trunk_arms=('trunk_arms_glideBs3soft.json', '8bdba06ec201bf730e5530a4a7f48571bb10c9a9'),
-            lumbopelvic=('lumbopelvic_glideBs3soft_lp2.json', 'bf1dc4766cb3c434503455a8b8e091ce81eee452'))
+PROFILES = dict(
+    soft=dict(base='bd0ed3a9191d32a681f2f06d1601d30298e33baa5cd34bdc0d8ae79f27dd25d0', builder='56f095c74a9af70a5d6ab3796c7ba8d635734cc8',
+              pins=dict(squat_frames=('squat_frames_glideBs3soft.json', 'a32b4f95139f226bc43dcde38c171bcc09d69156'),
+                        trunk_arms=('trunk_arms_glideBs3soft.json', '8bdba06ec201bf730e5530a4a7f48571bb10c9a9'),
+                        lumbopelvic=('lumbopelvic_glideBs3soft_lp2.json', 'bf1dc4766cb3c434503455a8b8e091ce81eee452'))),
+    par=dict(base='d7bbda7e7f5c13cee52cf670ec9ba0e657feba956e6c377d794a8bc01c08d662', builder='368d3b457df0e29b4f6a1fcdadd59a3671d813f2',
+             pins=dict(squat_frames=('squat_frames_glideBs3par.json', '643b9b0ca99fe01cfcf00577054637bb0aa9ea2f'),
+                       trunk_arms=('trunk_arms_glideBs3par.json', '183cf8ec791235d2ee717efc020c150ad0237bbd'),
+                       lumbopelvic=('lumbopelvic_glideBs3par_lp2.json', '25e3f991596a0315fa88af70d2e71460b161cb2f'))))
+PROFILE = os.environ.get('PROFILE', 'soft'); _PR = PROFILES[PROFILE]
+BASE_REPLAY_SHA = _PR['base']; PINS = _PR['pins']; BUILDER_COMMIT = _PR['builder']
 ST = 159                                          # sternum mesh slot
 SLOTS = dict(L=dict(C=129, S=130, H=42, radius=43, ulna=44, K=list(range(45, 72))), R=dict(C=131, S=132, H=72, radius=73, ulna=74, K=list(range(75, 102))))
 LUMBAR = {'L%d' % k: 101 + k for k in range(1, 6)}   # lumbar1..5 = 102..106
@@ -145,7 +152,8 @@ def main():
     for k, (f, oid) in PINS.items(): assert gitblob(raw[k]) == oid, 'input blob mismatch: ' + f
     legs = json.loads(raw['squat_frames'])['frames']; TA = json.loads(raw['trunk_arms']); LPD = json.loads(raw['lumbopelvic'])
     trunk_rows = [r for r in TA['rows'] if r['schedule'] == 'arms_forward_ramp']; lp0 = LPD['rows']['candidate']; geom = LPD['params']['geometry']
-    assert len(legs) == len(trunk_rows) == len(lp0) == NF == 481
+    assert len(legs) == len(trunk_rows) == len(lp0) == NF
+    HOLD = [i for i, f in enumerate(RP['frames']) if f.get('holdUntil') is not None]; assert len(HOLD) == 1; HOLD = HOLD[0]
     B = load_builder(); TRUNK_IDX = [i for i, m in enumerate(RP['meshes']) if i >= 42 and m['group'] not in ('arm', 'hand', 'pelvis') and not json.loads(m['id'])[2].startswith('lumbar') and json.loads(m['id'])[2] != 'sacrum']
     idx = TRUNK_IDX + list(LUMBAR.values())
     # (a) the builder mapping reproduces the control replay
@@ -219,7 +227,7 @@ def main():
             Da = T4(d['ghw_new'] - sd.gh_world_base(fi)); hand[s].append(float(np.linalg.norm(d['shift']) * 1000))
             delta[s] = dict(C=Dg(d['c']['Gc']), S=Dg(d['c']['Gs']), H=Da, radius=Da, ulna=Da, K=Da)
         cm = lambda A: [float(v) for v in A.T.ravel()]
-        row = dict(t=RP['frames'][fi]['t'], phase='descent' if fi <= 240 else 'ascent', pelvisDropMm=RP['frames'][fi]['pelvisDropMm'],
+        row = dict(t=RP['frames'][fi]['t'], phase='descent' if fi <= HOLD else 'ascent', pelvisDropMm=RP['frames'][fi]['pelvisDropMm'],
                    trunkDeg=lp[fi]['trunk_up_deg'], lumbarFlexDeg=lp[fi]['lumbar_flex_deg'],
                    delta={k: (cm(v) if not isinstance(v, dict) else {kk: cm(vv) for kk, vv in v.items()}) for k, v in delta.items()})
         if RP['frames'][fi].get('holdUntil') is not None: row['holdUntil'] = RP['frames'][fi]['holdUntil']
@@ -231,11 +239,11 @@ def main():
     tests = dict(control_replay_sha256=True, input_blobs=True,
                  builder_reproduces_control_max_abs=float(rep), girdle_rigid_with_sternum_in_control_max_abs=float(rigid),
                  lumbopelvic_reproduces_lp2_with_zero_anchor_deg=float(lp_repro), fixed_point_lumbar_change_deg=hist,
-                 rows_481=len(frames) == 481, hold_only_on_240=[i for i, r in enumerate(frames) if 'holdUntil' in r] == [240],
+                 rows_match_replay=len(frames) == NF, n_rows=NF, single_hold_at_key=[i for i, r in enumerate(frames) if 'holdUntil' in r] == [HOLD], hold_key=HOLD,
                  stance_row0_identity=is_I(frames[0]), return_row480_identity=is_I(frames[-1]), all_deltas_rigid=all(rigid_ok(v) for v in allD),
                  sign_checks={s: sides[s].sign_checks() for s in 'LR'},
-                 head_in_glenoid_by_construction=True)
-    assert rep < 1e-9 and rigid < 1e-12 and lp_repro < 1e-9 and tests['rows_481'] and tests['hold_only_on_240'] and tests['all_deltas_rigid']
+                 candidate_anchor_fixed_relative_to_scapula_by_construction=True)
+    assert rep < 1e-9 and rigid < 1e-12 and lp_repro < 1e-9 and tests['rows_match_replay'] and tests['single_hold_at_key'] and tests['all_deltas_rigid']
     kind = 'sensitivity'
     assumptions = ['GH = sphere-fit centre of the proximal AAH humerus (309 vertices; candidate, not the accepted GH0)',
                    'SC/AC = clavicle PCA extremes; AI/AA/TS from the scapula mesh by extreme-point rules (candidate landmarks)',
@@ -249,9 +257,9 @@ def main():
     src = subprocess.run(['git', '-C', HERE, 'log', '-1', '--format=%H', '--', os.path.basename(__file__)], capture_output=True, text=True).stdout.strip()   # last commit of THIS generator (stable across unrelated commits)
     assert len(src) == 40 and not subprocess.run(['git', '-C', HERE, 'status', '--porcelain', '--', os.path.basename(__file__)], capture_output=True, text=True).stdout.strip(), 'commit the generator before producing rows'
     out = dict(schema='shoulder01.coupled/1', kind=kind, baseReplaySha256=BASE_REPLAY_SHA, sourceCommit=src,
-               inputs={'replay-data.js': BASE_REPLAY_SHA, **{f: oid for (f, oid) in PINS.values()}, 'builder': '56f095c74a9af70a5d6ab3796c7ba8d635734cc8'},
+               inputs={'replay-data.js': BASE_REPLAY_SHA, **{f: oid for (f, oid) in PINS.values()}, 'builder': BUILDER_COMMIT},
                assumptions=assumptions, balance=balance, frames=frames)
-    summary = dict(kind=kind, rhythm_gain=RHYTHM_GAIN, tests=tests, balance=dict(candidate=bal, control=bal_control),
+    summary = dict(kind=kind, profile=PROFILE, rhythm_gain=RHYTHM_GAIN, tests=tests, balance=dict(candidate=bal, control=bal_control),
                    hand_shift_mm={s: dict(max=max(hand[s]), bottom=hand[s][bot], stance=hand[s][0], ret=hand[s][-1]) for s in 'LR'},
                    control_head_vs_scapula_max_mm=base_head_vs_scapula,
                    lumbar_change_deg=dict(min=min(lum_change), max=max(lum_change), bottom=lum_change[bot]),
@@ -260,8 +268,8 @@ def main():
     return out, summary
 
 if __name__ == '__main__':
-    out, summary = main(); priv = os.environ.get('OUT_PRIVATE', '/tmp/scpriv/shoulder01_coupled_gain%s.json' % os.environ.get('RHYTHM_GAIN', '1.0'))
+    out, summary = main(); priv = os.environ.get('OUT_PRIVATE', '/tmp/scpriv/shoulder01_coupled_%s_gain%s.json' % (PROFILE, os.environ.get('RHYTHM_GAIN', '1.0')))
     os.makedirs(os.path.dirname(priv), exist_ok=True); b = json.dumps(out, separators=(',', ':'), allow_nan=False).encode(); open(priv, 'wb').write(b)
     summary['private_json_sha256'] = hashlib.sha256(b).hexdigest(); summary['private_json_bytes'] = len(b)
-    pub = os.path.join(ROOT, 'results', 'shoulder01_coupled_summary_gain%s.json' % os.environ.get('RHYTHM_GAIN', '1.0'))
+    pub = os.path.join(ROOT, 'results', ('shoulder01_coupled_summary_gain%s.json' if PROFILE == 'soft' else 'shoulder01_coupled_summary_' + PROFILE + '_gain%s.json') % os.environ.get('RHYTHM_GAIN', '1.0'))
     json.dump(summary, open(pub, 'w'), indent=1, default=float); print(json.dumps(summary, indent=1, default=float)[:4000])
