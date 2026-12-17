@@ -1,0 +1,21 @@
+control_95_5             pelvis peak  28.1 @ 1.00  bottom  28.1  retro  0.0 | lumbar bottom   1.9 | trunk_up  29.9 | hip max 116.7 | com res 8.1e-11 mm | step 0.21
+candidate                pelvis peak  22.3 @ 0.71  bottom  22.0  retro  0.3 | lumbar bottom  11.9 | trunk_up  33.9 | hip max 110.6 | com res 7.9e-11 mm | step 0.21
+changed_input_peak0.5_R3 pelvis peak  20.2 @ 0.56  bottom  17.6  retro  2.6 | lumbar bottom  19.4 | trunk_up  37.0 | hip max 106.2 | com res 8.2e-11 mm | step 0.21
+negative_peak0.2_R8      pelvis peak  14.5 @ 0.26  bottom   6.9  retro  7.6 | lumbar bottom  38.0 | trunk_up  44.9 | hip max  95.5 | com res 7.7e-11 mm | step 0.38
+contact control_95_5 articular min gap -0.64 mm | extra-articular min clearance 1.9 mm (bottom 1.9)
+contact candidate articular min gap -0.67 mm | extra-articular min clearance 3.7 mm (bottom 3.7)
+contact changed_input_peak0.5_R3 articular min gap -0.67 mm | extra-articular min clearance 5.1 mm (bottom 5.1)
+TEST control_reproduces_95_5 True
+TEST stance_and_return_zero False
+TEST cycle_closed_stance_equals_return True
+TEST stance_input_trunk_pitch_deg 0.1972952971620996
+TEST balance_residual_below_0.01mm True
+TEST continuity_step_below_1deg True
+TEST pelvis_peak_in_55_80pct True
+TEST pelvis_retroversion_within_limit True
+TEST lumbar_bottom_in_8_15 True
+TEST hand_path_change_vs_control_mm 9.483634196342082
+TEST articular_gap_not_worse_than_control True
+TEST extra_articular_clearance_not_worse_than_control True
+TEST changed_input_responds True
+TEST negative_control_flagged True
