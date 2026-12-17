@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Правая вертлужная впадина · ROADMAP-02</title>
+<style>
+:root {color-scheme:dark;--ink:#eef5f6;--muted:#a2b6c4;--line:#2e4250;--panel:#12212d;
+  --teal:#71e5cf;--bg:#0a141e;--canvas:#0c1924;--inner:#44dac0;--outer:#ff9e64;--unknown:#c9a4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input{font:inherit}
+button,select{border:1px solid var(--line);border-radius:8px;background:#1a2b38;color:inherit;padding:8px 11px;cursor:pointer;line-height:1.3}
+button:hover:not(:disabled),select:hover:not(:disabled){background:#263d4d;border-color:#547082}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button:disabled,select:disabled{cursor:default;opacity:.44}
+button[aria-pressed=true]{color:var(--teal);background:#133c40;border-color:#398b84}
+button.primary{background:var(--teal);color:#092d2b;border-color:transparent;font-weight:700;padding:11px 17px}
+button.primary:hover:not(:disabled){background:#99f5e3}
+button.flat{background:none;color:#c2d2dc}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+h1{font-size:clamp(17px,2vw,23px);line-height:1.25;letter-spacing:-.5px}
+h2{font-size:16px;font-weight:620}
+small,.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.eyebrow{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:1.6px;color:var(--teal);text-transform:uppercase}
+.row,.top,.group,.split,label.toggle{display:flex;align-items:center;gap:10px}
+.split,.top,label.toggle{justify-content:space-between}
+.top{padding:15px 22px;border-bottom:1px solid var(--line);background:#0e1b26}
+.brand{color:var(--teal);flex:none;margin-right:5px}
+.readout{font:13px/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:7px;color:var(--teal);border-radius:30px;border:1px solid #2d5557;padding:6px 12px;font-size:12px;white-space:nowrap}
+.pill:before,.dot{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
+#start{display:grid;place-items:center;padding:36px 18px;min-height:calc(100svh - 82px);background:radial-gradient(ellipse at 50% 15%,#18313f,transparent 72%)}
+.open{width:min(570px,100%);padding:clamp(22px,5vw,42px);border-radius:18px;border:1px solid #37515f;background:#11222fec;box-shadow:0 25px 80px #030b1255}
+.open h2{font-size:26px;letter-spacing:-.7px;line-height:1.25;margin:8px 0 14px}
+.open p{color:#bdd0db;margin:13px 0}
+.filebox{border:1px dashed #4f7881;border-radius:12px;padding:20px;margin:24px 0 16px;text-align:center;background:#0c1925}
+.filebox button{min-width:180px;margin-bottom:12px}
+#feedback{min-height:20px;margin:0;color:var(--teal)}
+#feedback.error{color:#ffb599}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 319px;gap:14px;padding:14px;max-width:2048px;margin:auto}
+.scene,.tools{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.scene{position:sticky;align-self:start;top:12px;display:flex;flex-direction:column;min-height:460px;height:calc(100svh - 108px)}
+.bar{padding:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.bar .group{gap:6px;flex-wrap:wrap}
+.group button{padding:7px 10px;font-size:13px;font-weight:570}
+#stage{isolation:isolate;position:relative;background:var(--canvas);overflow:hidden;flex:auto;min-height:300px}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:crosshair;user-select:none}
+canvas.dragging{cursor:grabbing}
+.floating{position:absolute;pointer-events:none;background:#07131ddb;padding:6px 9px;border:1px solid #314353;border-radius:7px;font-size:12px}
+#camera{left:12px;top:12px}
+#poseInfo{right:12px;top:12px}
+#scale{left:12px;bottom:12px;text-align:center}
+#ruler{margin:3px auto 1px;height:5px;border:1px solid;border-top:none;display:block}
+#zoomBox{right:12px;bottom:12px;position:absolute;display:flex;align-items:center;gap:3px;border-radius:9px;background:#0d1a25ee;border:1px solid #3a505e}
+#zoomBox button{font-size:18px;padding:6px 12px;border:0;background:transparent}
+#zoomBox button:hover{background:#304757}
+#zoom{min-width:52px;text-align:center}
+#help{padding:10px 14px;border-top:1px solid var(--line)}
+.tools{align-self:start}
+section.block{padding:15px 16px;border-bottom:1px solid var(--line)}
+section.block:last-child{border:none}
+.block h2{margin-bottom:11px}
+#poses{gap:5px;margin-bottom:13px}
+#poses button{flex:1;white-space:nowrap;padding:8px 5px}
+label.toggle{padding:5px 0;cursor:pointer}
+input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px;margin:0}
+.toggle .dot{margin-right:7px}
+#selection{border-radius:9px;background:#0c1a24;padding:10px 12px;min-height:70px;margin:10px 0}
+#picked{font-size:15px;color:#ffe693}
+#hint{margin-top:3px;display:block}
+#focus{padding:5px 8px;font-size:12px}
+.mark{display:flex;align-items:center;gap:10px;margin:7px 0;width:100%;text-align:left;padding:9px 11px}
+.mark .readout{margin-left:auto}
+kbd{font:11px ui-monospace,monospace;color:#b0c5d1;border:1px solid #466173;padding:2px 4px;border-radius:4px}
+.mark[aria-pressed=true]{background:#203b47;color:var(--ink);border-color:var(--label)}
+.mark .dot{color:var(--label);width:10px;height:10px}
+.actions{margin-top:10px;gap:6px}
+.actions button{flex:1;font-size:13px;padding:8px 4px}
+#reviewer{font-size:13px;padding:6px 8px}
+#export{width:100%;margin:12px 0 8px}
+#status{color:#b4c8d5;display:block;min-height:18px;overflow-wrap:anywhere}
+#status.error{color:#ffb599}
+@media(min-width:950px) and (max-height:820px){
+ .top{padding:10px 18px}.scene{height:calc(100svh - 92px)}
+ section.block{padding:10px 14px}.block h2{margin-bottom:7px}
+ label.toggle{padding:3px 0}#selection{margin:6px 0;padding:7px 10px;min-height:62px}
+ .mark{margin:5px 0;padding:7px 9px}#poses{margin-bottom:7px}#export{margin:8px 0 5px}
+}
+@media(max-width:949px){
+ #app{grid-template-columns:1fr;padding:9px;gap:9px}.scene{position:relative;top:0;height:65svh;min-height:480px}
+ .tools{display:grid;grid-template-columns:1fr 1fr}.block:nth-child(2){grid-row:span 2;border-left:1px solid var(--line)}
+}
+@media(max-width:640px){
+ .top{padding:12px}.brand,.pill,.bar .eyebrow{display:none}.tools{display:block}
+ #poseInfo{top:46px;right:auto;left:12px}.bar{padding:8px;gap:5px}.group button{font-size:12px;padding:7px}
+ .bar .group{gap:4px}.bar button.flat{font-size:12px}.scene{height:70svh;min-height:445px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <svg class="brand" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M19 3 4 12v16l15 9 16-9V12Z"/><path d="m4 12 15 9 16-9M19 21v16M11 8l16 9v15M11 32V17l16-9" opacity=".48"/>
+      <circle cx="19" cy="21" r="3.7" fill="currentColor" stroke="none"/>
+    </svg>
+    <div><div class="eyebrow">ROADMAP-02 · Осмотр 3D</div><h1>Правая вертлужная впадина</h1></div>
+  </div>
+  <span class="pill" id="verified">Локальный режим</span>
+</header>
+<main id="start">
+  <div class="open">
+    <div class="eyebrow">P128 · F19 &nbsp; / &nbsp; Правая сторона</div>
+    <h2>Откройте контрольную модель</h2>
+    <p>Для ручной разметки нужен исходный архив <strong>B-s3soft-LP2-3D-AB.zip</strong>. Оставьте его упакованным.</p>
+    <div class="filebox">
+      <button class="primary" id="choose">Выбрать ZIP</button>
+      <input id="archive" type="file" accept=".zip,application/zip" hidden autocomplete="off">
+      <p id="feedback" role="status" class="readout">SHA-256 · 5af02516…f9495f56</p>
+    </div>
+    <p>Данные остаются в этой вкладке. Для каждого оценщика откройте отдельную чистую сессию. Метки появятся только после ручного выбора категории.</p>
+    <div class="hint">Сохраните JSON до закрытия вкладки. Автосохранение отключено.</div>
+  </div>
+</main>
+<main id="app" hidden>
+  <div class="scene">
+    <div class="bar split">
+      <div class="group" role="group" aria-label="Фиксированные ракурсы">
+        <span class="eyebrow">Вид&nbsp;</span>
+        <button data-view="0">0° сбоку</button>
+        <button data-view="1">45°</button>
+        <button data-view="2">75°</button>
+        <button data-view="3">45° снизу</button>
+      </div>
+      <button class="flat" id="reset">Сбросить вид</button>
+    </div>
+    <div id="stage">
+      <canvas id="mesh" tabindex="0" aria-label="Правая часть таза. Перетаскивание поворачивает модель, щелчок выбирает видимую грань." aria-describedby="help"></canvas>
+      <div class="floating readout" id="camera"></div>
+      <div class="floating readout" id="poseInfo"></div>
+      <div class="floating" id="scale"><span id="distance"></span><span id="ruler"></span></div>
+      <div id="zoomBox">
+        <button id="minus" aria-label="Уменьшить">−</button>
+        <span id="zoom" class="readout"></span>
+        <button id="plus" aria-label="Увеличить">+</button>
+      </div>
+    </div>
+    <p class="hint" id="help">Щелчок выбирает грань · Перетаскивание вращает · Shift + перетаскивание сдвигает · Колесо меняет масштаб</p>
+  </div>
+  <aside class="tools">
+    <section class="block">
+      <h2>Поза</h2>
+      <div class="group" id="poses">
+        <button data-key="0">Стойка</button>
+        <button data-key="71">Ключ 71</button>
+        <button data-key="240">Низ</button>
+      </div>
+      <label class="toggle"><span><i class="dot" style="color:#82b8de"></i>Показать бедро F19</span><input type="checkbox" id="femur"></label>
+      <label class="toggle">Камера следует за тазом<input type="checkbox" id="lock" checked></label>
+      <label class="toggle">Рёбра сетки таза<input type="checkbox" id="edges"></label>
+    </section>
+    <section class="block">
+      <div class="split"><h2 style="margin:0">Разметка таза</h2><span class="hint">P128 · справа</span></div>
+      <div id="selection" aria-live="polite">
+        <div class="split"><span id="picked" class="readout">Нет выбора</span>
+        <button id="focus" disabled>В центр</button></div>
+        <small id="hint">Выберите грань на открытой поверхности.</small>
+      </div>
+      <button class="mark" data-mark="inner" style="--label:var(--inner)" disabled><i class="dot"></i>Внутренний край<kbd>1</kbd><span class="readout">0</span></button>
+      <button class="mark" data-mark="outer" style="--label:var(--outer)" disabled><i class="dot"></i>Внешний край<kbd>2</kbd><span class="readout">0</span></button>
+      <button class="mark" data-mark="UNKNOWN" style="--label:var(--unknown)" disabled><i class="dot"></i>UNKNOWN<kbd>3</kbd><span class="readout">0</span></button>
+      <div class="row actions">
+        <button id="erase" disabled>Снять метку</button>
+        <button id="undo" disabled>Отменить шаг</button>
+      </div>
+      <p class="hint" style="margin-top:9px">Клавиши 1, 2 и 3 задают метку выбранной грани. UNKNOWN отмечается вручную.</p>
+    </section>
+    <section class="block">
+      <label class="split" for="reviewer">Оценщик
+        <select id="reviewer" autocomplete="off"><option value="">Выберите</option><option value="1">№ 1</option><option value="2">№ 2</option></select>
+      </label>
+      <button id="export" class="primary" disabled>Сохранить JSON</button>
+      <small id="status" role="status">Метки хранятся только в этой вкладке.</small>
+    </section>
+  </aside>
+</main>
+<script id="hip-core">
+'use strict';
+const Inspection = (() => {
+  // This tool accepts one immutable archive. Never execute its scripts.
+  const pin = Object.freeze({
+    build: '56f095c74a9af70a5d6ab3796c7ba8d635734cc8',
+    adapter: 'db4d44f232530da61d390a6ef22261e0165674df',
+    sourceCommit: '049a2611b435b381e3facdc54cf79068f8ba36cd',
+    zipSha256: '5af02516d1e3a4566272c5bb545b92b227893de697d6c4c78bb4b1b2f9495f56',
+    replaySha256: 'bd0ed3a9191d32a681f2f06d1601d30298e33baa5cd34bdc0d8ae79f27dd25d0',
+    pelvisSha256: 'b632ad973beca89142a3a8e30589db5d8567957cc973ec36d719368911ca3cc4',
+    femurSha256: '8b9067fa2cc5728c3d445601e8a4db446d5841a1259ff97976b9d086e60b9593'
+  });
+  const pelvis = '["CTPelvis","fhs","pelvis","R","HIP_RIGHT.stl","mesh"]';
+  const P = 128, F = 19, faces = 201832;
+  const labels = ['inner', 'outer', 'UNKNOWN'];
+  const keys = [0, 71, 240];
+  const samples = [0, .5954892224107803, 2];
+  const files = [
+    ['replay-data.js', pin.replaySha256],
+    ['ct-geometry-06.js', '4e04a8e635ba84c322ce6f05a23eb6adeacf25c0790a21aa12ba6d954feb554c'],
+    ['ct-geometry-01.js', '07f5707270382f30ac787d85ccaaeba4065ef750f1efb35d573b7f2db84af821']
+  ];
+  function need(ok, reason = 'Проверка структуры файла не пройдена.') {
+    if (!ok) throw new Error(reason);
+  }
+  async function sha(data) {
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf), x => x.toString(16).padStart(2, '0')).join('');
+  }
+  async function checkZip(bytes) {
+    need(await sha(bytes) === pin.zipSha256, 'SHA-256 не совпадает. Нужен оригинальный A/B ZIP.');
+  }
+  function member(bytes, path) {
+    // The pinned ZIP has 20 local deflate headers with sizes present and no descriptors.
+    const v = new DataView(bytes);
+    let pos = 0;
+    for (let i = 0; i < 20; i++) {
+      need(v.getUint32(pos, true) === 0x04034b50 && v.getUint16(pos + 6, true) === 0
+           && v.getUint16(pos + 8, true) === 8);
+      const size = v.getUint32(pos + 18, true);
+      const n = v.getUint16(pos + 26, true);
+      const name = new TextDecoder().decode(new Uint8Array(bytes, pos + 30, n));
+      const start = pos + 30 + n + v.getUint16(pos + 28, true);
+      need(start + size <= bytes.byteLength);
+      if (name === path) return new Blob([new Uint8Array(bytes, start, size)]);
+      pos = start + size;
+    }
+    throw new Error('В архиве нет ожидаемого файла.');
+  }
+  async function readJSON(bytes, part) {
+    const [name, digest] = files[part];
+    const stream = member(bytes, name).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    const data = await new Response(stream).arrayBuffer();
+    need(await sha(data) === digest, 'Неверная контрольная сумма компонента.');
+    const text = new TextDecoder().decode(data).trimEnd();
+    const pre = part ? 'window.CT_REPLAY.geometry.push(' : 'window.CT_REPLAY = ';
+    const post = part ? ');' : ';';
+    need(text.startsWith(pre) && text.endsWith(post));
+    const payload = text.slice(pre.length, -post.length);
+    return JSON.parse(part ? '[' + payload + ']' : payload);
+  }
+  function checkSlots(meshes) {
+    const p = meshes[P], f = meshes[F];
+    need(meshes.length === 160 && p?.id === pelvis && p.geometry === pelvis
+      && p.group === 'pelvis' && p.mirrorZ === false && f?.id === 'femur-r'
+      && f.geometry === 'femur' && f.group === 'femur' && f.mirrorZ === false,
+      'Не подтверждены правые P128 и F19.');
+  }
+  function poses(data) {
+    need(data.schema === 'claude-v5d-ct-replay-v1' && data.modelRevision === 5
+      && data.sourceCommit === pin.sourceCommit && data.frames.length === 481);
+    checkSlots(data.meshes);
+    return keys.map((key, i) => {
+      const frame = data.frames[key];
+      need(frame.t === samples[i] && frame.phase === 'descent' &&
+        (key !== 240 || frame.holdUntil === 2.5));
+      const p = frame.matrices[P], f = frame.matrices[F];
+      for (const m of [p, f]) need(m.length === 16 && m.every(Number.isFinite) &&
+        m[3] === 0 && m[7] === 0 && m[11] === 0 && m[15] === 1);
+      return {key, time: frame.t, p, f};
+    });
+  }
+  async function geometry(bytes, part, id, count, hash) {
+    const matches = (await readJSON(bytes, part)).filter(d => d.id === id);
+    const d = matches[0];
+    need(matches.length === 1 && !d.indicesLE && d.positionCount === 3 * count && d.positionsSha256 === hash);
+    const raw = atob(d.positionsF32LE);
+    need(raw.length === 36 * count);
+    const b = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; ++i) b[i] = raw.charCodeAt(i);
+    need(await sha(b) === hash, 'Неверная контрольная сумма поверхности.');
+    const vertices = new Float32Array(b.buffer);
+    need(vertices.every(Number.isFinite));
+    return vertices;
+  }
+  async function load(file, progress) {
+    need(location.protocol === 'file:' || (location.protocol === 'http:' && location.hostname === '127.0.0.1'),
+         'Откройте страницу локально через serve_inspector.py.');
+    need(globalThis.crypto?.subtle && globalThis.DecompressionStream &&
+         new Uint8Array(Uint16Array.of(1).buffer)[0] === 1, 'Нужен современный настольный Chromium.');
+    need(file.size === 49890803, 'Размер не совпадает. Выберите выданный ZIP без перепаковки.');
+    progress('Проверка SHA-256 архива…');
+    const bytes = await file.arrayBuffer();
+    await checkZip(bytes);
+    progress('Проверка поз и сторон…');
+    const frames = poses(await readJSON(bytes, 0));
+    progress('Чтение правой половины таза…');
+    const p = await geometry(bytes, 1, pelvis, faces, pin.pelvisSha256);
+    progress('Чтение правого бедра…');
+    const f = await geometry(bytes, 2, 'femur', 217404, pin.femurSha256);
+    return {p, f, frames};
+  }
+
+  // Only P128 can be annotated. A bare numeric ID never establishes a side.
+  function checkFace(item) {
+    need(item?.side === 'right' && item.slot === P && Number.isInteger(item.face) &&
+      item.face >= 0 && item.face < faces, 'Нужна видимая грань правого таза.');
+    return item.face;
+  }
+  function selection(id) {
+    const item = {side: 'right', slot: P, face: id};
+    checkFace(item);
+    return Object.freeze(item);
+  }
+  class Review {
+    constructor() {
+      this.values = new Map();
+      this.history = [];
+    }
+    mark(item, value) {
+      const id = checkFace(item);
+      need(value === null || labels.includes(value), 'Неизвестная категория.');
+      const old = this.values.get(id) ?? null;
+      if (old === value) return;
+      this.history.push([id, old]);
+      if (value === null) this.values.delete(id);
+      else this.values.set(id, value);
+    }
+    undo() {
+      if (!this.history.length) return;
+      const [id, old] = this.history.pop();
+      if (old === null) this.values.delete(id);
+      else this.values.set(id, old);
+    }
+    groups() {
+      const set = {inner: [], outer: [], UNKNOWN: []};
+      for (const [id, k] of this.values) {
+        selection(id);
+        need(labels.includes(k));
+        set[k].push(id);
+      }
+      for (const ids of Object.values(set)) ids.sort((a,b) => a - b);
+      return set;
+    }
+    report(reviewer) {
+      need(reviewer === '1' || reviewer === '2', 'Выберите номер оценщика.');
+      return {
+        schema: 'roadmap02.right-acetabulum/1', toolVersion: '1.0.0',
+        status: 'manual-candidate', reviewer, side: 'right', slot: P, bone: 'HIP_RIGHT.stl',
+        indexBase: 0, faceCount: faces, source: {...pin}, labels: this.groups()
+      };
+    }
+  }
+
+  // Matrices are column-major, local to world. The inverse uses the actual
+  // exported linear part, without orthogonalizing it or moving the model.
+  function point(m, x, y, z) {
+    return [0,1,2].map(i => m[i]*x + m[i+4]*y + m[i+8]*z + m[i+12]);
+  }
+  function mul(a, b) {
+    const m = new Array(16);
+    for (let j = 0; j < 16; j += 4) for (let i = 0; i < 4; i++) {
+      m[j+i] = a[i]*b[j] + a[i+4]*b[j+1] + a[i+8]*b[j+2] + a[i+12]*b[j+3];
+    }
+    return m;
+  }
+  function inverse(m) {
+    const [a,d,g,, b,e,h,, c,f,i,, x,y,z] = m;
+    const det = a*(e*i-f*h) - b*(d*i-f*g) + c*(d*h-e*g);
+    need(Number.isFinite(det) && det > 0);
+    const r = [e*i-f*h, f*g-d*i, d*h-e*g, 0,
+               c*h-b*i, a*i-c*g, b*g-a*h, 0,
+               b*f-c*e, c*d-a*f, a*e-b*d, 0,
+               0,0,0,det].map(v => v/det);
+    r.splice(12,3,...point(r,-x,-y,-z));
+    return r;
+  }
+  function pose(frames, at, lock) {
+    const {p,f} = frames[at];
+    if (!lock || at === 0) return {p,f};
+    return {p:frames[0].p, f:mul(mul(frames[0].p, inverse(p)), f)};
+  }
+  // A camera target only. Centre the bounding box of the proximal medial
+  // portion of F in stance. No surface classification or landmark fitting.
+  function target(model) {
+    const {p,f} = model.frames[0], v = model.f;
+    let top = -Infinity, medial = Infinity;
+    const xyz = j => point(f, v[j], v[j+1], v[j+2]);
+    for (let j=0; j<v.length; j+=3) top = Math.max(top, f[1]*v[j]+f[5]*v[j+1]+f[9]*v[j+2]+f[13]);
+    for (let j=0; j<v.length; j+=3) {
+      const [,y,z] = xyz(j);
+      if (y >= top-.055) medial = Math.min(medial,z);
+    }
+    let lo = Infinity, hi = -Infinity;
+    for (let j=0; j<v.length; j+=3) {
+      const [x,y,z] = xyz(j);
+      if (y >= top-.055 && z <= medial+.050) {
+        lo = Math.min(lo,x); hi = Math.max(hi,x);
+      }
+    }
+    return point(inverse(p), (lo+hi)/2, top-.0275, medial+.025);
+  }
+  function axes(yaw, tilt) {
+    const y = yaw*Math.PI/180, t = tilt*Math.PI/180;
+    const sy = Math.sin(y), cy = Math.cos(y), st = Math.sin(t), ct = Math.cos(t);
+    return [[cy,0,-sy],[-sy*st,ct,-cy*st],[sy*ct,st,cy*ct]];
+  }
+  function projection(m, basis, origin, pxPerM, cx, cy) {
+    return basis.map(([x,y,z], i) => {
+      const scale = [pxPerM,-pxPerM,1][i];
+      const row = [0,4,8].map(k => scale*(x*m[k]+y*m[k+1]+z*m[k+2]));
+      row.push([cx,cy,0][i] + scale*(x*(m[12]-origin[0])+y*(m[13]-origin[1])+z*(m[14]-origin[2])));
+      return row;
+    });
+  }
+
+  // Orthographic depth and colour always use the same pixel centres.
+  // -1 background, -2 femur, -3 numerically tied front faces.
+  function buffer(width,height) {
+    return {width,height, id:new Int32Array(width*height).fill(-1),
+      depth:new Float64Array(width*height).fill(-Infinity), light:new Uint8Array(width*height)};
+  }
+  function raster(out, v, rows, pxPerM, slot) {
+    need((slot===P || slot===F) && v.length%9===0);
+    const {width:w,height:h,id,depth,light} = out;
+    const [[a,b,c,d],[e,f,g,h0],[i,j,k,l]] = rows;
+    for (let o=0; o<v.length; o+=9) {
+      const X=v[o], Y=v[o+1], Z=v[o+2], X1=v[o+3], Y1=v[o+4], Z1=v[o+5],
+            X2=v[o+6], Y2=v[o+7], Z2=v[o+8];
+      const ax=a*X+b*Y+c*Z+d, bx=a*X1+b*Y1+c*Z1+d, cx=a*X2+b*Y2+c*Z2+d;
+      const x0=Math.max(0,Math.ceil(Math.min(ax,bx,cx)-.5));
+      const x1=Math.min(w-1,Math.floor(Math.max(ax,bx,cx)-.5));
+      if (x0>x1) continue;
+      const ay=e*X+f*Y+g*Z+h0, by=e*X1+f*Y1+g*Z1+h0, cy=e*X2+f*Y2+g*Z2+h0;
+      const y0=Math.max(0,Math.ceil(Math.min(ay,by,cy)-.5));
+      const y1=Math.min(h-1,Math.floor(Math.max(ay,by,cy)-.5));
+      if (y0>y1) continue;
+      const ux=bx-ax, uy=by-ay, vx=cx-ax, vy=cy-ay, det=ux*vy-uy*vx;
+      if (det===0) continue;
+      const az=i*X+j*Y+k*Z+l, uz=i*X1+j*Y1+k*Z1+l-az, vz=i*X2+j*Y2+k*Z2+l-az;
+      const nx=(uy*vz-uz*vy)*pxPerM, ny=(uz*vx-ux*vz)*pxPerM;
+      const inv=Math.sign(det)/Math.sqrt(nx*nx+ny*ny+det*det);
+      const key=Math.max(0,(-.42*nx-.63*ny+.65*det)*inv);
+      const fill=Math.max(0,(.76*nx+.35*ny+.55*det)*inv);
+      const shade=Math.min(255,Math.round(53+154*key+42*fill+12*inv*det));
+      const orig=slot===P ? o/9 : -2;
+      for (let py=y0; py<=y1; py++) {
+        const dy=py+.5-ay;
+        for (let px=x0, n=py*w+x0; px<=x1; px++, n++) {
+          const dx=px+.5-ax;
+          const u=(vy*dx-vx*dy)/det;
+          if (u<0 || u>1) continue;
+          const t=(ux*dy-uy*dx)/det;
+          if (t<0 || u+t>1) continue;
+          const z=az+u*uz+t*vz;
+          if (z>depth[n]+1e-13) {
+            depth[n]=z; id[n]=orig; light[n]=shade;
+          } else if (Math.abs(z-depth[n])<=1e-13) {
+            id[n]=-3;
+          }
+        }
+      }
+    }
+  }
+  function pick(buf,x,y) {
+    const i=Math.floor(x), j=Math.floor(y);
+    if (!(i>=0 && j>=0 && i<buf.width && j<buf.height)) return null;
+    const face=buf.id[j*buf.width+i];
+    return face<0 ? null : selection(face);
+  }
+  function render(model, cam, buf) {
+    const tf=pose(model.frames,cam.at,cam.lock);
+    const origin=point(tf.p,...cam.anchor);
+    const basis=axes(cam.yaw,cam.tilt);
+    const scale=Math.min(buf.width,buf.height)*cam.zoom/.105;
+    const project=m=>projection(m,basis,origin,scale,buf.width*(.5+cam.panX),buf.height*(.5+cam.panY));
+    buf.id.fill(-1); buf.depth.fill(-Infinity);
+    raster(buf,model.p,project(tf.p),scale,P);
+    if (cam.femur) raster(buf,model.f,project(tf.f),scale,F);
+    return scale;
+  }
+  return Object.freeze({load, pin, P, F, faces, labels, Review, selection, checkFace, checkSlots,
+    checkZip, poses, buffer, pick, render, target, point, pose, axes, projection, raster});
+})();
+</script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const {load, target, render, buffer, pick, Review, labels, faces} = Inspection;
+  const canvas=$('mesh'), ctx=canvas.getContext('2d', {alpha:false});
+  const views=[[0,0],[45,0],[75,0],[45,-28]];
+  const names={inner:'Внутренний край',outer:'Внешний край',UNKNOWN:'UNKNOWN'};
+  const each=(selector,fn)=>document.querySelectorAll(selector).forEach(fn);
+  const review=new Review();
+  const cam={at:0,lock:true,femur:false};
+  let model, initial, buf, image, selected=null, visible=false, pending=0, drag=null;
+  let errorText='', dirty=false;
+  const clamp=(v,low,high)=>Math.max(low,Math.min(high,v));
+
+  // Shades are display attributes only. The ID buffer is independent of the palette.
+  const pack=(r,g,b)=>(255<<24)|(b<<16)|(g<<8)|r;
+  const palette = (r,g,b) => Uint32Array.from({length:256},(_,k)=>
+    pack(Math.round(8+r*k/255),Math.round(16+g*k/255),Math.round(23+b*k/255)));
+  const bone=palette(246,222,187), femur=palette(120,173,211);
+  const colors={inner:pack(68,218,192),outer:pack(255,158,100),UNKNOWN:pack(201,164,255)};
+  const region=new Uint32Array(faces);
+  const bg=pack(12,25,36), edge=pack(63,82,90), chosen=pack(255,230,104);
+  function paint() {
+    const {id,light,width:w,height:h}=buf;
+    const dst=new Uint32Array(image.data.buffer), showEdges=$('edges').checked;
+    const focus=selected?.face;
+    visible=false;
+    for (let n=0; n<id.length; n++) {
+      const f=id[n];
+      if (f<0) dst[n]=f===-2 ? femur[light[n]] : (f===-3 ? edge : bg);
+      else if (f===focus) { dst[n]=chosen; visible=true; }
+      else if (region[f]) dst[n]=region[f];
+      else if (showEdges && ((n>=w && id[n-w]!==f) || (n%w && id[n-1]!==f))) dst[n]=edge;
+      else dst[n]=bone[light[n]];
+    }
+    ctx.putImageData(image,0,0);
+    selectionUI();
+  }
+  function selectionUI() {
+    const current=review.values.get(selected?.face);
+    $('picked').textContent=selected ? 'Грань '+selected.face : 'Нет выбора';
+    $('hint').textContent=errorText || (!selected ? 'Выберите видимую грань таза.' :
+      (visible?'':'Скрыта · ') + (current?names[current]:'Без метки'));
+    $('focus').disabled=!selected;
+    $('erase').disabled=!visible || !current;
+    $('undo').disabled=!review.history.length;
+    each('[data-mark]', button=>{
+      button.disabled=!visible;
+      button.setAttribute('aria-pressed',String(current===button.dataset.mark));
+    });
+    $('export').disabled=!$('reviewer').value;
+  }
+  function updateLabels() {
+    const groups=review.groups();
+    region.fill(0);
+    for (const key of labels) {
+      for (const face of groups[key]) region[face]=colors[key];
+      document.querySelector('[data-mark="'+key+'"] .readout').textContent=groups[key].length;
+    }
+    $('status').textContent=review.values.size
+      ? 'Размечено граней: '+review.values.size+'. Сохраните файл до закрытия.'
+      : 'Метки хранятся только в этой вкладке.';
+    errorText='';
+    paint();
+  }
+  function draw() {
+    pending=0;
+    if (!model) return;
+    const box=canvas.getBoundingClientRect();
+    if (box.width<2 || box.height<2) return;
+    const dpr=Math.min(devicePixelRatio||1,2,1800/Math.max(box.width,box.height));
+    const w=Math.round(box.width*dpr), h=Math.round(box.height*dpr);
+    if (!buf || w!==buf.width || h!==buf.height) {
+      canvas.width=w; canvas.height=h;
+      buf=buffer(w,h);
+      image=ctx.createImageData(w,h);
+    }
+    const scale=render(model,cam,buf);
+    paint();
+    const frame=model.frames[cam.at];
+    $('poseInfo').textContent='Ключ '+frame.key+' · '+frame.time.toFixed(3).replace('.',',')+' с';
+    $('camera').textContent='Азимут '+Math.round(cam.yaw)+'° · Наклон '+Math.round(cam.tilt)+'°';
+    $('zoom').textContent=Math.round(cam.zoom*100)+'%';
+    const mmPerPixel=w*1000/(scale*box.width);
+    const mm=[50,20,10,5,2,1,.5,.2].find(v=>v/mmPerPixel<110) || .2;
+    $('distance').textContent=String(mm).replace('.',',')+' мм';
+    $('ruler').style.width=(mm/mmPerPixel)+'px';
+    each('[data-view]', b=>{
+      const [y,t]=views[+b.dataset.view];
+      b.setAttribute('aria-pressed',String(y===cam.yaw && t===cam.tilt));
+    });
+    each('[data-key]', b=>b.setAttribute('aria-pressed',String(+b.dataset.key===frame.key)));
+  }
+  function request() {
+    errorText='';
+    if (!pending) pending=requestAnimationFrame(draw);
+  }
+  function flush() {
+    if (pending) { cancelAnimationFrame(pending); draw(); }
+  }
+  function fixed(index) {
+    const [yaw,tilt]=views[index];
+    Object.assign(cam,{yaw,tilt,anchor:initial,zoom:1,panX:0,panY:0});
+    request();
+  }
+  function orbit(yaw,tilt) {
+    cam.yaw=((yaw%360+540)%360)-180;
+    cam.tilt=clamp(tilt,-89,89);
+    request();
+  }
+  function zoom(factor,x=0,y=0) {
+    const after=clamp(cam.zoom*factor,.32,12);
+    cam.panX=x+(cam.panX-x)*after/cam.zoom;
+    cam.panY=y+(cam.panY-y)*after/cam.zoom;
+    cam.zoom=after;
+    request();
+  }
+  function selectAt(x,y) {
+    flush();
+    const r=canvas.getBoundingClientRect();
+    const px=(x-r.left)*buf.width/r.width, py=(y-r.top)*buf.height/r.height;
+    selected=pick(buf,px,py);
+    const hit=buf.id[Math.floor(py)*buf.width+Math.floor(px)];
+    errorText=hit===-2 ? 'Бедро закрывает таз. Скройте F19.' :
+              hit===-3 ? 'Неоднозначный пиксель. Увеличьте вид.' : '';
+    paint();
+  }
+
+  each('[data-view]', b=>b.onclick=()=>fixed(+b.dataset.view));
+  each('[data-key]', b=>b.onclick=()=>{
+    cam.at=model.frames.findIndex(f=>f.key===+b.dataset.key);
+    request();
+  });
+  $('lock').onchange=()=>{ cam.lock=$('lock').checked; request(); };
+  $('femur').onchange=()=>{ cam.femur=$('femur').checked; request(); };
+  $('edges').onchange=()=>{flush();paint();};
+  $('reset').onclick=()=>fixed(1);
+  $('plus').onclick=()=>zoom(1.35);
+  $('minus').onclick=()=>zoom(1/1.35);
+  $('focus').onclick=()=>{
+    if (!selected) return;
+    const v=model.p, j=9*selected.face;
+    cam.anchor=[0,1,2].map(k=>(v[j+k]+v[j+k+3]+v[j+k+6])/3);
+    cam.panX=cam.panY=0;
+    request();
+  };
+  canvas.addEventListener('wheel',event=>{
+    event.preventDefault();
+    const r=canvas.getBoundingClientRect();
+    const dy=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?r.height:1);
+    zoom(Math.exp(clamp(-dy*.0016,-.65,.65)),(event.clientX-r.left)/r.width-.5,(event.clientY-r.top)/r.height-.5);
+  },{passive:false});
+  canvas.onpointerdown=e=>{
+    if (drag || e.button!==0 || !e.isPrimary) return;
+    canvas.focus({preventScroll:true});
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,pan:e.shiftKey,move:false,start:{...cam}};
+    canvas.setPointerCapture(e.pointerId);
+  };
+  canvas.onpointermove=e=>{
+    if (!drag || drag.id!==e.pointerId) return;
+    const dx=e.clientX-drag.x, dy=e.clientY-drag.y, s=drag.start;
+    if (!drag.move && dx*dx+dy*dy<=16) return;
+    drag.move=true;
+    canvas.classList.add('dragging');
+    if (drag.pan) {
+      cam.panX=s.panX+dx/canvas.clientWidth;cam.panY=s.panY+dy/canvas.clientHeight;
+      request();
+    } else orbit(s.yaw-dx*.32,s.tilt+dy*.32);
+  };
+  function stop(e) {
+    if (e.pointerId!==drag?.id) return;
+    drag=null; canvas.classList.remove('dragging');
+  }
+  canvas.onpointercancel=canvas.onlostpointercapture=stop;
+  canvas.onpointerup=e=>{
+    if (drag?.id!==e.pointerId) return;
+    const click=!drag.pan && !drag.move && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<=4;
+    stop(e);
+    if (click) selectAt(e.clientX,e.clientY);
+  };
+  canvas.onkeydown=e=>{
+    if (e.altKey) return;
+    if (e.ctrlKey || e.metaKey) {
+      if (!e.shiftKey && e.code==='KeyZ' && !e.repeat) {
+        e.preventDefault(); $('undo').click();
+      }
+      return;
+    }
+    if (e.repeat && ['1','2','3','Delete'].includes(e.key)) return;
+    const actions={'1':()=>mark('inner'),'2':()=>mark('outer'),'3':()=>mark('UNKNOWN'),
+      Delete:()=>$('erase').click(), ArrowLeft:()=>orbit(cam.yaw-5,cam.tilt),ArrowRight:()=>orbit(cam.yaw+5,cam.tilt),
+      ArrowUp:()=>orbit(cam.yaw,cam.tilt+5),ArrowDown:()=>orbit(cam.yaw,cam.tilt-5),
+      '+':()=>zoom(1.25), '=':()=>zoom(1.25), '-':()=>zoom(.8), '0':()=>fixed(1),
+      Escape:()=>{selected=null;errorText='';paint();}};
+    if (Object.hasOwn(actions,e.key)) {e.preventDefault();actions[e.key]();}
+  };
+  function mark(value) {
+    flush();
+    if (!selected || !visible) return;
+    if (!$('reviewer').value) {
+      $('status').textContent='Сначала выберите номер оценщика.';
+      $('reviewer').focus();
+      return;
+    }
+    review.mark(selected,value);
+    $('reviewer').disabled=true;
+    dirty=true;
+    updateLabels();
+  }
+  each('[data-mark]',b=>b.onclick=()=>mark(b.dataset.mark));
+  $('erase').onclick=()=>mark(null);
+  $('undo').onclick=()=>{
+    flush();review.undo();dirty=true;updateLabels();
+  };
+  $('reviewer').onchange=()=>{selectionUI();$('status').textContent='Метки хранятся только в этой вкладке.';};
+  $('export').onclick=()=>{
+    const data=review.report($('reviewer').value);
+    const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='right-acetabulum-review-'+data.reviewer+'.json';
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    dirty=false;
+    $('status').textContent='Загрузка запрошена. Проверьте JSON перед закрытием.';
+  };
+  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true;}});
+  function progress(s) { $('feedback').textContent=s; }
+  $('choose').onclick=()=>$('archive').click();
+  $('archive').onchange=async e=>{
+    const file=e.target.files[0];e.target.value='';
+    if (!file || model || $('choose').disabled) return;
+    $('choose').disabled=true;
+    $('feedback').classList.remove('error');
+    try {
+      model=await load(file,progress);
+      initial=target(model);
+      $('reviewer').value='';
+      $('femur').checked=$('edges').checked=false;
+      $('lock').checked=true;
+      $('start').hidden=true;
+      $('app').hidden=false;
+      $('verified').textContent='Архив проверен · офлайн';
+      fixed(1);flush();
+      new ResizeObserver(request).observe(canvas);
+    } catch (err) {
+      model=null;
+      $('start').hidden=false;
+      $('app').hidden=true;
+      $('verified').textContent='Локальный режим';
+      $('choose').disabled=false;
+      $('feedback').classList.add('error');
+      progress(err.constructor===Error ? err.message : 'Не удалось прочитать модель в этом браузере.');
+    }
+  };
+})();
+</script>
+</body>
+</html>
