@@ -20,13 +20,18 @@
   "t_hold": 1.0,
   "t_lower": 1.8,
   "Kp": 2.0,
-  "Kd": 0.3
+  "Kd": 0.3,
+  "floor_hold_frac": 0.8,
+  "settle_deg": 0.05
  },
  "tests": {
   "static_hold_activation_matches_closed_form": true,
   "static_force_closed_form": true,
   "tracks_reference_within_1deg": true,
   "heel_returns_to_floor": true,
+  "terminal_contact_sustained_nonneg_reaction_all_dt": true,
+  "terminal_return_time_converges": true,
+  "neg_old_policy_relifts": true,
   "rise_concentric_lower_eccentric": true,
   "work_positive_rise_negative_lower": true,
   "energy_closes": true,
@@ -35,6 +40,13 @@
   "neg_feedback_only_tracks_worse": true
  },
  "nominal": {
+  "terminal_contact": {
+   "first_return_t_s": 3.9055,
+   "sustained_after_return": true,
+   "relifts_after_return": 0,
+   "landing_speed_deg_s": 4.065262273100698,
+   "min_floor_reaction_Nm": 7.745617840611857
+  },
   "liftoff_t_s": 0.112,
   "max_track_err_deg": 0.2518698832465482,
   "peak_phi_deg": 20.05352217147625,
@@ -43,16 +55,23 @@
   "rise_concentric": true,
   "lower_eccentric": true,
   "muscle_work_rise_J": 29.588368614457778,
-  "muscle_work_lower_J": -29.588136203810542,
-  "energy_closure_J": 1.406729248192636e-05,
+  "muscle_work_lower_J": -29.585612361304943,
+  "energy_closure_J": 1.450657174211032e-05,
   "u_saturated_frac": 0.0,
   "peak_force_N": 1830.6050321634032,
-  "final_phi_deg": 3.2066795653284985e-05,
+  "final_phi_deg": 0.0,
   "min_fibre_x": 0.7083333429050471,
   "a_max": 0.628461936236489
  },
  "controls": {
   "weak": {
+   "terminal_contact": {
+    "first_return_t_s": null,
+    "sustained_after_return": false,
+    "relifts_after_return": null,
+    "landing_speed_deg_s": null,
+    "min_floor_reaction_Nm": null
+   },
    "liftoff_t_s": null,
    "max_track_err_deg": 20.05352282957881,
    "peak_phi_deg": 0.0,
@@ -70,6 +89,13 @@
    "a_max": 0.9999999999999956
   },
   "feedback_only": {
+   "terminal_contact": {
+    "first_return_t_s": null,
+    "sustained_after_return": false,
+    "relifts_after_return": null,
+    "landing_speed_deg_s": null,
+    "min_floor_reaction_Nm": null
+   },
    "liftoff_t_s": 0.579,
    "max_track_err_deg": 13.648625974639568,
    "peak_phi_deg": 7.060216393534603,
@@ -87,6 +113,13 @@
    "a_max": 0.4981342009592476
   },
   "dt_half": {
+   "terminal_contact": {
+    "first_return_t_s": 3.9055,
+    "sustained_after_return": true,
+    "relifts_after_return": 0,
+    "landing_speed_deg_s": 4.122851328993031,
+    "min_floor_reaction_Nm": 7.7458417348992015
+   },
    "liftoff_t_s": 0.112,
    "max_track_err_deg": 0.2515601959434126,
    "peak_phi_deg": 20.05352206684139,
@@ -95,14 +128,37 @@
    "rise_concentric": true,
    "lower_eccentric": true,
    "muscle_work_rise_J": 29.588253282288356,
-   "muscle_work_lower_J": -29.58832196620506,
-   "energy_closure_J": 2.0101423192642187e-06,
+   "muscle_work_lower_J": -29.58600991438364,
+   "energy_closure_J": 3.6364950874627835e-06,
    "u_saturated_frac": 0.0,
    "peak_force_N": 1830.5469394116944,
-   "final_phi_deg": 2.871256862704897e-05,
+   "final_phi_deg": 0.0,
    "min_fibre_x": 0.7083333444268994,
    "a_max": 0.6284575741960521
-  }
+  },
+  "terminal_contact_dt": [
+   {
+    "first_return_t_s": 3.906,
+    "sustained_after_return": true,
+    "relifts_after_return": 0,
+    "landing_speed_deg_s": 4.0644846090526,
+    "min_floor_reaction_Nm": 7.867215554608123
+   },
+   {
+    "first_return_t_s": 3.9055,
+    "sustained_after_return": true,
+    "relifts_after_return": 0,
+    "landing_speed_deg_s": 4.065262273100698,
+    "min_floor_reaction_Nm": 7.745617840611857
+   },
+   {
+    "first_return_t_s": 3.9055,
+    "sustained_after_return": true,
+    "relifts_after_return": 0,
+    "landing_speed_deg_s": 4.122851328993031,
+    "min_floor_reaction_Nm": 7.7458417348992015
+   }
+  ]
  },
  "a_top": 0.6050414249478396,
  "F_top_N": 1590.0094933343566,
@@ -112,6 +168,7 @@
   "massless foot, rigid tendon, constant moment arm",
   "both legs lumped into one muscle",
   "heel contact perfectly inelastic",
+  "terminal command 0.8 x floor-release activation in the last 0.05 deg of lowering and after (synthetic policy, not a physiological strategy)",
   "generic curve shapes, not fitted data"
  ]
 }
