@@ -59,6 +59,9 @@ def hipflex(H,K,th):
 print('standing: rot %.1f stj %.1f roll %.1f f %.1f | dz %.0f toe-out +%.1f | hip z err %.2f mm'%(rot0,phi0,psi0,f0,dz,tt,(Hw0[2]-H0[2])*1000))
 stage1=[]; x=np.array([phi0,psi0,f0,0.0])
 K_STEP=float(os.environ.get('K_STEP','1')); F_STEP=float(os.environ.get('F_STEP','2'))
+# MOTION-01 depth (#7821700408): hip-flexion stop is a parameter (default 120 deg = previous behaviour, byte-identical);
+# SQ_STOP_THIGH_HORIZONTAL=1 ends the blend at the first key where the hip centre is at/below the knee centre (thigh parallel).
+HIP_STOP=float(os.environ.get('HIP_STOP_DEG','120')); THIGH_STOP=bool(os.environ.get('SQ_STOP_THIGH_HORIZONTAL'))
 for k in np.arange(0,45+1e-9,K_STEP):
     rot=rot0+k
     def res(v):
@@ -84,8 +87,8 @@ for fl in np.arange(L1['knee_flex'],150,F_STEP):
     sol=least_squares(res2,[u,th],bounds=([-20,-20],[20,89])); u,th=sol.x
     s=state2(C,rot,L1['stj'],L1['heel_roll'],-fl,u); Hw=W_(s['H']); Kw=W_(s['K']); hf=hipflex(Hw,Kw,th)
     stage2.append(dict(knee_flex=float(fl),tibrot=float(u),trunk=float(th),hip_flex=hf,pelvis_drop_mm=float((Hw0[1]-Hw[1])*1000),residual_mm=float(np.abs(sol.fun).max())))
-    if th>60 or hf>120: break
-ok2=[q for q in stage2 if q['trunk']<=60 and q['hip_flex']<=120 and q['residual_mm']<0.5]
+    if th>60 or hf>HIP_STOP: break
+ok2=[q for q in stage2 if q['trunk']<=60 and q['hip_flex']<=HIP_STOP and q['residual_mm']<0.5]
 D2=ok2[-1] if ok2 else None
 print('stage2 deepest:',{k:round(v,1) for k,v in D2.items()} if D2 else None)
 # ---- BLEND (C1 transition; PHYSICS-01 #3 7688527986): replaces the corner coupled -> free-trunk. Parameter = knee flexion f.
@@ -122,7 +125,8 @@ if os.environ.get('SQ_BLEND_W'):
             eversion=ev,tibial_IR=ir,knee_lat_mm=float((s['K']-K0)@C.lat*1000),pelvis_drop_mm=float((Hw0[1]-Hw[1])*1000),trunk=float(thb),hip_flex=hf,
             residual=[float(q) for q in rr[:4]],heel_gap_mm=heel_gap(s),support_band_residual=float(rr[6]),min_gap=float(min(g[q] for q in KEYS)),limiter=min(KEYS,key=lambda q:g[q])))
         hist=[hist[-1],(fl,xb.copy())]
-        if thb>60 or hf>120 or blend[-1]['min_gap']<0 or max(map(abs,blend[-1]['residual']))>=0.5: break
+        if THIGH_STOP: blend[-1]['hip_minus_knee_mm'] = float((Hw[1] - Kw[1]) * 1000)
+        if (THIGH_STOP and Hw[1] <= Kw[1]) or thb>60 or hf>HIP_STOP or blend[-1]['min_gap']<0 or max(map(abs,blend[-1]['residual']))>=0.5: break
         fl+=(float(os.environ['SQ_BLEND_FINE_STEP']) if os.environ.get('SQ_BLEND_FINE_FROM') and fl>=float(os.environ['SQ_BLEND_FINE_FROM'])-1e-9 else float(os.environ.get('SQ_BLEND_STEP',F_STEP)))   # PHYSICS-06: denser keys near the bottom
     blend_start_index=ia; print('blend rows %d, last: knee %.1f trunk %.1f hip %.1f drop %.1f gap %.3f res %s'%(len(blend),blend[-1]['knee_flex'],blend[-1]['trunk'],blend[-1]['hip_flex'],blend[-1]['pelvis_drop_mm'],blend[-1]['min_gap'],np.round(blend[-1]['residual'],3)))
 

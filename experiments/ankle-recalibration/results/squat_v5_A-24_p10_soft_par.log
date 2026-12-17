@@ -1,0 +1,30 @@
+support point {'mode': 'foot_length_fraction', 'fraction': 0.42, 'heel_back_from_HEEL_mm': -24.28283285866957, 'toe_tip_from_HEEL_mm': 196.54065037793552, 'foot_length_bony_mm': 220.82348323660509, 'legacy_comx0': 0.0175527304041406, 'legacy_fraction': -0.05072344774138785, 'new_x': 0.11342184808238773} grounding {'file': 'standing_tripod_patch025_multi.json', 'stage': 'P_stj-7.26', 'grounding': {'roll_deg': -9.67206638366608, 'pitch_deg': 2.3632677037301724, 'yaw_deg': -0.0723064171828699, 'h_mm': -9.978051247744341}, 'floor': {'y_m': -0.9638010885490839, 'definition': 'explicit horizontal plane, stance-fixed nominal floor of the fit export', 'world': 'solver world = export world in y'}, 'standing': {'rot': 22.64067272628008, 'stj': 32.741741657365644, 'heel_roll': 10.861755106668882, 'knee_f': -1.9951311612136124}}
+standing: rot 22.6 stj 32.7 roll 10.9 f -2.0 | dz -123 toe-out +-1.3 | hip z err 0.42 mm
+k  0 shank   4.0 (  0.2) | stj  32.8 roll  11.2 ev  0.1 IR  0.0 lat   -1 | knee   2.7 u  -0.0 drop   -0 hip   2.6 | gap 0.39 talus_nav
+k  1 shank   5.4 (  1.6) | stj  32.9 roll  12.6 ev  0.4 IR  0.2 lat   -5 | knee   6.7 u  -1.1 drop    1 hip   3.1 | gap 0.35 talus_nav
+k  3 shank   6.8 (  3.1) | stj  33.1 roll  13.6 ev  0.7 IR  0.3 lat   -7 | knee  10.7 u  -4.0 drop    2 hip   6.7 | gap 0.42 talus_nav
+k  4 shank   8.3 (  4.5) | stj  33.3 roll  14.5 ev  1.0 IR  0.5 lat   -7 | knee  14.7 u  -6.5 drop    5 hip  10.6 | gap 0.41 talus_nav
+k  6 shank   9.7 (  6.0) | stj  33.5 roll  15.2 ev  1.4 IR  0.7 lat   -7 | knee  18.8 u  -8.0 drop    9 hip  14.6 | gap 0.41 talus_nav
+k  7 shank  11.2 (  7.5) | stj  33.7 roll  16.0 ev  1.7 IR  0.8 lat   -7 | knee  22.8 u  -9.0 drop   14 hip  18.6 | gap 0.43 talus_nav
+k  9 shank  12.7 (  8.9) | stj  33.9 roll  16.8 ev  2.0 IR  1.0 lat   -7 | knee  26.8 u  -9.5 drop   20 hip  22.6 | gap 0.49 talus_nav
+k 10 shank  14.1 ( 10.4) | stj  34.0 roll  17.6 ev  2.3 IR  1.1 lat   -7 | knee  30.8 u  -9.7 drop   27 hip  26.6 | gap 0.54 talus_nav
+k 12 shank  15.5 ( 11.8) | stj  34.2 roll  18.6 ev  2.6 IR  1.3 lat   -6 | knee  34.8 u  -9.7 drop   36 hip  30.6 | gap 0.48 talus_nav
+k 13 shank  16.9 ( 13.2) | stj  34.3 roll  19.5 ev  2.8 IR  1.4 lat   -6 | knee  38.8 u  -9.5 drop   45 hip  34.5 | gap 0.47 talus_nav
+k 15 shank  18.3 ( 14.6) | stj  34.4 roll  20.6 ev  3.1 IR  1.5 lat   -6 | knee  42.7 u  -9.1 drop   56 hip  38.5 | gap 0.51 talus_nav
+k 16 shank  19.7 ( 15.9) | stj  34.5 roll  21.5 ev  3.4 IR  1.6 lat   -5 | knee  46.6 u  -9.0 drop   67 hip  42.4 | gap 0.52 fibula
+k 18 shank  21.1 ( 17.4) | stj  34.5 roll  21.6 ev  3.6 IR  1.7 lat   -2 | knee  50.7 u -10.1 drop   80 hip  46.4 | gap 0.47 fibula
+k 19 shank  22.6 ( 18.9) | stj  34.7 roll  21.6 ev  3.8 IR  1.8 lat    2 | knee  54.9 u -11.3 drop   94 hip  50.6 | gap 0.39 fibula
+k 21 shank  24.1 ( 20.4) | stj  34.8 roll  21.6 ev  4.1 IR  2.0 lat    5 | knee  59.3 u -12.3 drop  110 hip  54.9 | gap 0.29 fibula
+k 22 shank  25.6 ( 21.9) | stj  34.9 roll  21.6 ev  4.4 IR  2.1 lat    9 | knee  63.7 u -13.2 drop  127 hip  59.2 | gap 0.23 fibula
+k 24 shank  27.1 ( 23.4) | stj  35.0 roll  21.6 ev  4.6 IR  2.2 lat   12 | knee  68.2 u -14.0 drop  147 hip  63.6 | gap 0.14 fibula
+k 25 shank  28.6 ( 24.9) | stj  35.1 roll  21.6 ev  4.9 IR  2.3 lat   15 | knee  72.8 u -14.7 drop  167 hip  68.2 | gap 0.14 fibula
+k 27 shank  30.1 ( 26.3) | stj  35.2 roll  21.6 ev  5.1 IR  2.5 lat   19 | knee  77.6 u -15.4 drop  190 hip  72.8 | gap 0.09 fibula
+k 28 shank  31.6 ( 27.8) | stj  35.3 roll  21.6 ev  5.4 IR  2.6 lat   22 | knee  82.5 u -15.9 drop  215 hip  77.7 | gap 0.21 fibula
+k 30 shank  33.1 ( 29.3) | stj  35.4 roll  21.6 ev  5.6 IR  2.7 lat   25 | knee  87.6 u -16.4 drop  243 hip  82.7 | gap 0.07 fibula
+k 31 shank  34.6 ( 30.8) | stj  35.5 roll  21.6 ev  5.8 IR  2.8 lat   28 | knee  93.1 u -16.8 drop  274 hip  88.1 | gap 0.08 fibula
+k 33 shank  36.1 ( 32.3) | stj  35.6 roll  21.6 ev  6.1 IR  3.0 lat   31 | knee  98.9 u -17.2 drop  309 hip  93.8 | gap 0.18 fibula
+k 33 shank  36.1 ( 32.3) | stj  35.6 roll  21.6 ev  6.1 IR  3.0 lat   31 | knee  98.9 u -17.2 drop  309 hip  93.8 | gap 0.18 fibula
+stage2 deepest: {'knee_flex': 134.9, 'tibrot': -15.1, 'trunk': 43.1, 'hip_flex': 139.9, 'pelvis_drop_mm': 573.9, 'residual_mm': 0.0}
+blend: from k 29.25 (knee 84.2, slope 0.295 deg/deg) to kmax 33.25 at knee 111.3
+blend rows 146, last: knee 120.4 trunk 45.7 hip 128.6 drop 466.1 gap 0.180 res [ 0.    -0.338  0.002  0.525]
+stage3 contacts mm {'femur_tibia': 0.4378104612729085, 'femur_pelvis_share1': -4.882507347664707, 'femur_pelvis_share05': 0.26915794619514316, 'pelvis_hip_offset_mm': 103.38894602653838}

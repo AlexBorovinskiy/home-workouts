@@ -28,11 +28,12 @@ def com3(s,rot,phi,psi,th):
     hat=H+HAT_COM*np.array([np.sin(t),np.cos(t),0]); m=MASS
     return ((m['hat']*hat+m['thigh']*(H+0.433*(K-H))+m['shank']*(K+0.433*(A-K)))/(m['hat']+m['thigh']+m['shank'])).tolist()
 st1=[r for r in SRC['stage1'] if r['min_gap']>=0 and max(map(abs,r['residual']))<0.5 and -0.02<=r.get('heel_gap_mm',0.0)<=0.251]
-st2=[r for r in SRC['stage2'] if r['trunk']<=60 and r['hip_flex']<=120 and r['residual_mm']<0.5]
+HIP_STOP=float(os.environ.get('HIP_STOP_DEG','120'))   # same parameter as squat_v5 (default 120 = previous behaviour)
+st2=[r for r in SRC['stage2'] if r['trunk']<=60 and r['hip_flex']<=HIP_STOP and r['residual_mm']<0.5]
 st2=[r for r in st2 if abs(r['knee_flex']-st1[-1]['knee_flex'])>1e-6]   # drop the free-trunk frame that repeats the last coupled pose
 keys=[('coupled',r,r) for r in st1]+[('free-trunk',r,st1[-1]) for r in st2]
 if SRC.get('blend'):   # C1 transition variant (squat_v5 SQ_BLEND_W): coupled up to the blend start, then blend rows (own ankle/foot pose)
-    bl=[r for r in SRC['blend'] if r['trunk']<=60 and r['hip_flex']<=120 and r['min_gap']>=0 and max(map(abs,r['residual']))<0.5 and -0.02<=r.get('heel_gap_mm',0.0)<=0.251]
+    bl=[r for r in SRC['blend'] if r['trunk']<=60 and r['hip_flex']<=HIP_STOP and r['min_gap']>=0 and max(map(abs,r['residual']))<0.5 and -0.02<=r.get('heel_gap_mm',0.0)<=0.251]
     ia=[i for i,r in enumerate(st1) if abs(r['k']-SRC['blend'][0]['k'])<1e-9 and abs(r['knee_flex']-SRC['blend'][0]['knee_flex'])<1e-9]
     keys=[('coupled',r,r) for r in st1[:ia[0]]]+[('blend',r,r) for r in bl]
 rot0=SV['rot']; H_st=None; frames=[]
