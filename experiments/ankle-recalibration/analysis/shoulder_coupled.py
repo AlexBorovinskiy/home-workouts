@@ -246,7 +246,8 @@ def main():
     balance = 'RECOMPUTED: lumbar re-solved per row with the arm shift (fixed point %d it.), pelvis unchanged; full-body COP point/rigid_hat_spin infeasible %d/%d, min margin %.2f/%.2f mm (control %.2f/%.2f mm)' % (
         len(hist), bal['point']['infeasible_frames'], bal['rigid_hat_spin']['infeasible_frames'], bal['point']['min_margin_mm'], bal['rigid_hat_spin']['min_margin_mm'],
         bal_control['point']['min_margin_mm'], bal_control['rigid_hat_spin']['min_margin_mm'])
-    src = subprocess.run(['git', '-C', HERE, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    src = subprocess.run(['git', '-C', HERE, 'log', '-1', '--format=%H', '--', os.path.basename(__file__)], capture_output=True, text=True).stdout.strip()   # last commit of THIS generator (stable across unrelated commits)
+    assert len(src) == 40 and not subprocess.run(['git', '-C', HERE, 'status', '--porcelain', '--', os.path.basename(__file__)], capture_output=True, text=True).stdout.strip(), 'commit the generator before producing rows'
     out = dict(schema='shoulder01.coupled/1', kind=kind, baseReplaySha256=BASE_REPLAY_SHA, sourceCommit=src,
                inputs={'replay-data.js': BASE_REPLAY_SHA, **{f: oid for (f, oid) in PINS.values()}, 'builder': '56f095c74a9af70a5d6ab3796c7ba8d635734cc8'},
                assumptions=assumptions, balance=balance, frames=frames)
