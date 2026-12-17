@@ -1,0 +1,357 @@
+{
+ "frames": "squat_frames_glideBs3soft.json",
+ "lumbopelvic": "lumbopelvic_glideBs3soft_lp2.json",
+ "note": "SHOULDER-01 pre-check (no anatomy assumed): how far can the ARM ANCHOR move from the current proxy shoulder before the\nB-s3soft+lp2 squat loses COP feasibility? The anchor is shifted by (da, du) in the thorax frame (da anterior, du along the\ntrunk axis up), arm schedule and all other parts unchanged; full articulated COP (fullbody_cop, both spin brackets).\nThis is a sensitivity map, not a GH0 estimate: the actual GH0 offset is unknown until ANATOMY's labels are accepted.",
+ "grid": [
+  {
+   "spin_upper": false,
+   "da_m": -0.1,
+   "du_m": -0.1,
+   "infeasible": 0,
+   "min_margin_mm": 14.73538357436792
+  },
+  {
+   "spin_upper": false,
+   "da_m": -0.1,
+   "du_m": -0.05,
+   "infeasible": 0,
+   "min_margin_mm": 15.828749363054298
+  },
+  {
+   "spin_upper": false,
+   "da_m": -0.1,
+   "du_m": 0.0,
+   "infeasible": 0,
+   "min_margin_mm": 16.881028040836966
+  },
+  {
+   "spin_upper": false,
+   "da_m": -0.1,
+   "du_m": 0.05,
+   "infeasible": 0,
+   "min_margin_mm": 17.89219140463301
+  },
+  {
+   "spin_upper": false,
+   "da_m": -0.1,
+   "du_m": 0.1,
+   "infeasible": 0,
+   "min_margin_mm": 18.862211225463486
+  },
+  {
+   "spin_upper": false,
+   "da_m": -0.05,
+   "du_m": -0.1,
+   "infeasible": 0,
+   "min_margin_mm": 17.810491347907977
+  },
+  {
+   "spin_upper": false,
+   "da_m": -0.05,
+   "du_m": -0.05,
+   "infeasible": 0,
+   "min_margin_mm": 18.905524254964305
+  },
+  {
+   "spin_upper": false,
+   "da_m": -0.05,
+   "du_m": 0.0,
+   "infeasible": 0,
+   "min_margin_mm": 19.959456140924413
+  },
+  {
+   "spin_upper": false,
+   "da_m": -0.05,
+   "du_m": 0.05,
+   "infeasible": 0,
+   "min_margin_mm": 21.25332208667802
+  },
+  {
+   "spin_upper": false,
+   "da_m": -0.05,
+   "du_m": 0.1,
+   "infeasible": 0,
+   "min_margin_mm": 22.490443451334773
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.0,
+   "du_m": -0.1,
+   "infeasible": 0,
+   "min_margin_mm": 21.21522892434219
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.0,
+   "du_m": -0.05,
+   "infeasible": 0,
+   "min_margin_mm": 22.493175768793282
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.0,
+   "du_m": 0.0,
+   "infeasible": 0,
+   "min_margin_mm": 23.5487532344537
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.0,
+   "du_m": 0.05,
+   "infeasible": 0,
+   "min_margin_mm": 24.56318751292022
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.0,
+   "du_m": 0.1,
+   "infeasible": 0,
+   "min_margin_mm": 25.536450335919156
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.05,
+   "du_m": -0.1,
+   "infeasible": 0,
+   "min_margin_mm": 24.39459747867985
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.05,
+   "du_m": -0.05,
+   "infeasible": 0,
+   "min_margin_mm": 25.49294175986594
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.05,
+   "du_m": 0.0,
+   "infeasible": 0,
+   "min_margin_mm": 26.550157159201284
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.05,
+   "du_m": 0.05,
+   "infeasible": 0,
+   "min_margin_mm": 27.566215414511
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.05,
+   "du_m": 0.1,
+   "infeasible": 0,
+   "min_margin_mm": 28.807768558320554
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.1,
+   "du_m": -0.1,
+   "infeasible": 0,
+   "min_margin_mm": 27.694472732556235
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.1,
+   "du_m": -0.05,
+   "infeasible": 0,
+   "min_margin_mm": 28.79832944451889
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.1,
+   "du_m": 0.0,
+   "infeasible": 0,
+   "min_margin_mm": 30.06234748178202
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.1,
+   "du_m": 0.05,
+   "infeasible": 0,
+   "min_margin_mm": 31.080022036722276
+  },
+  {
+   "spin_upper": false,
+   "da_m": 0.1,
+   "du_m": 0.1,
+   "infeasible": 0,
+   "min_margin_mm": 32.05649716962587
+  },
+  {
+   "spin_upper": true,
+   "da_m": -0.1,
+   "du_m": -0.1,
+   "infeasible": 0,
+   "min_margin_mm": 9.932546005313736
+  },
+  {
+   "spin_upper": true,
+   "da_m": -0.1,
+   "du_m": -0.05,
+   "infeasible": 0,
+   "min_margin_mm": 9.329463306156555
+  },
+  {
+   "spin_upper": true,
+   "da_m": -0.1,
+   "du_m": 0.0,
+   "infeasible": 0,
+   "min_margin_mm": 7.500027155525606
+  },
+  {
+   "spin_upper": true,
+   "da_m": -0.1,
+   "du_m": 0.05,
+   "infeasible": 0,
+   "min_margin_mm": 5.669870246586855
+  },
+  {
+   "spin_upper": true,
+   "da_m": -0.1,
+   "du_m": 0.1,
+   "infeasible": 0,
+   "min_margin_mm": 3.7641307752212665
+  },
+  {
+   "spin_upper": true,
+   "da_m": -0.05,
+   "du_m": -0.1,
+   "infeasible": 0,
+   "min_margin_mm": 13.554711494651443
+  },
+  {
+   "spin_upper": true,
+   "da_m": -0.05,
+   "du_m": -0.05,
+   "infeasible": 0,
+   "min_margin_mm": 12.641263416209094
+  },
+  {
+   "spin_upper": true,
+   "da_m": -0.05,
+   "du_m": 0.0,
+   "infeasible": 0,
+   "min_margin_mm": 11.188250434779404
+  },
+  {
+   "spin_upper": true,
+   "da_m": -0.05,
+   "du_m": 0.05,
+   "infeasible": 0,
+   "min_margin_mm": 9.138223529977937
+  },
+  {
+   "spin_upper": true,
+   "da_m": -0.05,
+   "du_m": 0.1,
+   "infeasible": 0,
+   "min_margin_mm": 7.4419371253694955
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.0,
+   "du_m": -0.1,
+   "infeasible": 0,
+   "min_margin_mm": 16.5890386823508
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.0,
+   "du_m": -0.05,
+   "infeasible": 0,
+   "min_margin_mm": 16.12823142498147
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.0,
+   "du_m": 0.0,
+   "infeasible": 0,
+   "min_margin_mm": 14.701285618310134
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.0,
+   "du_m": 0.05,
+   "infeasible": 0,
+   "min_margin_mm": 12.646219865502461
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.0,
+   "du_m": 0.1,
+   "infeasible": 0,
+   "min_margin_mm": 10.944510482021775
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.05,
+   "du_m": -0.1,
+   "infeasible": 0,
+   "min_margin_mm": 20.134207227552782
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.05,
+   "du_m": -0.05,
+   "infeasible": 0,
+   "min_margin_mm": 19.791399962276774
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.05,
+   "du_m": 0.0,
+   "infeasible": 0,
+   "min_margin_mm": 18.03809994532804
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.05,
+   "du_m": 0.05,
+   "infeasible": 0,
+   "min_margin_mm": 16.160887948559772
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.05,
+   "du_m": 0.1,
+   "infeasible": 0,
+   "min_margin_mm": 14.270817795855914
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.1,
+   "du_m": -0.1,
+   "infeasible": 0,
+   "min_margin_mm": 23.09145494266379
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.1,
+   "du_m": -0.05,
+   "infeasible": 0,
+   "min_margin_mm": 23.065909782675835
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.1,
+   "du_m": 0.0,
+   "infeasible": 0,
+   "min_margin_mm": 21.19765252134774
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.1,
+   "du_m": 0.05,
+   "infeasible": 0,
+   "min_margin_mm": 19.681985663524
+  },
+  {
+   "spin_upper": true,
+   "da_m": 0.1,
+   "du_m": 0.1,
+   "infeasible": 0,
+   "min_margin_mm": 17.41981788139091
+  }
+ ]
+}
