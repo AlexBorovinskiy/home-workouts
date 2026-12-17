@@ -150,6 +150,22 @@ for y in (.03, .04995, .05, .05005, .07):
 check('repeated_wrap_id_same_as_alias', all(sa == sb and eq for _, sa, sb, eq in _res) and sum(sa == 'NONDIFFERENTIABLE_BRACKET' for _, sa, _, _ in _res) == 6
       and sum(sa == 'OK' for _, sa, _, _ in _res) == 4, verdicts=sorted({(y, sa) for y, sa, _, _ in _res}))
 
+# 10d. sphere geodesic branch continuity near antipodal alignment (QA #7808897870): a route that flips sides inside the
+# largest bracket is refused (GEODESIC_BRANCH_CHANGE); the same geometry with the antipode outside the bracket stays OK
+_bf = []
+for Rs in (.02, .04):
+    for rp in (.06, .09):
+        for rq in (.07, .11):
+            for sg in (1, -1):
+                for off in (.0091, .0095, .0099, .0101):
+                    al = sg * (np.pi - off); W = {'s': dict(type='sphere', body='base', center=[0, 0, 0], radius=Rs)}
+                    Rr = reg({'P': dict(body='base', xyz=[rp, 0, 0]), 'Q': dict(body='turn', xyz=[rq * np.cos(al), rq * np.sin(al), 0])}, {'m': dict(path=['P', {'wrap': 's'}, 'Q'])}, W)
+                    o = mtu.moment_arm(Rr, 'm', _ps, _cd); _bf.append((off < .01, o['status'], o['r'], -sg * Rs))
+inside = [x for x in _bf if x[0]]; outside = [x for x in _bf if not x[0]]
+check('sphere_branch_change_refused', len(inside) == 48 and all(st == 'GEODESIC_BRANCH_CHANGE' and r is None for _, st, r, _ in inside)
+      and len(outside) == 16 and all(st == 'OK' and abs(r - ex) < 1e-9 for _, st, r, ex in outside), inside=len(inside), outside=len(outside),
+      outside_statuses=sorted({st for _, st, _, _ in outside}))
+
 # 11. bone-crossing detector on a synthetic closed box
 def box(c, h):
     v = np.array([[x, y, z] for x in (-h, h) for y in (-h, h) for z in (-h, h)]) + c

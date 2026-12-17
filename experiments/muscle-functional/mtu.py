@@ -114,6 +114,15 @@ def _wrap_segment(P, Q, w, M):
         return float(L), pts, True
     raise RegistryError('unknown wrap type %r' % w['type'])
 
+def _sphere_branch(P, Q, w, M):
+    """Unit normal of the great-circle plane of an ENGAGED sphere geodesic (None if not a sphere or not engaged). Near antipodal
+    alignment the shortest route jumps to the other side of the sphere while the length stays continuous; that shows up as a
+    reversal of this normal (QA #7808897870)."""
+    if w['type'] != 'sphere': return None
+    L, _, eng = _wrap_segment(P, Q, w, M)
+    if not eng: return None
+    c = _w(M, w['center']); n = np.cross(P - c, Q - c); return n / np.linalg.norm(n)
+
 def path_length(R, mid, pose):
     items = R['muscles'][mid]['path']; L = 0.0; poly = []; engaged = {}
     X = lambda pid: _w(pose[R['points'][pid]['body']], R['points'][pid]['xyz'])
@@ -162,7 +171,7 @@ def moment_arm(R, mid, pose, coord, steps=(1e-2, 3e-3, 1e-3, 3e-4)):
     # of the sum by a long well-resolved one. Elements are straight point-to-point segments AND point-wrap-point primitives; a wrap
     # primitive is assessed by its own analytic length (exact geodesic, or the direct segment when disengaged), never by tessellated
     # pieces. Hence a verified-inactive wrap leaves admissibility and the signed result identical to the same direct geometry.
-    items = R['muscles'][mid]['path']; local = []; local_unresolved = False
+    items = R['muscles'][mid]['path']; local = []; local_unresolved = False; branch_flip = False
     X = lambda P, pid: _w(P[R['points'][pid]['body']], R['points'][pid]['xyz'])
     i = 0
     while i < len(items) - 1:
@@ -171,27 +180,30 @@ def moment_arm(R, mid, pose, coord, steps=(1e-2, 3e-3, 1e-3, 3e-4)):
             wid = items[i + 1]['wrap']; b = items[i + 2]; i += 2
             def ellen(q, a=a, b=b, wid=wid):
                 P = rotate_bodies(pose, coord['bodies'], coord['point'], coord['dir'], q)
-                l, _, e = _wrap_segment(X(P, a), X(P, b), R['wraps'][wid], P[R['wraps'][wid]['body']]); return l, bool(e)
+                w = R['wraps'][wid]; l, _, e = _wrap_segment(X(P, a), X(P, b), w, P[w['body']]); return l, bool(e), _sphere_branch(X(P, a), X(P, b), w, P[w['body']])
         else:
             b = items[i + 1]; wid = None; i += 1
             def ellen(q, a=a, b=b):
                 P = rotate_bodies(pose, coord['bodies'], coord['point'], coord['dir'], q)
-                return float(np.linalg.norm(X(P, b) - X(P, a))), False
-        rs = []; eng = [ellen(0.0)[1]]
+                return float(np.linalg.norm(X(P, b) - X(P, a))), False, None
+        rs = []; l0, e0_, b0 = ellen(0.0); eng = [e0_]; flip = False
         for h in steps:
-            (lp, ep), (lm, em) = ellen(h), ellen(-h); rs.append(-(lp - lm) / (2 * h)); eng += [ep, em]
+            (lp, ep, bp), (lm, em, bm) = ellen(h), ellen(-h); rs.append(-(lp - lm) / (2 * h)); eng += [ep, em]
+            flip |= any(b0 is not None and bb is not None and float(b0 @ bb) < 0 for bb in (bp, bm))
+        branch_flip |= flip
         sp = float(np.ptp(rs)); bad = sp > 0.1 * abs(rs[-1]) + 1e-12
         local.append(dict(segment=[a, b], wrap=wid, engaged=(None if wid is None else ('always' if all(eng) else 'never' if not any(eng) else 'mixed')),
-                          r=rs[-1], spread=sp, length_m=ellen(0.0)[0], resolved=not bad)); local_unresolved |= bad
+                          branch_flip=flip, r=rs[-1], spread=sp, length_m=l0, resolved=not bad)); local_unresolved |= bad
     status = 'OK'
     if Ltot <= 0 or seg.min() <= 1e-9 * max(Ltot, 1e-300): status = 'UNDEFINED_COLLAPSED_SEGMENT'
     eng_change = eng_change or any(e['engaged'] == 'mixed' for e in local)   # any element changing engagement vetoes, by construction
     if status == 'OK':
         if eng_change: status = 'NONDIFFERENTIABLE_BRACKET'
+        elif branch_flip: status = 'GEODESIC_BRANCH_CHANGE'   # sphere route switches side inside the bracket (near-antipodal)
         elif local_unresolved: status = 'UNRESOLVED_LOCAL_SEGMENT'
         elif abs(vals[-1]) < 10 * float(np.ptp(vals)): status = 'UNRESOLVED_STEP_SPREAD'
     return dict(r=(vals[-1] if status == 'OK' else None), r_raw=vals[-1], status=status, per_step=dict(zip(steps, vals)), spread=float(np.ptp(vals)),
-                nondifferentiable_bracket=bool(eng_change), min_segment_m=float(seg.min()), path_length_m=Ltot, local_segments=local)
+                nondifferentiable_bracket=bool(eng_change), geodesic_branch_change=bool(branch_flip), min_segment_m=float(seg.min()), path_length_m=Ltot, local_segments=local)
 
 # ---------------- Hill-type MTU interface (no invented parameters) ----------------
 HILL_FIELDS = ('Fmax', 'optimal_fiber_length', 'tendon_slack_length', 'pennation', 'activation_dynamics')
