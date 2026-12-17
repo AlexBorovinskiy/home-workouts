@@ -1,6 +1,6 @@
 """Match shoulder diagnostics on a depth path, separately for descent and ascent."""
 import argparse
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 import json
 import math
 from pathlib import Path
@@ -97,23 +97,35 @@ def plan(ref, candidate, a, b):
              bracket(candidate.frames, b, stage, depth)) for stage, depth in stages]
 
 
-def sample(replay, selections, scripts, mode, hips=None):
+def sample(replay, selections, scripts, mode, hips=None, *, times=None):
+    """A null time requests a depth fraction. Explicit times run the forward viewer clock."""
     def source(i):
         f = replay.frames[i]
         return {k: f[k] for k in ('t', 'holdUntil', 'matrices') if k in f}
     jobs = [dict(key=i, alpha=alpha, frames=[source(i), source(j)]) for i, j, alpha in selections]
+    if times is None:
+        times = [None]*len(jobs)
+    for job, at in zip(jobs, times, strict=True):
+        if at is not None:
+            need(number(at) and job['alpha'] is None, 'ambiguous-clock-request')
+            job['atS'] = at
     clock = [{k: f[k] for k in ('t', 'holdUntil') if k in f} for f in replay.frames]
     payload = json.dumps(dict(**scripts, mode=mode, jobs=jobs, clock=clock), allow_nan=False)
     p = subprocess.run(['node', str(HERE / 'phase_trs.cjs')], input=payload, text=True,
                        capture_output=True, timeout=35)
     need(p.returncode == 0, 'pinned-trs-failed')
     poses, locations = [], []
-    for (i, j, alpha), out in zip(selections, json.loads(p.stdout), strict=True):
+    for (i, j, alpha), at, out in zip(selections, times, json.loads(p.stdout), strict=True):
         f, g = replay.frames[i], replay.frames[j]
         t = out['time']
+        if at is not None:
+            alpha = out['alpha']
+            need(t == at and number(alpha) and 0 <= alpha <= 1 and 0 <= out['u'] <= 1,
+                 'forward-clock-mismatch')
+        exact = t == f['t'] or (at is not None and t == f.get('holdUntil'))
         value = f['pelvisDropMm']+(g['pelvisDropMm']-f['pelvisDropMm'])*alpha
         need(abs(out['phaseRoundTrip']-alpha) <= 1e-12 and
-             (t == f['t'] if i == j else f.get('holdUntil', f['t']) < t < g['t']), 'phase-clock')
+             (exact and alpha == 0 if i == j else f.get('holdUntil', f['t']) < t < g['t']), 'phase-clock')
         locations.append(dict(keys=[i, j], alpha=alpha, clockFraction=out['u'], modelTimeS=t, depthMm=value))
         poses.append(out['matrices'])
     m = matrices(poses)
@@ -199,13 +211,180 @@ def matched_rows(tasks, samples, markers):
     return rows
 
 
+# SHOULDER-01, #7806718943. All indices below identify control events only.
+# The extra shallow cuts are diagnostic samples, never thresholds.
+WRIST_FRAMES = ('handWorld', 'handInT')
+WRIST_WINDOWS = {
+    'earlyDescent': ('downStart', 'downEnd'),
+    'incoming': ('preHold', 'holdEntry'),
+    'incomingNear': ('inHalf', 'holdEntry'),
+    'holdOnly': ('holdEntry', 'holdExit'),
+    'outgoingNear': ('holdExit', 'outHalf'),
+    'outgoing': ('holdExit', 'postHold'),
+    'lateAscent': ('upStart', 'upEnd'),
+}
+
+
+def wrist_targets(frames, timing):
+    """Name, stage, control depth and optional reference clock (seconds).
+
+    Half means halfway in depth for the phase comparison and halfway in time
+    for the separate clock probes. There is no unique inverse clock on hold.
+    """
+    # 20→21 (~0.2268–0.2337 s) and its return (~4.2663–4.2732 s).
+    # Read the full-precision endpoints rather than rounding the clock requests.
+    p, last = timing['bottom'], len(frames)-1
+    start, end = 20, 21
+
+    def key(name, i):
+        f = frames[i]
+        return name, f['phase'], f['pelvisDropMm'], f['t']
+
+    pre, post = key('preHold', p-1), key('postHold', p+1)
+    d, enter, leave = timing['maxDepthMm'], frames[p]['t'], frames[p]['holdUntil']
+    return [
+        ('standing', 'standing', 0., None),
+        ('down5', 'descent', 5., None),
+        key('downStart', start), key('downEnd', end),
+        ('down10', 'descent', 10., None), ('down25', 'descent', 25., None),
+        pre, ('inHalf', 'descent', (pre[2]+d)/2, (pre[3]+enter)/2),
+        ('holdEntry', 'holdEntry', d, enter), ('holdExit', 'holdExit', d, leave),
+        ('outHalf', 'ascent', (post[2]+d)/2, (leave+post[3])/2), post,
+        ('up25', 'ascent', 25., None), ('up10', 'ascent', 10., None),
+        key('upStart', last-end), key('upEnd', last-start),
+        ('up5', 'ascent', 5., None),
+        ('return', 'return', 0., None),
+    ]
+
+
+def clock_bracket(frames, timing, stage, t):
+    """Select support only. The pinned viewer supplies u and alpha at t."""
+    p = timing['bottom']
+    enter, leave = frames[p]['t'], frames[p]['holdUntil']
+    if stage in ('holdEntry', 'holdExit'):
+        edge = enter if stage == 'holdEntry' else leave
+        return (p, p, None) if t == edge else None
+    if not ((stage == 'descent' and 0 < t < enter) or
+            (stage == 'ascent' and leave < t < timing['endS'])):
+        return None
+    i = bisect_right([f['t'] for f in frames], t)-1
+    return i, i if frames[i]['t'] == t else i+1, None
+
+
+def wrist_samples(data, timing, targets, scripts, mode, markers, hips):
+    """Independently resolve each build. Keep unmatched observations absent."""
+    jobs = {}
+    for name, stage, depth, at in targets:
+        clock = clock_bracket(data.frames, timing, stage, at) if at is not None else None
+        if clock is not None:
+            jobs['sameClock', name] = clock, at
+        if stage in ('holdEntry', 'holdExit'):
+            # The two named events are comparable in phase only at equal peaks.
+            if depth == timing['maxDepthMm'] and clock is not None:
+                jobs['matchedDepth', name] = clock, at
+        else:
+            support = bracket(data.frames, timing, stage, depth)
+            if support is not None:
+                jobs['matchedDepth', name] = support, None
+
+    selections, times = zip(*jobs.values())
+    values = sample(data, selections, scripts, mode, hips, times=times)
+    result = {}
+    for k, (loc, pose) in zip(jobs, values, strict=True):
+        i, j = loc['keys']
+        f, g = data.frames[i], data.frames[j]
+        loc['supportS'] = ([f['t'], f.get('holdUntil', f['t'])] if i == j else
+                           [f.get('holdUntil', f['t']), g['t']])
+        loc['supportDepthMm'] = [f['pelvisDropMm'], g['pelvisDropMm']]
+        points = {s: observe(pose, s, markers[s])[0] for s in SIDES}
+        result[k] = loc, points
+    return result
+
+
+def wrist_delta(a, b, a0, b0):
+    return dict(absoluteDelta=difference(b, a),
+                controlFromStance=difference(a, a0), candidateFromStance=difference(b, b0),
+                stanceRelativeDelta=difference(b-b0, a-a0))
+
+
+def wrist_secant(data, method, start, end):
+    (p, u), (q, v) = (data[method, name] for name in (start, end))
+    dt = q['modelTimeS']-p['modelTimeS']
+    need(dt > 0, 'nonpositive-wrist-interval')
+    return dt, {s: {frame: (v[s][frame]-u[s][frame])[:3]*1000/dt
+                    for frame in WRIST_FRAMES} for s in SIDES}
+
+
+def wrist_block(method, targets, control, candidate):
+    """Keep both clocks. Each secant divides by its own actual elapsed time."""
+    a0, b0 = (d['matchedDepth', 'standing'][1] for d in (control, candidate))
+    matched = method == 'matchedDepth'
+    rows, windows = {}, {}
+    for name, stage, depth, at in targets:
+        if not matched and at is None:
+            continue
+        a, b = (d.get((method, name)) for d in (control, candidate))
+        row = rows[name] = dict(stage=stage, control=a[0] if a else None,
+                                candidate=b[0] if b else None)
+        if matched:
+            row['requestedDepthMm'] = depth
+        else:
+            row['requestedTimeS'] = at
+        if a is None or b is None:
+            reason = 'unsupported-depth-or-stage' if matched else 'unsupported-clock-or-stage'
+            if matched and stage in ('holdEntry', 'holdExit'):
+                reason = 'different-bottom-depth'
+            row.update(status='UNKNOWN', reason=reason)
+            continue
+        if matched:
+            need(all(abs(x[0]['depthMm']-depth) < 1e-8 for x in (a, b)), 'matched-depth-roundoff')
+        row.update(status='SAMPLED', sides={
+            s: {f: wrist_delta(a[1][s][f], b[1][s][f], a0[s][f], b0[s][f])
+                for f in WRIST_FRAMES} for s in SIDES})
+
+    for label, (start, end) in WRIST_WINDOWS.items():
+        w = windows[label] = dict(start=start, end=end)
+        if any(rows[n]['status'] != 'SAMPLED' for n in (start, end)):
+            w.update(status='UNKNOWN', reason='missing-endpoint')
+            continue
+        da, va = wrist_secant(control, method, start, end)
+        db, vb = wrist_secant(candidate, method, start, end)
+        w.update(status='SAMPLED', controlDtS=da, candidateDtS=db, sides={
+            s: {f: dict(control=va[s][f].tolist(), candidate=vb[s][f].tolist(),
+                        candidateMinusControl=(vb[s][f]-va[s][f]).tolist())
+                for f in WRIST_FRAMES} for s in SIDES})
+    sampled = sum(x['status'] == 'SAMPLED' for x in rows.values())
+    measured = sum(x['status'] == 'SAMPLED' for x in windows.values())
+    return dict(coverage='COMPLETE' if sampled == len(rows) and measured == len(windows) else 'PARTIAL',
+                supportedSamples=sampled, supportedSecants=measured,
+                samples=rows, secantsXyzMmPerS=windows)
+
+
+def wrist_report(ref, other, a, b, scripts, mode, markers, hips):
+    """Opt-in diagnostics only. No change to claims or the original comparison."""
+    targets = wrist_targets(ref.frames, a)
+    samples = [wrist_samples(d, t, targets, scripts, mode, markers, hips)
+               for d, t in ((ref, a), (other, b))]
+    return dict(mode=mode, marker='Registered c05 control_95_5 virtual hand endpoint per capitate',
+                frames=dict(handWorld=UNITS['axes'], handInT='local sternum XYZ at each sample'),
+                sampling='Control events define targets. Half uses depth in matchedDepth and '
+                         'time in sameClock. Hold entry and release are distinct events.',
+                displacement='mm, candidate minus control, direct and after own stance subtraction',
+                secants='Signed endpoint differences per model second in each frame. '
+                        'Subtracting a constant stance leaves each secant unchanged.',
+                scope='Offline proxy only. Same clock can differ in depth. '
+                      'No instantaneous rates, Play timing or anatomical or physics assessment.',
+                matchedDepth=wrist_block('matchedDepth', targets, *samples),
+                sameClock=wrist_block('sameClock', targets, *samples))
+
+
 def claim_status(observed, stated):
     if stated is not True:
         return 'NOT_CLAIMED'
     return 'PRESERVED' if observed else 'MISMATCH'
 
 
-def compare(ref, other, pins, mode, scripts, markers, hips, report):
+def compare(ref, other, pins, mode, scripts, markers, hips, report, *, wrist_diagnostics=False):
     need(mode == pins['mode'] and mode in ('A', 'B'), 'mode-mismatch')
     need(ref.hashes == other.hashes and ref.floor == other.floor, 'incompatible-geometry-entry-or-floor')
     a, b = schedule(ref.frames), schedule(other.frames)
@@ -227,6 +406,8 @@ def compare(ref, other, pins, mode, scripts, markers, hips, report):
                                 nextKey=241, path='pinned applySample, offline')
     rows = matched_rows(tasks, zip(*actual, strict=True), markers)
     report['samples'] = rows
+    if wrist_diagnostics:
+        report['wristDiagnostics'] = wrist_report(ref, other, a, b, scripts, mode, markers, hips)
     if any(r['status'] == 'UNKNOWN' for r in rows):
         raise Unknown('incomplete-depth-coverage')
     if 'MISMATCH' in checks.values():
@@ -249,7 +430,8 @@ def execute(args, report):
             k = name+'Sha256'
             report['same'+name.title()] = ref.sources[k] == identities[k] if k in identities else None
     markers, hips = registration(args.sources, ref)
-    status = compare(ref, other, pins, args.mode, scripts, markers, hips, report)
+    status = compare(ref, other, pins, args.mode, scripts, markers, hips, report,
+                     wrist_diagnostics=getattr(args, 'wrist_diagnostics', False))
     if status == 'COMPARED' and report['sameReplay']:
         return 'SELF_CONTROL' if self_check else 'IDENTICAL_REPLAY'
     return status
@@ -267,9 +449,16 @@ class UniquePath(argparse.Action):
 
 
 def main(argv=None):
-    p = CLI(description=__doc__, allow_abbrev=False)
+    p = CLI(description=__doc__, allow_abbrev=False,
+            epilog='Wrist diagnostics use the same registration inputs as PHASE_COMPARE.md. '
+                   'Inspect coverage in each block. The fixed reference clocks can sample different '
+                   'depths. Local JSON contains marker displacements and signed interval secants. '
+                   'Keep it private.')
     p.add_argument('--control', type=Path, required=True, action=UniquePath)
     p.add_argument('--mode', choices=['A', 'B'], required=True, action='append')
+    p.add_argument('--wrist-diagnostics', action='store_true',
+                   help='Add bilateral wrist proxies at matched depths and separately at control '
+                        'times, including early motion and hold edges. Signed secants use model seconds.')
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument('--self-check', action='store_true')
     group.add_argument('--candidate', type=Path, action=UniquePath)
