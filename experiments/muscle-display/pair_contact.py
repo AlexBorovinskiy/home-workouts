@@ -83,7 +83,27 @@ def skin(layer, kid, ctrl, radii, Mtib):
             if i == 1: F.append((0, b, a))
             if i == count - 1: F.append((a, b, tip))
             else: c, d = at(i + 1, j), at(i + 1, j + 1); F += [(a, b, c), (c, b, d)]
+    if converges and 'rimRadiiM' in layer:  # MUSCLE-04 finite common rim (geometry.js withJunction @6d17c9a/fabc8abd)
+        width, depth = layer['rimRadiiM']; coords = cap_points(kid); lat_w, post_d = lat * width, post * depth
+        rim = ctrl[-1] + np.outer(coords[:, 0], lat_w) + np.outer(coords[:, 1], post_d); centre = rim.mean(0)
+        V[-1] = centre; C[count] = centre; start, cap = count - SUB, count - 1; base = V[1 + (start - 1) * SIDES: 1 + start * SIDES].copy()
+        for i in range(cap, start, -1):
+            u = (i - start) / (cap - start); C[i] = C[start] + (centre - C[start]) * u
+            V[1 + (i - 1) * SIDES: 1 + i * SIDES] = rim if i == cap else base + (rim - base) * u
     return dict(C=C, T=Tn, W=Wd, B=B, R=R, V=V, F=np.array(F), count=count)
+
+def cap_points(kid):
+    """Port of capPoints (MUSCLE-04 geometry.js): common elliptical cap in (lateral, posterior) order."""
+    ring = []
+    def arc(a, b):
+        for j in range(a, b):
+            cl = lambda x: 0.0 if abs(x) < 1e-12 else x; ring.append((cl(np.cos(j * np.pi / 16)), cl(np.sin(j * np.pi / 16))))
+    def edge(z, x, dz, dx, n):
+        for j in range(n): ring.append((z + dz * j / n, x + dx * j / n))
+    if kid == 'gastroc_med': arc(8, 16); edge(-1, 0, 1, 0, 12); edge(0, 0, 0, 1, 12)
+    if kid == 'gastroc_lat': arc(0, 8); edge(0, 1, 0, -1, 12); edge(0, 0, 1, 0, 12)
+    if kid == 'soleus': arc(16, 32); edge(1, 0, -2, 0, 16)
+    off = dict(gastroc_med=25, gastroc_lat=3, soleus=16)[kid]; return np.array(ring[off:] + ring[:off])
 
 def volume(V, F):
     o = V.mean(0); a, b, c = V[F[:, 0]] - o, V[F[:, 1]] - o, V[F[:, 2]] - o

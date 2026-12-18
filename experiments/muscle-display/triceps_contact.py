@@ -8,7 +8,7 @@ Rules (explicit assumptions):
      (inside test: generalised winding number of the closed master mesh). No clearance is added (no micro-gaps).
   2. The designed common junction is excluded: the last `subdivision` rings of each belly are not moved, and a slave vertex whose
      closest master point lies on the master's junction rings or caps is not treated as penetrating.
-  3. Volume: after the push the free ring vertices of the slave are scaled radially about their ring centre by one factor so the
+  3. Volume: after the push the free non-junction ring vertices of the slave are scaled radially about their ring centre by one factor so the
      closed-mesh volume equals that of its uncontacted triceps_deform surface at the same key; push/scale is iterated until no slave
      vertex is inside any of its masters.
   4. Material labels: a vertex is (ring, angle index); a surface point is labelled by barycentric interpolation of its triangle's
@@ -130,7 +130,7 @@ def resolve(S, Slab, masters, Vtarget, iters=16):
                         if tested[v_] and np.linalg.norm(p_) > mag[v_]: mag[v_] = np.linalg.norm(p_); disp[v_] = p_
                 if mag.any(): V += disp; contact |= mag > 0; moved = True
         if not moved: break
-        free = (ring >= 1) & (ring < n) & ~contact; base = V.copy(); lo, hi = 0.9, 1.2
+        free = tested & ~contact; base = V.copy(); lo, hi = 0.9, 1.4  # junction rings untouched: the shared rim stays common
         for _ in range(60):
             mid = (lo + hi) / 2; X = base.copy(); X[free] = centre[free] + (base[free] - centre[free]) * mid
             (lo, hi) = (mid, hi) if volume(X, F) < Vtarget else (lo, mid)
@@ -234,9 +234,26 @@ def merge(index_html, frames_path, deform_path, out, *parts):
     Vs = {s: [np.array(r[s + '_vertices']) for r in rows] for s in ('gastroc_med', 'gastroc_lat')}
     summ['max_vertex_step_mm'] = {s: float(max(np.linalg.norm(b - a, axis=1).max() for a, b in zip(v, v[1:])) * 1000) for s, v in Vs.items()}
     raw0 = build(layer, frames[-1], D[-1]); summ['return_equals_uncontacted'] = {s: float(np.abs(Vs[s][-1] - raw0[s]['V']).max()) for s in Vs}
-    b = json.dumps(dict(schema='muscle-04/triceps-contact-display-v1', order=list(NAMES),
-                        assumptions=__doc__.split('Rules (explicit assumptions):')[1].split('Usage:')[0].strip(),
-                        rows=[dict(t=r['t'], gastroc_med_vertices=r['gastroc_med_vertices'], gastroc_lat_vertices=r['gastroc_lat_vertices']) for r in rows]),
+    h = lambda path: hashlib.sha256(open(path, 'rb').read()).hexdigest()
+    f32 = lambda a: hashlib.sha256(np.asarray(a, '<f4').tobytes()).hexdigest()
+    topo = {s: dict(vertices=len(raw0[s]['V']), faces=len(raw0[s]['F']), faces_int32_sha256=hashlib.sha256(raw0[s]['F'].astype('<i4').tobytes()).hexdigest(),
+                    ring_layout='vertex 0 = proximal apex, 1+(i-1)*32+j = ring i (1..count-1), angle j (0..31), last = distal cap centre',
+                    rings=raw0[s]['count'] - 1) for s in ('gastroc_med', 'gastroc_lat')}
+    out_rows = []
+    for r in rows:
+        src = build(layer, frames[r['key']], D[r['key']])
+        out_rows.append(dict(key=r['key'], t=r['t'], **{s + '_vertices': r[s + '_vertices'] for s in ('gastroc_med', 'gastroc_lat')},
+                             corrected={s: r['contact'][s] for s in ('gastroc_med', 'gastroc_lat')},
+                             source_float32_sha256={s: f32(src[s]['V']) for s in ('gastroc_med', 'gastroc_lat')}))
+    tm = json.load(open(frames_path)).get('timing', {}); td = tm.get('T_DOWN')
+    hold = [dict(key=i, t=f['t'], until=td + tm['T_HOLD']) for i, f in enumerate(frames) if td is not None and abs(f['t'] - td) < 1e-12]
+    times = [f['t'] for f in frames]
+    contract = dict(units='m', frame='world', axes={'+X': 'anterior', '+Y': 'up', '+Z': 'right'}, side='R', key_count=len(rows), key_times_s=[times[0], times[-1]],
+                    hold=hold, junction='rimRadiiM (MUSCLE-04 withJunction)' if 'rimRadiiM' in layer else 'none (MUSCLE-03 skin)',
+                    topology=topo, corrected_meaning='vertex ids moved by contact (push, reverse pull); other non-junction ring vertices scaled radially by one k; junction rings, apex and cap unchanged',
+                    inputs=dict(page_sha256=h(index_html), frames_sha256=h(frames_path), deform_sha256=h(deform_path)))
+    b = json.dumps(dict(schema='muscle-04/triceps-contact-display-v2', order=list(NAMES), contract=contract,
+                        assumptions=__doc__.split('Rules (explicit assumptions):')[1].split('Usage:')[0].strip(), rows=out_rows),
                    separators=(',', ':')).encode()
     open(out, 'wb').write(b); summ['private_sha256'] = hashlib.sha256(b).hexdigest()
     return summ
