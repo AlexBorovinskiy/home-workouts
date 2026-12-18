@@ -270,6 +270,8 @@ def selftest(S, F):
 
 
 if __name__ == '__main__':
+    OUTP = os.path.join(HERE, os.environ.get('OUT', 'route_scan.json'))
+    if os.path.lexists(OUTP): os.remove(OUTP)   # a failed run must not leave a previous successful report behind (Codex #7830310194)
     reg = os.environ.get('REGISTRY', os.path.join(HERE, 'registry.muscle01a.synthetic.json')); R = mtu.load_registry(reg)
     F = json.load(open(os.path.join(ROOT, 'results', os.environ.get('FRAMES', 'squat_frames_glideBs3.json'))))['frames']
     muscles = [m for m in os.environ.get('MUSCLES', ','.join(R['muscles'])).split(',') if m]
@@ -291,4 +293,5 @@ if __name__ == '__main__':
     status = R.get('status', 'unknown')
     json.dump(dict(registry=os.path.basename(reg), registry_status=status, frames=os.environ.get('FRAMES', 'squat_frames_glideBs3.json'), mid=os.environ.get('MID'),
                    declared_contact_rule='only on the terminal segment of an endpoint: crossings with its declared meshes (default: meshes of its body) within its declared radius (default TERMINAL_MM) are not counted', terminal_mm=TERM * 1000, coverage=dict(closed_meshes=CLOSED, scanned_meshes=MESHES, not_scanned=NOT_SCANNED, mesh_positions_f32le_sha256=HASH), selftest=ST, summary=summ, rows=rows),
-              open(os.path.join(HERE, os.environ.get('OUT', 'route_scan.json')), 'w'), indent=1)
+              open(OUTP + '.tmp', 'w'), indent=1)
+    os.replace(OUTP + '.tmp', OUTP)   # appears only after a complete, successful run
