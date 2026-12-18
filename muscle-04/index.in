@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Правая голень · MUSCLE 04 · c06 · 309 поз</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-hide" viewBox="0 0 24 24"><path d="M3 3l18 18M9 5.4q7.5-2.2 13 6.6a20 20 0 0 1-3 4M6 7.5A17 17 0 0 0 2 12s4 9 14 6.5M10 10a3 3 0 0 0 4 4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><circle cx="5" cy="17" r="2"/><path d="m6.5 15.5 5-6H21m-9-4h9"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5M12 9v6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15L20 12Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7Z" fill="currentColor"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9q0-4 4-4h12l-3-3m3 3-3 3m3 5v2q0 4-4 4H4l3 3m-3-3 3-3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-27 12 12)"/><path d="M10 6q0-3 2-3t3 6m-1 9q0 3-2 3t-3-6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+</defs></svg>
+<header>
+  <div class="emblem" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M7 27C4 12 10 6 26 6M11 30C9 16 15 10 29 10M15 30C15 20 20 14 29 14M19 30C20 22 24 19 29 19"/></svg></div>
+  <div class="title"><small>MUSCLE 04 <b> / </b> c06</small><h1>Правая голень</h1></div>
+  <div class="status"><i></i>Условные оболочки</div>
+  <div class="switch" role="group" aria-label="Версия оболочек">
+    <button id="before" aria-pressed="false">До · 03</button>
+    <button id="after" aria-pressed="true">После · 04</button>
+  </div>
+  <button id="cuts" aria-label="Срезы до и после" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 8 12 3 22 8 12 13 2 8 M2 12 12 17 22 12 M2 16 12 21 22 16"/></svg>Срезы</button>
+  <button id="info" class="glass" aria-label="Об источниках и управлении"><svg><use href="#i-info"/></svg><span>О модели</span></button>
+</header>
+<main>
+  <section id="view" aria-label="Интерактивная 3D-модель">
+    <div id="stage"></div>
+    <svg id="leaders" aria-hidden="true">
+      <g id="junction" stroke="#fff" stroke-width="1.5" fill="#a27435" pointer-events="none">
+        <circle r="4.4"/><circle r="4.4"/>
+      </g>
+    </svg>
+    <div id="labels"></div>
+    <nav id="views" aria-label="Ракурс">
+      <button data-view="overview" aria-pressed="true">Обзор</button><button data-view="back">Сзади</button><button data-view="front">Спереди</button><button data-view="medial">Изнутри</button><button data-view="lateral">Снаружи</button><button data-view="join" title="Рассмотреть соединение трёх оболочек с общим путём">Узел</button>
+    </nav>
+    <div id="meter"><small>Сгибание колена</small><output id="knee">—</output></div>
+    <div id="zooms">
+      <button id="plus" aria-label="Приблизить">+</button>
+      <button id="minus" aria-label="Отдалить">−</button>
+      <button id="reset" aria-label="Сбросить ракурс и масштаб" title="Сбросить ракурс и масштаб"><svg><use href="#i-reset"/></svg></button>
+    </div>
+    <div id="options">
+      <button id="tags" class="glass" aria-pressed="true"><svg><use href="#i-tag"/></svg>Подписи</button>
+      <button id="ghost" class="glass" aria-pressed="false" title="Сделать кости и соседние слои полупрозрачными"><svg><use href="#i-eye"/></svg>Просвет</button>
+      <button id="full" class="glass" aria-pressed="false"><svg><use href="#i-fit"/></svg>Вся нога</button>
+    </div>
+    <div class="hint"><svg><use href="#i-orbit"/></svg>Вращайте мышью или пальцем</div>
+    <div id="loading" role="status">Проверка локальной модели…</div>
+    <noscript>Для 3D-модели требуется JavaScript.</noscript>
+  </section>
+  <aside>
+    <div class="panelTitle"><h2>Слои</h2><span id="counter">10 из 10</span>
+      <div id="modes"><button id="all" aria-pressed="true">Все</button><button id="chain" title="Общий ахиллов путь с тремя участниками" aria-pressed="false">Ахилл + 3</button><button id="bones" aria-pressed="false">Скелет</button></div>
+    </div>
+    <div id="groupbar">
+      <button id="anterior" aria-pressed="false">Передние</button>
+      <button id="lateral" aria-pressed="false">Латеральные</button>
+      <button id="septum" aria-pressed="true" title="Показать условную границу переднего и латерального отделов">Перегородка</button>
+    </div>
+    <div id="layers"></div>
+    <section id="inspector" aria-live="polite" aria-atomic="true"></section>
+    <div class="note">Светлые концы обозначают сухожилия. Длина общего пути условна. Активация и силы не рассчитаны.</div>
+  </aside>
+  <footer>
+    <div id="buttons">
+      <button id="prev" aria-label="Предыдущий ключ"><svg><use href="#i-back"/></svg></button>
+      <button id="play" aria-label="Воспроизвести"><svg><use href="#i-play"/></svg></button>
+      <button id="next" aria-label="Следующий ключ"><svg><use href="#i-back"/></svg></button>
+    </div>
+    <div id="timeline">
+      <div class="times"><output id="time">0,00 с</output><span>/ 4,50 с</span><strong id="phase">Стойка</strong><output id="frame">Ключ 1 / 309</output></div>
+      <div class="track"><div class="rail"></div><input id="seek" aria-label="Время движения, секунды" type="range" min="0" max="4.5" step="any" value="0"></div>
+      <div class="segments"><button id="down">Спуск</button><button id="hold" title="Удержание 2,00–2,50 с">Пауза</button><button id="up">Подъём</button></div>
+    </div>
+    <div id="tools">
+      <button id="speed" aria-label="Скорость воспроизведения">1×</button>
+      <button id="loop" aria-label="Циклическое воспроизведение" title="Повторять цикл" aria-pressed="false"><svg><use href="#i-repeat"/></svg></button>
+    </div>
+  </footer>
+</main>
+<dialog id="sections" aria-labelledby="sliceHeading">
+  <div class="sectionTop">
+    <div><small>СПРАВА · СТОЙКА · 0,00 с</small><h2 id="sliceHeading">Срезы голени</h2></div>
+    <div class="switch" role="group" aria-label="Уровень среза">
+      <button data-cut="0" aria-pressed="false">25 %</button><button data-cut="1" aria-pressed="true">50 %</button><button data-cut="2" aria-pressed="false">75 %</button>
+    </div>
+    <button id="closeCut" aria-label="Закрыть срезы"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="cutKey"><span><i></i>Брюшко</span><span><i></i>Переход</span><span><i></i>Сухожилие</span><span><i></i>Условная перегородка</span></div>
+  @@PANELS@@
+  <p class="sectionNote"><strong>Передние</strong> TA, EDL, EHL · <strong>Латеральные</strong> PL, PB · <strong>Задние</strong> SOL, GM, GL и глубокая TP. T и F обозначают кости.</p>
+  <p class="sectionNote">Плоскости заданы от верхнего до нижнего края большеберцовой кости по мировой Y. На 25 % PB и EHL ещё не начинаются. Общий ахиллов путь лежит ниже всех срезов. Контуры и переходы условны. Регистрация серии МРТ открыта.</p>
+</dialog>
+<dialog id="about">
+  <form method="dialog"><button id="close" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></form>
+  <small>ПРИВАТНЫЙ ПРОТОТИП · MUSCLE 04</small>
+  <h2>Как читать модель</h2>
+  <p>«Узел» приближает переход к общему ахиллову пути. «До» возвращает пять исходных объёмов и общий ахиллов путь. «После» добавляет длинную и короткую малоберцовые (PL, PB), длинные разгибатели пальцев и большого пальца (EDL, EHL). Переключение сохраняет ракурс, масштаб и время.</p>
+  <h3>Как читать границы</h3>
+  <p>Форма задана графическими сечениями в масштабе стойки. Новые оболочки следуют костям голени. Светлые части показывают условное сужение в сухожилия. Сами продолжения четырёх новых сухожилий на стопе опущены. Пунктир на срезах и бирюзовая линия в 3D разделяют переднюю и латеральную группы схематически.</p>
+  <p>В модели нет FDL, FHL, подколенной мышцы, третьей малоберцовой и подошвенной мышц. Пространство для фасций, межкостной перепонки, соединительной и жировой ткани оставлено свободным. Сосуды не показаны. Многосрезовая регистрация МРТ открыта.</p>
+  <h3>Общий переход</h3>
+  <p>Три объёма сходятся на общей площадке с размерами первого кольца исходного рисунка Ахилла в стойке. Цвета и границы площадок условны. Длина между узлом на голени и пяткой меняется вслед за костями. По ней нельзя судить о растяжении сухожилия, активации или силе. Контакт, скольжение и сохранение объёма физически не моделировались.</p>
+  <p>Крепления не подтверждены. У SOL области p0–p3 остаются поисковыми, p4/p5 относятся к общему Ахиллу. В модель не переносились ни точки из масок, ни сегментации МРТ.</p>
+  <h3>Управление</h3>
+  <p>Вращайте модель мышью или пальцем. Колесо мыши или два пальца меняют масштаб. Нажмите на имя для описания, «Только» для изоляции, «Просвет» для просмотра глубоких слоёв. Подписи следуют за слоями, включая скрытые соседями. Кнопка «Срезы» останавливает цикл и всегда показывает стойку. Пробел запускает цикл, стрелки листают ключи. Удержание длится с 2 до 2,5 с.</p>
+  <h3>Версия и источник</h3>
+  <p id="provenance"></p>
+  <p class="credit">BoneHub Educational Atlas · Visible Human Male, CC BY 4.0. Правые сетки c06 с переиндексацией без потерь. Three.js · MIT. Атрибуция и хеши находятся в CREDITS.txt и manifest.json.</p>
+</dialog>
+<script>@@RENDERER@@</script>
+<script type="application/json" id="model" data-sha256="@@HASH@@">@@MODEL@@</script>
+<script>@@GEOMETRY@@</script>
+<script>@@APP@@</script>
+</body></html>
