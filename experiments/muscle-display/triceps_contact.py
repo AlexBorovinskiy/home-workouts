@@ -9,6 +9,9 @@ Rules (explicit assumptions):
   2. Fixed surfaces: legacy page (no rim) - the last `subdivision` converging rings are not tested/moved; MUSCLE-04 rim page (rimRadiiM,
      or MUSCLE04_EMULATE_RIM=1 for method tests) - only the common rim ring and the caps stay fixed, the transition rings are tested and
      moved (QA #7850866996: a fully locked transition keeps crossings). Points whose closest master point is on fixed faces are ignored.
+  1b. v4 default (PUSH['mode']='radial'): every correction SHRINKS the slave along its own ring radii (towards the ring centre) just
+     until the point leaves the master (bisection on the winding number); rings stay star-shaped, so pushing from two masters cannot
+     fold GL (v3 'closest' mode, kept for reproduction, folded GL in the SOL/GM wedge). Mixed faces to the fixed rim are sampled too.
   2b. Facet samples: edge midpoints and centroids of slave facets inside a master are pushed out by moving that facet's vertices
      (vertex-only tests miss chords across a convex master).
   3. Volume: after the push the free non-junction ring vertices of the slave are scaled radially about their ring centre by one factor so the
@@ -164,6 +167,59 @@ def resolve(S, Slab, masters, Vtarget, iters=16):
         k = (lo + hi) / 2; V[free] = centre[free] + (base[free] - centre[free]) * k; k_tot *= k
     return V, contact, depth0, k_tot, it
 
+PUSH = {'mode': 'radial'}  # 'radial' (v4, default): contact shrinks the slave along its own ring radii (keeps every ring star-shaped,
+                           # no fold from projecting onto two masters); 'closest' (v3): move onto the closest master point
+
+def _exit_fraction(P, Cc, M):
+    """Smallest t in (0,1] with P + t (Cc - P) outside master M (bisection on the winding number); NaN if the centre is inside M."""
+    wc = winding(Cc, M['V'], M['F']); t = np.full(len(P), np.nan); ok = wc <= 0.5
+    if not ok.any(): return t
+    lo, hi = np.zeros(ok.sum()), np.ones(ok.sum()); p, c = P[ok], Cc[ok]
+    for _ in range(30):
+        mid = (lo + hi) / 2; w = winding(p + (c - p) * mid[:, None], M['V'], M['F']) > 0.5; lo = np.where(w, mid, lo); hi = np.where(w, hi, mid)
+    t[ok] = hi; return t
+
+def resolve_radial(S, Slab, masters, Vtarget, iters=40):
+    V = S['V'].copy(); F = S['F']; n = S['count']; ring, _, centre, _ = Slab
+    tested = (ring >= 1) & (ring <= last_movable(n)); tid = np.where(tested)[0]; contact = np.zeros(len(V), bool); depth0 = 0.0; k_tot = 1.0
+    fr_ = ring[F]; fk = np.where((fr_.min(1) >= 1) & (fr_.max(1) <= n - 1) & (fr_.min(1) <= last_movable(n)))[0]  # incl. mixed faces to the rim
+    it = 0
+    for it in range(iters):
+        moved = False
+        for M, Mlab in masters:
+            shrink = np.zeros(len(V))  # per-vertex fraction of its radius to remove
+            ins, q = inside(V[tid], M, Mlab, None)
+            if len(ins):
+                ids = tid[ins]
+                if it == 0: depth0 = max(depth0, float(np.linalg.norm(V[ids] - q[0], axis=1).max()))
+                t = _exit_fraction(V[ids], centre[ids], M); bad = np.isnan(t)
+                V[ids[bad]] = q[0][bad]; contact[ids[bad]] = True; moved |= bool(bad.any())  # centre inside master: closest-point fallback
+                shrink[ids[~bad]] = np.maximum(shrink[ids[~bad]], t[~bad])
+            T_ = V[F[fk]]; P_ = np.concatenate([(T_[:, 0] + T_[:, 1]) / 2, (T_[:, 1] + T_[:, 2]) / 2, (T_[:, 2] + T_[:, 0]) / 2, T_.mean(1)])
+            own = np.tile(fk, 4); ins, q = inside(P_, M, Mlab, None)
+            if len(ins):
+                cf = centre[F[own[ins]]].mean(1); t = _exit_fraction(P_[ins], cf, M); t = np.where(np.isnan(t), 0, t)
+                for t_, f_ in zip(t, own[ins]):
+                    for v_ in F[f_]:
+                        if tested[v_]: shrink[v_] = max(shrink[v_], t_)
+            mring = Mlab[0]; mt = np.where((mring >= 1) & (mring <= last_movable(M['count'])))[0]
+            Scur = dict(S); Scur['V'] = V; ins, q = inside(M['V'][mt], Scur, Slab, None)
+            if len(ins):
+                for p_, q_, f_ in zip(M['V'][mt][ins], q[0], q[1]):
+                    cf = centre[F[f_]].mean(0); t_ = min(1.0, (np.linalg.norm(q_ - p_) + 1e-9) / max(np.linalg.norm(q_ - cf), 1e-9))
+                    for v_ in F[f_]:
+                        if tested[v_]: shrink[v_] = max(shrink[v_], t_)
+            sv = np.where(shrink > 0)[0]
+            if len(sv):
+                V[sv] = centre[sv] + (V[sv] - centre[sv]) * (1 - shrink[sv])[:, None]; contact[sv] = True; moved = True
+        if not moved: break
+        free = (ring >= 1) & (ring <= n - SUB) & ~contact; base = V.copy(); lo, hi = 0.9, 1.6
+        for _ in range(60):
+            mid = (lo + hi) / 2; X = base.copy(); X[free] = centre[free] + (base[free] - centre[free]) * mid
+            (lo, hi) = (mid, hi) if volume(X, F) < Vtarget else (lo, mid)
+        k = (lo + hi) / 2; V[free] = centre[free] + (base[free] - centre[free]) * k; k_tot *= k
+    return V, contact, depth0, k_tot, it
+
 def check_all(Sk, labs):
     """All ordered pairs on final geometry: count and max depth (distance to master surface) of A vertices inside B, junction excluded."""
     res = {}
@@ -184,8 +240,8 @@ def run_key(layer, f, d, order_control=False):
     Sk = build(layer, f, d); labs = {k: labels(Sk[k]) for k in NAMES}; Vt = {k: volume(Sk[k]['V'], Sk[k]['F']) for k in NAMES}
     raw = check_all(Sk, labs)
     out = dict(raw=raw)
-    gm = dict(Sk['gastroc_med']); V, cg, dg, kg, ig = resolve(gm, labs['gastroc_med'], [(Sk['soleus'], labs['soleus'])], Vt['gastroc_med']); gm['V'] = V
-    gl = dict(Sk['gastroc_lat']); W, cl, dl, kl, il = resolve(gl, labs['gastroc_lat'], [(Sk['soleus'], labs['soleus']), (gm, labs['gastroc_med'])], Vt['gastroc_lat']); gl['V'] = W
+    gm = dict(Sk['gastroc_med']); V, cg, dg, kg, ig = (resolve_radial if PUSH['mode'] == 'radial' else resolve)(gm, labs['gastroc_med'], [(Sk['soleus'], labs['soleus'])], Vt['gastroc_med']); gm['V'] = V
+    gl = dict(Sk['gastroc_lat']); W, cl, dl, kl, il = (resolve_radial if PUSH['mode'] == 'radial' else resolve)(gl, labs['gastroc_lat'], [(Sk['soleus'], labs['soleus']), (gm, labs['gastroc_med'])], Vt['gastroc_lat']); gl['V'] = W
     fin = {'soleus': Sk['soleus'], 'gastroc_med': gm, 'gastroc_lat': gl}
     out.update(final=check_all(fin, labs), V=dict(gastroc_med=volume(V, gm['F']) / Vt['gastroc_med'] - 1, gastroc_lat=volume(W, gl['F']) / Vt['gastroc_lat'] - 1),
                k=dict(gastroc_med=kg, gastroc_lat=kl), depth0=dict(gastroc_med=dg * 1000, gastroc_lat=dl * 1000), iters=max(ig, il),
