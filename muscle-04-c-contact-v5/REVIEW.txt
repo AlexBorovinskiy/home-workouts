@@ -1,0 +1,49 @@
+MUSCLE-04    |    Private engineering evidence    |    exact C • smooth v5 • REVISE
+
+Review only. Do not import into a player or publish geometry, images or access links.
+Four distinct poses and one separately evaluated bottom hold. No continuous cycle,
+physical contact model, forces, clinical interpretation, registration or clearance rule.
+
+Verify the external receipt first. At the delivery revision, v5_io.read_qa(path, digest)
+returns batch, rows, report with NumPy alone. The comparison and neighbour sources
+are not required for reading. The geometry archive contains base.zip and one ZIP
+per record. The exported C order, IDs, faces, masks, centres, SOL and ACH are
+inherited from base.zip. Coordinates are in world metres. For sample sid use
+batch.surfaces[sid] for raw C, rows[sid][0] for the stored Float32 surfaces and
+rows[sid][1][name].V64 for the solved heads in full precision. No replacement mesh.
+rows[sid][2] stores direct log requests and three consecutive fields after spread,
+local area compensation, and global volume compensation. v5_io.replay checks them.
+rows[sid][3] includes per-master events, centre exit failures, clamps and order.
+No nearest-point fallback in this method. The reverse correction uses a nearest
+point by design. The hold also matches all recorded steps of the bottom key.
+
+QA   report.json / poses / sample / states / F64 or F32
+  self excludes only pairs sharing vertex IDs on the same surface. inter distinguishes
+  fixed terminal support, other terminal faces, mixed and remaining pairs. Face-pair
+  counts and intersection lengths are not depths. Mixed probes repeat shared edges.
+  directions.csv gives all six directions using final vertices, unique edge midpoints
+  and face centres. Outward probes have at least one net expanded defining vertex.
+  The general and mixed probes are sampled values, not upper bounds over all points.
+  comparison includes the archived C/v4 metrics and the post-step self checks.
+
+ANATOMY   report.json / sections_and_shape / sample / planes
+  planes.csv has 12 fixed ACH-relative levels. Areas are in mm². Union figures repeat
+  once per muscle in the same plane. Gain = area(final union minus C union), loss =
+  area(C union minus final union). Fractions use the actual overlapping C baseline.
+  rings.csv reports the fan around each original ring centre. This differs from a
+  plane cut. No new tolerances. Use matched.png, union.png and rings.png together.
+  neighbours has the narrow TP/tibia/fibula check on the exact pose. Full-head pairs
+  and samples on triangles incident to a net expanded slot are separate. Sample
+  distances are unsigned, the same patch is used on C and v5. Other groups unknown.
+
+TRAINER   report.json / sections_and_shape / sample / shape
+  assembly.png, GL.png, GM.png compare C, archived v4 F64 and v5 F64 at key 154,
+  with fixed lighting, direction and scale per row. matched_edges.csv lists maxima
+  and newly sharp edges in v4 or v5 with corresponding C angles. The 90° bin is
+  descriptive. offsets.csv records signed radial changes in mm for rings 67–79
+  at each committed step. In GM check slots 1/2 after local area restoration,
+  especially rings 70–71. In GL check the former groove at slots 16–19 and the
+  outward side near 30/31. Angle between adjacent normals and rotation of a
+  face relative to C are different measurements. No additional tuning was run.
+
+See CREDITS.txt and base.zip for source conventions and credits.
