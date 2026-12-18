@@ -1,0 +1,30 @@
+/* Applied after the verified B+ styles. */
+:root{--gold:#eba81e;--umber:#774406}
+#deepbar{grid-template-columns:1fr 1fr}
+#view .label[data-tag^=flexor_] b{background:none;color:var(--color);padding:0}
+#view .label[data-tag=popliteus] b,#inspector.pop h3 b{
+  background:var(--gold);color:#292614;padding:3px 5px;border-radius:4px}
+#view .label[data-tag=popliteus]{border-color:#e5ac3c}
+#inspector.pop{background:#fffaf0;border-color:#ebd5ac}
+#layers .row[data-layer=popliteus].selected{background:#fff6df;border-color:#f3cb74}
+#views [data-view=knee]:not([aria-pressed=true]){background:#fff2d4;color:var(--umber)}
+#views [data-view=knee]:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+#sections .pair[data-level="0"] tbody tr:first-child{background:#fff6df}
+#sections .pair[data-level="0"] tbody tr:first-child td:last-child{font-weight:700;color:var(--umber)}
+#sections .pair p{margin:10px 0 2px}
+#views button{padding:0 8px}
+@media(max-width:1100px){#views button{padding:0 6px;font-size:11px}}
+@media(max-width:730px){header #after::before{content:"B+ с POP"}}
+@media(max-width:600px){
+  #views button{padding:0 1vw;font-size:clamp(9px,2.45vw,12px)}
+  .sectionTop{gap:6px}
+  .sectionTop h2{font-size:14px}
+  .sectionTop small{display:none}
+  .sectionTop .switch button{padding:0 5px;font-size:10.5px}
+  #closeCut{width:27px}
+}
+@media(max-width:385px){
+  header #before::before{content:"B+"}
+  #views button{padding:0 .82vw;font-size:clamp(8px,2.44vw,9.3px)}
+  .sectionTop .switch button{padding:0 4px;font-size:10px}
+}
