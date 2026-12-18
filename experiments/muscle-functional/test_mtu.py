@@ -166,6 +166,27 @@ check('sphere_branch_change_refused', len(inside) == 48 and all(st == 'GEODESIC_
       and len(outside) == 16 and all(st == 'OK' and abs(r - ex) < 1e-9 for _, st, r, ex in outside), inside=len(inside), outside=len(outside),
       outside_statuses=sorted({st for _, st, _, _ in outside}))
 
+# 10e. coordinate description is validated before perturbation (QA #7837518848): 12 analytic fixtures r = s*R
+_valid, _refused, _bad = 0, 0, []
+for Rr in (.05, .12):
+    for th in (0, .4, 1.1):
+        for sg in (1, -1):
+            Bp = [Rr * np.cos(th), Rr * np.sin(th), 0]; Ap = list(np.array(Bp) + sg * .2 * np.array([-np.sin(th), np.cos(th), 0]))
+            RG = reg({'A': dict(body='base', xyz=Ap), 'B': dict(body='turn', xyz=Bp)}, {'m': dict(path=['A', 'B'])}); ex = sg * Rr
+            for d, kexp in (([0, 0, 1], 1), ([0, 0, 17], 1), ([0, 0, -1], -1), ([0, 0, 1e200], 1), ([0, 0, 1e-200], 1)):
+                o = mtu.moment_arm(RG, 'm', _ps, dict(bodies=['turn'], point=[0, 0, 0], dir=d))
+                ok = o['status'] == 'OK' and abs(o['r'] - kexp * ex) < 1e-8; _valid += ok
+                if not ok: _bad.append(('valid', d, o['status'], o['r']))
+            for c in (dict(bodies=['typo'], point=[0, 0, 0], dir=[0, 0, 1]), dict(bodies=['turn', 'typo'], point=[0, 0, 0], dir=[0, 0, 1]),
+                      dict(bodies=['turn'], point=[0, 0, 0], dir=[0, 0, 0]), dict(bodies=['turn'], point=[0, 0, 0], dir=[np.nan, 0, 1]),
+                      dict(bodies=['turn'], point=[0, 0, 0], dir=[np.inf, 0, 1]), dict(bodies=['turn'], point=[np.nan, 0, 0], dir=[0, 0, 1]),
+                      dict(bodies=['turn'], point=[np.inf, 0, 0], dir=[0, 0, 1]), dict(bodies='turn', point=[0, 0, 0], dir=[0, 0, 1]),
+                      dict(bodies=[], point=[0, 0, 0], dir=[0, 0, 1]), dict(bodies=['turn', 'turn'], point=[0, 0, 0], dir=[0, 0, 1]),
+                      dict(bodies=['turn', 'base'], point=[0, 0, 0], dir=[0, 0, 1]), dict(bodies=['turn'], point=[0, 0], dir=[0, 0, 1])):
+                try: mtu.moment_arm(RG, 'm', _ps, c); _bad.append(('accepted', c))
+                except mtu.CoordinateError: _refused += 1
+check('coordinate_validation', _valid == 60 and _refused == 144 and not _bad, valid_ok=_valid, refused=_refused, problems=_bad[:3])
+
 # 11. bone-crossing detector on a synthetic closed box
 def box(c, h):
     v = np.array([[x, y, z] for x in (-h, h) for y in (-h, h) for z in (-h, h)]) + c

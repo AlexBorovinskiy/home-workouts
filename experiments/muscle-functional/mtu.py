@@ -24,6 +24,7 @@ import json
 import numpy as np
 
 class RegistryError(ValueError): pass
+class CoordinateError(ValueError): pass   # invalid generalized-coordinate description (refused before any perturbation)
 
 def load_registry(path_or_dict):
     R = json.load(open(path_or_dict)) if isinstance(path_or_dict, str) else dict(path_or_dict)
@@ -151,15 +152,42 @@ def shared_edge_lengths(R, pose):
     return out
 
 # ---------------- coordinates ----------------
+def unit_axis(axis_dir):
+    """Finite nonzero 3-vector -> unit vector without overflow/underflow (scaled by its max abs first); otherwise CoordinateError."""
+    a = np.asarray(axis_dir, dtype=float)
+    if a.shape != (3,) or not np.all(np.isfinite(a)): raise CoordinateError('axis direction must be a finite 3-vector, got %r' % (axis_dir,))
+    m = float(np.max(np.abs(a)))
+    if not (m > 0) or not np.isfinite(m): raise CoordinateError('axis direction has zero length')
+    a = a / m; n = float(np.linalg.norm(a))
+    if not (np.isfinite(n) and n > 0): raise CoordinateError('axis direction cannot be normalised')
+    return a / n
+
+def check_coordinate(pose, coord):
+    """Fail closed (QA #7837518848): bodies = non-empty list of distinct body ids that ALL exist in the pose (a typo or a mixed
+    valid/unknown list is refused, never silently ignored); point = finite 3-vector; dir = finite nonzero 3-vector."""
+    if not isinstance(coord, dict) or not {'bodies', 'point', 'dir'} <= set(coord): raise CoordinateError('coordinate needs bodies, point and dir')
+    b = coord['bodies']
+    if isinstance(b, (str, bytes)) or not hasattr(b, '__iter__'): raise CoordinateError('bodies must be a collection of body ids, got %r' % (b,))
+    b = list(b)
+    if not b: raise CoordinateError('bodies is empty')
+    unknown = [x for x in b if not isinstance(x, str) or x not in pose]
+    if unknown: raise CoordinateError('unknown body id(s) %r (pose has %s)' % (unknown, sorted(pose)))
+    if len(set(b)) != len(b): raise CoordinateError('duplicate body ids %r' % (b,))
+    if set(b) == set(pose): raise CoordinateError('all bodies rotate: the coordinate moves nothing relative to anything')
+    p = np.asarray(coord['point'], dtype=float)
+    if p.shape != (3,) or not np.all(np.isfinite(p)): raise CoordinateError('axis point must be a finite 3-vector, got %r' % (coord['point'],))
+    unit_axis(coord['dir'])
+
 def rotate_bodies(pose, bodies, axis_point, axis_dir, q):
     """Generalized-coordinate perturbation: rotate the listed (distal) bodies by q (rad) about a world axis; others unchanged."""
-    a = np.asarray(axis_dir, float); a = a / np.linalg.norm(a); K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]])
+    a = unit_axis(axis_dir); axis_point = np.asarray(axis_point, float); K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]])
     Rm = np.eye(3) + np.sin(q) * K + (1 - np.cos(q)) * K @ K; T = np.eye(4); T[:3, :3] = Rm; T[:3, 3] = axis_point - Rm @ axis_point
     return {b: (T @ M if b in bodies else M) for b, M in pose.items()}
 
 def moment_arm(R, mid, pose, coord, steps=(1e-2, 3e-3, 1e-3, 3e-4)):
     """r = -dL/dq (m/rad) by central differences for each step; coord = dict(bodies, point, dir). Returns per-step values, the
     chosen value (smallest step), the spread across steps, and whether a wrap changes engagement inside the largest bracket."""
+    check_coordinate(pose, coord)   # invalid input is refused here, before any perturbation; unresolved GEOMETRY keeps its own statuses
     f = lambda q: path_length(R, mid, rotate_bodies(pose, coord['bodies'], coord['point'], coord['dir'], q))
     vals = []; eng_change = False; e0 = f(0.0)[2]
     for h in steps:
@@ -197,6 +225,7 @@ def moment_arm(R, mid, pose, coord, steps=(1e-2, 3e-3, 1e-3, 3e-4)):
     status = 'OK'
     if Ltot <= 0 or seg.min() <= 1e-9 * max(Ltot, 1e-300): status = 'UNDEFINED_COLLAPSED_SEGMENT'
     eng_change = eng_change or any(e['engaged'] == 'mixed' for e in local)   # any element changing engagement vetoes, by construction
+    if status == 'OK' and not (np.all(np.isfinite(vals)) and all(np.isfinite(e['r']) and np.isfinite(e['spread']) for e in local)): status = 'NONFINITE'   # never OK with a non-finite arm
     if status == 'OK':
         if eng_change: status = 'NONDIFFERENTIABLE_BRACKET'
         elif branch_flip: status = 'GEODESIC_BRANCH_CHANGE'   # sphere route switches side inside the bracket (near-antipodal)
