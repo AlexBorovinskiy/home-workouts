@@ -12,6 +12,9 @@ Rules (explicit assumptions):
   1b. v4 default (PUSH['mode']='radial'): every correction SHRINKS the slave along its own ring radii (towards the ring centre) just
      until the point leaves the master (bisection on the winding number); rings stay star-shaped, so pushing from two masters cannot
      fold GL (v3 'closest' mode, kept for reproduction, folded GL in the SOL/GM wedge). Mixed faces to the fixed rim are sampled too.
+  1c. v5 default (PUSH['mode']='smooth'): v4 radial shrink, but the log-shrink field is shared with neighbouring slots (min of the
+     required field and 1.5x its 5x5 ring-grid blur: no crease), and every movable ring's cross-section area (about its centre) is
+     restored on its unshrunk slots (sideways bulge, factor <= 1.8) before the small global k. Fixed rim/cap untouched.
   2b. Facet samples: edge midpoints and centroids of slave facets inside a master are pushed out by moving that facet's vertices
      (vertex-only tests miss chords across a convex master).
   3. Volume: after the push the free non-junction ring vertices of the slave are scaled radially about their ring centre by one factor so the
@@ -167,7 +170,7 @@ def resolve(S, Slab, masters, Vtarget, iters=16):
         k = (lo + hi) / 2; V[free] = centre[free] + (base[free] - centre[free]) * k; k_tot *= k
     return V, contact, depth0, k_tot, it
 
-PUSH = {'mode': 'radial'}  # 'radial' (v4, default): contact shrinks the slave along its own ring radii (keeps every ring star-shaped,
+PUSH = {'mode': 'smooth'}  # 'radial' (v4, default): contact shrinks the slave along its own ring radii (keeps every ring star-shaped,
                            # no fold from projecting onto two masters); 'closest' (v3): move onto the closest master point
 
 def _exit_fraction(P, Cc, M):
@@ -220,6 +223,76 @@ def resolve_radial(S, Slab, masters, Vtarget, iters=40):
         k = (lo + hi) / 2; V[free] = centre[free] + (base[free] - centre[free]) * k; k_tot *= k
     return V, contact, depth0, k_tot, it
 
+SMOOTH = {'width': 2, 'ring_area': True, 'gmax': 1.8}
+
+def _blur_ring_grid(u, n, w):
+    """Separable box blur of a per-slot field u[(n-1),32] (circular in angle, clamped along rings)."""
+    if w <= 0: return u
+    out = u.copy()
+    acc = sum(np.roll(out, k, axis=1) for k in range(-w, w + 1)) / (2 * w + 1); out = acc
+    pad = np.concatenate([np.repeat(out[:1], w, 0), out, np.repeat(out[-1:], w, 0)])
+    return sum(pad[w + k: w + k + len(out)] for k in range(-w, w + 1)) / (2 * w + 1)
+
+def resolve_smooth(S, Slab, masters, Vtarget, iters=60):
+    """v5: radial shrink (v4) with (a) the shrink field spread over neighbouring slots (log-factor min with its blur, so required
+    shrink is kept and neighbours share it: no crease), (b) per-ring cross-section area restored on the unshrunk slots of the same
+    ring (sideways bulge instead of a uniform global inflation), (c) global k on free slots for the remaining volume."""
+    F = S['F']; n = S['count']; ring, _, centre, _ = Slab; V0 = S['V'].copy(); R0 = V0 - centre
+    tested = (ring >= 1) & (ring <= last_movable(n)); tid = np.where(tested)[0]; slot = np.arange(1, 1 + (n - 1) * SIDES)
+    lu = np.zeros(len(V0))  # log radial factor per vertex relative to the raw surface
+    fr_ = ring[F]; fk = np.where((fr_.min(1) >= 1) & (fr_.max(1) <= n - 1) & (fr_.min(1) <= last_movable(n)))[0]
+    contact = np.zeros(len(V0), bool); depth0 = 0.0; k_glob = 1.0; Vcur = lambda: centre + R0 * np.exp(lu)[:, None]
+    nj = n - 1; A0 = None; body = (ring >= 1) & (ring <= n - SUB)
+    def ring_area(Vx):
+        Rr = (Vx[slot] - centre[slot]).reshape(nj, SIDES, 3); return 0.5 * np.linalg.norm(np.cross(Rr, np.roll(Rr, -1, 1)), axis=2).sum(1)
+    A0 = ring_area(V0); it = 0
+    for it in range(iters):
+        V = Vcur(); need = np.zeros(len(V0)); moved = False
+        for M, Mlab in masters:
+            ins, q = inside(V[tid], M, Mlab, None)
+            if len(ins):
+                ids = tid[ins]
+                if it == 0: depth0 = max(depth0, float(np.linalg.norm(V[ids] - q[0], axis=1).max()))
+                t = _exit_fraction(V[ids], centre[ids], M); t = np.where(np.isnan(t), 1 - 1e-3, t)
+                need[ids] = np.minimum(need[ids], np.log(np.maximum(1 - t, 1e-3)))
+            T_ = V[F[fk]]; P_ = np.concatenate([(T_[:, 0] + T_[:, 1]) / 2, (T_[:, 1] + T_[:, 2]) / 2, (T_[:, 2] + T_[:, 0]) / 2, T_.mean(1)])
+            own = np.tile(fk, 4); ins, q = inside(P_, M, Mlab, None)
+            if len(ins):
+                cf = centre[F[own[ins]]].mean(1); t = _exit_fraction(P_[ins], cf, M); t = np.where(np.isnan(t), 0, t)
+                for t_, f_ in zip(t, own[ins]):
+                    for v_ in F[f_]:
+                        if tested[v_]: need[v_] = min(need[v_], np.log(max(1 - t_, 1e-3)))
+            mring = Mlab[0]; mt = np.where((mring >= 1) & (mring <= last_movable(M['count'])))[0]
+            Scur = dict(S); Scur['V'] = V; ins, q = inside(M['V'][mt], Scur, Slab, None)
+            if len(ins):
+                for p_, q_, f_ in zip(M['V'][mt][ins], q[0], q[1]):
+                    cf = centre[F[f_]].mean(0); t_ = min(1 - 1e-3, (np.linalg.norm(q_ - p_) + 1e-9) / max(np.linalg.norm(q_ - cf), 1e-9))
+                    for v_ in F[f_]:
+                        if tested[v_]: need[v_] = min(need[v_], np.log(1 - t_))
+        if (need < 0).any():
+            moved = True; d = np.zeros(len(V0)); d[tested] = need[tested]
+            g = d[slot].reshape(nj, SIDES); gb = _blur_ring_grid(np.minimum(g, 0), nj, SMOOTH['width'])
+            spread = np.minimum(g, 1.5 * gb)  # keep the required shrink, share a part with neighbours
+            add = np.zeros(len(V0)); add[slot] = spread.ravel(); add[~tested] = 0
+            lu = lu + add; contact |= add < 0
+        if not moved: break
+        if SMOOTH['ring_area']:  # restore each body ring's area on its unshrunk slots (bulge sideways), capped
+            V = Vcur(); A = ring_area(V)
+            for i in range(1, (last_movable(n) if SMOOTH.get('transition_area', True) else n - SUB) + 1):
+                row = slot[(i - 1) * SIDES: i * SIDES]; free = ~contact[row] & (lu[row] >= 0)
+                if free.sum() < 3 or A[i - 1] >= A0[i - 1]: continue
+                lo, hi = 1.0, SMOOTH['gmax']; base = lu[row].copy()
+                for _ in range(40):
+                    mid = (lo + hi) / 2; trial = base.copy(); trial[free] += np.log(mid); lu[row] = trial
+                    (lo, hi) = (mid, hi) if ring_area(Vcur())[i - 1] < A0[i - 1] else (lo, mid)
+                trial = base.copy(); trial[free] += np.log((lo + hi) / 2); lu[row] = trial
+        free = body & ~contact; lo, hi = 0.8, 1.6; base = lu.copy()
+        for _ in range(60):
+            mid = (lo + hi) / 2; lu = base.copy(); lu[free] += np.log(mid)
+            (lo, hi) = (mid, hi) if volume(Vcur(), F) < Vtarget else (lo, mid)
+        k = (lo + hi) / 2; lu = base.copy(); lu[free] += np.log(k); k_glob *= k
+    V = Vcur(); return V, contact, depth0, k_glob, it
+
 def check_all(Sk, labs):
     """All ordered pairs on final geometry: count and max depth (distance to master surface) of A vertices inside B, junction excluded."""
     res = {}
@@ -240,8 +313,8 @@ def run_key(layer, f, d, order_control=False):
     Sk = build(layer, f, d); labs = {k: labels(Sk[k]) for k in NAMES}; Vt = {k: volume(Sk[k]['V'], Sk[k]['F']) for k in NAMES}
     raw = check_all(Sk, labs)
     out = dict(raw=raw)
-    gm = dict(Sk['gastroc_med']); V, cg, dg, kg, ig = (resolve_radial if PUSH['mode'] == 'radial' else resolve)(gm, labs['gastroc_med'], [(Sk['soleus'], labs['soleus'])], Vt['gastroc_med']); gm['V'] = V
-    gl = dict(Sk['gastroc_lat']); W, cl, dl, kl, il = (resolve_radial if PUSH['mode'] == 'radial' else resolve)(gl, labs['gastroc_lat'], [(Sk['soleus'], labs['soleus']), (gm, labs['gastroc_med'])], Vt['gastroc_lat']); gl['V'] = W
+    gm = dict(Sk['gastroc_med']); V, cg, dg, kg, ig = {'radial': resolve_radial, 'closest': resolve, 'smooth': resolve_smooth}[PUSH['mode']](gm, labs['gastroc_med'], [(Sk['soleus'], labs['soleus'])], Vt['gastroc_med']); gm['V'] = V
+    gl = dict(Sk['gastroc_lat']); W, cl, dl, kl, il = {'radial': resolve_radial, 'closest': resolve, 'smooth': resolve_smooth}[PUSH['mode']](gl, labs['gastroc_lat'], [(Sk['soleus'], labs['soleus']), (gm, labs['gastroc_med'])], Vt['gastroc_lat']); gl['V'] = W
     fin = {'soleus': Sk['soleus'], 'gastroc_med': gm, 'gastroc_lat': gl}
     out.update(final=check_all(fin, labs), V=dict(gastroc_med=volume(V, gm['F']) / Vt['gastroc_med'] - 1, gastroc_lat=volume(W, gl['F']) / Vt['gastroc_lat'] - 1),
                k=dict(gastroc_med=kg, gastroc_lat=kl), depth0=dict(gastroc_med=dg * 1000, gastroc_lat=dl * 1000), iters=max(ig, il),
