@@ -79,6 +79,7 @@ python3 -B build_pop.py "$BP" "$OUT"
 python3 -B verify_ui.py "$BP" "$OUT"
 python3 -B verify_pop.py "$BP" "$OUT" --overlap
 python3 -B verify_ui.py "$BP" "$OUT" --play-only
+python3 -B verify_limit.py "$BP" "$OUT"
 unzip -p "$OUT" SECTIONS.svg > "$PRIVATE/SECTIONS.svg"
 inkscape "$PRIVATE/SECTIONS.svg" --export-width=4680 --export-filename="$PRIVATE/MUSCLE-04-c06-R309-POP-sections.png"
 python3 -B verify_print.py "$OUT" "$PRIVATE/MUSCLE-04-c06-R309-POP-sections.png"
@@ -101,6 +102,16 @@ python3 -B verify_print.py "$OUT" "$PRIVATE/MUSCLE-04-c06-R309-POP-sections.png"
 Ускоренный режим `--quick` берёт 7 ключей и 6 промежуточных поз.
 `binding.js` разделяет почти одинаковые преобразования tibia и fibula
 на отдельном тестовом экземпляре. Настоящие матрицы не меняются.
+
+`verify_limit.py` проверяет только ограничение жёсткого переноса. Условный
+верхний торец POP следует за tibia. Вторая, вычислительная точка совпадает
+с ним в стойке и затем переносится с бедром. Для локальной точки `p` и
+матриц `T` (tibia), `F` (femur) сравниваются мировые положения `T(t)·p`
+и `F(t)·F(0)⁻¹·T(0)·p`. Контрольная копия движется с той же tibia.
+Приём сопоставления систем отсчёта взят из
+[разбора TRAINER для FDL/FHL](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7847245566).
+Точка сравнения отсутствует в плеере и не приписывается поверхности бедра.
+Расхождение копий не определяет длину сухожилия, его ход или натяжение.
 
 С `--overlap` проверяются только POP × 21 кость и POP × 12 соседних оболочек.
 После проверки габаритов применяется `vtkCollisionDetectionFilter` с нулевыми
