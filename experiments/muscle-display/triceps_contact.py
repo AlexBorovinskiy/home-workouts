@@ -1,0 +1,246 @@
+"""MUSCLE-04 (#7839862365, Nord #7844953430): all three triceps neighbour pairs - soleus, gastroc_med, gastroc_lat - with an explicit
+master order, volume re-preservation, material-point slip and a final check of ALL pairs on the final geometry.
+Visual deformation only - not a physical model, no forces (force=none stays). Extends pair_contact.py (bce0250).
+
+Rules (explicit assumptions):
+  1. Master order SOL > GM > GL (display choice, not anatomy): SOL is never moved; GM is pushed out of SOL; GL is pushed out of SOL
+     and out of the already resolved GM. A slave vertex is moved to the closest point of the master's actual triangulated surface
+     (inside test: generalised winding number of the closed master mesh). No clearance is added (no micro-gaps).
+  2. The designed common junction is excluded: the last `subdivision` rings of each belly are not moved, and a slave vertex whose
+     closest master point lies on the master's junction rings or caps is not treated as penetrating.
+  3. Volume: after the push the free ring vertices of the slave are scaled radially about their ring centre by one factor so the
+     closed-mesh volume equals that of its uncontacted triceps_deform surface at the same key; push/scale is iterated until no slave
+     vertex is inside any of its masters.
+  4. Material labels: a vertex is (ring, angle index); a surface point is labelled by barycentric interpolation of its triangle's
+     labels; a labelled point is evaluated on the current surface by bilinear interpolation of the ring grid. Slip of a slave material
+     point = distance on the current master between the master point it touches now and the one it touched at first contact.
+  5. Final check, every key: each ordered pair (A vertices inside B mesh) on the final geometry after the last correction, all 6.
+     Order control (bottom and a nearby intermediate key): the same pushes in the order GL<-SOL, GM<-SOL, GL<-GM (no re-iteration),
+     to show whether a later push reopens an earlier one.
+Usage: python3 triceps_contact.py <index.html> <frames.json> <triceps_deform.json> PART.json [key_from key_to]   (private part)
+       python3 triceps_contact.py merge <index.html> <frames.json> <triceps_deform.json> OUT.json PART.json...  (slip + summary)"""
+import sys, json, hashlib
+import numpy as np
+from scipy.spatial import cKDTree
+from pair_contact import load_layer, skin, volume, SIDES, SUB
+
+NAMES = ('soleus', 'gastroc_med', 'gastroc_lat')
+
+def labels(S):
+    n = S['count']; V = S['V']; ring = np.zeros(len(V)); ang = np.zeros(len(V))
+    ring[0], ring[-1] = 0, n; ring[1:-1] = np.repeat(np.arange(1, n), SIDES); ang[1:-1] = np.tile(np.arange(SIDES), n - 1)
+    centre = np.zeros_like(V); centre[1:-1] = np.repeat(S['C'][1:n], SIDES, axis=0)
+    fr = ring[S['F']]; excl = (fr.max(1) > n - SUB) | (fr.min(1) < 1)  # junction rings and caps of this surface
+    return ring, ang, centre, excl
+
+import ctypes, os, subprocess
+_LIB = None
+def _clib():
+    """C kernel (winding.c next to this file), compiled once to /tmp; falls back to NumPy if no compiler."""
+    global _LIB
+    if _LIB is None:
+        src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'winding.c'); so = '/tmp/libwinding_%s.so' % hashlib.sha256(open(src, 'rb').read()).hexdigest()[:12]
+        try:
+            if not os.path.exists(so): subprocess.run(['gcc', '-O3', '-march=native', '-shared', '-fPIC', '-o', so, src, '-lm'], check=True)
+            _LIB = ctypes.CDLL(so); _LIB.winding.restype = None
+        except Exception: _LIB = False
+    return _LIB
+
+def winding(P, V, F):
+    if len(P) == 0: return np.zeros(0)
+    lib = _clib()
+    if lib:
+        P_ = np.ascontiguousarray(P, np.float64); V_ = np.ascontiguousarray(V, np.float64); F_ = np.ascontiguousarray(F, np.int64); out = np.empty(len(P_))
+        dp = ctypes.POINTER(ctypes.c_double)
+        lib.winding(P_.ctypes.data_as(dp), ctypes.c_long(len(P_)), V_.ctypes.data_as(dp), F_.ctypes.data_as(ctypes.POINTER(ctypes.c_long)), ctypes.c_long(len(F_)), out.ctypes.data_as(dp))
+        return np.abs(out)
+    out = np.empty(len(P))
+    for s in range(0, len(P), 256):
+        Q = P[s:s + 256]; a, b, c = (V[F[:, k]][None] - Q[:, None] for k in range(3))
+        la, lb, lc = (np.linalg.norm(x, axis=2) for x in (a, b, c))
+        det = np.einsum('pfi,pfi->pf', a, np.cross(b, c))
+        den = la * lb * lc + np.einsum('pfi,pfi->pf', a, b) * lc + np.einsum('pfi,pfi->pf', b, c) * la + np.einsum('pfi,pfi->pf', c, a) * lb
+        out[s:s + 256] = 2 * np.arctan2(det, den).sum(1) / (4 * np.pi)
+    return np.abs(out)
+
+KNN = 48
+NEAR = 0.008       # m; candidate radius (max raw penetration ~3 mm + vertex spacing)
+ON_SURFACE = 1e-6  # m; a vertex placed on the master surface is on it, not inside (numerical, not a clearance)
+def closest(P, V, F):
+    """Closest point on triangle mesh (Ericson) among the KNN faces with nearest centroids; returns point, face, barycentrics."""
+    Q = np.empty((len(P), 3)); fi = np.zeros(len(P), int); bc = np.zeros((len(P), 3))
+    if len(P) == 0: return Q, fi, bc
+    cen = V[F].mean(1); _, nb = cKDTree(cen).query(P, k=min(KNN, len(F)))
+    for s in range(0, len(P), 128):
+        idx = nb[s:s + 128]; A, B, C = V[F[idx, 0]], V[F[idx, 1]], V[F[idx, 2]]
+        p = P[s:s + 128][:, None]; ab, ac, ap = B - A, C - A, p - A
+        d1, d2 = (ab * ap).sum(-1), (ac * ap).sum(-1); bp = p - B; d3, d4 = (ab * bp).sum(-1), (ac * bp).sum(-1)
+        cp = p - C; d5, d6 = (ab * cp).sum(-1), (ac * cp).sum(-1)
+        va = d3 * d6 - d5 * d4; vb = d5 * d2 - d1 * d6; vc = d1 * d4 - d3 * d2
+        den = va + vb + vc; den = np.where(den == 0, 1e-300, den); v = vb / den; w = vc / den
+        sel = lambda m, vv, ww: (np.where(m, vv, v), np.where(m, ww, w))
+        u_ = lambda x, y: np.clip(x / np.where(y == 0, 1e-300, y), 0, 1)
+        m = (vc <= 0) & (d1 >= 0) & (d3 <= 0); v, w = sel(m, u_(d1, d1 - d3), 0 * v)
+        m = (vb <= 0) & (d2 >= 0) & (d6 <= 0); v, w = sel(m, 0 * v, u_(d2, d2 - d6))
+        m = (va <= 0) & ((d4 - d3) >= 0) & ((d5 - d6) >= 0); t = u_(d4 - d3, (d4 - d3) + (d5 - d6)); v, w = sel(m, 1 - t, t)
+        m = (d1 <= 0) & (d2 <= 0); v, w = sel(m, 0 * v, 0 * w)
+        m = (d3 >= 0) & (d4 <= d3); v, w = sel(m, 1 + 0 * v, 0 * w)
+        m = (d6 >= 0) & (d5 <= d6); v, w = sel(m, 0 * v, 1 + 0 * w)
+        X = A + ab * v[..., None] + ac * w[..., None]; d = np.linalg.norm(p - X, axis=2); k = d.argmin(1); r = np.arange(len(k))
+        Q[s:s + 128] = X[r, k]; fi[s:s + 128] = idx[r, k]; bc[s:s + 128] = np.c_[1 - v[r, k] - w[r, k], v[r, k], w[r, k]]
+    return Q, fi, bc
+
+def material_of(lab, F, fi, bc):
+    ring, ang, _, _ = lab; r = (ring[F[fi]] * bc).sum(1); a = ang[F[fi]].astype(float)
+    a = np.where(a - a[:, :1] > SIDES / 2, a - SIDES, np.where(a - a[:, :1] < -SIDES / 2, a + SIDES, a)); return r, (a * bc).sum(1) % SIDES
+
+def eval_material(V, n, r, a):
+    r = np.clip(r, 1, n - 1 - 1e-9); i = np.floor(r).astype(int); ti = r - i; i2 = np.minimum(i + 1, n - 1)
+    j = np.floor(a).astype(int) % SIDES; tj = a - np.floor(a); j2 = (j + 1) % SIDES
+    g = lambda ii, jj: V[1 + (ii - 1) * SIDES + jj]
+    return ((1 - ti) * (1 - tj))[:, None] * g(i, j) + ((1 - ti) * tj)[:, None] * g(i, j2) + (ti * (1 - tj))[:, None] * g(i2, j) + (ti * tj)[:, None] * g(i2, j2)
+
+def inside(Pv, M, Mlab, cand_r):
+    """Indices (into Pv) of points inside master mesh M, excluding those whose closest master point is on master junction/caps."""
+    d, _ = cKDTree(M['V']).query(Pv); cand = np.where(d < NEAR)[0]  # inside points lie within NEAR of a master vertex
+    if len(cand) == 0: return cand, None
+    wn = winding(Pv[cand], M['V'], M['F']); ins = cand[wn > 0.5]
+    if len(ins) == 0: return ins, None
+    Q, fi, bc = closest(Pv[ins], M['V'], M['F']); keep = ~Mlab[3][fi] & (np.linalg.norm(Pv[ins] - Q, axis=1) > ON_SURFACE)
+    return ins[keep], (Q[keep], fi[keep], bc[keep])
+
+def resolve(S, Slab, masters, Vtarget, iters=16):
+    V = S['V'].copy(); F = S['F']; n = S['count']; ring, _, centre, _ = Slab
+    tested = (ring >= 1) & (ring <= n - SUB); tid = np.where(tested)[0]; contact = np.zeros(len(V), bool); depth0 = 0.0; k_tot = 1.0
+    for it in range(iters):
+        moved = False
+        for M, Mlab in masters:
+            rmax = float(M['R'].max()) + 0.01; ins, q = inside(V[tid], M, Mlab, rmax)
+            if len(ins):
+                ids = tid[ins]; dd = np.linalg.norm(V[ids] - q[0], axis=1)
+                if it == 0: depth0 = max(depth0, float(dd.max()))
+                V[ids] = q[0]; contact[ids] = True; moved = True
+            # reverse: master vertices left inside the slave (slave facets spanning a convex master) -> pull those slave facets onto them
+            mring = Mlab[0]; mt = np.where((mring >= 1) & (mring <= M['count'] - SUB))[0]
+            Scur = dict(S); Scur['V'] = V; ins, q = inside(M['V'][mt], Scur, Slab, None)
+            if len(ins):
+                disp = np.zeros_like(V); mag = np.zeros(len(V))
+                for p_, f_ in zip(M['V'][mt][ins] - q[0], q[1]):
+                    for v_ in F[f_]:
+                        if tested[v_] and np.linalg.norm(p_) > mag[v_]: mag[v_] = np.linalg.norm(p_); disp[v_] = p_
+                if mag.any(): V += disp; contact |= mag > 0; moved = True
+        if not moved: break
+        free = (ring >= 1) & (ring < n) & ~contact; base = V.copy(); lo, hi = 0.9, 1.2
+        for _ in range(60):
+            mid = (lo + hi) / 2; X = base.copy(); X[free] = centre[free] + (base[free] - centre[free]) * mid
+            (lo, hi) = (mid, hi) if volume(X, F) < Vtarget else (lo, mid)
+        k = (lo + hi) / 2; V[free] = centre[free] + (base[free] - centre[free]) * k; k_tot *= k
+    return V, contact, depth0, k_tot, it
+
+def check_all(Sk, labs):
+    """All ordered pairs on final geometry: count and max depth (distance to master surface) of A vertices inside B, junction excluded."""
+    res = {}
+    for a in NAMES:
+        ring = labs[a][0]; n = Sk[a]['count']; tid = np.where((ring >= 1) & (ring <= n - SUB))[0]
+        for b in NAMES:
+            if a == b: continue
+            ins, q = inside(Sk[a]['V'][tid], Sk[b], labs[b], float(Sk[b]['R'].max()) + 0.01)
+            d = float(np.linalg.norm(Sk[a]['V'][tid][ins] - q[0], axis=1).max()) * 1000 if len(ins) else 0.0
+            res[f'{a}_in_{b}'] = (int(len(ins)), d)
+    return res
+
+def build(layer, f, d):
+    Mtib = np.reshape(f['bones_right']['tibia'], (4, 4), order='F')
+    return {k: skin(layer, k, d['bellies'][k]['points'], d['bellies'][k]['radii'], Mtib) for k in NAMES}
+
+def run_key(layer, f, d, order_control=False):
+    Sk = build(layer, f, d); labs = {k: labels(Sk[k]) for k in NAMES}; Vt = {k: volume(Sk[k]['V'], Sk[k]['F']) for k in NAMES}
+    raw = check_all(Sk, labs)
+    out = dict(raw=raw)
+    gm = dict(Sk['gastroc_med']); V, cg, dg, kg, ig = resolve(gm, labs['gastroc_med'], [(Sk['soleus'], labs['soleus'])], Vt['gastroc_med']); gm['V'] = V
+    gl = dict(Sk['gastroc_lat']); W, cl, dl, kl, il = resolve(gl, labs['gastroc_lat'], [(Sk['soleus'], labs['soleus']), (gm, labs['gastroc_med'])], Vt['gastroc_lat']); gl['V'] = W
+    fin = {'soleus': Sk['soleus'], 'gastroc_med': gm, 'gastroc_lat': gl}
+    out.update(final=check_all(fin, labs), V=dict(gastroc_med=volume(V, gm['F']) / Vt['gastroc_med'] - 1, gastroc_lat=volume(W, gl['F']) / Vt['gastroc_lat'] - 1),
+               k=dict(gastroc_med=kg, gastroc_lat=kl), depth0=dict(gastroc_med=dg * 1000, gastroc_lat=dl * 1000), iters=max(ig, il),
+               contact=dict(gastroc_med=np.where(cg)[0], gastroc_lat=np.where(cl)[0]), fin=fin, labs=labs)
+    if order_control:
+        a = dict(Sk['gastroc_lat']); a['V'] = resolve(a, labs['gastroc_lat'], [(Sk['soleus'], labs['soleus'])], Vt['gastroc_lat'])[0]
+        b = dict(Sk['gastroc_med']); b['V'] = resolve(b, labs['gastroc_med'], [(Sk['soleus'], labs['soleus'])], Vt['gastroc_med'])[0]
+        a['V'] = resolve(a, labs['gastroc_lat'], [(b, labs['gastroc_med'])], Vt['gastroc_lat'], iters=1)[0]
+        out['order_control'] = check_all({'soleus': Sk['soleus'], 'gastroc_med': b, 'gastroc_lat': a}, labs)
+    return out
+
+def slip_pass(layer, frames, D, rows):
+    """Sequential material-point slip (rule 4) from the resolved vertices of all keys, in key order."""
+    first = {'gastroc_med': {}, 'gastroc_lat': {}}; out = []
+    for r in rows:
+        ki = r['key']; Sk = build(layer, frames[ki], D[ki]); labs = {k: labels(Sk[k]) for k in NAMES}
+        fin = {'soleus': Sk['soleus'], 'gastroc_med': dict(Sk['gastroc_med'], V=np.array(r['gastroc_med_vertices'])),
+               'gastroc_lat': dict(Sk['gastroc_lat'], V=np.array(r['gastroc_lat_vertices']))}
+        slip = {}
+        for sl, masters in (('gastroc_med', ['soleus']), ('gastroc_lat', ['soleus', 'gastroc_med'])):
+            vals = []
+            for vid in r['contact'][sl]:
+                p = fin[sl]['V'][vid][None]; best = None
+                for m in masters:
+                    Q, fi, bc = closest(p, fin[m]['V'], fin[m]['F']); dd = float(np.linalg.norm(Q[0] - p[0]))
+                    if best is None or dd < best[0]: best = (dd, m, fi, bc)
+                _, m, fi, bc = best; mr, ma = material_of(labs[m], fin[m]['F'], fi, bc)
+                r0, a0 = first[sl].setdefault((int(vid), m), (mr[0], ma[0]))
+                x = eval_material(fin[m]['V'], fin[m]['count'], np.r_[mr[0], r0], np.r_[ma[0], a0])
+                vals.append((m, int(vid), float(np.linalg.norm(x[0] - x[1])) * 1000))
+            slip[sl] = vals
+        out.append(dict(key=ki, slip=slip, centroid={s: (fin[s]['V'][r['contact'][s]].mean(0).tolist() if len(r['contact'][s]) else None) for s in ('gastroc_med', 'gastroc_lat')}))
+    return out
+
+def main(index_html, frames_path, deform_path, out, k0=None, k1=None):
+    layer = load_layer(index_html); frames = json.load(open(frames_path))['frames']; D = json.load(open(deform_path))['rows']
+    k0 = int(k0) if k0 is not None else 0; k1 = int(k1) if k1 is not None else len(D)
+    rows, per = [], []
+    for ki in range(k0, k1):
+        r = run_key(layer, frames[ki], D[ki], order_control=ki in (154, 120))
+        fin = r['fin']
+        per.append(dict(key=ki, raw=r['raw'], final=r['final'], V=r['V'], k=r['k'], depth0=r['depth0'], iters=r['iters'],
+                        contact={s: len(v) for s, v in r['contact'].items()}, order_control=r.get('order_control')))
+        rows.append(dict(key=ki, t=D[ki]['t'], gastroc_med_vertices=fin['gastroc_med']['V'].tolist(), gastroc_lat_vertices=fin['gastroc_lat']['V'].tolist(),
+                         contact={s: v.tolist() for s, v in r['contact'].items()}))
+        print(ki, r['final'], r['iters'], file=sys.stderr, flush=True)
+    json.dump(dict(rows=rows, per_key=per), open(out, 'w'), separators=(',', ':'))
+
+def merge(index_html, frames_path, deform_path, out, *parts):
+    layer = load_layer(index_html); frames = json.load(open(frames_path))['frames']; D = json.load(open(deform_path))['rows']
+    rows, per = [], []
+    for p in parts: d = json.load(open(p)); rows += d['rows']; per += d['per_key']
+    rows.sort(key=lambda r: r['key']); per.sort(key=lambda r: r['key']); assert [r['key'] for r in rows] == list(range(len(D)))
+    sl = slip_pass(layer, frames, D, rows)
+    pairs = list(per[0]['final'].keys()); summ = dict(keys=len(rows), order=list(NAMES))
+    summ['raw_max'] = {k: [max(p['raw'][k][0] for p in per), max(p['raw'][k][1] for p in per)] for k in pairs}
+    summ['final_max'] = {k: [max(p['final'][k][0] for p in per), max(p['final'][k][1] for p in per)] for k in pairs}
+    summ['final_keys_with_any'] = sum(any(p['final'][k][0] for k in pairs) for p in per)
+    summ['order_control'] = {p['key']: dict(iterated=p['final'], alternative=p['order_control']) for p in per if p['order_control']}
+    for s in ('gastroc_med', 'gastroc_lat'):
+        mx = {}
+        for x in sl:
+            for m, vid, v in x['slip'][s]: mx[(m, vid)] = max(mx.get((m, vid), 0.0), v)
+        byM = {}
+        for (m, vid), v in mx.items(): byM.setdefault(m, []).append(v)
+        cents = [np.array(x['centroid'][s]) for x in sl if x['centroid'][s] is not None]
+        summ[s] = dict(V_rel=[min(p['V'][s] for p in per), max(p['V'][s] for p in per)], k=[min(p['k'][s] for p in per), max(p['k'][s] for p in per)],
+                       depth_before_mm=max(p['depth0'][s] for p in per), contact_vertices=[min(p['contact'][s] for p in per), max(p['contact'][s] for p in per)],
+                       slip_mm={m: dict(n=len(v), max=float(max(v)), p95=float(np.percentile(v, 95)), median=float(np.median(v))) for m, v in byM.items()},
+                       centroid_migration_mm_NOT_slip=float(max(np.linalg.norm(c - cents[0]) for c in cents) * 1000) if cents else 0.0,
+                       contact_at_last_key=per[-1]['contact'][s])
+    summ['max_iters'] = max(p['iters'] for p in per)
+    Vs = {s: [np.array(r[s + '_vertices']) for r in rows] for s in ('gastroc_med', 'gastroc_lat')}
+    summ['max_vertex_step_mm'] = {s: float(max(np.linalg.norm(b - a, axis=1).max() for a, b in zip(v, v[1:])) * 1000) for s, v in Vs.items()}
+    raw0 = build(layer, frames[-1], D[-1]); summ['return_equals_uncontacted'] = {s: float(np.abs(Vs[s][-1] - raw0[s]['V']).max()) for s in Vs}
+    b = json.dumps(dict(schema='muscle-04/triceps-contact-display-v1', order=list(NAMES),
+                        assumptions=__doc__.split('Rules (explicit assumptions):')[1].split('Usage:')[0].strip(),
+                        rows=[dict(t=r['t'], gastroc_med_vertices=r['gastroc_med_vertices'], gastroc_lat_vertices=r['gastroc_lat_vertices']) for r in rows]),
+                   separators=(',', ':')).encode()
+    open(out, 'wb').write(b); summ['private_sha256'] = hashlib.sha256(b).hexdigest()
+    return summ
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'merge': print(json.dumps(merge(*sys.argv[2:]), indent=1, default=lambda o: o.tolist() if hasattr(o, 'tolist') else str(o)))
+    else: main(*sys.argv[1:])
