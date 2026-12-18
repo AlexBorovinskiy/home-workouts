@@ -26,6 +26,7 @@ CLOSED = {}
 import hashlib
 from squat_sym import mesh as _mesh
 HASH = {m: hashlib.sha256(np.asarray(_mesh(m, 'r'), '<f4').tobytes()).hexdigest() for m in MESHES}   # positions float32 LE, as ANATOMY bindings   # separate buffers; reported as not checked, never as 0 crossings
+NFACE = {m: len(np.asarray(_mesh(m, 'r')).reshape(-1, 9)) for m in MESHES}   # original triangle count per mesh (ids 0 .. NFACE-1)
 TERM = float(os.environ.get('TERMINAL_MM', '5')) / 1000   # declared terminal contact: crossings within this distance of the attachment point
 
 
@@ -129,9 +130,16 @@ def declared(R, pid, synthetic, hashes):
     for m, spec in ms.items():
         if m not in MESHES: raise mtu.RegistryError('unknown mesh %s in %s' % (m, pid))
         if spec.get('mesh_sha256') != hashes[m]: raise mtu.RegistryError('mesh hash mismatch for %s in %s' % (m, pid))
-        if not spec.get('faces'): raise mtu.RegistryError('no approved faces for %s in %s' % (m, pid))
-        out[m] = set(int(i) for i in spec['faces'])
-    return out, (None if d.get('radius_mm') is None else float(d['radius_mm']) / 1000), 'declared'
+        fl = spec.get('faces')
+        # fail closed (QA #7830092345): canonical original face ids only - a JSON list of plain integers (bool excluded),
+        # 0 <= id < number of triangles of THAT mesh; no coercion of floats/strings, no silent selection of another face
+        if not isinstance(fl, list) or not fl: raise mtu.RegistryError('no approved faces (non-empty list required) for %s in %s' % (m, pid))
+        bad = [i for i in fl if type(i) is not int or not (0 <= i < NFACE[m])]
+        if bad: raise mtu.RegistryError('invalid face id(s) %r for %s in %s: integers 0..%d required' % (bad[:5], m, pid, NFACE[m] - 1))
+        out[m] = set(fl)
+    r = d.get('radius_mm')
+    if r is not None and (type(r) not in (int, float) or not np.isfinite(r) or r <= 0): raise mtu.RegistryError('invalid radius_mm %r in %s' % (r, pid))
+    return out, (None if r is None else float(r) / 1000), 'declared'
 
 
 def scan(R, frames, muscles, S, label):
@@ -246,6 +254,18 @@ def selftest(S, F):
     for k, (Rr, expect) in cases.items():
         hit = bool(scan(Rr, [f], ['c'], {'tibia': S['tibia']}, 'selftest')[0]['muscles']['c']['undeclared_crossings'])
         out[k] = dict(expected=expect, flagged=hit, ok=hit == expect)
+    # malformed declarations are refused before use; valid edge ids are accepted (QA #7830092345)
+    def dc(faces, radius=None):
+        spec = dict(meshes={'tibia': dict(faces=faces, mesh_sha256=HASH['tibia'])}); spec.update({} if radius is None else dict(radius_mm=radius))
+        try: return declared(dict(points={'p': dict(body='tibia', declared_contact=spec)}), 'p', False, HASH)
+        except mtu.RegistryError: return 'refused'
+    i0 = hf[0]; N = NFACE['tibia']
+    bad = {'fractional': [i0 + 0.75], 'string': [str(i0)], 'bool': [True], 'negative': [-1], 'neg_fraction': [-0.75], 'one_past_end': [N],
+           'float_integral': [float(i0)], 'none': [None], 'nested': [[i0]], 'not_a_list': str(i0), 'empty': []}
+    out['malformed_face_ids_refused'] = dict(r={k: dc(v) == 'refused' for k, v in bad.items()}, ok=all(dc(v) == 'refused' for v in bad.values()))
+    good = dc([0, N - 1, i0])
+    out['valid_edge_face_ids_accepted'] = dict(ok=good != 'refused' and good[0]['tibia'] == {0, N - 1, i0})
+    out['invalid_radius_refused'] = dict(ok=all(dc([i0], r) == 'refused' for r in (0, -1, float('nan'), True, '5')) and dc([i0], 5) != 'refused')
     return out
 
 
