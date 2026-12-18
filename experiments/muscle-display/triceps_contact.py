@@ -6,8 +6,11 @@ Rules (explicit assumptions):
   1. Master order SOL > GM > GL (display choice, not anatomy): SOL is never moved; GM is pushed out of SOL; GL is pushed out of SOL
      and out of the already resolved GM. A slave vertex is moved to the closest point of the master's actual triangulated surface
      (inside test: generalised winding number of the closed master mesh). No clearance is added (no micro-gaps).
-  2. The designed common junction is excluded: the last `subdivision` rings of each belly are not moved, and a slave vertex whose
-     closest master point lies on the master's junction rings or caps is not treated as penetrating.
+  2. Fixed surfaces: legacy page (no rim) - the last `subdivision` converging rings are not tested/moved; MUSCLE-04 rim page (rimRadiiM,
+     or MUSCLE04_EMULATE_RIM=1 for method tests) - only the common rim ring and the caps stay fixed, the transition rings are tested and
+     moved (QA #7850866996: a fully locked transition keeps crossings). Points whose closest master point is on fixed faces are ignored.
+  2b. Facet samples: edge midpoints and centroids of slave facets inside a master are pushed out by moving that facet's vertices
+     (vertex-only tests miss chords across a convex master).
   3. Volume: after the push the free non-junction ring vertices of the slave are scaled radially about their ring centre by one factor so the
      closed-mesh volume equals that of its uncontacted triceps_deform surface at the same key; push/scale is iterated until no slave
      vertex is inside any of its masters.
@@ -19,21 +22,34 @@ Rules (explicit assumptions):
      to show whether a later push reopens an earlier one.
 Usage: python3 triceps_contact.py <index.html> <frames.json> <triceps_deform.json> PART.json [key_from key_to]   (private part)
        python3 triceps_contact.py merge <index.html> <frames.json> <triceps_deform.json> OUT.json PART.json...  (slip + summary)"""
-import sys, json, hashlib
+import sys, os, json, hashlib
 import numpy as np
 from scipy.spatial import cKDTree
 from pair_contact import load_layer, skin, volume, SIDES, SUB
 
 NAMES = ('soleus', 'gastroc_med', 'gastroc_lat')
+MODE = {'transition': False}  # True when the page has the MUSCLE-04 common rim: only the rim ring and cap stay fixed
+
+def last_movable(n):
+    """Highest ring index that contact may test/move: legacy = before the converging rings; rim mode = all but the fixed rim ring."""
+    return n - 2 if MODE['transition'] else n - SUB
+
+def prepare(layer):
+    """Rim mode on a page with rimRadiiM; MUSCLE04_EMULATE_RIM=1 adds the C rim to a legacy (MUSCLE-03) page for method tests only:
+    semi-axes = first display-tendon ring of makeSkin (u = 1/32): width (lateral) = scale*(.91+.91*(31/32)**4), depth = .68*scale."""
+    if os.environ.get('MUSCLE04_EMULATE_RIM') and 'rimRadiiM' not in layer:
+        sc = layer['scale']; layer['rimRadiiM'] = [sc * (.91 + .91 * (31 / 32) ** 4), .68 * sc]; layer['rimEmulated'] = True
+    MODE['transition'] = 'rimRadiiM' in layer
+    return layer
 
 def labels(S):
     n = S['count']; V = S['V']; ring = np.zeros(len(V)); ang = np.zeros(len(V))
     ring[0], ring[-1] = 0, n; ring[1:-1] = np.repeat(np.arange(1, n), SIDES); ang[1:-1] = np.tile(np.arange(SIDES), n - 1)
     centre = np.zeros_like(V); centre[1:-1] = np.repeat(S['C'][1:n], SIDES, axis=0)
-    fr = ring[S['F']]; excl = (fr.max(1) > n - SUB) | (fr.min(1) < 1)  # junction rings and caps of this surface
+    fr = ring[S['F']]; excl = (fr.max(1) > last_movable(n) + (1 if MODE['transition'] else 0)) | (fr.min(1) < 1)  # fixed rim/junction and caps
     return ring, ang, centre, excl
 
-import ctypes, os, subprocess
+import ctypes, subprocess
 _LIB = None
 def _clib():
     """C kernel (winding.c next to this file), compiled once to /tmp; falls back to NumPy if no compiler."""
@@ -111,7 +127,7 @@ def inside(Pv, M, Mlab, cand_r):
 
 def resolve(S, Slab, masters, Vtarget, iters=16):
     V = S['V'].copy(); F = S['F']; n = S['count']; ring, _, centre, _ = Slab
-    tested = (ring >= 1) & (ring <= n - SUB); tid = np.where(tested)[0]; contact = np.zeros(len(V), bool); depth0 = 0.0; k_tot = 1.0
+    tested = (ring >= 1) & (ring <= last_movable(n)); tid = np.where(tested)[0]; contact = np.zeros(len(V), bool); depth0 = 0.0; k_tot = 1.0
     for it in range(iters):
         moved = False
         for M, Mlab in masters:
@@ -120,8 +136,19 @@ def resolve(S, Slab, masters, Vtarget, iters=16):
                 ids = tid[ins]; dd = np.linalg.norm(V[ids] - q[0], axis=1)
                 if it == 0: depth0 = max(depth0, float(dd.max()))
                 V[ids] = q[0]; contact[ids] = True; moved = True
+            # facet samples: slave edge midpoints / centroids inside the master (chords across a convex master) -> push the facet out
+            fr_ = ring[F]; fk = np.where((fr_.min(1) >= 1) & (fr_.max(1) <= last_movable(n)))[0]; T_ = V[F[fk]]
+            P_ = np.concatenate([(T_[:, 0] + T_[:, 1]) / 2, (T_[:, 1] + T_[:, 2]) / 2, (T_[:, 2] + T_[:, 0]) / 2, T_.mean(1)]); own = np.tile(fk, 4)
+            ins, q = inside(P_, M, Mlab, None)
+            if len(ins):
+                disp = np.zeros_like(V); mag = np.zeros(len(V))
+                for d_, f_ in zip(q[0] - P_[ins], own[ins]):
+                    for v_ in F[f_]:
+                        nd = np.linalg.norm(d_)
+                        if tested[v_] and nd > mag[v_]: mag[v_] = nd; disp[v_] = d_
+                if mag.any(): V += disp; contact |= mag > 0; moved = True
             # reverse: master vertices left inside the slave (slave facets spanning a convex master) -> pull those slave facets onto them
-            mring = Mlab[0]; mt = np.where((mring >= 1) & (mring <= M['count'] - SUB))[0]
+            mring = Mlab[0]; mt = np.where((mring >= 1) & (mring <= last_movable(M['count'])))[0]
             Scur = dict(S); Scur['V'] = V; ins, q = inside(M['V'][mt], Scur, Slab, None)
             if len(ins):
                 disp = np.zeros_like(V); mag = np.zeros(len(V))
@@ -130,7 +157,7 @@ def resolve(S, Slab, masters, Vtarget, iters=16):
                         if tested[v_] and np.linalg.norm(p_) > mag[v_]: mag[v_] = np.linalg.norm(p_); disp[v_] = p_
                 if mag.any(): V += disp; contact |= mag > 0; moved = True
         if not moved: break
-        free = tested & ~contact; base = V.copy(); lo, hi = 0.9, 1.4  # junction rings untouched: the shared rim stays common
+        free = (ring >= 1) & (ring <= n - SUB) & ~contact; base = V.copy(); lo, hi = 0.9, 1.4  # junction rings untouched: the shared rim stays common
         for _ in range(60):
             mid = (lo + hi) / 2; X = base.copy(); X[free] = centre[free] + (base[free] - centre[free]) * mid
             (lo, hi) = (mid, hi) if volume(X, F) < Vtarget else (lo, mid)
@@ -141,7 +168,7 @@ def check_all(Sk, labs):
     """All ordered pairs on final geometry: count and max depth (distance to master surface) of A vertices inside B, junction excluded."""
     res = {}
     for a in NAMES:
-        ring = labs[a][0]; n = Sk[a]['count']; tid = np.where((ring >= 1) & (ring <= n - SUB))[0]
+        ring = labs[a][0]; n = Sk[a]['count']; tid = np.where((ring >= 1) & (ring <= last_movable(n)))[0]
         for b in NAMES:
             if a == b: continue
             ins, q = inside(Sk[a]['V'][tid], Sk[b], labs[b], float(Sk[b]['R'].max()) + 0.01)
@@ -194,7 +221,7 @@ def slip_pass(layer, frames, D, rows):
     return out
 
 def main(index_html, frames_path, deform_path, out, k0=None, k1=None):
-    layer = load_layer(index_html); frames = json.load(open(frames_path))['frames']; D = json.load(open(deform_path))['rows']
+    layer = prepare(load_layer(index_html)); frames = json.load(open(frames_path))['frames']; D = json.load(open(deform_path))['rows']
     k0 = int(k0) if k0 is not None else 0; k1 = int(k1) if k1 is not None else len(D)
     rows, per = [], []
     for ki in range(k0, k1):
@@ -208,7 +235,7 @@ def main(index_html, frames_path, deform_path, out, k0=None, k1=None):
     json.dump(dict(rows=rows, per_key=per), open(out, 'w'), separators=(',', ':'))
 
 def merge(index_html, frames_path, deform_path, out, *parts):
-    layer = load_layer(index_html); frames = json.load(open(frames_path))['frames']; D = json.load(open(deform_path))['rows']
+    layer = prepare(load_layer(index_html)); frames = json.load(open(frames_path))['frames']; D = json.load(open(deform_path))['rows']
     rows, per = [], []
     for p in parts: d = json.load(open(p)); rows += d['rows']; per += d['per_key']
     rows.sort(key=lambda r: r['key']); per.sort(key=lambda r: r['key']); assert [r['key'] for r in rows] == list(range(len(D)))
