@@ -14,7 +14,8 @@ Rules (explicit assumptions):
      fold GL (v3 'closest' mode, kept for reproduction, folded GL in the SOL/GM wedge). Mixed faces to the fixed rim are sampled too.
   1c. v5 default (PUSH['mode']='smooth'): v4 radial shrink, but the log-shrink field is shared with neighbouring slots (min of the
      required field and 1.5x its 5x5 ring-grid blur: no crease), and every movable ring's cross-section area (about its centre) is
-     restored on its unshrunk slots (sideways bulge, factor <= 1.8) before the small global k. Fixed rim/cap untouched.
+     restored by a smooth sideways bulge (v5.1: weight 0 on shrunk slots, 1-exp(-d/2.5) with angular slot distance d, blurred along
+     rings; factor <= 1.8) before the small global k. Fixed rim/cap untouched.
   2b. Facet samples: edge midpoints and centroids of slave facets inside a master are pushed out by moving that facet's vertices
      (vertex-only tests miss chords across a convex master).
   3. Volume: after the push the free non-junction ring vertices of the slave are scaled radially about their ring centre by one factor so the
@@ -276,16 +277,23 @@ def resolve_smooth(S, Slab, masters, Vtarget, iters=60):
             add = np.zeros(len(V0)); add[slot] = spread.ravel(); add[~tested] = 0
             lu = lu + add; contact |= add < 0
         if not moved: break
-        if SMOOTH['ring_area']:  # restore each body ring's area on its unshrunk slots (bulge sideways), capped
-            V = Vcur(); A = ring_area(V)
-            for i in range(1, (last_movable(n) if SMOOTH.get('transition_area', True) else n - SUB) + 1):
-                row = slot[(i - 1) * SIDES: i * SIDES]; free = ~contact[row] & (lu[row] >= 0)
-                if free.sum() < 3 or A[i - 1] >= A0[i - 1]: continue
-                lo, hi = 1.0, SMOOTH['gmax']; base = lu[row].copy()
+        if SMOOTH['ring_area']:  # restore each movable ring's area by a SMOOTH sideways bulge: weight 0 on shrunk slots, rising with
+            # angular distance from them (1 - exp(-d/w)), blurred along rings, so no step between shrunk and bulged slots (v5.1)
+            V = Vcur(); A = ring_area(V); top = last_movable(n) if SMOOTH.get('transition_area', True) else n - SUB
+            shr = (lu[slot] < 0).reshape(nj, SIDES); W = np.zeros((nj, SIDES)); idx = np.arange(SIDES)
+            for i in range(nj):
+                c_ = np.where(shr[i])[0]
+                if len(c_) == 0: W[i] = 1.0; continue
+                dd = np.abs(idx[:, None] - c_[None]); dd = np.minimum(dd, SIDES - dd).min(1); W[i] = np.where(shr[i], 0, 1 - np.exp(-dd / SMOOTH.get('bulge_w', 2.5)))
+            W = _blur_ring_grid(W, nj, 1) * (~shr)
+            for i in range(1, top + 1):
+                row = slot[(i - 1) * SIDES: i * SIDES]; w = W[i - 1]
+                if w.sum() < 1.0 or A[i - 1] >= A0[i - 1]: continue
+                lo, hi = 0.0, np.log(SMOOTH['gmax']) / max(w.max(), 1e-9); base = lu[row].copy()
                 for _ in range(40):
-                    mid = (lo + hi) / 2; trial = base.copy(); trial[free] += np.log(mid); lu[row] = trial
+                    mid = (lo + hi) / 2; lu[row] = base + mid * w
                     (lo, hi) = (mid, hi) if ring_area(Vcur())[i - 1] < A0[i - 1] else (lo, mid)
-                trial = base.copy(); trial[free] += np.log((lo + hi) / 2); lu[row] = trial
+                lu[row] = base + (lo + hi) / 2 * w
         free = body & ~contact; lo, hi = 0.8, 1.6; base = lu.copy()
         for _ in range(60):
             mid = (lo + hi) / 2; lu = base.copy(); lu[free] += np.log(mid)
