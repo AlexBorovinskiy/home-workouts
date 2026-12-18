@@ -1,0 +1,63 @@
+/* The mode selector stays visible while the layer list scrolls. */
+header .switch button{padding:0 12px}
+header .switch button[aria-pressed=true]{background:#124e4b;color:white}
+header .switch button:not([aria-pressed=true]):hover{background:#dfeceb}
+#deform .short{display:none}
+#reading{margin:0 2px;flex:none;padding:10px 12px 9px;border:1px solid #dbe4e5;border-radius:13px;
+  background:#f6f8f8;color:#435f65;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums}
+#reading[data-mode=C]{border-color:#c8e3da;background:#eff8f4}
+.read-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+#read-title{font-size:13px;color:var(--ink)}
+#reading[data-mode=C] #read-title{color:var(--green)}
+.read-row>span,#read-method,#ach-other{font-size:11px}
+.read-main{margin-top:3px;font-size:13px;font-weight:570;color:var(--ink)}
+#ach-length{font-size:21px;letter-spacing:-.6px;margin-left:4px}
+#ach-other{font-weight:600;border-bottom:1px dotted #859e9f}
+#read-method{margin-top:-1px}
+.factors{margin-top:7px;padding-top:7px;border-top:1px solid #d1e2dd;align-items:center}
+.factors span{white-space:nowrap}
+.factors b{color:#a03b2b;font-weight:700;font-size:10.5px}
+.factors span:nth-child(3) b{color:#924d0b}
+.factors span:nth-child(4) b{color:#9c2a53}
+.factors output{color:#193b40}
+@media(max-width:1080px){.status{display:none}header .switch{margin-left:auto}}
+@media(max-width:880px){
+  header .switch button{padding:0 8px}
+  #reading{padding:7px 10px}
+  #ach-length{font-size:18px}
+  .factors{margin-top:4px;padding-top:5px}
+}
+@media(max-width:715px){.emblem{display:none}#info span{display:none}}
+@media(max-width:600px){
+  #cuts svg{display:block}
+  header .switch button{font-size:11px;padding:0 5px}
+  #cuts{width:32px;padding:0}
+  #cuts span{display:none}
+  #cuts svg{width:18px;height:18px}
+  #deform .short{display:inline}
+  #deform .long{display:none}
+}
+@media(max-width:400px){
+  header .switch button{font-size:10.5px;padding:0 4px}
+  header{padding:0 5px;gap:4px}
+  header h1{font-size:14px}
+}
+@media(max-width:365px){
+  header h1{font-size:12.5px}
+  header .switch button{padding:0 3px;font-size:10px}
+  header small{font-size:7px}
+  #cuts{width:27px}
+  #reading .read-row>span{font-size:10px}
+  #reading{padding:7px 8px}
+  .factors{gap:3px}
+}
+@media(min-width:881px) and (max-width:970px){
+  footer{padding:0 12px;gap:12px}
+  .times{font-size:11px;white-space:nowrap}
+  #phase{padding-left:4px}
+  #time{font-size:13px}
+}
+.assumptions{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 6px}
+#overlap-note{color:#8c4c1e;font-size:11px;font-weight:610}
+#reading:not([data-mode=C]) #overlap-note{display:none}
+@media(max-width:365px){#read-method,#overlap-note{font-size:10px}}
