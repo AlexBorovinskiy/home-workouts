@@ -12,6 +12,10 @@ Usage (from experiments/muscle-functional):
   OUT=route_scan_<tag>.json python3 route_scan.py
 With the MUSCLE-01A synthetic fixture the output is a harness test only (fixture points are a grid, not anatomy)."""
 import os, sys, json
+if __name__ == '__main__':   # FIRST statement after os: remove a stale OUT before ANY import, data load or hash can fail (QA #7832206155)
+    OUTP = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.environ.get('OUT', 'route_scan.json'))
+    for _p in (OUTP, OUTP + '.tmp'):
+        if os.path.lexists(_p): os.remove(_p)
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', 'ankle-recalibration'))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'analysis')); os.environ.setdefault('ANKLE_DATA', os.path.join(ROOT, 'data_sym'))
@@ -269,9 +273,7 @@ def selftest(S, F):
     return out
 
 
-if __name__ == '__main__':
-    OUTP = os.path.join(HERE, os.environ.get('OUT', 'route_scan.json'))
-    if os.path.lexists(OUTP): os.remove(OUTP)   # a failed run must not leave a previous successful report behind (Codex #7830310194)
+if __name__ == '__main__':   # OUTP removed at the top of the file; written atomically below
     reg = os.environ.get('REGISTRY', os.path.join(HERE, 'registry.muscle01a.synthetic.json')); R = mtu.load_registry(reg)
     F = json.load(open(os.path.join(ROOT, 'results', os.environ.get('FRAMES', 'squat_frames_glideBs3.json'))))['frames']
     muscles = [m for m in os.environ.get('MUSCLES', ','.join(R['muscles'])).split(',') if m]
