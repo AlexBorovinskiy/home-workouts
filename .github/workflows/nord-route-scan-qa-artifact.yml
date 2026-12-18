@@ -1,0 +1,31 @@
+name: QA route source archive
+
+on:
+  push:
+    branches: [nord/route-scan-qa-artifact]
+    paths: [.github/workflows/nord-route-scan-qa-artifact.yml]
+
+permissions: {}
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out only the published archive and verify its bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin https://github.com/AlexBorovinskiy/home-workouts.git
+          git fetch -q --no-tags --depth=1 --filter=blob:none origin 570040ce338190d9383aafcd8d7d343775667f31
+          git checkout -q FETCH_HEAD -- route-sources.tar.xz
+          test "$(wc -c < route-sources.tar.xz)" -eq 35376
+          echo '6b9c7adb7e4ba4a91e682a4a26ba0b8d64326b0b0d94d9a6dee26dfc140d944d  route-sources.tar.xz' | sha256sum --check --strict
+      - name: Upload the single verified archive for QA
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: route-sources-570040ce
+          path: route-sources.tar.xz
+          if-no-files-found: error
+          archive: true
+          compression-level: 0
