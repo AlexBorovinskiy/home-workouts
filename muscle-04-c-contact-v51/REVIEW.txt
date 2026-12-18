@@ -1,0 +1,58 @@
+MUSCLE-04    |    Private engineering evidence    |    exact C • smooth v5.1
+
+For independent QA, ANATOMY and TRAINER review only. Keep this archive, images
+and access links private. Four different poses plus a separately evaluated hold.
+No continuous playback, force, clinical interpretation, registration or release.
+
+Verify the external SHA-256 receipt. At the delivery commit v51_io.read_qa(path,
+digest) returns batch, rows, report with NumPy. No earlier archives or method
+needed to read. geometry.zip contains the exact base.zip plus five row archives.
+In world metres, batch.surfaces[sid] is original C, rows[sid][0] the Float32
+display arrays and rows[sid][1][mesh].V64 the full-precision solved head.
+Faces, centres, counts, masks, SOL and ACH come unmodified from the shared base.
+Each row stores its original GM and GL IDs. rows[sid][2] gives direct log requests
+and the fields after shrink, ring compensation and volume compensation in order.
+v51_io.replay checks the taper, masks, committed fields and final coordinates.
+rows[sid][3] gives per-master events including fallback diagnostics. The reverse
+test uses a nearest point by design. No vertex or facet failed the exit search.
+
+QA    report.json / poses / sample / states / F64 or F32
+  Self tests exclude pairs sharing a topological vertex on the same mesh. Read
+  inter, seam, segment_counts and face_pairs separately. The strict predicate and
+  the inclusive classifier count different events. Segment length and sampled
+  depth differ. directions.csv lists all six ordered directions on each final
+  state. Midpoints of unique edges and triangle centres supplement vertices.
+  Mixed tests include repeated samples on shared edges. Outward samples have a
+  defining vertex of increased radius. These probes do not bound hidden maxima.
+  In comparison, C, v4 and v5 come from archived controls. No old method rerun.
+  faces.csv gives both singular values and area ratios from each triangle's C
+  metric, excluding faces touching the terminal cap. Target, extrema and p99
+  are geometric descriptors. The compressed GM face 4625 deserves review even
+  though the largest outward deformation at GL 4636 decreased.
+
+ANATOMY    report.json / sections_and_shape / sample / planes
+  planes.csv has a row per frame, level and state. Never pool the two frames.
+  matched.png uses the unchanged author planes. sectors.png uses the independent
+  ANATOMY frame along ACH C[0] minus C[2]. Both have 12 original levels in mm.
+  The sector origin is the centroid of the raw union for that plane. P/A are
+  posterior/anterior, M/L medial/lateral. Gain and loss compare unions in mm².
+  rings.csv is 3D fan area about each ring centre, distinct from the plane cuts.
+  rings.png marks GM 1–2, GM 24–25 and GL 30–31, plus the shift towards GL 3.
+  neighbours reports full head vs TP, tibia and fibula on the matched C scene.
+  The expanded patch is held fixed across C and v5.1. matched_face also lists
+  seven unsigned sample distances on each target face. Other neighbours unknown.
+
+TRAINER    report.json / visibility and sections_and_shape / sample / shape
+  key120.png and key154.png use cameras derived from the C mean radius in each
+  selected window. Compare isolated 38 mm vs assembled 70 mm fields in each
+  row pair. The four columns show raw C, saved v4/v5 and v5.1 in full precision.
+  The centroid counts apply only to those views. Outline is a separate posterior
+  projection at the raw GL ring heights 67–79. assembly.png and heads.png repeat
+  the author v5 cameras. GM's narrow ridge softened, with longitudinal relief
+  remaining. Check the outer GL shape across the whole head as well as the marked
+  region. windows.csv distinguishes local and head maxima. offsets.csv follows
+  the committed v5.1 radial steps on rings 67–79. Regions outside these views and
+  other poses require separate judgment.
+
+F64 and F32 in shape/planes refer to v5.1. v4 and v5 labels there refer to their
+archived F64 outputs. CREDITS.txt and base.zip retain source credits and conventions.
