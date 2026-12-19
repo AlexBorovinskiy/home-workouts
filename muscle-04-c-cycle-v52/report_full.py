@@ -7,7 +7,7 @@ from types import SimpleNamespace
 from base52 import HEADS, location, require, sha, fixed
 from study import restored, inspect_all
 from audit_full import get_evidence
-from report52 import overview, transpose, csv_data
+from report52 import overview, transpose, csv_data, seam
 from screen_cycle import edges, measures, write, EARLIER
 from refine_cycle import selection
 from events_full import details
@@ -127,6 +127,11 @@ def geometry(q, rows):
     require(result["shared"] == 751, "reference-coverage")
     for name, ids in (("baseline", [s.id for s in q.initial]), ("keys", q.old.keys)):
         result["tests"][name] = {v: surfaces({s: rows[s] for s in ids}, v) for v in ("F64", "F32")}
+    result["achilles_common"] = seam({s: rows[s] for s in q.old.ids})
+    result["achilles_fixed_count_changes"] = {
+        k: {mode: [s for s, r in rows.items() if r["achilles"][k]["C"]["counts"]["fixed"]
+                   != r["achilles"][k][mode]["counts"]["fixed"]] for mode in ("F64", "F32")}
+        for k in rows["k000"]["achilles"]}
     result["coverage"] = {}
     for v in ("F64", "F32"):
         previous = {s: q.old.audit(s)["states"][v] for s in q.old.ids}

@@ -25,6 +25,7 @@ from review_full import verify_logged_weights
 from read_windows import clock
 from produce import receipt, seal
 from candidates import anchor
+from events_full import stencil
 from drift import rank
 
 
@@ -165,6 +166,26 @@ class Diagnostics(unittest.TestCase):
         for changed in (dict(time=1.), dict(id="k001"), dict(source="interpolated-pose")):
             with self.assertRaises(ValueError):
                 clock({**item, **changed}, [(0., None)])
+
+    def test_recorded_stencil(self):
+        ids = np.zeros((2562, 3), int)
+        ids[1:-1, 1] = np.repeat(np.arange(1, 81), 32)
+        ids[1:-1, 2] = np.tile(np.arange(32), 80)
+        ids[[0, -1], 2] = -1
+        source = SimpleNamespace(ids=ids, cap=ids[:, 1] == 80, fixed_rim=ids[:, 1] == 80)
+        fields = np.zeros((6, len(ids)))
+        rng = np.random.default_rng(52)
+        valid = base52.m.contact_mask(source)
+        fields[0, valid] = -rng.random(int(valid.sum()))
+        fields[1] = base52.m.spread(fields[0], valid)
+        for i in (1, 32, 33, 2218, 2284, 2528):
+            info = stencil(source, i, fields, 0.)
+            self.assertEqual(info["selected"], fields[1, i])
+            self.assertEqual(len(info["ids"]), 25)
+        self.assertIsNone(stencil(source, 2529, fields, 0.))
+        fields[1, 2218] += .02
+        with self.assertRaises(ValueError):
+            stencil(source, 2218, fields, 0.)
 
     def test_observed_weights(self):
         ids = np.zeros((2562, 3), int)

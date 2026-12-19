@@ -9,6 +9,26 @@ from switches import affected, observations
 from separation import signed, patch
 
 
+def stencil(source, pivot, fields, previous):
+    """Read the 5 by 5 contribution at the actual slot. Keep repeated boundary rows with multiplicity."""
+    ring, slot = map(int, source.ids[pivot, 1:])
+    if slot < 0 or not m.contact_mask(source)[pivot]:
+        return None
+    slots = np.arange(1, len(source.ids)-1).reshape(-1, 32)
+    require(slots[ring-1, slot] == pivot, "stencil-id")
+    rr = np.clip(np.arange(ring-3, ring+2), 0, len(slots)-1)
+    cc = (slot-np.arange(-2, 3)) % 32
+    ij = slots[rr[:, None], cc]
+    values = fields[0][ij]
+    blur = 1.5*(sum(sum(values.T)/5)/5)
+    direct = fields[0][pivot]
+    selected = min(direct, blur)
+    require(previous+selected == fields[1][pivot], "observable-spread")
+    return dict(ids=ij.ravel().tolist(), need=values.ravel().tolist(),
+                direct=float(direct), blurred=float(blur), selected=float(selected),
+                winner="tie" if direct == blur else ("direct" if direct < blur else "blur"))
+
+
 def contribution(q, s, k, idx, old=False):
     source = q.source[s][k]
     ring = int(source.ids[idx, 1])
@@ -18,13 +38,37 @@ def contribution(q, s, k, idx, old=False):
     require(radial > 0 or not np.any(state["signed"]), "nonzero-motion-at-center")
     u = (d/(radial if radial else 1.)) @ frame(q.poses[s])[0]
     state["vectors"] = (np.asarray(state["signed"][0])[:, None]*u).tolist()
+    if not old:
+        previous = 0.
+        for row, (meta, f) in zip(state["passes"], history(q, s, k), strict=True):
+            row["stencil"] = stencil(source, idx, f, previous)
+            row["area_multiplier_log"] = float(dict(meta["rings"]).get(ring, 0.))
+            row["W"] = float(f[4, idx])
+            row["wg"] = float(f[5, idx])
+            previous = f[3, idx]
     return state
 
 
 def stages_at(q, a, b, head, idx, old=False):
     x, y = (contribution(q, s, head, idx, old) for s in (a, b))
     vectors = np.subtract(y["vectors"], x["vectors"])
-    return dict(left=x, right=y, vector_steps_mm=np.linalg.norm(vectors, axis=1).tolist(),
+    stencils = []
+    for l, r in zip(x["passes"], y["passes"]):
+        u, v = l.get("stencil"), r.get("stencil")
+        if u is None or v is None:
+            continue
+        require(u["ids"] == v["ids"], "common-stencil")
+        delta = np.subtract(v["need"], u["need"])
+        i = int(np.argmax(np.abs(delta)))
+        # Symmetric algebraic split of the two recorded products. No alternative operator runs.
+        alpha, beta, wl, wr = l["area_multiplier_log"], r["area_multiplier_log"], l["W"], r["W"]
+        stencils.append(dict(iteration=l["iteration"], largest_id=u["ids"][i],
+                             area_log_from_weight=(alpha+beta)/2*(wr-wl),
+                             area_log_from_multiplier=(wl+wr)/2*(beta-alpha),
+                             largest_request_delta=float(delta[i]),
+                             selected_delta=v["selected"]-u["selected"], blurred_delta=v["blurred"]-u["blurred"],
+                             direct_delta=v["direct"]-u["direct"], winner=[u["winner"], v["winner"]]))
+    return dict(left=x, right=y, stencils=stencils, vector_steps_mm=np.linalg.norm(vectors, axis=1).tolist(),
                 signed_steps_mm=np.subtract(y["signed"], x["signed"])[0].tolist(),
                 total_mm=float(np.linalg.norm(vectors.sum(0))))
 
