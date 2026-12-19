@@ -68,3 +68,5 @@
 - [KB-VAL-029](validation/source-7234144421.md) — Historical SQUAT-01 run #34: native fallback reaches IK but fixed-knee contact fails (verified_within_scope)
 
 - [KB-ANK-002](anatomy/source-7829883327.md) — SOL proximal tibial islands border the heuristic knee exclusion; enthesis registration unresolved (verified_within_scope)
+
+- [KB-VAL-030](validation/source-7235284400.md) — Historical SQUAT-01 runs #35–36: landmark fit does not establish upright stance (verified_within_scope)
