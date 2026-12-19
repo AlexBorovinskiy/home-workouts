@@ -216,6 +216,70 @@ def components(x):
     return len(sizes), max(sizes, default=0)
 
 
+def distance_mm(point, V, F):
+    """Exhaust all closed triangles by projecting to the plane and each of the three edges."""
+    x, y, z = V.astype(float)[F].transpose(1, 0, 2)
+    u, v, diff = y-x, z-x, point-x
+    def dot(a, b):
+        return np.sum(a*b, axis=1)
+    a, b, c = dot(u, u), dot(u, v), dot(v, v)
+    g, h = dot(u, diff), dot(v, diff)
+    den = a*c-b*b
+    check(np.all(den > 0), "degenerate")
+    r, s = (g*c-b*h)/den, (a*h-b*g)/den
+    inside = (r >= 0.) & (s >= 0.) & (r+s <= 1.)
+    feet = x+r[:, None]*u+s[:, None]*v
+    best = np.min(np.linalg.norm(point-feet[inside], axis=1), initial=np.inf)
+    for p, q in ((x, y), (y, z), (z, x)):
+        e = q-p
+        t = np.clip(dot(point-p, e)/dot(e, e), 0., 1.)
+        best = min(best, np.linalg.norm(point-(p+t[:, None]*e), axis=1).min())
+    return best*1000.
+
+
+def verify_gates(w, doc):
+    """Check measured distances for the forward retention changes from packet fields only."""
+    tested = set()
+    for obj in doc["forward"].values():
+        for item in (obj["target"], *obj["peaks"].values()):
+            k = item["head"]
+            for gate in item["gates"]:
+                observed = gate["observation"]
+                i, kind, probe = (observed[field] for field in ("iteration", "kind", "probe"))
+                for sid, rec in zip(obj["pair"], gate["endpoints"], strict=True):
+                    key = (sid, k, observed["master"], i, kind, probe)
+                    if key in tested:
+                        continue
+                    tested.add(key)
+                    raw = w.surface(sid, k, "C")
+                    V = raw["V"].astype(float)
+                    if i > 1:
+                        center = raw["C"][raw["ids"][:, 1]]
+                        last = list(w.stages(sid, k))[i-2][1][3]
+                        V = center+(V-center)*np.exp(last[:, None])
+                    if kind == "facet":
+                        f, sub = divmod(probe, 4)
+                        corners = raw["F"][f]
+                        v = V[corners]
+                        point = v.mean(0) if sub == 3 else (v[sub]+v[(sub+1) % 3])/2.
+                        check(rec["assigned"] == corners.tolist(), "facet")
+                    else:
+                        check(kind == "vertex" and rec["assigned"] == [probe], "vertex")
+                        point = V[probe]
+                    target = w.surface(sid, observed["master"])
+                    distance = distance_mm(point, target["V"], target["F"])
+                    check(close(distance, rec["all_triangles"]["unsigned_mm"]), "gate-distance")
+                    log = [r for r in w.probes(sid) if r["mesh"] == k and r["iteration"] == i
+                           and r["master"] == observed["master"]]
+                    check(len(log) == 1, "gate-log")
+                    match = [v for v in log[0][kind]["inside"] if int(v[0]) == probe]
+                    check(len(match) == 1 and int(match[0][1]) == rec["face"]
+                          and match[0][2] == rec["logged_mm"] and not bool(match[0][4])
+                          and bool(match[0][3]) == rec["retained"] == (rec["logged_mm"] > .001),
+                          "gate-classification")
+    return len(tested)
+
+
 def verify_plates(w):
     from PIL import Image
     checked = 0
@@ -257,6 +321,7 @@ def run(w, images=False):
     print("matched ID tests, splits", validate_paths(w, data))
     print("interior", [validate_interpolation(w, data, tag) for tag in ("v52", "v53")])
     print("passes, reverse probes", verify_traces(w))
+    print("forward endpoints", verify_gates(w, data))
     if images:
         print("raster checks", verify_plates(w))
 

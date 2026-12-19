@@ -15,7 +15,7 @@ from forward53 import point
 from refine_cycle import branch
 from time53 import triplet, chord
 from read53 import Windows53, blocks, clock, checked_slot, digest
-from review53 import requests, components
+from review53 import requests, components, distance_mm
 from switches import split
 from archive_cycle import encode_sequence, restore
 
@@ -84,6 +84,13 @@ class TimeTests(unittest.TestCase):
 
 
 class AssignmentTests(unittest.TestCase):
+    def test_exhaustive_projection(self):
+        tri = np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]])
+        f = np.array([[0, 1, 2]])
+        self.assertAlmostEqual(distance_mm([.2,.3,1.e-6], tri, f), .001)
+        self.assertAlmostEqual(distance_mm([.8,.8,0.], tri, f), 300*np.sqrt(2.))
+        self.assertAlmostEqual(distance_mm([-.2,-.1,0.], tri, f), 100*np.sqrt(5.))
+
     def test_logged_midpoint_and_centroid_ids(self):
         tri = SimpleNamespace(V=np.array([[0., 0., 0.], [6., 0., 0.], [0., 3., 0.]]),
                               F=np.array([[0, 1, 2], [0, 2, 1]]))
