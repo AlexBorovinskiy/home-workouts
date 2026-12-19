@@ -1,0 +1,41 @@
+/* Preserve B+POP's viewport and controls. Use compact, readable comparison labels. */
+header > .status{background:#edf5f2;border-color:#d3e7e2;color:#245e59}
+header > .status i{background:#2d8374}
+header > .switch button{white-space:nowrap}
+header > .switch #after::before,header > .switch #before::before{content:none}
+#reading{background:#edf5f2;border:1px solid #d6e7e2;border-radius:12px;margin:16px 0;
+  padding:14px;font-size:13px;line-height:1.5}
+#reading h3{margin:0 0 4px}
+#reading output{font-weight:650;font-variant-numeric:tabular-nums}
+#reading .ratio{display:flex;gap:16px;flex-wrap:wrap}
+#reading .ratio span{white-space:nowrap}
+#reading small{letter-spacing:0;text-transform:none;font-size:12px}
+#reading[data-mode=B] .ratio{display:none}
+#comparisonNote{padding:5px 8px}
+#sections h2{line-height:1.2}
+#view .hint{pointer-events:none}
+@media(max-width:1140px){
+  header > .status{display:none}
+  header > .switch{margin-left:auto}
+}
+@media(max-width:730px){
+  header > .switch :is(button,#before,#after){font-size:11px;padding:0 7px}
+  header > .switch :is(#before,#after) .wide{display:none}
+}
+@media(max-width:510px){
+  header > .switch :is(button,#before,#after){font-size:10.5px;padding:0 6px}
+  header > .title h1{font-size:13px}
+  header > .title small{font-size:7.6px;letter-spacing:.6px}
+}
+@media(max-width:410px){
+  header > .switch :is(button,#before,#after){font-size:10px;padding:0 5px}
+  header > .title h1{font-size:12px}
+  header .emblem{display:none}
+}
+@media(max-width:365px){
+  header > .switch :is(button,#before,#after){padding:0 4px}
+  header > .title h1{font-size:11px;line-height:1.1;white-space:normal}
+  header > .title small{display:none}
+  header #cuts{padding:0 5px}
+  header #cuts svg{display:none}
+}

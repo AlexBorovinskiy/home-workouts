@@ -169,7 +169,9 @@ def pack(root, batch, refs, receipts):
         r = np.reshape(p["body_to_world"]["tibia"], (4, 4), order="F")[:3, :3]
         require(np.linalg.norm(r.T @ r-np.eye(3)) < 1.e-10, "tibia basis")
         for k, corrected in zip(HEADS, raw, strict=True):
-            local = (corrected-src[k].V) @ r
+            # The stored pose basis is rounded. Use its actual inverse, not its transpose.
+            # Preserve all double-precision source values until the display buffer conversion.
+            local = np.linalg.solve(r, (corrected-src[k].V).T).T
             require(ci.identical((src[k].V+local @ r.T).astype("<f4"), corrected.astype("<f4")),
                     "local F32 round trip")
             out[k].append(local)
@@ -195,8 +197,35 @@ def pack(root, batch, refs, receipts):
     print("offsets", digest, "receipt", put(root/"offsets-receipt.json", canonical(info)), flush=True)
 
 
+def pack_only(root):
+    """Rebind a completed, immutable set of key receipts. This path has no solver call."""
+    _, batch = capture()
+    plan = (root/"knots"/"plan.json").read_bytes()
+    done = json.loads((root/"knots"/"done.json").read_bytes())
+    records = done["receipts"]
+    binding = json.loads(plan)
+    require(binding["pins"] == PIN and done["plan"] == sha(plan), "pack-only origin")
+    poses = batch.manifest["poses"]
+    refs = binding["ref"]
+    require(len(poses) == len(refs) == 309 and binding["times"] == [p["time"] for p in poses]
+            and binding["inputs"] == [r["input"] for r in records], "pack-only clock")
+    by_key = {x["id"]:x for x in records}
+    for i, p in enumerate(poses):
+        s = key(refs[i])
+        row = by_key[s]
+        require(row["pins"] == PIN and p["input_sha256"] == row["input"] and
+                row == json.loads((root/"knots"/(s+".json")).read_bytes()), "pack-only inputs")
+        same_input(p,batch.surfaces[key(i)],poses[refs[i]],batch.surfaces[s])
+    pack(root, batch, refs, records)
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=4)
-    make(private(), parser.parse_args().workers)
+    parser.add_argument("--pack-only", action="store_true")
+    args = parser.parse_args()
+    if args.pack_only:
+        pack_only(private())
+    else:
+        make(private(), args.workers)
