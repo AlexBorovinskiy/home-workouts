@@ -7,7 +7,7 @@ import numpy as np
 
 from grid53 import HEADS, HERE, LEVELS, WINDOWS, ci, key, location, require, sha
 from saved53 import read
-from motion52 import changes, touch, precision
+from motion52 import changes, touch
 from grid52 import local_delta
 from switches import compare_passes, validate_probes
 from screen_cycle import write

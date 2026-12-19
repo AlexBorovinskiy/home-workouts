@@ -72,6 +72,12 @@ def check_group(q, name, added):
         require(receipt(q, s) == doc["receipts"][s], "saved-input")
 
 
+def binding_identical(document, original):
+    # JSON maps numeric interval keys to strings. Normalize the original through the same
+    # round trip before canonical sorting (e.g. 76 precedes 139, but "139" precedes "76").
+    return ci.canonical(document) == ci.canonical(json.loads(ci.canonical(original)))
+
+
 def read(root, final=False, attach_all=True):
     q = Study(root)
     q.baseline()
@@ -90,7 +96,7 @@ def read(root, final=False, attach_all=True):
             n = len(q.jobs)
             q.acquire(samples)
             check_group(q, f"level{i:02d}", q.jobs[n:])
-        require(ci.canonical(run["binding"]) == ci.canonical(q.binding()), "run-integrity")
+        require(binding_identical(run["binding"], q.binding()), "run-integrity")
     if attach_all:
         for sid in q.ordered():
             attach(q, sid)

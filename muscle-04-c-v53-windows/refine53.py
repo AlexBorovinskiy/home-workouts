@@ -1,8 +1,7 @@
 """Follow only the sealed reverse-switch and fixed-ID paths, preserving the equal-time control half."""
-import json
 import os
 
-from grid53 import CONTRACT, HEADS, HERE, LEVELS, WINDOWS, ci, location, require, sha
+from grid53 import LEVELS, WINDOWS, ci, location, require, sha
 from saved53 import attach, check_group, read
 from producer53 import producer
 from run53 import execute
