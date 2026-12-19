@@ -4,6 +4,7 @@ import json
 
 import numpy as np
 from PIL import Image, ImageDraw
+from scipy.ndimage import label
 
 from base52 import HEADS, require, location, sha, world, m
 from geometry import mm
@@ -19,6 +20,20 @@ LABELS = dict(lateral="Снаружи", posterolateral="Сзади и снару
               posteromedial="Сзади и изнутри", medial="Изнутри", anteromedial="Спереди и изнутри",
               anterior="Спереди", anterolateral="Спереди и снаружи")
 TEAL = "#00685e"
+
+
+def spatial(a, b, pivot_xy):
+    """Spatial support of the same descriptive RGB differences. No perceptual decision."""
+    stats = descriptor(a, b)
+    change = np.abs(np.asarray(b, dtype=np.int16)-np.asarray(a, dtype=np.int16)).max(2) > 10
+    mask, n = label(change, np.ones((3, 3), bool))
+    sizes = np.bincount(mask.ravel())[1:]
+    require(int(sizes.sum()) == stats["rgb_over_10"], "component-coverage")
+    distance = None
+    if n:
+        y, x = np.nonzero(change)
+        distance = float(np.min(np.hypot(x-pivot_xy[0], y-pivot_xy[1])))
+    return dict(stats, components8=int(n), largest8=int(sizes.max(initial=0)), nearest_pivot_px=distance)
 
 
 def draw_sheet(q, render, name, track, last, visibility):
@@ -80,8 +95,11 @@ def draw_sheet(q, render, name, track, last, visibility):
         for field, versions in images.items():
             results = report["results"][str(field)] = {}
             for mode, shots in versions.items():
-                results[mode] = dict(event=descriptor(shots[j], shots[j+1]),
-                                     sibling=descriptor(shots[1-j], shots[2-j]))
+                xy = np.stack([((mm(q.states[s][mode][k])[v]-anchor) @ basis)[:2] for s in ids])
+                pixels = xy*(width/field)+(width-1)/2
+                results[mode] = dict(pivot_xy_px=pixels.tolist(),
+                                     event=spatial(shots[j], shots[j+1], pixels[j:j+2].mean(0)),
+                                     sibling=spatial(shots[1-j], shots[2-j], pixels[1-j:3-j].mean(0)))
             results["cast"] = [descriptor(x, y) for x, y in zip(versions["F64"], versions["F32"], strict=True)]
     draw.text((margin, h-36), "На каждом виде показана 31 сетка C. Обычное воспроизведение не проверялось.",
               MUTED, font(18))

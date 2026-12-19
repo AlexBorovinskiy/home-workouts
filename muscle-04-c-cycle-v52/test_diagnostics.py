@@ -27,6 +27,7 @@ from produce import receipt, seal
 from candidates import anchor
 from events_full import stencil
 from drift import rank
+from plates_full import spatial
 
 
 def obj(t):
@@ -34,6 +35,17 @@ def obj(t):
 
 
 class Diagnostics(unittest.TestCase):
+    def test_spatial_extent(self):
+        a = np.zeros((8, 9, 3), np.uint8)
+        b = a.copy()
+        b[0, 0, 0], b[1, 1, 2], b[6, 8, 1], b[1, 2, 0] = 12, 11, 255, 10
+        stats = spatial(a, b, [8, 5])
+        self.assertEqual([stats[k] for k in ("rgb_over_10", "components8", "largest8")], [3, 2, 2])
+        self.assertEqual(stats["nearest_pivot_px"], 1.)
+        empty = spatial(a, a, [0, 0])
+        self.assertIsNone(empty["nearest_pivot_px"])
+        self.assertEqual(empty["largest8"], 0)
+
     def test_zbuffer(self):
         rng = np.random.default_rng(245)
         triangles = rng.normal(size=(80, 3, 3))
