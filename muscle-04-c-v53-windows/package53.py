@@ -28,9 +28,9 @@ def poses(q, old):
     return result
 
 
-def endpoints(q, run, motion):
+def endpoints(q, run, motion, witnesses):
     """All terminal triples, the bottom and hold corridor, and relocated reverse assignments."""
-    active = set(BOTTOM) | {"k000", "k308"}
+    active = set(BOTTOM) | {"k000", "k308"} | set(witnesses)
     for t in q.grid.tracks.values():
         active.update(triplet(t["levels"][-1]))
     for path in run["paths"].values():
@@ -115,12 +115,14 @@ def assemble(q, old):
             key = f"plates/{name}_{zoom}.png"
             files[key] = (root/key).read_bytes()
             require(sha(files[key]) == record["sha256"], "raster")
+    files["plates/bottom.png"] = (root/"plates"/"bottom.png").read_bytes()
+    require(sha(files["plates/bottom.png"]) == json.loads(files["bottom.json"])["sha256"], "bottom")
     for name in ("read53.py", "review53.py", "GUIDE.md"):
         files[name] = (HERE/name).read_bytes()
     files["read_cycle.py"] = (HERE.parent/"muscle-04-c-cycle-v51"/"read_cycle.py").read_bytes()
     files["CREDITS.txt"] = q.cap.credits
     run = json.loads(files["run.json"])
-    selected = endpoints(q, run, json.loads(files["motion.json"]))
+    selected = endpoints(q, run, json.loads(files["motion.json"]), json.loads(files["geometry.json"])["witnesses"])
     doc = dict(contract=CONTRACT, input_contract=INPUT_CONTRACT,
                source=q.cap.old.manifest["source"], topology=q.topo, rim_radii_m=q.cap.rim,
                clock=q.cap.clock, poses=poses(q, old), selected=selected, series={}, neighbours={},

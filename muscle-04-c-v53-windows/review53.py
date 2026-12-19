@@ -219,6 +219,15 @@ def components(x):
 def verify_plates(w):
     from PIL import Image
     checked = 0
+    bottom = json.loads(w.files["bottom.json"])
+    image = w.files["plates/bottom.png"]
+    check(digest(image) == bottom["sha256"] and bottom["sid"] == "k154", "bottom-sheet")
+    raw, n = np.asarray(Image.open(BytesIO(image))), bottom["size"]
+    for view in bottom["views"].values():
+        y = view["y"]
+        for tag, x in zip(("C", "v52", "v53"), bottom["x"], strict=True):
+            check(digest(raw[y:y+n, x:x+n].tobytes()) == view["images"][tag], "bottom-tile")
+            checked += 1
     for name, meta in w.views.items():
         n = meta["scale"]
         for field, table in meta["fields"].items():

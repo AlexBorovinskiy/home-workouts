@@ -8,6 +8,7 @@ from shape5 import normals, degrees
 from shape_effect import compare_shape
 from summary_cycle import surfaces
 from report52 import seam, neighbours, stars, extrema
+from appearance53 import witnesses
 
 
 def overview(rows):
@@ -159,8 +160,9 @@ def regions(q, old, run):
 def assemble(q, old, run, current, previous):
     require(set(previous) == set(q.grid.common) and set(current) == set(q.poses), "geometry-coverage")
     common = {s: current[s] for s in q.grid.common}
+    strip = regions(q, old, run)
     return dict(v52=overview(previous), v53_common=overview(common), v53=overview(current),
                 matched=matched(previous, common), planes=planes(previous, common),
-                regions=regions(q, old, run),
+                regions=strip, witnesses=witnesses(q, old, strip),
                 bottom={tag: {mode: row["states"][mode] for mode in MODES}
                         for tag, row in (("v52", previous["k154"]), ("v53", current["k154"]))})

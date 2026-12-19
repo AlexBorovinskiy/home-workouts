@@ -71,7 +71,8 @@ def observe(root, phase):
 
 def seal(root):
     names = ["base.schedule", "base.json", "screen.json", "selection.json", "run.json", "motion.json",
-             "geometry.json", "steps.csv", "views.json"]+[f"level{i:02d}.json" for i in range(1, LEVELS+1)]
+             "geometry.json", "steps.csv", "views.json", "bottom.json"]+[
+                 f"level{i:02d}.json" for i in range(1, LEVELS+1)]
     members = {n: sha((root/n).read_bytes()) for n in names}
     report = dict(contract=CONTRACT, members=members)
     print("report", write(root/"summary.json", report), flush=True)
