@@ -16,6 +16,9 @@ Rules (explicit assumptions):
      required field and 1.5x its 5x5 ring-grid blur: no crease), and every movable ring's cross-section area (about its centre) is
      restored by a smooth sideways bulge (v5.1: weight 0 on shrunk slots, 1-exp(-d/2.5) with angular slot distance d, blurred along
      rings; factor <= 1.8) before the small global k. Fixed rim/cap untouched.
+  1d. v5.2 (SMOOTH['continuous']=True, default): bulge and global weights are continuous functions of the shrink field
+     (c = clip(-log-shrink/0.05, 0, 1); W = (1-c)(1-clip(2*blur(c)))), no binary shrunk/contact mask -> no jump when a slot
+     starts or stops being shrunk (QA #7859130028, Codex #7858294823).
   2b. Facet samples: edge midpoints and centroids of slave facets inside a master are pushed out by moving that facet's vertices
      (vertex-only tests miss chords across a convex master).
   3. Volume: after the push the free non-junction ring vertices of the slave are scaled radially about their ring centre by one factor so the
@@ -280,25 +283,33 @@ def resolve_smooth(S, Slab, masters, Vtarget, iters=60):
         if SMOOTH['ring_area']:  # restore each movable ring's area by a SMOOTH sideways bulge: weight 0 on shrunk slots, rising with
             # angular distance from them (1 - exp(-d/w)), blurred along rings, so no step between shrunk and bulged slots (v5.1)
             V = Vcur(); A = ring_area(V); top = last_movable(n) if SMOOTH.get('transition_area', True) else n - SUB
-            shr = (lu[slot] < 0).reshape(nj, SIDES); W = np.zeros((nj, SIDES)); idx = np.arange(SIDES)
-            for i in range(nj):
-                c_ = np.where(shr[i])[0]
-                if len(c_) == 0: W[i] = 1.0; continue
-                dd = np.abs(idx[:, None] - c_[None]); dd = np.minimum(dd, SIDES - dd).min(1); W[i] = np.where(shr[i], 0, 1 - np.exp(-dd / SMOOTH.get('bulge_w', 2.5)))
-            W = _blur_ring_grid(W, nj, 1) * (~shr)
+            if SMOOTH.get('continuous', True):  # v5.2: weight continuous in the shrink field (no mask bit), see QA #7859130028
+                c = np.clip(-lu[slot] / SMOOTH.get('s0', 0.05), 0, 1).reshape(nj, SIDES)
+                cb = _blur_ring_grid(_blur_ring_grid(c, nj, 2), nj, 2); W = (1 - c) * (1 - np.clip(cb * SMOOTH.get('reach', 2.0), 0, 1))
+            else:
+                shr = (lu[slot] < 0).reshape(nj, SIDES); W = np.zeros((nj, SIDES)); idx = np.arange(SIDES)
+                for i in range(nj):
+                    c_ = np.where(shr[i])[0]
+                    if len(c_) == 0: W[i] = 1.0; continue
+                    dd = np.abs(idx[:, None] - c_[None]); dd = np.minimum(dd, SIDES - dd).min(1); W[i] = np.where(shr[i], 0, 1 - np.exp(-dd / SMOOTH.get('bulge_w', 2.5)))
+                W = _blur_ring_grid(W, nj, 1) * (~shr)
             for i in range(1, top + 1):
                 row = slot[(i - 1) * SIDES: i * SIDES]; w = W[i - 1]
-                if w.sum() < 1.0 or A[i - 1] >= A0[i - 1]: continue
+                if w.sum() < (1e-9 if SMOOTH.get('continuous', True) else 1.0) or A[i - 1] >= A0[i - 1]: continue
                 lo, hi = 0.0, np.log(SMOOTH['gmax']) / max(w.max(), 1e-9); base = lu[row].copy()
                 for _ in range(40):
                     mid = (lo + hi) / 2; lu[row] = base + mid * w
                     (lo, hi) = (mid, hi) if ring_area(Vcur())[i - 1] < A0[i - 1] else (lo, mid)
                 lu[row] = base + (lo + hi) / 2 * w
-        free = body & ~contact; lo, hi = 0.8, 1.6; base = lu.copy()
+        if SMOOTH.get('continuous', True):
+            wg = np.zeros(len(V0)); wg[body] = 1 - np.clip(-lu[body] / SMOOTH.get('s0', 0.05), 0, 1)
+        else:
+            wg = (body & ~contact).astype(float)
+        lo, hi = 0.8, 1.6; base = lu.copy()
         for _ in range(60):
-            mid = (lo + hi) / 2; lu = base.copy(); lu[free] += np.log(mid)
+            mid = (lo + hi) / 2; lu = base + np.log(mid) * wg
             (lo, hi) = (mid, hi) if volume(Vcur(), F) < Vtarget else (lo, mid)
-        k = (lo + hi) / 2; lu = base.copy(); lu[free] += np.log(k); k_glob *= k
+        k = (lo + hi) / 2; lu = base + np.log(k) * wg; k_glob *= k
     V = Vcur(); return V, contact, depth0, k_glob, it
 
 def check_all(Sk, labs):
