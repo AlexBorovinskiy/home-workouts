@@ -139,6 +139,35 @@ def adjacency(q, chains, cache):
     return results
 
 
+def chord(x, times):
+    """Middle-sample deviation on unequal adjacent intervals, without a speed singularity."""
+    dt = np.diff(times)
+    require(len(dt) >= 2 and dt.min() > 0, "times")
+    weight = dt[:-1]/(dt[:-1]+dt[1:])
+    return np.linalg.norm((x[1:-1]-x[:-2])-weight[:, None, None]*(x[2:]-x[:-2]), axis=2)
+
+
+def residuals(q, chains):
+    """Post-selection description only. No additional sampling or alternate solver paths."""
+    output = {}
+    for label, ids in chains.items():
+        if len(ids) < 3:
+            continue
+        stamps = np.array([q.poses[s]["time"] for s in ids])
+        group = output[str(label)] = {}
+        for k in HEADS:
+            by_mode = group[k] = {}
+            for mode in MODES:
+                values = np.stack([point(q, s, k, mode) for s in ids])
+                difference = chord(values, stamps)
+                row, idx = [int(x) for x in np.unravel_index(difference.argmax(), difference.shape)]
+                focus = values[row:row+3, idx]
+                by_mode[mode] = dict(id=idx, mm=difference[row, idx], triplet=ids[row:row+3],
+                                     dt_us=(1.e6*np.diff(stamps[row:row+3])).tolist(),
+                                     steps_mm=np.linalg.norm(np.diff(focus, axis=0), axis=1).tolist())
+    return output
+
+
 def all_switches(chains, cache):
     return {(i, k): index_switches([cache[a+">"+b][k] for a, b in pairwise(ids)])
             for i, ids in chains.items() for k in HEADS}
@@ -213,6 +242,8 @@ def assemble(q, old, run, tc):
         flags.update(validate_probes(q, s)["tallies"])
     return dict(common=common, series=all_new, previous=previous, current=cache,
                 prior_stats=old_stats, matched_stats=new_matched, final_stats=final_stats,
+                adjacent_chords=dict(v52=residuals(old, common), v53_common=residuals(q, common),
+                                     v53=residuals(q, all_new)),
                 old_paths=old_paths, new_paths=new_paths, extras=extras, migration=changes, tallies=flags,
                 by_pose=comparison(q, old),
                 interpolation=dict(v52=interp(old, q.grid.common), v53=interp(q, q.grid.common),

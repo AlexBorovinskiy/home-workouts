@@ -12,7 +12,7 @@ from saved53 import binding_identical
 from select53 import deviation, peak, corner_candidates
 from effect53 import increments
 from refine_cycle import branch
-from time53 import triplet
+from time53 import triplet, chord
 from read53 import Windows53, blocks, clock, checked_slot, digest
 from review53 import requests, components
 from switches import split
@@ -20,6 +20,14 @@ from archive_cycle import encode_sequence, restore
 
 
 class TimeTests(unittest.TestCase):
+    def test_irregular_chord(self):
+        ts = np.array([0., .125, .5, 1.])
+        x = np.broadcast_to(ts[:, None, None], (4, 2, 3)).copy()
+        np.testing.assert_allclose(chord(x, ts), 0.)
+        x[1, 0, 1] += .25
+        self.assertEqual(chord(x, ts)[0, 0], .25)
+        self.assertEqual(chord(x, ts).max(), .25)
+
     def test_fixed_id_deviation_and_tie(self):
         step = np.ones((7, 3, 3))
         self.assertEqual(peak(deviation(step)), (0, 0, 0.))
