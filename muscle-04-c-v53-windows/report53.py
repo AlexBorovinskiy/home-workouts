@@ -13,6 +13,7 @@ from producer53 import producer
 from screen_cycle import write
 import time53
 import shape53
+import extra_views53
 
 
 def steps(doc):
@@ -55,6 +56,8 @@ def observe(root, phase):
     if phase in ("all", "motion"):
         with producer(q.cap.rim) as tc:
             motion = time53.assemble(q, old, run, tc)
+        print("measuring display of sampled terminal peaks", flush=True)
+        motion["terminal_views"] = extra_views53.observe(q, run)
         print("motion", write(root/"motion.json", motion), save(root, "steps.csv", steps(motion)), flush=True)
         for part in ("new_paths", "extras"):
             for name, spec in motion[part].items():

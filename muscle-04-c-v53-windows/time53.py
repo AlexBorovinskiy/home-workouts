@@ -10,6 +10,7 @@ from effect53 import parts, index_switches, describe_switch
 from events_full import at_id
 from motion52 import precision, touch, history
 from switches import validate_probes
+from forward53 import observe as forward_observations
 
 MODES = ("F64", "F32")
 PRIMARY = ("down_GL_peak", "up_GL_peak", "down_GL_outer", "up_GL_outer")
@@ -287,6 +288,7 @@ def assemble(q, old, run, tc):
     return dict(common=common, series=all_new, previous=previous, current=cache,
                 prior_stats=old_stats, matched_stats=new_matched, final_stats=final_stats,
                 projection_histories=projection_histories(q, old, run, cache, previous, tc),
+                forward=forward_observations(q, old, common, run, tc),
                 adjacent_chords=dict(v52=residuals(old, common), v53_common=residuals(q, common),
                                      v53=residuals(q, all_new)),
                 old_paths=old_paths, new_paths=new_paths, extras=extras, migration=changes, tallies=flags,

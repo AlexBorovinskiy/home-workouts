@@ -11,6 +11,7 @@ from grid53 import GL, GM, Schedule, UNIT, key
 from saved53 import binding_identical
 from select53 import deviation, peak, corner_candidates
 from effect53 import increments
+from forward53 import point
 from refine_cycle import branch
 from time53 import triplet, chord
 from read53 import Windows53, blocks, clock, checked_slot, digest
@@ -83,6 +84,14 @@ class TimeTests(unittest.TestCase):
 
 
 class AssignmentTests(unittest.TestCase):
+    def test_logged_midpoint_and_centroid_ids(self):
+        tri = SimpleNamespace(V=np.array([[0., 0., 0.], [6., 0., 0.], [0., 3., 0.]]),
+                              F=np.array([[0, 1, 2], [0, 2, 1]]))
+        for sub, target in enumerate([[0., 1.5, 0.], [3., 1.5, 0.], [3., 0., 0.], [2., 1., 0.]]):
+            xyz, recipients = point(tri, "facet", 4+sub)
+            np.testing.assert_array_equal(xyz, target)
+            self.assertEqual(recipients, [0, 2, 1])
+
     def test_shared_corner_can_win(self):
         f = np.array([[0, 1, 2], [2, 3, 4]])
         q = SimpleNamespace(source={"a": {GL: SimpleNamespace(F=f)}},
