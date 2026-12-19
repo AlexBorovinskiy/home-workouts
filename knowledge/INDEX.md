@@ -71,6 +71,6 @@
 
 - [KB-VAL-030](validation/source-7235284400.md) — Historical SQUAT-01 runs #35–36: landmark fit does not establish upright stance (verified_within_scope)
 
-- [KB-ANK-003](anatomy/source-7871251598.md) — TP v5.3 distal centerline clearance and unresolved navicular attachment (verified_within_scope)
+- [KB-ANK-003](anatomy/source-7871251598.md) — TP v5.3 proximal envelope and distal centerline clearance; unregistered load path (verified_within_scope)
 
 - [KB-VAL-031](validation/source-7235624990.md) — Historical SQUAT-02 run #37: landmark fit versus illustrative balance proxy (verified_within_scope)
