@@ -19,6 +19,9 @@ Rules (explicit assumptions):
   1d. v5.2 (SMOOTH['continuous']=True, default): bulge and global weights are continuous functions of the shrink field
      (c = clip(-log-shrink/0.05, 0, 1); W = (1-c)(1-clip(2*blur(c)))), no binary shrunk/contact mask -> no jump when a slot
      starts or stops being shrunk (QA #7859130028, Codex #7858294823).
+  1e. v5.3 (SMOOTH['bary']=True, default): the reverse step (master vertex inside the slave) shrinks the slave face's vertices with
+     their barycentric weights of the closest point and a barycentric ring centre, so a switch of the closest face across a shared
+     edge is continuous (Codex #7859788571, #7860726139).
   2b. Facet samples: edge midpoints and centroids of slave facets inside a master are pushed out by moving that facet's vertices
      (vertex-only tests miss chords across a convex master).
   3. Volume: after the push the free non-junction ring vertices of the slave are scaled radially about their ring centre by one factor so the
@@ -269,10 +272,16 @@ def resolve_smooth(S, Slab, masters, Vtarget, iters=60):
             mring = Mlab[0]; mt = np.where((mring >= 1) & (mring <= last_movable(M['count'])))[0]
             Scur = dict(S); Scur['V'] = V; ins, q = inside(M['V'][mt], Scur, Slab, None)
             if len(ins):
-                for p_, q_, f_ in zip(M['V'][mt][ins], q[0], q[1]):
-                    cf = centre[F[f_]].mean(0); t_ = min(1 - 1e-3, (np.linalg.norm(q_ - p_) + 1e-9) / max(np.linalg.norm(q_ - cf), 1e-9))
-                    for v_ in F[f_]:
-                        if tested[v_]: need[v_] = min(need[v_], np.log(1 - t_))
+                for p_, q_, f_, bc_ in zip(M['V'][mt][ins], q[0], q[1], q[2]):
+                    if SMOOTH.get('bary', True):  # v5.3: barycentric weights + barycentric centre -> continuous when the closest face switches
+                        cf = (centre[F[f_]] * bc_[:, None]).sum(0); t_ = min(1 - 1e-3, (np.linalg.norm(q_ - p_) + 1e-9) / max(np.linalg.norm(q_ - cf), 1e-9))
+                        wsum = max(float(bc_.max()), 1e-12)
+                        for v_, b_ in zip(F[f_], bc_):
+                            if tested[v_] and b_ > 0: need[v_] = min(need[v_], np.log(1 - t_ * min(1.0, b_ / wsum)))
+                    else:
+                        cf = centre[F[f_]].mean(0); t_ = min(1 - 1e-3, (np.linalg.norm(q_ - p_) + 1e-9) / max(np.linalg.norm(q_ - cf), 1e-9))
+                        for v_ in F[f_]:
+                            if tested[v_]: need[v_] = min(need[v_], np.log(1 - t_))
         if (need < 0).any():
             moved = True; d = np.zeros(len(V0)); d[tested] = need[tested]
             g = d[slot].reshape(nj, SIDES); gb = _blur_ring_grid(np.minimum(g, 0), nj, SMOOTH['width'])
