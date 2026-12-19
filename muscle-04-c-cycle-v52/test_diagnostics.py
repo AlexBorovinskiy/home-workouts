@@ -28,6 +28,7 @@ from candidates import anchor
 from events_full import stencil
 from drift import rank
 from plates_full import spatial
+from review_plates import components
 
 
 def obj(t):
@@ -42,6 +43,8 @@ class Diagnostics(unittest.TestCase):
         stats = spatial(a, b, [8, 5])
         self.assertEqual([stats[k] for k in ("rgb_over_10", "components8", "largest8")], [3, 2, 2])
         self.assertEqual(stats["nearest_pivot_px"], 1.)
+        self.assertEqual(components(b.max(2) > 10), (2, 2))
+        self.assertEqual(components(a.max(2) > 10), (0, 0))
         empty = spatial(a, a, [0, 0])
         self.assertIsNone(empty["nearest_pivot_px"])
         self.assertEqual(empty["largest8"], 0)

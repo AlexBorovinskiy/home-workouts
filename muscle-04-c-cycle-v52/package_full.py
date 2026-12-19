@@ -73,7 +73,7 @@ def assemble(q):
         raw = (root/"plates"/(tag+".png")).read_bytes()
         require(sha(raw) == value["sha256"], "plate")
         docs[f"plates/{tag}.png"] = raw
-    for folder, names in ((HERE, ("read_full.py", "review_full.py", "GUIDE.md")),
+    for folder, names in ((HERE, ("read_full.py", "review_full.py", "review_plates.py", "GUIDE.md")),
                           (WINDOW, ("read_windows.py", "review_windows.py")),
                           (WINDOW.parent/"muscle-04-c-cycle-v51", ("read_cycle.py",))):
         for name in names:
