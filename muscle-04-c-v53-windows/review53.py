@@ -13,6 +13,53 @@ def close(a, b, tol=2.e-10):
     return bool(np.allclose(a, b, rtol=1.e-11, atol=tol))
 
 
+def validate_screen(w):
+    """Find peaks directly on the arrays. Use stored probe choices only for the corner search."""
+    screen = json.loads(w.files["screen.json"])["windows"]
+    frozen = json.loads(w.files["selection.json"])["tracks"]
+    check(frozen == w.run["tracks"] and len(screen) == 10, "selection")
+    seen = set()
+    edges = 0
+    for label, ids in w.grid["uniform"].items():
+        i = int(label)
+        dt = np.diff([w.poses[s]["time"] for s in ids])
+        check(len(dt) == (64 if i in (91, 216) else 32) and dt.min() > 0
+              and np.ptp(dt) < 2.e-14, "uniform-steps")
+        candidates = []
+        for k in HEADS:
+            frames = np.stack([w.delta(s, k) for s in ids])
+            d = frames[1:]-frames[:-1]
+            pred = .5*(np.roll(d, 1, axis=0)+np.roll(d, -1, axis=0))
+            pred[0], pred[-1] = d[1], d[-2]
+            dev = np.linalg.norm(d-pred, axis=2)
+            name = f"{i:03d}_{k}"
+            seen.add(name)
+            spec = frozen[name]
+            pos = ids.index(spec["pair"][0])
+            check(spec["pair"] == ids[pos:pos+2] and spec["head"] == k and spec["probe"] is None
+                  and close(dev[pos, spec["id"]], dev.max()) and close(dev.max(), spec["criterion_mm"]),
+                  "deviation-rank")
+            faces = w.surface(ids[0], k, "C")["F"]
+            for n, (a, b) in enumerate(zip(ids, ids[1:])):
+                row = screen[label][k]["edges"][a+">"+b]
+                length = np.linalg.norm(d[n], axis=1)
+                check(close(row["F64"]["local"]["step_mm"], length.max()), "uniform-rank")
+                edges += 1
+                for record in row["decisions"]["reverse"]:
+                    vertices = np.union1d(*faces[record[3:5]])
+                    v = int(vertices[length[vertices].argmax()])
+                    candidates.append((length[v], n, k, v, record[:3]))
+        if candidates:
+            best, n, k, v, probe = min(candidates, key=lambda r: (-r[0], r[1]))
+            name = f"{i:03d}_reverse"
+            seen.add(name)
+            spec = frozen[name]
+            check(spec["pair"] == ids[n:n+2] and (spec["head"], spec["id"], spec["probe"]) == (k, v, probe)
+                  and close(spec["criterion_mm"], best), "reverse-rank")
+    check(seen == frozen.keys(), "selected-paths")
+    return edges, len(seen)
+
+
 def validate_motion(w, motion):
     count = 0
     for block, tag in (("current", "v53"), ("previous", "v52")):
@@ -196,9 +243,10 @@ def verify_plates(w):
 def run(w, images=False):
     print("rows", w.verify(), "common", len(w.common), "complete scenes", len(w.selected))
     data = json.loads(w.files["motion.json"])
+    print("uniform head intervals, paths", validate_screen(w))
     print("all-ID extrema", validate_motion(w, data))
     print("matched ID tests, splits", validate_paths(w, data))
-    print("interior:", [validate_interpolation(w, data, tag) for tag in ("v52", "v53")])
+    print("interior", [validate_interpolation(w, data, tag) for tag in ("v52", "v53")])
     print("passes, reverse probes", verify_traces(w))
     if images:
         print("raster checks", verify_plates(w))
