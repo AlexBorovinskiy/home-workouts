@@ -70,3 +70,5 @@
 - [KB-ANK-002](anatomy/source-7829883327.md) — SOL proximal tibial islands border the heuristic knee exclusion; enthesis registration unresolved (verified_within_scope)
 
 - [KB-VAL-030](validation/source-7235284400.md) — Historical SQUAT-01 runs #35–36: landmark fit does not establish upright stance (verified_within_scope)
+
+- [KB-ANK-003](anatomy/source-7871251598.md) — TP v5.3 distal centerline clearance and unresolved navicular attachment (verified_within_scope)
