@@ -1,5 +1,11 @@
 """Synthetic observer tests. No private source or solver invocation."""
 from types import SimpleNamespace
+from hashlib import sha256
+from io import BytesIO
+from zipfile import ZipFile
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 import numpy as np
@@ -12,6 +18,14 @@ from separation import patch, point_face
 from geometry import distance_to_surface
 from switches import split, affected
 from screen_cycle import peak, key_triplet
+from refine_cycle import midpoint, branch
+from timeline import base
+from read_full import Members
+from review_full import verify_logged_weights
+from read_windows import clock
+from produce import receipt, seal
+from candidates import anchor
+from drift import rank
 
 
 def obj(t):
@@ -87,6 +101,95 @@ class Diagnostics(unittest.TestCase):
         deviation = y[2]-y[1]-trend(1, 2, 0, 3, t, y)
         self.assertAlmostEqual(deviation[1, 0], .09)
         self.assertEqual(key_triplet(154), ("h5", "m154", "k155"))
+
+    def test_schedule(self):
+        clock = [(2*i/154 if i <= 154 else 2.5+2*(i-154)/154, 2.5 if i == 154 else None)
+                 for i in range(309)]
+        items = base(clock)
+        q = SimpleNamespace(poses={s.id: vars(s) for s in items}, cap=SimpleNamespace(clock=clock),
+                            active_times={s.time for s in items})
+        self.assertEqual(midpoint(q, 0, ("k000", "m000")), ("x000_064", None))
+        self.assertEqual(midpoint(q, 154, ("h5", "m154")), ("x154_064", None))
+        sid, fresh = midpoint(q, 78, ("k078", "m078"))
+        self.assertEqual(fresh.id, sid)
+        self.assertAlmostEqual(fresh.alpha, .25)
+        for i in (91, 100, 207, 216):
+            with self.assertRaises(ValueError):
+                midpoint(q, i, key_triplet(i)[:2])
+
+    def test_probe_overrides_cancelled_step(self):
+        self.assertEqual(branch([402, 401, 401], [0., 1.]), (0, "reverse"))
+        self.assertEqual(branch([401, 401, 402], [1., 0.]), (1, "reverse"))
+        self.assertEqual(branch([401, 403, 402], [1., 0.]), (0, "fixed-id"))
+        self.assertEqual(branch([None, 401, 402], [0., 1.]), (1, "fixed-id"))
+        self.assertEqual(branch([None]*3, [1., 1.]), (0, "fixed-id"))
+
+    def test_frozen_inputs(self):
+        f = BytesIO()
+        data = b"saved"
+        doc = dict(files_sha256={"sample": sha256(data).hexdigest()})
+        with ZipFile(f, "w") as z:
+            z.writestr("manifest.json", json.dumps(doc))
+            z.writestr("sample", data)
+        raw = f.getvalue()
+        digest = sha256(raw).hexdigest()
+        check = Members(raw, digest)
+        self.assertEqual(check.verify(), 1)
+        with self.assertRaises(ValueError):
+            Members(raw, "0"*64)
+        check.hashes["sample"] = "0"*64
+        with self.assertRaises(ValueError):
+            check.verify()
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            q = SimpleNamespace(root=root, poses={"s": dict(input_sha256="source")})
+            r = root/"rows"
+            r.mkdir()
+            (r/"s.zip").write_bytes(raw)
+            (r/"s.begun").write_text("source")
+            seal(r/"s.json", dict(id="s", input="source", output=digest))
+            self.assertEqual(receipt(q, "s")["input"], "source")
+            with self.assertRaises(ValueError):
+                seal(r/"s.json", dict(id="another"))
+            (r/"s.begun").write_text("other")
+            with self.assertRaises(ValueError):
+                receipt(q, "s")
+            (r/"s.begun").write_text("source")
+            (r/"s.zip").write_bytes(raw+b"extra")
+            with self.assertRaises(ValueError):
+                receipt(q, "s")
+
+    def test_clock_binding(self):
+        item = dict(id="k000", index=0, time=0., alpha=0., kind="key", source="python-key")
+        clock(item, [(0., None)])
+        for changed in (dict(time=1.), dict(id="k001"), dict(source="interpolated-pose")):
+            with self.assertRaises(ValueError):
+                clock({**item, **changed}, [(0., None)])
+
+    def test_observed_weights(self):
+        ids = np.zeros((2562, 3), int)
+        ids[1:-1, 1] = np.repeat(np.arange(1, 81), 32)
+        v = np.zeros((6, len(ids)))
+        v[4, 1:-1] = 1
+        v[5, 1:1+72*32] = 1
+        verify_logged_weights(ids, v)
+        for field, slot in ((4, 10), (5, 1+72*32), (1, 100)):
+            wrong = v.copy()
+            wrong[field, slot] -= .01
+            with self.assertRaises(ValueError):
+                verify_logged_weights(ids, wrong)
+
+    def test_select_retained(self):
+        f = np.array([[0, 1, 2], [1, 2, 3], [2, 3, 4]])
+        seen = dict(reverse=[[1, "a", 10, 0, 1, .02, .04], [1, "b", 20, 1, 2, .05, .03]])
+        screen = {"motion": {"a>b": {"decisions": {"k": seen}}}}
+        self.assertEqual(anchor(screen, dict(id=0), ("a", "b"), "k", f), [1, "a", 10])
+        self.assertIsNone(anchor(screen, dict(id=2), ("a", "b"), "k", f))
+        item = dict(head="k", index=1, phase="down", half=1, pair=["a","b"], original_window=False,
+                    ranks={"local": {"all": dict(id=4, value=2.)}})
+        older = dict(item, index=91, original_window=True,
+                     ranks={"local": {"all": dict(id=0, value=7.)}})
+        self.assertEqual(rank([older, item], "local", "all", "down", "k")[0]["id"], 4)
 
     def test_maximum_in_mask(self):
         self.assertIsNone(peak(np.ones(2), np.array([False, False])))

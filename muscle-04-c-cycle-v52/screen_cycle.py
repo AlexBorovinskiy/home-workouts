@@ -16,6 +16,7 @@ from study52 import VERSIONS
 from switches import compare_passes, affected, validate_probes
 from exposure import all_views, EYES
 from drift import deviations, rank
+from transfers import transfer
 from geometry import mm
 from views5 import normals
 
@@ -183,7 +184,8 @@ def screen(q):
     require(len(drift) == 1232, "half-ranks")
     full = list(deviations(q, motion, view, key_triplet, variation, EARLIER, True))
     require(len(full) == 1840, "full-ranks")
-    doc = dict(drift=drift, full_drift=full, signature=sha(ci.canonical(q.signature())), counts=counts, probes=probes,
+    transfers = list(transfer(q, motion, view, EARLIER))
+    doc = dict(drift=drift, full_drift=full, transfer=transfers, signature=sha(ci.canonical(q.signature())), counts=counts, probes=probes,
                cameras=list(EYES.items()), visibility=coverage, motion=motion, ranks=records)
     print("screen", len(records), write(q.root/"screen.json", doc), flush=True)
     show(records)
