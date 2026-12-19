@@ -127,6 +127,53 @@ def shapes(doc):
     return table
 
 
+def components(doc):
+    table = ["## Наблюдаемые вклады", "",
+             "Знаковые изменения суммы радиальных вкладов F64 на целевом ID. "
+             "Положительное направление идёт от центра кольца наружу. "
+             "Вторая величина включает только дополнительное сжатие сверх прямого запроса. "
+             "Векторный итог учитывает поворот радиуса. Для прежних событий ниже показан спуск, "
+             "для новых путей обе фазы. Маска здесь относится к целевому ID.", ""]
+    table += header("k", "ID", "Серия", "Запрос", "Распространение", "Кольцо", "Объём",
+                    "Шаг", "Проходы", "Маска совпала")
+    for group, version in (("old_paths", "5.2"), ("new_paths", "5.3"), ("extras", "L7")):
+        for name in paths(doc[group]):
+            t = doc[group][name]
+            if group != "extras" and (t["index"] > 154 or name.startswith("eighth_")):
+                continue
+            step = t["levels"][-1]["pair"]
+            table.append(line(t["index"], label(t), version, *map(num, step["parts"]["signed_mm"]),
+                              num(measure(step)), "→".join(map(str, step["rounds"])),
+                              "да" if step["same_bit"] else "нет"))
+    return table
+
+
+def direct(doc):
+    table = ["## Прямые пробы у новых пиков", "",
+             "Показаны изменения участия прямых проб в пределах трафарета 5 × 5 на последней "
+             "паре уточнения целевого ID. Здесь сохранены случаи, когда обе записи пробы есть "
+             "в журнале и оба ближайших треугольника вне исключения. Расстояния независимо "
+             "пересчитаны по всей поверхности на входе этого прохода. "
+             "«Общие» показывает, в скольких общих позах соответствующего окна у двух версий "
+             "записи этой пробы совпали или обе отсутствовали. Соседство само по себе не "
+             "устанавливает причинный вклад отдельной пробы.", ""]
+    table += header("k", "ID", "Проход", "Проба", "Ведущая", "Грани", "Расстояния, мм",
+                    "Участие", "Общие")
+    titles = dict(TITLES, soleus="SOL")
+    for name in paths(doc["extras"]):
+        spec = doc["extras"][name]
+        for gate in doc["forward"][name]["target"]["gates"]:
+            test, info = gate["observation"], gate["prior"]
+            kind = "V" if test["kind"] == "vertex" else "F"
+            r = gate["endpoints"]
+            table.append(line(spec["index"], label(spec), test["iteration"], f'{kind} {test["probe"]}',
+                              titles[test["master"]], "→".join(str(x["face"]) for x in r),
+                              " → ".join(f'{x["all_triangles"]["unsigned_mm"]:.9f}' for x in r),
+                              "→".join(str(int(x["retained"])) for x in r),
+                              f'{info["identical"]}/{info["times"]}'))
+    return table
+
+
 def generate(w):
     motion = json.loads(w.files["motion.json"])
     geom = json.loads(w.files["geometry.json"])
@@ -136,7 +183,7 @@ def generate(w):
            "Указан старт каждой проверяемой пары. Повторяющиеся времена и обратный ход нельзя "
            "считать независимыми повторами. Цифры округлены только при выводе.", ""]
     lines = top + originals(w, motion) + [""] + refined(w, motion) + [""] + crossings(w, motion)
-    lines += [""] + shapes((geom, motion)) + [""]
+    lines += [""] + components(motion) + [""] + direct(motion) + [""] + shapes((geom, motion)) + [""]
     return "\n".join(lines)
 
 
