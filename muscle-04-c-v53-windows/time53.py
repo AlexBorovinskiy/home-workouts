@@ -218,6 +218,50 @@ def comparison(q, old):
     return cases
 
 
+def projection_path(model, track, identity, cache, tc):
+    """Track a particular retained assignment through actual levels, including missing switches."""
+    k, j = track["head"], track["id"]
+    observations = []
+    for level, node in enumerate(track["levels"]):
+        item = {}
+        for role in ("pair", "sibling"):
+            if role not in node:
+                continue
+            pair = node[role]
+            record = cache[">".join(pair)][k]
+            matches = [x for x in record["decisions"]["reverse"] if tuple(x[:3]) == tuple(identity)]
+            require(len(matches) <= 1, "one-probe")
+            if not matches:
+                continue
+            r = describe_switch(model, pair, k, j, matches[0], tc, geometry=False)
+            data = r["endpoints"]
+            item[role] = dict(pair=pair, dt_us=1.e6*record["dt_s"], faces=r["faces"], shared=r["shared"],
+                              probe_step_mm=r["probe_step_mm"], projection_step_mm=r["nearest_step_mm"],
+                              relative_projection_mm=r["relative_step_mm"], target_mm=r["target_mm"],
+                              peak_mm=r["peak_mm"], peak_id=r["peak_id"],
+                              maximum_corner_mm=max(r["corner_steps_mm"]),
+                              distances_mm=[t["alternatives_mm"] for t in data],
+                              bary=[t["bary"] for t in data])
+        observations.append(item)
+    return dict(probe=identity, levels=observations)
+
+
+def projection_histories(q, old, run, cache, previous, tc):
+    """Geometry of closest-point changes on existing brackets only, separate from output changes."""
+    result = {}
+    for name, t in q.grid.tracks.items():
+        pair = t["levels"][-1]["pair"]
+        hits = previous[">".join(pair)][t["head"]]["decisions"]["reverse"]
+        if hits:
+            result[name] = {ver: [projection_path(model, t, h[:3], edges, tc) for h in hits]
+                            for ver, model, edges in (("v52", old, previous), ("v53", q, cache))}
+    for name, spec in run["tracks"].items():
+        if spec["probe"] is not None:
+            track = dict(spec, levels=run["paths"][name])
+            result[name] = dict(v53=[projection_path(q, track, spec["probe"], cache, tc)])
+    return result
+
+
 def assemble(q, old, run, tc):
     cache, previous = {}, {}
     common = {i: [s for s in sequences(q, i) if s in old.poses] for i in WINDOWS}
@@ -242,6 +286,7 @@ def assemble(q, old, run, tc):
         flags.update(validate_probes(q, s)["tallies"])
     return dict(common=common, series=all_new, previous=previous, current=cache,
                 prior_stats=old_stats, matched_stats=new_matched, final_stats=final_stats,
+                projection_histories=projection_histories(q, old, run, cache, previous, tc),
                 adjacent_chords=dict(v52=residuals(old, common), v53_common=residuals(q, common),
                                      v53=residuals(q, all_new)),
                 old_paths=old_paths, new_paths=new_paths, extras=extras, migration=changes, tallies=flags,
