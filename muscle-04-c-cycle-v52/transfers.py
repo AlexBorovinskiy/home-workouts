@@ -3,6 +3,7 @@ import numpy as np
 
 from base52 import HEADS, require, m
 from motion52 import history, touch, lengths
+from timeline import mid
 
 
 def request_size(q, sid, k, n):
@@ -47,5 +48,5 @@ def transfer(q, motion, view, earlier):
                                                 probe=[n, master, idx], faces=[x, y], depths=[dx, dy])
             if peaks:
                 yield dict(head=k, index=i, phase="down" if i < 154 else "up", pair=[a, b],
-                           half=int(q.poses[a]["alpha"] >= .5), original_window=i in earlier,
+                           half=int(q.poses[a]["time"] >= q.poses[mid(i)]["time"]), original_window=i in earlier,
                            ranks=dict(request=peaks))

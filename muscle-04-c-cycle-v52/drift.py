@@ -67,7 +67,7 @@ def deviations(q, motion, exposures, triplet, normal, earlier, complete=False):
                                           stable=bool(fixed[idx]), visible=[int(x[idx]), int(y[idx])])
                 i = q.poses[a]["index"]
                 require(i in group and (complete or i == group[j//2]), "phase")
-                side = int(q.poses[a]["alpha"] >= .5) if complete else j % 2
+                side = int(times[a] >= times[triplet(i)[1]]) if complete else j % 2
                 yield dict(head=k, index=i, phase=phase, half=side, pair=[a, b],
                            previous=p, after=s, original_window=i in earlier, covered=info is not None,
                            ranks=ranks)
