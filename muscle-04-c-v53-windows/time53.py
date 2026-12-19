@@ -4,7 +4,7 @@ from itertools import pairwise
 
 import numpy as np
 
-from grid53 import WINDOWS, BORDERS, HEADS, GL, ci, key, require
+from grid53 import WINDOWS, BORDERS, HEADS, ci, key, require
 from select53 import edge, sequences, point
 from effect53 import parts, index_switches, describe_switch
 from events_full import at_id
