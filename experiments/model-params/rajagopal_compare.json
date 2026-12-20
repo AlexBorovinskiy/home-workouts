@@ -1,0 +1,847 @@
+{
+ "source": "opensim-org/opensim-models Models/Rajagopal",
+ "sha256": {
+  "Rajagopal2016.osim": "3f5c5f23e486073f2ad2aa4a4967ffe2fcdd582b1e355512bc54f70c36376bf4",
+  "RajagopalLaiUhlrich2023.osim": "8f30d0b64750b87eb7f705907862590535212b4afd7e919faa3fd7d1683d22ec"
+ },
+ "coordinate_coverage": {
+  "knee_angle_r": {
+   "Rajagopal2016.osim": {
+    "range": [
+     0.0,
+     120.0
+    ],
+    "inside": false
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "range": [
+     0.0,
+     140.0
+    ],
+    "inside": true
+   },
+   "ours_bottom_deg": 126.4
+  },
+  "hip_flexion_r": {
+   "Rajagopal2016.osim": {
+    "range": [
+     -30.0,
+     120.0
+    ],
+    "inside": true
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "range": [
+     -30.0,
+     120.0
+    ],
+    "inside": true
+   },
+   "ours_bottom_deg": 110.6
+  },
+  "ankle_angle_r": {
+   "Rajagopal2016.osim": {
+    "range": [
+     -40.0,
+     30.0
+    ],
+    "inside": true
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "range": [
+     -50.0,
+     50.0
+    ],
+    "inside": true
+   },
+   "ours_bottom_deg": 22.5
+  }
+ },
+ "knee_patella_functions": {
+  "patellofemoral_r.rotation1": {
+   "Rajagopal2016.osim": {
+    "kind": "SimmSpline",
+    "domain_deg": [
+     0.0,
+     120.0
+    ]
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "kind": "SimmSpline",
+    "domain_deg": [
+     0.0,
+     120.0
+    ]
+   },
+   "ours_knee_beyond_2023_domain": true
+  },
+  "patellofemoral_r.rotation2": {
+   "Rajagopal2016.osim": {
+    "kind": "Constant",
+    "domain_deg": null
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "kind": "Constant",
+    "domain_deg": null
+   },
+   "ours_knee_beyond_2023_domain": false
+  },
+  "patellofemoral_r.rotation3": {
+   "Rajagopal2016.osim": {
+    "kind": "Constant",
+    "domain_deg": null
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "kind": "Constant",
+    "domain_deg": null
+   },
+   "ours_knee_beyond_2023_domain": false
+  },
+  "patellofemoral_r.translation1": {
+   "Rajagopal2016.osim": {
+    "kind": "SimmSpline",
+    "domain_deg": [
+     0.0,
+     120.0
+    ]
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "kind": "SimmSpline",
+    "domain_deg": [
+     0.0,
+     120.0
+    ]
+   },
+   "ours_knee_beyond_2023_domain": true
+  },
+  "patellofemoral_r.translation2": {
+   "Rajagopal2016.osim": {
+    "kind": "SimmSpline",
+    "domain_deg": [
+     0.0,
+     120.0
+    ]
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "kind": "SimmSpline",
+    "domain_deg": [
+     0.0,
+     120.0
+    ]
+   },
+   "ours_knee_beyond_2023_domain": true
+  },
+  "patellofemoral_r.translation3": {
+   "Rajagopal2016.osim": {
+    "kind": "Constant",
+    "domain_deg": null
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "kind": "Constant",
+    "domain_deg": null
+   },
+   "ours_knee_beyond_2023_domain": false
+  },
+  "walker_knee_r.rotation1": {
+   "Rajagopal2016.osim": {
+    "kind": "LinearFunction",
+    "domain_deg": null
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "kind": "LinearFunction",
+    "domain_deg": null
+   },
+   "ours_knee_beyond_2023_domain": false
+  },
+  "walker_knee_r.rotation2": {
+   "Rajagopal2016.osim": {
+    "kind": "SimmSpline",
+    "domain_deg": [
+     0.0,
+     120.0
+    ]
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "kind": "PolynomialFunction",
+    "domain_deg": null
+   },
+   "ours_knee_beyond_2023_domain": false
+  },
+  "walker_knee_r.rotation3": {
+   "Rajagopal2016.osim": {
+    "kind": "SimmSpline",
+    "domain_deg": [
+     0.0,
+     120.0
+    ]
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "kind": "PolynomialFunction",
+    "domain_deg": null
+   },
+   "ours_knee_beyond_2023_domain": false
+  },
+  "walker_knee_r.translation1": {
+   "Rajagopal2016.osim": {
+    "kind": "SimmSpline",
+    "domain_deg": [
+     0.0,
+     120.0
+    ]
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "kind": "PolynomialFunction",
+    "domain_deg": null
+   },
+   "ours_knee_beyond_2023_domain": false
+  },
+  "walker_knee_r.translation2": {
+   "Rajagopal2016.osim": {
+    "kind": "SimmSpline",
+    "domain_deg": [
+     0.0,
+     120.0
+    ]
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "kind": "PolynomialFunction",
+    "domain_deg": null
+   },
+   "ours_knee_beyond_2023_domain": false
+  },
+  "walker_knee_r.translation3": {
+   "Rajagopal2016.osim": {
+    "kind": "Constant",
+    "domain_deg": null
+   },
+   "RajagopalLaiUhlrich2023.osim": {
+    "kind": "PolynomialFunction",
+    "domain_deg": null
+   },
+   "ours_knee_beyond_2023_domain": false
+  }
+ },
+ "muscles": {
+  "recfem_r": {
+   "l_opt": [
+    0.0759,
+    0.07589948570776486
+   ],
+   "l_ts": [
+    0.448493537399412,
+    0.4504
+   ],
+   "F_max": [
+    2191.74098360656,
+    2191.74098360656
+   ],
+   "l_opt_rel": -0.0,
+   "l_ts_rel": 0.0043,
+   "points_moved": [],
+   "wraps": [
+    [
+     "KnExt_at_fem_r"
+    ],
+    [
+     "KnExt_at_fem_r"
+    ]
+   ]
+  },
+  "vaslat_r": {
+   "l_opt": [
+    0.0994,
+    0.117
+   ],
+   "l_ts": [
+    0.220601284834603,
+    0.221
+   ],
+   "F_max": [
+    5148.76721311476,
+    5148.76721311476
+   ],
+   "l_opt_rel": 0.1771,
+   "l_ts_rel": 0.0018,
+   "points_moved": [],
+   "wraps": [
+    [
+     "KnExt_at_fem_r"
+    ],
+    [
+     "KnExtVL_at_fem_r"
+    ]
+   ]
+  },
+  "vasmed_r": {
+   "l_opt": [
+    0.0968,
+    0.11
+   ],
+   "l_ts": [
+    0.199904270842317,
+    0.208
+   ],
+   "F_max": [
+    2747.82295081966,
+    2747.82295081966
+   ],
+   "l_opt_rel": 0.1364,
+   "l_ts_rel": 0.0405,
+   "points_moved": [],
+   "wraps": [
+    [
+     "KnExt_at_fem_r"
+    ],
+    [
+     "KnExt_at_fem_r"
+    ]
+   ]
+  },
+  "vasint_r": {
+   "l_opt": [
+    0.0993,
+    0.117
+   ],
+   "l_ts": [
+    0.202210670345763,
+    0.205
+   ],
+   "F_max": [
+    1697.36065573771,
+    1697.36065573771
+   ],
+   "l_opt_rel": 0.1782,
+   "l_ts_rel": 0.0138,
+   "points_moved": [],
+   "wraps": [
+    [
+     "KnExt_at_fem_r"
+    ],
+    [
+     "KnExt_at_fem_r"
+    ]
+   ]
+  },
+  "bflh_r": {
+   "l_opt": [
+    0.0976,
+    0.09760050029329186
+   ],
+   "l_ts": [
+    0.325226647516457,
+    0.3325
+   ],
+   "F_max": [
+    1313.18360655738,
+    1313.18360655738
+   ],
+   "l_opt_rel": 0.0,
+   "l_ts_rel": 0.0224,
+   "points_moved": [
+    1,
+    2
+   ],
+   "wraps": [
+    [],
+    []
+   ]
+  },
+  "bfsh_r": {
+   "l_opt": [
+    0.1103,
+    0.11030072513105804
+   ],
+   "l_ts": [
+    0.105817218589115,
+    0.10581791424960163
+   ],
+   "F_max": [
+    557.11475409836,
+    557.11475409836
+   ],
+   "l_opt_rel": 0.0,
+   "l_ts_rel": 0.0,
+   "points_moved": [
+    1
+   ],
+   "wraps": [
+    [
+     "BF_at_gastroc_r"
+    ],
+    [
+     "BF_at_gastroc_r"
+    ]
+   ]
+  },
+  "semiten_r": {
+   "l_opt": [
+    0.193,
+    0.19300118447397843
+   ],
+   "l_ts": [
+    0.24719894503751,
+    0.24720046213967523
+   ],
+   "F_max": [
+    591.295081967214,
+    591.295081967214
+   ],
+   "l_opt_rel": 0.0,
+   "l_ts_rel": 0.0,
+   "points_moved": [],
+   "wraps": [
+    [
+     "ST_at_condyles_r"
+    ],
+    [
+     "ST_at_condyles_r"
+    ]
+   ]
+  },
+  "semimem_r": {
+   "l_opt": [
+    0.069,
+    0.086
+   ],
+   "l_ts": [
+    0.347585979533214,
+    0.335
+   ],
+   "F_max": [
+    2200.9868852459,
+    2200.9868852459
+   ],
+   "l_opt_rel": 0.2464,
+   "l_ts_rel": -0.0362,
+   "points_moved": [
+    1
+   ],
+   "wraps": [
+    [
+     "SM_at_condyles_r"
+    ],
+    [
+     "SM_at_condyles_r"
+    ]
+   ]
+  },
+  "glmax1_r": {
+   "l_opt": [
+    0.147,
+    0.14699999985077486
+   ],
+   "l_ts": [
+    0.0488408889462853,
+    0.0873
+   ],
+   "F_max": [
+    983.783606557378,
+    983.783606557378
+   ],
+   "l_opt_rel": -0.0,
+   "l_ts_rel": 0.7874,
+   "points_moved": [],
+   "wraps": [
+    [
+     "Gmax1_at_pelvis_r"
+    ],
+    [
+     "Gmax1_at_pelvis_r"
+    ]
+   ]
+  },
+  "glmax2_r": {
+   "l_opt": [
+    0.157,
+    0.15699999979493634
+   ],
+   "l_ts": [
+    0.0678871511792641,
+    0.109
+   ],
+   "F_max": [
+    1406.04590163935,
+    1406.04590163935
+   ],
+   "l_opt_rel": -0.0,
+   "l_ts_rel": 0.6056,
+   "points_moved": [],
+   "wraps": [
+    [
+     "Gmax2_at_pelvis_r"
+    ],
+    [
+     "Gmax2_at_pelvis_r"
+    ]
+   ]
+  },
+  "glmax3_r": {
+   "l_opt": [
+    0.167,
+    0.16699999962441678
+   ],
+   "l_ts": [
+    0.0697166058843707,
+    0.103
+   ],
+   "F_max": [
+    947.754098360656,
+    947.754098360656
+   ],
+   "l_opt_rel": -0.0,
+   "l_ts_rel": 0.4774,
+   "points_moved": [],
+   "wraps": [
+    [
+     "Gmax3_at_pelvis_r"
+    ],
+    [
+     "Gmax3_at_pelvis_r"
+    ]
+   ]
+  },
+  "glmed1_r": {
+   "l_opt": [
+    0.073,
+    0.0765
+   ],
+   "l_ts": [
+    0.0558168319436554,
+    0.0585
+   ],
+   "F_max": [
+    1093.4667688,
+    1093.4667688
+   ],
+   "l_opt_rel": 0.0479,
+   "l_ts_rel": 0.0481,
+   "points_moved": [
+    0,
+    1
+   ],
+   "wraps": [
+    [],
+    []
+   ]
+  },
+  "glmed2_r": {
+   "l_opt": [
+    0.073,
+    0.084
+   ],
+   "l_ts": [
+    0.0652488111992348,
+    0.07545
+   ],
+   "F_max": [
+    765.0916616,
+    765.0916616
+   ],
+   "l_opt_rel": 0.1507,
+   "l_ts_rel": 0.1563,
+   "points_moved": [
+    0,
+    1
+   ],
+   "wraps": [
+    [],
+    []
+   ]
+  },
+  "glmed3_r": {
+   "l_opt": [
+    0.073,
+    0.0781
+   ],
+   "l_ts": [
+    0.0452328436013583,
+    0.0484
+   ],
+   "F_max": [
+    871.1992642,
+    871.1992642
+   ],
+   "l_opt_rel": 0.0699,
+   "l_ts_rel": 0.07,
+   "points_moved": [
+    0
+   ],
+   "wraps": [
+    [],
+    []
+   ]
+  },
+  "glmin1_r": {
+   "l_opt": [
+    0.068,
+    0.0813
+   ],
+   "l_ts": [
+    0.0161377823749703,
+    0.0193
+   ],
+   "F_max": [
+    374.045901639344,
+    374.045901639344
+   ],
+   "l_opt_rel": 0.1956,
+   "l_ts_rel": 0.196,
+   "points_moved": [
+    0,
+    1
+   ],
+   "wraps": [
+    [],
+    []
+   ]
+  },
+  "glmin2_r": {
+   "l_opt": [
+    0.056,
+    0.0687
+   ],
+   "l_ts": [
+    0.0260990524098789,
+    0.03202
+   ],
+   "F_max": [
+    394.819672131148,
+    394.819672131148
+   ],
+   "l_opt_rel": 0.2268,
+   "l_ts_rel": 0.2269,
+   "points_moved": [
+    0,
+    1
+   ],
+   "wraps": [
+    [],
+    []
+   ]
+  },
+  "glmin3_r": {
+   "l_opt": [
+    0.038,
+    0.0353
+   ],
+   "l_ts": [
+    0.0508725,
+    0.0472
+   ],
+   "F_max": [
+    446.773770491804,
+    446.773770491804
+   ],
+   "l_opt_rel": -0.0711,
+   "l_ts_rel": -0.0722,
+   "points_moved": [
+    1
+   ],
+   "wraps": [
+    [],
+    []
+   ]
+  },
+  "addmagDist_r": {
+   "l_opt": [
+    0.1772,
+    0.17719999980994516
+   ],
+   "l_ts": [
+    0.0873806954617727,
+    0.08738069536805304
+   ],
+   "F_max": [
+    597.295081967214,
+    597.295081967214
+   ],
+   "l_opt_rel": -0.0,
+   "l_ts_rel": -0.0,
+   "points_moved": [],
+   "wraps": [
+    [
+     "AMdist_at_femshaft_r"
+    ],
+    [
+     "AMdist_at_femshaft_r"
+    ]
+   ]
+  },
+  "addmagIsch_r": {
+   "l_opt": [
+    0.1562,
+    0.15619999986938368
+   ],
+   "l_ts": [
+    0.216343023454343,
+    0.21634302327343438
+   ],
+   "F_max": [
+    597.295081967214,
+    597.295081967214
+   ],
+   "l_opt_rel": -0.0,
+   "l_ts_rel": -0.0,
+   "points_moved": [],
+   "wraps": [
+    [
+     "AMisch_at_condyles_r"
+    ],
+    [
+     "AMisch_at_condyles_r"
+    ]
+   ]
+  },
+  "addmagMid_r": {
+   "l_opt": [
+    0.1377,
+    0.13769999985931536
+   ],
+   "l_ts": [
+    0.0466276999070464,
+    0.046627699859408046
+   ],
+   "F_max": [
+    597.295081967214,
+    597.295081967214
+   ],
+   "l_opt_rel": -0.0,
+   "l_ts_rel": -0.0,
+   "points_moved": [],
+   "wraps": [
+    [
+     "AMmid_at_femshaft_r"
+    ],
+    [
+     "AMmid_at_femshaft_r"
+    ]
+   ]
+  },
+  "addmagProx_r": {
+   "l_opt": [
+    0.1056,
+    0.10559999997795093
+   ],
+   "l_ts": [
+    0.0403240979232675,
+    0.04032409791484791
+   ],
+   "F_max": [
+    597.295081967214,
+    597.295081967214
+   ],
+   "l_opt_rel": -0.0,
+   "l_ts_rel": -0.0,
+   "points_moved": [],
+   "wraps": [
+    [
+     "AMprox_at_femshaft_r"
+    ],
+    [
+     "AMprox_at_femshaft_r"
+    ]
+   ]
+  },
+  "soleus_r": {
+   "l_opt": [
+    0.044,
+    0.0440000000064923
+   ],
+   "l_ts": [
+    0.276755872375976,
+    0.28135
+   ],
+   "F_max": [
+    6194.84262295082,
+    6194.84262295082
+   ],
+   "l_opt_rel": 0.0,
+   "l_ts_rel": 0.0166,
+   "points_moved": [],
+   "wraps": [
+    [],
+    []
+   ]
+  },
+  "gasmed_r": {
+   "l_opt": [
+    0.051,
+    0.059
+   ],
+   "l_ts": [
+    0.398716332626429,
+    0.387
+   ],
+   "F_max": [
+    3115.51475409836,
+    3115.51475409836
+   ],
+   "l_opt_rel": 0.1569,
+   "l_ts_rel": -0.0294,
+   "points_moved": [
+    0
+   ],
+   "wraps": [
+    [
+     "GasMed_at_shank_r",
+     "Gastroc_at_condyles_r"
+    ],
+    [
+     "GasMed_at_shank_r",
+     "GasMed_at_condyles_r"
+    ]
+   ]
+  },
+  "gaslat_r": {
+   "l_opt": [
+    0.0588,
+    0.069
+   ],
+   "l_ts": [
+    0.376070169933794,
+    0.374
+   ],
+   "F_max": [
+    1575.05901639344,
+    1575.05901639344
+   ],
+   "l_opt_rel": 0.1735,
+   "l_ts_rel": -0.0055,
+   "points_moved": [
+    0
+   ],
+   "wraps": [
+    [
+     "GasLat_at_shank_r",
+     "Gastroc_at_condyles_r"
+    ],
+    [
+     "GasLat_at_shank_r",
+     "GasLat_at_condyles_r"
+    ]
+   ]
+  },
+  "tibant_r": {
+   "l_opt": [
+    0.0683,
+    0.06829999998904245
+   ],
+   "l_ts": [
+    0.240461026409367,
+    0.2404610263707892
+   ],
+   "F_max": [
+    1227.45245901639,
+    1227.45245901639
+   ],
+   "l_opt_rel": -0.0,
+   "l_ts_rel": -0.0,
+   "points_moved": [],
+   "wraps": [
+    [],
+    []
+   ]
+  }
+ },
+ "note": "Generic unscaled models; values are not donor parameters. Path/parameter numbers are for comparison only."
+}
