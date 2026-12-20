@@ -1,0 +1,66 @@
+{
+ "rajagopal_total_mass_kg": 75.337,
+ "mass_fractions": {
+  "head_trunk": {
+   "rajagopal2023": 0.5124,
+   "de_leva_male": 0.504,
+   "diff_pct": 1.7
+  },
+  "thigh": {
+   "rajagopal2023": 0.1235,
+   "de_leva_male": 0.1416,
+   "diff_pct": -12.8
+  },
+  "shank": {
+   "rajagopal2023": 0.0504,
+   "de_leva_male": 0.0433,
+   "diff_pct": 16.3
+  },
+  "foot": {
+   "rajagopal2023": 0.0208,
+   "de_leva_male": 0.0137,
+   "diff_pct": 51.8
+  },
+  "upper_arm": {
+   "rajagopal2023": 0.027,
+   "de_leva_male": 0.0271,
+   "diff_pct": -0.4
+  },
+  "forearm": {
+   "rajagopal2023": 0.0161,
+   "de_leva_male": 0.0162,
+   "diff_pct": -0.4
+  },
+  "hand": {
+   "rajagopal2023": 0.0061,
+   "de_leva_male": 0.0061,
+   "diff_pct": -0.4
+  }
+ },
+ "dynamics": {
+  "com_vertical": {
+   "acc_p99": 1.037,
+   "acc_max": 1.053,
+   "fraction_of_g_max": 0.1074
+  },
+  "thigh": {
+   "alpha_p99": 6.317,
+   "I_alpha_p99_Nm": 0.892,
+   "own_weight_lever_Nm": 15.51,
+   "ratio": 0.0575
+  },
+  "shank": {
+   "alpha_p99": 3.106,
+   "I_alpha_p99_Nm": 0.159,
+   "own_weight_lever_Nm": 6.79,
+   "ratio": 0.0234
+  },
+  "trunk": {
+   "alpha_p99": 3.577,
+   "I_alpha_p99_Nm": 5.121,
+   "own_weight_lever_Nm": 84.21,
+   "ratio": 0.0608
+  }
+ },
+ "note": "Generic model masses scaled to 75.337 kg; donor body mass not established. Estimates, not forces."
+}
