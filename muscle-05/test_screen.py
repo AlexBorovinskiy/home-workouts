@@ -68,6 +68,13 @@ class Screen(unittest.TestCase):
         frame,result=inspect_parts(sample,poses,meta,points)
         self.assertTrue(result[0]["ownParent"] and result[0]["returnExact"])
         self.assertEqual(result[0]["degenerateKeys"],0)
+        local=result[0]["localMotion"]
+        self.assertEqual((local["fixedThroughRing"],local["finalFixedStationRing"]),(0,3))
+        self.assertGreater(local["movingDistalRings"],0)
+        error=points.copy()
+        error[5,0,0,0]+=.01
+        with self.assertRaisesRegex(ValueError,"fixed sections"):
+            inspect_parts(sample,poses,meta,error)
         error=points.copy()
         error[5,0,-1]=error[0,0,-1]
         with self.assertRaisesRegex(ValueError,"patellar guide"):
@@ -95,6 +102,8 @@ class Screen(unittest.TestCase):
             for summary in results:
                 self.assertEqual(summary["reversedKeys"],0)
                 self.assertEqual(summary["degenerateKeys"],0)
+                self.assertEqual(summary["localMotion"]["fixedThroughRing"],24)
+                self.assertEqual(summary["localMotion"]["finalFixedStationRing"],27)
 
     def test_sloping_cylinder_with_bulge(self):
         # A non-constant polar silhouette. Simply taking its radial maximum

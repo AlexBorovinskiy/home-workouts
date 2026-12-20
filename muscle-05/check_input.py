@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 from zipfile import BadZipFile
 
+import numpy as np
+
 from ligament import rejected_chord
 from seek2 import B_REPLAY, SEEK2, SOURCE, InputError, Seek2, sample_plan
 
@@ -33,13 +35,38 @@ def find_labels(meshes):
     return result
 
 
+def pelvic_motion(poses):
+    """Compare sacrum and both pelvic slots. Never transfer an attachment.
+
+    Equal world matrices and identical motion from standing are distinct. A
+    fixed local bind offset changes the former but cancels in the latter.
+    Compare relative transport at floating-point roundoff, not a tissue tolerance.
+    """
+    def compare(i,j):
+        a,b=poses[:,i],poses[:,j]
+        same=np.all(a==b,axis=(-2,-1))
+        da=a@np.linalg.inv(a[0])
+        db=b@np.linalg.inv(b[0])
+        magnitude=max(1.,np.abs(da).max(),np.abs(db).max())
+        bound=64*np.finfo(float).eps*magnitude*max(np.linalg.cond(a[0]),np.linalg.cond(b[0]))
+        match=np.all(np.abs(da-db)<=bound,axis=(-2,-1))
+        def first(flag):
+            return None if flag.all() else int(np.flatnonzero(~flag)[0])
+        return dict(slots=[i,j],keys=len(a),equalMatrixKeys=int(same.sum()),
+                    firstDifferentMatrixKey=first(same),
+                    sameMotionFromStandingKeys=int(match.sum()),
+                    firstDifferentMotionKey=first(match))
+    return {"pairs":[compare(107,127),compare(107,128),compare(127,128)],
+            "scope":"stored B keys, roundoff only, attachment and interpolation UNKNOWN"}
+
+
 def check(path):
     model = Seek2(path)
     return dict(code=SOURCE, sourceSha256=SEEK2, size=len(model.raw), replayBSha256=B_REPLAY,
                 keys=len(model.frames), hold=[model.frames[285]["t"],model.frames[285]["holdUntil"]],
                 returnS=model.frames[-1]["t"], slots=len(model.meshes),
                 formats=model.inventory, sampleCount=len(sample_plan(model.frames)),
-                meshLabelSearch=find_labels(model.meshes),
+                meshLabelSearch=find_labels(model.meshes),sacrumVsPelvis=pelvic_motion(model.poses),
                 patellarWrongParentMaxMm=model.negative, rejectedChord=rejected_chord(model),
                 donorAttachments="UNKNOWN", scope="source checks only, no visual or release verdict")
 

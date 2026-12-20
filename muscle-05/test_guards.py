@@ -24,6 +24,29 @@ def rows():
 
 
 class SourceGuards(unittest.TestCase):
+    def test_sacrum_raw_and_standing_transport(self):
+        from check_input import pelvic_motion
+        poses=np.broadcast_to(np.eye(4),(5,129,4,4)).copy()
+        for i,k in enumerate([0,1,2,1,0]):
+            c,r=np.cos(.35*k),np.sin(.35*k)
+            poses[i,107]=[[c,-r,0,.03*k],[r,c,0,-.18*k],[0,0,1,0],[0,0,0,1]]
+        poses[:,127]=poses[:,107]
+        offset=np.eye(4)
+        offset[:3,3]=[.03,-.05,-.09]
+        poses[:,128]=poses[:,107]@offset
+        before=poses.copy()
+        equal,different,unused=pelvic_motion(poses)["pairs"]
+        self.assertEqual(equal["equalMatrixKeys"],5)
+        self.assertTrue(np.array_equal(before,poses))
+        self.assertEqual(different["equalMatrixKeys"],0)
+        self.assertEqual(different["sameMotionFromStandingKeys"],5)
+        self.assertIsNone(different["firstDifferentMotionKey"])
+        poses[2,107,0,3]+=.02
+        a,b,c=pelvic_motion(poses)["pairs"]
+        self.assertEqual((a["firstDifferentMotionKey"],b["firstDifferentMotionKey"]),(2,2))
+        self.assertEqual(a["sameMotionFromStandingKeys"],4)
+        self.assertEqual(c["sameMotionFromStandingKeys"],5)
+
     def test_separate_support_labels(self):
         from check_input import find_labels
         meshes = [{"id":x,"geometry":"example"} for x in

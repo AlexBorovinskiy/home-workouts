@@ -52,9 +52,20 @@ def inspect_parts(recipe,poses,meta,data):
         require(np.array_equal(pts[0],pts[-1]),"display return mismatch")
         if len(pts)==571:
             require(np.array_equal(pts[:285],pts[-1:285:-1]),"unequal display at paired keys")
+        # Fixed authored stations and Hermite transition rings have different
+        # motion. Never identify a moving transition as main-belly deformation.
+        rings=pts[:,:-2].reshape(len(pts),meta["rings"],meta["sides"],3)
+        change=np.any(rings!=rings[0],axis=(0,2,3))
+        junction=(len(item["body"])-1)*meta["subdivisions"]
+        end_fixed=junction-meta["subdivisions"]
+        require(not np.any(change[:end_fixed+1]) and not change[junction],
+                "unexpected local motion in fixed sections")
+        scope=dict(fixedThroughRing=end_fixed,finalFixedStationRing=junction,
+                   movingBlendRings=int(change[end_fixed+1:junction].sum()),
+                   movingDistalRings=int(change[junction+1:].sum()))
         series=[sections(p,meta["sides"]) for p in pts]
         jumps=np.linalg.norm(np.diff(pts,axis=0),axis=-1).max(axis=-1)
-        out.append(dict(id=item["id"],ownParent=True,returnExact=True,
+        out.append(dict(id=item["id"],ownParent=True,returnExact=True,localMotion=scope,
                         reversedKeys=sum(s["reversed"]>0 for s in series),
                         maxReversedTriangles=max(s["reversed"] for s in series),
                         degenerateKeys=sum(s["degenerate"]>0 for s in series),

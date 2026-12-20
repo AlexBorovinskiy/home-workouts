@@ -1,4 +1,4 @@
-"""Consume Claude's immutable right-side registry for labels only (#7883761594).
+"""Consume Claude's immutable right-side registry and support inventory (#7884580390).
 
 The caller passes the IDs of *actual constructed* volumes. The RF display is a
 combined belly and cannot satisfy either individual proximal head. No surfaces,
@@ -11,10 +11,10 @@ from pathlib import Path
 
 from seek2 import require, sha
 
-REGISTRY_COMMIT = "05853949bf6fa88d4ba049e21a2e818320450ff3"
+REGISTRY_COMMIT = "dcb65ecc3cacc18fdd5cf9c906366737d06a12f6"
 REGISTRY_PATH = "experiments/muscle-05/structures.right.json"
-REGISTRY_BLOB = "1d81a52f00420b5ea061f8e107b3b8fba9415575"
-REGISTRY_SHA = "c4cec8c7efd8639a7b50910af1bb058c7cc4333ab6fc362e1c09a3183fcb9852"
+REGISTRY_BLOB = "8b32337f3705a63758b6608f1a4ed5d553115aab"
+REGISTRY_SHA = "706246db7fbc381975ff898ee76f497c79c0ee3f27d0f6b300c4930c7acefbbf"
 # Display keys only. Do not fork Claude's registry or create a solver path.
 SWATCH = {"RF": "#ef8b67", "VL": "#c95654", "VM": "#e6a14e", "VI": "#bc78a1"}
 
@@ -29,6 +29,13 @@ def registry(path):
             and data["links"]["patellar_ligament"] == ["patella", "leg"],
             "right registry version or ligament")
     links = data["link_constraints"]
+    inventory=data["label_inventory"]
+    require(inventory["ref"]=="#7884108594" and
+            inventory["separate_labels_found"]["sacrum"]=="slot 107" and
+            inventory["separate_labels_found"]["pelvis"]=="slots 127/128" and
+            {"coccyx","iliotibial_tract","thoracolumbar_fascia","sacrotuberous_ligament",
+             "patellar_ligament"}.issubset(inventory["no_separate_label"]),
+            "unexpected support inventory")
     require(links["patellar_ligament"]["ref"] == "#7883154190" and
             all(links[k]["status"] == "UNKNOWN" for k in data["links"]),
             "unresolved link constraints required")
@@ -67,7 +74,8 @@ def legend(data, built):
     require(len(rows) == len({row["id"] for row in rows}) == 14 and chosen == heads.keys(),
             "incomplete registry projection")
     return dict(registryCommit=REGISTRY_COMMIT, registrySha256=REGISTRY_SHA, side="right",
-                heads=list(heads.values()), coverage=rows, linkConstraints=data["link_constraints"])
+                heads=list(heads.values()), coverage=rows, linkConstraints=data["link_constraints"],
+                supportLabels=data["label_inventory"])
 
 
 def check_projection(path):
