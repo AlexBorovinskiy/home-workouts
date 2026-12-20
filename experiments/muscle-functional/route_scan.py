@@ -5,7 +5,8 @@ poses, allowing only declared terminal surface contact").
 For every unique descent pose (ascent = exact mirror) and every muscle in the registry: path length, wrap engagement, and
 segment-triangle crossings with the bone meshes. Contact that is DECLARED is not counted: crossings with the origin/insertion body
 near the attachment point (terminal surface contact, within TERMINAL_MM = 5 mm of the attachment point). Any other crossing is reported
-with its frame, body and segment index. Results are geometric flags, not forces.
+with its frame, body and segment index. Interior length measures strict penetration. A surface-coincident sample
+has unresolved parity (UNKNOWN). Neither zero known length nor the absence of crossings permits surface contact.
 
 Usage (from experiments/muscle-functional):
   REGISTRY=registry.json FRAMES=squat_frames_glideBs3.json [MID=squat_frames_glideBs3_mid.json] [MUSCLES=ta,tp] \
@@ -73,8 +74,69 @@ def ray_crossings(P, d, tris, eps=1e-9):
     return int(hit.sum())
 
 
+def _nearby(P0, P1, tris):
+    """Triangle boxes touching the segment box, padded only for coordinate arithmetic."""
+    a, b, c = tris[:, 0], tris[:, 1], tris[:, 2]
+    lo = np.minimum(np.minimum(a, b), c)
+    hi = np.maximum(np.maximum(a, b), c)
+    scale = np.maximum(np.abs(lo), np.abs(hi)).max(axis=1)
+    pad = 16 * np.finfo(float).eps * np.maximum(scale, np.max(np.abs([P0, P1])))
+    mask = ((lo - np.maximum(P0, P1) <= pad[:, None]) &
+            (np.minimum(P0, P1) - hi <= pad[:, None])).all(axis=1)
+    return tris[mask].astype(float, copy=False), pad[mask]
+
+
+def _projection(v, axis):
+    """Parameter of the orthogonal projection onto an axis, zero for a collapsed axis."""
+    norm2 = (axis * axis).sum(axis=-1)
+    return np.divide((v * axis).sum(axis=-1), norm2,
+                     out=np.zeros_like(norm2), where=norm2 > 0)[..., None]
+
+
+def _on_surface(P, tris):
+    """An origin on a triangle makes ray parity ambiguous at t=0 (#7878898963).
+
+    Viewed along each edge, the triangle projects to a line segment from that edge
+    to the opposite vertex. Membership in all three projections tests both the
+    plane and the three half-spaces, without dividing by a thin triangle's area.
+    """
+    local, pad = _nearby(P, P, tris)
+    if not len(local):
+        return False
+    edge = np.roll(local, -1, axis=1) - local
+    opposite = np.roll(local, 1, axis=1) - local
+    height = opposite - _projection(opposite, edge) * edge
+    point = P - local
+    point -= _projection(point, edge) * edge
+    nearest = _projection(point, height).clip(0, 1) * height
+    distance = np.linalg.norm(point - nearest, axis=2)
+    return bool((distance <= pad[:, None]).all(axis=1).any())
+
+
+def _edge_knots(P0, P1, tris, length):
+    """Recover occupancy cuts at shared edges, including ends of coplanar runs.
+
+    After rotation, strict triangle hits can miss both neighbours. Project each
+    candidate edge perpendicular to the line and find its closest point to the
+    projected origin. These are sampling cuts only, never terminal events.
+    """
+    local, pad = _nearby(P0, P1, tris)
+    direction = (P1 - P0) / length
+    rel = local - P0
+    perp = rel - (rel @ direction)[:, :, None] * direction
+    edge = np.roll(perp, -1, axis=1) - perp
+    u = _projection(-perp, edge).clip(0, 1)
+    distance = np.linalg.norm(perp + u * edge, axis=2)
+    i, j = np.nonzero(distance <= pad[:, None])
+    closest = rel[i, j] + u[i, j] * (rel[i, (j + 1) % 3] - rel[i, j])
+    t = (closest @ direction) / length
+    return t[(t > 0) & (t < 1)]
+
+
 def inside_robust(P, tris):
-    """Parity inside test with retries over fixed oblique rays; None (UNKNOWN) if every ray is degenerate (NORD #7736555738)."""
+    """Strict parity. A surface origin or exhaustion of the oblique rays returns None (UNKNOWN)."""
+    if _on_surface(P, tris):
+        return None
     for d in RAYS:
         n = ray_crossings(P, d, tris)
         if n is not None: return n % 2 == 1
@@ -92,27 +154,38 @@ def closed_mesh(F):
 
 
 def interior_length(P0, P1, X, tris, tol=1e-9):
+    """Strict interior length in metres, or None if any subinterval is unresolved."""
+    known, unknown = _interior_parts(P0, P1, X, tris, tol)
+    return None if unknown else known
+
+
+def _interior_parts(P0, P1, X, tris, tol=1e-9):
     """Length (m) of the segment inside the solid. Crossing parameters are clustered (a segment through a shared edge or
     vertex hits several triangles at the same t, NORD #7736555738), then EACH sub-interval between distinct crossings is
     classified by a robust inside test at its midpoint (no toggling, so tangencies and duplicate hits cannot flip the state).
-    Returns None (UNKNOWN) if any sub-interval cannot be classified."""
+    Retain the known subtotal and flag any unresolved remainder, even within one segment/mesh pair."""
     d = P1 - P0; Lg = float(np.linalg.norm(d))
-    if Lg == 0: return 0.0
-    ts = np.sort(np.linalg.norm(X - P0, axis=1) / Lg) if len(X) else np.zeros(0)
-    u = [];
+    if Lg == 0: return 0.0, False
+    hits = np.linalg.norm(X - P0, axis=1) / Lg if len(X) else np.zeros(0)
+    # Keep the original intersection parameter whenever a cut is already present.
+    extra = [t for t in _edge_knots(P0, P1, tris, Lg) if not (np.abs(hits - t) <= tol).any()]
+    ts = np.sort(np.concatenate([hits, extra]))
+    u = []
     for t in ts:
         if not u or t - u[-1] > tol: u.append(float(t))
     knots = [0.0] + [t for t in u if tol < t < 1 - tol] + [1.0]; L = 0.0
+    unknown = False
     for t0, t1 in zip(knots[:-1], knots[1:]):
         ins = inside_robust(P0 + 0.5 * (t0 + t1) * d, tris)
-        if ins is None: return None
-        if ins: L += (t1 - t0) * Lg
-    return L
+        if ins is None: unknown = True
+        elif ins: L += (t1 - t0) * Lg
+    return L, unknown
 
 
 def occupancy(inner, classified_zero=0):
     """Aggregate interior intervals without hiding UNKNOWN (ANATOMY #7737676358): complete = every scanned segment/mesh classified;
-    unknown = only UNKNOWN entries; partial = numeric plus UNKNOWN (known subtotal is then a LOWER bound)."""
+    unknown = only UNKNOWN entries; partial = numeric plus UNKNOWN (known subtotal is then a LOWER bound).
+    A mixed pair contributes one classified subtotal and one UNKNOWN entry for the unresolved remainder."""
     num = [x['interior_mm'] for x in inner if not isinstance(x['interior_mm'], str)]; unk = sum(isinstance(x['interior_mm'], str) for x in inner)
     status = 'complete' if unk == 0 else ('unknown' if not num and classified_zero == 0 else 'partial')   # classified zeros count as known evidence (ANATOMY #7739477113)
     return dict(occupancy_status=status, interior_known_mm=float(sum(num)), interior_unknown_entries=int(unk), classified_pairs=int(len(num) + classified_zero),
@@ -179,10 +252,10 @@ def scan(R, frames, muscles, S, label):
                     lo, hi = T[m].reshape(-1, 3).min(0), T[m].reshape(-1, 3).max(0)
                     if (np.minimum(poly[k], poly[k + 1]) > hi).any() or (np.maximum(poly[k], poly[k + 1]) < lo).any(): continue   # segment outside the mesh AABB: cannot be inside
                     X, _ = hits_on_segment(poly[k], poly[k + 1], T[m])
-                    li = interior_length(poly[k], poly[k + 1], X, T[m])
-                    if li is None: inner.append(dict(segment=k, mesh=m, interior_mm='UNKNOWN (degenerate inside test)'))
-                    elif li > 0: inner.append(dict(segment=k, mesh=m, interior_mm=li * 1000))
-                    else: zero_pairs += 1
+                    li, unknown = _interior_parts(poly[k], poly[k + 1], X, T[m])
+                    if li > 0: inner.append(dict(segment=k, mesh=m, interior_mm=li * 1000))
+                    if unknown: inner.append(dict(segment=k, mesh=m, interior_mm='UNKNOWN (boundary or degenerate inside test)'))
+                    elif li == 0: zero_pairs += 1
             r['muscles'][mu] = dict(length_m=L, wraps_engaged=eng, undeclared_crossings=hits, excluded_declared_contact=excl, interior_intervals=inner, **occupancy(inner, zero_pairs))
         rows.append(r)
     return rows
