@@ -8,6 +8,51 @@ from screen import Field, sections
 
 
 class Screen(unittest.TestCase):
+    def test_lateral_partition_reduces_coarse_overlap(self):
+        # Elliptical mathematical solids, not a reconstruction of any donor.
+        import fit
+        from screen import other_layer_depth
+        from screen_cycle import vertices, inspect_parts
+        t,y=np.meshgrid(np.linspace(0,2*np.pi,80,endpoint=False),np.linspace(0,.44,321))
+        for a,ratio in ((.013,1.),(.014,.85),(.015,1.)):
+            with self.subTest(a=a,ratio=ratio):
+                r=np.maximum(a,np.sqrt(np.clip(.036**2-(y-.033)**2,0,None)))
+                p=np.stack((r*np.cos(t),y,ratio*r*np.sin(t)),axis=-1).reshape(-1,3)
+                env=fit.anterior_envelope(p,.44)
+                poses=np.broadcast_to(np.eye(4),(3,21,4,4)).copy()
+                for i,angle in enumerate([.81,2.4,.81]):
+                    poses[i,20,:3,3]=np.array(env["center"])+.048*np.array(
+                        [np.sin(angle),np.cos(angle),0])
+                def evaluate(make):
+                    members=[dict(id=k,body=make(p,.44,k),cap=[0,0,z])
+                             for k,z in zip(fit.PROFILES,[.01,-.01,0],strict=True)]
+                    recipe=dict(frame=np.eye(4).ravel().tolist(),height=.44,
+                                envelope=env,members=members)
+                    meta,pts=vertices(recipe,poses)
+                    _,results=inspect_parts(recipe,poses,meta,pts)
+                    self.assertTrue(all(not s["reversedKeys"] for s in results))
+                    for j,row in enumerate(members[0]["body"]):
+                        ring=pts[0,0,3*j*24:(3*j+1)*24]
+                        np.testing.assert_allclose(ring[:,[0,2]],fit.outline(row),atol=1e-8)
+                    peak=max(other_layer_depth(q[j],meta["faces"],q[k]).max()
+                             for q in pts[:2] for j,k in ((0,2),(2,0)))
+                    return members,pts,peak
+                old,a0,peak0=evaluate(fit.raw_body)
+                new,a1,peak1=evaluate(fit.body)
+                self.assertGreater(peak0,.006)
+                self.assertLess(peak1,.5*peak0)
+                self.assertTrue(np.array_equal(a0[:,1:],a1[:,1:]))
+                self.assertTrue(np.array_equal(a0[:,0,-2:],a1[:,0,-2:]))
+                self.assertTrue(np.array_equal(a0[:,0,30*24:],a1[:,0,30*24:]))
+                before,after=old[0]["body"],new[0]["body"]
+                self.assertEqual((before[0],before[-1]),(after[0],after[-1]))
+                for s,t1 in zip(before,after,strict=True):
+                    self.assertEqual(s[1:],t1[1:])
+                    delta=np.subtract(s[0],t1[0])
+                    self.assertAlmostEqual(np.dot(delta,s[2]),0.)
+                    self.assertLessEqual(np.linalg.norm(delta),.04*.44+1e-12)
+                    self.assertEqual(delta[1],0.)
+
     def test_closed_layer_distances_and_reverse(self):
         from screen import closed_topology, other_layer_depth
         from screen_cycle import screen_peers

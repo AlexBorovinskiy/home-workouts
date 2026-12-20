@@ -78,7 +78,7 @@ def shaft_frame(standing, cap):
     return frame, (p-origin)@rotation
 
 
-def body(femur, height, key):
+def raw_body(femur, height, key):
     """Keep the back of each arched ellipse outside a local supporting plane."""
     out=[]
     for y,deg,a,b,tendon in PROFILES[key]:
@@ -96,6 +96,59 @@ def body(femur, height, key):
         anchor = center+(support+depth+.005*height)*normal
         out.append([anchor.tolist(),(span*transverse).tolist(),(depth*normal).tolist(),arch,tendon])
     return out
+
+
+def outline(row):
+    """Unposed transverse polygon, matching the 24 vertices of a section.js ring."""
+    p,w,h,arch,_=row
+    angle=np.arange(24)*(2*np.pi/24)
+    x=np.cos(angle)
+    return (p+np.outer(x,w)+np.outer(np.sin(angle)-arch*x*x,h))[:,[0,2]]
+
+
+def separate_lateral(lateral,deep,height):
+    """Coarse, static VL/VI partition after QA #7884934943.
+
+    Compare corresponding shaft heights, not matching row indices. On overlapping
+    convex station outlines, estimate how far VL could slide along its supporting
+    tangent to reach a separating plane. Smooth and bound that estimate. Both
+    terminal stations, all dimensions and the other volumes stay unchanged.
+    This construction does not guarantee separation between sections or in motion.
+    """
+    levels=np.array([row[0][1] for row in deep[::-1]])
+    profiles=[outline(row) for row in deep[::-1]]
+    shift=np.zeros(len(lateral))
+    for k,row in enumerate(lateral):
+        y=row[0][1]
+        if not levels[0]<y<levels[-1]:
+            continue
+        i=np.searchsorted(levels,y)
+        t=(y-levels[i-1])/(levels[i]-levels[i-1])
+        vi=(1-t)*profiles[i-1]+t*profiles[i]
+        vl=outline(row)
+        edges=np.concatenate([np.roll(r,-1,axis=0)-r for r in (vi,vl)])
+        normals=edges[:,[1,0]]*[1,-1]
+        normals/=np.linalg.norm(normals,axis=1)[:,None]
+        axes=np.concatenate([normals,-normals])
+        intrusion=(vl@axes.T).max(axis=0)-(vi@axes.T).min(axis=0)
+        if np.any(intrusion<=0):
+            continue
+        alignment=axes@unit(np.asarray(row[1])[[0,2]])
+        use=alignment>.25
+        shift[k]=(intrusion[use]/alignment[use]).min()
+    # These are display choices. Avoid a notch at an isolated wide station
+    # and avoid displacing the whole lobe behind a narrow shaft.
+    shift=np.minimum(np.convolve(shift,[.25,.5,.25],mode="same"),.04*height)
+    shift[0]=shift[-1]=0
+    return [[(np.asarray(p)-d*unit(np.asarray(w))).tolist(),w,h,arch,tone]
+            for d,(p,w,h,arch,tone) in zip(shift,lateral,strict=True)]
+
+
+def body(femur,height,key):
+    stations=raw_body(femur,height,key)
+    if key=="VL":
+        return separate_lateral(stations,raw_body(femur,height,"VI"),height)
+    return stations
 
 
 def smooth_support(r):
