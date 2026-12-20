@@ -346,14 +346,49 @@ class _ReversedMotion:
 
 
 
+def _velocity(motion, q, h):
+    """dP/dq, dQ/dq of the affine segment containing [q-h, q+h] (caller has verified it crosses no knot)."""
+    i = motion._seg(q - h) if q - h > motion.q[0] else 0
+    dq = motion.q[i + 1] - motion.q[i]
+    return (motion.P[i + 1] - motion.P[i]) / dq, (motion.Q[i + 1] - motion.Q[i]) / dq
+
+
+def _analytic_arm(cyl, P, Q, dP, dQ, theta, engaged):
+    """Exact r = -dL/dq for the class theta at (P, Q) moving with velocities (dP, dQ)."""
+    if not engaged:
+        D = np.asarray(Q, float) - np.asarray(P, float); dD = dQ - dP
+        return -float(D @ dD) / float(np.linalg.norm(D))
+    c, e1, e2, a = cyl.frame(); R = float(cyl.radius)
+    p, zp = _local(cyl, P); q, zq = _local(cyl, Q)
+    dp = np.array([dP @ e1, dP @ e2]); dq_ = np.array([dQ @ e1, dQ @ e2]); dz = float(dQ @ a - dP @ a)
+    rp, rq = float(np.linalg.norm(p)), float(np.linalg.norm(q)); beta = _beta(p, q, R)[0]
+    drp, drq = float(p @ dp) / rp, float(q @ dq_) / rq
+    dth = float(q[0] * dq_[1] - q[1] * dq_[0]) / rq ** 2 - float(p[0] * dp[1] - p[1] * dp[0]) / rp ** 2
+    sp, sq = math.sqrt(rp * rp - R * R), math.sqrt(rq * rq - R * R)
+    lxy = sp + sq + R * (abs(theta) - beta)
+    # d/dq [sqrt(r^2-R^2) - R acos(R/r)] = (r/sqrt(r^2-R^2) - R^2/(r sqrt(r^2-R^2))) r' = sqrt(r^2-R^2)/r * r'
+    dlxy = sp / rp * drp + sq / rq * drq + R * math.copysign(1.0, theta) * dth
+    Lz = zq - zp
+    return -(lxy * dlxy + Lz * dz) / math.hypot(lxy, Lz)
+
+
+def _check_steps(steps):
+    try: st = [float(h) for h in steps]
+    except (TypeError, ValueError): raise Undefined('INVALID_STEPS')
+    if not st or not all(math.isfinite(h) and h > 0 for h in st): raise Undefined('INVALID_STEPS')
+    return st
+
+
 def moment_arms_certified(cyl, motion, qs, theta0, steps=STEPS):
-    """CERTIFIED arms for the declared AffineMotion: stages are certified by track_certified, and every central-difference bracket
-    [q-h, q+h] must lie inside one affine segment ('BRACKET_CROSSES_KNOT' otherwise: the declared motion has a velocity jump there)
-    and is certified free of engagement change and forbidden contact. DERIVATIVE VALIDITY (QA #7881069332 A) is a separate check:
-    on a free bracket L = |Q - P| is C1 only if the chord length never vanishes; the exact affine minimum of |Q - P|^2 on the bracket
-    must exceed its rounding margin, else 'NONDIFFERENTIABLE_BRACKET' (a wrapped path has Lxy > 0 and is C1 inside its class).
-    Returns dicts with support='affine', certified=True, derivative='C1_on_all_brackets'."""
-    _require_affine(motion)
+    """CERTIFIED arms for the declared AffineMotion. steps must be a non-empty sequence of finite POSITIVE half-widths
+    ('INVALID_STEPS' otherwise); every bracket [q-h, q+h] must lie inside one affine segment ('BRACKET_CROSSES_KNOT': velocity
+    jump) and is certified free of engagement change and forbidden contact (support). DERIVATIVE VALIDITY is a separate check:
+    on a free bracket L = |Q - P| is C1 only if the chord never vanishes - exact affine minimum of |Q - P|^2 above its rounding
+    margin, else 'NONDIFFERENTIABLE_BRACKET'; a wrapped path has Lxy > 0 and is C1 inside its class.
+    ACCURACY (QA #7881781767 B): r is the EXACT analytic derivative of the class formula along the segment velocity, not a finite
+    difference; the central differences over `steps` are returned only as diagnostics (r_fd, fd_spread). Returns dicts with
+    support='affine', certified=True, derivative='C1_on_all_brackets', r_method='analytic'."""
+    _require_affine(motion); steps = _check_steps(steps)
     st = track_certified(cyl, motion, qs, theta0); res = []
     for i, (q, (L, eng, th)) in enumerate(zip(qs, st)):
         vals = []
@@ -367,8 +402,10 @@ def moment_arms_certified(cyl, motion, qs, theta0, steps=STEPS):
                 tm = _advance_certified(cyl, _ReversedMotion(motion), -q, -(q - h), th, 'bracket')
                 Lp = length(cyl, *motion.pose(q + h), tp)[0]; Lm = length(cyl, *motion.pose(q - h), tm)[0]
                 vals.append(-(Lp - Lm) / (2 * h))
+            dP, dQ = _velocity(motion, q, min(steps))
+            r = _analytic_arm(cyl, *motion.pose(q), dP, dQ, th, eng)
         except Undefined as e: raise Undefined(e.reason, i)
-        if not all(map(math.isfinite, vals)): raise Undefined('NONFINITE', i)
-        res.append(dict(L=L, r=vals[-1], spread=float(np.ptp(vals)), engaged=eng, theta=th, support='affine', certified=True,
-                        derivative='C1_on_all_brackets'))
+        if not (math.isfinite(r) and all(map(math.isfinite, vals))): raise Undefined('NONFINITE', i)
+        res.append(dict(L=L, r=r, r_method='analytic', r_fd=vals[-1], fd_spread=float(np.ptp(vals)), engaged=eng, theta=th,
+                        support='affine', certified=True, derivative='C1_on_all_brackets'))
     return res

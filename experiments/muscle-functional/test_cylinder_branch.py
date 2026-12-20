@@ -163,6 +163,13 @@ def qa_pair(Rr, delta, f, side):
     return Pa, Qa, rotz(Pa, delta), rotz(Qa, delta)
 
 
+def rich(m, cyl, th0, q=0.0, h=1e-5):
+    """Independent check of the analytic arm: Richardson-extrapolated central difference of track_certified lengths."""
+    L = lambda x: track_certified(cyl, m, [q, x], th0)[-1][0]
+    d1 = (L(q + h) - L(q - h)) / (2 * h); d2 = (L(q + h / 2) - L(q - h / 2)) / h
+    return -(4 * d2 - d1) / 3
+
+
 class Certified(unittest.TestCase):
     """Nord #7880463587: sampled-only vs certified support for an explicitly declared piecewise-affine motion."""
 
@@ -202,7 +209,8 @@ class Certified(unittest.TestCase):
                             rs = moment_arms(cyl, pose, [0.0], th0)[0]['r']      # sampled: accepted in all cases
                             if f > 1:
                                 rc = moment_arms_certified(cyl, m, [0.0], th0)[0]
-                                self.assertTrue(rc['certified']); self.assertAlmostEqual(rc['r'], rs, delta=1e-10)
+                                self.assertTrue(rc['certified']); self.assertAlmostEqual(rc['r_fd'], rs, delta=1e-10)
+                                self.assertAlmostEqual(rc['r'], rich(m, cyl, th0), delta=1e-6 * max(1, abs(rc['r'])))
                             else:
                                 with self.assertRaises(Undefined) as cm: moment_arms_certified(cyl, m, [0.0], th0)
                                 self.assertEqual(cm.exception.reason, 'TANGENCY_BRACKET' if flip else 'FORBIDDEN_SIDE_CONTACT')
@@ -223,7 +231,8 @@ class Certified(unittest.TestCase):
         m = AffineMotion([(-0.1, P, rotz(Q0, -0.3, 0.0)), (0.1, P, rotz(Q0, -0.9, 0.004))])
         th0 = th_init(*m.pose(-0.05), 1)
         a = moment_arms(CYL, m.pose, [-0.05, 0.0, 0.05], th0); b = moment_arms_certified(CYL, m, [-0.05, 0.0, 0.05], th0)
-        for x, y in zip(a, b): self.assertAlmostEqual(x['r'], y['r'], delta=1e-12)
+        for x, y in zip(a, b):
+            self.assertAlmostEqual(x['r'], y['r_fd'], delta=1e-12); self.assertAlmostEqual(x['r'], y['r'], delta=1e-8)
         m2 = AffineMotion([(-0.1, P, rotz(Q0, -0.3)), (0.0, P, rotz(Q0, -0.6)), (0.1, P, rotz(Q0, -1.2))])
         with self.assertRaises(Undefined) as cm: moment_arms_certified(CYL, m2, [-0.05, 0.0], th_init(*m2.pose(-0.05), 1))
         self.assertEqual((cm.exception.reason, cm.exception.index), ('BRACKET_CROSSES_KNOT', 1))
@@ -284,6 +293,42 @@ class Certified(unittest.TestCase):
         self.assertAlmostEqual(np.linalg.norm(m.pose(1.0)[1] - rotz(Q0, -0.2)), 0.0, delta=0)
         with self.assertRaises(AttributeError): m.P = None
         with self.assertRaises(ValueError): m.P[0, 0] = 1.0
+
+
+    def test_qa_negative_or_invalid_steps_refused(self):
+        # QA #7881781767 A: negative h reversed the knot test and certified a genuine cusp (left/right dL/dq = .1 / .3)
+        Pp = np.array([0.05, 0.0, 0.0])
+        m = AffineMotion([(x, Pp, Pp + np.array([0, 0, .02 + x * (.1 if x < 0 else .3)])) for x in (-.01, 0.0, .01)])
+        for steps in ((-.001,), (-.001, -.0003, -.0001), (), (0.0,), (float('nan'),), (float('inf'),), ('a',), None):
+            with self.assertRaises(Undefined) as cm: moment_arms_certified(CYL, m, [0.0], 0.0, steps=steps)
+            self.assertEqual(cm.exception.reason, 'INVALID_STEPS')
+        with self.assertRaises(Undefined) as cm: moment_arms_certified(CYL, m, [0.0], 0.0)
+        self.assertEqual(cm.exception.reason, 'BRACKET_CROSSES_KNOT')
+
+    def test_qa_arm_accuracy_is_analytic(self):
+        # QA #7881781767 B: near-coincident free endpoints; exact r(0) = v^2 root / hypot(eps, v root); FD is only diagnostic
+        worst = 0.0
+        for Rr in (.02, .05, .1):
+            for side in (1, -1):
+                for v in (.02, .1, .4):
+                    for ph in (0, .61, 1.7):
+                        Pp = np.array([2 * Rr * math.cos(ph), 2 * Rr * math.sin(ph), 0.0]); cyl = Cylinder((0, 0, 0), (0, 0, 1), Rr, side)
+                        off = np.array([math.cos(ph), math.sin(ph), 0.0])
+                        for root in (.000025, .00005, .000075):
+                            for ratio in (.25, 1, 4, 40):
+                                eps = v * root * ratio
+                                m = AffineMotion([(x, Pp, Pp + eps * off + np.array([0, 0, v * (x - root)])) for x in (-.01, .01)])
+                                res = moment_arms_certified(cyl, m, [0.0], 0.0)[0]
+                                exact = v * v * root / math.hypot(eps, v * root)
+                                worst = max(worst, abs(res['r'] - exact) / exact); self.assertEqual(res['r_method'], 'analytic')
+        self.assertLess(worst, 1e-9)   # observed ~1.3e-11: rounding of D = Q - P ~ 1e-7 m formed from ~0.1 m coordinates
+
+    def test_analytic_wrapped_arm(self):
+        # wrapped and multi-turn classes with axial offset and both endpoints moving: analytic vs Richardson
+        for k in (1, 2):
+            m = AffineMotion([(-0.1, rotz(P, 0.1, 0.0), rotz(Q0, -0.3, 0.0)), (0.1, rotz(P, -0.05, 0.003), rotz(Q0, -0.9, 0.006))])
+            th0 = th_init(*m.pose(0.0), k); r = moment_arms_certified(CYL, m, [0.0], th0)[0]
+            self.assertTrue(r['engaged']); self.assertAlmostEqual(r['r'], rich(m, CYL, th0), delta=1e-8)
 
 
 if __name__ == '__main__':
