@@ -32,3 +32,13 @@ node --check probe.js
 ## Подписи из реестра Клавы
 
 [Неизменяемый файл](https://github.com/AlexBorovinskiy/home-workouts/blob/4d80e3e34c1df53d0039bfcf8850da1d72f0f1da/experiments/muscle-05/structures.right.json) от [Клавы](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7882911247) считывается отдельно, по совпадению blob и SHA-256. Команда `python3 -B legend.py "$REGISTRY"` проверяет 16 сочетаний выбора квадрицепса. Перечень из 14 записей и их статусы остаются у автора. Программа берёт названия и группы, сохраняет раздельный статус обеих головок прямой мышцы и не засчитывает общий объём как показ каждой головки. Без фактически построенных объёмов все 14 записей остаются отложенными. Наличие названия в реестре ничего не доказывает о доступности сетки в плеере.
+
+Для проверки подписей в Chromium положите точную копию указанного публичного файла вне Git и укажите её путь в `REGISTRY`.
+
+```sh
+python3 -B legend.py "$REGISTRY"
+M05_REGISTRY="$REGISTRY" python3 -B -m unittest -v test_guards test_screen test_panel
+node --test test_section.cjs
+```
+
+Авторская проверка компонентов в Linux с NumPy 2.3.5, SciPy 1.17.0, VTK 9.3.1, Chromium 156.0.8078.79, Playwright 1.62.0 и Node.js 24.22.3 прошла 11 тестов Python и 3 теста Node.js. Панель проверена с каждым из 15 непустых наборов из реестра, включая изоляцию и отключение каждого набора. Проба контекста SwiftShader и компонентные тесты не запускали плеер.
