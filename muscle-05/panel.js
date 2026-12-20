@@ -7,13 +7,13 @@
     VM: 'внутренняя сторона бедра',
     VI: 'глубже прямой мышцы',
   });
-  window.createM05Panel = (container, heads, refresh, {ligamentAvailable=false}={}) => {
+  window.createM05Panel = (container, heads, refresh) => {
     const ids = heads.map(entry=>entry.id);
     const vasti = ids.filter(k=>k!=='RF');
     const all = new Set(ids);
     if (!ids.length || all.size!==ids.length || heads.some(h=>!Object.hasOwn(help,h.id) || !h.name || h.group!=='quadriceps'))
       throw Error('Состав слоя не распознан');
-    let shown = new Set(ids), detail = false, ligament = ligamentAvailable;
+    let shown = new Set(ids), detail = false;
     const buttons = [];
     function node(tag,parent,text,cls) {
       const n = document.createElement(tag);
@@ -67,18 +67,18 @@
       single.setAttribute('aria-label',single.title);
     }
     const foot=node('div',container,'','m05-foot');
-    const ligamentButton=button(foot,'ligament',
-      ligamentAvailable ? 'Связка надколенника' : 'Связка надколенника · путь отложен',
-      ()=>{ligament=!ligament;},()=>shown.size>0 && ligament);
+    const ligamentButton=node('button',foot,'Связка надколенника · путь отложен');
+    ligamentButton.id='m05-ligament';
+    ligamentButton.type='button';
+    ligamentButton.disabled=true;
     const status=node('span',foot);
     status.setAttribute('role','status');
     function read() {
-      return {shown:ids.filter(i=>shown.has(i)),detail,ligament:ligament && shown.size>0};
+      return {shown:ids.filter(i=>shown.has(i)),detail,ligament:false};
     }
     function sync() {
       for (const [b,current] of buttons) b.setAttribute('aria-pressed',String(current()));
       const active=read().shown;
-      ligamentButton.disabled=!ligamentAvailable || !active.length;
       status.textContent=active.length===1 ? active[0]+' · '+help[active[0]] :
         active.length ? 'Показано '+active.length+' из '+ids.length+' · «Соло» оставит одну мышцу' :
         'Слой выключен · исходный скелет B';

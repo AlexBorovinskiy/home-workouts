@@ -23,6 +23,12 @@ HERE = Path(__file__).resolve().parent
 VERSION = "MUSCLE-05 · R1"
 ARCHIVE_ALIASES = {"index.html":"seek2.html", "START-RU.txt":"seek2-START-RU.txt"}
 SCRIPTS = ("section.js","path.js","panel.js","mount.js")
+CODE = ("build.py","fit.py","legend.py","seek2.py","panel.css",*SCRIPTS)
+
+
+def code_hashes():
+    """Content identity for builds outside a checkout, with no machine-specific paths."""
+    return {name:sha((HERE/name).read_bytes()) for name in CODE}
 
 
 def once(src, marker, value):
@@ -165,6 +171,7 @@ def components(source, registry_path):
            "m05-layer.js":layer,"m05-recipe.js":b"window.M05_PRIVATE = "+packed+b";\n",
            "m05-viewer.js":js.encode()}
     manifest=dict(version=VERSION,sourceCommit=SOURCE,sourceSha256=SEEK2,sourceReplayB=B_REPLAY,
+                  builderFilesSha256=code_hashes(),
                   registry=REGISTRY_COMMIT,registrySha256=REGISTRY_SHA,
                   sourceNames=ARCHIVE_ALIASES,sourceFormats=source.inventory,
                   newMembers={k:sha(v) for k,v in parts.items()}, side="right",keys=571,

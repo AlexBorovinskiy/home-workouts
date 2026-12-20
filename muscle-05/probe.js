@@ -100,7 +100,7 @@ async options => {
       if(mode!=='reference') {
         const label=t===0?'Стойка':t<2?'Спуск':t<=2.5?'Удержание':t<4.5?'Подъём':'Возврат';
         need(get('m05-phase').textContent===label+' · '+s.playbackTime.toFixed(3).replace('.',',')+
-             ' с · '+get('knee').textContent,'layer clock '+i);
+             ' с · колено '+get('knee').textContent,'layer clock '+i);
       }
       checkLayer(t,i);
       let offset=i*words;

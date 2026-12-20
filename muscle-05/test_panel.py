@@ -28,7 +28,7 @@ class TestPanel(unittest.TestCase):
                         ("#e38171","#dd6765","#ffa46d","#bd76b8"), strict=True)]
                 page.evaluate("""heads => {
                     window.changes=0;
-                    window.read=createM05Panel(document.querySelector('#slot'),heads,()=>changes++,{ligamentAvailable:true});
+                    window.read=createM05Panel(document.querySelector('#slot'),heads,()=>changes++);
                 }""",panel)
                 def select(key):
                     page.locator('#m05-'+key).click()
@@ -46,12 +46,12 @@ class TestPanel(unittest.TestCase):
                 self.assertEqual(select('close')['detail'],True)
                 self.assertEqual(select('off'),dict(shown=[],ligament=False,detail=True))
                 self.assertTrue(page.locator('#m05-ligament').is_disabled())
-                self.assertTrue(select('all')['ligament'])
-                self.assertFalse(select('ligament')['ligament'])
+                self.assertFalse(select('all')['ligament'])
+                self.assertTrue(page.locator('#m05-ligament').is_disabled())
                 self.assertEqual(select('whole'),dict(shown=expected,ligament=False,detail=False))
                 page.locator('#m05-solo-VM').press("Enter")
                 self.assertEqual(page.evaluate("read().shown"),['VM'])
-                self.assertEqual(page.evaluate("changes"),12)
+                self.assertEqual(page.evaluate("changes"),11)
             finally:
                 browser.close()
 

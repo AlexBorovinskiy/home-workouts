@@ -8,7 +8,36 @@ from screen import Field, sections
 
 
 class Screen(unittest.TestCase):
+    def test_closed_layer_distances_and_reverse(self):
+        from screen import closed_topology, other_layer_depth
+        from screen_cycle import screen_peers
+        p=np.array([[x,y,z] for x in (-.03,.03)
+                    for y in (-.03,.03) for z in (-.03,.03)])
+        triangles=ConvexHull(p).simplices.copy()
+        for i,(a,b,c) in enumerate(p[triangles]):
+            if np.dot(a,np.cross(b-a,c-a))<0:
+                triangles[i]=triangles[i,[0,2,1]]
+        faces=closed_topology(triangles,len(p))
+        markers=np.array([[0,0,0],[.02,.01,0],[.04,0,0],[.03,.01,0]])
+        self.assertTrue(np.allclose(other_layer_depth(p,faces,markers),[.03,.01,0,0]))
+        for bad in (triangles.copy(),triangles[1:],triangles.astype(float)):
+            bad=bad.copy()
+            bad[0]=bad[0,[0,2,1]]
+            with self.assertRaises(ValueError):
+                closed_topology(bad,len(p))
+        data=np.array([[p,p+.1],[p,p/2],[p,p/3],[p,p/2],[p,p+.1]])
+        meta={"members":["outer","inner"],"faces":faces}
+        a,b=screen_peers(meta,data)
+        self.assertEqual(a,dict(surface="outer",probes="inner",peakInteriorMm=20.,
+                                peakKey=2,keysOver6mm=3))
+        self.assertEqual(b["keysOver6mm"],0)
+        self.assertIsNone(b["peakKey"])
+        data[-1]=data[2]
+        with self.assertRaisesRegex(ValueError,"paired keys"):
+            screen_peers(meta,data)
+
     def test_interior_and_nearest(self):
+        from screen import UnusableStencil
         points = np.array([[x,y,z] for x in (-.03,.03)
                            for y in (-.02,.02) for z in (-.04,.04)])
         faces = points[ConvexHull(points).simplices]
@@ -19,6 +48,8 @@ class Screen(unittest.TestCase):
         self.assertTrue(np.allclose([field.nearest(q) for q in p], [.02,.01,.004,1.96]))
         with self.assertRaises(ValueError):
             field.screen([[0,np.nan,0]])
+        with self.assertRaises(UnusableStencil):
+            Field(np.zeros((1,3,3)))
 
     def test_node_stream_and_moving_terminal(self):
         # A two-station test strip and a disk, using abstract units only.
@@ -64,6 +95,38 @@ class Screen(unittest.TestCase):
             for summary in results:
                 self.assertEqual(summary["reversedKeys"],0)
                 self.assertEqual(summary["degenerateKeys"],0)
+
+    def test_sloping_cylinder_with_bulge(self):
+        # A non-constant polar silhouette. Simply taking its radial maximum
+        # used to send a whole ring backwards where the cylinder was wider.
+        import fit
+        from screen_cycle import vertices, inspect_parts
+        t,y=np.meshgrid(np.linspace(0,2*np.pi,100,endpoint=False),np.linspace(0,.44,501))
+        for a,b in ((.015,.034),(.019,.033),(.015,.041),(.02,.047)):
+            radius=np.maximum(a,np.sqrt(np.clip(b*b-(y-.033)**2,0,None)))
+            for shift in (-.009,0,.009):
+                with self.subTest(a=a,b=b,shift=shift):
+                    xc=shift*np.clip((y-.02)/.09,0,1)
+                    p=np.stack((xc+radius*np.cos(t),y,radius*np.sin(t)),axis=-1).reshape(-1,3)
+                    env=fit.anterior_envelope(p,.44)
+                    members=[dict(id=k,body=fit.body(p,.44,k),cap=[0,0,z])
+                             for k,z in zip(fit.PROFILES,[.01,-.01,0],strict=True)]
+                    recipe=dict(frame=np.eye(4).ravel().tolist(),height=.44,
+                                envelope=env,members=members)
+                    poses=np.broadcast_to(np.eye(4),(81,21,4,4)).copy()
+                    for i in range(len(poses)):
+                        angle=.72+1.93*min(i,80-i)/40
+                        poses[i,20,:3,3]=np.array(env["center"])+(b+.012)*np.array(
+                            [np.sin(angle),np.cos(angle),0])
+                    meta,pts=vertices(recipe,poses)
+                    _,results=inspect_parts(recipe,poses,meta,pts)
+                    for summary in results:
+                        self.assertEqual(summary["reversedKeys"],0)
+                        self.assertEqual(summary["degenerateKeys"],0)
+                    xq,yq,zq=pts.transpose(3,0,1,2)
+                    d=np.hypot(xq-shift*np.clip((yq-.02)/.09,0,1),zq)
+                    # Check only a gross synthetic incursion. No donor clearance claim.
+                    self.assertLess(float(np.maximum(a-d,b-np.hypot(d,yq-.033)).max()),.006)
 
     def test_fold(self):
         sides=16

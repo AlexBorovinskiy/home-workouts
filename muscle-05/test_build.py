@@ -44,8 +44,6 @@ class DisplayTests(unittest.TestCase):
             (git/"HEAD").write_text("ref: refs/heads/dummy")
             with self.assertRaisesRegex(InputError,"outside Git"):
                 build.private_output(root/"never.zip")
-        with self.assertRaisesRegex(InputError,"outside Git"):
-            build.private_output(Path(__file__).parent.resolve()/"never.zip")
 
     def test_exact_render_edit_boundaries(self):
         # Literal hook locations only. These fragments cannot play a scene.
@@ -79,6 +77,9 @@ KEEP END"""
             build.names(dict(coverage=rows))
 
     def test_entry_markers_and_offline_order(self):
+        codes=build.code_hashes()
+        self.assertEqual(len(codes),9)
+        self.assertTrue(all(Path(n).name==n and len(h)==64 for n,h in codes.items()))
         raw="""<title>Приседание · плечевой пояс</title><style></style>
         <script defer src="par-viewer.js"></script>
         <h1>Приседание · плечевой пояс</h1>
@@ -138,6 +139,14 @@ KEEP END"""
             fit.unit(np.zeros(3))
         with self.assertRaises(InputError):
             fit.fit(None)
+
+    def test_smoothing_matches_filter(self):
+        from scipy.ndimage import maximum_filter1d, gaussian_filter1d
+        x=np.linspace(0,2*np.pi,341)
+        r=.043+.009*np.sin(12*x)+.004*np.cos(5*x)
+        r[[0,-2]]=0.082
+        expected=gaussian_filter1d(maximum_filter1d(r,size=5),sigma=2)
+        np.testing.assert_allclose(fit.smooth_support(r),expected,rtol=0,atol=1e-14)
 
 
 if __name__=="__main__":

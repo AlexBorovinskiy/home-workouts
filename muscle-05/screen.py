@@ -7,12 +7,16 @@ and inspect the corresponding views. Never report as continuous clearance.
 from __future__ import annotations
 
 import numpy as np
-from scipy.ndimage import distance_transform_edt
+
+
+class UnusableStencil(ValueError):
+    """The surface produced no meaningful inside/outside partition."""
 
 
 class Field:
     def __init__(self, faces, step=.002):
         """One static local bone. Build a uniform grid outside its full AABB."""
+        from scipy.ndimage import distance_transform_edt
         from vtkmodules.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray, vtk_to_numpy
         from vtkmodules.vtkCommonCore import vtkPoints
         from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData, vtkStaticCellLocator
@@ -48,7 +52,7 @@ class Field:
         binary.Update()
         vox = vtk_to_numpy(binary.GetOutput().GetPointData().GetScalars()).reshape(*shape[::-1]).T
         if not (vox.any() and not vox.all()):
-            raise ValueError("no usable stencil")
+            raise UnusableStencil("no usable stencil")
         self.depth = (distance_transform_edt(vox) * step).astype(np.float32)
         self.locator = vtkStaticCellLocator()
         self.locator.SetDataSet(mesh)
@@ -71,6 +75,57 @@ class Field:
         closest, cell, sub, d2 = [0., 0., 0.], reference(0), reference(0), reference(0.)
         self.locator.FindClosestPoint(point, closest, cell, sub, d2)
         return float(d2)**.5
+
+
+def closed_topology(index,count):
+    """Verify a single genus-zero strip's expected edge counts before using signs."""
+    faces=np.asarray(index).reshape(-1,3)
+    if (not np.issubdtype(faces.dtype,np.integer) or len(faces)!=2*count-4 or
+        faces.min()<0 or faces.max()>=count or len(np.unique(faces))!=count):
+        raise ValueError("unexpected layer topology")
+    edges=set()
+    for a,b,c in faces:
+        edges.update(((a,b),(b,c),(c,a)))
+    if len(edges)!=3*len(faces) or any((b,a) not in edges for a,b in edges):
+        raise ValueError("open or incorrectly wound layer")
+    return faces
+
+
+def other_layer_depth(points,faces,probes):
+    """Sample peer vertices against a closed loft, never against open donor surfaces.
+
+    Signed pseudo-normal distance is unreliable at a fold. Check reversed strips
+    and inspect images separately. Clipped outside values are not a gap measure.
+    """
+    from vtkmodules.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray, vtk_to_numpy
+    from vtkmodules.vtkCommonCore import vtkPoints, vtkDoubleArray
+    from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData
+    from vtkmodules.vtkFiltersCore import vtkImplicitPolyDataDistance
+    p=np.asarray(points,dtype=np.float64).reshape(-1,3)
+    q=np.asarray(probes,dtype=np.float64).reshape(-1,3)
+    if not (np.isfinite(p).all() and np.isfinite(q).all()):
+        raise ValueError("nonfinite surface")
+    out=np.zeros(len(q))
+    use=((q>=p.min(axis=0)) & (q<=p.max(axis=0))).all(axis=1)
+    if not np.any(use):
+        return out
+    verts=vtkPoints()
+    verts.SetData(numpy_to_vtk(p,deep=True))
+    cells=vtkCellArray()
+    cells.SetData(3,numpy_to_vtkIdTypeArray(np.asarray(faces,dtype=np.int64).ravel(),deep=True))
+    mesh=vtkPolyData()
+    mesh.SetPoints(verts)
+    mesh.SetPolys(cells)
+    field=vtkImplicitPolyDataDistance()
+    field.SetInput(mesh)
+    values=vtkDoubleArray()
+    values.SetNumberOfComponents(1)
+    values.SetNumberOfTuples(int(use.sum()))
+    field.FunctionValue(numpy_to_vtk(q[use],deep=True),values)
+    out[use]=np.maximum(-vtk_to_numpy(values),0)
+    if not np.isfinite(out).all():
+        raise ValueError("invalid distance")
+    return out
 
 
 def sections(vertices, sides):

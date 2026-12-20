@@ -75,7 +75,7 @@
     window.shoulderClock=t=>{
       originalClock(t);
       const phase=t===0?'Стойка':t<2?'Спуск':t<=2.5?'Удержание':t<4.5?'Подъём':'Возврат';
-      badge.textContent=phase+' · '+t.toFixed(3).replace('.',',')+' с · '+byId('knee').textContent;
+      badge.textContent=phase+' · '+t.toFixed(3).replace('.',',')+' с · колено '+byId('knee').textContent;
     };
     window.shoulderClock(0);
     return camera=>draw(camera,read(),objects[19].matrix.elements,objects[20].matrix.elements);

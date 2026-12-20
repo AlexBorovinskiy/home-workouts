@@ -8,7 +8,6 @@ measurements, predicted tension or fascicle-length signals enter the recipe.
 from __future__ import annotations
 
 import numpy as np
-from scipy.ndimage import maximum_filter1d, gaussian_filter1d
 
 from seek2 import FEMUR, PATELLA, Seek2, require, xform
 
@@ -99,6 +98,13 @@ def body(femur, height, key):
     return out
 
 
+def smooth_support(r):
+    """Five-bin maximum and Gaussian smoothing with symmetric ends, in NumPy."""
+    peak=np.lib.stride_tricks.sliding_window_view(np.pad(r,2,mode="symmetric"),5).max(axis=-1)
+    weights=np.exp(-.5*(np.arange(-8,9)/2)**2)
+    return np.convolve(np.pad(peak,8,mode="symmetric"),weights/weights.sum(),mode="valid")
+
+
 def anterior_envelope(femur,height):
     """A conservative sagittal template of the distal femur, in the shaft frame.
 
@@ -120,7 +126,7 @@ def anterior_envelope(femur,height):
     require(seen.sum()>len(bins)//2,"unresolved distal envelope")
     r = np.interp(bins,bins[seen],r[seen])
     # Fill angular gaps before a short smoothing pass. Preserve the observed maxima.
-    smooth = gaussian_filter1d(maximum_filter1d(r,size=5),sigma=2)
+    smooth = smooth_support(r)
     return dict(center=center.tolist(),start=float(bins[0]),step=float(bins[1]-bins[0]),
                 radii=np.maximum(smooth,r).tolist())
 

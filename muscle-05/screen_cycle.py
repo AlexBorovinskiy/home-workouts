@@ -14,7 +14,7 @@ import subprocess
 import numpy as np
 
 from fit import fit
-from screen import Field, sections
+from screen import Field, UnusableStencil, closed_topology, other_layer_depth, sections
 from seek2 import FEMUR, PATELLA, Seek2, encode, require, xform
 
 
@@ -32,6 +32,7 @@ def vertices(recipe,poses):
     meta=json.loads(header)
     require(meta["members"]==[m["id"] for m in recipe["members"]],"shape identity")
     n=meta["rings"]*meta["sides"]+2
+    meta["faces"]=closed_topology(meta.pop("index"),n)
     data=np.frombuffer(raw,dtype=np.float32).reshape(len(poses),len(meta["members"]),n,3)
     require(np.isfinite(data).all(),"non-finite display position")
     return meta,data
@@ -92,26 +93,57 @@ def screen_support(faces,transforms,data,parts):
     return results
 
 
+def screen_peers(meta,data):
+    """Triage broad overlap in both directions. Counts include identical return keys."""
+    ids=meta["members"]
+    midpoint=len(data)//2
+    require(len(data)%2==1 and np.array_equal(data[:midpoint],data[-1:midpoint:-1]),
+            "peer screen requires paired keys")
+    depth=np.zeros((len(data),len(ids),len(ids)))
+    for i,pose in enumerate(data[:midpoint+1]):
+        for j,surface in enumerate(pose):
+            peers=[k for k in range(len(ids)) if k!=j]
+            if not peers:
+                continue
+            samples=other_layer_depth(surface,meta["faces"],pose[peers])
+            depth[i,j,peers]=samples.reshape(len(peers),-1).max(axis=1)
+    depth[midpoint+1:]=depth[midpoint-1::-1]
+    results=[]
+    for j,name in enumerate(ids):
+        for k,probe in enumerate(ids):
+            if j==k:
+                continue
+            inside=depth[:,j,k]
+            results.append(dict(surface=name,probes=probe,peakInteriorMm=round(1000*float(inside.max()),1),
+                                peakKey=int(inside.argmax()) if inside.max()>0 else None,
+                                keysOver6mm=int(np.sum(inside>.006))))
+    return results
+
+
 def check(path,kinematics_only=False):
     model=Seek2(path)
     recipe=fit(model)
     meta,points=vertices(recipe,model.poses)
     frame,parts=inspect_parts(recipe,model.poses,meta,points)
-    review=None
-    scope="key vertices only, no bone screen or independent QA"
+    review=peers=None
+    scope="key vertices only, no bone or peer screen, no independent QA"
     if not kinematics_only:
-        scope="key vertices only, 2 mm stencil triage, no continuous clearance or QA"
+        scope="key vertices, 2 mm bone stencil and closed-layer distances, no continuous clearance or QA"
         review={}
         for i in SLOTS:
             relative=np.linalg.solve(model.poses[:,i],frame)
-            review[str(i)]=screen_support(model.local(i),relative,points,parts)
+            try:
+                review[str(i)]=screen_support(model.local(i),relative,points,parts)
+            except UnusableStencil:
+                review[str(i)]={"unresolved":"no usable stencil, inspect this surface separately"}
+        peers=screen_peers(meta,points)
     return dict(keys=len(points),verticesPerKey=int(np.prod(points.shape[1:3])),
-                parts=parts,supports=review,scope=scope)
+                parts=parts,supports=review,peerSamples=peers,scope=scope)
 
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     cli.add_argument("seek2",type=Path)
-    cli.add_argument("--kinematics-only",action="store_true",help="omit the VTK bone screen")
+    cli.add_argument("--kinematics-only",action="store_true",help="omit the VTK bone and peer screens")
     args=cli.parse_args()
     print(json.dumps(check(args.seek2,args.kinematics_only),sort_keys=True,allow_nan=False))

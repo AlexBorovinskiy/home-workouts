@@ -25,6 +25,12 @@ test('column-major parent order, inversion and local composition',()=>{
   const p=[.1,.2,.3];
   near(apply(multiply(femur,frame),p),apply(femur,apply(frame,p)));
   near(local(frame,apply(frame,p)),p);
+  const basis=frame.slice();
+  basis[0]*=1.07;
+  basis[4]+=.023;
+  near(local(basis,apply(basis,p)),p);
+  basis[10]=0;
+  assert.throws(()=>local(basis,p),/Singular/);
 });
 test('terminal centre follows the separate parent at every sample',()=>{
   const recipe=sample(), model=rig(recipe), geometry=model.surfaces[0].geometry;
