@@ -251,5 +251,40 @@ class Certified(unittest.TestCase):
         self.assertEqual(track_certified(cyl, m, [0, 0.5, 1], th0), track_certified(cyl, m, [0, 0.5, 1], th0))
 
 
+    def test_qa_cusp_zero_length_chord_refused(self):
+        # QA #7881069332 A: Q - P axial, L = v|q - root|; certified geometry but undefined derivative at the root
+        for Rr in (.02, .05, .1):
+            for side in (1, -1):
+                for v in (.02, .1, .4):
+                    for ph in (0, .61, 1.7):
+                        Pp = np.array([2 * Rr * math.cos(ph), 2 * Rr * math.sin(ph), 0.0]); cyl = Cylinder((0, 0, 0), (0, 0, 1), Rr, side)
+                        for root in (.004, 0.0, .00005, .0002):
+                            m = AffineMotion([(x, Pp, Pp + np.array([0, 0, v * (x - root)])) for x in (-.01, .01)])
+                            if root == .004:
+                                self.assertAlmostEqual(moment_arms_certified(cyl, m, [0.0], 0.0)[0]['r'], v, delta=1e-12)
+                            else:
+                                with self.assertRaises(Undefined) as cm: moment_arms_certified(cyl, m, [0.0], 0.0)
+                                self.assertEqual(cm.exception.reason, 'NONDIFFERENTIABLE_BRACKET')
+
+    def test_qa_duck_typed_motion_refused(self):
+        # QA #7881069332 B: an object with pose/pieces/crosses_knot is not a declared affine motion
+        class Fake:
+            def pose(self, q): return P, rotz(Q0, -0.4 - q)
+            def pieces(self, a, b): return [(a, b)]
+            def crosses_knot(self, a, b): return False
+        for f in (track_certified, moment_arms_certified):
+            with self.assertRaises(Undefined) as cm: f(CYL, Fake(), [0.0], th_init(*Fake().pose(0.0), 1))
+            self.assertEqual(cm.exception.reason, 'UNSUPPORTED_MOTION')
+        class Sub(AffineMotion): pass
+        with self.assertRaises(Undefined) as cm:
+            track_certified(CYL, Sub([(0, P, Q0), (1, P, rotz(Q0, -0.2))]), [0.0], th_init(P, Q0, 1))
+        self.assertEqual(cm.exception.reason, 'UNSUPPORTED_MOTION')
+        knots = [[0.0, P.copy(), Q0.copy()], [1.0, P.copy(), rotz(Q0, -0.2)]]; m = AffineMotion(knots)
+        knots[1][2][:] = 0.0                                              # caller mutates its own data afterwards
+        self.assertAlmostEqual(np.linalg.norm(m.pose(1.0)[1] - rotz(Q0, -0.2)), 0.0, delta=0)
+        with self.assertRaises(AttributeError): m.P = None
+        with self.assertRaises(ValueError): m.P[0, 0] = 1.0
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -27,7 +27,8 @@ require_certified=True) refuses ('UNCERTIFIED_SUPPORT'). The certified functions
 ONLY an explicitly declared motion: AffineMotion = endpoints P, Q linear in the coordinate q between declared knots (no other
 interpolation is assumed). Over every interval they prove, by exact azimuth monotonicity on a straight segment, closed-form endpoint
 clearance and conservative Bernstein bounds of the chord distance, that (track) no forbidden-side engagement occurs and (arms) the
-engagement does not change and no forbidden contact occurs inside each bracket; otherwise they refuse. 'UNCERTIFIED_INTERVAL' =
+engagement does not change and no forbidden contact occurs inside each bracket, and (arms, separately) that L is C1 on each bracket
+(free chord length bounded away from 0); otherwise they refuse. Any other motion object -> 'UNSUPPORTED_MOTION'. 'UNCERTIFIED_INTERVAL' =
 proof not reached within the subdivision limit (e.g. a contact exactly grazing) - never a fallback to sampled results.
 Initial class: must be given explicitly (theta0, radians) and must satisfy theta0 = phi0 (mod 2*pi) within CLASS_TOL; otherwise
 'INCONSISTENT_INITIAL_CLASS'. No class is ever inferred from coordinates.
@@ -155,7 +156,14 @@ MAX_BOXES = 50000        # total work limit per certificate call (exceeded -> 'U
 
 class AffineMotion:
     """Declared supported motion: knots [(q_i, P_i, Q_i)], q strictly increasing; between knots P and Q move linearly in q
-    (world coordinates, hence also in the cylinder frame). Outside [q_0, q_N] the motion is undefined."""
+    (world coordinates, hence also in the cylinder frame). Outside [q_0, q_N] the motion is undefined. The knot data are copied
+    into read-only arrays at construction and the object is frozen; the certified functions accept ONLY this exact class and do
+    all interpolation internally (QA #7881069332 B: a duck-typed pose/pieces object is not a declared motion)."""
+    __slots__ = ('q', 'P', 'Q', '_frozen')
+
+    def __setattr__(self, k, v):
+        if getattr(self, '_frozen', False): raise AttributeError('AffineMotion is immutable')
+        object.__setattr__(self, k, v)
 
     def __init__(self, knots):
         qs = [float(k[0]) for k in knots]
@@ -165,6 +173,8 @@ class AffineMotion:
         self.P = np.array([np.asarray(k[1], float) for k in knots]); self.Q = np.array([np.asarray(k[2], float) for k in knots])
         if self.P.shape != (len(qs), 3) or self.Q.shape != self.P.shape or not (np.all(np.isfinite(self.P)) and np.all(np.isfinite(self.Q))):
             raise Undefined('INVALID_MOTION')
+        for a in (self.q, self.P, self.Q): a.setflags(write=False)
+        self._frozen = True
 
     def _seg(self, q):
         if not (self.q[0] <= q <= self.q[-1]): raise Undefined('OUTSIDE_SUPPORTED_MOTION')
@@ -297,6 +307,7 @@ def _advance_certified(cyl, motion, qa, qb, theta, mode):
 def track_certified(cyl, motion, qs, theta0):
     """CERTIFIED for the declared AffineMotion between consecutive stage coordinates qs (strictly increasing or decreasing).
     Returns [(L, engaged, theta)] or raises Undefined(reason, index) atomically; index = stage whose incoming interval failed."""
+    _require_affine(motion)
     qs = [float(q) for q in qs]
     if len(qs) > 1 and not (all(b > a for a, b in zip(qs, qs[1:])) or all(b < a for a, b in zip(qs, qs[1:]))):
         raise Undefined('NON_MONOTONE_STAGES')
@@ -316,8 +327,18 @@ def track_certified(cyl, motion, qs, theta0):
     return out
 
 
+def _require_affine(motion):
+    if type(motion) is not AffineMotion: raise Undefined('UNSUPPORTED_MOTION')
+
+
+def _min_dist2_affine(motion, qa, qb):
+    """Exact min over [qa,qb] (inside one affine segment) of |Q(q) - P(q)|^2 (3D) - closed form of a quadratic."""
+    Pa, Qa = motion.pose(qa); Pb, Qb = motion.pose(qb)
+    return _min_norm2(np.asarray(Qa) - np.asarray(Pa), np.asarray(Qb) - np.asarray(Pb)), max(float((Qa - Pa) @ (Qa - Pa)), float((Qb - Pb) @ (Qb - Pb)))
+
+
 class _ReversedMotion:
-    """q -> -q view of an AffineMotion (lets decreasing stage sequences reuse the forward certificate)."""
+    """Internal q -> -q view of an AffineMotion (lets decreasing stage sequences reuse the forward certificate)."""
     def __init__(self, m): self.m = m
     def pose(self, q): return self.m.pose(-q)
     def pieces(self, qa, qb): return [(-b, -a) for a, b in reversed(self.m.pieces(-qb, -qa))]
@@ -328,18 +349,26 @@ class _ReversedMotion:
 def moment_arms_certified(cyl, motion, qs, theta0, steps=STEPS):
     """CERTIFIED arms for the declared AffineMotion: stages are certified by track_certified, and every central-difference bracket
     [q-h, q+h] must lie inside one affine segment ('BRACKET_CROSSES_KNOT' otherwise: the declared motion has a velocity jump there)
-    and is certified free of engagement change and forbidden contact. Returns dicts with support='affine', certified=True."""
+    and is certified free of engagement change and forbidden contact. DERIVATIVE VALIDITY (QA #7881069332 A) is a separate check:
+    on a free bracket L = |Q - P| is C1 only if the chord length never vanishes; the exact affine minimum of |Q - P|^2 on the bracket
+    must exceed its rounding margin, else 'NONDIFFERENTIABLE_BRACKET' (a wrapped path has Lxy > 0 and is C1 inside its class).
+    Returns dicts with support='affine', certified=True, derivative='C1_on_all_brackets'."""
+    _require_affine(motion)
     st = track_certified(cyl, motion, qs, theta0); res = []
     for i, (q, (L, eng, th)) in enumerate(zip(qs, st)):
         vals = []
         try:
             for h in steps:
                 if motion.crosses_knot(q - h, q + h): raise Undefined('BRACKET_CROSSES_KNOT')
+                if not eng:
+                    m2, M2 = _min_dist2_affine(motion, q - h, q + h)
+                    if m2 <= MARGIN_REL * M2: raise Undefined('NONDIFFERENTIABLE_BRACKET')
                 tp = _advance_certified(cyl, motion, q, q + h, th, 'bracket')
                 tm = _advance_certified(cyl, _ReversedMotion(motion), -q, -(q - h), th, 'bracket')
                 Lp = length(cyl, *motion.pose(q + h), tp)[0]; Lm = length(cyl, *motion.pose(q - h), tm)[0]
                 vals.append(-(Lp - Lm) / (2 * h))
         except Undefined as e: raise Undefined(e.reason, i)
         if not all(map(math.isfinite, vals)): raise Undefined('NONFINITE', i)
-        res.append(dict(L=L, r=vals[-1], spread=float(np.ptp(vals)), engaged=eng, theta=th, support='affine', certified=True))
+        res.append(dict(L=L, r=vals[-1], spread=float(np.ptp(vals)), engaged=eng, theta=th, support='affine', certified=True,
+                        derivative='C1_on_all_brackets'))
     return res
