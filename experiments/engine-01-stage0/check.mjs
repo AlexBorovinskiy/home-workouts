@@ -38,6 +38,11 @@ export function launch(dir) {
   return spawnSync(process.execPath, ['fixture-cli.mjs'], {cwd: dir, env: {}, encoding: 'utf8'});
 }
 
+// The receiver derives both checks from the verified samples alone.
+export function validateTimes(times) {
+  return {singleSample: times.length === 1, startsAtZero: times[0] === 0};
+}
+
 // Only the controls supply overrides. The command always uses the adjacent fixture.
 export function run({manifest, input, invoke = launch} = {}) {
   const runId = randomUUID();
@@ -83,12 +88,13 @@ export function run({manifest, input, invoke = launch} = {}) {
     requireField(report.status === 'solved', 'report.status', 'expected solved');
     requireField(sha(bytes) === report.outputSha256, 'report.outputSha256', 'SHA-256 mismatch');
     requireField(isDeepStrictEqual(result.times, exercise.frames.map(f => f.t)), 'result.times', 'sample mismatch');
-    const checks = report.upstreamTests;
-    const names = ['singleSample', 'startsAtZero'];
-    requireField(isDeepStrictEqual(Object.keys(checks ?? {}).sort(), names) &&
-      names.every(key => typeof checks[key] === 'boolean'), 'report.upstreamTests', 'expected both boolean checks');
+    const checks = validateTimes(result.times);
+    requireField(isDeepStrictEqual(report.upstreamTests, checks), 'report.upstreamTests',
+      'expected both boolean checks to match result.times');
     status = 'CHECKS_FAILED';
-    for (const key of names) requireField(checks[key], 'report.upstreamTests.' + key, 'check failed');
+    for (const [key, passed] of Object.entries(checks)) {
+      requireField(passed, 'report.upstreamTests.' + key, 'check failed');
+    }
     return {status: 'PASS', producerExit, reportSha256: sha(reportBytes), report, result};
   } catch (error) {
     return {status, producerExit, runId, field: error.field ?? error.code, reason: error.message, result: null};

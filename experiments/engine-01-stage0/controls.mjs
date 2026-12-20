@@ -3,7 +3,19 @@ import {createHash} from 'node:crypto';
 import {appendFileSync, existsSync, readFileSync, unlinkSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import test from 'node:test';
-import {launch, run} from './check.mjs';
+import {launch, run, validateTimes} from './check.mjs';
+
+for (const [times, singleSample, startsAtZero] of [
+  [[0],    true,  true],
+  [[0, 1], false, true],
+  [[1],    true,  false],
+  [[1, 2], false, false],
+  [[],     false, false],
+]) {
+  test('validateTimes ' + JSON.stringify(times), () => {
+    assert.deepEqual(validateTimes(times), {singleSample, startsAtZero});
+  });
+}
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const input = readFileSync(new URL('exercise.json', import.meta.url));
