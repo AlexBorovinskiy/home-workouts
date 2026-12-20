@@ -21,8 +21,8 @@ SOURCES = {
 }
 
 # Rig segments (rigid bodies of the player) and the bones/soft structures they carry. Tibia and fibula move as ONE segment in the
-# current rig (Anatomy #7881683091: identical transforms within 2e-10 mm). Sacrum/coccyx: ASSUMED carried by the pelvis segment;
-# their presence as separate meshes in seek2 is not confirmed (Codex #7882818349) -> flagged in `open_checks`.
+# current rig (Anatomy #7881683091: identical transforms within 2e-10 mm). Sacrum: separate mesh (slot 107, QA #7884108594), ASSUMED
+# rigid with the pelvis segment until checked; coccyx/fascia/ligament: no separate label -> flagged in `open_checks`.
 SEGMENTS = {
     'pelvis': ['ilium', 'ischium', 'pubis', 'sacrum', 'coccyx', 'thoracolumbar_fascia', 'sacrotuberous_ligament'],
     'femur': ['femur'],
@@ -135,9 +135,16 @@ LINK_CONSTRAINTS = {
     'iliotibial_tract': dict(status='UNKNOWN', ref='#7882129667', rule='surface presence in seek2 unconfirmed; display only as labelled conditional'),
 }
 
+LABEL_INVENTORY = dict(ref='#7884108594', method='check_input.py find_labels on exact seek2 (QA); name labels only, no geometry',
+    separate_labels_found=dict(pelvis='slots 127/128', sacrum='slot 107', femur='19/40', patella='20/41', tibia='0/21', fibula='1/22'),
+    no_separate_label=['ilium', 'ischium', 'pubis', 'coccyx', 'iliotibial_tract', 'thoracolumbar_fascia', 'sacrotuberous_ligament',
+                       'patellar_ligament'],
+    caveat='absence of a label is not absence in a confluent surface (pelvis mesh presumably carries ilium/ischium/pubis)')
+
 OPEN_CHECKS = [
-    'sacrum, coccyx, thoracolumbar fascia, sacrotuberous ligament, iliotibial tract: presence as surfaces in seek2 not confirmed (Codex #7882818349)',
-    'sacrum/coccyx assumed rigid with pelvis segment in the rig: to be confirmed on the exact build',
+    'sacrum is a SEPARATE mesh (slot 107, #7884108594): its transform vs pelvis 127/128 must be checked before Gmax proximal landmarks are parented; until then treated as pelvis segment by assumption',
+    'coccyx, thoracolumbar fascia, sacrotuberous ligament, iliotibial tract, patellar ligament: no separate labels in seek2 (#7884108594) -> Gmax fascial/ligamentous origin and the ITT branch are conditional, not mounted on a surface',
+    'ilium/ischium/pubis: no separate labels; landmarks refer to regions of the pelvis mesh (Anatomy to mark)',
     'all donor attachments, path points and shapes: UNKNOWN pending Anatomy labels and MRI comparison (MUSCLE-04 rule)',
 ]
 
@@ -145,7 +152,7 @@ OPEN_CHECKS = [
 def build():
     return dict(schema='muscle05.registry.v1', side='right', scope='TEXTBOOK_STRUCTURE_ONLY: no coordinates, no donor attachments, no forces',
                 refs=dict(owner='#7881836379', claude='#7882129667', anatomy=['#7882403374', '#7883154190'], nord='#7882615924'),
-                segments=SEGMENTS, joints={k: list(v) for k, v in JOINTS.items()}, links={k: list(v) for k, v in LINKS.items()}, link_constraints=LINK_CONSTRAINTS,
+                segments=SEGMENTS, joints={k: list(v) for k, v in JOINTS.items()}, links={k: list(v) for k, v in LINKS.items()}, link_constraints=LINK_CONSTRAINTS, label_inventory=LABEL_INVENTORY,
                 structures=STRUCTURES, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
 
 
