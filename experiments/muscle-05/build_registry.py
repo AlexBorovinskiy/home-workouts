@@ -1,0 +1,147 @@
+"""MUSCLE-05 (#3, owner #7881836379, Claude #7882129667, Anatomy #7882403374): machine-readable registry of the first-queue
+right thigh / pelvis structures for the display layer. TEXTBOOK STRUCTURE ONLY: no coordinates, no donor attachments, no forces.
+Every attachment is a named textbook landmark with donor status UNKNOWN until Anatomy labels it on the actual meshes.
+`python3 build_registry.py` writes structures.right.json; `python3 -m unittest test_registry` checks it."""
+import json, os
+
+SOURCES = {
+    'SP_QUAD': 'StatPearls, Thigh Quadriceps Muscle, NBK513334 https://www.ncbi.nlm.nih.gov/books/NBK513334/',
+    'SP_ANT': 'StatPearls, Anterior Thigh Muscles, NBK538425 https://www.ncbi.nlm.nih.gov/books/NBK538425/',
+    'SP_RF': 'StatPearls, Rectus Femoris Muscle https://www.statpearls.com/point-of-care/28274',
+    'SP_HAM': 'StatPearls, Hamstring Muscle, NBK546688 https://www.ncbi.nlm.nih.gov/books/NBK546688/',
+    'SP_POST': 'StatPearls, Posterior Thigh Muscles https://www.statpearls.com/point-of-care/32252',
+    'SP_ADM': 'StatPearls, Thigh Adductor Magnus Muscle, NBK534842 https://www.ncbi.nlm.nih.gov/books/NBK534842/',
+    'SP_GMED': 'StatPearls, Gluteus Medius, NBK557509 https://www.ncbi.nlm.nih.gov/books/NBK557509/',
+    'SP_GMAX': 'StatPearls, Gluteus Maximus Muscle, NBK538193 https://www.ncbi.nlm.nih.gov/books/NBK538193/',
+    'SP_GMIN': 'StatPearls, Gluteus Minimus Muscle https://www.statpearls.com/point-of-care/22327',
+    'EL_BFSH': 'Elsevier Complete Anatomy, Short Head of Biceps Femoris https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/short-head-of-biceps-femoris/20384',
+    'EL_ADM': 'Elsevier Complete Anatomy, Adductor Magnus https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/adductor-magnus/24411',
+    'EL_GMIN': 'Elsevier Complete Anatomy, Gluteus Minimus https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/gluteus-minimus-muscle/23974',
+    'RP_GLUT': 'Radiopaedia, Gluteal muscles https://www.radiopaedia.org/articles/gluteal-muscles',
+}
+
+# Rig segments (rigid bodies of the player) and the bones/soft structures they carry. Tibia and fibula move as ONE segment in the
+# current rig (Anatomy #7881683091: identical transforms within 2e-10 mm). Sacrum/coccyx: ASSUMED carried by the pelvis segment;
+# their presence as separate meshes in seek2 is not confirmed (Codex #7882818349) -> flagged in `open_checks`.
+SEGMENTS = {
+    'pelvis': ['ilium', 'ischium', 'pubis', 'sacrum', 'coccyx', 'thoracolumbar_fascia', 'sacrotuberous_ligament'],
+    'femur': ['femur'],
+    'patella': ['patella'],
+    'leg': ['tibia', 'fibula'],
+}
+JOINTS = {'hip': ('pelvis', 'femur'), 'knee': ('femur', 'leg'), 'patellofemoral': ('femur', 'patella')}
+# Non-joint soft links that carry a route between segments (not bone contacts).
+LINKS = {'patellar_ligament': ('patella', 'leg'), 'iliotibial_tract': ('femur', 'leg')}
+
+U = 'UNKNOWN'
+
+
+def S(id, ru, en, group, muscle, route, joints, proximal, distal, innervation, src, **kw):
+    """route: ordered list of [segment, bone_or_landmark_owner, textbook_landmark]; joints: textbook joints crossed."""
+    d = dict(id=id, side='right', name_ru=ru, name_en=en, group=group, muscle=muscle,
+             route=[dict(segment=s, structure=b, landmark=l) for s, b, l in route],
+             joints_crossed=joints, proximal_textbook=proximal, distal_textbook=distal, innervation_textbook=innervation,
+             sources=src,
+             status=dict(shape_source=U, proximal_attachment_donor=U, distal_attachment_donor=U, path_donor=U,
+                         force_calculation='not_available', activation_display='forbidden_from_length'),
+             anatomy_candidates=[], shared_tendon_with=[], notes=[])
+    d.update(kw); return d
+
+
+STRUCTURES = [
+    S('rf_direct', 'Прямая мышца бедра, прямая головка', 'Rectus femoris, direct (straight) head', 'quadriceps', 'rectus_femoris',
+      [('pelvis', 'ilium', 'anterior inferior iliac spine'), ('patella', 'patella', 'base of patella via quadriceps tendon'),
+       ('leg', 'tibia', 'tibial tuberosity via patellar ligament')], ['hip', 'knee'],
+      'anterior inferior iliac spine', 'quadriceps tendon -> patella -> patellar ligament -> tibial tuberosity', 'femoral nerve',
+      ['SP_RF', 'SP_ANT', 'SP_QUAD'], shared_tendon_with=['rf_reflected', 'vl', 'vm', 'vi'],
+      anatomy_candidates=[dict(ref='#7882403374', zone='patella central cap', status=U, note='RF/VI candidate, laminae not separable from bone')]),
+    S('rf_reflected', 'Прямая мышца бедра, отражённая головка', 'Rectus femoris, reflected (indirect) head', 'quadriceps', 'rectus_femoris',
+      [('pelvis', 'ilium', 'superior acetabular ridge'), ('patella', 'patella', 'base of patella via quadriceps tendon'),
+       ('leg', 'tibia', 'tibial tuberosity via patellar ligament')], ['hip', 'knee'],
+      'superior acetabular ridge', 'conjoined with direct head -> quadriceps tendon', 'femoral nerve', ['SP_RF', 'SP_ANT'],
+      shared_tendon_with=['rf_direct'], notes=['single-head variant reported (SP_RF); display both heads only as conditional volumes']),
+    S('vl', 'Латеральная широкая мышца', 'Vastus lateralis', 'quadriceps', 'vastus_lateralis',
+      [('femur', 'femur', 'proximal lateral femur / lateral lip of linea aspera'), ('patella', 'patella', 'lateral patella via quadriceps tendon'),
+       ('leg', 'tibia', 'tibial tuberosity via patellar ligament')], ['knee'],
+      'proximal lateral femur, lateral lip of linea aspera', 'lateral patella -> patellar ligament -> tibia', 'femoral nerve',
+      ['SP_QUAD', 'SP_ANT'], shared_tendon_with=['rf_direct', 'vm', 'vi'],
+      anatomy_candidates=[dict(ref='#7882403374', zone='patella lateral cap', status=U, note='VL candidate only')]),
+    S('vm', 'Медиальная широкая мышца', 'Vastus medialis', 'quadriceps', 'vastus_medialis',
+      [('femur', 'femur', 'inferior intertrochanteric line / medial lip of linea aspera'), ('patella', 'patella', 'medial base and border of patella'),
+       ('leg', 'tibia', 'tibial tuberosity via patellar ligament')], ['knee'],
+      'inferior intertrochanteric line, medial lip of linea aspera', 'medial base/border of patella -> patellar ligament -> tibia',
+      'femoral nerve', ['SP_ANT', 'SP_QUAD'], shared_tendon_with=['rf_direct', 'vl', 'vi'],
+      anatomy_candidates=[dict(ref='#7882403374', zone='patella medial cap', status=U, note='VM candidate only')]),
+    S('vi', 'Промежуточная широкая мышца', 'Vastus intermedius', 'quadriceps', 'vastus_intermedius',
+      [('femur', 'femur', 'anterior and lateral femoral shaft'), ('patella', 'patella', 'deep layer of quadriceps tendon'),
+       ('leg', 'tibia', 'tibial tuberosity via patellar ligament')], ['knee'],
+      'anterior and lateral surfaces of femoral shaft', 'deep quadriceps tendon -> patella -> patellar ligament -> tibia', 'femoral nerve',
+      ['SP_ANT', 'SP_QUAD'], shared_tendon_with=['rf_direct', 'vl', 'vm'],
+      anatomy_candidates=[dict(ref='#7882403374', zone='patella central cap', status=U, note='RF/VI candidate')]),
+    S('bf_long', 'Двуглавая мышца бедра, длинная головка', 'Biceps femoris, long head', 'hamstrings', 'biceps_femoris',
+      [('pelvis', 'ischium', 'ischial tuberosity (conjoint tendon with semitendinosus)'), ('leg', 'fibula', 'fibular head'),
+       ('leg', 'tibia', 'lateral tibial condyle')], ['hip', 'knee'],
+      'ischial tuberosity, conjoint tendon with semitendinosus', 'fibular head, lateral tibial condyle', 'tibial division of sciatic nerve',
+      ['SP_HAM', 'SP_POST'], shared_tendon_with=['bf_short', 'st']),
+    S('bf_short', 'Двуглавая мышца бедра, короткая головка', 'Biceps femoris, short head', 'hamstrings', 'biceps_femoris',
+      [('femur', 'femur', 'lateral lip of linea aspera / lateral supracondylar line'), ('leg', 'fibula', 'fibular head (common tendon)')], ['knee'],
+      'lateral lip of linea aspera, lateral supracondylar line', 'common biceps tendon -> fibular head', 'common fibular division of sciatic nerve',
+      ['SP_HAM', 'EL_BFSH'], shared_tendon_with=['bf_long'], notes=['may be absent as a normal variant (StatPearls)']),
+    S('st', 'Полусухожильная мышца', 'Semitendinosus', 'hamstrings', 'semitendinosus',
+      [('pelvis', 'ischium', 'ischial tuberosity (conjoint tendon with BF long head)'), ('leg', 'tibia', 'medial tibial surface (pes anserinus)')],
+      ['hip', 'knee'], 'ischial tuberosity', 'medial proximal tibia, pes anserinus', 'tibial division of sciatic nerve',
+      ['SP_HAM', 'SP_POST'], shared_tendon_with=['bf_long']),
+    S('sm', 'Полуперепончатая мышца', 'Semimembranosus', 'hamstrings', 'semimembranosus',
+      [('pelvis', 'ischium', 'ischial tuberosity'), ('leg', 'tibia', 'posteromedial tibial condyle')], ['hip', 'knee'],
+      'ischial tuberosity', 'posteromedial tibial condyle', 'tibial division of sciatic nerve', ['SP_HAM', 'SP_POST']),
+    S('gmax', 'Большая ягодичная мышца', 'Gluteus maximus', 'gluteals', 'gluteus_maximus',
+      [('pelvis', 'ilium', 'posterior ilium; sacrum; thoracolumbar fascia; sacrotuberous ligament'),
+       ('femur', 'femur', 'gluteal tuberosity')], ['hip'],
+      'ilium, sacrum, thoracolumbar fascia, sacrotuberous ligament', 'gluteal tuberosity of femur and iliotibial tract',
+      'inferior gluteal nerve', ['SP_GMAX', 'RP_GLUT'],
+      branches=[dict(id='gmax_itt', distal_textbook='iliotibial tract', via_link='iliotibial_tract', status=U,
+                     note='continuation to the leg via ITT: textbook-contested whether it crosses the knee; not displayed as a knee crosser')],
+      notes=['proximal fan spans several structures: one volume, attachment sub-zones UNKNOWN']),
+    S('gmed', 'Средняя ягодичная мышца', 'Gluteus medius', 'gluteals', 'gluteus_medius',
+      [('pelvis', 'ilium', 'gluteal surface of ilium'), ('femur', 'femur', 'superoposterior and lateral facets of greater trochanter')],
+      ['hip'], 'gluteal surface of ilium', 'superoposterior and lateral facets of greater trochanter', 'superior gluteal nerve',
+      ['SP_GMED', 'RP_GLUT']),
+    S('gmin', 'Малая ягодичная мышца', 'Gluteus minimus', 'gluteals', 'gluteus_minimus',
+      [('pelvis', 'ilium', 'ilium between anterior and inferior gluteal lines'), ('femur', 'femur', 'anterior facet of greater trochanter')],
+      ['hip'], 'ilium between anterior and inferior gluteal lines', 'anterior facet of greater trochanter', 'superior gluteal nerve',
+      ['SP_GMIN', 'EL_GMIN', 'RP_GLUT']),
+    S('am_adductor', 'Большая приводящая, приводящая часть', 'Adductor magnus, adductor (pubofemoral) part', 'adductors', 'adductor_magnus',
+      [('pelvis', 'pubis', 'inferior pubic ramus / ischial ramus'), ('femur', 'femur', 'gluteal tuberosity, linea aspera, medial supracondylar line')],
+      ['hip'], 'inferior pubic ramus, ischial ramus', 'gluteal tuberosity, linea aspera, medial supracondylar line', 'obturator nerve',
+      ['SP_ADM', 'EL_ADM'], notes=['adductor minimus may be a partly separate upper division (variant)']),
+    S('am_ischiocondylar', 'Большая приводящая, седалищно-мыщелковая часть', 'Adductor magnus, ischiocondylar (hamstring) part',
+      'adductors', 'adductor_magnus',
+      [('pelvis', 'ischium', 'inferolateral ischial tuberosity'), ('femur', 'femur', 'adductor tubercle of medial femoral condyle')], ['hip'],
+      'ischial tuberosity', 'adductor tubercle, medial supracondylar line', 'tibial division of sciatic nerve', ['SP_ADM', 'EL_ADM'],
+      notes=['does NOT cross the knee although it ends at the femoral condyle']),
+]
+
+PATH_PROPOSALS = [   # Claude's proposals for later path work; NOT data and not wired anywhere
+    dict(structures=['gmax'], candidate='wrap over ischial tuberosity / greater trochanter in deep hip flexion', status='PROPOSAL'),
+    dict(structures=['rf_direct', 'rf_reflected', 'vl', 'vm', 'vi'], candidate='quadriceps tendon over femoral condyles / trochlea; '
+         'patella keeps its own transform, patellar ligament separate segment', status='PROPOSAL'),
+]
+
+OPEN_CHECKS = [
+    'sacrum, coccyx, thoracolumbar fascia, sacrotuberous ligament, iliotibial tract: presence as surfaces in seek2 not confirmed (Codex #7882818349)',
+    'sacrum/coccyx assumed rigid with pelvis segment in the rig: to be confirmed on the exact build',
+    'all donor attachments, path points and shapes: UNKNOWN pending Anatomy labels and MRI comparison (MUSCLE-04 rule)',
+]
+
+
+def build():
+    return dict(schema='muscle05.registry.v1', side='right', scope='TEXTBOOK_STRUCTURE_ONLY: no coordinates, no donor attachments, no forces',
+                refs=dict(owner='#7881836379', claude='#7882129667', anatomy='#7882403374', nord='#7882615924'),
+                segments=SEGMENTS, joints={k: list(v) for k, v in JOINTS.items()}, links={k: list(v) for k, v in LINKS.items()},
+                structures=STRUCTURES, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
+
+
+if __name__ == '__main__':
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'structures.right.json')
+    with open(out, 'w', encoding='utf-8') as f: json.dump(build(), f, ensure_ascii=False, indent=1); f.write('\n')
+    print(out, len(STRUCTURES), 'structures')
