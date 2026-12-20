@@ -1,0 +1,158 @@
+"""Synthetic tests for cylinder_branch (Nord #7878247776). Fixtures are invented; no anatomy, no forces."""
+import math, unittest
+import numpy as np
+from scipy.spatial.transform import Rotation
+import mtu
+from cylinder_branch import Cylinder, Undefined, length, track, moment_arms, initial_state, _chord_angle, _beta
+
+R = 0.025
+CYL = Cylinder(center=(0, 0, 0), axis=(0, 0, 1), radius=R, side=1)
+P = np.array([0.05, 0.0, 0.0]); Q0 = np.array([0.05, -0.05, 0.0])
+
+
+def rotz(X, ang, z=0.0):
+    c, s = math.cos(ang), math.sin(ang); return np.array([c * X[0] - s * X[1], s * X[0] + c * X[1], X[2] + z])
+
+
+def mtu_len(Pw, Qw, cyl=CYL):
+    w = dict(type='cylinder', center=list(cyl.center), axis=list(cyl.axis), radius=cyl.radius, side=cyl.side, body='b')
+    return mtu._wrap_segment(np.asarray(Pw, float), np.asarray(Qw, float), w, np.eye(4))
+
+
+def th_init(Pw, Qw, k):
+    return _chord_angle(np.asarray(Pw)[:2], np.asarray(Qw)[:2]) + 2 * math.pi * k
+
+
+def chord_clears(p, q):
+    d = q - p; t = np.clip(-(p @ d) / (d @ d), 0, 1); return np.linalg.norm(p + t * d) >= R
+
+
+class Branch(unittest.TestCase):
+    def test_old_cut_t0_is_continuous_with_state(self):
+        # QA fixture: mtu jumps 190.474 -> 50.000 mm across the projection boundary. Tracked in the wrapped class the length is
+        # continuous; tracked in the straight class it is the chord. The class is the caller's explicit choice.
+        h = 1e-6
+        L_mtu_m, _, e1 = mtu_len(P, rotz(Q0, -h)); L_mtu_p, _, e2 = mtu_len(P, rotz(Q0, +h))
+        self.assertTrue(e1 and not e2); self.assertGreater(L_mtu_m - L_mtu_p, 0.14)          # the defect is real in mtu
+        for k in (0, 1):
+            stages = [(P, rotz(Q0, a)) for a in (-2 * h, -h, 0, h, 2 * h)]
+            st = track(CYL, stages, th_init(*stages[0], k))
+            Ls = [s[0] for s in st]
+            self.assertLess(max(abs(b - a) for a, b in zip(Ls, Ls[1:])), 1e-6)
+        self.assertAlmostEqual(track(CYL, [(P, rotz(Q0, -h))], th_init(P, rotz(Q0, -h), 1))[0][0], L_mtu_m, delta=1e-9)
+
+    def test_both_projection_boundaries(self):
+        # Find mtu's actual cuts (jumps > 1 mm while the chord clears the cylinder) for |p| < |q| and |p| > |q|, classify the
+        # boundary by the line projection t of the straight side, then track THROUGH the cut in the class mtu used before it.
+        found = {0: 0, 1: 0}
+        for Pw, Qw in ((P, Q0), (Q0, P), (np.array([0.03, 0.02, 0.0]), np.array([0.09, -0.03, 0.0])),
+                       (np.array([0.09, -0.03, 0.0]), np.array([0.03, 0.02, 0.0]))):
+            angs = np.linspace(-3.0, 3.0, 6001)
+            Ls = []; Es = []
+            for a in angs: L, _, e = mtu_len(Pw, rotz(Qw, a)); Ls.append(L); Es.append(e)
+            for i in np.where(np.abs(np.diff(Ls)) > 1e-3)[0]:
+                j = i if not Es[i] else i + 1                      # straight side of the cut
+                p, q = Pw[:2], rotz(Qw, angs[j])[:2]; d = q - p; t = -(p @ d) / (d @ d)
+                if not chord_clears(p, q): continue
+                end = 0 if abs(t) < abs(t - 1) else 1
+                k_side = i if Es[i] else i + 1                      # wrapped side: its class
+                pw, qw = Pw[:2], rotz(Qw, angs[k_side])[:2]; phi = _chord_angle(pw, qw)
+                th = phi + 2 * math.pi * (1 if CYL.side > 0 and phi < 0 else 0)
+                stages = [(Pw, rotz(Qw, a)) for a in np.linspace(angs[k_side], angs[j], 41)]
+                st = track(CYL, stages, th_init(*stages[0], round((th - _chord_angle(stages[0][0][:2], stages[0][1][:2])) / (2 * math.pi))))
+                dL = np.abs(np.diff([x[0] for x in st])); self.assertLess(dL.max(), 2 * R * (angs[1] - angs[0]) / 40 + 1e-12)
+                self.assertGreater(abs(Ls[i + 1] - Ls[i]), 1e-3); found[end] += 1
+        self.assertGreater(found[0], 0); self.assertGreater(found[1], 0)
+
+    def test_true_tangency_is_c1(self):
+        # rotate Q so |theta| passes beta in the class where the chord becomes tangent: L and dL/dq continuous
+        p, q = P[:2], Q0[:2]; beta = _beta(p, q, R)[0]; phi = _chord_angle(p, q)
+        Qs = lambda a: rotz(Q0, a); th0 = phi                      # phi = -0.785 (cw); move Q ccw -> theta grows to +beta
+        a_tan = beta - phi
+        angs = a_tan + np.array([-2e-4, -1e-4, 1e-4, 2e-4])
+        # a cw-negative start would cross 0; track from phi with small steps
+        grid = np.concatenate([np.linspace(0, a_tan - 3e-4, 80), angs])
+        st = track(CYL, [(P, Qs(a)) for a in grid], th0)
+        L = {a: s[0] for a, s in zip(grid, st)}; e = {a: s[1] for a, s in zip(grid, st)}
+        self.assertFalse(e[angs[1]]); self.assertTrue(e[angs[2]])
+        dl = (L[angs[1]] - L[angs[0]]) / 1e-4; dr = (L[angs[3]] - L[angs[2]]) / 1e-4
+        mid = (L[angs[2]] - L[angs[1]]) / 2e-4
+        self.assertLess(abs(mid - dl), 2e-5); self.assertLess(abs(mid - dr), 2e-5)   # continuous (no jump across the tangent)
+        self.assertLess(abs(dr - dl), 2e-5)                           # C1 within discretisation
+
+    def test_chord_clearance_equals_class_rule(self):
+        rng = np.random.default_rng(7)
+        for _ in range(4000):
+            p = rng.uniform(-0.1, 0.1, 2); q = rng.uniform(-0.1, 0.1, 2)
+            if min(np.linalg.norm(p), np.linalg.norm(q)) <= R * 1.001: continue
+            phi = _chord_angle(p, q); beta = _beta(p, q, R)[0]
+            if abs(abs(phi) - beta) < 1e-9: continue
+            self.assertEqual(chord_clears(p, q), abs(phi) < beta)
+
+    def test_matches_mtu_away_from_its_cut(self):
+        rng = np.random.default_rng(3); n = 0
+        for _ in range(3000):
+            Pw = np.r_[rng.uniform(-0.1, 0.1, 2), rng.uniform(-0.05, 0.05)]; Qw = np.r_[rng.uniform(-0.1, 0.1, 2), rng.uniform(-0.05, 0.05)]
+            p, q = Pw[:2], Qw[:2]
+            if min(np.linalg.norm(p), np.linalg.norm(q)) <= R * 1.01: continue
+            d = q - p; t = -(p @ d) / (d @ d)
+            if not (0.01 < t < 0.99): continue                     # mtu's own selection is valid only inside its projection interval
+            Lm, _, em = mtu_len(Pw, Qw); phi = _chord_angle(p, q); beta = _beta(p, q, R)[0]
+            # mtu class: wrapped side +1 when it engages; straight otherwise
+            if em: th = phi if phi >= beta else phi + 2 * math.pi
+            else: th = phi
+            Lb, eb = length(CYL, Pw, Qw, th)
+            self.assertEqual(eb, em); self.assertAlmostEqual(Lb, Lm, delta=1e-12); n += 1
+        self.assertGreater(n, 300)
+
+    def test_forbidden_side_contact_is_undefined(self):
+        phi = _chord_angle(P[:2], Q0[:2])   # cw, -0.785; rotating Q cw makes theta -> -beta on side -1, forbidden for side +1
+        with self.assertRaises(Undefined) as cm:
+            track(CYL, [(P, rotz(Q0, -a)) for a in np.linspace(0, 1.6, 60)], phi)
+        self.assertEqual(cm.exception.reason, 'FORBIDDEN_SIDE_CONTACT')
+        cyl_m = Cylinder(center=(0, 0, 0), axis=(0, 0, 1), radius=R, side=-1)    # same motion is admissible on side -1
+        st = track(cyl_m, [(P, rotz(Q0, -a)) for a in np.linspace(0, 1.6, 60)], phi)
+        self.assertTrue(st[-1][1])
+
+    def test_inconsistent_or_missing_initial_class(self):
+        phi = _chord_angle(P[:2], Q0[:2])
+        for bad in (phi + 1.0, phi + math.pi, float('nan')):
+            with self.assertRaises(Undefined): initial_state(CYL, P, Q0, bad)
+        self.assertEqual(initial_state(CYL, P, Q0, phi), phi)
+
+    def test_atomic_refusal_and_step_limit(self):
+        phi = _chord_angle(P[:2], Q0[:2]); stages = [(P, rotz(Q0, a)) for a in (0, 0.01, 0.02, 1.2, 1.21)]
+        with self.assertRaises(Undefined) as cm: track(CYL, stages, phi)
+        self.assertEqual((cm.exception.reason, cm.exception.index), ('UNRESOLVED_STEP', 3))
+
+    def test_endpoint_inside(self):
+        with self.assertRaises(Undefined) as cm: track(CYL, [(np.array([0.02, 0, 0]), Q0)], 0.0)
+        self.assertEqual(cm.exception.reason, 'ENDPOINT_ON_OR_INSIDE')
+
+    def test_rigid_invariance(self):
+        T = Rotation.from_rotvec([0.31, -0.77, 0.22]).as_matrix(); o = np.array([0.8, -1.2, 0.3])
+        cyl2 = Cylinder(center=tuple(o), axis=tuple(T @ [0, 0, 1]), radius=R, side=1)
+        angs = np.linspace(-0.02, 0.02, 9)
+        for k in (0, 1):
+            th0 = th_init(P, rotz(Q0, angs[0]), k)
+            a = track(CYL, [(P, rotz(Q0, x, 0.01)) for x in angs], th0)
+            b = track(cyl2, [(T @ P + o, T @ rotz(Q0, x, 0.01) + o) for x in angs], th0)
+            np.testing.assert_allclose([s[0] for s in a], [s[0] for s in b], atol=1e-12)
+            self.assertEqual([s[1] for s in a], [s[1] for s in b])
+
+    def test_moment_arm_analytic_and_tangency_bracket(self):
+        phi = _chord_angle(P[:2], Q0[:2]); dz = 0.02
+        pose = lambda q: (P, rotz(Q0, q, dz))
+        res = moment_arms(CYL, pose, [-0.01, 0.0, 0.01], th_init(*pose(-0.01), 1))
+        p, q = P[:2], Q0[:2]; beta, rp, rq = _beta(p, q, R)
+        for x, r in zip([-0.01, 0.0, 0.01], res):
+            th = phi + 2 * math.pi + x; lxy = math.sqrt(rp * rp - R * R) + math.sqrt(rq * rq - R * R) + R * (th - beta)
+            self.assertAlmostEqual(r['r'], -lxy * R / math.hypot(lxy, dz), delta=1e-9)
+        a_tan = beta - phi
+        with self.assertRaises(Undefined) as cm:
+            moment_arms(CYL, pose, list(np.linspace(0, a_tan, 200)), phi)
+        self.assertEqual(cm.exception.reason, 'TANGENCY_BRACKET')
+
+
+if __name__ == '__main__':
+    unittest.main()
