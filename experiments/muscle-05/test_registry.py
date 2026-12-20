@@ -65,6 +65,10 @@ class Registry(unittest.TestCase):
         self.assertEqual(set(seg_path(J, {}, 'pelvis', 'femur')), {'hip'})        # AM ischiocondylar: hip only despite condyle
         self.assertEqual(set(seg_path(J, {}, 'pelvis', 'leg')), {'hip', 'knee'})
 
+    def test_every_link_has_constraint(self):
+        self.assertEqual(set(self.R['links']), set(self.R['link_constraints']))
+        self.assertIn('straight', self.R['link_constraints']['patellar_ligament']['rule'])
+
     def test_biarticular_set(self):
         bi = {s['id'] for s in self.R['structures'] if set(s['joints_crossed']) == {'hip', 'knee'}}
         self.assertEqual(bi, {'rf_direct', 'rf_reflected', 'bf_long', 'st', 'sm'})

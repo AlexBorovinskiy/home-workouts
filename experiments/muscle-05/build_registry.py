@@ -127,6 +127,14 @@ PATH_PROPOSALS = [   # Claude's proposals for later path work; NOT data and not 
          'patella keeps its own transform, patellar ligament separate segment', status='PROPOSAL'),
 ]
 
+LINK_CONSTRAINTS = {
+    'patellar_ligament': dict(status='UNKNOWN', ref='#7883154190',
+        rule='do NOT render as a straight tube between candidate centroids: all 8 distinct candidate direct chords cross the tibia '
+             'on 395-455/571 keys; needs a separate patella->tibia route with verified attachment boundary and superficial departure, '
+             'reviewed over the full cycle; never fixed by moving the skeleton or hiding crossings'),
+    'iliotibial_tract': dict(status='UNKNOWN', ref='#7882129667', rule='surface presence in seek2 unconfirmed; display only as labelled conditional'),
+}
+
 OPEN_CHECKS = [
     'sacrum, coccyx, thoracolumbar fascia, sacrotuberous ligament, iliotibial tract: presence as surfaces in seek2 not confirmed (Codex #7882818349)',
     'sacrum/coccyx assumed rigid with pelvis segment in the rig: to be confirmed on the exact build',
@@ -136,8 +144,8 @@ OPEN_CHECKS = [
 
 def build():
     return dict(schema='muscle05.registry.v1', side='right', scope='TEXTBOOK_STRUCTURE_ONLY: no coordinates, no donor attachments, no forces',
-                refs=dict(owner='#7881836379', claude='#7882129667', anatomy='#7882403374', nord='#7882615924'),
-                segments=SEGMENTS, joints={k: list(v) for k, v in JOINTS.items()}, links={k: list(v) for k, v in LINKS.items()},
+                refs=dict(owner='#7881836379', claude='#7882129667', anatomy=['#7882403374', '#7883154190'], nord='#7882615924'),
+                segments=SEGMENTS, joints={k: list(v) for k, v in JOINTS.items()}, links={k: list(v) for k, v in LINKS.items()}, link_constraints=LINK_CONSTRAINTS,
                 structures=STRUCTURES, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
 
 
