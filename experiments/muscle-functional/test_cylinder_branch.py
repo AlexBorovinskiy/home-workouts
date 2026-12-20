@@ -4,6 +4,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 import mtu
 from cylinder_branch import Cylinder, Undefined, length, track, moment_arms, initial_state, _chord_angle, _beta
+from cylinder_branch import AffineMotion, track_certified, moment_arms_certified
 
 R = 0.025
 CYL = Cylinder(center=(0, 0, 0), axis=(0, 0, 1), radius=R, side=1)
@@ -152,6 +153,102 @@ class Branch(unittest.TestCase):
         with self.assertRaises(Undefined) as cm:
             moment_arms(CYL, pose, list(np.linspace(0, a_tan, 200)), phi)
         self.assertEqual(cm.exception.reason, 'TANGENCY_BRACKET')
+
+
+def qa_pair(Rr, delta, f, side):
+    """QA #7880374576 construction: both endpoints rotated by delta about the axis; midpoint chord clearance d cos(delta/2) - R."""
+    d = Rr * (1 + f * (1 / math.cos(delta / 2) - 1))
+    Pa, Qa = np.array([-2 * Rr, d, 0.0]), np.array([2 * Rr, d, 0.3 * Rr])
+    if side < 0: Pa, Qa = Qa, Pa
+    return Pa, Qa, rotz(Pa, delta), rotz(Qa, delta)
+
+
+class Certified(unittest.TestCase):
+    """Nord #7880463587: sampled-only vs certified support for an explicitly declared piecewise-affine motion."""
+
+    def test_sampled_results_are_labelled_and_consumer_refused(self):
+        pose = lambda q: (P, rotz(Q0, -0.4 - q, 0.01))
+        r = moment_arms(CYL, pose, [0.0], th_init(*pose(0.0), 1))[0]
+        self.assertEqual((r['support'], r['certified']), ('sampled', False))
+        with self.assertRaises(Undefined) as cm: moment_arms(CYL, pose, [0.0], th_init(*pose(0.0), 1), require_certified=True)
+        self.assertEqual(cm.exception.reason, 'UNCERTIFIED_SUPPORT')
+
+    def test_qa_hidden_interval_contact(self):
+        for side in (1, -1):
+            for Rr in (.02, .05, .1):
+                for delta in (.3, .5, .7):
+                    for f, safe in ((.25, 0), (.5, 0), (.75, 0), (1.25, 1), (1.5, 1), (1.75, 1)):
+                        Pa, Qa, Pb, Qb = qa_pair(Rr, delta, f, side); cyl = Cylinder((0, 0, 0), (0, 0, 1), Rr, side)
+                        th0 = th_init(Pa, Qa, 0); m = AffineMotion([(0, Pa, Qa), (1, Pb, Qb)])
+                        track(cyl, [(Pa, Qa), (Pb, Qb)], th0)            # sampled: blind, as QA showed
+                        if safe: self.assertFalse(track_certified(cyl, m, [0, 1], th0)[-1][1])
+                        else:
+                            with self.assertRaises(Undefined) as cm: track_certified(cyl, m, [0, 1], th0)
+                            self.assertEqual((cm.exception.reason, cm.exception.index), ('FORBIDDEN_SIDE_CONTACT', 1))
+                        # permitted side: the engagement is legal for the track, the stage end is free again
+                        cylm = Cylinder((0, 0, 0), (0, 0, 1), Rr, -side)
+                        self.assertFalse(track_certified(cylm, m, [0, 1], th0)[-1][1])
+
+    def test_qa_bracket_witness_and_controls(self):
+        for flip in (0, 1):
+            for side in (1, -1):
+                for Rr in (.02, .05, .1):
+                    for delta in (.2, .3, .4):
+                        for f in (.25, .5, .75, 1.25, 1.5, 1.75):
+                            Pa, Qa, Pb, Qb = qa_pair(Rr, delta, f, side)
+                            cyl = Cylinder((0, 0, 0), (0, 0, 1), Rr, -side if flip else side)
+                            pose = lambda q: (Pa + (q - .0003) / .0007 * (Pb - Pa), Qa + (q - .0003) / .0007 * (Qb - Qa))
+                            m = AffineMotion([(-0.002, *pose(-0.002)), (0.002, *pose(0.002))]); th0 = th_init(*pose(0.0), 0)
+                            rs = moment_arms(cyl, pose, [0.0], th0)[0]['r']      # sampled: accepted in all cases
+                            if f > 1:
+                                rc = moment_arms_certified(cyl, m, [0.0], th0)[0]
+                                self.assertTrue(rc['certified']); self.assertAlmostEqual(rc['r'], rs, delta=1e-10)
+                            else:
+                                with self.assertRaises(Undefined) as cm: moment_arms_certified(cyl, m, [0.0], th0)
+                                self.assertEqual(cm.exception.reason, 'TANGENCY_BRACKET' if flip else 'FORBIDDEN_SIDE_CONTACT')
+
+    def test_certified_matches_sampled_on_regular_motion(self):
+        # wrapped (k=1), more than one turn (k=2), free, and a permitted tangency crossing; forward and reverse stage order
+        for k, a0, a1 in ((1, 0.3, 1.2), (2, 0.3, 1.2), (0, -1.5, -1.0), (0, 0.6, -0.6)):
+            angs = np.linspace(a0, a1, 7)
+            knots = [(float(i), P, rotz(Q0, -a, 0.002 * i)) for i, a in enumerate(angs)]
+            m = AffineMotion(knots); qs = np.linspace(0, 6, 25)
+            for order in (qs, qs[::-1]):
+                th0 = th_init(*m.pose(order[0]), k)
+                a = track(CYL, [m.pose(q) for q in order], th0); b = track_certified(CYL, m, order, th0)
+                for x, y in zip(a, b):
+                    self.assertAlmostEqual(x[0], y[0], delta=1e-12); self.assertEqual(x[1], y[1]); self.assertAlmostEqual(x[2], y[2], delta=1e-12)
+
+    def test_certified_arms_inside_segments_and_knot_refusal(self):
+        m = AffineMotion([(-0.1, P, rotz(Q0, -0.3, 0.0)), (0.1, P, rotz(Q0, -0.9, 0.004))])
+        th0 = th_init(*m.pose(-0.05), 1)
+        a = moment_arms(CYL, m.pose, [-0.05, 0.0, 0.05], th0); b = moment_arms_certified(CYL, m, [-0.05, 0.0, 0.05], th0)
+        for x, y in zip(a, b): self.assertAlmostEqual(x['r'], y['r'], delta=1e-12)
+        m2 = AffineMotion([(-0.1, P, rotz(Q0, -0.3)), (0.0, P, rotz(Q0, -0.6)), (0.1, P, rotz(Q0, -1.2))])
+        with self.assertRaises(Undefined) as cm: moment_arms_certified(CYL, m2, [-0.05, 0.0], th_init(*m2.pose(-0.05), 1))
+        self.assertEqual((cm.exception.reason, cm.exception.index), ('BRACKET_CROSSES_KNOT', 1))
+        with self.assertRaises(Undefined) as cm: track_certified(CYL, m2, [0.05, 0.2], th_init(*m2.pose(0.05), 1))
+        self.assertEqual(cm.exception.reason, 'OUTSIDE_SUPPORTED_MOTION')
+
+    def test_hidden_endpoint_entry(self):
+        # endpoint stays outside at both samples, dips inside the cylinder in between (azimuth step 0.4 < pi/4)
+        Pa = rotz(np.array([1.01 * R, 0, 0]), -0.2); Pb = rotz(np.array([1.01 * R, 0, 0]), 0.2); Qf = np.array([0.0, -0.08, 0.0])
+        th0 = th_init(Pa, Qf, 0); m = AffineMotion([(0, Pa, Qf), (1, Pb, Qf)]); cyl = Cylinder((0, 0, 0), (0, 0, 1), R, -1)
+        track(cyl, [(Pa, Qf), (Pb, Qf)], th0)
+        with self.assertRaises(Undefined) as cm: track_certified(cyl, m, [0, 1], th0)
+        self.assertEqual(cm.exception.reason, 'ENDPOINT_ON_OR_INSIDE')
+
+    def test_exact_grazing_is_refused_not_guessed(self):
+        Pa, Qa, Pb, Qb = qa_pair(0.05, 0.5, 1.0, 1); cyl = Cylinder((0, 0, 0), (0, 0, 1), 0.05, 1)
+        with self.assertRaises(Undefined) as cm: track_certified(cyl, AffineMotion([(0, Pa, Qa), (1, Pb, Qb)]), [0, 1], th_init(Pa, Qa, 0))
+        self.assertIn(cm.exception.reason, ('FORBIDDEN_SIDE_CONTACT', 'UNCERTIFIED_INTERVAL'))
+
+    def test_certified_atomic_and_retry_identical(self):
+        Pa, Qa, Pb, Qb = qa_pair(0.05, 0.5, 0.5, 1); cyl = Cylinder((0, 0, 0), (0, 0, 1), 0.05, 1)
+        m = AffineMotion([(0, Pa, Qa), (1, Pa, Qa), (2, Pb, Qb), (3, Pb, Qb)]); th0 = th_init(Pa, Qa, 0)
+        with self.assertRaises(Undefined) as cm: track_certified(cyl, m, [0, 0.5, 1, 1.1, 2, 3], th0)
+        self.assertEqual((cm.exception.reason, cm.exception.index), ("FORBIDDEN_SIDE_CONTACT", 4))   # contact for q in ~(1.16, 1.84)
+        self.assertEqual(track_certified(cyl, m, [0, 0.5, 1], th0), track_certified(cyl, m, [0, 0.5, 1], th0))
 
 
 if __name__ == '__main__':
