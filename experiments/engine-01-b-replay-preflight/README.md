@@ -1,12 +1,136 @@
 # ENGINE-01 · Какие входы seek2 B можно сверить до переноса
 
-> **Обновление 20.12.2026.** [Независимая QA](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7895676448)
-> уже подтвердила 42/42 нижних слотов B и ID правой цепи. Повторять эту сверку не требуется.
-> [Регистрация правой цепи](REGISTRATION.md) описывает слоты 128, 19 и 0,
-> исходные системы координат и недостающие определения родителей и нейтрали.
-> Ниже сохранены результаты и команды первоначального прогона `e396eb7`.
+> **Обновление 20.12.2026.** После [аудита регистрации](REGISTRATION.md)
+> производитель уточнил нейтраль и связь для пары 19 → 0.
+> [Задача QA](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7896693536)
+> ограничена этой парой. Остальные вопросы регистрации остаются открытыми.
+
+## QA · Правая пара 19 → 0
+
+**Подготовлен [pair.py](pair.py). Прогон на B не выполнялся.** В
+[ответе производителя][pair-author] на [запрос о регистрации][pair-request]
+подтверждены `parentId(tibia-r) = femur-r`, `N₁₉ = I`, `N₀ = J.A0[0]`
+в координатах донора. Ответ от 20.12.2026 23:22:20 UTC, SHA-256 строки
+`body` из GitHub API в UTF-8 без нормализации
+`2c3c91422dd85e03f4c785415c42e9ac2664cf2d9b2c0851f87cd021402882c2`.
+
+[QA подтвердила тождество 42 рядов][pair-qa]. В этой проверке мировая матрица
+бедра на каждом ключе задаётся извне слотом 19 точного B. Это граница расчёта
+двух звеньев. Родитель бедра, нейтраль таза 128 и корень модели B остаются
+`UNKNOWN`. [Относительное движение таза и крестца][pair-pelvis] допускает
+произвольное постоянное смещение локальной системы. [Маршрут KB][pair-kb]
+сохраняет эту границу.
+
+### Запуск в уже разрешённой среде
+
+Из корня данной ветки нужны Python 3.10+, NumPy и Node.js с поддержкой
+`--input-type=module`. Используйте существующие проверенные локальные входы.
+Скрипт не обращается к сети, не распаковывает файлы на диск и не запускает
+код из входных деревьев или архива. Достаточно исходных байтов перечисленных
+файлов с сохранением путей. Папки с данными остаются за пределами репозитория.
+
+| Аргумент | Обязательный источник |
+| --- | --- |
+| `G` | `52660aa992b9c9d488b968d9b26e6b4e219cdadf`. В `experiments/ankle-recalibration` нужны 16 исходников из `CODE` и `results/squat_frames_glideBs3par.json` (blob `643b9b0ca99fe01cfcf00577054637bb0aa9ea2f`). |
+| `D` | [seek2][pair-seek] `6cce7c4bc7c740054083758b78b2b685918fd142`. В `shoulder/` нужны `par_sources.json`, `par_binding.json`, `par_coupled.py`, `par_seek_camera.py`, `par_seek_batch.py`. |
+| `ATLAS_TRACK` | Исходный `ct-ankle-atlas-track.json` из `89238d8e1c87b0c94fe23db3c7b277b44e0b4265`. [Манифест атласа][pair-atlas] задаёт `trackSha256` и `positionsSha256` правой большеберцовой. |
+| `DATA_SYM` | Каталог производителя с `atlas-data.json`, `tibia_r.npy`, `ct-knee.json`. Для последнего нужен `reportSha256` из [манифеста колена][pair-knee] `cb860438a6498595b1bd66e86429b87ef08df60e`. |
+| `SEEK2` | Оригинальный ZIP seek2, 56 131 164 байта, SHA-256 `989b902c38ae54068daf6f3a9fe6e9b2b6b770f5a2c3c47391a8ef7b12086222`. Проверяются 25 уникальных членов, CRC, SHA-256 B, его схема, привязка к производителю, таблица экземпляров и шкала ключей. |
+
+```sh
+set -eu
+umask 077
+python3 -I -B experiments/engine-01-b-replay-preflight/pair.py \
+  "$G" "$D" "$ATLAS_TRACK" "$DATA_SYM" "$SEEK2"
+```
+
+### Откуда берутся нейтраль и поворот
+
+1. [Исходный атлас][pair-atlas-build] сохраняет порядок костей. [Подготовка][pair-prepare]
+   и [построение data_sym][pair-sym] сохраняют правую сторону. Весь объект
+   `sides.r` после удаления встроенных буферов должен совпасть с эталонным треком.
+   По [atlas_frame][pair-common] → [Joint.A0][pair-joint] → [Leg.A0][pair-leg]
+   выбирается `matrices[0]` единственного кадра **нулевого угла атласа**
+   в `motions.ankle.frames`. Ключ 0 приседа в этом выборе не участвует.
+2. Правые `kc, ka` берутся из `sides.r.centerM` и `sides.r.axis` отчёта колена.
+   Для `TAX` сверяются порядок, тип и хеш исходных байтов `tibia_r.npy`.
+   [Код производителя][pair-tax] использует разность средних точек верхней
+   и нижней полос по 30 мм вдоль локальной Y. В [tib_dir][pair-tib] передаётся
+   единичное преобразование. Дополнительного поворота оси через A0 нет.
+3. [Экспортёр][pair-angles] сохраняет оба угла в градусах из той же строки
+   расчёта. [state2][pair-state] задаёт порядок активных вращений, а
+   [world3][pair-world] — общее преобразование `W` до применения `STANCE`.
+   Значения `Δ₀` для всех 571 ключей рассчитываются до открытия B. В мировых матрицах
+   используются метры, оси +X вперёд, +Y вверх, +Z вправо, запись по столбцам.
+
+```text
+Rf(t)  = rot(TAX, kc, tibial_rotation_deg) · rot(ka, kc, −knee_flex_deg)
+W₁₉(t) = STANCE · W(t) · Rf(t)       W₀(t) = STANCE · W(t) · A0[0]
+B₀     = inv(N₁₉) · N₀ = A0[0]      Δ₀(t) = inv(Rf(t))
+Ŵ₀(t)  = Ŵ₁₉(t) · Δ₀(t) · B₀
+```
+
+[Закреплённый ENGINE][pair-engine] `63a1954bfad0e5ec25b329adfa90b109fb534c81` получает
+две матрицы через `bindRig` и по одному источнику на звено через
+`composeMatrixPose`. Исходный слот 0 служит только эталоном сравнения.
+Извлечение `Δ₀` из тех же двух мировых матриц проверило бы лишь обратимость
+формата и API. Такого резервного режима здесь нет. Проверка зависит от
+исходных углов и измеренного положения бедра. Физика, полный FK, интерполяция,
+плеер и приёмка поставки A остаются за её пределами.
+
+### Результат и границы проверки
+
+При ошибке входа или расчёта скрипт возвращает код 2, `BLOCKED` и `residuals: null`.
+Код 0 с `MEASURED` означает получение чисел, `verdict` остаётся `null`.
+Передайте только идентификаторы версий и прогона, количество ключей и агрегаты.
+В `anchor` проверяется сохранение внешнего положения бедра, в `prediction` —
+ошибка предсказанной позы голени. Для каждого звена `maxAbs` — максимум
+по 571 × 16 коэффициентам, `maxTranslationM` — максимальная евклидова
+ошибка переноса в метрах. Оба индекса соответствуют первому ключу максимума,
+нумерация с нуля. Сохраняется исходный ключ удержания 285 с 2 до 2,5 с.
+Критерий приёмки определяет Lead.
+
+В Cloud проверены синтаксис Python и JavaScript, импорт исходного ENGINE,
+21 открытый файл `G` и `D` и отказы при 21 поочерёдной подмене файла.
+При отсутствии ряда ног запуск остановился до чтения регистрации как в обычном
+режиме, так и с `-O`. Также отклонены отсутствующий и изменённый `check.py`,
+изменённые ядро и библиотека, посторонний открытый файл вместо трека или ZIP.
+Использованы Python 3.12.14 и Node.js 24.22.3. Без приватных входов позы
+не рассчитывались.
+
+Для независимой сверки QA может взять начало и концы трёх единичных осей
+локальной системы голени и перенести их через `A0[0]` в систему донора.
+Затем вокруг `kc` применить поворот на `−tibial_rotation_deg` по `TAX`,
+следом на `+knee_flex_deg` по `ka`, после чего перенести точки через
+исходную позу бедра. Разности с преобразованным началом дают столбцы
+ориентации. Сопоставить остатки на тех же ключах, оставив координаты
+в разрешённой среде.
+
+[pair-author]: https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7896611407
+[pair-request]: https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7896011574
+[pair-qa]: https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7895676448
+[pair-pelvis]: https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7896581268
+[pair-kb]: https://github.com/AlexBorovinskiy/home-workouts/blob/6cf140ebeb224137b9eea9fd35cc1a69cd11af19/knowledge/ROUTING.md#L6
+[pair-seek]: https://github.com/AlexBorovinskiy/home-workouts/blob/6cce7c4bc7c740054083758b78b2b685918fd142/shoulder/par_seek_batch.py#L41-L55
+[pair-atlas]: https://github.com/AlexBorovinskiy/home-workouts/blob/89238d8e1c87b0c94fe23db3c7b277b44e0b4265/source.json
+[pair-knee]: https://github.com/AlexBorovinskiy/home-workouts/blob/cb860438a6498595b1bd66e86429b87ef08df60e/source.json
+[pair-atlas-build]: https://github.com/AlexBorovinskiy/home-workouts/blob/a95cfbb52624b94b3d7b365146665fa5660944e3/qa/build-ct-ankle-atlas.mjs#L32-L66
+[pair-prepare]: https://github.com/AlexBorovinskiy/home-workouts/blob/52660aa992b9c9d488b968d9b26e6b4e219cdadf/experiments/ankle-recalibration/analysis/prepare_data.py#L4-L11
+[pair-sym]: https://github.com/AlexBorovinskiy/home-workouts/blob/52660aa992b9c9d488b968d9b26e6b4e219cdadf/experiments/ankle-recalibration/analysis/build_sym.py#L14-L61
+[pair-common]: https://github.com/AlexBorovinskiy/home-workouts/blob/52660aa992b9c9d488b968d9b26e6b4e219cdadf/experiments/ankle-recalibration/analysis/common.py#L4-L14
+[pair-joint]: https://github.com/AlexBorovinskiy/home-workouts/blob/52660aa992b9c9d488b968d9b26e6b4e219cdadf/experiments/ankle-recalibration/analysis/sweep.py#L4-L10
+[pair-leg]: https://github.com/AlexBorovinskiy/home-workouts/blob/52660aa992b9c9d488b968d9b26e6b4e219cdadf/experiments/ankle-recalibration/analysis/stance.py#L19-L23
+[pair-tax]: https://github.com/AlexBorovinskiy/home-workouts/blob/52660aa992b9c9d488b968d9b26e6b4e219cdadf/experiments/ankle-recalibration/analysis/clinical.py#L4-L10
+[pair-tib]: https://github.com/AlexBorovinskiy/home-workouts/blob/52660aa992b9c9d488b968d9b26e6b4e219cdadf/experiments/ankle-recalibration/analysis/stance.py#L40-L42
+[pair-angles]: https://github.com/AlexBorovinskiy/home-workouts/blob/52660aa992b9c9d488b968d9b26e6b4e219cdadf/experiments/ankle-recalibration/analysis/export_frames.py#L39-L56
+[pair-state]: https://github.com/AlexBorovinskiy/home-workouts/blob/52660aa992b9c9d488b968d9b26e6b4e219cdadf/experiments/ankle-recalibration/analysis/squat_sym.py#L19-L45
+[pair-world]: https://github.com/AlexBorovinskiy/home-workouts/blob/52660aa992b9c9d488b968d9b26e6b4e219cdadf/experiments/ankle-recalibration/analysis/chain3.py#L92-L94
+[pair-engine]: https://github.com/AlexBorovinskiy/home-workouts/blob/63a1954bfad0e5ec25b329adfa90b109fb534c81/motion-core/kinematics.mjs#L20-L124
 
 ## Первоначальная проверка открытых рядов
+
+Далее сохранены результаты и команды первоначального прогона `e396eb7`.
+Сверка нижних слотов [уже выполнена QA][pair-qa]. Повторять её не требуется.
 
 **Измерены только открытые строки производителя.** На трёх исходных рядах
 воспроизведён хеш шкалы времени. Для двух правых костей получены независимые
