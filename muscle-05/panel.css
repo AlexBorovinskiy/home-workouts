@@ -1,0 +1,31 @@
+.m05{color:#eaf1fa;display:grid;gap:.55rem;margin:0 0 .75rem;line-height:1.28}
+.m05 button{border:1px solid #475972;background:#172439;color:#c2d0e5;border-radius:.54rem;cursor:pointer;font:inherit;line-height:1.2;padding:.45rem .65rem;min-height:2.55rem;font-weight:550}
+.m05 button:hover{border-color:#9cbece;background:#253c55;color:#fff}
+.m05 button:focus-visible{outline:3px solid #f1c182;outline-offset:3px;z-index:2}
+.m05 button[aria-pressed=true]{color:#10262d;background:#a5e5d8;border-color:#a5e5d8}
+.m05 button:disabled{opacity:.6;cursor:default}
+.m05-bar,.m05-foot,.m05-groups,.m05-views,.m05-head{display:flex;align-items:stretch;gap:.35rem}
+.m05-bar,.m05-foot{justify-content:space-between;align-items:center;flex-wrap:wrap}
+.m05-groups,.m05-views{flex:auto}
+.m05-groups button,.m05-views button{flex:auto}
+.m05-heads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .7rem}
+.m05-head{gap:0}
+.m05-head button:first-child{border-radius:.5rem 0 0 .5rem;flex:auto;text-align:left;display:flex;align-items:center;gap:.6rem;font-weight:540}
+.m05-head button:first-child::before{content:"";width:.85rem;height:.85rem;background:var(--swatch);border:1px solid #fff4;box-sizing:border-box;border-radius:50%;flex:none}
+.m05-head button[aria-pressed=false]:first-child::before{background:none;border-color:var(--swatch);border-width:2px}
+.m05-head button[aria-pressed=true]:first-child{color:#eff5ff;background:#263750;border:1px solid #607793}
+.m05-head button:last-child{border-radius:0 .5rem .5rem 0;margin-left:-1px;font-size:.84rem}
+.m05-foot{color:#bdcbdf;font-size:.85rem;gap:.55rem}
+.m05-foot button{padding:.37rem .54rem;min-height:2.1rem}
+.m05-foot span{flex:1 1 11rem}
+@media (max-width:42rem){
+ .m05{font-size:.92rem}
+ .m05 button{padding:.43rem .45rem}
+ .m05-bar{display:grid;grid-template-columns:1fr}
+ .m05-head button:first-child{gap:.35rem}
+ .m05-foot{font-size:.8rem}
+}
+@media (max-width:30rem){
+ .m05-heads{grid-template-columns:1fr}
+ .m05-foot span{flex-basis:100%}
+}
