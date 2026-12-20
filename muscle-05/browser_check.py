@@ -1,4 +1,4 @@
-"""Private offline candidate checks. Separate CPU seeks, real GL, controlled Play and pixels.
+"""Private offline candidate checks. Separate CPU seeks, software GL and two Play modes.
 
 Run only on the exact source and its byte-verified display package. No platform
 preview, upload, network service, screenshot files or live cadence claim.
@@ -23,6 +23,9 @@ from build import HERE, components, verify
 from seek2 import Seek2, require, sample_plan, sha
 
 
+CONTROLLED_TIMES=(1000,1999,2000,2250,2500,2501,3500,4500)
+
+
 def key_digest(poses,times):
     """Reference raw B rows. Match the browser's packed little-endian doubles."""
     keys=[key for _,stored,key,_ in times if stored]
@@ -31,8 +34,8 @@ def key_digest(poses,times):
     return sha(packed.tobytes())
 
 
-# Use exactly the controlled Play setup from the pinned input repository,
-# including its end-of-cycle condition. Keep ordinary real-time Play separate.
+# Adapt the controlled Play setup from the pinned input repository to allow
+# its final callback to stop. Run ordinary real-time Play before this hook.
 def clock_hook():
     script = (HERE.parent/"bs3soft"/"runtime_probe.py").read_text(encoding="utf-8")
     source, = (ast.literal_eval(node.value) for node in ast.parse(script).body
@@ -105,6 +108,68 @@ def software_pixels(p,reference):
     return result
 
 
+def play_summary(events):
+    """Report what was actually observed. A missing phase stays visibly unobserved."""
+    require(len(events)>=2 and events[0]==[0,0] and events[-1]==[4.5,570],"Play endpoints")
+    times,keys=np.asarray(events,dtype=float).T
+    require(np.isfinite(times).all() and np.all(np.diff(times)>=0) and
+            np.all(np.diff(keys)>=0),"Play went backwards")
+    hold=(times>=2) & (times<=2.5)
+    require(np.all(keys[hold]==285),"Play left held pose")
+    return dict(observedClockChanges=len(times)-1,
+                descent=int(((times>0) & (times<2)).sum()),
+                hold=int(hold.sum()),ascent=int(((times>2.5) & (times<4.5)).sum()),
+                maxObservedStepMs=round(float(np.diff(times).max())*1000,1))
+
+
+def ordinary_play(p,mode):
+    """Observe trusted Play via the existing displayed clock. No tick or render overrides."""
+    if mode!="reference":
+        p.locator('#m05-whole').click()
+        p.locator('#m05-'+mode).click()
+    p.locator('[data-view="oblique"]').click()
+    p.locator('#standing').click()
+    p.evaluate("""()=>{
+        const clock=document.getElementById('shoulder-clock');
+        const first=getCtReplayState(), events=[[first.playbackTime,first.index]];
+        const start=JSON.stringify(first.matrices);
+        const native=[requestAnimationFrame,cancelAnimationFrame,performance.now];
+        let held=null, stable=true, moved=false, valid=true;
+        const observer=new MutationObserver(()=>{
+          const s=getCtReplayState(), t=s.playbackTime;
+          events.push([t,s.index]);
+          valid=valid && s.meshCount===160 && s.frameCount===571 && s.matrices.length===160 &&
+                s.drawCalls>0 && s.triangles>0 && clock.textContent===t.toFixed(6)+' с';
+          if (t>0 && t<4.5 && !moved) moved=JSON.stringify(s.matrices)!==start;
+          if (t>=2 && t<=2.5) {
+            const pose=JSON.stringify(s.matrices);
+            if (held===null) held=pose;
+            stable=stable && pose===held;
+          }
+          if (t===4.5) window.m05PlayDone=true;
+        });
+        window.m05PlayDone=false;
+        observer.observe(clock,{childList:true,characterData:true,subtree:true});
+        window.m05PlayResult=()=>{
+          observer.disconnect();
+          const s=getCtReplayState();
+          const returned=!s.playing && s.playbackTime===4.5 && JSON.stringify(s.matrices)===start;
+          const untouched=native[0]===requestAnimationFrame && native[1]===cancelAnimationFrame &&
+                          native[2]===performance.now;
+          delete window.m05PlayDone;
+          delete window.m05PlayResult;
+          return {events,returned,untouched,valid,stable,moved};
+        };
+    }""")
+    p.locator("#play").click()
+    p.wait_for_function("window.m05PlayDone===true",polling=250)
+    result=p.evaluate("window.m05PlayResult()")
+    require(all(result[x] for x in ("valid","returned","untouched","stable")),"ordinary Play")
+    stats=play_summary(result["events"])
+    return dict(mode=mode,observedMotion=result["moved"],returnExact=True,
+                holdEqualityObserved=stats["hold"]>=2,**stats)
+
+
 def controlled_play(p,mode):
     if mode!="reference":
         p.locator('#m05-'+mode).click()
@@ -123,7 +188,7 @@ def controlled_play(p,mode):
         observations.append((sha(json.dumps(sample,allow_nan=False).encode()),
                             sha(json.dumps(sample[-1],allow_nan=False).encode())))
     record(0)
-    for ms in (1000,1999,2000,2250,2500,2501,3500,4500):
+    for ms in CONTROLLED_TIMES:
         p.evaluate("ms=>{window.probeTick(ms)}",ms)
         record(ms/1000)
     hashes=[v[1] for v in observations]
@@ -185,7 +250,8 @@ def run(args):
     source=Seek2(args.seek2)
     raw=args.candidate.read_bytes()
     receipt=verify(raw,source,components(source,args.registry))
-    report=dict(sha256=receipt["sha256"],passes=[],clock="controlled",independentQA=False)
+    report=dict(sha256=receipt["sha256"],passes=[],ordinaryPlay=[],controlledTimesMs=[],
+                independentQA=False)
     area=args.candidate.resolve().parent
     require(not any((p/".git"/"HEAD").is_file() or (p/".git").is_file() for p in [area,*area.parents]),
             "private folder only")
@@ -221,6 +287,7 @@ def run(args):
                             elif mode=="all":
                                 report["pixels"]=software_pixels(p,originals)
                                 report["manual"]=manual(p)
+                            report["ordinaryPlay"].append(ordinary_play(p,mode))
                             motion=controlled_play(p,mode)
                             if mode=="reference":
                                 reference_motion=motion
@@ -228,6 +295,8 @@ def run(args):
                                 require(motion==reference_motion,"different rendered Play states")
                 require(len({c["observed"] for c in checks})==1,"skeleton or camera drift")
                 report["passes"].append(dict(rasterized=raster,states=checks))
+                if raster:
+                    report["controlledTimesMs"]=[0,*CONTROLLED_TIMES]
         finally:
             b.close()
     return report

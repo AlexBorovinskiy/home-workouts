@@ -13,6 +13,19 @@ from seek2 import InputError, sha
 
 
 class DisplayTests(unittest.TestCase):
+    def test_play_summary_keeps_missing_phase_visible(self):
+        from browser_check import play_summary
+        typical=[[0,0],[1,130],[2,285],[2.25,285],[2.5,285],[3.5,440],[4.5,570]]
+        observed=play_summary(typical)
+        self.assertEqual((observed["descent"],observed["hold"],observed["ascent"]),(1,3,1))
+        lagged=play_summary([[0,0],[1,130],[3.5,440],[4.5,570]])
+        self.assertEqual(lagged["hold"],0)
+        self.assertEqual(lagged["maxObservedStepMs"],2500.)
+        for bad in (typical[1:],typical[:-1],[[0,0],[2.25,284],[4.5,570]],
+                    [[0,0],[1,130],[.8,130],[4.5,570]]):
+            with self.assertRaises(InputError):
+                play_summary(bad)
+
     def test_browser_key_digest(self):
         from browser_check import key_digest, clock_hook
         # Two arbitrary numeric rows, with a signed zero and a skipped time.
