@@ -28,7 +28,7 @@ class TestPanel(unittest.TestCase):
                         ("#e38171","#dd6765","#ffa46d","#bd76b8"), strict=True)]
                 page.evaluate("""heads => {
                     window.changes=0;
-                    window.read=createM05Panel(document.querySelector('#slot'),heads,()=>changes++);
+                    window.read=createM05Panel(document.querySelector('#slot'),heads,()=>changes++,{ligamentAvailable:true});
                 }""",panel)
                 def select(key):
                     page.locator('#m05-'+key).click()
@@ -81,6 +81,8 @@ class TestPanel(unittest.TestCase):
                           return read();
                         }""",panel["heads"])
                         self.assertEqual(current["shown"],list(subset))
+                        self.assertFalse(current["ligament"])
+                        self.assertTrue(page.locator("#m05-ligament").is_disabled())
                         for head in panel["heads"]:
                             key=head["id"]
                             button=page.locator("#m05-toggle-"+key)

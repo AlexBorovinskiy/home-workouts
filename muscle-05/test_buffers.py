@@ -89,19 +89,57 @@ class FormatTests(unittest.TestCase):
         np.testing.assert_array_equal(instance_faces(f,False),original)
         np.testing.assert_array_equal(f,original)
 
-    def test_all_160_references(self):
-        ix = buffers(self.rec)
-        soup = buffers(self.raw)
+    def inventory(self):
+        # Only 107/139 source records are mounted. Reflections do not consume
+        # the remaining native-side records. IDs are local dummy labels.
+        ix, soup = buffers(self.rec), buffers(self.raw)
         records={i:(ix if i<60 else soup) for i in range(139)}
-        uses=[{"geometry":i} for i in range(139)]+[{"geometry":i,"mirrorZ":True} for i in range(60,81)]
+        uses=[]
+        for i in [*range(30), *range(60,137)]:
+            uses.append({"id":f"A{i}","geometry":i,"mirrorZ":False})
+            if i<83:
+                uses.append({"id":f"B{i}","geometry":i,"mirrorZ":True})
+        return records,uses
+
+    def test_all_160_references(self):
+        records, uses = self.inventory()
         self.assertEqual(format_inventory(records,uses),
-                         dict(records=139,unindexed=79,indexedU16=60,indexedInstances=60,instances=160))
-        for bad in (uses[:-1], [dict(geometry=0,mirrorZ=True),*uses[1:]],
-                    [*uses[:-1],dict(geometry=999)],[*uses[:-1],dict(geometry=0)]):
+                         dict(records=139,unindexed=79,indexedU16=60,referenced=107,unused=32,
+                              indexedReferenced=30,indexedUnused=30,indexedInstances=60,
+                              indexedMirrors=30,unindexedInstances=100,unindexedMirrors=23,
+                              instances=160))
+        self.assertEqual(len(records),139)
+        faces=records[uses[1]["geometry"]].triangles()
+        np.testing.assert_array_equal(instance_faces(faces,True), self.p[[3,2,1,0,3,1]].reshape(2,3,3)*[1,1,-1])
+        np.testing.assert_array_equal(records[0].indices,self.ix)
+
+    def test_incomplete_or_duplicate_instances(self):
+        records, uses = self.inventory()
+        for bad in (uses[:-1], [uses[0],*uses[2:],uses[0]],
+                    [*uses[:-1],dict(uses[-1],geometry=999)],
+                    [*uses[:-1],dict(uses[-1],geometry=135)],
+                    [*uses[:-1],dict(uses[-1],geometry=31)],
+                    [*uses[:-1],dict(uses[-1],id="")]):
             with self.assertRaises(InputError):
                 format_inventory(records,bad)
         with self.assertRaises(InputError):
-            format_inventory({**records,1:soup},uses)
+            format_inventory({**records,1:buffers(self.raw)},uses)
+        with self.assertRaises(InputError):
+            format_inventory({k:v for k,v in records.items() if k != 138},uses)
+
+    def test_mirror_count_and_format_mutations(self):
+        records, uses = self.inventory()
+        for i in (0,1,60,61):
+            with self.assertRaises(InputError):
+                format_inventory(records,[*uses[:i],dict(uses[i],mirrorZ=not uses[i]["mirrorZ"]),*uses[i+1:]])
+        for i in ("yes",1,None):
+            with self.assertRaises(InputError):
+                format_inventory(records,[dict(uses[0],mirrorZ=i),*uses[1:]])
+        # Preserve total mirror count but change the indexed/unindexed split.
+        uses[0]["mirrorZ"]=True
+        uses[61]["mirrorZ"]=False
+        with self.assertRaises(InputError):
+            format_inventory(records,uses)
 
 
 if __name__ == "__main__":

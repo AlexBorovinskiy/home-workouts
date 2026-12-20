@@ -1,4 +1,4 @@
-"""Consume Claude's immutable right-side registry for labels only (#7882911247).
+"""Consume Claude's immutable right-side registry for labels only (#7883761594).
 
 The caller passes the IDs of *actual constructed* volumes. The RF display is a
 combined belly and cannot satisfy either individual proximal head. No surfaces,
@@ -11,10 +11,10 @@ from pathlib import Path
 
 from seek2 import require, sha
 
-REGISTRY_COMMIT = "4d80e3e34c1df53d0039bfcf8850da1d72f0f1da"
+REGISTRY_COMMIT = "05853949bf6fa88d4ba049e21a2e818320450ff3"
 REGISTRY_PATH = "experiments/muscle-05/structures.right.json"
-REGISTRY_BLOB = "9a9f68a028345c9d8982832489bd07a975c0ba4b"
-REGISTRY_SHA = "a16e9d6c9cc1e2b2ea89cbba6f3bb5aaa4657bcc785261e31ac3695f17151797"
+REGISTRY_BLOB = "1d81a52f00420b5ea061f8e107b3b8fba9415575"
+REGISTRY_SHA = "c4cec8c7efd8639a7b50910af1bb058c7cc4333ab6fc362e1c09a3183fcb9852"
 # Display keys only. Do not fork Claude's registry or create a solver path.
 SWATCH = {"RF": "#ef8b67", "VL": "#c95654", "VM": "#e6a14e", "VI": "#bc78a1"}
 
@@ -28,6 +28,10 @@ def registry(path):
     require(data["schema"] == "muscle05.registry.v1" and data["side"] == "right"
             and data["links"]["patellar_ligament"] == ["patella", "leg"],
             "right registry version or ligament")
+    links = data["link_constraints"]
+    require(links["patellar_ligament"]["ref"] == "#7883154190" and
+            all(links[k]["status"] == "UNKNOWN" for k in data["links"]),
+            "unresolved link constraints required")
     return data
 
 
@@ -63,7 +67,7 @@ def legend(data, built):
     require(len(rows) == len({row["id"] for row in rows}) == 14 and chosen == heads.keys(),
             "incomplete registry projection")
     return dict(registryCommit=REGISTRY_COMMIT, registrySha256=REGISTRY_SHA, side="right",
-                heads=list(heads.values()), coverage=rows)
+                heads=list(heads.values()), coverage=rows, linkConstraints=data["link_constraints"])
 
 
 def check_projection(path):

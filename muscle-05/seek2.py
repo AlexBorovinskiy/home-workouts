@@ -185,19 +185,38 @@ def surface(g):
 
 
 def format_inventory(records, meshes):
-    """Every instance resolves to one decoded record. No indexed record is silently skipped."""
+    """Storage and mounted instances are distinct, as measured by QA #7884108594.
+
+    load_replay checks the exact ordered table digest (including each mirror bit).
+    Here check references and aggregate formats without mounting any unused record.
+    """
     require(len(meshes) == 160 and len(records) == 139, "seek2 geometry counts")
-    require({m["geometry"] for m in meshes} == set(records), "missing or unused geometry")
+    require(len({m.get("id") for m in meshes}) == len(meshes) and
+            all(isinstance(m.get("id"),str) and m["id"] for m in meshes),
+            "missing or duplicate instance ID")
+    require(all(m.get("geometry") in records for m in meshes), "missing geometry reference")
+    require(all(type(m.get("mirrorZ",False)) is bool for m in meshes), "invalid mirror bit")
+    referenced = {m["geometry"] for m in meshes}
     indexed = {key for key, g in records.items() if g.indices is not None}
+    unused = set(records)-referenced
+    require(len(indexed)==60 and len(referenced)==107 and len(unused)==32 and
+            len(indexed & referenced)==30 and len(indexed & unused)==30,
+            "seek2 stored or referenced formats")
     uses = [m for m in meshes if m["geometry"] in indexed]
-    require(len(indexed) == 60 and len(uses) == 60, "seek2 indexed geometry counts")
-    require(not any(m.get("mirrorZ") for m in uses), "unsupported mirrored indexed mesh")
+    mirrors = sum(bool(m.get("mirrorZ")) for m in meshes)
+    indexed_mirrors = sum(bool(m.get("mirrorZ")) for m in uses)
+    require(len(uses)==60 and indexed_mirrors==30 and mirrors==53, "seek2 instance formats")
+    # Reflections reuse the selected source. Never replace them with unused native-left records.
     return dict(records=len(records), unindexed=len(records)-len(indexed),
-                indexedU16=len(indexed), indexedInstances=len(uses), instances=len(meshes))
+                indexedU16=len(indexed), referenced=len(referenced), unused=len(unused),
+                indexedReferenced=len(indexed & referenced), indexedUnused=len(indexed & unused),
+                indexedInstances=len(uses), indexedMirrors=indexed_mirrors,
+                unindexedInstances=len(meshes)-len(uses), unindexedMirrors=mirrors-indexed_mirrors,
+                instances=len(meshes))
 
 
 def instance_faces(faces, mirror):
-    """For the replay's mirrored triangle soups, reverse winding once after reflecting Z."""
+    """Reverse winding once for reflected faces, including expanded indexed triangles."""
     if mirror:
         return faces[:, [0,2,1], :] * [1.,1.,-1.]
     return faces.astype(float)
