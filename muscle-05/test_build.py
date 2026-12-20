@@ -1,6 +1,8 @@
 """No archive fixture. These tests exercise isolated math, text and destination guards."""
 from pathlib import Path
+import os
 import re
+import stat
 import struct
 import tempfile
 import unittest
@@ -13,6 +15,41 @@ from seek2 import InputError, sha
 
 
 class DisplayTests(unittest.TestCase):
+    def test_roundtrip_input_guard_and_script_parser(self):
+        import private_roundtrip as integration
+        self.assertEqual(integration.CODE,set(build.CODE))
+        self.assertEqual(integration.ALIASES,build.ARCHIVE_ALIASES)
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"inert.txt"
+            p.write_text("invalid source")
+            output=Path(d)/"not-created.zip"
+            with self.assertRaisesRegex(InputError,"exact seek2"):
+                integration.run(p,p,output)
+            self.assertFalse(output.exists())
+            self.assertEqual(integration.file_hash(p),sha(p.read_bytes()))
+        scripts=integration.Scripts()
+        scripts.feed('<script defer src="local.js"></script><script>1</script>')
+        scripts.close()
+        self.assertEqual(scripts.names,["local.js",None])
+
+    def test_exclusive_private_writer_and_racing_destination(self):
+        # Inert text only. Exercise the exact final write, readback and link,
+        # including a destination created between validation and installation.
+        with tempfile.TemporaryDirectory() as d:
+            target=Path(d)/"marker.txt"
+            sample=b"private writer test"
+            previous=os.umask(0)
+            try:
+                build._install_verified_bytes(target,sample)
+            finally:
+                os.umask(previous)
+            self.assertEqual(target.read_bytes(),sample)
+            self.assertEqual(stat.S_IMODE(target.stat().st_mode),0o600)
+            with self.assertRaises(FileExistsError):
+                build._install_verified_bytes(target,b"do not replace")
+            self.assertEqual(target.read_bytes(),sample)
+            self.assertEqual(list(target.parent.iterdir()),[target])
+
     def test_play_summary_keeps_missing_phase_visible(self):
         from browser_check import play_summary
         typical=[[0,0],[1,130],[2,285],[2.25,285],[2.5,285],[3.5,440],[4.5,570]]

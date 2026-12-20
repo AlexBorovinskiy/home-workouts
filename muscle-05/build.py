@@ -220,6 +220,17 @@ def verify(raw,source,parts):
                 entry="index.html",viewerCheck="not part of packaging")
 
 
+def _install_verified_bytes(out,raw):
+    """Private, exclusive write after verification. Never replace an existing target."""
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        candidate=Path(tmp)/"checked"
+        # The opener keyword belongs to the built-in open, not pathlib.Path.open.
+        with open(candidate,"xb",opener=lambda path,flags: os.open(path,flags,0o600)) as f:
+            f.write(raw)
+        require(candidate.read_bytes()==raw,"ZIP readback")
+        os.link(candidate,out)
+
+
 def create(path,registry_path,out=None,existing=None):
     require((out is None)!=(existing is None), "select build or verification")
     if out is not None:
@@ -229,12 +240,7 @@ def create(path,registry_path,out=None,existing=None):
     raw=existing.read_bytes() if existing is not None else archive(source,parts)
     result=verify(raw,source,parts)
     if out is not None:
-        with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
-            candidate=Path(tmp)/"checked.zip"
-            with candidate.open("xb",opener=lambda p,f: os.open(p,f,0o600)) as f:
-                f.write(raw)
-            require(candidate.read_bytes()==raw,"ZIP readback")
-            os.link(candidate,out)
+        _install_verified_bytes(out,raw)
     return result
 
 
