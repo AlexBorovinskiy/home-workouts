@@ -24,6 +24,16 @@ def rows():
 
 
 class SourceGuards(unittest.TestCase):
+    def test_separate_support_labels(self):
+        from check_input import find_labels
+        meshes = [{"id":x,"geometry":"example"} for x in
+                  ["pelvis","patella-r","sacrum","iliotibial_tract","thoraco-lumbar fascia"]]
+        found=find_labels(meshes)
+        for k, expected in (("pelvis",[0]),("sacrum",[2]),("thoracolumbar_fascia",[4]),
+                            ("iliotibial_tract",[3]),("coccyx",[]),("ilium",[]),
+                            ("patellar_ligament",[]),("sacrotuberous_ligament",[])):
+            self.assertEqual(found[k]["slots"],expected)
+
     def test_exact_input(self):
         with tempfile.TemporaryDirectory() as d:
             f = Path(d)/"seek2.zip"

@@ -49,9 +49,13 @@ def sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+class InputError(ValueError):
+    """Fixed diagnostic only, never raw input or a private path."""
+
+
 def require(condition, reason):
     if not condition:
-        raise ValueError(reason)
+        raise InputError(reason)
 
 
 def encode(item):
