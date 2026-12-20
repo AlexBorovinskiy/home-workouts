@@ -6,7 +6,7 @@ import re
 from zipfile import BadZipFile
 
 from ligament import rejected_chord
-from seek2 import B_REPLAY, SEEK2, SOURCE, InputError, Seek2
+from seek2 import B_REPLAY, SEEK2, SOURCE, InputError, Seek2, sample_plan
 
 
 # Search explicit mesh and geometry labels. A name match is not a segmentation.
@@ -38,6 +38,7 @@ def check(path):
     return dict(code=SOURCE, sourceSha256=SEEK2, size=len(model.raw), replayBSha256=B_REPLAY,
                 keys=len(model.frames), hold=[model.frames[285]["t"],model.frames[285]["holdUntil"]],
                 returnS=model.frames[-1]["t"], slots=len(model.meshes),
+                formats=model.inventory, sampleCount=len(sample_plan(model.frames)),
                 meshLabelSearch=find_labels(model.meshes),
                 patellarWrongParentMaxMm=model.negative, rejectedChord=rejected_chord(model),
                 donorAttachments="UNKNOWN", scope="source checks only, no visual or release verdict")

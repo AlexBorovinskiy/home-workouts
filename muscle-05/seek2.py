@@ -6,6 +6,8 @@ All mesh arrays stay in memory. +X anterior, +Y superior, +Z right, metres.
 from __future__ import annotations
 
 import base64
+import binascii
+from typing import NamedTuple
 import hashlib
 import io
 import json
@@ -129,13 +131,76 @@ def pieces(blob):
             pos += 1
 
 
+class Buffers(NamedTuple):
+    """Read-only views of both raw buffers. Expansion never renumbers source faces."""
+    positions: np.ndarray
+    indices: np.ndarray | None
+    vertex_sha256: str
+    index_sha256: str | None
+
+    def triangles(self):
+        if self.indices is None:
+            return self.positions.reshape(-1, 3, 3)
+        out = self.positions[self.indices.reshape(-1, 3)]
+        out.setflags(write=False)
+        return out
+
+
+def _bytes(g, field):
+    encoded = g.get(field)
+    require(isinstance(encoded, str) and encoded, "missing or empty geometry buffer")
+    try:
+        return base64.b64decode(encoded, validate=True)
+    except (ValueError, binascii.Error):
+        raise InputError("invalid base64 geometry buffer") from None
+
+
+def buffers(g):
+    """Decode seek2's unindexed triangles and indexed uint16LE faces (#7883276096)."""
+    count = g.get("positionCount")
+    require(type(count) is int and count >= 3, "invalid position count")
+    raw = _bytes(g,"positionsF32LE")
+    require(len(raw) == count * 12, "invalid F32LE position size")
+    points = np.frombuffer(raw, dtype="<f4").reshape(count,3)
+    require(np.isfinite(points).all(), "non-finite mesh")
+    n, bits = g.get("indexCount"), g.get("indexBits")
+    if g.get("indicesLE") in (None, ""):
+        require(all(v is None or (type(v) is int and v == 0) for v in (n,bits)),
+                "declared index buffer missing")
+        require(count % 3 == 0, "incomplete unindexed triangles")
+        return Buffers(points,None,sha(raw),None)
+    require(type(bits) is int and bits == 16, "seek2 requires uint16LE indices")
+    require(type(n) is int and n >= 3 and n % 3 == 0, "invalid index count")
+    raw_ix = _bytes(g,"indicesLE")
+    require(len(raw_ix) == n * 2, "invalid uint16LE index size")
+    indices = np.frombuffer(raw_ix, dtype="<u2")
+    require(indices.max().item() < count, "index outside position buffer")
+    return Buffers(points,indices,sha(raw),sha(raw_ix))
+
+
 def surface(g):
-    buf = base64.b64decode(g["positionsF32LE"], validate=True)
-    require(len(buf) == 12 * g["positionCount"] and len(buf) % 36 == 0
-            and not g.get("indicesLE"), "need unindexed F32LE triangles")
-    v = np.frombuffer(buf, dtype="<f4").reshape(-1, 3, 3)
-    require(np.isfinite(v).all(), "non-finite mesh")
-    return v, sha(buf)
+    """Preserve the two-value QA interface. buffers(g) also exposes the raw index hash."""
+    decoded = buffers(g)
+    return decoded.triangles(), decoded.vertex_sha256
+
+
+def format_inventory(records, meshes):
+    """Every instance resolves to one decoded record. No indexed record is silently skipped."""
+    require(len(meshes) == 160 and len(records) == 139, "seek2 geometry counts")
+    require({m["geometry"] for m in meshes} == set(records), "missing or unused geometry")
+    indexed = {key for key, g in records.items() if g.indices is not None}
+    uses = [m for m in meshes if m["geometry"] in indexed]
+    require(len(indexed) == 60 and len(uses) == 60, "seek2 indexed geometry counts")
+    require(not any(m.get("mirrorZ") for m in uses), "unsupported mirrored indexed mesh")
+    return dict(records=len(records), unindexed=len(records)-len(indexed),
+                indexedU16=len(indexed), indexedInstances=len(uses), instances=len(meshes))
+
+
+def instance_faces(faces, mirror):
+    """For the replay's mirrored triangle soups, reverse winding once after reflecting Z."""
+    if mirror:
+        return faces[:, [0,2,1], :] * [1.,1.,-1.]
+    return faces.astype(float)
 
 
 def xform(matrix, points):
@@ -153,17 +218,20 @@ class Seek2:
             self.data, self.poses = load_replay(z.read("shoulder-replay.js"))
             self.meshes = self.data["meshes"]
             self.frames = self.data["frames"]
-            self.surfaces = {}
-            self.hashes = {}
+            self.buffers = {}
             for name in SHARDS:
                 for g in pieces(z.read(name)):
                     ident = g["id"]
-                    require(ident not in self.surfaces, "duplicate mesh")
-                    self.surfaces[ident], self.hashes[ident] = surface(g)
-            require(all(m["geometry"] in self.surfaces for m in self.meshes), "missing mesh")
+                    require(ident not in self.buffers, "duplicate mesh")
+                    self.buffers[ident] = buffers(g)
+            self.inventory = format_inventory(self.buffers, self.meshes)
+            self.surfaces = {k:b.triangles() for k,b in self.buffers.items()}
+            self.hashes = {k:b.vertex_sha256 for k,b in self.buffers.items()}
+            self.index_hashes = {k:b.index_sha256 for k,b in self.buffers.items()}
             for i, (name, count, digest) in RIGHT.items():
                 m = self.meshes[i]
                 require(m["id"] == name+"-r" and not m.get("mirrorZ") and
+                        self.index_hashes[m["geometry"]] is None and
                         self.hashes[m["geometry"]] == digest and len(self.local(i)) == count,
                         "right source identity")
         self.cap = candidate_cap(self.standing(PATELLA))
@@ -171,10 +239,7 @@ class Seek2:
 
     def local(self, i):
         mesh = self.meshes[i]
-        faces = self.surfaces[mesh["geometry"]].astype(float)
-        if mesh.get("mirrorZ"):
-            faces = faces[:, [0, 2, 1], :] * [1, 1, -1]
-        return faces
+        return instance_faces(self.surfaces[mesh["geometry"]], mesh.get("mirrorZ"))
 
     def standing(self, i):
         return xform(self.poses[0, i], self.local(i))
