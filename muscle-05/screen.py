@@ -8,15 +8,15 @@ from __future__ import annotations
 
 import numpy as np
 from scipy.ndimage import distance_transform_edt
-from vtkmodules.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray, vtk_to_numpy
-from vtkmodules.vtkCommonCore import vtkPoints, reference
-from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData, vtkStaticCellLocator
-from vtkmodules.vtkImagingStencil import vtkPolyDataToImageStencil, vtkImageStencilToImage
 
 
 class Field:
     def __init__(self, faces, step=.002):
         """One static local bone. Build a uniform grid outside its full AABB."""
+        from vtkmodules.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray, vtk_to_numpy
+        from vtkmodules.vtkCommonCore import vtkPoints
+        from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData, vtkStaticCellLocator
+        from vtkmodules.vtkImagingStencil import vtkPolyDataToImageStencil, vtkImageStencilToImage
         if not (np.isfinite(step) and step > 0):
             raise ValueError("invalid step")
         self.step = step
@@ -67,6 +67,7 @@ class Field:
 
     def nearest(self, point):
         """Unsigned distance to the source triangles. Does not determine inside/outside."""
+        from vtkmodules.vtkCommonCore import reference
         closest, cell, sub, d2 = [0., 0., 0.], reference(0), reference(0), reference(0.)
         self.locator.FindClosestPoint(point, closest, cell, sub, d2)
         return float(d2)**.5

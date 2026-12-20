@@ -43,7 +43,9 @@
     container.classList.add('m05');
     const bar = node('div',container,'','m05-bar');
     const groups = group(bar,'m05-groups','Видимые мышцы');
-    choose(groups,'all','Квадрицепс',ids);
+    choose(groups,'all',ids.includes('RF')?'Квадрицепс':'Все широкие',ids);
+    if (!ids.includes('RF') && ['VL','VM','VI'].every(k=>all.has(k)))
+      choose(groups,'sides','VL + VM',['VL','VM']);
     if (vasti.length && vasti.length!==ids.length) choose(groups,'vasti','Широкие',vasti);
     choose(groups,'off','Скелет',[]);
     const view = group(bar,'m05-views','Кадрирование');

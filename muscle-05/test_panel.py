@@ -83,6 +83,31 @@ class TestPanel(unittest.TestCase):
                         self.assertEqual(current["shown"],list(subset))
                         self.assertFalse(current["ligament"])
                         self.assertTrue(page.locator("#m05-ligament").is_disabled())
+                        if set(subset)=={"VL","VM","VI"}:
+                            for width in (288,312,390,437,465,473,495,540,705,730,860):
+                                page.locator('#slot').evaluate("(s,w)=>s.style.width=w+'px'",width)
+                                check=page.evaluate("""()=>{
+                                  const box=document.getElementById('slot').getBoundingClientRect();
+                                  return {
+                                    fits:[...document.querySelectorAll('button')].every(b=>
+                                      b.getBoundingClientRect().right<=box.right+1 &&
+                                      b.scrollWidth<=b.clientWidth+1),
+                                    rows:new Set([...document.querySelectorAll('.m05-head')]
+                                      .map(e=>e.getBoundingClientRect().top)).size
+                                  };
+                                }""")
+                                self.assertTrue(check["fits"],width)
+                                self.assertEqual(check["rows"],3 if width<=472 else 2 if width<704 else 1,width)
+                            page.locator('#slot').evaluate("s=>s.style.width=''")
+                            page.locator("#m05-sides").click()
+                            self.assertEqual(page.evaluate("read().shown"),["VL","VM"])
+                            self.assertEqual(page.locator("#m05-toggle-VI").get_attribute("aria-pressed"),"false")
+                            page.locator("#m05-close").click()
+                            self.assertTrue(page.evaluate("read().detail"))
+                            page.locator("#m05-whole").click()
+                            self.assertFalse(page.evaluate("read().detail"))
+                        else:
+                            self.assertEqual(page.locator("#m05-sides").count(),0)
                         for head in panel["heads"]:
                             key=head["id"]
                             button=page.locator("#m05-toggle-"+key)
