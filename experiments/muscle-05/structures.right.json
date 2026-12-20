@@ -7,7 +7,8 @@
   "claude": "#7882129667",
   "anatomy": [
    "#7882403374",
-   "#7883154190"
+   "#7883154190",
+   "#7884772191"
   ],
   "nord": "#7882615924"
  },
@@ -798,7 +799,7 @@
   }
  ],
  "open_checks": [
-  "sacrum is a SEPARATE mesh (slot 107, #7884108594): its transform vs pelvis 127/128 must be checked before Gmax proximal landmarks are parented; until then treated as pelvis segment by assumption",
+  "sacrum (slot 107) moves RIGIDLY with pelvis 127/128 on the exact seek2 replay (Anatomy #7884772191: constant relative transform, residual 2.8e-16) -> one pelvis segment; but its LOCAL frame differs (~14 deg rotation): sacral-local landmarks must be converted with the fixed sacrum->pelvis transform, never used directly as pelvis-local",
   "coccyx, thoracolumbar fascia, sacrotuberous ligament, iliotibial tract, patellar ligament: no separate labels in seek2 (#7884108594) -> Gmax fascial/ligamentous origin and the ITT branch are conditional, not mounted on a surface",
   "ilium/ischium/pubis: no separate labels; landmarks refer to regions of the pelvis mesh (Anatomy to mark)",
   "all donor attachments, path points and shapes: UNKNOWN pending Anatomy labels and MRI comparison (MUSCLE-04 rule)"
