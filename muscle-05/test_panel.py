@@ -20,9 +20,11 @@ class TestPanel(unittest.TestCase):
                 page.add_script_tag(path=path/"panel.js")
                 page.evaluate("""() => {
                     let keys=['RF','VL','VM','VI'];
+                    let names=['Прямая мышца бедра','Латеральная широкая мышца',
+                               'Медиальная широкая мышца','Промежуточная широкая мышца'];
                     window.changes=0;
                     window.read=createM05Panel(document.querySelector('#slot'),
-                        keys.map((id,i)=>({id,color:['#e38171','#dd6765','#ffa46d','#bd76b8'][i]})),
+                        keys.map((id,i)=>({id,name:names[i],group:'quadriceps',color:['#e38171','#dd6765','#ffa46d','#bd76b8'][i]})),
                         ()=>changes++);
                 }""")
                 def select(key):
