@@ -15,6 +15,9 @@ export SQ_BLEND_W=4 SQ_BLEND_QUINTIC=1 SQ_BLEND_STEP=0.25 SQ_BLEND_SMOOTH=1 SQ_B
 export SQ_STOP_THIGH_HORIZONTAL=1 HIP_STOP_DEG=140
 export T_DOWN=2.0 T_HOLD=0.5 T_UP=2.0   # exporter reads these from the environment (Trainer #7905616725)
 S=${1:-_check}
+for f in results/squat_v5_A-24_p10_soft_par_tx2$S.json results/squat_frames_glideBs3par$S.json; do
+  if [ -e "$f" ]; then echo "FAIL: $f already exists - use a fresh suffix (Trainer #7912770399)"; exit 1; fi
+done
 TAG=_p10_soft_par_tx2$S python3 analysis/squat_v5.py
 python3 - "$S" <<'PY'
 import hashlib, json, sys
@@ -22,7 +25,8 @@ s = sys.argv[1]
 a = json.load(open('results/squat_v5_A-24_p10_soft_par_tx2.json')); b = json.load(open(f'results/squat_v5_A-24_p10_soft_par_tx2{s}.json'))
 for sec in ('stage1', 'stage2', 'blend'):
     print(sec, len(a[sec]), len(b[sec]))
-if a != b: raise SystemExit('FAIL: solver output differs (full structured equality)')   # Trainer #7905616725; explicit check, survives python -O (Trainer #7911149718)
+ca = json.dumps(a, sort_keys=True, allow_nan=False); cb = json.dumps(b, sort_keys=True, allow_nan=False)   # type-strict: true != 1
+if ca != cb: raise SystemExit('FAIL: solver output differs (full structured equality)')   # Trainer #7905616725; explicit check, survives python -O (Trainer #7911149718)
 print('solver output: full structured equality')
 PY
 # export from the original-named source (identical to the fresh solver output, checked above) so that mechanism.commit_source matches
