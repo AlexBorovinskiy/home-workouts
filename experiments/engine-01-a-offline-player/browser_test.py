@@ -74,6 +74,72 @@ def verify_pair(page, exact):
     return s
 
 
+def play_after_scrub(page):
+    # Keep the actual controls, WebGL and pose calculation. Only the browser clock
+    # is stepped here, after the ordinary real-time run for this scene.
+    page.clock.install(time="2026-01-01T00:00:00Z")
+    page.clock.pause_at("2026-01-01T00:01:00Z")
+    page.locator("#bottom").click()
+    bottom = verify_pair(page, True)
+    page.locator("#next").click()
+    following = verify_pair(page, True)
+    play = page.locator("#play")
+    for rate in (".25", ".5", "1"):
+        page.locator("#speed").select_option(rate)
+        if rate == ".5":
+            page.locator("#graph").click()
+        else:
+            page.locator("#time").fill("2.25")
+        gap = verify_pair(page, False)
+        require(not gap["playing"] and gap["held"] and 2.2 < gap["time"] < 2.3, "paused-gap")
+        require(rate == ".5" or gap["time"] == 2.25, "exact-scrub")
+        play.click()
+        live = state(page)
+        require(live["playing"] and live["time"] == bottom["time"] and live["held"]
+                and live["comparison"]["engineCount"] == 1 and live["childDrawn"], "play-left-engine-gap")
+        verify_pair(page, True)
+        page.clock.run_for(32)
+        require(verify_pair(page, True)["time"] == bottom["time"], "first-hold-frame")
+        play.click()
+        page.clock.run_for(500)
+        paused = verify_pair(page, True)
+        require(not paused["playing"] and paused["time"] == bottom["time"], "pause-at-key")
+        play.click()
+        # Crossing from the scrubbed instant, not from the displayed hold key.
+        crossing = int(1000 * (following["time"] - gap["time"]) / float(rate))
+        page.clock.run_for(crossing - 64)  # 32 ms already played, leave 32 ms before the key.
+        require(verify_pair(page, True)["time"] == bottom["time"], "early-next-key")
+        # The next two producer keys are less than 30 ms apart. Observe the first
+        # change one callback at a time, allowing for the phase of the paused RAF.
+        for _ in range(5):
+            page.clock.run_for(16)
+            if state(page)["time"] != bottom["time"]:
+                break
+        require(verify_pair(page, True)["time"] == following["time"], "transport-reset")
+        play.click()
+
+    # Also enter comparison from an interpolated source pose outside the hold.
+    page.locator("#solo").click()
+    thumb = page.locator("#time")
+    thumb.click(position={"x": thumb.bounding_box()["width"] * .75, "y": 10})
+    scrub = state(page)
+    play.click()
+    page.clock.run_for(48)
+    solo = state(page)
+    require(solo["playing"] and not solo["paired"] and not solo["held"] and 0 < solo["u"] < 1
+            and scrub["time"] < solo["time"] < 4.5, "solo-free")
+    page.locator("#dual").click()
+    gap = verify_pair(page, False)
+    require(not gap["playing"] and gap["time"] == solo["time"], "switch-gap")
+    play.click()
+    live = verify_pair(page, True)
+    require(live["playing"] and live["index"] == gap["index"] and live["time"] < gap["time"], "switch-key")
+    play.click()
+    page.clock.resume()
+    print("Play after free seek OK ·", bottom["kind"],
+          "· hold at .25/.5/1, pause/resume, next key, solo to paired", flush=True)
+
+
 def connect_pair(page, paths):
     info = wait_ready(page, "seek2")
     require(not info["paired"] and page.locator("#dual").is_disabled(), "B-starts-without-pair")
@@ -247,8 +313,12 @@ def run(opts, url, tmp):
             if opts.pair:
                 connect_pair(page, opts.pair)
             exercise(page, "c05" if opts.public_c05 else "seek2")
+            if opts.pair:
+                play_after_scrub(page)
             page.locator("#toDemo").click()
             require(wait_ready(page, "demo")["digest"] == demo["digest"], "restore-demo")
+        if not opts.pair:
+            play_after_scrub(page)
         require(requests == [url], "unexpected-network-request")
         require(not faults, ",".join(faults))
         browser.close()

@@ -320,7 +320,13 @@ function togglePlay() {
   playing = true;
   attr('playIcon', 'href', '#i-pause');
   attr('play', 'aria-label', 'Пауза');
-  animation = requestAnimationFrame(tick);
+  // A paused scrub can be ahead of its last key. Restore the pose immediately
+  // without rewinding the transport or waiting for the next animation frame.
+  if (paired) {
+    const key = comparison.keyTime(transport);
+    if (key !== pose.time) seek(key, transport);
+  }
+  if (playing) animation = requestAnimationFrame(tick);
 }
 
 function jump(time) {
