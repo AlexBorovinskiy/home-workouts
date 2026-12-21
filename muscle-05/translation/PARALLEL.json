@@ -1,0 +1,522 @@
+{
+  "base": "1880cdd17f091dd2d930d1d2569cf4171aa1a4a3",
+  "benchSha256": "bf1b7687208c7281441510c343c8d41f7cb95f50e568712e72b55d79993d5ca6",
+  "comparedBytes": 272836318,
+  "resources": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "availableMiB": 16075,
+    "cpuMax": [
+      [
+        400000,
+        100000
+      ]
+    ],
+    "memoryLimitMiB": 16384,
+    "usable": 4
+  },
+  "runs": [
+    {
+      "calendar": {
+        "calls": 668,
+        "disposition": "HIDDEN",
+        "exitCode": 3,
+        "ids": 1143,
+        "reused": 475,
+        "seconds": 265.91309204199933,
+        "steps": 1142
+      },
+      "cpuS": 267.99062899999996,
+      "familyPeakBytes": 300224512,
+      "largestChildKiB": 182000,
+      "limits": {
+        "addressLimitBytes": 1744830464,
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "availableMiB": 16057,
+        "cpuMax": [
+          [
+            400000,
+            100000
+          ]
+        ],
+        "maxProcesses": 3,
+        "memoryLimitMiB": 16384,
+        "usable": 4,
+        "workers": 1
+      },
+      "mode": "serial",
+      "parentPeakKiB": 122228,
+      "records": 1155,
+      "samples": 5217,
+      "sha256": "ba3c32f0592e33f98d41a8c5c4cbe11b5722f9f6907d3aec32ce297858d9417a",
+      "streamSha256": "6a48edf881f8a09f1b430686f69d54988b48a56249b8913340911dc1932898c7",
+      "tube": {
+        "calls": 9,
+        "edges": 10,
+        "ids": 12,
+        "seconds": 2.14310565499909,
+        "states": {
+          "active": "PENDING_REVIEW",
+          "clear": "NO_EDIT",
+          "missing": "HIDDEN",
+          "peer": "HIDDEN",
+          "travel": "HIDDEN"
+        }
+      },
+      "versions": {
+        "node": "v24.22.3",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "vtk": "9.3.1"
+      },
+      "wallS": 268.8429499840058
+    },
+    {
+      "calendar": {
+        "calls": 668,
+        "disposition": "HIDDEN",
+        "exitCode": 3,
+        "ids": 1143,
+        "reused": 475,
+        "seconds": 285.08091614899604,
+        "steps": 1142
+      },
+      "cpuS": 287.919021,
+      "familyPeakBytes": 401375232,
+      "largestChildKiB": 179956,
+      "limits": {
+        "addressLimitBytes": 1744830464,
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "availableMiB": 15796,
+        "cpuMax": [
+          [
+            400000,
+            100000
+          ]
+        ],
+        "maxProcesses": 3,
+        "memoryLimitMiB": 16384,
+        "usable": 4,
+        "workers": 1
+      },
+      "mode": "workers-1",
+      "parentPeakKiB": 122560,
+      "records": 1155,
+      "samples": 5575,
+      "sha256": "ba3c32f0592e33f98d41a8c5c4cbe11b5722f9f6907d3aec32ce297858d9417a",
+      "streamSha256": "6a48edf881f8a09f1b430686f69d54988b48a56249b8913340911dc1932898c7",
+      "tube": {
+        "calls": 9,
+        "edges": 10,
+        "ids": 12,
+        "seconds": 2.832719222002197,
+        "states": {
+          "active": "PENDING_REVIEW",
+          "clear": "NO_EDIT",
+          "missing": "HIDDEN",
+          "peer": "HIDDEN",
+          "travel": "HIDDEN"
+        }
+      },
+      "versions": {
+        "node": "v24.22.3",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "vtk": "9.3.1"
+      },
+      "wallS": 288.7471655140034
+    },
+    {
+      "calendar": {
+        "calls": 668,
+        "disposition": "HIDDEN",
+        "exitCode": 3,
+        "ids": 1143,
+        "reused": 475,
+        "seconds": 177.75149516599777,
+        "steps": 1142
+      },
+      "cpuS": 332.441252,
+      "familyPeakBytes": 500469760,
+      "largestChildKiB": 181112,
+      "limits": {
+        "addressLimitBytes": 1744830464,
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "availableMiB": 15806,
+        "cpuMax": [
+          [
+            400000,
+            100000
+          ]
+        ],
+        "maxProcesses": 5,
+        "memoryLimitMiB": 16384,
+        "usable": 4,
+        "workers": 2
+      },
+      "mode": "workers-2",
+      "parentPeakKiB": 122444,
+      "records": 1155,
+      "samples": 3482,
+      "sha256": "ba3c32f0592e33f98d41a8c5c4cbe11b5722f9f6907d3aec32ce297858d9417a",
+      "streamSha256": "6a48edf881f8a09f1b430686f69d54988b48a56249b8913340911dc1932898c7",
+      "tube": {
+        "calls": 9,
+        "edges": 10,
+        "ids": 12,
+        "seconds": 2.1424775310006225,
+        "states": {
+          "active": "PENDING_REVIEW",
+          "clear": "NO_EDIT",
+          "missing": "HIDDEN",
+          "peer": "HIDDEN",
+          "travel": "HIDDEN"
+        }
+      },
+      "versions": {
+        "node": "v24.22.3",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "vtk": "9.3.1"
+      },
+      "wallS": 180.73457024600066
+    },
+    {
+      "calendar": {
+        "calls": 668,
+        "disposition": "HIDDEN",
+        "exitCode": 3,
+        "ids": 1143,
+        "reused": 475,
+        "seconds": 99.83719329899759,
+        "steps": 1142
+      },
+      "cpuS": 322.661318,
+      "familyPeakBytes": 702369792,
+      "largestChildKiB": 179940,
+      "limits": {
+        "addressLimitBytes": 1744830464,
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "availableMiB": 15806,
+        "cpuMax": [
+          [
+            400000,
+            100000
+          ]
+        ],
+        "maxProcesses": 9,
+        "memoryLimitMiB": 16384,
+        "usable": 4,
+        "workers": 4
+      },
+      "mode": "workers-4",
+      "parentPeakKiB": 122704,
+      "records": 1155,
+      "samples": 1975,
+      "sha256": "ba3c32f0592e33f98d41a8c5c4cbe11b5722f9f6907d3aec32ce297858d9417a",
+      "streamSha256": "6a48edf881f8a09f1b430686f69d54988b48a56249b8913340911dc1932898c7",
+      "tube": {
+        "calls": 9,
+        "edges": 10,
+        "ids": 12,
+        "seconds": 1.7836161489976803,
+        "states": {
+          "active": "PENDING_REVIEW",
+          "clear": "NO_EDIT",
+          "missing": "HIDDEN",
+          "peer": "HIDDEN",
+          "travel": "HIDDEN"
+        }
+      },
+      "versions": {
+        "node": "v24.22.3",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "vtk": "9.3.1"
+      },
+      "wallS": 102.43088053899555
+    },
+    {
+      "calendar": {
+        "calls": 668,
+        "disposition": "HIDDEN",
+        "exitCode": 3,
+        "ids": 1143,
+        "reused": 475,
+        "seconds": 106.76892433100147,
+        "steps": 1142
+      },
+      "cpuS": 345.06356999999997,
+      "familyPeakBytes": 678887424,
+      "largestChildKiB": 174288,
+      "limits": {
+        "addressLimitBytes": 1744830464,
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "availableMiB": 15806,
+        "cpuMax": [
+          [
+            400000,
+            100000
+          ]
+        ],
+        "maxProcesses": 9,
+        "memoryLimitMiB": 16384,
+        "usable": 4,
+        "workers": 4
+      },
+      "mode": "workers-4",
+      "parentPeakKiB": 123232,
+      "records": 1155,
+      "samples": 2093,
+      "sha256": "ba3c32f0592e33f98d41a8c5c4cbe11b5722f9f6907d3aec32ce297858d9417a",
+      "streamSha256": "6a48edf881f8a09f1b430686f69d54988b48a56249b8913340911dc1932898c7",
+      "tube": {
+        "calls": 9,
+        "edges": 10,
+        "ids": 12,
+        "seconds": 1.8963269890009542,
+        "states": {
+          "active": "PENDING_REVIEW",
+          "clear": "NO_EDIT",
+          "missing": "HIDDEN",
+          "peer": "HIDDEN",
+          "travel": "HIDDEN"
+        }
+      },
+      "versions": {
+        "node": "v24.22.3",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "vtk": "9.3.1"
+      },
+      "wallS": 109.37577460299508
+    },
+    {
+      "calendar": {
+        "calls": 668,
+        "disposition": "HIDDEN",
+        "exitCode": 3,
+        "ids": 1143,
+        "reused": 475,
+        "seconds": 179.36485416699725,
+        "steps": 1142
+      },
+      "cpuS": 338.083858,
+      "familyPeakBytes": 500113408,
+      "largestChildKiB": 179800,
+      "limits": {
+        "addressLimitBytes": 1744830464,
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "availableMiB": 15806,
+        "cpuMax": [
+          [
+            400000,
+            100000
+          ]
+        ],
+        "maxProcesses": 5,
+        "memoryLimitMiB": 16384,
+        "usable": 4,
+        "workers": 2
+      },
+      "mode": "workers-2",
+      "parentPeakKiB": 122768,
+      "records": 1155,
+      "samples": 3497,
+      "sha256": "ba3c32f0592e33f98d41a8c5c4cbe11b5722f9f6907d3aec32ce297858d9417a",
+      "streamSha256": "6a48edf881f8a09f1b430686f69d54988b48a56249b8913340911dc1932898c7",
+      "tube": {
+        "calls": 9,
+        "edges": 10,
+        "ids": 12,
+        "seconds": 2.35692824999569,
+        "states": {
+          "active": "PENDING_REVIEW",
+          "clear": "NO_EDIT",
+          "missing": "HIDDEN",
+          "peer": "HIDDEN",
+          "travel": "HIDDEN"
+        }
+      },
+      "versions": {
+        "node": "v24.22.3",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "vtk": "9.3.1"
+      },
+      "wallS": 182.5985710640016
+    },
+    {
+      "calendar": {
+        "calls": 668,
+        "disposition": "HIDDEN",
+        "exitCode": 3,
+        "ids": 1143,
+        "reused": 475,
+        "seconds": 315.37962397899537,
+        "steps": 1142
+      },
+      "cpuS": 318.12528999999995,
+      "familyPeakBytes": 403484672,
+      "largestChildKiB": 182164,
+      "limits": {
+        "addressLimitBytes": 1744830464,
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "availableMiB": 15806,
+        "cpuMax": [
+          [
+            400000,
+            100000
+          ]
+        ],
+        "maxProcesses": 3,
+        "memoryLimitMiB": 16384,
+        "usable": 4,
+        "workers": 1
+      },
+      "mode": "workers-1",
+      "parentPeakKiB": 122636,
+      "records": 1155,
+      "samples": 6106,
+      "sha256": "ba3c32f0592e33f98d41a8c5c4cbe11b5722f9f6907d3aec32ce297858d9417a",
+      "streamSha256": "6a48edf881f8a09f1b430686f69d54988b48a56249b8913340911dc1932898c7",
+      "tube": {
+        "calls": 9,
+        "edges": 10,
+        "ids": 12,
+        "seconds": 3.59976279699913,
+        "states": {
+          "active": "PENDING_REVIEW",
+          "clear": "NO_EDIT",
+          "missing": "HIDDEN",
+          "peer": "HIDDEN",
+          "travel": "HIDDEN"
+        }
+      },
+      "versions": {
+        "node": "v24.22.3",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "vtk": "9.3.1"
+      },
+      "wallS": 319.78925935200095
+    },
+    {
+      "calendar": {
+        "calls": 668,
+        "disposition": "HIDDEN",
+        "exitCode": 3,
+        "ids": 1143,
+        "reused": 475,
+        "seconds": 303.48058239500097,
+        "steps": 1142
+      },
+      "cpuS": 305.39098299999995,
+      "familyPeakBytes": 300945408,
+      "largestChildKiB": 177508,
+      "limits": {
+        "addressLimitBytes": 1744830464,
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "availableMiB": 15806,
+        "cpuMax": [
+          [
+            400000,
+            100000
+          ]
+        ],
+        "maxProcesses": 3,
+        "memoryLimitMiB": 16384,
+        "usable": 4,
+        "workers": 1
+      },
+      "mode": "serial",
+      "parentPeakKiB": 125068,
+      "records": 1155,
+      "samples": 5904,
+      "sha256": "ba3c32f0592e33f98d41a8c5c4cbe11b5722f9f6907d3aec32ce297858d9417a",
+      "streamSha256": "6a48edf881f8a09f1b430686f69d54988b48a56249b8913340911dc1932898c7",
+      "tube": {
+        "calls": 9,
+        "edges": 10,
+        "ids": 12,
+        "seconds": 2.1831500830012374,
+        "states": {
+          "active": "PENDING_REVIEW",
+          "clear": "NO_EDIT",
+          "missing": "HIDDEN",
+          "peer": "HIDDEN",
+          "travel": "HIDDEN"
+        }
+      },
+      "versions": {
+        "node": "v24.22.3",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "vtk": "9.3.1"
+      },
+      "wallS": 306.81171440600156
+    }
+  ],
+  "syntheticOnly": true
+}
