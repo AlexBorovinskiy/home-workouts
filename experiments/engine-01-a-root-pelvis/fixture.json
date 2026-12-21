@@ -1,0 +1,34 @@
+{
+  "scope": "synthetic/right-root-pelvis-femur/v1",
+  "axes": "+X forward,+Y up,+Z right",
+  "units": "m,deg,s",
+  "matrix": "column-major,active,column-vector",
+  "order": "worldParent * deltaParent * bind",
+  "pitch": "Rz(ref-current)",
+  "reference": {
+    "midHipM": [0.5,1,0.125],
+    "pitchDeg": 7,
+    "rootWorld": [1,0,0,0, 0,1,0,0, 0,0,1,0, 0.5,1,0.125,1],
+    "pelvisWorld": [0,0,-1,0, 0,1,0,0, 1,0,0,0, 0.625,0.875,0.1875,1]
+  },
+  "hipAxisParent": [0,0,1],
+  "hipParentM": [0.125,-0.0625,0.25],
+  "hipChildM": [0,0.25,0],
+  "links": [
+    {
+      "id": "test-root", "parentId": null, "slot": null, "source": "midHipPitch",
+      "restWorld": [1,0,0,0, 0,1,0,0, 0,0,1,0, 0.25,0.5,-0.125,1],
+      "bind": [1,0,0,0, 0,1,0,0, 0,0,1,0, 0.25,0.5,-0.125,1]
+    },
+    {
+      "id": "test-pelvis-r", "parentId": "test-root", "slot": 128, "source": "fixedMount",
+      "restWorld": [0,0,-1,0, 0,1,0,0, 1,0,0,0, 0.375,0.375,-0.0625,1],
+      "bind": [0,0,-1,0, 0,1,0,0, 1,0,0,0, 0.125,-0.125,0.0625,1]
+    },
+    {
+      "id": "test-femur-r", "parentId": "test-pelvis-r", "slot": 19, "source": "parentLocalMatrix",
+      "restWorld": [1,0,0,0, 0,1,0,0, 0,0,1,0, 0.625,0.0625,-0.1875,1],
+      "bind": [0,0,1,0, 0,1,0,0, -1,0,0,0, 0.125,-0.3125,0.25,1]
+    }
+  ]
+}
