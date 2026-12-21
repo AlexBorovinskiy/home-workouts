@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src APP_HASHES 'wasm-unsafe-eval' data:; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>Кинематика · Плеер A</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 15V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v1M3 19l2-7h17l-2 7z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></symbol>
+  <symbol id="i-center" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M8 6c-4 1-6 3-6 6 0 4 5 6 10 6s10-3 10-6-3-5-7-6m2-3-3 3 3 3"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8a1 1 0 0 1 1.5-.9l11 7.2a1 1 0 0 1 0 1.8l-11 7.2a1 1 0 0 1-1.5-.9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-step" viewBox="0 0 24 24"><path d="m6 5 9 7-9 7z" fill="currentColor" stroke="none"/><path d="M18 5v14"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 5h16l2 14H2zM9 5 8 19m7-14 1 14M4 11h16"/></symbol>
+</svg>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M7 32 17 11l16 12M17 11l10-5" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <circle cx="7" cy="32" r="4" fill="currentColor"/><circle cx="33" cy="23" r="4" fill="currentColor"/>
+      <circle cx="17" cy="11" r="5.5" stroke="#f0f3f1" stroke-width="2.5" fill="#ec6838"/>
+    </svg>
+    <b>Кинематика</b><span class="product">Плеер A</span>
+  </div>
+  <div class="head-actions">
+    <span class="local"><i></i>Автономно</span>
+    <button id="toDemo" hidden>Вернуть демо</button>
+    <button class="open" id="open"><svg><use href="#i-open"/></svg>Открыть ZIP</button>
+    <input type="file" id="archive" hidden accept=".zip,application/zip">
+  </div>
+</header>
+<main>
+<section class="viewer" aria-label="Проигрыватель">
+  <div class="stage" id="stage">
+    <div id="viewport" role="img" aria-label="Трёхмерная модель. Поворот мышью или касанием, масштаб колесом или жестом."></div>
+    <div class="stage-top">
+      <span class="mode" id="mode">Демо · не приёмка</span>
+      <nav class="views" aria-label="Камера">
+        <button data-view="oblique" aria-pressed="true">3/4</button>
+        <button data-view="front">Спереди</button>
+        <button data-view="side">Сбоку</button>
+        <button data-view="back">Сзади</button>
+      </nav>
+    </div>
+    <div class="tools">
+      <button class="icon" id="center" aria-label="Вписать модель" title="Вписать модель"><svg><use href="#i-center"/></svg></button>
+      <button class="icon" id="grid" aria-label="Сетка пола" title="Сетка пола" aria-pressed="true"><svg><use href="#i-grid"/></svg></button>
+    </div>
+    <div class="stage-bottom">
+      <svg id="axes" viewBox="-42 -42 84 84" aria-label="Оси мира"></svg>
+      <span class="hint"><svg><use href="#i-rotate"/></svg>Вращение и масштаб</span>
+    </div>
+    <div id="loading" role="status"><span></span><b id="loadingText">Создаём сцену…</b></div>
+    <div id="error" hidden role="alert"><span id="errorText"></span><button id="dismiss" aria-label="Закрыть ошибку">×</button></div>
+  </div>
+  <section class="transport" aria-label="Управление воспроизведением">
+    <div class="scrub">
+      <div class="rail"><span id="progress"></span><span id="hold"></span></div>
+      <input id="time" type="range" min="0" max="4.5" step="any" value="0" aria-label="Время в секундах">
+    </div>
+    <div class="controls">
+      <div class="buttons">
+        <button id="start" class="icon" aria-label="К началу" title="К началу (Home)"><svg><use href="#i-restart"/></svg></button>
+        <button id="prev" class="icon" aria-label="Предыдущий ключ" title="Предыдущий ключ (←)"><svg style="transform:rotate(180deg)"><use href="#i-step"/></svg></button>
+        <button id="play" class="icon" aria-label="Воспроизвести" title="Воспроизведение или пауза (пробел)"><svg><use id="playIcon" href="#i-play"/></svg></button>
+        <button id="next" class="icon" aria-label="Следующий ключ" title="Следующий ключ (→)"><svg><use href="#i-step"/></svg></button>
+      </div>
+      <div class="timer"><b id="elapsed">0,00</b><span>/</span><span id="duration">4,50 с</span></div>
+      <div class="settings">
+        <button id="bottom">Нижняя точка</button>
+        <select id="speed" aria-label="Скорость">
+          <option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option>
+        </select>
+      </div>
+    </div>
+  </section>
+</section>
+<aside>
+  <section class="intro">
+    <p class="eyebrow">Источник движения</p>
+    <h1 id="title">Демо-робот</h1>
+    <p id="subtitle">Синтетическое приседание</p>
+    <div class="engine"><span>ENGINE-01</span><span>Ждёт регистрации</span></div>
+  </section>
+  <section class="motion">
+    <h2><svg><use href="#i-pulse"/></svg>Движение <span id="phase">Стойка</span></h2>
+    <div class="metrics">
+      <div><small>Опускание таза</small><strong><span id="drop">0</span> <em>мм</em></strong></div>
+      <div><small>Ключ</small><strong><span id="key">1</span><em id="total"> / 33</em></strong></div>
+    </div>
+    <svg id="graph" viewBox="0 0 300 96" preserveAspectRatio="none" role="img" aria-label="Опускание таза по времени">
+      <defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#168178" stop-opacity=".02"/><stop offset="100%" stop-color="#168178" stop-opacity=".18"/>
+      </linearGradient></defs>
+      <path d="M5 10H295M5 47H295M5 84H295" stroke="#d7e1df" stroke-dasharray="3 4"/>
+      <rect id="graphHold" fill="#f7e5d9" y="4" height="86" rx="3"/>
+      <path id="area" fill="url(#wash)"/>
+      <path id="trace" fill="none" stroke="#12867a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path id="hair" stroke="#e46a38" stroke-width="1.3"/>
+      <ellipse id="cursor" rx="4.6" ry="4.6" fill="#f37541" stroke="white" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="caption"><span>0 с</span><span>Удержание</span><span id="graphEnd">4,5 с</span></div>
+  </section>
+  <section class="scene">
+    <h2><svg><use href="#i-layers"/></svg>Объекты сцены</h2>
+    <dl>
+      <div><dt>Меши</dt><dd id="meshes">—</dd></div>
+      <div><dt>С индексами</dt><dd id="indexed">—</dd></div>
+      <div><dt>С отражением Z</dt><dd id="mirrors">—</dd></div>
+      <div><dt>Треугольники</dt><dd id="triangles">—</dd></div>
+    </dl>
+    <button id="snapshot" title="Снять хеши с объектов сцены и сохранить JSON"><svg><use href="#i-download"/></svg>Снимок привязок <span>JSON</span></button>
+    <p id="receipt" aria-live="polite">Только хеши и счётчики</p>
+  </section>
+</aside>
+</main>
+<footer><span>Поставка A · предварительный просмотр</span><span>Данные остаются на устройстве</span></footer>
+<script type="module">/* MODULE */</script>
+</body>
+</html>
