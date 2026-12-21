@@ -1,0 +1,191 @@
+{
+  "base": "02447cb557ec467ba11f504991dc7663d7e7b996",
+  "comparedBytes": 272836318,
+  "driverSha256": "cac1ff5f51575995fe1f8fffdcf27b012df2cf0df64bf82c16f045ecc60826a8",
+  "publicSyntheticOnly": true,
+  "runs": [
+    {
+      "candidate": "7d17ecca764464943015dd0cee80b3e6da9f99e1f84d2dcff8ab085144391baa",
+      "executable": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+      "mode": "original-serial",
+      "processExit": 0,
+      "result": {
+        "calendar": {
+          "calls": 668,
+          "disposition": "HIDDEN",
+          "exitCode": 3,
+          "ids": 1143,
+          "reused": 475,
+          "steps": 1142
+        },
+        "records": 1155,
+        "streamSha256": "6a48edf881f8a09f1b430686f69d54988b48a56249b8913340911dc1932898c7",
+        "tube": {
+          "calls": 9,
+          "edges": 10,
+          "ids": 12,
+          "states": {
+            "active": "PENDING_REVIEW",
+            "clear": "NO_EDIT",
+            "missing": "HIDDEN",
+            "peer": "HIDDEN",
+            "travel": "HIDDEN"
+          }
+        },
+        "versions": {
+          "node": "v24.22.3",
+          "numpy": "2.3.5",
+          "python": "3.12.14",
+          "scipy": "1.17.0",
+          "vtk": "9.3.1"
+        }
+      },
+      "runtime": null
+    },
+    {
+      "candidate": "7d17ecca764464943015dd0cee80b3e6da9f99e1f84d2dcff8ab085144391baa",
+      "executable": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+      "mode": "compatible-serial",
+      "processExit": 0,
+      "result": {
+        "calendar": {
+          "calls": 668,
+          "disposition": "HIDDEN",
+          "exitCode": 3,
+          "ids": 1143,
+          "reused": 475,
+          "steps": 1142
+        },
+        "records": 1155,
+        "streamSha256": "6a48edf881f8a09f1b430686f69d54988b48a56249b8913340911dc1932898c7",
+        "tube": {
+          "calls": 9,
+          "edges": 10,
+          "ids": 12,
+          "states": {
+            "active": "PENDING_REVIEW",
+            "clear": "NO_EDIT",
+            "missing": "HIDDEN",
+            "peer": "HIDDEN",
+            "travel": "HIDDEN"
+          }
+        },
+        "versions": {
+          "node": "v24.22.3",
+          "numpy": "2.3.5",
+          "python": "3.12.14",
+          "scipy": "1.17.0",
+          "vtk": "9.3.1"
+        }
+      },
+      "runtime": {
+        "addressLimitBytes": [
+          1744830464,
+          1744830464
+        ],
+        "argvOption": "--disable-wasm-trap-handler",
+        "candidateSha256": "7d17ecca764464943015dd0cee80b3e6da9f99e1f84d2dcff8ab085144391baa",
+        "checkedWorkers": 0,
+        "cpus": [
+          0
+        ],
+        "executableSha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+        "node": "v24.22.3",
+        "pairTravel": 2,
+        "parentExits0": {
+          "emit": 18,
+          "pair": 1,
+          "projection": 4,
+          "sampler": 1,
+          "version": 2,
+          "wasm": 1
+        },
+        "preflightExit": {
+          "pair": 0,
+          "version": 0,
+          "wasm": 0
+        },
+        "runnerSha256": "ba3c32f0592e33f98d41a8c5c4cbe11b5722f9f6907d3aec32ce297858d9417a",
+        "samplerExit": 0,
+        "source": "02447cb557ec467ba11f504991dc7663d7e7b996",
+        "wasmBytes": 65536,
+        "wasmSum": 42,
+        "workerProjectionExits0": 0
+      }
+    },
+    {
+      "candidate": "7d17ecca764464943015dd0cee80b3e6da9f99e1f84d2dcff8ab085144391baa",
+      "executable": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+      "mode": "compatible-parallel",
+      "processExit": 0,
+      "result": {
+        "calendar": {
+          "calls": 668,
+          "disposition": "HIDDEN",
+          "exitCode": 3,
+          "ids": 1143,
+          "reused": 475,
+          "steps": 1142
+        },
+        "records": 1155,
+        "streamSha256": "6a48edf881f8a09f1b430686f69d54988b48a56249b8913340911dc1932898c7",
+        "tube": {
+          "calls": 9,
+          "edges": 10,
+          "ids": 12,
+          "states": {
+            "active": "PENDING_REVIEW",
+            "clear": "NO_EDIT",
+            "missing": "HIDDEN",
+            "peer": "HIDDEN",
+            "travel": "HIDDEN"
+          }
+        },
+        "versions": {
+          "node": "v24.22.3",
+          "numpy": "2.3.5",
+          "python": "3.12.14",
+          "scipy": "1.17.0",
+          "vtk": "9.3.1"
+        }
+      },
+      "runtime": {
+        "addressLimitBytes": [
+          1744830464,
+          1744830464
+        ],
+        "argvOption": "--disable-wasm-trap-handler",
+        "candidateSha256": "7d17ecca764464943015dd0cee80b3e6da9f99e1f84d2dcff8ab085144391baa",
+        "checkedWorkers": 4,
+        "cpus": [
+          0,
+          1
+        ],
+        "executableSha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+        "node": "v24.22.3",
+        "pairTravel": 2,
+        "parentExits0": {
+          "emit": 18,
+          "pair": 1,
+          "projection": 1,
+          "sampler": 1,
+          "version": 2,
+          "wasm": 1
+        },
+        "preflightExit": {
+          "pair": 0,
+          "version": 0,
+          "wasm": 0
+        },
+        "runnerSha256": "ba3c32f0592e33f98d41a8c5c4cbe11b5722f9f6907d3aec32ce297858d9417a",
+        "samplerExit": 0,
+        "source": "02447cb557ec467ba11f504991dc7663d7e7b996",
+        "wasmBytes": 65536,
+        "wasmSum": 42,
+        "workerProjectionExits0": 3
+      }
+    }
+  ],
+  "short": false,
+  "workers": 2
+}
