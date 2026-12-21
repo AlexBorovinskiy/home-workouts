@@ -1,0 +1,53 @@
+{
+  "baseCommit": "1172dc84921facc9da62730c0aed0b63221d14d6",
+  "seek2Commit": "6cce7c4bc7c740054083758b78b2b685918fd142",
+  "viewerSha256": "5a86150e68f74caf137b5a5c2fca9bb5d6a75c8df5e91bcb35b7a9e0d8dc23ba",
+  "metadataSource": "seek2.pending.json",
+  "positionEvidence": "issue-3/7923526133",
+  "motionEvidence": "issue-3/7923680035",
+  "publicGeometry": {
+    "commit": "3b8ebf3f0bc864300eb6eed2d1e644ac2e5d598c",
+    "blob": "bdb796e4981658004197f34541ecdd5084b69aea",
+    "zipSha256": "c9816dfa919a3dffd022f50e900dceaae0d17e3b44b516fa79b94fb80781cea6",
+    "scriptSha256": "30f58b971346b3e755d990900dded15d4df61f61bd72b5264e603cb5664a5e35"
+  },
+  "geometryEqualsFullId": true,
+  "format": "Float32LE",
+  "units": "m",
+  "indexed": false,
+  "slots": [
+    {
+      "slot": 107, "group": "spine", "body": "sacrum", "side": null, "mirrorZ": false,
+      "fullIdSha256": "e9c26a3bfce8634bae8ac458e495240bfede2b0944249d92f926e39f99eec0ca",
+      "positionCount": 423444,
+      "positionsSha256": "233a5a745995a5a928e2842aa9e3723c08ea12329548e3b48b1743bc0798d921"
+    },
+    {
+      "slot": 127, "group": "pelvis", "body": "pelvis", "side": "L", "mirrorZ": false,
+      "fullIdSha256": "13299048db03dc06dcca633533830d4f8498bebd68229052a630b165720c51c4",
+      "positionCount": 612516,
+      "positionsSha256": "7cae6c9e1503df0efdd6a527f671608ebc3f849f93b38acc44f0f2d059adc786"
+    },
+    {
+      "slot": 128, "group": "pelvis", "body": "pelvis", "side": "R", "mirrorZ": false,
+      "fullIdSha256": "3c4edd7817af3412a799fff47ee1db230f9b1f8e95e504d17612a38b9614e12a",
+      "positionCount": 605496,
+      "positionsSha256": "b632ad973beca89142a3a8e30589db5d8567957cc973ec36d719368911ca3cc4"
+    }
+  ],
+  "femur19Trace": {
+    "mesh": {"id": "femur-r", "geometry": "femur", "mirrorZ": false, "group": "femur"},
+    "producer": "52660aa992b9c9d488b968d9b26e6b4e219cdadf",
+    "motionField": "frames[k].bones_right.femur",
+    "motionEvidence": "issue-3/7895676448",
+    "positionsSha256": "UNKNOWN",
+    "donorOnly": {
+      "evidence": "issue-3/7921897106",
+      "N19": "I",
+      "point": "ct-hip.json sides.r.centerM",
+      "fileSha256": "99ac7d7d833c44c13928aac85d27ff9295f8c6a5bcc0a31202019290ab5d2cbc"
+    }
+  },
+  "GridHelper": "scene-only",
+  "registration": {"root": "UNKNOWN", "N128": "UNKNOWN", "parent19": "UNKNOWN", "acetabularAnchor": "UNKNOWN"}
+}
