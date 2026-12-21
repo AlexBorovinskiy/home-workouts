@@ -12,17 +12,23 @@ export TC_SPACE_MM=1 TC_GLIDE_MM=2 TC_AXIS=fit TC_AXIS_R0=20.924932399158468
 export TC_DGLIDE_FILE=ankle_glide_B.json TC_DGLIDE_ROT0=22.64067272628008
 export SQ_BLEND_W=4 SQ_BLEND_QUINTIC=1 SQ_BLEND_STEP=0.25 SQ_BLEND_SMOOTH=1 SQ_BLEND_SMOOTH_TRUNK_X=2
 export SQ_STOP_THIGH_HORIZONTAL=1 HIP_STOP_DEG=140
+export T_DOWN=2.0 T_HOLD=0.5 T_UP=2.0   # exporter reads these from the environment (Trainer #7905616725)
 S=${1:-_check}
 TAG=_p10_soft_par_tx2$S python3 analysis/squat_v5.py
-SRC=squat_v5_A-24_p10_soft_par_tx2$S.json OUT=squat_frames_glideBs3par$S.json TIMING=path REVISION=7 python3 analysis/export_frames.py
 python3 - "$S" <<'PY'
 import hashlib, json, sys
 s = sys.argv[1]
 a = json.load(open('results/squat_v5_A-24_p10_soft_par_tx2.json')); b = json.load(open(f'results/squat_v5_A-24_p10_soft_par_tx2{s}.json'))
 for sec in ('stage1', 'stage2', 'blend'):
-    assert len(a[sec]) == len(b[sec]), sec
-    m = max(abs(x[k] - y[k]) for x, y in zip(a[sec], b[sec]) for k in x if isinstance(x[k], (int, float)) and k in y)
-    print(sec, len(a[sec]), 'max |diff|', m); assert m == 0
+    print(sec, len(a[sec]), len(b[sec]))
+assert a == b, 'solver output differs (full structured equality: keys, nested fields, strings, numbers)'   # Trainer #7905616725
+print('solver output: full structured equality')
+PY
+# export from the original-named source (identical to the fresh solver output, checked above) so that mechanism.commit_source matches
+SRC=squat_v5_A-24_p10_soft_par_tx2.json OUT=squat_frames_glideBs3par$S.json TIMING=path REVISION=7 python3 analysis/export_frames.py
+python3 - "$S" <<'PY'
+import hashlib, sys
+s = sys.argv[1]
 h = hashlib.sha256(open(f'results/squat_frames_glideBs3par{s}.json', 'rb').read()).hexdigest(); print('frames sha256', h)
 assert h == 'faeaa581dd84ad8caebdfa7d514c1320e2cf4888076027dd8aaae10220191443'
 print('RECIPE OK')
