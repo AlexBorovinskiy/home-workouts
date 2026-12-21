@@ -1,0 +1,241 @@
+{
+  "base": "1880cdd17f091dd2d930d1d2569cf4171aa1a4a3",
+  "comparedBytes": 270119653,
+  "files": {
+    "../distal/contacts.py": "4c73618863922796462eb5d626d203c311976bc79a3845d7713f7d76bb24a76a",
+    "cycle_fixture.py": "b1b35b821711987a0fe1c27ba69b970050d31c23e44d1aecf0ddfa71fbd5a7a7",
+    "cycle_report.py": "e8c8b037d62be5a64deb82f846afedf5d698a1b8d8ca64d34508d9011c6e4c54",
+    "full_cycle.py": "a7574cb5965b434ab418453cac31fc229eadbeefd6d02eea410be410bb73e47c",
+    "peer_cycle.py": "f0876ce12c5aac784017b1f7f7f4cf2ead678c5aeed9d3514e8a67f298a1311e",
+    "profile_cycle.py": "186e5836e580ee8e43bbaba35da23b133618ac6d52080a8792dbd115973116a4",
+    "test_peer_cycle.py": "f85f0fef6e155eb8666bc6719dee41bdc958a69898b10672f6a351f6c5d57c5a",
+    "test_translation.py": "53a30b7c65271df462de611ecac14729080afac2ef288346859e02d466eeeb5f",
+    "translate.py": "23a95ae6187e640392d094656622021dbf236c69e548713763eafdeed04069cf"
+  },
+  "originalProfile": {
+    "functions": {
+      "full_cycle.evaluate": {
+        "calls": 1143,
+        "inclusiveS": 265.443385003
+      },
+      "full_cycle.run": {
+        "calls": 1,
+        "inclusiveS": 294.482240725
+      },
+      "inputs.emit": {
+        "calls": 1161,
+        "inclusiveS": 28.106676031000003
+      },
+      "peer_check_to_hits": {
+        "calls": 2672,
+        "inclusiveS": 48.068739063
+      },
+      "peer_check_to_signed": {
+        "calls": 5344,
+        "inclusiveS": 74.186554074
+      },
+      "translate.contour": {
+        "calls": 668,
+        "inclusiveS": 86.472087723
+      },
+      "translate.peer_check": {
+        "calls": 668,
+        "inclusiveS": 144.928975021
+      },
+      "translate.propose": {
+        "calls": 668,
+        "inclusiveS": 264.432245711
+      }
+    },
+    "totalSeconds": 296.32651656499985
+  },
+  "runs": [
+    {
+      "calendar": {
+        "calls": 668,
+        "disposition": "HIDDEN",
+        "evaluateS": 222.5701599719614,
+        "exitCode": 3,
+        "ids": 1143,
+        "reused": 475,
+        "seconds": 248.21205543500037,
+        "steps": 1142
+      },
+      "candidateSha256": "f0876ce12c5aac784017b1f7f7f4cf2ead678c5aeed9d3514e8a67f298a1311e",
+      "controls": {
+        "seconds": {
+          "active": 0.4043662330004736,
+          "clear": 0.17854855099722045,
+          "missing": 0.0002751659994828515,
+          "peer": 0.055042420000972925,
+          "travel": 0.052701327000249876
+        },
+        "states": {
+          "active": "PENDING_REVIEW",
+          "clear": "NO_EDIT",
+          "missing": "HIDDEN",
+          "peer": "HIDDEN",
+          "travel": "HIDDEN"
+        }
+      },
+      "largestChildKiB": 180028,
+      "mode": "original",
+      "peerCounts": null,
+      "pythonPeakKiB": 125940,
+      "records": 1148,
+      "run": 1,
+      "streamSha256": "fdb273a77e870d38a92476226ddaa2c747ace468fe8ca2ef1bfd105745749c42",
+      "versions": {
+        "node": "v24.22.3",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "vtk": "9.3.1"
+      },
+      "wallS": 249.70582576599918
+    },
+    {
+      "calendar": {
+        "calls": 668,
+        "disposition": "HIDDEN",
+        "evaluateS": 204.2399726229669,
+        "exitCode": 3,
+        "ids": 1143,
+        "reused": 475,
+        "seconds": 229.68511060600213,
+        "steps": 1142
+      },
+      "candidateSha256": "f0876ce12c5aac784017b1f7f7f4cf2ead678c5aeed9d3514e8a67f298a1311e",
+      "controls": {
+        "seconds": {
+          "active": 0.3162069950012665,
+          "clear": 0.17512308100049268,
+          "missing": 0.00036544600152410567,
+          "peer": 0.05253857500065351,
+          "travel": 0.03997535500093363
+        },
+        "states": {
+          "active": "PENDING_REVIEW",
+          "clear": "NO_EDIT",
+          "missing": "HIDDEN",
+          "peer": "HIDDEN",
+          "travel": "HIDDEN"
+        }
+      },
+      "largestChildKiB": 180168,
+      "mode": "candidate",
+      "peerCounts": {
+        "changed": 1,
+        "computedSAT": 1338,
+        "repeatedSAT": 1338,
+        "unchanged": 669
+      },
+      "pythonPeakKiB": 126324,
+      "records": 1148,
+      "run": 2,
+      "streamSha256": "fdb273a77e870d38a92476226ddaa2c747ace468fe8ca2ef1bfd105745749c42",
+      "versions": {
+        "node": "v24.22.3",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "vtk": "9.3.1"
+      },
+      "wallS": 231.07778369299922
+    },
+    {
+      "calendar": {
+        "calls": 668,
+        "disposition": "HIDDEN",
+        "evaluateS": 205.92062576002718,
+        "exitCode": 3,
+        "ids": 1143,
+        "reused": 475,
+        "seconds": 232.04692115899888,
+        "steps": 1142
+      },
+      "candidateSha256": "f0876ce12c5aac784017b1f7f7f4cf2ead678c5aeed9d3514e8a67f298a1311e",
+      "controls": {
+        "seconds": {
+          "active": 0.30834160200174665,
+          "clear": 0.216857497998717,
+          "missing": 0.0003232060007576365,
+          "peer": 0.06408289200044237,
+          "travel": 0.05049764400246204
+        },
+        "states": {
+          "active": "PENDING_REVIEW",
+          "clear": "NO_EDIT",
+          "missing": "HIDDEN",
+          "peer": "HIDDEN",
+          "travel": "HIDDEN"
+        }
+      },
+      "largestChildKiB": 181824,
+      "mode": "candidate",
+      "peerCounts": {
+        "changed": 1,
+        "computedSAT": 1338,
+        "repeatedSAT": 1338,
+        "unchanged": 669
+      },
+      "pythonPeakKiB": 126444,
+      "records": 1148,
+      "run": 3,
+      "streamSha256": "fdb273a77e870d38a92476226ddaa2c747ace468fe8ca2ef1bfd105745749c42",
+      "versions": {
+        "node": "v24.22.3",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "vtk": "9.3.1"
+      },
+      "wallS": 233.54536065000138
+    },
+    {
+      "calendar": {
+        "calls": 668,
+        "disposition": "HIDDEN",
+        "evaluateS": 229.84350003496002,
+        "exitCode": 3,
+        "ids": 1143,
+        "reused": 475,
+        "seconds": 257.10358955300035,
+        "steps": 1142
+      },
+      "candidateSha256": "f0876ce12c5aac784017b1f7f7f4cf2ead678c5aeed9d3514e8a67f298a1311e",
+      "controls": {
+        "seconds": {
+          "active": 0.33329542000137735,
+          "clear": 0.20313737600008608,
+          "missing": 0.000221384998440044,
+          "peer": 0.05559108400120749,
+          "travel": 0.041177096998580964
+        },
+        "states": {
+          "active": "PENDING_REVIEW",
+          "clear": "NO_EDIT",
+          "missing": "HIDDEN",
+          "peer": "HIDDEN",
+          "travel": "HIDDEN"
+        }
+      },
+      "largestChildKiB": 182208,
+      "mode": "original",
+      "peerCounts": null,
+      "pythonPeakKiB": 125320,
+      "records": 1148,
+      "run": 4,
+      "streamSha256": "fdb273a77e870d38a92476226ddaa2c747ace468fe8ca2ef1bfd105745749c42",
+      "versions": {
+        "node": "v24.22.3",
+        "numpy": "2.3.5",
+        "python": "3.12.14",
+        "scipy": "1.17.0",
+        "vtk": "9.3.1"
+      },
+      "wallS": 258.5520158199979
+    }
+  ],
+  "syntheticOnly": true
+}
