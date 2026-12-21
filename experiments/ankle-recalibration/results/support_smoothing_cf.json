@@ -1,0 +1,108 @@
+{
+ "source": "results/squat_v5_A-24_p10_soft_par_tx2.json (B producer input)",
+ "note": "stage1 rows only (keys 0-115 of B); counterfactual, B unchanged",
+ "runs": {
+  "cf_hinge": {
+   "label": "hinge (default, reproduction)",
+   "blend_from_stage1_index": 116,
+   "max_d2u_rows61_70_deg": 0.1674,
+   "max_d2u_rows2_115_deg": 0.1674,
+   "max_d2_heelroll_deg": 0.118,
+   "heel_gap_mm": [
+    -0.0009,
+    0.2501
+   ],
+   "max_abs_diff_vs_B": {
+    "knee_flex": 0.0,
+    "tibrot": 0.0,
+    "heel_roll": 0.0,
+    "pelvis_drop_mm": 0.0
+   }
+  },
+  "cf_soft02": {
+   "label": "softplus w=0.02 mm",
+   "blend_from_stage1_index": 116,
+   "max_d2u_rows61_70_deg": 0.0155,
+   "max_d2u_rows2_115_deg": 0.0778,
+   "max_d2_heelroll_deg": 0.0169,
+   "heel_gap_mm": [
+    0.0266,
+    0.2501
+   ],
+   "max_abs_diff_vs_B": {
+    "knee_flex": 0.9581,
+    "tibrot": 2.7871,
+    "heel_roll": 1.7897,
+    "pelvis_drop_mm": 4.6619
+   }
+  },
+  "cf_c2w02": {
+   "label": "C2 one-sided w=0.02 mm",
+   "blend_from_stage1_index": 116,
+   "max_d2u_rows61_70_deg": 0.1046,
+   "max_d2u_rows2_115_deg": 0.1046,
+   "max_d2_heelroll_deg": 0.0739,
+   "heel_gap_mm": [
+    -0.0051,
+    0.2501
+   ],
+   "max_abs_diff_vs_B": {
+    "knee_flex": 0.1567,
+    "tibrot": 0.4431,
+    "heel_roll": 0.2988,
+    "pelvis_drop_mm": 0.755
+   }
+  },
+  "cf_c2w05": {
+   "label": "C2 one-sided w=0.05 mm",
+   "blend_from_stage1_index": 116,
+   "max_d2u_rows61_70_deg": 0.0705,
+   "max_d2u_rows2_115_deg": 0.0878,
+   "max_d2_heelroll_deg": 0.0501,
+   "heel_gap_mm": [
+    -0.0102,
+    0.2501
+   ],
+   "max_abs_diff_vs_B": {
+    "knee_flex": 0.358,
+    "tibrot": 0.9866,
+    "heel_roll": 0.6851,
+    "pelvis_drop_mm": 1.7213
+   }
+  },
+  "cf_c2w15": {
+   "label": "C2 one-sided w=0.15 mm",
+   "blend_from_stage1_index": 58,
+   "max_d2u_rows61_70_deg": 0.0244,
+   "max_d2u_rows2_115_deg": 0.0878,
+   "max_d2_heelroll_deg": 0.0203,
+   "heel_gap_mm": [
+    -0.0237,
+    0.2501
+   ],
+   "max_abs_diff_vs_B": {
+    "knee_flex": 0.9449,
+    "tibrot": 2.4768,
+    "heel_roll": 1.8289,
+    "pelvis_drop_mm": 4.5181
+   }
+  },
+  "cf_c2w30": {
+   "label": "C2 one-sided w=0.30 mm",
+   "blend_from_stage1_index": 56,
+   "max_d2u_rows61_70_deg": 0.0046,
+   "max_d2u_rows2_115_deg": 0.0878,
+   "max_d2_heelroll_deg": 0.0171,
+   "heel_gap_mm": [
+    -0.0407,
+    0.2501
+   ],
+   "max_abs_diff_vs_B": {
+    "knee_flex": 1.8619,
+    "tibrot": 4.499,
+    "heel_roll": 3.6717,
+    "pelvis_drop_mm": 8.8243
+   }
+  }
+ }
+}

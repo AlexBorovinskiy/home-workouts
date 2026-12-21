@@ -43,6 +43,17 @@ if SQS:
     _P=json.load(open(os.path.join(ROOT,'data_sym','plantar.json'))); _N=_P['calibration']['morphologiesMm']['nominal']
     HEEL_SKIN=[np.array(r['vertices'])+_N['heel']/1000*np.array(r['normal']) for r in _P['regions'] if r['id']=='r-heel'][0]
     FLOOR_Y=GND['floor']['y_m']; SMAX=float(os.environ.get('SQ_SUPPORT_MAX_MM','0.25'))
+def supres(hg):   # ENGINE-01 §08 counterfactual (#7900595577): SQ_SUPPORT_SOFT=w (mm) -> softplus band instead of the hinge (default: hinge, unchanged)
+    w=float(os.environ.get('SQ_SUPPORT_SOFT','0'))
+    if w<=0: return 50*max(0.0,-hg)+50*max(0.0,hg-SMAX)
+    if os.environ.get('SQ_SUPPORT_SOFT_KIND','softplus')=='c2':   # one-sided compact C2 hinge: 0 inside the band, exact hinge beyond w
+        def h(x):
+            if x<=0: return 0.0
+            if x>=w: return x
+            t=x/w; return w*(6*t**3-8*t**4+3*t**5)
+        return 50*h(-hg)+50*h(hg-SMAX)
+    sp=lambda x: float(np.logaddexp(0.0,x))
+    return 50*w*sp(-hg/w)+50*w*sp((hg-SMAX)/w)
 def heel_gap(s): return (float(tf(s['Tc'],HEEL_SKIN)[:,1].min())-FLOOR_Y)*1000 if SQS else 0.0
 def com(s,rot,phi,psi,th):
     Ta=C.world3(rot,phi,psi)[1]; A=W_(tf(Ta,TAL)); H=W_(s['H']); K=W_(s['K']); t=np.radians(th)
@@ -68,7 +79,7 @@ for k in np.arange(0,45+1e-9,K_STEP):
         phi,psi,f,u=v; s=state2(C,rot,phi,psi,f,u); ev,ir=rear(s); lat=(s['K']-K0)@C.lat*1000
         th=shank(C,s['Tt'])[0]-SH0; cm=com(s,rot,phi,psi,th); Hw=W_(s['H'])
         hg=heel_gap(s)
-        return [latres(lat)/10, ir-CC*ev, (Hw[2]-H0[2])*1000*float(os.environ.get('HIPZ_W','0.1')), (cm[0]-SUPw[0])*1000/10, 0.5*(psi-psi0)/15, 0.05*u, 50*max(0.0,-hg)+50*max(0.0,hg-SMAX) if SQS else 0.0]
+        return [latres(lat)/10, ir-CC*ev, (Hw[2]-H0[2])*1000*float(os.environ.get('HIPZ_W','0.1')), (cm[0]-SUPw[0])*1000/10, 0.5*(psi-psi0)/15, 0.05*u, supres(hg) if SQS else 0.0]
     if k>0: x=least_squares(res,x,bounds=([-10,-float(os.environ.get('SQ_PSI_MAX','40')),-150,-float(os.environ.get('SQ_U_MAX','20'))],[float(os.environ.get('SQ_PHI_MAX','40')),float(os.environ.get('SQ_PSI_MAX','40')),10,float(os.environ.get('SQ_U_MAX','20'))])).x
     s=state2(C,rot,*x); g=C.gaps3(rot,x[0],x[1]); ev,ir=rear(s); th=shank(C,s['Tt'])[0]-SH0; Hw=W_(s['H']); Kw=W_(s['K'])
     rr=res(x)
@@ -118,7 +129,7 @@ if os.environ.get('SQ_BLEND_W'):
         def resb(v):
             phi,psi,u,thb=v; s=state2(C,rot,phi,psi,-fl,u); ev,ir=rear(s); lat=(s['K']-K0)@C.lat*1000
             cm=com(s,rot,phi,psi,thb); Hw=W_(s['H']); hg=heel_gap(s)
-            return [latres(lat)/10, ir-CC*ev, (Hw[2]-H0[2])*1000*float(os.environ.get('HIPZ_W','0.1')), (cm[0]-SUPw[0])*1000/10, 0.5*(psi-psi0)/15, 0.05*u, 50*max(0.0,-hg)+50*max(0.0,hg-SMAX) if SQS else 0.0]+list(np.array([WS,WS,WS,WS*float(os.environ.get('SQ_BLEND_SMOOTH_TRUNK_X','1'))])*(np.array(v)-(hist[-1][1]+(hist[-1][1]-hist[-2][1])*(fl-hist[-1][0])/(hist[-1][0]-hist[-2][0]))))+[TW*tie(fl)*(thb-(shank(C,s['Tt'])[0]-SH0))]
+            return [latres(lat)/10, ir-CC*ev, (Hw[2]-H0[2])*1000*float(os.environ.get('HIPZ_W','0.1')), (cm[0]-SUPw[0])*1000/10, 0.5*(psi-psi0)/15, 0.05*u, supres(hg) if SQS else 0.0]+list(np.array([WS,WS,WS,WS*float(os.environ.get('SQ_BLEND_SMOOTH_TRUNK_X','1'))])*(np.array(v)-(hist[-1][1]+(hist[-1][1]-hist[-2][1])*(fl-hist[-1][0])/(hist[-1][0]-hist[-2][0]))))+[TW*tie(fl)*(thb-(shank(C,s['Tt'])[0]-SH0))]
         xb=least_squares(resb,xb,bounds=([-10,-float(os.environ.get('SQ_PSI_MAX','40')),-float(os.environ.get('SQ_U_MAX','20')),-20],[float(os.environ.get('SQ_PHI_MAX','40')),float(os.environ.get('SQ_PSI_MAX','40')),float(os.environ.get('SQ_U_MAX','20')),89])).x
         phi,psi,u,thb=xb; s=state2(C,rot,phi,psi,-fl,u); g=C.gaps3(rot,phi,psi); ev,ir=rear(s); Hw=W_(s['H']); Kw=W_(s['K']); rr=resb(xb); hf=hipflex(Hw,Kw,thb)
         blend.append(dict(k=float(k),shank=shank(C,s['Tt'])[0],shank_from_standing=shank(C,s['Tt'])[0]-SH0,stj=float(phi),heel_roll=float(psi),knee_flex=float(fl),tibrot=float(u),
