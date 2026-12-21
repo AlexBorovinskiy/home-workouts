@@ -5,6 +5,7 @@
 # (SHA256 faeaa581dd84ad8caebdfa7d514c1320e2cf4888076027dd8aaae10220191443). Needs the private donor data in data_sym/ (not in git).
 # Usage (from experiments/ankle-recalibration):  sh recipe_glideBs3par.sh [TAG_SUFFIX]   -> writes results/*_check outputs.
 set -e
+unset PYTHONOPTIMIZE   # gates must not be disabled by an inherited environment (Trainer #7911149718)
 export GROUND_FILE=standing_tripod_patch025_multi.json GROUND_STAGE=P_stj-7.26 SUPPORT_FL=0.42
 export STANDING_FILE=standing_v5c_tripod_patch025_stj0.json A_STAND=-24 K_STEP=0.25 F_STEP=0.5 HIPZ_W=10
 export SQ_SUPPORT=1 SQ_SOFT_LAT=2
@@ -21,7 +22,7 @@ s = sys.argv[1]
 a = json.load(open('results/squat_v5_A-24_p10_soft_par_tx2.json')); b = json.load(open(f'results/squat_v5_A-24_p10_soft_par_tx2{s}.json'))
 for sec in ('stage1', 'stage2', 'blend'):
     print(sec, len(a[sec]), len(b[sec]))
-assert a == b, 'solver output differs (full structured equality: keys, nested fields, strings, numbers)'   # Trainer #7905616725
+if a != b: raise SystemExit('FAIL: solver output differs (full structured equality)')   # Trainer #7905616725; explicit check, survives python -O (Trainer #7911149718)
 print('solver output: full structured equality')
 PY
 # export from the original-named source (identical to the fresh solver output, checked above) so that mechanism.commit_source matches
@@ -30,6 +31,6 @@ python3 - "$S" <<'PY'
 import hashlib, sys
 s = sys.argv[1]
 h = hashlib.sha256(open(f'results/squat_frames_glideBs3par{s}.json', 'rb').read()).hexdigest(); print('frames sha256', h)
-assert h == 'faeaa581dd84ad8caebdfa7d514c1320e2cf4888076027dd8aaae10220191443'
+if h != 'faeaa581dd84ad8caebdfa7d514c1320e2cf4888076027dd8aaae10220191443': raise SystemExit('FAIL: frames hash differs')
 print('RECIPE OK')
 PY
