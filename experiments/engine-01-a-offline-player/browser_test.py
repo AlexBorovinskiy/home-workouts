@@ -30,7 +30,8 @@ def wait_ready(page, kind):
     require(not info["failure"], "UI-" + str(info["failure"]))
     require(info["kind"] == kind and not info["registeredFK"], "source-label")
     require("не приёмка" in page.locator("#mode").inner_text(), "scope-label")
-    require(page.locator(".engine").inner_text().endswith("Ждёт регистрации"), "engine-label")
+    require("регистрация всего тела не подтверждена" in page.locator("footer").inner_text(), "scope")
+    require(info["paired"] == info["comparisonReady"], "default-mode")
     return info
 
 
@@ -52,6 +53,48 @@ def snapshot(page, info):
         require(sum(r["indexHash"] is not None for r in rows) == 60, "indexed-count")
 
 
+def verify_pair(page, exact):
+    s = state(page)
+    r = s["comparison"]
+    require(s["paired"] and s["comparisonReady"] and not s["failure"] and s["sameCamera"], "shared-render")
+    require(r and all(r[k] == s[k] for k in ("time", "index", "held", "u")), "shared-clock")
+    require((r["parent"], r["child"]) == ((74, 80) if s["kind"] == "demo" else (19, 0)), "pair-ids")
+    require(r["engineCount"] == int(exact) and r["sourceCount"] == s["meshes"] - 1, "scope-count")
+    require(page.locator("#coverage").inner_text() == f'{int(exact)} из {s["meshes"]}', "coverage")
+    require("исходная запись" in page.locator("#context").inner_text(), "context-label")
+    require(s["childDrawn"] == exact and page.locator("#gap").is_visible() != exact, "child-draw")
+    if exact:
+        require(r["method"] == "composeMatrixPose" and r["maxAbs"] is not None and
+                s["comparisonTriangles"] == s["renderedTriangles"], "engine-render")
+        if s["kind"] == "demo":
+            require(r["maxAbs"] < 1e-12, "demo-delta")
+    else:
+        require(r["method"] is None and r["maxAbs"] is None and r["translationMm"] is None and
+                0 < s["comparisonTriangles"] < s["renderedTriangles"], "no-fallback")
+    return s
+
+
+def connect_pair(page, paths):
+    info = wait_ready(page, "seek2")
+    require(not info["paired"] and page.locator("#dual").is_disabled(), "B-starts-without-pair")
+    for path in paths:
+        require(path.is_file() and not path.is_symlink(), "donor-file")
+    for bad in [True, False]:
+        page.locator("#attach").click()
+        for name, path in zip(("track", "knee", "lower"), paths, strict=True):
+            src = {"name": "invalid.json", "mimeType": "application/json", "buffer": b"{}"} if bad else path.resolve()
+            page.locator("#" + name).set_input_files(src)
+        page.locator("#donorForm button[type=submit]").click()
+        page.wait_for_function("() => !getReplayState().busy")
+        if bad:
+            s = state(page)
+            require(s["failure"] == "donor-input" and s["comparison"] is None and not s["paired"]
+                    and s["time"] == info["time"] and s["digest"] == info["digest"]
+                    and page.locator("#dual").is_disabled(), "foreign-input-blocked")
+            page.locator("#dismiss").click()
+    verify_pair(page, True)
+
+
 def exercise(page, kind):
     info = wait_ready(page, kind)
     keys, bottom, count, triangles = {
@@ -61,6 +104,17 @@ def exercise(page, kind):
     }[kind]
     require(info["keys"] == keys and info["bottom"] == bottom and info["end"] == 4.5, "clock")
     require(info["meshes"] == count and info["renderedTriangles"] == triangles, "draw")
+    paired = info["paired"]
+    if paired:
+        verify_pair(page, True)
+        page.locator("#solo").click()
+        solo = state(page)
+        require(not solo["paired"] and solo["comparison"] is None and solo["comparisonTriangles"] == 0
+                and not solo["childDrawn"] and solo["time"] == info["time"], "single-view")
+        page.locator("#dual").click()
+        require(verify_pair(page, True)["time"] == info["time"], "switch-time")
+    else:
+        require(page.locator("#dual").is_disabled() and info["comparison"] is None, "disable-unbound")
     if kind == "demo":
         require(info["sourceMode"] == "synthetic" and info["sourceSha256"] is None, "synthetic")
     else:
@@ -73,12 +127,20 @@ def exercise(page, kind):
     s = state(page)
     require(s["index"] == bottom and s["held"] and s["u"] == 0 and
             s["time"] == (2.000168 if kind == "c05" else 2), "bottom")
+    if paired:
+        verify_pair(page, True)
     page.locator("#graph").click()
     s = state(page)
     require(2.2 < s["time"] < 2.3 and s["held"] and s["index"] == bottom and s["u"] == 0, "hold")
+    if paired:
+        verify_pair(page, False)
+        page.locator("#snap").click()
+        require(verify_pair(page, True)["time"] == 2, "exact-snap")
     page.locator("#next").click()
     s = state(page)
     require(s["time"] > 2.5 and s["index"] == bottom + 1 and not s["held"], "next")
+    if paired:
+        verify_pair(page, True)
     page.locator("#prev").click()
     require(state(page)["index"] == bottom, "prev")
     page.keyboard.press("End")
@@ -86,31 +148,51 @@ def exercise(page, kind):
     require(s["index"] == keys - 1 and s["time"] == 4.5 and not s["playing"], "return")
     page.locator("#start").click()
     require(state(page)["time"] == 0, "restart")
+    if kind == "demo":
+        for index in range(1, keys):
+            page.locator("#next").click()
+            require(verify_pair(page, True)["index"] == index, "demo-key")
+        page.locator("#start").click()
     for view in ("front", "back", "side"):
         page.locator(f'[data-view="{view}"]').click()
         require(state(page)["view"] == view and state(page)["time"] == 0, "view")
+        if paired:
+            verify_pair(page, True)
     page.locator("#grid").click()
     require(not state(page)["grid"], "grid-off")
     page.locator("#grid").click()
     require(state(page)["grid"], "grid-on")
     page.locator('[data-view="oblique"]').click()
+    if paired:
+        page.locator("#viewport canvas").hover()
+        page.mouse.wheel(0, 60)
+        page.wait_for_function("() => getReplayState().cameraZoom < 1")
+        verify_pair(page, True)
+        page.locator("#center").click()
+        require(verify_pair(page, True)["cameraZoom"] == 1, "reset-camera")
     page.locator("#speed").select_option(".25")
     page.locator("#play").click()
     page.wait_for_function("() => getReplayState().time > .05")
     page.locator("#play").click()
     s = state(page)
     require(not s["playing"] and s["speed"] == .25 and 0 < s["time"] < 4.5, "pause")
+    if paired:
+        require(verify_pair(page, True)["time"] == s["time"], "pause-pair")
     page.locator("#speed").select_option("1")
     page.locator("#start").click()
     thumb = page.locator("#time")
     thumb.click(position={"x": thumb.bounding_box()["width"] * .75, "y": 10})
     require(3.2 < state(page)["time"] < 3.5 and not state(page)["playing"], "scrub")
+    if paired and state(page)["u"] != 0:
+        verify_pair(page, False)
     page.locator("#start").click()
     page.locator("#play").click()
     page.wait_for_function("() => !getReplayState().playing && getReplayState().time === 4.5")
     require(state(page)["index"] == keys - 1 and state(page)["speed"] == 1, "run-to-end")
+    if paired:
+        verify_pair(page, True)
     snapshot(page, info)
-    print(json.dumps({"case": kind, "keys": keys, "meshes": count, "triangles": triangles,
+    print(json.dumps({"case": kind, "keys": keys, "meshes": count, "triangles": triangles, "paired": paired,
                       "digest": info["digest"], "clock": info["clock"], "registeredFK": False}), flush=True)
 
 
@@ -162,6 +244,8 @@ def run(opts, url, tmp):
             with page.expect_file_chooser() as chooser:
                 page.locator("#open").click()
             chooser.value.set_files(path.resolve())
+            if opts.pair:
+                connect_pair(page, opts.pair)
             exercise(page, "c05" if opts.public_c05 else "seek2")
             page.locator("#toDemo").click()
             require(wait_ready(page, "demo")["digest"] == demo["digest"], "restore-demo")
@@ -178,7 +262,11 @@ if __name__ == "__main__":
     optional = parser.add_mutually_exclusive_group()
     optional.add_argument("--public-c05", action="store_true")
     optional.add_argument("--seek2", type=Path, help="authorized offline QA only")
+    parser.add_argument("--pair", nargs=3, type=Path, metavar=("ATLAS", "KNEE", "LOWER"),
+                        help="attach exact local registration inputs to --seek2")
     args = parser.parse_args()
+    if args.pair and not args.seek2:
+        parser.error("--pair requires --seek2")
     with subprocess.Popen([sys.executable, "-I", "-B", "preview.py", "--serve"], cwd=HERE,
                           stdout=subprocess.PIPE, text=True) as server:
         try:

@@ -59,6 +59,13 @@
       <svg id="axes" viewBox="-42 -42 84 84" aria-label="Оси мира"></svg>
       <span class="hint"><svg><use href="#i-rotate"/></svg>Вращение и масштаб</span>
     </div>
+    <div class="split-labels" id="labels" hidden>
+      <span>Исходная запись</span><span id="rightLabel">Частичный ENGINE</span>
+    </div>
+    <div id="gap" hidden>
+      <b>Между ключами</b><span>Расчёт голени отключён</span>
+      <button id="snap">К ключу</button>
+    </div>
     <div id="loading" role="status"><span></span><b id="loadingText">Создаём сцену…</b></div>
     <div id="error" hidden role="alert"><span id="errorText"></span><button id="dismiss" aria-label="Закрыть ошибку">×</button></div>
   </div>
@@ -89,7 +96,19 @@
     <p class="eyebrow">Источник движения</p>
     <h1 id="title">Демо-робот</h1>
     <p id="subtitle">Синтетическое приседание</p>
-    <div class="engine"><span>ENGINE-01</span><span>Ждёт регистрации</span></div>
+    <div class="switch" role="group" aria-label="Режим просмотра">
+      <button id="solo" aria-pressed="true">Запись</button>
+      <button id="dual" aria-pressed="false" disabled>Сравнение</button>
+    </div>
+    <div id="pairInfo" hidden>
+      <div class="engine"><span>ENGINE-01 · по ключам</span><b id="coverage"></b></div>
+      <div class="role"><i></i><span>Правое бедро</span><b>Внешняя поза</b></div>
+      <div class="role child"><i></i><span id="partName">Голень справа</span><b id="childRole"></b></div>
+      <p id="context"></p>
+      <div class="delta"><span>Разница переноса</span><b id="delta">—</b></div>
+    </div>
+    <p id="sourceNote">Все звенья · исходная запись</p>
+    <button id="attach" hidden>Подключить колено 19 → 0</button>
   </section>
   <section class="motion">
     <h2><svg><use href="#i-pulse"/></svg>Движение <span id="phase">Стойка</span></h2>
@@ -119,11 +138,22 @@
       <div><dt>Треугольники</dt><dd id="triangles">—</dd></div>
     </dl>
     <button id="snapshot" title="Снять хеши с объектов сцены и сохранить JSON"><svg><use href="#i-download"/></svg>Снимок привязок <span>JSON</span></button>
-    <p id="receipt" aria-live="polite">Только хеши и счётчики</p>
+    <p id="receipt" aria-live="polite">Хеши и счётчики исходной записи</p>
   </section>
 </aside>
 </main>
-<footer><span>Поставка A · предварительный просмотр</span><span>Данные остаются на устройстве</span></footer>
+<footer><span>Поставка A · регистрация всего тела не подтверждена</span><span>Данные остаются на устройстве</span></footer>
+<dialog id="donors" aria-labelledby="donorTitle">
+  <form id="donorForm">
+    <h2 id="donorTitle">Правое колено · 19 → 0</h2>
+    <p>Только оригинальные файлы на разрешённой машине. Данные останутся в браузере.</p>
+    <label>Трек атласа<input id="track" type="file" accept=".json" required></label>
+    <label>Отчёт колена<input id="knee" type="file" accept=".json" required></label>
+    <label>Ряд углов производителя<input id="lower" type="file" accept=".json" required></label>
+    <div><button id="cancelDonors" type="button">Отмена</button>
+      <button class="open" type="submit">Проверить входы</button></div>
+  </form>
+</dialog>
 <script type="module">/* MODULE */</script>
 </body>
 </html>

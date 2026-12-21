@@ -21,6 +21,8 @@ def verified(name, expected):
 def inline(module):
     # Use bare specifiers for the import map. data: URLs have no relative base.
     code = (HERE / module).read_text(encoding="utf-8")
+    code = code.replace("from '../../motion-core/kinematics.mjs'", "from 'kinematics.mjs'")
+    code = code.replace("from '../../opensim-lab/vendor/three-anatomy.mjs'", "from 'three'")
     return re.sub(r"from '\./([a-z]+\.mjs)'", r"from '\1'", code)
 
 
@@ -31,8 +33,18 @@ def data_url(data):
 def build():
     vendor = verified("three-anatomy.mjs", "100a695a1f790c119eb782ba37f86ff3fa5aefedda4dfec4b601973b14ba5f66")
     license_txt = verified("THREE-MIT-LICENSE.txt", "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc")
-    modules = {name: data_url(inline(name).encode()) for name in ("archive.mjs", "importer.mjs", "demo.mjs")}
+    modules = {name: data_url(inline(name).encode()) for name in (
+        "archive.mjs", "importer.mjs", "demo.mjs", "knee.mjs", "sync.mjs")}
     modules["three"] = data_url(vendor)
+    # Pinned 63a1954. The two imports are the only browser adaptations.
+    core = (HERE.parents[1] / "motion-core/kinematics.mjs").read_bytes()
+    if sha256(core).hexdigest() != "a5f3b7394efb4d3a91ca58b4060ab7b768ec623483bf53b103f3715d6759442b":
+        raise ValueError("unexpected ENGINE-01 digest")
+    core = core.replace(b"'node:assert/strict'", b"'assert-true'")
+    core = core.replace(b"'../opensim-lab/vendor/three-anatomy.mjs'", b"'three'")
+    modules["kinematics.mjs"] = data_url(core)
+    # bindRig and composeMatrixPose use only the assertion predicate.
+    modules["assert-true"] = data_url(b"export default function assert(ok,msg){if(!ok)throw new Error(msg)}")
     import_map = json.dumps({"imports": modules}, separators=(",", ":"))
     script = "/*\n" + license_txt.decode() + "*/\n" + inline("player.mjs")
     html = (HERE / "shell.html").read_text(encoding="utf-8")

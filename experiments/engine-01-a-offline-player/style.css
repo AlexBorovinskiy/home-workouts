@@ -192,3 +192,84 @@ footer { font-size: 12px; padding: 14px 4px 0 }
   .timer span:first-of-type { display: none }
   .transport { padding-inline: 11px }
 }
+
+/* The two views share a camera, timeline and canvas. */
+.switch { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 14px; background: #e9efed; padding: 3px; border-radius: 10px }
+.switch button { padding: 0 7px; font-size: 13px; font-weight: 600; min-height: 32px; color: #48615e; border-radius: 7px }
+.switch button[aria-pressed="true"] { background: #fff; color: var(--teal); box-shadow: 0 1px 4px #23474318 }
+#pairInfo { margin-top: 12px }
+#pairInfo .engine { background: none; margin: 0 0 9px; padding: 0; color: var(--teal) }
+#coverage { background: #daf5ef; border-radius: 6px; padding: 3px 9px }
+.unavailable #coverage { background: #f9e7d9; color: #954320 }
+.role, .delta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; margin: 5px 0 }
+.role span { margin-right: auto }
+.role b, .delta b { font-size: 12px; font-weight: 600 }
+.role i { width: 8px; height: 8px; border-radius: 50%; background: #f78a46 }
+.child i { background: #18b59d }
+.unavailable .child i { background: #a4b6b1 }
+#context, #sourceNote { font-size: 12px; color: var(--muted); margin-top: 7px }
+#context { padding-left: 16px }
+#sourceNote { margin-top: 12px }
+.delta { padding-top: 8px; margin: 10px 0 0; border-top: 1px solid var(--line); font-size: 12px }
+#delta { font-family: ui-monospace, monospace; color: var(--teal); font-size: 12px }
+.paired .hint { display: none }
+.paired { background: radial-gradient(ellipse 39% 85% at 25% 45%,#37515a 0%,transparent 90%),
+  radial-gradient(ellipse 39% 85% at 75% 45%,#31505a 0%,transparent 90%),#172d34 }
+.paired::after { content: ""; pointer-events: none; position: absolute; top: 12%; height: 86%; width: 1px; left: 50%;
+  background: linear-gradient(transparent,#98c6c54d 13%,#98c6c54d 87%,transparent) }
+.split-labels { position: absolute; inset: 0; pointer-events: none }
+.split-labels span { position: absolute; bottom: 21px; left: 25%; transform: translateX(-50%); color: #d6e6e8; font-size: 13px;
+  font-weight: 600; white-space: nowrap; letter-spacing: .1px; padding: 5px 12px; background: #142e35da; border-radius: 7px }
+.split-labels span:last-child { left: 75%; color: #89efda }
+#gap { position: absolute; top: 43%; left: 75%; transform: translate(-50%,-50%); display: grid; justify-items: center; gap: 6px;
+  background: #122a31ed; border: 1px solid #83999d66; border-radius: 15px; padding: 18px 22px; color: white;
+  font-size: 14px; width: min(232px,39%); text-align: center }
+#gap span { font-size: 13px; color: #ccdad9 }
+#snap { background: #e0f4ef; color: var(--ink); min-height: 31px; font-size: 13px; margin-top: 5px }
+#attach { background: #e4f4ef; color: var(--teal); margin-top: 12px; width: 100%; font-size: 13px }
+dialog { width: min(92vw,410px); border: 0; padding: 24px; border-radius: 16px; color: var(--ink) }
+dialog::backdrop { background: #11272ccc }
+dialog form, dialog label { display: grid; gap: 15px }
+dialog p { font-size: 14px; color: var(--muted) }
+dialog label { gap: 4px; font-size: 13px; font-weight: 600 }
+dialog input { padding: 5px; border: 1px solid var(--line); border-radius: 7px; width: 100%; font-size: 13px }
+dialog form > div { display: flex; justify-content: flex-end; gap: 8px }
+@media(min-width:961px) {
+  aside section { padding-block: 17px }
+  .metrics { margin-top: 12px }
+  dl { margin: 10px 0 }
+  dl div { padding: 3px 0 }
+  #graph { margin-top: 7px; min-height: 70px; flex-basis: 70px }
+}
+@media(min-width:961px) and (max-height:870px) {
+  aside section { padding-block: 12px }
+  .intro h1 { font-size: 22px; margin-top: 5px }
+  .switch, #pairInfo, .metrics { margin-top: 8px }
+  .delta { padding-top: 5px; margin-top: 6px }
+  #graph { min-height: 56px; flex-basis: 56px; margin-top: 2px }
+  dl div { padding: 2px 0 }
+  #receipt { margin-top: 5px }
+  #snapshot { min-height: 35px }
+}
+@media(min-width:671px) and (max-width:960px) {
+  aside .intro { grid-template-columns: minmax(0,1fr) minmax(260px,1fr); gap: 3px 30px }
+  .switch { grid-column: 1 }
+  #pairInfo, #sourceNote { grid-column: 2; grid-row: 1 / 5; margin: 0 }
+  #attach { grid-column: 2 }
+}
+@media(max-width:670px) {
+  .stage.paired { min-height: clamp(545px,72dvh,770px) }
+  .paired .stage-top { align-items: center; gap: 4px }
+  .paired .stage-bottom { bottom: 8px; left: 12px }
+  .paired .tools { top: 50% }
+  .split-labels span { font-size: 11px; bottom: 11px; padding: 3px 8px }
+  .paired #axes { width: 44px; height: 44px }
+}
+.stack { background: radial-gradient(ellipse 75% 39% at 50% 25%,#37515a 0%,transparent 90%),
+  radial-gradient(ellipse 75% 39% at 50% 75%,#31505a 0%,transparent 90%),#172d34 }
+.stack #viewport { top: 72px; height: auto }
+.stack::after { top: calc(50% + 36px); height: 1px; left: 0; width: 100%; background: #a7d4d13b }
+.stack .tools { top: calc(50% + 36px) }
+.stack .split-labels span { left: 50% }
+.stack .split-labels span:first-child { bottom: calc(50% - 32px) }
+.stack #gap { left: 50%; top: calc(75% + 18px); width: 197px }

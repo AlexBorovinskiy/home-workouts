@@ -2,6 +2,7 @@ import * as T from 'three';
 import {identify, openArchive} from './archive.mjs';
 import {demoInput} from './demo.mjs';
 import {importReplay} from './importer.mjs';
+import {createComparison} from './sync.mjs';
 
 const byId = id => document.getElementById(id);
 const viewport = byId('viewport'), slider = byId('time'), picker = byId('archive');
@@ -18,6 +19,9 @@ const views = document.querySelectorAll('[data-view]');
 const cameraDirections = {oblique: [1.25, .41, 1.48], front: [1, 0, 0], side: [0, 0, 1], back: [-1, 0, 0]};
 const camera = new T.OrthographicCamera(-1, 1, 1, -1, .01, 90);
 let renderer, orbit, sceneData, grid, shadow, bounds, pose;
+let original, comparison, paired = false, active = null;
+let sourceTriangles = 0, comparisonTriangles = 0, transport = 0;
+let sourceCamera, sameCamera = false, childDrawn = false;
 let view = 'oblique', playing = false, busy = true, speed = 1, startTime, startedAt, animation;
 let depthMax = 1, failure = null;
 
@@ -32,6 +36,7 @@ function setBusy(value, message) {
     byId('prev').disabled = !pose.time;
     byId('next').disabled = pose.time === sceneData.playback.end;
   }
+  byId('dual').disabled = busy || !comparison;
   if (orbit) orbit.enabled = !busy;
 }
 
@@ -65,21 +70,54 @@ function drawAxes() {
   byId('axes').replaceChildren(...elements);
 }
 
+function panes() {
+  const w = viewport.clientWidth, h = viewport.clientHeight;
+  const stack = paired && w < 560;
+  return {w, h, width: paired && !stack ? Math.floor(w / 2) : w,
+    height: stack ? Math.floor(h / 2) : h, stack};
+}
+
 function draw() {
-  if (!sceneData || busy) return;
+  if (!sceneData || busy || !pose) return;
+  const {w,h,width,height,stack} = panes();
+  renderer.setScissorTest(false);
+  renderer.setViewport(0,0,w,h);
   renderer.clear();
-  if (shadow) renderer.render(shadow, camera);
-  renderer.render(sceneData.scene, camera);
+  sourceCamera = null;
+  sameCamera = childDrawn = false;
+  function pane(x,y,scene) {
+    renderer.setScissorTest(true);
+    renderer.setViewport(x,y,width,height);
+    renderer.setScissor(x,y,width,height);
+    if (shadow) renderer.render(shadow, camera);
+    renderer.render(scene, camera);
+    return renderer.info.render.triangles;
+  }
+  sourceTriangles = pane(0,stack ? h - height : 0,sceneData.scene);
+  comparisonTriangles = 0;
+  if (paired) {
+    try {
+      comparison.verify(pose);
+      comparisonTriangles = pane(w - width,0,comparison.scene);
+      if (!sameCamera || (!active.engineCount && childDrawn)) throw new Error('render-desync');
+      comparison.verify(pose);
+    } catch {
+      rejectComparison();
+    }
+  }
+  renderer.setScissorTest(false);
 }
 
 function resize() {
   if (!bounds) return;
-  const w = viewport.clientWidth, h = viewport.clientHeight;
+  const {w,h,width,height,stack} = panes();
   if (!w || !h) return;
-  const aspect = w / h;
+  byId('stage').classList.toggle('stack', stack);
+  const aspect = width / height;
   const size = bounds.getSize(new T.Vector3());
-  const half = Math.max(size.y * (w < 560 ? .69 : .60), .65 * Math.hypot(size.x, size.z) / aspect);
-  const offset = w < 560 ? .107 * half : 0;
+  const half = Math.max(size.y * (paired ? (stack ? .76 : .68) : w < 560 ? .69 : .60),
+    (paired ? .56 : .65) * Math.hypot(size.x, size.z) / aspect);
+  const offset = (stack ? -.06 : paired ? .035 : w < 560 ? .107 : 0) * half;
   Object.assign(camera, {left: -aspect * half, right: aspect * half, top: half + offset, bottom: -half + offset});
   camera.updateProjectionMatrix();
   renderer.setSize(w, h, false);
@@ -137,6 +175,7 @@ function frameBounds(data) {
 }
 
 function lightScene() {
+  sceneData.scene.onBeforeRender = (_renderer, _scene, renderedCamera) => { sourceCamera = renderedCamera; };
   const fill = new T.HemisphereLight(0xfffef6, 0x7f9da5, 1.55);
   const key = new T.DirectionalLight(0xfff4e4, 2.1), rim = new T.DirectionalLight(0xb8e6fa, 2.65);
   key.position.set(3, 6, 2);
@@ -149,7 +188,18 @@ function lightScene() {
   grid.material.depthWrite = false;
   grid.visible = byId('grid').getAttribute('aria-pressed') === 'true';
   sceneData.scene.add(fill, key, rim, grid);
+  if (comparison) comparisonLights();
   if (sceneData.kind === 'demo') shadow = demoShade();
+}
+
+function comparisonLights() {
+  comparison.scene.onBeforeRender = (_renderer, _scene, renderedCamera) => {
+    sameCamera = renderedCamera === sourceCamera;
+  };
+  comparison.output.onBeforeRender = () => { childDrawn = true; };
+  for (const obj of sceneData.scene.children) {
+    if (obj.isLight || obj === grid) comparison.scene.add(obj.clone());
+  }
 }
 
 const graphX = t => 5 + 290 * t / sceneData.playback.end;
@@ -178,9 +228,57 @@ function setupTimeline() {
   display('total', ' / ' + frames.length);
 }
 
-function seek(time) {
+function describeMode() {
+  byId('stage').classList.toggle('paired', paired);
+  attr('solo', 'aria-pressed', !paired);
+  attr('dual', 'aria-pressed', paired);
+  byId('dual').disabled = busy || !comparison;
+  byId('labels').hidden = byId('pairInfo').hidden = !paired;
+  byId('sourceNote').hidden = paired;
+  byId('attach').hidden = sceneData.kind !== 'seek2' || Boolean(comparison);
+  display('sourceNote', sceneData.kind === 'seek2' && !comparison
+    ? 'Все 160 · исходная запись. Для ENGINE нужны три файла производителя.'
+    : 'Все звенья · исходная запись');
+  byId('gap').hidden = true;
+  display('partName', sceneData.kind === 'demo' ? 'Щиток голени' : 'Правая голень');
+}
+
+function describeSample() {
+  const computed = active.engineCount === 1;
+  byId('gap').hidden = computed;
+  display('coverage', active.engineCount + ' из ' + sceneData.objects.length);
+  display('childRole', computed ? 'ENGINE' : 'Нет расчёта');
+  display('rightLabel', computed ? 'Частичный ENGINE · 1/' + sceneData.objects.length : 'ENGINE отключён');
+  display('context', active.sourceCount + ' из ' + sceneData.objects.length + ' · исходная запись');
+  display('delta', computed ? (active.translationMm === 0 ? '0' :
+    active.translationMm.toExponential(2).replace('.', ',')) + ' мм' : '—');
+  attr('delta', 'title', computed ? 'Максимальная разница коэффициента ' + active.maxAbs.toExponential(3) : '');
+  byId('pairInfo').classList.toggle('unavailable', !computed);
+}
+
+function rejectComparison() {
+  pause();
+  comparison?.dispose();
+  comparison = active = null;
+  paired = false;
+  describeMode();
+  error('comparison', 'Расчёт остановлен. Проверьте время и привязку. Показана только исходная запись.');
+  resize();
+}
+
+function seek(time, elapsed = time) {
   const {playback, frames} = sceneData;
-  pose = playback.seek(time);
+  const requested = Math.min(playback.end, Math.max(0, time));
+  transport = Math.min(playback.end, Math.max(0, elapsed));
+  pose = playback.seek(requested);
+  if (paired) {
+    try {
+      active = comparison.sample(pose, requested);
+      describeSample();
+    } catch {
+      rejectComparison();
+    }
+  }
   slider.value = pose.time;
   const phase = pose.time === 0 ? 'Стойка' : pose.time === playback.end ? 'Возврат' :
     pose.held ? 'Удержание' : pose.index < playback.bottom ? 'Спуск' : 'Подъём';
@@ -207,15 +305,17 @@ function pause() {
 
 function tick() {
   if (!playing) return;
-  seek(startTime + (performance.now() - startedAt) * .001 * speed);
+  transport = Math.min(sceneData.playback.end, startTime + (performance.now() - startedAt) * .001 * speed);
+  const time = paired ? comparison.keyTime(transport) : transport;
+  if (time > pose.time) seek(time, transport);
   if (pose.time >= sceneData.playback.end) pause();
-  else animation = requestAnimationFrame(tick);
+  else if (playing) animation = requestAnimationFrame(tick);
 }
 
 function togglePlay() {
   if (playing) return pause();
   if (pose.time === sceneData.playback.end) seek(0);
-  startTime = pose.time;
+  startTime = transport;
   startedAt = performance.now();
   playing = true;
   attr('playIcon', 'href', '#i-pause');
@@ -235,6 +335,9 @@ function step(direction) {
 }
 
 function release() {
+  comparison?.dispose();
+  original = comparison = active = pose = null;
+  paired = false;
   shadow?.dispose();
   shadow = null;
   grid?.dispose();
@@ -254,8 +357,19 @@ async function loadScene(file) {
       : await demoInput(T);
     const data = await importReplay(T, input);
     const newBounds = frameBounds(data);
+    let pair = null;
+    try {
+      if (data.kind === 'demo') pair = await createComparison(input, data);
+    } catch (err) {
+      data.dispose();
+      throw err;
+    }
     release();
+    original = input;
     sceneData = data;
+    comparison = pair;
+    paired = Boolean(comparison);
+    describeMode();
     bounds = newBounds;
     lightScene();
     const [mode, title, subtitle] = labels[data.kind];
@@ -267,7 +381,7 @@ async function loadScene(file) {
     for (const [key, value] of Object.entries({meshes: count, indexed, mirrors: reflected, triangles})) {
       display(key, fmt.format(value));
     }
-    display('receipt', 'Только хеши и счётчики');
+    display('receipt', 'Хеши и счётчики исходной записи');
     setupTimeline();
     // Apply a real key before rendering. The demo opens part way into its synthetic descent.
     setView('oblique');
@@ -281,6 +395,42 @@ async function loadScene(file) {
       (sceneData ? 'На экране предыдущая сцена.' : 'Проверьте входные данные.'));
   } finally {
     picker.value = '';
+  }
+}
+
+function chooseMode(value) {
+  if (busy || paired === value || (value && !comparison)) return;
+  pause();
+  paired = value;
+  comparison?.clear();
+  active = null;
+  describeMode();
+  seek(pose.time, transport);
+  resize();
+}
+
+async function attachDonors(event) {
+  event.preventDefault();
+  const chosen = ['track', 'knee', 'lower'].map(key => [key, byId(key).files[0]]);
+  byId('donors').close();
+  setBusy(true, 'Проверяем регистрацию правого колена…');
+  try {
+    if (sceneData.kind !== 'seek2' || comparison) throw new Error('source');
+    const files = {};
+    for (const [key, file] of chosen) {
+      if (!file || !file.size || file.size > 16 * 1024 * 1024) throw new Error('size');
+      files[key] = new Uint8Array(await file.arrayBuffer());
+    }
+    comparison = await createComparison(original, sceneData, files);
+    comparisonLights();
+    failure = null;
+    byId('error').hidden = true;
+    setBusy(false);
+    chooseMode(true);
+  } catch {
+    setBusy(false);
+    rejectComparison();
+    error('donor-input', 'Входы 19 → 0 не прошли проверку. Показана только исходная запись.');
   }
 }
 
@@ -304,6 +454,13 @@ async function saveSnapshot() {
 }
 
 function connectControls() {
+  byId('dual').onclick = () => chooseMode(true);
+  byId('solo').onclick = () => chooseMode(false);
+  byId('snap').onclick = () => jump(sceneData.frames[pose.index].t);
+  byId('attach').onclick = () => { pause(); byId('donors').showModal(); };
+  byId('cancelDonors').onclick = () => byId('donors').close();
+  byId('donors').onclose = () => byId('donorForm').reset();
+  byId('donorForm').onsubmit = attachDonors;
   byId('dismiss').onclick = () => { failure = null; byId('error').hidden = true; };
   byId('open').onclick = () => picker.click();
   picker.onchange = () => { if (picker.files.length) loadScene(picker.files[0]); };
@@ -322,18 +479,19 @@ function connectControls() {
   byId('bottom').onclick = () => jump(sceneData.frames[sceneData.playback.bottom].t);
   byId('speed').onchange = e => {
     speed = Number(e.target.value);
-    startTime = pose.time;
+    startTime = transport;
     startedAt = performance.now();
   };
   for (const button of views) button.onclick = () => setView(button.dataset.view);
   byId('center').onclick = () => setView(view === 'custom' ? 'oblique' : view);
   byId('grid').onclick = () => {
     grid.visible = !grid.visible;
+    if (comparison) comparison.scene.children.find(m => m.type === 'GridHelper').visible = grid.visible;
     attr('grid', 'aria-pressed', grid.visible);
     draw();
   };
   document.addEventListener('keydown', event => {
-    if (busy || !sceneData || event.metaKey || event.ctrlKey || event.altKey ||
+    if (busy || !sceneData || byId('donors').open || event.metaKey || event.ctrlKey || event.altKey ||
       event.target.matches('select, input') || (event.target.matches('button') && event.code === 'Space')) return;
     const action = {Space: togglePlay, Home: () => jump(0), End: () => jump(sceneData.playback.end),
       ArrowLeft: () => step(-1), ArrowRight: () => step(1)}[event.code];
@@ -353,7 +511,9 @@ window.getReplayState = () => ({
   meshes: sceneData?.initial.count, digest: sceneData?.initial.sha256, clock: sceneData?.clockHash,
   sourceSha256: sceneData?.sourceHash ?? null,
   sourceMode: !sceneData ? null : sceneData.kind === 'demo' ? 'synthetic' : 'recorded-world',
-  renderedTriangles: renderer?.info.render.triangles, grid: grid?.visible, registeredFK: false
+  renderedTriangles: sourceTriangles, grid: grid?.visible, registeredFK: false,
+  comparisonReady: Boolean(comparison), paired, comparison: active,
+  comparisonTriangles, cameraZoom: camera.zoom, sameCamera, childDrawn
 });
 
 try {
