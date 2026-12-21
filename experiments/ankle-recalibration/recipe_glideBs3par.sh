@@ -1,0 +1,29 @@
+#!/bin/sh
+# Exact recipe of the B lower-limb producer (seek2 B lower slots; ENGINE-01 / #7903045962, #7903648676).
+# Reconstructed 21.12.2026 and verified: squat_v5 output == results/squat_v5_A-24_p10_soft_par_tx2.json (all scalar fields of
+# stage1/stage2/blend, max |diff| 0) and export == results/squat_frames_glideBs3par.json byte-for-byte
+# (SHA256 faeaa581dd84ad8caebdfa7d514c1320e2cf4888076027dd8aaae10220191443). Needs the private donor data in data_sym/ (not in git).
+# Usage (from experiments/ankle-recalibration):  sh recipe_glideBs3par.sh [TAG_SUFFIX]   -> writes results/*_check outputs.
+set -e
+export GROUND_FILE=standing_tripod_patch025_multi.json GROUND_STAGE=P_stj-7.26 SUPPORT_FL=0.42
+export STANDING_FILE=standing_v5c_tripod_patch025_stj0.json A_STAND=-24 K_STEP=0.25 F_STEP=0.5 HIPZ_W=10
+export SQ_SUPPORT=1 SQ_SOFT_LAT=2
+export TC_SPACE_MM=1 TC_GLIDE_MM=2 TC_AXIS=fit TC_AXIS_R0=20.924932399158468
+export TC_DGLIDE_FILE=ankle_glide_B.json TC_DGLIDE_ROT0=22.64067272628008
+export SQ_BLEND_W=4 SQ_BLEND_QUINTIC=1 SQ_BLEND_STEP=0.25 SQ_BLEND_SMOOTH=1 SQ_BLEND_SMOOTH_TRUNK_X=2
+export SQ_STOP_THIGH_HORIZONTAL=1 HIP_STOP_DEG=140
+S=${1:-_check}
+TAG=_p10_soft_par_tx2$S python3 analysis/squat_v5.py
+SRC=squat_v5_A-24_p10_soft_par_tx2$S.json OUT=squat_frames_glideBs3par$S.json TIMING=path REVISION=7 python3 analysis/export_frames.py
+python3 - "$S" <<'PY'
+import hashlib, json, sys
+s = sys.argv[1]
+a = json.load(open('results/squat_v5_A-24_p10_soft_par_tx2.json')); b = json.load(open(f'results/squat_v5_A-24_p10_soft_par_tx2{s}.json'))
+for sec in ('stage1', 'stage2', 'blend'):
+    assert len(a[sec]) == len(b[sec]), sec
+    m = max(abs(x[k] - y[k]) for x, y in zip(a[sec], b[sec]) for k in x if isinstance(x[k], (int, float)) and k in y)
+    print(sec, len(a[sec]), 'max |diff|', m); assert m == 0
+h = hashlib.sha256(open(f'results/squat_frames_glideBs3par{s}.json', 'rb').read()).hexdigest(); print('frames sha256', h)
+assert h == 'faeaa581dd84ad8caebdfa7d514c1320e2cf4888076027dd8aaae10220191443'
+print('RECIPE OK')
+PY
