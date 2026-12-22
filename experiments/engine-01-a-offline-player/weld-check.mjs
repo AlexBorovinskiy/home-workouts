@@ -39,7 +39,7 @@ function numericalAudit(frames, slots, at) {
     const a = frames[i], b = frames[i+1] ?? a;
     const start = a.holdUntil ?? a.t;
     const u = time <= start ? 0 : (time-start)/(b.t-start);
-    const {pose, live, outputs, stamp} = at(time);
+    const {pose, live, outputs, stamp} = at(time, group);
     assert.ok(pose.time === time && pose.index === i && pose.u === u &&
       pose.held === (a.holdUntil !== undefined && time <= a.holdUntil), 'weld-clock');
     slots.forEach((slot,j) => {
@@ -66,6 +66,11 @@ function numericalAudit(frames, slots, at) {
       m.scalarMaxAbs = Math.max(m.scalarMaxAbs,scalarMaxAbs);
     }
   }
+  auditTimes(frames, check);
+  return metrics;
+}
+
+function auditTimes(frames, check) {
   frames.forEach((f,i) => {
     check(f.t,'keys');
     if (i+1 < frames.length) check((f.t + frames[i+1].t)/2,'temporalMidpoints');
@@ -74,7 +79,6 @@ function numericalAudit(frames, slots, at) {
   const bottom = frames.findIndex(f => f.holdUntil !== undefined);
   assert.ok(bottom > 0 && frames[bottom].holdUntil === 2.5, 'weld-hold');
   check((frames[bottom].holdUntil + frames[bottom+1].t)/2,'additionalMovingHalf');
-  return metrics;
 }
 
 export function auditWeld(data, pair) {
@@ -174,23 +178,29 @@ export async function weldControls(data, pair) {
 }
 
 // A separate three-track arithmetic check. It never constructs, authenticates or opens a seek2 archive.
-export async function publicTracks() {
+async function publicWitness() {
   const url = new URL('../engine-01-a-c05-witness/witness.py',import.meta.url);
   assert.equal(await digest(readFileSync(url)), '5919d3f6c8d4e13b12f08f89bbf780e0b15ef0b285a0043d078aa852cbb0ae1d');
-  const frames = JSON.parse(execFileSync('python3',['-I','-B','-c',`
+  const {frames, standing} = JSON.parse(execFileSync('python3',['-I','-B','-c',`
 import runpy, json
 w = runpy.run_path('../engine-01-a-c05-witness/witness.py')
 e = w['evidence']()
 ref, motion, clock, *_ = w['tracks'](e, None)
-world = w['forward'](w['standing'](e, None), ref, motion)
+original = w['standing'](e, None)
+world = w['forward'](original, ref, motion)
 for f, m in zip(clock, world, strict=True):
     f['matrices'] = m.swapaxes(1, 2).reshape(3, 16).tolist()
-print(json.dumps(clock, allow_nan=False))
+print(json.dumps(dict(frames=clock, standing=original[0].T.ravel().tolist()), allow_nan=False))
 `], {cwd:import.meta.dirname, stdio:['ignore','pipe','ignore'], maxBuffer:2000000}));
   const series = await digest(new Float64Array(frames.flatMap(f => f.matrices.flat())));
   const clock = await clockDigest(frames);
   assert.ok(frames.length === 571 && series === 'ce2067020b875f848947c874e0b6832d35d4d14e43dfecffed89331479a496db'
     && clock === 'b77da7556469667d4b1221ef7d1b88c0cb2758b0534754010e0dd5ed893dfeb3', 'public-tracks');
+  return {frames, standing, series, clock};
+}
+
+export async function publicTracks() {
+  const {frames, series, clock} = await publicWitness();
   const objects = [0,1,2].map(() => ({matrix:new T.Matrix4()}));
   const playback = worldPlayback(T,objects,frames), solve = await weldSolver();
   const weld = numericalAudit(frames,[0,1,2], time => {
@@ -201,4 +211,69 @@ print(json.dumps(clock, allow_nan=False))
   });
   return {scope:'public-c05-plus-producer-three-tracks-only', clock, series, weld, seek2Archives:0,
     renderedMeshes:0, fullRegisteredFK:0, verdict:null};
+}
+
+// Phase one has only the named donor placement and producer fields. Finish and
+// freeze every solve before the first call that can materialize reference rows.
+export async function publicSacrum() {
+  const {createSacrumSource} = await import('./sacrum-source.mjs');
+  const src = await createSacrumSource();
+  const predictions = [], denied = [];
+  let first;
+  auditTimes(src.clock, time => {
+    const frame = src.sample(time);
+    first ??= frame;
+    const result = src.solve(frame, time);
+    assert.ok(result.pose === frame.pose && result.sacrum !== frame.world &&
+      result.sacrum.equals(frame.world) && Object.isFrozen(result.sacrum.elements) &&
+      Object.isFrozen(result.pelvis.elements), 'sacrum-handoff');
+    predictions.push(result);
+  });
+  Object.freeze(predictions);
+  assert.ok(predictions.length === 1150 && !first.world.equals(src.reference), 'sacrum-schedule');
+  function reject(label, run, reason) {
+    assert.throws(run, e => e.message === reason, label);
+    denied.push(label);
+  }
+  reject('disabled', () => src.solve(null, 0), 'sacrum-source');
+  reject('same-value-clone', () => src.solve({...first, world:first.world.clone()}, 0), 'sacrum-source');
+  reject('stale', () => src.solve(first, src.clock[1].t), 'sacrum-desync');
+  reject('after-end', () => src.sample(src.clock.at(-1).t + .001), 'sacrum-time');
+
+  // Phase two. 1172dc8 projects the archived c05 stance independently with SciPy.
+  const {frames, standing, series, clock} = await publicWitness();
+  assert.equal(await clockDigest(src.clock), clock, 'sacrum-clock');
+  const delta = (a,b) => a.elements.map((x,k) => x-b[k]);
+  const standingMaxAbs = Math.max(...delta(src.reference, standing).map(Math.abs));
+  assert.ok(standingMaxAbs < 1e-12, 'sacrum-c05');
+  const objects = [0,1,2].map(() => ({matrix:new T.Matrix4()}));
+  const playback = worldPlayback(T, objects, frames);
+  const replay = new T.Matrix4().fromArray(frames[0].matrices[0]);
+  reject('replay-107', () => src.solve({pose:first.pose, world:replay}, 0), 'sacrum-source');
+  reject('override-107', () => src.sample(0, replay), 'sacrum-no-override');
+  const sacrum = {};
+  let cursor = 0;
+  const weld = numericalAudit(frames, [0,1,2], (time, group) => {
+    const {pose, sacrum:anchor, pelvis} = predictions[cursor++];
+    const expected = playback.seek(time);
+    assert.deepEqual(pose, expected, 'sacrum-clock');
+    const live = objects.map(o => o.matrix);
+    const diff = delta(anchor, live[0].elements);
+    const maxAbs = Math.max(...diff.map(Math.abs));
+    const m = sacrum[group] ??= {times:0, held:0, maxAbs:0, translationMm:0};
+    m.times++;
+    if (pose.held) m.held++;
+    m.maxAbs = Math.max(m.maxAbs, maxAbs);
+    m.translationMm = Math.max(m.translationMm, 1000*Math.hypot(...diff.slice(12,15)));
+    assert.ok(maxAbs < 1e-12 && anchor !== live[0] &&
+      pelvis !== live[1] && pelvis !== live[2], 'sacrum-residual');
+    // One solved body compared separately to both original slots, as in auditWeld.
+    return {pose, live, outputs:[pelvis,pelvis]};
+  });
+  assert.equal(cursor, predictions.length);
+  return {scope:'source-computed-sacrum-to-pelvis', donor:src.sequence, inputSha:src.inputSha,
+    method:'composeMatrixPose', interpolation:'hold-then-world-trs', reference:'1172dc8-public-projection',
+    clock, referenceSha:series, standingMaxAbs, solvesBeforeReference:predictions.length,
+    sacrum, weld, denied, seek2Archives:0, renderedMeshes:0, fullRegisteredFK:0,
+    root:'UNKNOWN', N128:'UNKNOWN', parent19:'UNKNOWN', verdict:null};
 }
