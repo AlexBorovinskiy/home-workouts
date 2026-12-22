@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src APP_HASHES 'wasm-unsafe-eval' data:; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>Приседание · Сравнение · ENGINE-01</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 9V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2M3 19l-1-8h20l-2 8a1 1 0 0 1-1 1H4z"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M5 13V4a1 1 0 0 1 1-1h8l5 5v12a1 1 0 0 1-1 1h-5M14 3v6h5M2 17h2l2-5 3 8 2-5 1 2h2"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 1 8M4 4v5h5"/></symbol>
+  <symbol id="rotate" viewBox="0 0 24 24"><path d="M9 17c-4.5-.7-7-2-7-5s4-5 10-5 10 2 10 5-2.5 4.3-7 5m-3-4 3 4-3 4"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="m2 18 4-12h12l4 12zM4 12h16m-10-6-1.6 12M14 6l1.6 12"/></symbol>
+  <symbol id="startIcon" viewBox="0 0 24 24"><path d="M5 5v14m14-14-10 7 10 7z"/></symbol>
+  <symbol id="prevIcon" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="nextIcon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="playIcon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1z"/></symbol>
+  <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M8 8H6a4 4 0 1 0 0 8h2m8 0h2a4 4 0 0 0 0-8h-2M8 12h8"/></symbol>
+</svg>
+<main>
+  <header>
+    <div class="identity">
+      <svg class="mark" viewBox="0 0 32 36" aria-hidden="true"><path d="M1 9 16 1l15 8-15 8z" fill="#5ce4c8"/>
+        <path d="m1 17 6-3 9 5 9-5 6 3-15 8z" fill="#32bda9"/>
+        <path d="m1 25 6-3 9 5 9-5 6 3-15 8z" fill="#247c7d"/></svg>
+      <div><div class="eyebrow">ENGINE-01 <span> /  ПРЕДПРОСМОТР А</span></div><h1>Приседание</h1></div>
+    </div>
+    <span id="mode" class="badge" role="status">Загрузка</span>
+    <nav aria-label="Локальные файлы">
+      <button id="demo" hidden>К демо</button>
+      <button id="help" class="icon" aria-label="Как открыть B" title="Как открыть B"><svg><use href="#info"/></svg></button>
+      <button id="pickDrive" class="primary"><svg><use href="#file"/></svg><span id="driveCaption">1. Профиль</span></button>
+      <button id="pickZip" disabled><svg><use href="#folder"/></svg>2. Архив B</button>
+      <input id="drive" type="file" accept=".profile" hidden>
+      <input id="zip" type="file" accept=".zip" hidden>
+    </nav>
+  </header>
+  <div id="message" class="panel" role="status">
+    <div class="spinner" id="spinner"></div>
+    <h2 id="status">Готовим демонстрацию…</h2>
+    <p id="hint">Если сцена не появилась, откройте распакованный HTML в Chrome или Edge с WebGL 2.</p>
+    <button class="primary" id="action" hidden></button>
+  </div>
+  <div id="workspace" hidden>
+    <section class="stage panel" aria-label="Синхронное сравнение">
+      <div class="viewbar">
+        <div class="buttons" role="group" aria-label="Общий ракурс">
+          <button data-view="oblique" aria-pressed="true">¾</button>
+          <button data-view="front">Спереди</button>
+          <button data-view="side">Слева</button>
+          <button data-view="back">Сзади</button>
+        </div>
+        <button id="resetView" class="icon" title="Сбросить ракурс и масштаб" aria-label="Сбросить ракурс"><svg><use href="#reset"/></svg></button>
+        <button id="floor" class="icon" title="Сетка пола" aria-label="Сетка пола" aria-pressed="true"><svg><use href="#grid"/></svg></button>
+        <span class="orbitNote"><svg><use href="#rotate"/></svg>Вращайте мышью, меняйте масштаб колёсиком</span>
+        <button id="highlight" aria-pressed="true"><span class="toggle"></span>Подсветка <span class="extra">расчёта</span></button>
+      </div>
+      <div id="stage">
+        <div id="port"></div>
+        <div class="paneLabel original"><div><i></i><b id="leftTitle">Исходная запись</b></div><span>160 объектов</span></div>
+        <div class="paneLabel result"><div><i></i><b>Частичный расчёт</b></div><span>5 рассчитано · 155 из записи</span></div>
+        <div class="seam"><svg><use href="#link"/></svg></div>
+        <div class="corner">01</div><div class="corner right">02</div>
+      </div>
+      <div class="legend">
+        <span class="linked"><svg><use href="#link"/></svg>Общие время и камера</span>
+        <div class="parts"><span><i class="anchor"></i><span id="sacrum">Основание</span> <em>107</em></span>
+          <span><i></i><span id="pelvis">Пояс</span> <em>127 / 128</em></span>
+          <span><i></i>Левое бедро <em>40</em></span><span><i></i>Левая голень <em>21</em></span>
+        </div>
+      </div>
+    </section>
+    <section class="transport panel" aria-label="Управление воспроизведением">
+      <div class="controls">
+        <div class="controlsGroup">
+          <button class="icon" id="start" aria-label="К началу" title="В начало"><svg><use href="#startIcon"/></svg></button>
+          <button class="icon" id="prev" aria-label="Предыдущий ключ" title="Предыдущий ключ"><svg><use href="#prevIcon"/></svg></button>
+          <button class="icon" id="play" aria-label="Воспроизвести"><svg><use id="playGlyph" href="#playIcon"/></svg></button>
+          <button class="icon" id="next" aria-label="Следующий ключ" title="Следующий ключ"><svg><use href="#nextIcon"/></svg></button>
+        </div>
+        <div class="timer"><b id="now"></b><span> / 4,50 с</span></div>
+        <span id="phase"></span><span id="sampling"></span>
+        <div class="buttons speed" role="group" aria-label="Скорость">
+          <button data-speed="0.25">0,25×</button><button data-speed="0.5">0,5×</button>
+          <button data-speed="1" aria-pressed="true">1×</button><button data-speed="2">2×</button>
+        </div>
+      </div>
+      <div class="scrub">
+        <div id="rail"><span id="progress"></span><span class="hold"></span><span id="point"></span></div>
+        <input type="range" id="time" min="0" max="4.5" step="any" aria-label="Общее время">
+      </div>
+      <div class="marks">
+        <button data-t="0">0,00 <span>Старт</span></button>
+        <button data-t="2">2,00 <span>Удержание</span></button>
+        <button data-t="2.5">2,50 <span>Подъём</span></button>
+        <button data-t="4.5"><span>Возврат</span> 4,50</button>
+      </div>
+    </section>
+    <footer><span id="note"></span><button id="about">Что рассчитано</button><span class="privacy"><svg><use href="#lock"/></svg>Всё на устройстве</span></footer>
+  </div>
+</main>
+<dialog id="guide">
+  <div class="eyebrow">ENGINE-01 · ПРЕДПРОСМОТР А</div>
+  <h2>Как открыть запись B</h2>
+  <ol>
+    <li>В папке распакованного предпросмотра выберите <b>left.profile</b> кнопкой «1. Профиль». Браузер рассчитает и проверит 571 ключ без B.</li>
+    <li>Нажмите «2. Архив B» и укажите свой исходный ZIP seek2 B целиком. Он остаётся на устройстве.</li>
+  </ol>
+  <p id="details"></p>
+  <p>Слева все 160 объектов воспроизводятся из записи. Справа на ключах рассчитываются крестец, две половины одного таза, левое бедро и левая большеберцовая кость. Остальные 155 объектов, включая стопы, идут из записи. Подсветка меняет только цвет.</p>
+  <p>Ориентация правого бедра и относительная поза правого колена получены из отдельного lower. Между ключами интерполируются мировые позы. Корень и анатомическая связь бедра не зарегистрированы. Полной FK и расчёта сил опоры нет.</p>
+  <p>Пробел запускает и останавливает движение. Стрелки переключают ключи. Home и End переходят к началу и возврату. Визуальный эталон P0 остаётся в оригинальной B при 1×.</p>
+  <form method="dialog"><button class="primary">Понятно</button></form>
+</dialog>
+<!-- SCRIPTS -->
+</body>
+</html>
