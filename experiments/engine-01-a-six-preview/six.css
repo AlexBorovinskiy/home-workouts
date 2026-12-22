@@ -1,0 +1,18 @@
+/* Additional role of the existing 6/160 stage. */
+.parts:not(.off) i.fibula{background:#bc96ff}
+.parts:not(.off) #fibula{color:#d4bfff}
+.parts{column-gap:clamp(12px,1.65vw,24px)}
+@media(max-width:1080px){
+  .linked{display:none}
+  .parts{justify-content:center;width:100%;flex-wrap:wrap;row-gap:6px}
+}
+@media(max-width:640px){
+  .parts{display:flex;column-gap:16px;font-size:11px}
+  .parts>span{gap:5px}
+  .parts em{font-size:11px}
+  .paneLabel.result span{max-width:calc(48vw - 16px)}
+}
+@media(max-width:365px){
+  .paneLabel span{font-size:9px}
+  .paneLabel b{font-size:11px}
+}
