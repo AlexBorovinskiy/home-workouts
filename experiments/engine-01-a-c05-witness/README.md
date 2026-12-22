@@ -101,11 +101,119 @@ python3 -I -B "$D/witness.py" --seek2 "$SEEK2_ZIP"
 **Граница.** [Claude][claude] указал источник локальной точки бедра
 `ct-hip.json → sides.r.centerM`, SHA-256
 `99ac7d7d833c44c13928aac85d27ff9295f8c6a5bcc0a31202019290ab5d2cbc`.
-`N19 = I` относится к системе донора. Эти данные здесь не использованы.
-Lead и Anatomy по-прежнему нужны версия модели, источник корня, роли ground
-и 107/127/128, локальные системы и хеши буферов, общая нейтраль, явный
-`parentId` по полному ID и обе точки сустава. Прямой расчёт стойки не устанавливает
-эти поля. Приёмка плеера и ENGINE остаётся отдельной задачей.
+`N19 = I` относится к системе донора. В `witness.py` эти данные не используются.
+Сам перенос стойки не устанавливает родство. Ниже отдельно проверена регистрация
+в исходном генераторе. Приёмка плеера и ENGINE остаётся у Lead и QA.
+
+## Донорская регистрация до упаковки c05
+
+**22.12.2026 · DONOR_ONLY.** [donor.py](donor.py) читает только локальные публичные Git-объекты.
+`read_donor()` возвращает в памяти `(Donor, diagnostics)`. Матрицы NumPy действуют на столбцы,
+расстояния в метрах. CLI выдаёт только агрегаты и имена звеньев. Кода чтения B здесь нет.
+Нужны семь объектов из команды выше и следующие семь исходников опубликованной сборки.
+При наличии объектов обе команды `git fetch` можно пропустить.
+
+```sh
+D=experiments/engine-01-a-c05-witness
+git fetch --no-tags --no-write-fetch-head --no-recurse-submodules origin \
+  a88327a5f35b842a85da965fc10cbfc29739636e b1197065725d637c0f22ea16a3428d5e6098ed10 \
+  5340da57e39fb939b08fafeba86af2205f2d4530 e7ba047ef3eb1156ba4c7895b6058cb3a21398e9 \
+  ba37ad9bb75b010f449e83b629d151f75909e026 562d474923f4fda61773e7ae42e991f55c50f20c \
+  0f9949155f45655284edbd31d232cb93b840be0d
+python3 -I -B "$D/test_donor.py" --public -q
+python3 -I -B "$D/donor.py"  # 2 при DONOR_ONLY, 1 при отказе
+node experiments/engine-01-a-root-pelvis/registration.mjs  # 2, BLOCKED
+```
+
+**Что установлено.** В [исходном риге][rig] `ground → sacrum → pelvis → femur_r` — путь
+**тел**. [Крепление][weld] из `pelvis-block.json.surfaceFit` и [округление OpenSim][round]
+воспроизводят позу таза. [Коррекция бедра][fix] сохраняет это крепление.
+Риг [загружает][input] `sequences-head-neck.json`, выбирает именованную опору
+`pronation` и использует её начальную позу. Это отдельный вход до генерации приседа.
+Оси донора +X вперёд, +Y вверх, +Z вправо. Ни один ключ приседа не назначен нейтралью.
+Сам `topology.json` имеет статус `topology-only`. У крепления `anatomicallyValidated=false`.
+
+* [Источник][hip-src] и [регистрация][ct] в [изолированном тесте][hip-report] дают
+  `P = sides.r.meshes.pelvis.restToWorld`,
+  `c = sides.r.centerM`. [Исходный r5][archive-hip] применяет `inv(P) c` в локальном тазу.
+  Исходный `points[hip_r]` отстоит от выбранного центра на 40,589 мм.
+  В [r3][r3] и слоте 19 совпадают байты уже преобразованного бедра. Для этого буфера
+  точка равна `c`, [N19 = I][claude] в системе донора. Применять ещё раз
+  `meshes.femur.restToWorld` нельзя. Для 107/127/128 проверены все упорядоченные
+  вершины против r3. Максимальное расстояние 0,00006922 мм без подгонки.
+* [Расчёт стойки][stance-hip] использует `pelvis` и [полный кватернион][quat].
+  В [архивной сборке][axial] 107 берётся из `fit.comparison` (soft-stance), а обе
+  половины таза — из [двустороннего решения][closure]. Штатный
+  `qa/build-ct-bilateral-axial-track.mjs` воспроизвёл [JSON стойки][stand] побайтно.
+  [r5][r5-build] с `--spine-only` воспроизвёл `spine-flexed.json` с SHA-256
+  `afe88bbcad49a35b915d9396503c205af2bfbd8412bfcbe1ef46d154f0497726`.
+* Точка `L5_S1_IVDjnt` восстановлена [по поверхностям][surface] 107 и 106 с проверкой
+  ID и хешей `axial-surface.json`. [Переход в стойку][point] даёт расхождение
+  менее 5,21 × 10⁻¹⁵ мм с `lumbarFlexion.standingAnchorsM`. Это инженерная оценка,
+  независимая от LP2. Для переноса используется её координата в крестце.
+  Прокси S1 из LP2 годится для проверки знака, L1 движется относительно таза.
+
+**Где теряется родительство.** В r5 после [выбора поясничной ветви][branch]
+[`pelvisMove`][pelvis-move] переносит 107/127/128. [При объединении][merge] остаётся плоский
+массив из 42 + 118 мировых матриц. Для этих трёх слотов после [поправки][lp-r5]
+прямой расчёт `T(hR) Rz(−pitch) Ralign T(−hipArchive) Warchive` совпал с 1 011
+матрицами c05 до 4,45 × 10⁻¹⁶. При нулевом опускании поворот по pitch равен нулю.
+
+Дальше [c07s][builder] использует только стойку c05. Ветка [par][count] сохраняет
+маршруты. Для 19 [производитель][lower] выдаёт `STANCE · W · Rf`, для таза
+используются середина двух центров и `θref − θ`. В [LP2][gap] преобразование
+`Wpelvis_sym · inv(P)` встречается в расчёте зазора. В seek2 [ROOT][frozen]
+группирует другие слоты, `GridHelper` остаётся [объектом сцены][grid].
+
+На 571 открытом ключе расстояние между `W128 inv(P) c` и `W19 c` достигает
+0,00008663 мм. Разность вдоль Z объясняется изменением бокового смещения
+правого центра от середины относительно r5. Остаток в 3D до 2,84 × 10⁻¹³ мм.
+Сохранять полную матрицу и перенос. Контроль с обратным знаком даёт сдвиг
+`L5_S1_IVDjnt` на 91,26 мм на ключе 205 и 90,08 мм на удержании. На девяти
+архивных позах зеркальная подмена 3D поворота сохраняет центр и сдвигает
+начало CT-системы бедра до 3,23 мм. Кватернион извлечён из тех же строк.
+Это проверка чувствительности. Допуски к анатомии здесь не устанавливаются.
+
+**Передача Lead.** Место экспорта у владельца сборки — до строки 119 [упаковщика][merge].
+Сохранить `rigReference`, позы тел, крепления экземпляров и преобразование в стойку
+с указанием источников и единиц. Для точной версии seek2 нужен явный выбор общей нейтрали и
+корня с источником движения, отображение тел в полные ID 107/127/128/19
+с креплениями и родителем 19. Если используется сокращённое дерево, сохранить
+преобразования пропущенных тел. Привязать запись к хешам таблицы, буферов,
+шкалы времени и входов. Задать по одному источнику движения. Два экземпляра
+`pelvis` не позволяют выбрать 128 по матрицам. Для отдельной анатомической
+привязки [штатный экспорт][markers] сохраняет систему опоры, поверхность и точки.
+В этой сборке их утверждение отсутствует. [QA][qa-world] проверила мировой
+перенос. Здесь зарегистрированный FK на B и сравнение с B остаются на нуле.
+
+[pelvis-move]: https://github.com/AlexBorovinskiy/home-workouts/blob/c5c5f33f44a49b0f4074430567f3eb07a7c091bf/qa/ct-v5d-r4-spine.mjs#L96-L132
+[rig]: https://github.com/AlexBorovinskiy/home-workouts/blob/a24e0cfdddbe4b581c241d97d99b0bb50bea3572/unified-rig/ankle-qa-ct.html#L1285-L1294
+[weld]: https://github.com/AlexBorovinskiy/home-workouts/blob/a24e0cfdddbe4b581c241d97d99b0bb50bea3572/unified-rig/fit_pelvis_block.py#L45-L55
+[round]: https://github.com/AlexBorovinskiy/home-workouts/blob/a24e0cfdddbe4b581c241d97d99b0bb50bea3572/unified-rig/sample_sequences.py#L15-L20
+[fix]: https://github.com/AlexBorovinskiy/home-workouts/blob/a24e0cfdddbe4b581c241d97d99b0bb50bea3572/unified-rig/restore_neutral_stance.py#L51-L63
+[input]: https://github.com/AlexBorovinskiy/home-workouts/blob/a24e0cfdddbe4b581c241d97d99b0bb50bea3572/unified-rig/ankle-qa-ct.html#L2212
+[hip-src]: https://github.com/AlexBorovinskiy/home-workouts/blob/169b76f07659ab42af49269371012bfa35414e73/source.json#L2-L5
+[ct]: https://github.com/AlexBorovinskiy/home-workouts/blob/a24e0cfdddbe4b581c241d97d99b0bb50bea3572/unified-rig/ankle-qa-ct.html#L1175-L1194
+[archive-hip]: https://github.com/AlexBorovinskiy/home-workouts/blob/c5c5f33f44a49b0f4074430567f3eb07a7c091bf/qa/ct-v5d-r4-spine.mjs#L50-L62
+[r3]: https://github.com/AlexBorovinskiy/home-workouts/blob/78598b10cf9cf6ca6dcac7c84fae451570a61d7b/experiments/ankle-recalibration/replay/export.py#L54-L79
+[stance-hip]: https://github.com/AlexBorovinskiy/home-workouts/blob/525d817fe9785ebff98dcfebfcce4da46b2842eb/qa/squat-reserve-audit.js#L271-L288
+[quat]: https://github.com/AlexBorovinskiy/home-workouts/blob/525d817fe9785ebff98dcfebfcce4da46b2842eb/qa/ct-pelvis-motion.mjs#L38-L56
+[axial]: https://github.com/AlexBorovinskiy/home-workouts/blob/166e1f5877b140d739d8130f31cf493c99ef2b72/qa/ct-bilateral-axial-track.mjs#L50-L86
+[closure]: https://github.com/AlexBorovinskiy/home-workouts/blob/148e0d1bd6dbb2aaa94b28b77461c85a7eab19bb/qa/ct-bilateral-articulation.mjs#L65-L97
+[stand]: https://github.com/AlexBorovinskiy/home-workouts/blob/6309a8e16901ff50dd711ded0eb6657ea7ecd2bf/README.md#L3-L11
+[r5-build]: https://github.com/AlexBorovinskiy/home-workouts/blob/c5c5f33f44a49b0f4074430567f3eb07a7c091bf/qa/build-squat-mvp.mjs#L9-L79
+[surface]: https://github.com/AlexBorovinskiy/home-workouts/blob/f8d9cd80f2c02fc5b5e5d49de425c3c06c47f8cc/unified-rig/ankle-qa-ct.html#L1059-L1068
+[point]: https://github.com/AlexBorovinskiy/home-workouts/blob/f8d9cd80f2c02fc5b5e5d49de425c3c06c47f8cc/qa/squat-reserve-audit.js#L22-L38
+[branch]: https://github.com/AlexBorovinskiy/home-workouts/blob/c5c5f33f44a49b0f4074430567f3eb07a7c091bf/qa/ct-bilateral-lumbar-flex.mjs#L9-L33
+[merge]: https://github.com/AlexBorovinskiy/home-workouts/blob/c5c5f33f44a49b0f4074430567f3eb07a7c091bf/qa/build-squat-mvp.mjs#L104-L135
+[lp-r5]: https://github.com/AlexBorovinskiy/home-workouts/blob/d26eef6278f7f733d814ddcf9f767ed4de9814e0/qa/apply-squat-mvp-lumbopelvic.mjs#L97-L134
+[count]: https://github.com/AlexBorovinskiy/home-workouts/blob/368d3b457df0e29b4f6a1fcdadd59a3671d813f2/bs3soft/par_base.py#L68-L85
+[lower]: https://github.com/AlexBorovinskiy/home-workouts/blob/52660aa992b9c9d488b968d9b26e6b4e219cdadf/experiments/ankle-recalibration/analysis/export_frames.py#L40-L56
+[gap]: https://github.com/AlexBorovinskiy/home-workouts/blob/11dbf0775f897bb01ce171909bed1a906b8f1b26/experiments/ankle-recalibration/analysis/lumbopelvic.py#L135-L155
+[grid]: https://github.com/AlexBorovinskiy/home-workouts/blob/d5a19feb72f16b2133aa8782de222d04029f8efd/experiments/engine-01-a-offline-player/player.mjs#L184-L190
+[markers]: https://github.com/AlexBorovinskiy/home-workouts/blob/c5c5f33f44a49b0f4074430567f3eb07a7c091bf/qa/ct-pelvis-landmark-picker.mjs#L415-L428
+[qa-world]: https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7923680035
+[hip-report]: https://github.com/AlexBorovinskiy/home-workouts/blob/a24e0cfdddbe4b581c241d97d99b0bb50bea3572/qa/ct-hip-audit.mjs#L45-L55
 
 [c05]: https://github.com/AlexBorovinskiy/home-workouts/tree/3b8ebf3f0bc864300eb6eed2d1e644ac2e5d598c/frontal-chain-c05
 [pin]: https://github.com/AlexBorovinskiy/home-workouts/blob/368d3b457df0e29b4f6a1fcdadd59a3671d813f2/bs3soft/build.py#L29-L34
