@@ -206,9 +206,13 @@ footer { font-size: 12px; padding: 14px 4px 0 }
 .role b, .delta b { font-size: 12px; font-weight: 600 }
 .role i { width: 8px; height: 8px; border-radius: 50%; background: #f78a46 }
 .child i { background: #18b59d }
-.unavailable .child i { background: #a4b6b1 }
-#context, #sourceNote { font-size: 12px; color: var(--muted); margin-top: 7px }
-#context { padding-left: 16px }
+#kneeInfo.unavailable .child i { background: #a4b6b1 }
+#context, #sourceNote, #weldNote, .residuals { font-size: 12px; color: var(--muted); margin-top: 7px }
+#context { font-weight: 500 }
+.residuals { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px }
+.residuals span:first-child { grid-column: 1/-1 }
+.residuals b { display: block; color: var(--teal); font-family: ui-monospace, monospace }
+#pelvisInfo { padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line) }
 #sourceNote { margin-top: 12px }
 .delta { padding-top: 8px; margin: 10px 0 0; border-top: 1px solid var(--line); font-size: 12px }
 #delta { font-family: ui-monospace, monospace; color: var(--teal); font-size: 12px }
@@ -226,6 +230,11 @@ footer { font-size: 12px; padding: 14px 4px 0 }
   font-size: 14px; width: min(232px,39%); text-align: center }
 #gap span { font-size: 13px; color: #ccdad9 }
 #snap { background: #e0f4ef; color: var(--ink); min-height: 31px; font-size: 13px; margin-top: 5px }
+#kneeInfo #gap { position: static; transform: none; width: auto; display: flex; padding: 0; margin-top: 5px;
+  justify-content: space-between; background: none; border: 0; text-align: left }
+#kneeInfo #gap b { display: none }
+#kneeInfo #gap span { color: var(--muted); font-size: 12px }
+#kneeInfo #snap { flex-shrink: 0; margin: 0 }
 #attach { background: #e4f4ef; color: var(--teal); margin-top: 12px; width: 100%; font-size: 13px }
 dialog { width: min(92vw,410px); border: 0; padding: 24px; border-radius: 16px; color: var(--ink) }
 dialog::backdrop { background: #11272ccc }

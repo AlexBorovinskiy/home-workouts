@@ -101,11 +101,23 @@
       <button id="dual" aria-pressed="false" disabled>Сравнение</button>
     </div>
     <div id="pairInfo" hidden>
-      <div class="engine"><span>ENGINE-01 · по ключам</span><b id="coverage"></b></div>
-      <div class="role"><i></i><span>Правое бедро</span><b>Внешняя поза</b></div>
-      <div class="role child"><i></i><span id="partName">Голень справа</span><b id="childRole"></b></div>
+      <div class="engine"><span>ENGINE-01 · объекты</span><b id="coverage"></b></div>
+      <div id="pelvisInfo" hidden>
+        <div class="role"><i></i><span>Крестец 107</span><b>Внешняя запись</b></div>
+        <div class="role child"><i></i><span>Таз · одно тело</span><b id="pelvisStatus"></b></div>
+        <div class="residuals">
+          <span>Разница переноса</span>
+          <span>127 · слева<b id="leftDelta"></b></span>
+          <span>128 · справа<b id="rightDelta"></b></span>
+        </div>
+        <p id="weldNote">Диагностическое крепление без клинической проверки. Корень не задан.</p>
+      </div>
+      <div id="kneeInfo">
+        <div class="role"><i></i><span>Правое бедро</span><b>Внешняя поза</b></div>
+        <div class="role child"><i></i><span id="partName">Голень справа</span><b id="childRole"></b></div>
+        <div class="delta"><span>Разница переноса</span><b id="delta">—</b></div>
+      </div>
       <p id="context"></p>
-      <div class="delta"><span>Разница переноса</span><b id="delta">—</b></div>
     </div>
     <p id="sourceNote">Все звенья · исходная запись</p>
     <button id="attach" hidden>Подключить колено 19 → 0</button>

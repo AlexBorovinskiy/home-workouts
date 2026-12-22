@@ -206,12 +206,26 @@ export async function importReplay(T, input) {
 }
 
 
-// Original world transforms only. No neutral, new hierarchy, FK or scalar solver.
-function worldPlayback(T, objects, frames) {
-  const end = frames.at(-1).t;
-  const bottom = frames.reduce((best, f, i) => f.pelvisDropMm > frames[best].pelvisDropMm ? i : best, 0);
+// Same viewer TRS operation for the live scene and the pinned external-input check.
+export function worldSampler(T) {
   const p = new T.Vector3(), q = new T.Quaternion(), s = new T.Vector3();
   const p1 = p.clone(), q1 = q.clone(), s1 = s.clone(), temp = new T.Matrix4();
+  return (matrix, left, right, u) => {
+    matrix.fromArray(left);
+    if (u && !left.every((x, k) => x === right[k])) {
+      matrix.decompose(p, q, s);
+      temp.fromArray(right).decompose(p1, q1, s1);
+      matrix.compose(p.lerp(p1, u), q.slerp(q1, u), s.lerp(s1, u));
+    }
+    return matrix;
+  };
+}
+
+// Original world transforms only. No neutral, new hierarchy, FK or scalar solver.
+export function worldPlayback(T, objects, frames) {
+  const end = frames.at(-1).t;
+  const bottom = frames.reduce((best, f, i) => f.pelvisDropMm > frames[best].pelvisDropMm ? i : best, 0);
+  const sampleWorld = worldSampler(T);
   function seek(seconds) {
     check(Number.isFinite(seconds), 'seek-time');
     const time = Math.max(0, Math.min(end, seconds));
@@ -225,12 +239,7 @@ function worldPlayback(T, objects, frames) {
     const u = time > from ? (time - from) / (b.t - from) : 0;
     for (let j = 0; j < objects.length; j++) {
       const mesh = objects[j], left = a.matrices[j], right = b.matrices[j];
-      mesh.matrix.fromArray(left);
-      if (u && !left.every((x, k) => x === right[k])) {
-        mesh.matrix.decompose(p, q, s);
-        temp.fromArray(right).decompose(p1, q1, s1);
-        mesh.matrix.compose(p.lerp(p1, u), q.slerp(q1, u), s.lerp(s1, u));
-      }
+      sampleWorld(mesh.matrix, left, right, u);
       mesh.matrixWorldNeedsUpdate = true;
     }
     const depth = a.pelvisDropMm + u * (b.pelvisDropMm - a.pelvisDropMm);

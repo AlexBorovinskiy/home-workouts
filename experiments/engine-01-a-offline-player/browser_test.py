@@ -31,7 +31,8 @@ def wait_ready(page, kind):
     require(info["kind"] == kind and not info["registeredFK"], "source-label")
     require("не приёмка" in page.locator("#mode").inner_text(), "scope-label")
     require("регистрация всего тела не подтверждена" in page.locator("footer").inner_text(), "scope")
-    require(info["paired"] == info["comparisonReady"], "default-mode")
+    require(info["comparisonReady"] and info["paired"] == info["kneeReady"] and
+            info["pelvisReady"] == (kind != "demo"), "default-mode")
     return info
 
 
@@ -58,11 +59,36 @@ def verify_pair(page, exact):
     r = s["comparison"]
     require(s["paired"] and s["comparisonReady"] and not s["failure"] and s["sameCamera"], "shared-render")
     require(r and all(r[k] == s[k] for k in ("time", "index", "held", "u")), "shared-clock")
-    require((r["parent"], r["child"]) == ((74, 80) if s["kind"] == "demo" else (19, 0)), "pair-ids")
-    require(r["engineCount"] == int(exact) and r["sourceCount"] == s["meshes"] - 1, "scope-count")
-    require(page.locator("#coverage").inner_text() == f'{int(exact)} из {s["meshes"]}', "coverage")
+    weld, knee = s["kind"] != "demo", s["kneeReady"]
+    count = 2 * weld + int(knee and exact)
+    require(r["engineCount"] == count and r["bodyCount"] == count - int(weld)
+            and r["sourceCount"] == s["meshes"] - 2 * weld - int(knee), "scope-count")
+    require(page.locator("#coverage").inner_text() == f'{count} из {s["meshes"]}', "coverage")
     require("исходная запись" in page.locator("#context").inner_text(), "context-label")
-    require(s["childDrawn"] == exact and page.locator("#gap").is_visible() != exact, "child-draw")
+    require(page.locator("#pelvisInfo").is_visible() == weld and
+            page.locator("#kneeInfo").is_visible() == knee, "coverage-labels")
+    require(s["childDrawn"] == (knee and exact) and
+            page.locator("#gap").is_visible() == (knee and not exact), "child-draw")
+    if weld:
+        w = r["pelvis"]
+        sampling = "key" if exact else "hold" if s["held"] else "interpolated"
+        require(s["pelvisDrawn"] == 3 and w["method"] == "composeMatrixPose" and w["external"] == 107
+                and w["body"] == "pelvis" and w["sampling"] == sampling, "pelvis-draw")
+        require([x["slot"] for x in w["errors"]] == [127, 128] and
+                all(x["rotationMaxAbs"] < 1e-6 and x["translationMm"] < .01 for x in w["errors"]),
+                "pelvis-diagnostic")
+        label = page.locator("#pelvisInfo").inner_text()
+        status = {"key": "Ключ", "hold": "Удержание", "interpolated": "Между ключами"}
+        require(page.locator("#pelvisStatus").inner_text() == status[sampling] and
+                all(text in label for text in ["107", "Внешняя запись", "127 · слева", "128 · справа",
+                "без клинической проверки", "Корень не задан"]) and label.count(" мм") == 2,
+                "pelvis-provenance")
+    else:
+        require(not s["pelvisDrawn"] and r["pelvis"] is None, "demo-scope")
+    if not knee:
+        require(r["knee"] is None and s["comparisonTriangles"] == s["renderedTriangles"], "weld-only")
+        return s
+    require((r["parent"], r["child"]) == ((74, 80) if s["kind"] == "demo" else (19, 0)), "pair-ids")
     if exact:
         require(r["method"] == "composeMatrixPose" and r["maxAbs"] is not None and
                 s["comparisonTriangles"] == s["renderedTriangles"], "engine-render")
@@ -96,7 +122,8 @@ def play_after_scrub(page):
         play.click()
         live = state(page)
         require(live["playing"] and live["time"] == bottom["time"] and live["held"]
-                and live["comparison"]["engineCount"] == 1 and live["childDrawn"], "play-left-engine-gap")
+                and live["comparison"]["knee"]["method"] == "composeMatrixPose"
+                and live["childDrawn"], "play-left-engine-gap")
         verify_pair(page, True)
         page.clock.run_for(32)
         require(verify_pair(page, True)["time"] == bottom["time"], "first-hold-frame")
@@ -142,7 +169,10 @@ def play_after_scrub(page):
 
 def connect_pair(page, paths):
     info = wait_ready(page, "seek2")
-    require(not info["paired"] and page.locator("#dual").is_disabled(), "B-starts-without-pair")
+    require(not info["paired"] and not info["kneeReady"] and page.locator("#dual").is_enabled(),
+            "B-starts-with-weld")
+    page.locator("#dual").click()
+    verify_pair(page, True)
     for path in paths:
         require(path.is_file() and not path.is_symlink(), "donor-file")
     for bad in [True, False]:
@@ -154,11 +184,13 @@ def connect_pair(page, paths):
         page.wait_for_function("() => !getReplayState().busy")
         if bad:
             s = state(page)
-            require(s["failure"] == "donor-input" and s["comparison"] is None and not s["paired"]
+            require(s["failure"] == "donor-input" and s["paired"] and not s["kneeReady"]
                     and s["time"] == info["time"] and s["digest"] == info["digest"]
-                    and page.locator("#dual").is_disabled(), "foreign-input-blocked")
+                    and page.locator("#dual").is_enabled(), "foreign-input-blocked")
             page.locator("#dismiss").click()
+            verify_pair(page, True)
     verify_pair(page, True)
+    require(state(page)["kneeReady"], "missing-knee")
 
 
 def exercise(page, kind):
@@ -170,17 +202,17 @@ def exercise(page, kind):
     }[kind]
     require(info["keys"] == keys and info["bottom"] == bottom and info["end"] == 4.5, "clock")
     require(info["meshes"] == count and info["renderedTriangles"] == triangles, "draw")
-    paired = info["paired"]
-    if paired:
-        verify_pair(page, True)
-        page.locator("#solo").click()
-        solo = state(page)
-        require(not solo["paired"] and solo["comparison"] is None and solo["comparisonTriangles"] == 0
-                and not solo["childDrawn"] and solo["time"] == info["time"], "single-view")
+    if not info["paired"]:
+        require(info["comparison"] is None and info["comparisonTriangles"] == 0, "archive-solo")
         page.locator("#dual").click()
-        require(verify_pair(page, True)["time"] == info["time"], "switch-time")
-    else:
-        require(page.locator("#dual").is_disabled() and info["comparison"] is None, "disable-unbound")
+    verify_pair(page, True)
+    page.locator("#solo").click()
+    solo = state(page)
+    require(not solo["paired"] and solo["comparison"] is None and solo["comparisonTriangles"] == 0
+            and not solo["childDrawn"] and not solo["pelvisDrawn"] and solo["time"] == info["time"], "single-view")
+    page.locator("#dual").click()
+    paired = verify_pair(page, True)["paired"]
+    require(state(page)["time"] == info["time"], "switch-time")
     if kind == "demo":
         require(info["sourceMode"] == "synthetic" and info["sourceSha256"] is None, "synthetic")
     else:
@@ -200,8 +232,27 @@ def exercise(page, kind):
     require(2.2 < s["time"] < 2.3 and s["held"] and s["index"] == bottom and s["u"] == 0, "hold")
     if paired:
         verify_pair(page, False)
-        page.locator("#snap").click()
-        require(verify_pair(page, True)["time"] == 2, "exact-snap")
+        if kind != "demo":
+            # Synchronous button events observe the actual calc before the first RAF.
+            immediate = page.locator("#play").evaluate("""button => {
+                button.click();
+                const result = getReplayState();
+                button.click();
+                return result;
+            }""")
+            require(immediate["playing"] and immediate["held"] and immediate["index"] == bottom and
+                    immediate["pelvisDrawn"] == 3 and immediate["comparison"]["pelvis"]["sampling"] == "key"
+                    and immediate["childDrawn"] == s["kneeReady"], "weld-play-after-scrub")
+            page.locator("#time").fill("2.25")
+            verify_pair(page, False)
+        if s["kneeReady"]:
+            page.locator("#snap").click()
+            require(verify_pair(page, True)["time"] == 2, "exact-snap")
+        else:
+            page.locator("#time").fill("2.5")
+            require(verify_pair(page, False)["held"], "end-of-hold")
+            page.locator("#time").fill("2.500001")
+            require(verify_pair(page, False)["u"] > 0, "after-hold")
     page.locator("#next").click()
     s = state(page)
     require(s["time"] > 2.5 and s["index"] == bottom + 1 and not s["held"], "next")
@@ -239,9 +290,15 @@ def exercise(page, kind):
     page.locator("#speed").select_option(".25")
     page.locator("#play").click()
     page.wait_for_function("() => getReplayState().time > .05")
-    page.locator("#play").click()
+    if kind == "demo":
+        page.locator("#play").click()
+    else:
+        # On software WebGL, the second locator click can wait for stability
+        # past the entire cycle. Use the keyboard on the focused Play button.
+        page.keyboard.press("Space")
     s = state(page)
-    require(not s["playing"] and s["speed"] == .25 and 0 < s["time"] < 4.5, "pause")
+    require(not s["playing"] and s["speed"] == .25 and .05 < s["time"] < 4.5,
+            f'pause-{s["playing"]}-{s["time"]}-{s["speed"]}')
     if paired:
         require(verify_pair(page, True)["time"] == s["time"], "pause-pair")
     page.locator("#speed").select_option("1")
@@ -259,7 +316,8 @@ def exercise(page, kind):
         verify_pair(page, True)
     snapshot(page, info)
     print(json.dumps({"case": kind, "keys": keys, "meshes": count, "triangles": triangles, "paired": paired,
-                      "digest": info["digest"], "clock": info["clock"], "registeredFK": False}), flush=True)
+                      "weld": info["pelvisReady"], "knee": info["kneeReady"], "digest": info["digest"],
+                      "clock": info["clock"], "registeredFK": False}), flush=True)
 
 
 def run(opts, url, tmp):

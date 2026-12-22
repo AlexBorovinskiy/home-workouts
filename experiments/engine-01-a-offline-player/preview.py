@@ -11,10 +11,10 @@ HERE = Path(__file__).resolve().parent
 VENDOR = HERE.parents[1] / "opensim-lab/vendor"
 
 
-def verified(name, expected):
-    data = (VENDOR / name).read_bytes()
+def verified(name, expected, root=VENDOR):
+    data = (root / name).read_bytes()
     if sha256(data).hexdigest() != expected:
-        raise ValueError("unexpected vendor digest")
+        raise ValueError("unexpected build input digest")
     return data
 
 
@@ -34,7 +34,19 @@ def build():
     vendor = verified("three-anatomy.mjs", "100a695a1f790c119eb782ba37f86ff3fa5aefedda4dfec4b601973b14ba5f66")
     license_txt = verified("THREE-MIT-LICENSE.txt", "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc")
     modules = {name: data_url(inline(name).encode()) for name in (
-        "archive.mjs", "importer.mjs", "demo.mjs", "knee.mjs", "sync.mjs")}
+        "archive.mjs", "importer.mjs", "demo.mjs", "knee.mjs", "weld.mjs", "sync.mjs")}
+    # Mirror the Node rigFiles() byte interface. Never read a replay archive at build time.
+    rig = HERE.parents[1] / "unified-rig"
+    records = {
+        "weld": ("pelvis-block.json", "f0eea0cd41b0a661d833a865c3be07c4543e357c275d7c62d4a88e8403a0a72a"),
+        "topology": ("topology.json", "fd72d8de483a798181c00e4da681d823a98e3cdd14efb6ac3eb3113435590ee8")
+    }
+    sources = {key: base64.b64encode(verified(name, expected, rig)).decode("ascii")
+               for key, (name, expected) in records.items()}
+    bundle = ("const raw=" + json.dumps(sources) + ";"
+              "export function rigFiles(){return Object.fromEntries(Object.entries(raw).map("
+              "([key,s])=>[key,Uint8Array.from(atob(s),c=>c.charCodeAt(0))]))}")
+    modules["rigfiles.mjs"] = data_url(bundle.encode())
     modules["three"] = data_url(vendor)
     # Pinned 63a1954. The two imports are the only browser adaptations.
     core = (HERE.parents[1] / "motion-core/kinematics.mjs").read_bytes()

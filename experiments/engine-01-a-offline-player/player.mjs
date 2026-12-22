@@ -21,7 +21,7 @@ const camera = new T.OrthographicCamera(-1, 1, 1, -1, .01, 90);
 let renderer, orbit, sceneData, grid, shadow, bounds, pose;
 let original, comparison, paired = false, active = null;
 let sourceTriangles = 0, comparisonTriangles = 0, transport = 0;
-let sourceCamera, sameCamera = false, childDrawn = false;
+let sourceCamera, sameCamera = false, childDrawn = false, pelvisDrawn = 0;
 let view = 'oblique', playing = false, busy = true, speed = 1, startTime, startedAt, animation;
 let depthMax = 1, failure = null;
 
@@ -85,6 +85,7 @@ function draw() {
   renderer.clear();
   sourceCamera = null;
   sameCamera = childDrawn = false;
+  pelvisDrawn = 0;
   function pane(x,y,scene) {
     renderer.setScissorTest(true);
     renderer.setViewport(x,y,width,height);
@@ -99,7 +100,7 @@ function draw() {
     try {
       comparison.verify(pose);
       comparisonTriangles = pane(w - width,0,comparison.scene);
-      if (!sameCamera || (!active.engineCount && childDrawn)) throw new Error('render-desync');
+      if (!sameCamera || (!active.knee?.method && childDrawn)) throw new Error('render-desync');
       comparison.verify(pose);
     } catch {
       rejectComparison();
@@ -196,7 +197,10 @@ function comparisonLights() {
   comparison.scene.onBeforeRender = (_renderer, _scene, renderedCamera) => {
     sameCamera = renderedCamera === sourceCamera;
   };
-  comparison.output.onBeforeRender = () => { childDrawn = true; };
+  if (comparison.output) comparison.output.onBeforeRender = () => { childDrawn = true; };
+  comparison.pelvisOutputs.forEach((mesh, i) => {
+    mesh.onBeforeRender = () => { pelvisDrawn |= 1 << i; };
+  });
   for (const obj of sceneData.scene.children) {
     if (obj.isLight || obj === grid) comparison.scene.add(obj.clone());
   }
@@ -235,25 +239,41 @@ function describeMode() {
   byId('dual').disabled = busy || !comparison;
   byId('labels').hidden = byId('pairInfo').hidden = !paired;
   byId('sourceNote').hidden = paired;
-  byId('attach').hidden = sceneData.kind !== 'seek2' || Boolean(comparison);
-  display('sourceNote', sceneData.kind === 'seek2' && !comparison
-    ? 'Все 160 · исходная запись. Для ENGINE нужны три файла производителя.'
+  const weld = Boolean(comparison?.pelvisOutputs.length), knee = Boolean(comparison?.output);
+  byId('attach').hidden = sceneData.kind !== 'seek2' || !weld || knee;
+  byId('pelvisInfo').hidden = !weld;
+  byId('kneeInfo').hidden = !knee;
+  display('sourceNote', weld ? 'Все 160 · исходная запись. В сравнении доступен расчёт таза.'
     : 'Все звенья · исходная запись');
   byId('gap').hidden = true;
-  display('partName', sceneData.kind === 'demo' ? 'Щиток голени' : 'Правая голень');
+  // A missing knee must not obscure the continuously available pelvis.
+  byId(weld ? 'kneeInfo' : 'stage').append(byId('gap'));
+  display('partName', sceneData.kind === 'demo' ? 'Щиток голени' : 'Голень справа · 0');
+}
+
+function describeDelta(id, result) {
+  const value = result?.translationMm;
+  display(id, value == null ? '—' : (value === 0 ? '0' : value.toExponential(2).replace('.', ',')) + ' мм');
+  attr(id, 'title', value == null ? '' : 'Максимальная разница коэффициента ' + result.maxAbs.toExponential(3));
 }
 
 function describeSample() {
-  const computed = active.engineCount === 1;
-  byId('gap').hidden = computed;
-  display('coverage', active.engineCount + ' из ' + sceneData.objects.length);
-  display('childRole', computed ? 'ENGINE' : 'Нет расчёта');
-  display('rightLabel', computed ? 'Частичный ENGINE · 1/' + sceneData.objects.length : 'ENGINE отключён');
-  display('context', active.sourceCount + ' из ' + sceneData.objects.length + ' · исходная запись');
-  display('delta', computed ? (active.translationMm === 0 ? '0' :
-    active.translationMm.toExponential(2).replace('.', ',')) + ' мм' : '—');
-  attr('delta', 'title', computed ? 'Максимальная разница коэффициента ' + active.maxAbs.toExponential(3) : '');
-  byId('pairInfo').classList.toggle('unavailable', !computed);
+  const {engineCount, sourceCount, pelvis, knee} = active, total = sceneData.objects.length;
+  byId('gap').hidden = !knee || Boolean(knee.method);
+  display('coverage', engineCount + ' из ' + total);
+  display('rightLabel', engineCount ? 'Частичный ENGINE · ' + engineCount + '/' + total : 'ENGINE отключён');
+  display('context', sourceCount + ' из ' + total + ' · исходная запись');
+  if (pelvis) {
+    display('pelvisStatus', {key:'Ключ',hold:'Удержание',interpolated:'Между ключами'}[pelvis.sampling]);
+    describeDelta('leftDelta', pelvis.errors[0]);
+    describeDelta('rightDelta', pelvis.errors[1]);
+  }
+  if (knee) {
+    display('childRole', knee.method ? 'Только ключи' : 'Нет расчёта');
+    describeDelta('delta', knee);
+  }
+  byId('pairInfo').classList.toggle('unavailable', !engineCount);
+  byId('kneeInfo').classList.toggle('unavailable', Boolean(knee && !knee.method));
 }
 
 function rejectComparison() {
@@ -365,16 +385,19 @@ async function loadScene(file) {
     const newBounds = frameBounds(data);
     let pair = null;
     try {
-      if (data.kind === 'demo') pair = await createComparison(input, data);
+      pair = await createComparison(input, data);
     } catch (err) {
-      data.dispose();
-      throw err;
+      if (data.kind === 'demo') {
+        data.dispose();
+        throw err;
+      }
+      error('weld-input', 'Привязка таза не прошла проверку. Доступна только исходная запись.');
     }
     release();
     original = input;
     sceneData = data;
     comparison = pair;
-    paired = Boolean(comparison);
+    paired = data.kind === 'demo';
     describeMode();
     bounds = newBounds;
     lightScene();
@@ -421,13 +444,16 @@ async function attachDonors(event) {
   byId('donors').close();
   setBusy(true, 'Проверяем регистрацию правого колена…');
   try {
-    if (sceneData.kind !== 'seek2' || comparison) throw new Error('source');
+    if (sceneData.kind !== 'seek2' || !comparison || comparison.output) throw new Error('source');
     const files = {};
     for (const [key, file] of chosen) {
       if (!file || !file.size || file.size > 16 * 1024 * 1024) throw new Error('size');
       files[key] = new Uint8Array(await file.arrayBuffer());
     }
-    comparison = await createComparison(original, sceneData, files);
+    const combined = await createComparison(original, sceneData, files);
+    comparison.dispose();
+    comparison = combined;
+    paired = false;
     comparisonLights();
     failure = null;
     byId('error').hidden = true;
@@ -435,8 +461,7 @@ async function attachDonors(event) {
     chooseMode(true);
   } catch {
     setBusy(false);
-    rejectComparison();
-    error('donor-input', 'Входы 19 → 0 не прошли проверку. Показана только исходная запись.');
+    error('donor-input', 'Входы 19 → 0 не прошли проверку. Расчёт колена не подключён.');
   }
 }
 
@@ -519,7 +544,8 @@ window.getReplayState = () => ({
   sourceMode: !sceneData ? null : sceneData.kind === 'demo' ? 'synthetic' : 'recorded-world',
   renderedTriangles: sourceTriangles, grid: grid?.visible, registeredFK: false,
   comparisonReady: Boolean(comparison), paired, comparison: active,
-  comparisonTriangles, cameraZoom: camera.zoom, sameCamera, childDrawn
+  comparisonTriangles, cameraZoom: camera.zoom, sameCamera, childDrawn, pelvisDrawn,
+  kneeReady: Boolean(comparison?.output), pelvisReady: Boolean(comparison?.pelvisOutputs.length)
 });
 
 try {

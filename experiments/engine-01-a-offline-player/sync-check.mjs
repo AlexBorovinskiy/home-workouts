@@ -8,6 +8,7 @@ import {loadInput} from './check.mjs';
 import {importReplay} from './importer.mjs';
 import {readProducer} from './knee.mjs';
 import {createComparison} from './sync.mjs';
+import {auditWeld, publicTracks, weldControls} from './weld-check.mjs';
 
 const core = '63a1954bfad0e5ec25b329adfa90b109fb534c81';
 const coreHash = 'a5f3b7394efb4d3a91ca58b4060ab7b768ec623483bf53b103f3715d6759442b';
@@ -94,6 +95,19 @@ async function audit(kind, file, donors) {
   try {
     pair = await createComparison(input, data, donors);
     const frames = data.frames;
+    const halves = pair.pelvisOutputs.length;
+    const report = {scope:kind === 'demo' ? 'synthetic-74-to-80' : kind + '-external-107-to-pelvis',
+      core, node:process.version, three:T.REVISION, clock:data.clockHash, keys:frames.length,
+      computedPerKey:halves + Number(!!pair.output), originalPerKey:data.objects.length - halves - Number(!!pair.output),
+      fullRegisteredFK:0, verdict:null};
+    if (halves) {
+      report.weld = auditWeld(data, pair);
+      report.source = data.sourceHash;
+      report.objects = (await data.capture()).sha256;
+      if (kind === 'c05') report.controls = await weldControls(data, pair);
+      if (!pair.output) return report;
+      report.scope += '-and-external-19-to-0';
+    }
     let maxAbs = 0, maxTranslationMm = 0, disabled = 0;
     const probe = t => {
       const pose = data.playback.seek(t);
@@ -105,15 +119,15 @@ async function audit(kind, file, donors) {
     };
     const gap = t => {
       const observation = probe(t);
-      need(observation.engineCount === 0 && observation.method === null &&
+      need(observation.engineCount === halves && observation.knee.method === null &&
         observation.maxAbs === null && observation.translationMm === null &&
         !pair.scene.children[observation.child].visible, 'gap-substitution');
       disabled++;
     };
     for (let i = 0; i < frames.length; i++) {
       const t = frames[i].t, r = probe(t);
-      need(r.index === i && r.engineCount === 1 && r.method === 'composeMatrixPose' &&
-        r.sourceCount === data.objects.length - 1 && r.parent === (kind === 'demo' ? 74 : 19) &&
+      need(r.index === i && r.engineCount === halves + 1 && r.knee.method === 'composeMatrixPose' &&
+        r.sourceCount === data.objects.length - halves - 1 && r.parent === (kind === 'demo' ? 74 : 19) &&
         r.child === (kind === 'demo' ? 80 : 0), 'single-child');
       const child = pair.scene.children[r.child];
       need(child.visible && child.matrix !== data.objects[r.child].matrix &&
@@ -127,10 +141,7 @@ async function audit(kind, file, donors) {
       }
     }
     for (const t of [2.25, 2.5 - 1e-8, 2.5, 2.5 + 1e-8, (2.5 + frames[data.playback.bottom + 1].t)/2]) gap(t);
-    const report = {scope:kind === 'demo' ? 'synthetic-74-to-80' : 'seek2-external-19-to-0',
-      core, node:process.version, three:T.REVISION, clock:data.clockHash, keys:frames.length,
-      computedPerKey:1, originalPerKey:data.objects.length - 1, disabled, maxAbs, maxTranslationMm,
-      fullRegisteredFK:0, verdict:null};
+    report.knee = {keys:frames.length, disabled, maxAbs, maxTranslationMm};
     if (kind === 'demo') {
       need(maxAbs < 1e-12 && maxTranslationMm < 1e-9, 'demo-geometry');
       report.controls = await controls(input, data, pair);
@@ -147,6 +158,11 @@ async function main(args) {
     'core-version');
   if (args.length === 1 && args[0] === '--producer-clock') return checkProducer();
   if (args.length === 1 && args[0] === '--demo') return audit('demo');
+  if (args.length === 1 && args[0] === '--public-c05') return audit('c05');
+  if (args.length === 1 && args[0] === '--public-tracks') {
+    return {core, node:process.version, three:T.REVISION, ...await publicTracks()};
+  }
+  if (args.length === 2 && args[0] === '--seek2') return audit('seek2', args[1]);
   if (args.length === 5 && args[0] === '--seek2') {
     return audit('seek2', args[1], {track:local(args[2]), knee:local(args[3]), lower:local(args[4])});
   }

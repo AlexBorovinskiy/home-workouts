@@ -1,6 +1,7 @@
 import {bindRig, composeMatrixPose} from '../../motion-core/kinematics.mjs';
 import {Color, Matrix4, Mesh, MeshStandardMaterial, Scene} from '../../opensim-lab/vendor/three-anatomy.mjs';
 import {preparePair} from './knee.mjs';
+import {prepareWeld} from './weld.mjs';
 
 function requireSync(ok, code) {
   if (!ok) throw new Error(code);
@@ -17,12 +18,9 @@ function locate(rows, t) {
   return lo;
 }
 
-// This scene borrows geometries, never writes to the source, and does not own a clock or camera.
-// The selected child has no source-matrix binding, even temporarily.
-export async function createComparison(input, data, files) {
-  const spec = await preparePair(input, data, files);
-  const {parent, child, parentId, childId, bind, deltas, rows} = spec;
-  const external = data.objects[parent], reference = data.objects[child];
+function kneeSolver(spec, data) {
+  const {parent, parentId, childId, bind, deltas} = spec;
+  const external = data.objects[parent];
   const rig = bindRig([
     {id:parentId, restWorld:new Matrix4().toArray()},
     {id:childId, parentId, restWorld:bind}
@@ -31,18 +29,46 @@ export async function createComparison(input, data, files) {
   requireSync(root && node && rig.byId.size === 2 && rig.joints.size === 0 && root.parent === null &&
     node.parent === root && node.bind.elements.every((n, i) => n === bind[i]), 'pair-parent');
   const anchors = data.frames.map(f => f.matrices[parent].slice());
+  return index => {
+    requireSync(external.name === parentId && !external.matrixAutoUpdate &&
+      anchors[index].every((v, k) => v === external.matrixWorld.elements[k]), 'external-parent');
+    const sources = new Map([[parentId, external.matrixWorld.toArray()], [childId, deltas[index]]]);
+    requireSync(sources.size === 2 && sources.has(parentId) && sources.has(childId), 'pose-sources');
+    const solved = composeMatrixPose(rig, sources);
+    const world = solved.world.get(childId), anchor = solved.world.get(parentId);
+    requireSync(solved.status === 'solved' && solved.world.size === 2 && world?.isMatrix4 &&
+      world.elements.every(Number.isFinite) && anchor?.equals(external.matrixWorld), 'engine-solve');
+    Object.freeze(world.elements);
+    Object.freeze(world);
+    return {world, anchor};
+  };
+}
+
+// This scene borrows geometries, never writes to the source, and does not own a clock or camera.
+// Selected children have no source-matrix binding, even temporarily.
+export async function createComparison(input, data, files) {
+  const knee = input.kind === 'demo' || files ? await preparePair(input, data, files) : null;
+  const weld = input.kind === 'demo' ? null : await prepareWeld(input, data);
+  const solveKnee = knee && kneeSolver(knee, data);
+  const {parent, child, parentId, childId} = knee ?? {};
+  const external = data.objects[parent], reference = data.objects[child];
+  const rows = knee?.rows ?? weld.rows;
+  const halves = weld ? [127,128] : [];
+  const computed = new Set(halves);
+  if (knee) computed.add(child);
   const scene = new Scene(), materials = new Map();
   const externalMat = new MeshStandardMaterial({color:0xff913e, roughness:.52});
   const engineMat = new MeshStandardMaterial({color:0x2ceed2, emissive:0x07584c, roughness:.46});
   const muted = new Color(0x658389);
   const views = data.objects.map((source, i) => {
-    const selected = i === child;
+    const selected = computed.has(i);
     if (!materials.has(source.material)) {
       const m = source.material.clone();
       m.color.lerp(muted, .36);
       materials.set(source.material, m);
     }
-    const mat = selected ? engineMat : i === parent ? externalMat : materials.get(source.material);
+    const anchor = i === parent || (weld && i === 107);
+    const mat = selected ? engineMat : anchor ? externalMat : materials.get(source.material);
     const mesh = new Mesh(source.geometry, mat);
     mesh.name = source.name;
     mesh.matrixAutoUpdate = false;
@@ -52,34 +78,58 @@ export async function createComparison(input, data, files) {
     scene.add(mesh);
     return mesh;
   });
-  const output = views[child];
-  let stamp = null, result = null;
+  const output = views[child], pelvisOutputs = halves.map(slot => views[slot]);
+  let stamp = null, result = null, pelvisResult = null;
   function clear() {
-    output.visible = false;
-    output.userData.poseSource = 'unavailable';
-    stamp = result = null;
+    for (const slot of computed) {
+      views[slot].visible = false;
+      views[slot].userData.poseSource = 'unavailable';
+    }
+    stamp = result = pelvisResult = null;
+  }
+
+  function show(slot, world) {
+    const mesh = views[slot];
+    mesh.matrix = world;
+    mesh.userData.poseSource = 'composeMatrixPose';
+    mesh.visible = true;
+    const diff = world.elements.map((x, k) => x - data.objects[slot].matrixWorld.elements[k]);
+    const maxAbs = Math.max(...diff.map(Math.abs));
+    const rotationMaxAbs = Math.max(...diff.slice(0,11).map(Math.abs));
+    const translationMm = 1000 * Math.hypot(...diff.slice(12,15));
+    requireSync(Number.isFinite(maxAbs) && Number.isFinite(translationMm), 'comparison-nonfinite');
+    return Object.freeze({slot, maxAbs, rotationMaxAbs, translationMm});
+  }
+
+  function verifySolved(slot, anchorSlot, solved) {
+    const mesh = views[slot], anchor = data.objects[anchorSlot];
+    // Reject even a numerically identical copy of the recorded target.
+    requireSync(mesh.visible && mesh.userData.poseSource === 'composeMatrixPose' &&
+      mesh.matrix === solved.world && mesh.matrix !== data.objects[slot].matrix &&
+      mesh.matrixWorld.equals(solved.world) && anchor.matrixWorld.equals(solved.anchor) &&
+      anchor.matrix.equals(solved.anchor), 'engine-substitution');
   }
 
   function verify(pose) {
     requireSync(stamp && stamp.time === pose.time && stamp.index === pose.index &&
       stamp.u === pose.u && stamp.held === pose.held, 'time-desync');
-    requireSync(external.name === parentId && data.objects[parent] === external &&
-      data.scene.children[parent] === external && external.parent === data.scene &&
-      views[parent].matrix === external.matrix && views[parent].name === parentId, 'wrong-parent');
-    requireSync(reference.name === childId && data.scene.children[child] === reference &&
-      output.name === childId && output.parent === scene && scene.children[child] === output &&
-      output.geometry === reference.geometry && !output.matrixAutoUpdate, 'wrong-child');
-    requireSync(views.every((mesh, i) => i === child || (mesh.matrix === data.objects[i].matrix &&
+    if (knee) {
+      requireSync(external.name === parentId && data.objects[parent] === external &&
+        data.scene.children[parent] === external && external.parent === data.scene &&
+        views[parent].matrix === external.matrix && views[parent].name === parentId, 'wrong-parent');
+      requireSync(reference.name === childId && data.scene.children[child] === reference &&
+        output.name === childId && output.parent === scene && scene.children[child] === output &&
+        output.geometry === reference.geometry && !output.matrixAutoUpdate, 'wrong-child');
+      if (result) verifySolved(child, parent, result);
+      else requireSync(!output.visible && output.userData.poseSource === 'unavailable', 'engine-gap');
+    }
+    if (weld) {
+      weld.check(views, scene);
+      for (const slot of halves) verifySolved(slot, 107, pelvisResult);
+    }
+    requireSync(views.every((mesh, i) => computed.has(i) || (mesh.matrix === data.objects[i].matrix &&
       mesh.userData.poseSource === 'recorded-world' && mesh === scene.children[i] &&
       data.objects[i] === data.scene.children[i])), 'source-binding');
-    if (result) {
-      requireSync(output.visible && output.userData.poseSource === 'composeMatrixPose' &&
-        output.matrix === result.world && output.matrix !== reference.matrix &&
-        output.matrixWorld.equals(result.world) && external.matrixWorld.equals(result.anchor) &&
-        external.matrix.equals(result.anchor), 'engine-substitution');
-    } else {
-      requireSync(!output.visible && output.userData.poseSource === 'unavailable', 'engine-gap');
-    }
     return stamp;
   }
 
@@ -91,35 +141,29 @@ export async function createComparison(input, data, files) {
       const key = rows[index], from = key.holdUntil ?? key.t;
       const expected = time > from ? (time - from) / (rows[index + 1].t - from) : 0;
       requireSync(key.t === data.frames[index].t && key.holdUntil === data.frames[index].holdUntil &&
+        rows[index+1]?.t === data.frames[index+1]?.t &&
         u === expected && held === (key.holdUntil !== undefined && expected === 0), 'time-desync');
-      let maxAbs = null, translationMm = null;
+      let kneeError = null, pelvis = null;
       const exact = time === key.t;
-      if (exact) {
-        data.scene.updateMatrixWorld(true);
-        requireSync(external.name === parentId && !external.matrixAutoUpdate &&
-          anchors[index].every((v, k) => v === external.matrixWorld.elements[k]), 'external-parent');
-        const sources = new Map([[parentId, external.matrixWorld.toArray()], [childId, deltas[index]]]);
-        requireSync(sources.size === 2 && sources.has(parentId) && sources.has(childId), 'pose-sources');
-        const solved = composeMatrixPose(rig, sources);
-        const world = solved.world.get(childId), anchor = solved.world.get(parentId);
-        requireSync(solved.status === 'solved' && solved.world.size === 2 && world?.isMatrix4 &&
-          world.elements.every(Number.isFinite) && anchor?.equals(external.matrixWorld), 'engine-solve');
-        // Preserve the exact core object. Replacing it with even a numerically identical
-        // copy of the reference must not be reported as a successful solve.
-        Object.freeze(world.elements);
-        Object.freeze(world);
-        output.matrix = world;
-        output.userData.poseSource = 'composeMatrixPose';
-        output.visible = true;
-        result = {world, anchor};
-        const diff = world.elements.map((x, k) => x - reference.matrixWorld.elements[k]);
-        maxAbs = Math.max(...diff.map(Math.abs));
-        translationMm = 1000 * Math.hypot(...diff.slice(12,15));
-        requireSync(Number.isFinite(maxAbs) && Number.isFinite(translationMm), 'comparison-nonfinite');
+      data.scene.updateMatrixWorld(true);
+      if (weld) {
+        weld.check(views, scene);
+        pelvisResult = weld.sample(index, u);
+        const errors = halves.map(slot => show(slot, pelvisResult.world));
+        pelvis = Object.freeze({body:'pelvis', external:107, method:'composeMatrixPose',
+          sampling:exact ? 'key' : held ? 'hold' : 'interpolated', errors:Object.freeze(errors)});
+      }
+      if (knee && exact) {
+        result = solveKnee(index);
+        kneeError = show(child, result.world);
       }
       scene.updateMatrixWorld(true);
-      stamp = Object.freeze({time, index, u, held, parent, child, sourceCount: views.length - 1,
-        engineCount: exact ? 1 : 0, method: exact ? 'composeMatrixPose' : null, maxAbs, translationMm});
+      const kneeStatus = knee && Object.freeze({parent, child, method:result ? 'composeMatrixPose' : null,
+        maxAbs:kneeError?.maxAbs ?? null, translationMm:kneeError?.translationMm ?? null});
+      // Retain the prior knee fields for existing probes. Overall counts refer to meshes.
+      stamp = Object.freeze({time, index, u, held, ...kneeStatus, knee:kneeStatus, pelvis,
+        sourceCount:views.length - computed.size, engineCount:halves.length + Number(!!result),
+        bodyCount:Number(!!pelvisResult) + Number(!!result)});
       return verify(pose);
     } catch (err) {
       clear();
@@ -127,9 +171,8 @@ export async function createComparison(input, data, files) {
     }
   }
 
-  return {scene, output, sample, verify, clear,
-    // Playback in key mode presents exactly one shared source timestamp. No
-    // interpolated ENGINE sample is manufactured during the hold or on a free seek.
+  return {scene, output, pelvisOutputs, sample, verify, clear,
+    // Paired Play presents one shared key. Free seek can solve only the weld between keys.
     keyTime(t) { return rows[locate(rows, t)].t; },
     dispose() {
       clear();
