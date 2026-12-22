@@ -53,7 +53,7 @@ export async function forecast(profile,folder) {
   const fromReference = inverse(linear(right.world));
   let maxBasis=0,maxCenterMm=0,maxSideMm=0;
   const rows = Object.freeze(keys.map((k,i)=>{
-    const {pose,pelvis} = driver.solve(driver.sample(k.t),k.t);
+    const {pose,sacrum,pelvis} = driver.solve(driver.sample(k.t),k.t);
     need(pose.index===i && pose.time===k.t && pose.u===0 && pose.held===(i===285) &&
       pose.depth===k.pelvisDropMm,'exact-driver-key');
     const p = parent('R',mul(pelvis,H_R)), q = parent('L',mul(pelvis,H_L));
@@ -70,7 +70,8 @@ export async function forecast(profile,folder) {
     const placedCenter = pivot.clone().applyMatrix4(mirror).applyMatrix4(child);
     maxCenterMm = Math.max(maxCenterMm,1000*placedCenter.distanceTo(expectedCenter));
     maxSideMm = Math.max(maxSideMm,1000*d.length());
-    return Object.freeze({p,q,local,child});
+    // Keep the exact driver output for downstream links. No second stream or resampling.
+    return Object.freeze({pose,sacrum,p,q,local,child});
   }));
   need(maxBasis<1e-12 && maxCenterMm<1e-9,'source-closure');
   const clock = driver.clock;

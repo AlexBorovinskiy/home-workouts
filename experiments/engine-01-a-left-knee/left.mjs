@@ -53,14 +53,24 @@ async function project(bytes) {
 export function solveKey({rightFemur,rightTibia,external}) {
   const parent = readMatrix(rightFemur), anchor = readMatrix(external);
   need(mirror(parent).equals(anchor),'external-left');
+  return kneeStep(rightFemur,rightTibia).compose(anchor);
+}
+
+// The standalone route above still requires the exact mirrored external parent.
+// A chained solve instead authenticates a computed Matrix4 before this same core step.
+export function kneeStep(rightFemur,rightTibia) {
   // D_R includes the entire donor placement. No decomposition into a supposed rest and motion.
-  const right = parent.invert().multiply(readMatrix(rightTibia));
-  const local = mirror(right).toArray();
-  const pose = composeMatrixPose(rig,new Map([['femur-l',external],['tibia-l',local]]));
-  need(pose.status==='solved' && pose.world.size===2 &&
-    pose.world.get('femur-l').equals(anchor),'core-left');
-  return Object.freeze({anchor:Object.freeze(anchor.toArray()),local:Object.freeze(local),
-    child:Object.freeze(pose.world.get('tibia-l').toArray())});
+  const right = readMatrix(rightFemur).invert().multiply(readMatrix(rightTibia));
+  const local = Object.freeze(mirror(right).toArray());
+  function compose(anchor) {
+    need(arguments.length===1 && anchor?.isMatrix4,'knee-anchor');
+    const pose = composeMatrixPose(rig,new Map([['femur-l',anchor.elements],['tibia-l',local]]));
+    need(pose.status==='solved' && pose.world.size===2 &&
+      pose.world.get('femur-l').equals(anchor),'core-left');
+    return Object.freeze({anchor:Object.freeze(anchor.toArray()),local,
+      child:Object.freeze(pose.world.get('tibia-l').toArray())});
+  }
+  return Object.freeze({local,compose});
 }
 
 // Diagnostic playback only. Compose at exact keys, then sample each world track as the viewer does.
