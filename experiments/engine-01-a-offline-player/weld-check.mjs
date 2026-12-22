@@ -71,7 +71,7 @@ function numericalAudit(frames, slots, at) {
   return metrics;
 }
 
-function auditTimes(frames, check) {
+export function auditTimes(frames, check) {
   frames.forEach((f,i) => {
     check(f.t,'keys');
     if (i+1 < frames.length) check((f.t + frames[i+1].t)/2,'temporalMidpoints');

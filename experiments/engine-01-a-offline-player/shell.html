@@ -98,17 +98,24 @@
     <p id="subtitle">Синтетическое приседание</p>
     <div class="switch" role="group" aria-label="Режим просмотра">
       <button id="solo" aria-pressed="true">Запись</button>
-      <button id="dual" aria-pressed="false" disabled>Сравнение</button>
+      <button id="dual" aria-pressed="false" disabled>Таз от 107</button>
+      <button id="driven" aria-pressed="false" disabled>Профиль</button>
+    </div>
+    <div class="profileBar">
+      <span id="profileStatus" aria-live="polite"></span>
+      <button id="openProfile" hidden>Открыть профиль</button>
+      <input type="file" id="profile" accept=".profile" hidden>
     </div>
     <div id="pairInfo" hidden>
-      <div class="engine"><span>ENGINE-01 · объекты</span><b id="coverage"></b></div>
+      <div class="engine"><span>ENGINE-01</span><span id="cadence"></span><b id="coverage"></b></div>
       <div id="pelvisInfo" hidden>
-        <div class="role"><i></i><span>Крестец 107</span><b>Внешняя запись</b></div>
-        <div class="role child"><i></i><span>Таз · одно тело</span><b id="pelvisStatus"></b></div>
+        <div class="role" id="sacrumInfo"><i></i><span id="anchorLabel">Крестец 107</span><b id="anchorRole">Внешняя запись</b></div>
+        <div class="role child"><i></i><span id="bodyLabel">Таз · одно тело</span><b id="pelvisStatus"></b></div>
+        <div id="sacrumDeltaRow" class="delta" hidden><span id="anchorDeltaLabel"></span><b id="sacrumDelta"></b></div>
         <div class="residuals">
           <span>Разница переноса</span>
-          <span>127 · слева<b id="leftDelta"></b></span>
-          <span>128 · справа<b id="rightDelta"></b></span>
+          <span><span id="leftLabel">127 · слева</span><b id="leftDelta"></b></span>
+          <span><span id="rightPart">128 · справа</span><b id="rightDelta"></b></span>
         </div>
         <p id="weldNote">Диагностическое крепление без клинической проверки. Корень не задан.</p>
       </div>

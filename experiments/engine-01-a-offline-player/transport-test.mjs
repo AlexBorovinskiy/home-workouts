@@ -39,7 +39,7 @@ const make = compileFunction(`
   const slider = {style:{}, setAttribute:noop}, byId = () => slider;
   const sceneData = {frames:rows, playback:{end:rows.at(-1).t, seek:time => ({time})}};
   ${section(sync, 'function requireSync(', 'export async function createComparison(')}
-  const comparison = {clear:noop, sample:noop,
+  const comparison = {continuous, clear:noop, sample:noop,
     ${section(sync, 'keyTime(t) {', '    dispose() {')}
   };
   ${section(player, 'function seek(', 'function step(')}
@@ -57,12 +57,12 @@ const make = compileFunction(`
       if (Boolean(pending) !== playing) throw new Error('raf-state');
     }
   };
-`, ['rows']);
+`, ['rows','continuous']);
 
 // Independent oracle. Walk forward through the public timestamps, using only
 // start, callback number, cadence and rate to determine the expected instant.
-function run(start, rate, hz, paired) {
-  const app = make(rows);
+function run(start, rate, hz, paired, continuous = false) {
+  const app = make(rows, continuous), stepped = paired && !continuous;
   app.jump(start);
   app.chooseMode(paired);
   app.rate(rate);
@@ -72,7 +72,7 @@ function run(start, rate, hz, paired) {
   let key = 0, callbacks = 0, wrong = 0;
   while (times[key + 1] <= origin) key++;
   assert.equal(app.transport, origin);
-  const immediate = app.time === (paired ? times[key] : origin);
+  const immediate = app.time === (stepped ? times[key] : origin);
   do {
     callbacks++;
     assert.ok(callbacks <= Math.ceil((end - origin) * hz / rate) + 1, 'runaway');
@@ -80,7 +80,7 @@ function run(start, rate, hz, paired) {
     const expected = Math.min(end, origin + callbacks * rate / hz);
     assert.ok(Math.abs(app.transport - expected) < 1e-12, 'transport');
     while (times[key + 1] <= expected) key++;
-    if (paired ? app.time !== times[key] : Math.abs(app.time - expected) > 1e-12) wrong++;
+    if (stepped ? app.time !== times[key] : Math.abs(app.time - expected) > 1e-12) wrong++;
   } while (app.playing);
   assert.equal(app.time, end);
   return {callbacks, wrong, immediate};
@@ -88,14 +88,20 @@ function run(start, rate, hz, paired) {
 
 const report = {keys:times.length, starts:0, callbacks:0, failingStarts:0, wrongCallbacks:0,
   restoredOnPlay:0, controls:0};
+const profile = {mode:'continuous-paired', starts:0, callbacks:0};
 for (const rate of [.25, 1, 2]) for (const hz of [30, 60, 120]) {
   for (let i = 1; i < times.length; i++) {
-    const r = run((times[i-1] + times[i])/2, rate, hz, true);
+    const start = (times[i-1] + times[i])/2;
+    const r = run(start, rate, hz, true);
     report.starts++;
     report.callbacks += r.callbacks;
     report.failingStarts += Number(r.wrong > 0);
     report.wrongCallbacks += r.wrong;
     report.restoredOnPlay += Number(r.immediate);
+    const free = run(start, rate, hz, true, true);
+    assert.ok(free.immediate && !free.wrong, 'profile-rounded-to-key');
+    profile.starts++;
+    profile.callbacks += free.callbacks;
   }
   for (const paired of [false,true]) {
     for (const t of paired ? [0,2,times[bottom + 1],end] : [0,2.25,end]) {
@@ -106,6 +112,7 @@ for (const rate of [.25, 1, 2]) for (const hz of [30, 60, 120]) {
   }
 }
 console.log(JSON.stringify(report));
+console.log(JSON.stringify(profile));
 assert.equal(report.wrongCallbacks, 0, 'latest-reached-key');
 assert.equal(report.restoredOnPlay, report.starts, 'immediate-play');
 

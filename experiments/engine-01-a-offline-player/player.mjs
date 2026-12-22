@@ -2,7 +2,7 @@ import * as T from 'three';
 import {identify, openArchive} from './archive.mjs';
 import {demoInput} from './demo.mjs';
 import {importReplay} from './importer.mjs';
-import {createComparison} from './sync.mjs';
+import {createComparison, createSourceComparison} from './sync.mjs';
 
 const byId = id => document.getElementById(id);
 const viewport = byId('viewport'), slider = byId('time'), picker = byId('archive');
@@ -19,9 +19,9 @@ const views = document.querySelectorAll('[data-view]');
 const cameraDirections = {oblique: [1.25, .41, 1.48], front: [1, 0, 0], side: [0, 0, 1], back: [-1, 0, 0]};
 const camera = new T.OrthographicCamera(-1, 1, 1, -1, .01, 90);
 let renderer, orbit, sceneData, grid, shadow, bounds, pose;
-let original, comparison, paired = false, active = null;
+let original, comparison, standard, driven, paired = false, active = null;
 let sourceTriangles = 0, comparisonTriangles = 0, transport = 0;
-let sourceCamera, sameCamera = false, childDrawn = false, pelvisDrawn = 0;
+let sourceCamera, sameCamera = false, childDrawn = false, sacrumDrawn = false, pelvisDrawn = 0;
 let view = 'oblique', playing = false, busy = true, speed = 1, startTime, startedAt, animation;
 let depthMax = 1, failure = null;
 
@@ -36,7 +36,8 @@ function setBusy(value, message) {
     byId('prev').disabled = !pose.time;
     byId('next').disabled = pose.time === sceneData.playback.end;
   }
-  byId('dual').disabled = busy || !comparison;
+  byId('dual').disabled = busy || !standard;
+  byId('driven').disabled = busy || !driven;
   if (orbit) orbit.enabled = !busy;
 }
 
@@ -84,7 +85,7 @@ function draw() {
   renderer.setViewport(0,0,w,h);
   renderer.clear();
   sourceCamera = null;
-  sameCamera = childDrawn = false;
+  sameCamera = childDrawn = sacrumDrawn = false;
   pelvisDrawn = 0;
   function pane(x,y,scene) {
     renderer.setScissorTest(true);
@@ -189,20 +190,22 @@ function lightScene() {
   grid.material.depthWrite = false;
   grid.visible = byId('grid').getAttribute('aria-pressed') === 'true';
   sceneData.scene.add(fill, key, rim, grid);
-  if (comparison) comparisonLights();
+  if (standard) comparisonLights(standard);
+  if (driven) comparisonLights(driven);
   if (sceneData.kind === 'demo') shadow = demoShade();
 }
 
-function comparisonLights() {
-  comparison.scene.onBeforeRender = (_renderer, _scene, renderedCamera) => {
+function comparisonLights(pair) {
+  pair.scene.onBeforeRender = (_renderer, _scene, renderedCamera) => {
     sameCamera = renderedCamera === sourceCamera;
   };
-  if (comparison.output) comparison.output.onBeforeRender = () => { childDrawn = true; };
-  comparison.pelvisOutputs.forEach((mesh, i) => {
+  if (pair.output) pair.output.onBeforeRender = () => { childDrawn = true; };
+  if (pair.sacrumOutput) pair.sacrumOutput.onBeforeRender = () => { sacrumDrawn = true; };
+  pair.pelvisOutputs.forEach((mesh, i) => {
     mesh.onBeforeRender = () => { pelvisDrawn |= 1 << i; };
   });
   for (const obj of sceneData.scene.children) {
-    if (obj.isLight || obj === grid) comparison.scene.add(obj.clone());
+    if (obj.isLight || obj === grid) pair.scene.add(obj.clone());
   }
 }
 
@@ -233,17 +236,40 @@ function setupTimeline() {
 }
 
 function describeMode() {
+  const profile = paired && comparison === driven, demo = sceneData.kind === 'demo';
   byId('stage').classList.toggle('paired', paired);
   attr('solo', 'aria-pressed', !paired);
-  attr('dual', 'aria-pressed', paired);
-  byId('dual').disabled = busy || !comparison;
+  attr('dual', 'aria-pressed', paired && !profile);
+  attr('driven', 'aria-pressed', profile);
+  byId('dual').disabled = busy || !standard;
+  byId('driven').disabled = busy || !driven;
+  display('dual', demo ? 'Голень' : standard?.output ? 'Таз + колено' : 'Таз от 107');
+  display('driven', demo ? 'Корпус' : 'Профиль');
+  byId('openProfile').hidden = demo;
+  display('openProfile', driven ? 'Заменить профиль' : 'Открыть профиль');
+  display('profileStatus', demo ? 'Демо · программные команды' :
+    (sceneData.kind === 'seek2' ? 'B · 571 ключ' : 'c05 · 337 ключей') +
+    (driven ? ' · профиль проверен' : ' · нет профиля'));
+  display('cadence', profile ? 'Непрерывно' : 'По ключам');
   byId('labels').hidden = byId('pairInfo').hidden = !paired;
   byId('sourceNote').hidden = paired;
   const weld = Boolean(comparison?.pelvisOutputs.length), knee = Boolean(comparison?.output);
-  byId('attach').hidden = sceneData.kind !== 'seek2' || !weld || knee;
+  byId('attach').hidden = sceneData.kind !== 'seek2' || profile || !standard || Boolean(standard?.output);
   byId('pelvisInfo').hidden = !weld;
   byId('kneeInfo').hidden = !knee;
-  display('sourceNote', weld ? 'Все 160 · исходная запись. В сравнении доступен расчёт таза.'
+  byId('sacrumInfo').classList.toggle('child', profile);
+  byId('sacrumDeltaRow').hidden = !profile;
+  display('anchorLabel', demo ? 'Шасси · 0' : 'Крестец 107');
+  display('anchorRole', profile ? (demo ? 'Расчёт' : 'Расчёт из профиля') : 'Внешняя запись');
+  display('bodyLabel', demo ? 'Корпус · одно тело' : 'Таз · одно тело');
+  display('anchorDeltaLabel', demo ? 'Расхождение шасси' : 'Расхождение крестца');
+  display('leftLabel', demo ? '1 · пояс' : '127 · слева');
+  display('rightPart', demo ? '2 · кожух' : '128 · справа');
+  display('weldNote', demo ? 'Синтетическая связь двух тел. Данные человека не используются.' :
+    profile ? (sceneData.kind === 'seek2' ? 'Диагностика по выборке.' : 'Диагностика c05.') +
+      ' Корень и связь таза с бедром не зарегистрированы. Эталон P0 — оригинал B при 1×.' :
+    'Диагностическое крепление без клинической проверки. Корень не задан.');
+  display('sourceNote', !demo ? 'Все 160 · исходная запись. P0 — оригинал B при 1×.'
     : 'Все звенья · исходная запись');
   byId('gap').hidden = true;
   // A missing knee must not obscure the continuously available pelvis.
@@ -261,8 +287,10 @@ function describeSample() {
   const {engineCount, sourceCount, pelvis, knee} = active, total = sceneData.objects.length;
   byId('gap').hidden = !knee || Boolean(knee.method);
   display('coverage', engineCount + ' из ' + total);
-  display('rightLabel', engineCount ? 'Частичный ENGINE · ' + engineCount + '/' + total : 'ENGINE отключён');
+  display('rightLabel', engineCount ? (active.sacrum ? 'Расчёт · ' : 'Частичный ENGINE · ') +
+    engineCount + '/' + total : 'ENGINE отключён');
   display('context', sourceCount + ' из ' + total + ' · исходная запись');
+  if (active.sacrum) describeDelta('sacrumDelta', active.sacrum.error);
   if (pelvis) {
     display('pelvisStatus', {key:'Ключ',hold:'Удержание',interpolated:'Между ключами'}[pelvis.sampling]);
     describeDelta('leftDelta', pelvis.errors[0]);
@@ -279,6 +307,8 @@ function describeSample() {
 function rejectComparison() {
   pause();
   comparison?.dispose();
+  if (comparison === driven) driven = null;
+  else standard = null;
   comparison = active = null;
   paired = false;
   describeMode();
@@ -326,7 +356,7 @@ function pause() {
 function tick() {
   if (!playing) return;
   transport = Math.min(sceneData.playback.end, startTime + (performance.now() - startedAt) * .001 * speed);
-  const time = paired ? comparison.keyTime(transport) : transport;
+  const time = paired && !comparison.continuous ? comparison.keyTime(transport) : transport;
   if (time > pose.time) seek(time, transport);
   if (pose.time >= sceneData.playback.end) pause();
   else if (playing) animation = requestAnimationFrame(tick);
@@ -342,7 +372,7 @@ function togglePlay() {
   attr('play', 'aria-label', 'Пауза');
   // A paused scrub can be ahead of its last key. Restore the pose immediately
   // without rewinding the transport or waiting for the next animation frame.
-  if (paired) {
+  if (paired && !comparison.continuous) {
     const key = comparison.keyTime(transport);
     if (key !== pose.time) seek(key, transport);
   }
@@ -361,8 +391,9 @@ function step(direction) {
 }
 
 function release() {
-  comparison?.dispose();
-  original = comparison = active = pose = null;
+  standard?.dispose();
+  driven?.dispose();
+  original = standard = driven = comparison = active = pose = null;
   paired = false;
   shadow?.dispose();
   shadow = null;
@@ -383,11 +414,13 @@ async function loadScene(file) {
       : await demoInput(T);
     const data = await importReplay(T, input);
     const newBounds = frameBounds(data);
-    let pair = null;
+    let pair = null, robot = null;
     try {
       pair = await createComparison(input, data);
+      if (data.kind === 'demo') robot = await createSourceComparison(input, data);
     } catch (err) {
       if (data.kind === 'demo') {
+        pair?.dispose();
         data.dispose();
         throw err;
       }
@@ -396,7 +429,8 @@ async function loadScene(file) {
     release();
     original = input;
     sceneData = data;
-    comparison = pair;
+    comparison = standard = pair;
+    driven = robot;
     paired = data.kind === 'demo';
     describeMode();
     bounds = newBounds;
@@ -434,8 +468,45 @@ function chooseMode(value) {
   comparison?.clear();
   active = null;
   describeMode();
-  seek(pose.time, transport);
+  seek(value && comparison.continuous ? transport : pose.time, transport);
   resize();
+}
+
+function selectComparison(next) {
+  if (busy || !next || (paired && comparison === next)) return;
+  pause();
+  comparison?.clear();
+  comparison = next;
+  paired = false;
+  chooseMode(true);
+}
+
+async function openProfile(file) {
+  pause();
+  // A failed replacement must not leave a stale profile or activate the
+  // recording-driven comparison. Only explicit user selection restarts it.
+  chooseMode(false);
+  if (comparison === driven) comparison = standard;
+  driven?.dispose();
+  driven = null;
+  setBusy(true, 'Проверяем профиль, часы и привязки…');
+  try {
+    if (!file.size || file.size > 100000 || sceneData.kind === 'demo') throw new Error('profile');
+    driven = await createSourceComparison(original, sceneData, new Uint8Array(await file.arrayBuffer()));
+    comparisonLights(driven);
+    failure = null;
+    byId('error').hidden = true;
+    setBusy(false);
+    selectComparison(driven);
+  } catch {
+    driven?.dispose();
+    driven = null;
+    setBusy(false);
+    describeMode();
+    error('profile-input', 'Профиль не подходит к записи или изменён. Расчёт отключён. Показана только запись.');
+  } finally {
+    byId('profile').value = '';
+  }
 }
 
 async function attachDonors(event) {
@@ -444,17 +515,17 @@ async function attachDonors(event) {
   byId('donors').close();
   setBusy(true, 'Проверяем регистрацию правого колена…');
   try {
-    if (sceneData.kind !== 'seek2' || !comparison || comparison.output) throw new Error('source');
+    if (sceneData.kind !== 'seek2' || !standard || standard.output) throw new Error('source');
     const files = {};
     for (const [key, file] of chosen) {
       if (!file || !file.size || file.size > 16 * 1024 * 1024) throw new Error('size');
       files[key] = new Uint8Array(await file.arrayBuffer());
     }
     const combined = await createComparison(original, sceneData, files);
-    comparison.dispose();
-    comparison = combined;
+    standard.dispose();
+    comparison = standard = combined;
     paired = false;
-    comparisonLights();
+    comparisonLights(combined);
     failure = null;
     byId('error').hidden = true;
     setBusy(false);
@@ -485,7 +556,10 @@ async function saveSnapshot() {
 }
 
 function connectControls() {
-  byId('dual').onclick = () => chooseMode(true);
+  byId('dual').onclick = () => selectComparison(standard);
+  byId('driven').onclick = () => selectComparison(driven);
+  byId('openProfile').onclick = () => { pause(); byId('profile').click(); };
+  byId('profile').onchange = e => { if (e.target.files.length) openProfile(e.target.files[0]); };
   byId('solo').onclick = () => chooseMode(false);
   byId('snap').onclick = () => jump(sceneData.frames[pose.index].t);
   byId('attach').onclick = () => { pause(); byId('donors').showModal(); };
@@ -517,7 +591,9 @@ function connectControls() {
   byId('center').onclick = () => setView(view === 'custom' ? 'oblique' : view);
   byId('grid').onclick = () => {
     grid.visible = !grid.visible;
-    if (comparison) comparison.scene.children.find(m => m.type === 'GridHelper').visible = grid.visible;
+    for (const pair of [standard, driven]) {
+      if (pair) pair.scene.children.find(m => m.type === 'GridHelper').visible = grid.visible;
+    }
     attr('grid', 'aria-pressed', grid.visible);
     draw();
   };
@@ -544,7 +620,8 @@ window.getReplayState = () => ({
   sourceMode: !sceneData ? null : sceneData.kind === 'demo' ? 'synthetic' : 'recorded-world',
   renderedTriangles: sourceTriangles, grid: grid?.visible, registeredFK: false,
   comparisonReady: Boolean(comparison), paired, comparison: active,
-  comparisonTriangles, cameraZoom: camera.zoom, sameCamera, childDrawn, pelvisDrawn,
+  comparisonTriangles, cameraZoom: camera.zoom, sameCamera, childDrawn, pelvisDrawn, sacrumDrawn,
+  profileReady:Boolean(driven), transport, continuous:!paired || comparison.continuous,
   kneeReady: Boolean(comparison?.output), pelvisReady: Boolean(comparison?.pelvisOutputs.length)
 });
 

@@ -42,7 +42,7 @@ export async function weldSolver() {
   const {rotation:r, translationM:p} = block.surfaceFit;
   const bind = new T.Matrix4().set(...r[0],p[0], ...r[1],p[1], ...r[2],p[2], 0,0,0,1).toArray();
   need(await digest(new Float64Array(bind)) === pins.mount, 'weld-metres-columns');
-  // I is just the local boundary for this two-node solve. The only pose source is live W107.
+  // Identity is the boundary for the two-node solve. The caller supplies one sacrum pose.
   const rig = bindRig([
     {id:edge.parent, restWorld:new T.Matrix4().toArray()},
     {id:edge.child, parentId:edge.parent, restWorld:bind}
@@ -62,7 +62,8 @@ export async function weldSolver() {
   };
 }
 
-export async function prepareWeld(input, data) {
+// Identity and instance guards are shared. They never sample a motion row.
+export async function weldBindings(input, data) {
   verifySource(input);
   need(['c05','seek2'].includes(input.kind) && data.kind === input.kind &&
     data.frames === input.frames && data.clockHash === input.clockHash &&
@@ -87,6 +88,13 @@ export async function prepareWeld(input, data) {
         position.array === array && position.version === version, 'weld-binding-' + slot);
     };
   });
+  return (views, scene) => {
+    for (const link of links) link(views, scene);
+  };
+}
+
+export async function prepareWeld(input, data) {
+  const check = await weldBindings(input, data);
   const tracks = data.frames.map(f => identities.flatMap(([slot]) => f.matrices[slot]));
   need(await digest(new Float64Array(tracks.flat())) === pins[data.kind], 'weld-tracks');
   const anchors = tracks.map(row => row.slice(0,16));
@@ -94,10 +102,7 @@ export async function prepareWeld(input, data) {
   const sampleWorld = worldSampler(T), expected = new T.Matrix4();
   const solve = await weldSolver();
   return {
-    rows,
-    check(views, scene) {
-      for (const link of links) link(views, scene);
-    },
+    rows, check,
     sample(index, u) {
       const source = data.objects[107];
       sampleWorld(expected, anchors[index], anchors[index+1] ?? anchors[index], u);

@@ -3,9 +3,11 @@ import argparse
 import base64
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from inspect import getsource
 import json
 from pathlib import Path
 import re
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
 VENDOR = HERE.parents[1] / "opensim-lab/vendor"
@@ -34,7 +36,7 @@ def build():
     vendor = verified("three-anatomy.mjs", "100a695a1f790c119eb782ba37f86ff3fa5aefedda4dfec4b601973b14ba5f66")
     license_txt = verified("THREE-MIT-LICENSE.txt", "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc")
     modules = {name: data_url(inline(name).encode()) for name in (
-        "archive.mjs", "importer.mjs", "demo.mjs", "knee.mjs", "weld.mjs", "sync.mjs")}
+        "archive.mjs", "importer.mjs", "demo.mjs", "knee.mjs", "weld.mjs", "sacrum.mjs", "sync.mjs")}
     # Mirror the Node rigFiles() byte interface. Never read a replay archive at build time.
     rig = HERE.parents[1] / "unified-rig"
     records = {
@@ -97,16 +99,44 @@ def serve(app, port):
             pass
 
 
+def bundle(path, app):
+    # Fixed allowlist. The standalone entry point serves only the exact HTML
+    # using the same loopback handler as --serve. No search of working folders.
+    launcher = f"""from hashlib import sha256
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+{getsource(serve)}
+app = Path(__file__).with_name("player.html").read_bytes()
+if sha256(app).hexdigest() != "{sha256(app).hexdigest()}":
+    raise SystemExit("Unexpected player.html")
+serve(app, 0)
+"""
+    files = {"README.ru.txt": (HERE / "preview.ru.txt").read_bytes(), "player.html": app,
+             "serve.py": launcher.encode(), "sacrum_profile.py": (HERE / "sacrum_profile.py").read_bytes(),
+             "browser_source_test.py": (HERE / "browser_source_test.py").read_bytes()}
+    with ZipFile(path, "x") as archive:
+        for name, data in files.items():
+            entry = ZipInfo(name)
+            entry.create_system = 3
+            entry.external_attr = 0o100600 << 16
+            archive.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument("--html", type=Path, help="write a new, standalone demo HTML")
+    target.add_argument("--bundle", type=Path, help="write a new offline viewer ZIP without any source data")
     target.add_argument("--serve", action="store_true", help="serve the app on loopback only")
     parser.add_argument("--port", type=int, default=0, help="loopback port, default automatic")
     args = parser.parse_args()
     app = build()
     if args.serve:
         serve(app, args.port)
+    elif args.bundle:
+        bundle(args.bundle, app)
+        print("ZIP SHA256", sha256(args.bundle.read_bytes()).hexdigest(), "HTML SHA256", sha256(app).hexdigest())
     else:
         with args.html.open("xb") as f:
             f.write(app)
