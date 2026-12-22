@@ -8,7 +8,7 @@ import {clockFixture, loadInput} from './check.mjs';
 import {importReplay, worldPlayback} from './importer.mjs';
 import {readProducer} from './knee.mjs';
 import {checkSampleClock, createComparison} from './sync.mjs';
-import {auditWeld, publicSacrum, publicTracks, weldControls} from './weld-check.mjs';
+import {auditWeld, publicSacrum, publicTracks, subsetSacrum, weldControls} from './weld-check.mjs';
 
 const core = '63a1954bfad0e5ec25b329adfa90b109fb534c81';
 const coreHash = 'a5f3b7394efb4d3a91ca58b4060ab7b768ec623483bf53b103f3715d6759442b';
@@ -165,6 +165,16 @@ async function main(args) {
   }
   if (args.length === 1 && args[0] === '--public-sacrum') {
     return {core, node:process.version, three:T.REVISION, ...await publicSacrum()};
+  }
+  if (args[0] === '--sacrum-subset') {
+    const paths = [args[1]];
+    const rest = args.slice(2);
+    if (rest[0] === '--source-dir') paths.push(rest.splice(0,2)[1]);
+    const path = p => p && !p.startsWith('--');
+    const only = rest.length === 1 && rest[0] === '--source-only';
+    need(paths.every(path) && (only || (rest.length === 2 && rest[0] === '--seek2' && path(rest[1]))),
+      'arguments');
+    return {core, node:process.version, three:T.REVISION, ...await subsetSacrum(paths, only ? null : rest[1])};
   }
   if (args.length === 2 && args[0] === '--seek2') return audit('seek2', args[1]);
   if (args.length === 5 && args[0] === '--seek2') {

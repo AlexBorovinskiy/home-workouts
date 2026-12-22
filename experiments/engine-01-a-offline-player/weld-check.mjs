@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import * as T from '../../opensim-lab/vendor/three-anatomy.mjs';
-import {clockDigest, digest} from './archive.mjs';
-import {clockFixture} from './check.mjs';
+import {clockDigest, digest, verifySource} from './archive.mjs';
+import {clockFixture, loadInput} from './check.mjs';
 import {worldPlayback} from './importer.mjs';
 import {checkSampleClock} from './sync.mjs';
 import {weldSolver} from './weld.mjs';
 
 const samples = [1.999999,2,2.000001,2.25,2.499999,2.5,2.500001,2.55];
 const fit = JSON.parse(readFileSync(new URL('../../unified-rig/pelvis-block.json',import.meta.url))).surfaceFit;
+const seriesSha = 'ce2067020b875f848947c874e0b6832d35d4d14e43dfecffed89331479a496db';
 
 // Direct scalar arithmetic using the original rows, independent of Matrix4.set, bindRig and FK.
 function forward(parent) {
@@ -194,7 +195,7 @@ print(json.dumps(dict(frames=clock, standing=original[0].T.ravel().tolist()), al
 `], {cwd:import.meta.dirname, stdio:['ignore','pipe','ignore'], maxBuffer:2000000}));
   const series = await digest(new Float64Array(frames.flatMap(f => f.matrices.flat())));
   const clock = await clockDigest(frames);
-  assert.ok(frames.length === 571 && series === 'ce2067020b875f848947c874e0b6832d35d4d14e43dfecffed89331479a496db'
+  assert.ok(frames.length === 571 && series === seriesSha
     && clock === 'b77da7556469667d4b1221ef7d1b88c0cb2758b0534754010e0dd5ed893dfeb3', 'public-tracks');
   return {frames, standing, series, clock};
 }
@@ -215,12 +216,10 @@ export async function publicTracks() {
 
 // Phase one has only the named donor placement and producer fields. Finish and
 // freeze every solve before the first call that can materialize reference rows.
-export async function publicSacrum() {
-  const {createSacrumSource} = await import('./sacrum-source.mjs');
-  const src = await createSacrumSource();
-  const predictions = [], denied = [];
+async function predictSacrum(src) {
+  const predictions = [], denied = [], schedule = {};
   let first;
-  auditTimes(src.clock, time => {
+  auditTimes(src.clock, (time, group) => {
     const frame = src.sample(time);
     first ??= frame;
     const result = src.solve(frame, time);
@@ -228,6 +227,9 @@ export async function publicSacrum() {
       result.sacrum.equals(frame.world) && Object.isFrozen(result.sacrum.elements) &&
       Object.isFrozen(result.pelvis.elements), 'sacrum-handoff');
     predictions.push(result);
+    const counts = schedule[group] ??= {times:0, held:0};
+    counts.times++;
+    if (result.pose.held) counts.held++;
   });
   Object.freeze(predictions);
   assert.ok(predictions.length === 1150 && !first.world.equals(src.reference), 'sacrum-schedule');
@@ -239,13 +241,23 @@ export async function publicSacrum() {
   reject('same-value-clone', () => src.solve({...first, world:first.world.clone()}, 0), 'sacrum-source');
   reject('stale', () => src.solve(first, src.clock[1].t), 'sacrum-desync');
   reject('after-end', () => src.sample(src.clock.at(-1).t + .001), 'sacrum-time');
+  // Float64LE, in auditTimes order, columns. Compare both source routes even
+  // when no target archive exists. No expected poses are passed into the solver.
+  assert.equal(new Uint8Array(new Uint16Array([1]).buffer)[0], 1);
+  const fingerprint = body => digest(new Float64Array(predictions.flatMap(p => p[body].elements)));
+  const computed = {reference:await digest(new Float64Array(src.reference.elements)),
+    sacrum:await fingerprint('sacrum'), pelvis:await fingerprint('pelvis')};
+  const report = {donor:src.sequence, inputSha:src.inputSha, method:'composeMatrixPose',
+    interpolation:'hold-then-world-trs', clock:await clockDigest(src.clock), computed, schedule,
+    uniqueTimes:new Set(predictions.map(p => p.pose.time)).size, solvesBeforeReference:predictions.length,
+    denied, seek2Archives:0, renderedMeshes:0, fullRegisteredFK:0, root:'UNKNOWN', N128:'UNKNOWN',
+    parent19:'UNKNOWN', verdict:null};
+  return {src, predictions, first, reject, report};
+}
 
-  // Phase two. 1172dc8 projects the archived c05 stance independently with SciPy.
-  const {frames, standing, series, clock} = await publicWitness();
-  assert.equal(await clockDigest(src.clock), clock, 'sacrum-clock');
-  const delta = (a,b) => a.elements.map((x,k) => x-b[k]);
-  const standingMaxAbs = Math.max(...delta(src.reference, standing).map(Math.abs));
-  assert.ok(standingMaxAbs < 1e-12, 'sacrum-c05');
+// Phase two. Targets provide only a comparator and two rejected counterfactuals.
+function compareSacrum({src, predictions, first, reject, report}, {frames, series, clock}) {
+  assert.equal(report.clock, clock, 'sacrum-clock');
   const objects = [0,1,2].map(() => ({matrix:new T.Matrix4()}));
   const playback = worldPlayback(T, objects, frames);
   const replay = new T.Matrix4().fromArray(frames[0].matrices[0]);
@@ -258,7 +270,7 @@ export async function publicSacrum() {
     const expected = playback.seek(time);
     assert.deepEqual(pose, expected, 'sacrum-clock');
     const live = objects.map(o => o.matrix);
-    const diff = delta(anchor, live[0].elements);
+    const diff = anchor.elements.map((x,k) => x-live[0].elements[k]);
     const maxAbs = Math.max(...diff.map(Math.abs));
     const m = sacrum[group] ??= {times:0, held:0, maxAbs:0, translationMm:0};
     m.times++;
@@ -271,9 +283,45 @@ export async function publicSacrum() {
     return {pose, live, outputs:[pelvis,pelvis]};
   });
   assert.equal(cursor, predictions.length);
-  return {scope:'source-computed-sacrum-to-pelvis', donor:src.sequence, inputSha:src.inputSha,
-    method:'composeMatrixPose', interpolation:'hold-then-world-trs', reference:'1172dc8-public-projection',
-    clock, referenceSha:series, standingMaxAbs, solvesBeforeReference:predictions.length,
-    sacrum, weld, denied, seek2Archives:0, renderedMeshes:0, fullRegisteredFK:0,
-    root:'UNKNOWN', N128:'UNKNOWN', parent19:'UNKNOWN', verdict:null};
+  return {...report, referenceSha:series, sacrum, weld};
+}
+
+export async function publicSacrum() {
+  const {createSacrumSource} = await import('./sacrum-source.mjs');
+  const run = await predictSacrum(await createSacrumSource());
+  const witness = await publicWitness();
+  const standingMaxAbs = Math.max(...run.src.reference.elements.map((x,k) => Math.abs(x-witness.standing[k])));
+  assert.ok(standingMaxAbs < 1e-12, 'sacrum-c05');
+  return {scope:'source-computed-sacrum-to-pelvis', reference:'1172dc8-public-projection',
+    standingMaxAbs, ...compareSacrum(run, witness)};
+}
+
+// This function is the only place the new path can read a target. The shared
+// loader checks the ZIP, replay, provenance, ordered mesh IDs and clock. Leave
+// its lazy geometry iterator unopened. The two halves are separate comparisons.
+async function originalTracks(path) {
+  const input = await loadInput('seek2', path);
+  verifySource(input);
+  const slots = [107,127,128];
+  const frames = input.frames.map(f => ({...f, matrices:slots.map(i => f.matrices[i])}));
+  const series = await digest(new Float64Array(frames.flatMap(f => f.matrices.flat())));
+  assert.equal(series, seriesSha, 'seek2-tracks');
+  return {frames, series, clock:input.clockHash, replaySha256:input.sourceHash};
+}
+
+export async function subsetSacrum(paths, target) {
+  const {createSacrumSource} = await import('./sacrum-source.mjs');
+  const src = await createSacrumSource('verified-subset', ...paths);
+  const run = await predictSacrum(src);
+  const info = {scope:'verified-subset', completeArchives:false, completeMembers:false,
+    provenance:src.provenance, profile:{placement:'r5/candidate', reference:'r5/control_95_5',
+      drive:'lower+LP2/candidate'}, boundarySeconds:samples};
+  if (target === null) {
+    run.reject('override-t0', () => src.sample(0, run.first.world), 'sacrum-no-override');
+    return {...info, ...run.report, reference:null, target:'NOT_RUN', comparedTimes:0};
+  }
+  assert.ok(typeof target === 'string' && target.length, 'seek2-required');
+  const actual = await originalTracks(target);
+  return {...info, ...compareSacrum(run, actual), reference:'seek2-original',
+    replaySha256:actual.replaySha256, seek2Archives:1, target:'COMPARED', comparedTimes:run.predictions.length};
 }
