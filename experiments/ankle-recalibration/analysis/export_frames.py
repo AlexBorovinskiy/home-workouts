@@ -36,7 +36,7 @@ if SRC.get('blend'):   # C1 transition variant (squat_v5 SQ_BLEND_W): coupled up
     bl=[r for r in SRC['blend'] if r['trunk']<=60 and r['hip_flex']<=HIP_STOP and r['min_gap']>=0 and max(map(abs,r['residual']))<0.5 and -0.02<=r.get('heel_gap_mm',0.0)<=0.251]
     ia=[i for i,r in enumerate(st1) if abs(r['k']-SRC['blend'][0]['k'])<1e-9 and abs(r['knee_flex']-SRC['blend'][0]['knee_flex'])<1e-9]
     keys=[('coupled',r,r) for r in st1[:ia[0]]]+[('blend',r,r) for r in bl]
-rot0=SV['rot']; H_st=None; frames=[]
+rot0=SV['rot']; H_st=None; frames=[]; FACT=[]   # FACTORS_OUT: optional per-key producer factors (default off, output unchanged)
 for phase,r,fr in keys:
     rot=rot0+fr['k']; s=state2(C,rot,fr['stj'],fr['heel_roll'],-r['knee_flex'],r['tibrot'])
     Tt,Ta,Tc,W=C.world3(rot,fr['stj'],fr['heel_roll'])
@@ -45,6 +45,7 @@ for phase,r,fr in keys:
     Hw=tf(STANCE,s['H']); Kw=tf(STANCE,s['K'])
     if H_st is None: H_st=Hw.copy()
     g=C.gaps3(rot,fr['stj'],fr['heel_roll'])
+    FACT.append(dict(W=np.asarray(W).tolist(),Rf=np.asarray(s['Rf']).tolist()))
     frames.append(dict(phase=phase,pelvis_drop_mm=float((H_st[1]-Hw[1])*1000),
         pelvis=dict(hip_centre_right=Hw.tolist(),hip_centre_left=(S[:3,:3]@Hw).tolist(),trunk_pitch_deg=float(r['trunk']),
                     pelvis_pitch_deg_bounds=[float(0.5*r['trunk']),float(r['trunk'])],note='pelvis pitch = lumbar-dependent share of trunk pitch; 50-100% bounds tested for contacts'),
@@ -62,7 +63,7 @@ if os.environ.get('TIMING','drop')=='path':
     from retime_frames import path_times
     keep,tt=path_times(frames,T_DOWN)
     if len(keep)<len(frames): print('TIMING=path: dropped %d repeated keyframes'%(len(frames)-len(keep)))
-    frames=[frames[i] for i in keep]
+    frames=[frames[i] for i in keep]; FACT=[FACT[i] for i in keep]
 else:
     tt=np.maximum.accumulate([t_of(f['pelvis_drop_mm']) for f in frames]); tt=tt+np.arange(len(tt))*1e-6   # strictly increasing
 for f,t in zip(frames,tt): g=dict(f); g['t']=float(t); g['direction']='descent'; seq.append(g)
@@ -79,4 +80,7 @@ out=dict(schema=schema,mechanism=dict(version='v5d',commit_source='results/'+SRC
     timing=dict(T_DOWN=T_DOWN,T_HOLD=T_HOLD,T_UP=T_UP),frames=seq)
 if GND: out['grounding']=GND; out['floor']=dict(GND['floor'],plane='y = floor.y_m (horizontal, +Y up), explicit, fixed for all frames')
 json.dump(out,open(os.path.join(ROOT,'results',OUTF),'w'))
+if os.environ.get('FACTORS_OUT'):   # local only (donor frame): STANCE constant, W(t) and Rf(t) per keyframe, sequence index map descent+mirrored ascent
+    idx=list(range(len(frames)))+list(range(len(frames)-2,-1,-1))
+    json.dump(dict(schema='claude-producer-factors/1',femur_world='STANCE @ W[k] @ Rf[k] (4x4, row-major here)',STANCE=STANCE.tolist(),keys=FACT,frame_to_key=idx),open(os.environ['FACTORS_OUT'],'w'))
 print('frames',len(seq),'keyframes',len(frames),'bottom drop %.1f mm at t=%.2f s; size %.1f MB'%(Dmax,T_DOWN,os.path.getsize(os.path.join(ROOT,'results',OUTF))/1e6))
