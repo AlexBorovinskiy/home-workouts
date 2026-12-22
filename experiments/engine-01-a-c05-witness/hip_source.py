@@ -198,11 +198,17 @@ def _driver(e, right_ref):
          "symmetric world (data_sym): metres, +X anterior, +Y up, +Z right, pelvic plane z=0"
          and lower["schema"]["matrices"].startswith("4x4 local->world, column-major; right: donor-reference")
          and e["units"] == "m,deg,s" and e["matrixLayout"] == "column-major", "producer-frame")
-    hip_ref, angle_ref = reference
     rows = lower["frames"]
     right = np.asarray([f["pelvis"]["hip_centre_right"] for f in rows])
     femur = np.stack([mat(f["bones_right"]["femur"]) for f in rows])
     need(w.fingerprint(femur) == LOWER_FEMUR, "producer-19")
+    change, side_change = pelvis_transport(reference, movement, right_ref, right)
+    return clock, change, side_change, right, femur
+
+
+def pelvis_transport(reference, movement, right_ref, right):
+    """The two hip centres and LP2 pitch drive this path. No femur matrix is an input."""
+    hip_ref, angle_ref = reference
     mid = np.stack([h for h, _ in movement])
     angle = np.asarray([angle_ref - theta for _, theta in movement])
     turns = np.stack([turn_z(a) for a in angle])
@@ -210,7 +216,7 @@ def _driver(e, right_ref):
     # The offset uses two bilateral centres, never an observed child-matrix residual.
     side_change = (right - mid) - turns[:, :3, :3] @ (right_ref - hip_ref)
     arithmetic(side_change[:, :2], np.zeros_like(side_change[:, :2]), "bilateral-axis")
-    return clock, change, side_change, right, femur
+    return change, side_change
 
 
 def _mount(fit):
