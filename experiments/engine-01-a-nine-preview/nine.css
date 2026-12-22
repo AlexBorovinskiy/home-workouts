@@ -1,0 +1,61 @@
+/* Keep the three new roles grouped on compact and wide displays. */
+.parts{flex-wrap:wrap;gap:8px clamp(11px,1.35vw,22px);justify-content:center}
+.parts .foot-set,.parts .foot-set>span{display:flex;align-items:center;white-space:nowrap}
+.parts .foot-set{gap:clamp(11px,1.35vw,22px);background:#192f3b;border:1px solid #32505f;
+  padding:6px 12px;border-radius:9px}
+.foot-set>span{gap:6px}
+.parts:not(.off) .talus{background:#70c9ff}
+.parts:not(.off) .heel{background:#ff7f68}
+.parts:not(.off) .navicular{background:#fbd65b}
+.parts:not(.off) #talus{color:#b4dfff}
+.parts:not(.off) #heel{color:#ffb6a8}
+.parts:not(.off) #navicular{color:#fce49e}
+.parts.off .foot-set{background:transparent;border-color:transparent}
+.paneLabel{padding:7px 11px;border:1px solid #58788c50;background:#091722d9;
+  border-radius:10px;top:12px;left:12px}
+.paneLabel.result{left:calc(50% + 12px)}
+.paneLabel span{color:#c6d8e1}
+#highlight{gap:7px}
+[data-view=foot]{color:#ffbfad!important}
+[data-view=foot][aria-pressed=true]{background:#563c39!important}
+@media(max-width:1270px){
+  .linked,.orbitNote{display:none}
+  .legend{justify-content:center;padding:8px 10px}
+  .parts{column-gap:13px}
+}
+@media(max-width:1080px){
+  .parts{font-size:12px}
+  .parts>span,.foot-set>span{gap:5px}
+}
+@media(max-width:820px){
+  .parts{column-gap:12px}
+  .parts .foot-set{flex-wrap:wrap;justify-content:center;gap:4px 15px}
+  .legend{font-size:12px}
+  .viewbar{flex-wrap:wrap}
+}
+@media(max-width:640px){
+  .buttons[aria-label="Общий ракурс"]{width:100%;justify-content:space-evenly}
+  .buttons[aria-label="Общий ракурс"] button{flex:1;padding:0 3px}
+  #floor{display:flex;margin-left:8px}
+  .parts{display:flex;column-gap:12px}
+  .parts em{font-size:10px}
+  .parts .foot-set{padding:5px 7px;gap:5px 11px}
+  .foot-set>span{gap:4px}
+  .viewbar{gap:2px;padding:4px}
+  .legend{padding:7px 5px}
+  .parts>span{gap:4px}
+  .parts i{height:7px;width:7px}
+  .paneLabel{left:5px;top:5px;padding:5px 6px;border-radius:7px}
+  .paneLabel.result{left:calc(50% + 5px)}
+  .paneLabel b{font-size:11px}
+  .paneLabel.result span{max-width:calc(48vw - 27px);font-size:10px}
+}
+@media(max-width:380px){
+  .parts{column-gap:8px;font-size:10px}
+  .buttons[aria-label="Общий ракурс"] button{font-size:10px}
+}
+@media(max-width:445px){
+  header{gap:6px}
+  header .eyebrow b{display:none}
+  .badge{padding-inline:5px}
+}
