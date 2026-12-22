@@ -47,6 +47,11 @@ export async function loadInput(kind, file) {
   return openArchive(data, kind, bytes => inflateRawSync(bytes));
 }
 
+// Detached negative fixtures carry timing only. No source frame or matrix aliases.
+export function clockFixture(frames) {
+  return frames.map(({t, phase, pelvisDropMm, holdUntil}) => ({t, phase, pelvisDropMm, holdUntil}));
+}
+
 // Verify copying and timing against each source key, never infer a registration.
 export function checkPlayback(data) {
   const {frames, playback, objects, scene} = data;

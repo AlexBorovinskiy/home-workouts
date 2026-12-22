@@ -105,6 +105,18 @@ export function verifySource(input) {
     source.sourceHash === input.sourceHash && source.clockHash === input.clockHash, 'source-origin');
 }
 
+// Seal the plain source rows once, before handing out any references. The input
+// shell protects floorY and the frames binding. Do not traverse geometry or THREE.
+export function freezeMotion(input) {
+  for (const frame of input.frames) {
+    for (const matrix of frame.matrices) Object.freeze(matrix);
+    Object.freeze(frame.matrices);
+    Object.freeze(frame);
+  }
+  Object.freeze(input.frames);
+  return Object.freeze(input);
+}
+
 export async function openArchive(bytes, expected, inflate = inflateBrowser) {
   const kind = identify(bytes.length), cfg = packages[kind];
   requireArchive(!expected || expected === kind, 'wrong-source');
@@ -137,5 +149,5 @@ export async function openArchive(bytes, expected, inflate = inflateBrowser) {
   const input = {kind, meshes: data.meshes, frames: data.frames, floorY: data.floorY,
     geometry: geometry(), sourceHash: cfg.replay, clockHash: cfg.clock};
   opened.set(input, {...input});
-  return input;
+  return freezeMotion(input);
 }

@@ -4,7 +4,9 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import * as T from '../../opensim-lab/vendor/three-anatomy.mjs';
 import {clockDigest, digest} from './archive.mjs';
+import {clockFixture} from './check.mjs';
 import {worldPlayback} from './importer.mjs';
+import {checkSampleClock} from './sync.mjs';
 import {weldSolver} from './weld.mjs';
 
 const samples = [1.999999,2,2.000001,2.25,2.499999,2.5,2.500001,2.55];
@@ -127,10 +129,12 @@ export async function weldControls(data, pair) {
     denied.push(label);
   }
   reject('hold-alpha', () => pair.sample({...pose,u:.1},t), 'time-desync');
-  const oldHold = data.frames[pose.index].holdUntil;
-  data.frames[pose.index].holdUntil -= .1;
-  reject('changed-hold', () => pair.sample(pose,t), 'time-desync');
-  data.frames[pose.index].holdUntil = oldHold;
+  const shorter = clockFixture(data.frames);
+  shorter[pose.index].holdUntil -= .1;
+  reject('changed-hold', () => checkSampleClock(data.frames, shorter, pose, t), 'time-desync');
+  const released = worldPlayback(T, [], shorter).seek(2.45);
+  assert.ok(!released.held && released.u > 0);
+  reject('early-release', () => pair.sample(released, released.time), 'time-desync');
   const recorded = external.matrix;
   external.matrix = data.objects[19].matrix;
   reject('parent-alias', () => pair.sample(pose,t), 'weld-binding-107');

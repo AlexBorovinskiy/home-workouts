@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import * as T from '../../opensim-lab/vendor/three-anatomy.mjs';
-import {openArchive} from './archive.mjs';
-import {QA160, importReplay, snapshotScene} from './importer.mjs';
-import {checkPlayback, loadInput, publicBytes} from './check.mjs';
+import {openArchive, verifySource} from './archive.mjs';
+import {QA160, checkCapturedClock, importReplay, snapshotScene} from './importer.mjs';
+import {checkPlayback, clockFixture, loadInput, publicBytes} from './check.mjs';
 
 const options = process.argv.slice(2);
 assert.ok(options.length === 0 || (options.length === 1 && options[0] === '--public-c05'));
@@ -18,6 +18,85 @@ async function refuse(action, code, label = code) {
 
 function exchange(a,b,key) {
   [a[key], b[key]] = [b[key], a[key]];
+}
+
+// In frame/slot order, preserving signed zero. Never serialize the rows to a report.
+function matrixHash() {
+  const hash = createHash('sha256'), bytes = Buffer.alloc(128);
+  return {
+    add(row) {
+      assert.equal(row.length, 16);
+      for (let k = 0; k < 16; k++) bytes.writeDoubleLE(row[k], 8 * k);
+      hash.update(bytes);
+    },
+    finish: () => hash.digest('hex')
+  };
+}
+
+function motionHash(frames) {
+  const hash = matrixHash();
+  for (const f of frames) for (const row of f.matrices) hash.add(row);
+  return hash.finish();
+}
+
+function sampleHash(data, times) {
+  const hash = matrixHash(), {frames, playback} = data;
+  for (const t of times) {
+    const pose = playback.seek(t);
+    const index = frames.findLastIndex(f => f.t <= t), key = frames[index], start = key.holdUntil ?? key.t;
+    assert.equal(pose.index, index);
+    assert.equal(pose.held, key.holdUntil !== undefined && t <= key.holdUntil);
+    assert.equal(pose.u, t > start ? (t - start) / (frames[index + 1].t - start) : 0);
+    data.scene.updateMatrixWorld(true);
+    for (const mesh of data.objects) {
+      assert.ok(mesh.matrix.equals(mesh.matrixWorld));
+      hash.add(mesh.matrix.elements);
+    }
+  }
+  return hash.finish();
+}
+
+function protectedRows(input) {
+  assert.ok(Object.isFrozen(input) && Object.isFrozen(input.frames), 'motion-owner');
+  for (const f of input.frames) {
+    assert.ok(Object.isFrozen(f) && Object.isFrozen(f.matrices), 'motion-frame');
+    assert.ok(f.matrices.every(Object.isFrozen), 'motion-row');
+  }
+}
+
+async function checkedImport(input, count) {
+  const {kind, frames, floorY} = input, before = motionHash(frames);
+  if (kind === 'c05') {
+    protectedRows(input); // Includes the interval between openArchive and importReplay.
+    assert.throws(() => verifySource({...input}), /^Error: source-origin$/);
+    assert.equal(before, '537f570d65ad0cdaf8e3a9e00792e51bb648e63cb6b4afbbab3eac4d27e93745');
+  }
+  const pending = importReplay(T, input);
+  protectedRows(input);
+  const data = await pending;
+  assert.ok(data.frames === frames && data.floorY === floorY);
+  for (const field of ['frames', 'floorY']) {
+    const binding = Object.getOwnPropertyDescriptor(data, field);
+    assert.ok(binding.enumerable && !binding.writable && !binding.configurable);
+  }
+  assert.ok(data.objects.every(m => !Object.isFrozen(m) && !Object.isFrozen(m.matrix) &&
+    !Object.isFrozen(m.matrix.elements) && !Object.isFrozen(m.matrixWorld.elements)));
+  assert.equal(checkPlayback(data).sourceKeyCopies, count);
+  const bottom = data.playback.bottom;
+  const keys = sampleHash(data, frames.map(f => f.t));
+  assert.equal(keys, before);
+  const midpoints = sampleHash(data, frames.slice(1).map((f, i) => (frames[i].t + f.t) / 2));
+  const hold = sampleHash(data, [1.999999,2,2.000001,2.25,2.499999,2.5,2.500001,2.55,
+    (frames[bottom].holdUntil + frames[bottom + 1].t) / 2]);
+  // c05 enters the hold slightly later than 2 s. Probe the actual transition too.
+  const onset = frames[bottom].t;
+  assert.ok(!data.playback.seek(onset - 1e-6).held && data.playback.seek(onset + 1e-6).held);
+  data.playback.seek(0);
+  await data.capture();
+  const after = motionHash(data.frames);
+  assert.equal(after, before);
+  console.log(JSON.stringify({kind, count, before, keys, midpoints, hold, after}));
+  return data;
 }
 
 async function exchangeFault(data, a, b, code, label) {
@@ -83,6 +162,11 @@ async function tiny() {
 }
 
 const small = await tiny();
+// Same-value writes on the isolated synthetic input must fail at every level.
+const first = small.frames[0];
+for (const locked of [small, small.frames, first, first.matrices, first.matrices[0]]) {
+  assert.throws(() => Object.assign(locked, locked), TypeError);
+}
 async function badInput(change, code) {
   const input = structuredClone(small);
   change(input);
@@ -98,19 +182,21 @@ await badInput(x => { x.geometry[0].positionsSha256 = '0'.repeat(64); }, 'source
 await badInput(x => { x.geometry[1].indexBits = 8; }, 'index-format');
 await badInput(x => { x.geometry[2].indicesLE = encoded(new Uint32Array([0,1,3])); }, 'index-range');
 await badInput(x => { x.geometry[0].positionCount = 4; }, 'byte-length');
+await badInput(x => { x.frames[0].matrices = null; }, 'frame-count');
 await badInput(x => { x.frames[0].matrices[0][3] = 1; }, 'frame-matrix');
 await refuse(() => openArchive(new Uint8Array(3)), 'archive-size');
 
-const demo = await importReplay(T, await loadInput('demo'));
-assert.equal(checkPlayback(demo).sourceKeyCopies, 33 * 88);
+const demo = await checkedImport(await loadInput('demo'), 33 * 88);
 assert.ok(demo.objects.every(m => m instanceof T.Mesh && !m.matrixAutoUpdate && m.parent === demo.scene));
 const grid = new T.GridHelper();
 demo.scene.add(grid);
 assert.equal((await snapshotScene(demo.scene)).count, 88);
 grid.dispose();
 await exchangeFault(demo, 19, 0, 'changed-objects', 'demo-slot19');
-demo.frames[1].t += .001;
-await refuse(demo.capture, 'changed-clock');
+const shifted = clockFixture(demo.frames);
+shifted[1].t += .001;
+await refuse(() => checkCapturedClock(shifted, demo.clockHash), 'changed-clock');
+await demo.capture();
 demo.dispose();
 console.log('Synthetic controls OK ' + rejected.length + ' rejected · ' + rejected.join(', '));
 
@@ -120,7 +206,7 @@ if (options.length) {
   raw[0] ^= 1;
   await refuse(() => openArchive(raw, 'c05'), 'archive-identity');
   const input = await loadInput('c05');
-  const data = await importReplay(T, input);
+  const data = await checkedImport(input, 337 * 160);
   const {objects, scene, initial} = data;
   assert.equal(initial.sha256, QA160);
   assert.equal(initial.vertices, 12985094);
@@ -128,7 +214,6 @@ if (options.length) {
   assert.equal(initial.positionBytes, 155821128);
   assert.equal(initial.indexed, 60);
   assert.equal(initial.reflected, 53);
-  assert.equal(checkPlayback(data).sourceKeyCopies, 337 * 160);
   const start = rejected.length;
   await exchangeFault(data, 127, 128, 'position-slot-127', 'pelvis-side-127-128');
   await exchangeFault(data, 19, 0, 'position-slot-19', 'femur-substitution-19');

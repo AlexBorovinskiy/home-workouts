@@ -3,6 +3,17 @@ import {Color, Matrix4, Mesh, MeshStandardMaterial, Scene} from '../../opensim-l
 import {preparePair} from './knee.mjs';
 import {prepareWeld} from './weld.mjs';
 
+export function checkSampleClock(rows, frames, pose, requestedTime) {
+  const {time, index, u, held} = pose;
+  requireSync(time === requestedTime && locate(rows, time) === index, 'time-desync');
+  const key = rows[index], from = key.holdUntil ?? key.t;
+  const expected = time > from ? (time - from) / (rows[index + 1].t - from) : 0;
+  requireSync(key.t === frames[index].t && key.holdUntil === frames[index].holdUntil &&
+    rows[index+1]?.t === frames[index+1]?.t &&
+    u === expected && held === (key.holdUntil !== undefined && expected === 0), 'time-desync');
+  return key;
+}
+
 function requireSync(ok, code) {
   if (!ok) throw new Error(code);
 }
@@ -137,12 +148,7 @@ export async function createComparison(input, data, files) {
     clear();
     try {
       const {time, index, u, held} = pose;
-      requireSync(time === requestedTime && locate(rows, time) === index, 'time-desync');
-      const key = rows[index], from = key.holdUntil ?? key.t;
-      const expected = time > from ? (time - from) / (rows[index + 1].t - from) : 0;
-      requireSync(key.t === data.frames[index].t && key.holdUntil === data.frames[index].holdUntil &&
-        rows[index+1]?.t === data.frames[index+1]?.t &&
-        u === expected && held === (key.holdUntil !== undefined && expected === 0), 'time-desync');
+      const key = checkSampleClock(rows, data.frames, pose, requestedTime);
       let kneeError = null, pelvis = null;
       const exact = time === key.t;
       data.scene.updateMatrixWorld(true);

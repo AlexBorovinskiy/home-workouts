@@ -1,4 +1,4 @@
-import {clockDigest, digest, verifySource} from './archive.mjs';
+import {clockDigest, digest, freezeMotion, verifySource} from './archive.mjs';
 
 // Independent target #7925334209. The runtime witness is built only from live scene children.
 export const QA160 = '551460469aca1265cd43e685ffcbd38c97522ae00744d65bd4ff5b318ac75542';
@@ -127,12 +127,16 @@ function checkFrames(frames, count) {
     check(Number.isFinite(f.t) && (!i || f.t > frames[i - 1].t) && Number.isFinite(f.pelvisDropMm),
       'clock');
     if ('holdUntil' in f) check(f.t < f.holdUntil && f.holdUntil < frames[i + 1]?.t, 'hold');
-    check(f.matrices?.length === count, 'frame-count');
+    check(Array.isArray(f.matrices) && f.matrices.length === count, 'frame-count');
     for (const row of f.matrices) {
       check(Array.isArray(row) && row.length === 16 && row.every(Number.isFinite) &&
         row[3] === 0 && row[7] === 0 && row[11] === 0 && row[15] === 1, 'frame-matrix');
     }
   }
+}
+
+export async function checkCapturedClock(frames, clockHash) {
+  check(await clockDigest(frames) === clockHash, 'changed-clock');
 }
 
 export async function importReplay(T, input) {
@@ -142,6 +146,8 @@ export async function importReplay(T, input) {
   check(T.REVISION === '186' && new Uint8Array(new Uint16Array([1]).buffer)[0] === 1, 'runtime');
   check(Number.isFinite(floorY) && Array.isArray(meshes) && meshes.length, 'replay');
   checkFrames(frames, meshes.length);
+  // Archives arrive protected. The generated demo first crosses this boundary here.
+  if (kind === 'demo') freezeMotion(input);
   const clockHash = await clockDigest(frames);
   check(clockHash === input.clockHash, 'import-clock');
   const needed = new Map(), names = new Set();
@@ -184,16 +190,19 @@ export async function importReplay(T, input) {
     if (kind !== 'demo') checkReference(initial);
     const playback = worldPlayback(T, objects, frames);
     playback.seek(0);
-    return {kind, scene, objects, frames, floorY, playback, initial, clockHash, sourceHash: input.sourceHash,
+    const data = {kind, scene, objects, frames, floorY, playback, initial, clockHash, sourceHash: input.sourceHash,
       async capture() {
         const current = scene.children.filter(row => row.isMesh);
         check(current.length === objects.length && current.every((m, i) => m === objects[i]), 'scene-order');
         const fresh = await snapshotScene(scene);
         if (kind !== 'demo') checkReference(fresh);
         check(fresh.sha256 === initial.sha256, 'changed-objects');
-        check(await clockDigest(frames) === clockHash, 'changed-clock');
+        await checkCapturedClock(frames, clockHash);
         return fresh;
       }, dispose};
+    // Only the motion bindings are read-only on the consumer. The scene remains editable.
+    const fixed = {writable: false, configurable: false};
+    return Object.defineProperties(data, {frames: fixed, floorY: fixed});
   } catch (error) {
     dispose();
     throw error;
