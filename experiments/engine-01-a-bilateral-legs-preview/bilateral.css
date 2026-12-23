@@ -1,0 +1,37 @@
+/* Paired labels put the right slot first. The original panes keep equal area. */
+.viewbar .buttons [data-view=rKnee]::before{content:"";display:inline-block;width:7px;height:7px;
+  background:#ff547b;border-radius:50%}
+.parts{display:flex;justify-content:center;flex-wrap:wrap;align-items:center}
+.legend .parts{gap:6px clamp(8px,1vw,17px)}
+.legend .parts>span{gap:5px}
+.parts .order{font-size:11px;letter-spacing:.06em;color:#acc1cf;font-weight:600}
+.legend .parts .foot-set{gap:clamp(6px,1vw,16px);flex-wrap:wrap;justify-content:center}
+.parts:not(.off) .thigh{background:linear-gradient(90deg,#ff895e 50%,#1addbc 50%)}
+.parts:not(.off) .shin{background:linear-gradient(90deg,#b8ec5b 50%,#1addbc 50%)}
+.ids button:is([data-slot="9"],[data-slot="14"]){color:#8cedc5}
+.ids button:is([data-slot="10"],[data-slot="15"]){color:#81dfff}
+.ids button:is([data-slot="11"],[data-slot="16"]){color:#b1b7ff}
+.ids button:is([data-slot="12"],[data-slot="17"]){color:#f0b7ff}
+.ids button:is([data-slot="13"],[data-slot="18"]){color:#ffacc1}
+@media(max-width:1540px){.orbitNote{display:none}}
+@media(max-width:1160px){
+  .viewbar .buttons button{padding-inline:8px}
+  .legend .parts{font-size:12px}
+}
+@media(max-width:1010px){
+  .viewbar{flex-wrap:wrap;justify-content:center}
+  .viewbar>.buttons{display:grid;grid-template-columns:repeat(4,1fr);flex:1 0 100%}
+  .viewbar #highlight{margin-left:auto}
+  .viewbar .buttons button{padding-inline:3px}
+}
+@media(max-width:565px){
+  .legend .parts{font-size:11px;gap:5px 10px}
+  .viewbar .buttons button{font-size:11px;gap:2px;white-space:normal;line-height:1.12}
+  .viewbar .buttons [data-view]::before{display:none}
+  .parts .order{font-size:10px}
+  .viewbar{gap:2px 8px}
+}
+[data-view=rKnee]{color:#ffa6ba!important}
+[data-view=rKnee][aria-pressed=true]{background:#5a3042!important;color:#ffe6ed!important}
+[data-view=rFoot]{color:#ffbfad!important}
+[data-view=rFoot][aria-pressed=true]{background:#563c39!important}
