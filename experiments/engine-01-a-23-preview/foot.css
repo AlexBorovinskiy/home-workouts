@@ -1,0 +1,55 @@
+/* One row of per-instance controls replaces the overview legend in the foot view. */
+.legend .linked{display:none}
+.legend{justify-content:center;gap:10px;padding:8px 10px}
+.parts{gap:8px clamp(8px,1.1vw,19px)}
+.parts .foot-set{gap:clamp(9px,1.15vw,20px);padding:5px 10px}
+.parts:not(.off) .rays{background:linear-gradient(135deg,#8cedc5,#69d7ff 30%,#919aff 55%,#ff93ac)}
+#partHint{position:absolute;bottom:12px;right:16px;background:#0d1a24f2;color:#fff3aa;
+  font-size:12px;padding:6px 12px;border-radius:8px;pointer-events:none}
+#inspector{display:flex;justify-content:space-evenly;align-items:center;gap:13px;
+  padding:9px 14px;min-height:74px;background:#101f2b}
+#readout{flex:0 1 260px;padding-left:14px;border-left:2px solid var(--mint);min-width:0}
+#readout b,#readout span{display:block}
+#readout b{font-size:14px;letter-spacing:.1px;line-height:1.2}
+#partName{margin-top:5px;font:12px ui-monospace,Consolas,monospace;color:var(--soft);overflow-wrap:anywhere}
+#inspector .ids{display:grid;grid-template-columns:repeat(5,minmax(25px,38px));gap:4px}
+.ids>span{grid-column:1/-1;font-size:11px;line-height:1.35;color:#bed2df;letter-spacing:.5px}
+.ids button{font:600 13px ui-monospace,Consolas,monospace;background:#1c3443;
+  border:1px solid #2e495a;padding:0;min-height:31px;font-variant-numeric:tabular-nums;border-radius:7px}
+.ids button:is([data-slot="30"],[data-slot="35"]){color:#8cedc5}
+.ids button:is([data-slot="31"],[data-slot="36"]){color:#81dfff}
+.ids button:is([data-slot="32"],[data-slot="37"]){color:#b1b7ff}
+.ids button:is([data-slot="33"],[data-slot="38"]){color:#f0b7ff}
+.ids button:is([data-slot="34"],[data-slot="39"]){color:#ffacc1}
+.ids button[aria-pressed=true]{border-color:#fff5a1}
+#inspector .ids button.active{color:#112733;background:#fffaac}
+.paneLabel span{margin-left:0}
+#stage.off #partHint{color:var(--ink)}
+@media(max-width:1000px){
+  #inspector{gap:8px;padding:9px}
+  #readout{flex-basis:232px;padding-left:9px}
+  #readout b{font-size:13px}
+  #partName{font-size:11px}
+  .extra{display:none}
+}
+@media(max-width:800px){
+  #inspector{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  #readout{grid-column:1/-1;display:flex;gap:7px 16px;align-items:center;flex-wrap:wrap}
+  #partName{margin-top:0}
+  #inspector .ids{grid-template-columns:repeat(5,1fr);gap:3px}
+  .ids button{font-size:12px;min-height:30px}
+  .legend .parts .foot-set{gap:5px 9px;padding:5px 6px}
+}
+@media(max-width:565px){
+  #inspector{grid-template-columns:1fr;gap:4px;padding:7px}
+  #inspector .ids{grid-template-columns:94px repeat(5,1fr);align-items:center;gap:4px}
+  .ids>span{grid-column:auto;letter-spacing:0}
+  #readout{padding:2px 7px;gap:3px;display:block}
+  #readout b{font-size:12px;white-space:normal}
+  #partName{font-size:10px}
+  .paneLabel span{font-size:10px;max-width:calc(48vw - 27px)}
+  .legend .parts{gap:5px 8px}
+  .legend .parts .foot-set{flex-wrap:wrap}
+  .foot-set em{font-size:10px}
+  #partHint{left:8px;right:8px;font-size:11px}
+}
