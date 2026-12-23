@@ -28,6 +28,10 @@ header{justify-content:space-between;gap:20px;padding:clamp(14px,2.35vh,26px) 0}
 .brand b{color:#517280;margin:0 3px}
 .scope{color:#bbced7;font-size:13px;background:#132a36;padding:6px 13px;border-radius:20px}
 #about,select{border-color:var(--line);color:var(--ink)}
+.modes{display:flex;gap:3px;padding:3px;border:1px solid var(--line);background:#08171f;border-radius:13px}
+.modes button{min-height:32px;font-size:13px;padding:6px 13px}
+.modes button[aria-pressed=true]{background:var(--mint);color:#062725}
+.modes [data-panel=record][aria-pressed=true]{background:#ffdfbe}
 main{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
 #compare,#transport{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 #compare{display:flex;flex-direction:column;flex:1;min-height:0}
@@ -45,6 +49,16 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
              radial-gradient(ellipse at 75% 41%,#203b4a 0,transparent 38%),#0c202c;
   border-block:1px solid var(--line)}
 #stage::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#37505e;pointer-events:none;z-index:1}
+#compare:not([data-panel=both]) #stage{background:radial-gradient(ellipse at 50% 41%,#203b4a,transparent 42%),#0c202c}
+#compare:not([data-panel=both]) #stage::before{display:none}
+/* Reserve both title cells. Even if only the longer title wraps, switching
+   must not change stage height and trigger a different camera projection. */
+#compare[data-panel=record] .titles>div:last-child,
+#compare[data-panel=engine] .titles>div:first-child{visibility:hidden}
+#compare:not([data-panel=both]) .titles>div{justify-content:center;align-items:center;border-color:transparent}
+#compare[data-panel=record] .titles>div:first-child{transform:translateX(50%)}
+#compare[data-panel=engine] .titles>div:last-child{transform:translateX(-50%)}
+#compare[data-panel=record] #sources{visibility:hidden}
 #canvas{position:absolute;inset:0}
 canvas{display:block;cursor:grab;width:100%;height:100%;touch-action:none}
 canvas:active{cursor:grabbing}
@@ -110,12 +124,15 @@ dialog p{margin-top:16px;font-size:15px;line-height:1.55}
 .muted{color:#b4c8d2}
 .close{font-size:24px;position:absolute;right:14px;top:13px}
 @media (max-width:1060px){
+  header{gap:9px}.modes button{padding-inline:9px}#about span{display:none}
   #controls{gap:5px;padding:10px}#sources,.legend{gap:10px}.legend{font-size:12px}
   footer span:nth-child(2){display:none}
   #transport{gap:12px;padding:12px 16px}.views button{padding-inline:9px}
   .titles>div{gap:8px;padding:12px}
 }
 @media (max-width:860px){
+  header{flex-wrap:wrap;row-gap:7px}.modes{order:4;margin:0 auto;flex-basis:100%;max-width:100%;justify-content:center}
+  .modes button{flex:1;min-height:29px;padding:5px}
   body{padding:0 12px}.titles>div{align-items:start;gap:3px;flex-direction:column}
   #controls{flex-wrap:wrap;justify-content:center}
   #sources{width:100%;justify-content:space-between;padding:0 4px}
@@ -129,6 +146,7 @@ dialog p{margin-top:16px;font-size:15px;line-height:1.55}
   header{gap:6px;padding:10px 3px}
   h1{font-size:18px}.brand span{font-size:10px}.scope{max-width:172px;padding:4px 8px;font-size:11px}
   #about{padding:5px}#compare,#transport{border-radius:13px}
+  .modes{padding:2px}.modes button{font-size:12px}
   .titles b{font-size:14px}.titles small{font-size:10px}.titles>div{padding:8px}
   .titles .dot{width:6px;height:6px;margin-right:6px}
   #controls{padding:7px;gap:4px}#grid{margin-left:auto;font-size:12px;gap:4px;padding:5px}
@@ -140,6 +158,9 @@ dialog p{margin-top:16px;font-size:15px;line-height:1.55}
   #time{font-size:15px}#phase{margin-left:1px}#phase,.duration,#key{font-size:11px}
   footer{display:block;text-align:center;padding:8px 0 10px;font-size:11px}
   footer span:first-child{display:none}footer span{justify-content:center}
+}
+@media (max-width:365px){
+  .scope{max-width:135px}#about{min-width:30px}
 }
 @media (max-height:740px) and (min-width:860px) {
   header{padding:10px 0}.titles>div{padding-block:9px}#controls{padding-block:7px}

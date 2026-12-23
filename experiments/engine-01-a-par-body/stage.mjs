@@ -1,5 +1,5 @@
-// One orthographic camera, two equal scissor passes. Scene frames stay in
-// the producer's world. Only the camera, lights and display materials change.
+// Keep the original half-width projection even when one pass is centred.
+// Switching the visible pass never resizes the renderer or advances the clock.
 import * as T from '../../opensim-lab/vendor/three-anatomy.mjs';
 import {need,lower} from './contract.mjs';
 
@@ -64,32 +64,72 @@ export function stage(pair,host,mark,stop) {
     return s;
   });
   const eye=new T.Matrix4(), projection=new T.Matrix4();
+  let panel='both', switches=0, pending=false;
+  const visible=j=>panel==='both' || panel===(j?'engine':'record');
+  // Only a classification, no driver or device identifier leaves this page.
+  const context=gl.getContext(), ext=context.getExtension('WEBGL_debug_renderer_info');
+  canvas.dataset.software=ext && /SwiftShader/i.test(context.getParameter(ext.UNMASKED_RENDERER_WEBGL))
+    ?'swiftshader':'unknown';
   function draw() {
     if (updating || !width || !height) return;
+    const begin=performance.now();
     pair.verify(pair.pose);
+    const submit=performance.now();
     gl.setScissorTest(false);gl.clear();
     const half=Math.floor(width/2);
+    let passes=0, calls=0, triangles=0;
     for (const [j,s] of scenes.entries()) {
       eyes[j]=null;drawn[j].clear();
-      const x=j?width-half:0;
+      if (!visible(j)) continue;
+      const x=panel==='both'?(j?width-half:0):Math.floor((width-half)/2);
       gl.setViewport(x,0,half,height);
       gl.setScissor(x,0,half,height);
       gl.setScissorTest(true);
       gl.render(s,camera);
-      if (!j) {
+      // THREE clears per-render counts on each call, so sum both passes.
+      calls+=gl.info.render.calls;
+      triangles+=gl.info.render.triangles;
+      if (++passes===1) {
         eye.copy(camera.matrixWorldInverse);
         projection.copy(camera.projectionMatrix);
       }
     }
     gl.setScissorTest(false);
-    need(eyes.every(c=>c===camera) && eye.equals(camera.matrixWorldInverse) &&
+    const sent=performance.now();
+    need(passes===(panel==='both'?2:1) &&
+      eyes.every((c,j)=>visible(j)?c===camera:c===null && !drawn[j].size) &&
+      eye.equals(camera.matrixWorldInverse) &&
       projection.equals(camera.projectionMatrix) && grids.every(g=>
         g.position.y===pair.floorY && g.visible===grids[0].visible),'camera-or-grid');
     need(pair.right.every((o,k)=>o.material===(highlighted?colors[k]:pair.left[k].material)),
       'display-material');
     pair.verify(pair.pose);
+    const checked=performance.now();
     Object.assign(canvas.dataset,{view,zoom:String(camera.zoom),linked:'true',grid:String(grids[0].visible),
+      panel,passes,calls,triangles,half,height,
       drawn:drawn.map(set=>set.size).join('/'),colored:highlighted?'160':'0',time:String(pair.pose.time)});
+    pending=false;
+    return {panel,calls,triangles,submitMs:sent-submit,verifyMs:(submit-begin)+(checked-sent)};
+  }
+  function show(next,moving) {
+    need(['both','record','engine'].includes(next),'panel');
+    if (panel===next) return;
+    // A transition must leave the current pose, 320 live local/world matrices
+    // and camera unchanged. Copies are confined to explicit user switches.
+    const current=pair.pose;
+    const snapshot=()=>[...pair.left,...pair.right].flatMap(o=>[o.matrix.elements,o.matrixWorld.elements])
+      .concat([camera.matrixWorld.elements,camera.matrixWorldInverse.elements,
+        camera.projectionMatrix.elements,camera.projectionMatrixInverse.elements,
+        orbit.target.toArray(),[camera.zoom,width,height]]);
+    const before=snapshot().map(a=>a.slice());
+    panel=next;
+    // Play already has a frame scheduled. Drawing here too would submit two
+    // passes of the new scene in one presentation. A pause cancels that RAF.
+    pending=true;
+    if (!moving) need(draw()?.panel===next,'panel-render');
+    need(pair.pose===current && snapshot().every((a,i)=>a.every((x,j)=>Object.is(x,before[i][j]))),
+      'panel-mutated');
+    canvas.dataset.switches=String(++switches);
   }
   function select(next) {
     view=next;mark(view);
@@ -121,7 +161,7 @@ export function stage(pair,host,mark,stop) {
   resize();
   const observer=new ResizeObserver(()=>safe(resize));
   observer.observe(host);
-  return {select,draw,zoom(factor) {
+  return {select,draw,show,flush(){if (pending) draw();},zoom(factor) {
     camera.zoom=T.MathUtils.clamp(camera.zoom*factor,orbit.minZoom,orbit.maxZoom);
     camera.updateProjectionMatrix();draw();
   },grid(value){for (const g of grids) g.visible=value;draw();},

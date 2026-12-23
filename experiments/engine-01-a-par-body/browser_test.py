@@ -158,7 +158,7 @@ def check(page, output):
                 returnChecked=True, viewportWidths=[1440, 390], seek2BKeys=0)
 
 
-def launch(folder, chromium, output):
+def launch(folder, chromium, output, inspect=None):
     cmd = [sys.executable, "-I", "-B", "start.py", "--manual"]
     requests, errors = [], []
     with sync_playwright() as p:
@@ -183,7 +183,7 @@ def launch(folder, chromium, output):
             page.on("console", lambda msg: errors.append("console") if msg.type == "error" else None)
             response = page.goto(url, wait_until="load", timeout=120000)
             require(response.status == 200 and process.wait(timeout=20) == 0, "one-shot")
-            result = check(page, output)
+            result = (inspect or check)(page, output)
             require(requests == [True] and not errors, "requests-or-errors")
             print(json.dumps(dict(result, chromium=browser.version, localRequests=1, externalRequests=0)))
         finally:

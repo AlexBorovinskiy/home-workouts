@@ -53,6 +53,7 @@ async function run() {
   const views=Array.from(document.querySelectorAll('[data-view]'));
   const mark=v=>views.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));
   const scene=stage(pair,el('canvas'),mark,stop);
+  const panels=Array.from(document.querySelectorAll('button[data-panel]'));
   const scrub=el('scrub'), play=el('play'), speed=el('speed');
   const frames=bank.frames;
   let origin=0, rate=1;
@@ -77,18 +78,30 @@ async function run() {
     Object.assign(app.dataset,{time:String(t),held:String(held),index:String(index),playing:String(active),
       fraction:String(u),speed:String(rate),recordedRight:String(bank.receipt.recordedRight)});
   };
+  // A mark records submission only. The offline benchmark requires Chromium's
+  // linked Presentation event before it counts a displayed animation time.
+  const note=fields=>{
+    const name='pa160|'+fields.join('|');
+    performance.mark(name);
+    performance.clearMarks(name);
+  };
   function tick() {
     if (stopped || !p.playing) return;
     try {
-      p.tick((performance.now()-origin)*rate);
-      scene.draw();
+      const startMs=performance.now();
+      p.tick((startMs-origin)*rate);
+      const poseMs=performance.now()-startMs;
+      const frame=scene.draw();
       renderState();
+      if (frame) note([frame.panel,pair.pose.time,rate,poseMs,frame.verifyMs,frame.submitMs,
+        frame.calls,frame.triangles]);
       if (p.playing) animation=requestAnimationFrame(tick);
     } catch(e) {stop(e.message);}
   }
   function pause() {
     cancelAnimationFrame(animation);
     p.pause();
+    scene.flush();
     renderState();
   }
   function start() {
@@ -97,6 +110,7 @@ async function run() {
     if (atEnd) scene.draw();
     renderState();
     origin=performance.now();
+    note(['start',pair.pose.time,rate]);
     animation=requestAnimationFrame(tick);
   }
   function toggle(){if (p.playing) pause();else start();}
@@ -111,6 +125,17 @@ async function run() {
     const k=n<0 && time>frames[index].t?index:index+n;
     jump(frames[Math.max(0,Math.min(570,k))].t);
   }
+  for (const button of panels) on(button,'click',()=>{
+    const next=button.dataset.panel;
+    const pose=pair.pose, moving=p.playing, epoch=origin, speedBefore=rate;
+    scene.show(next,moving);
+    need(pair.pose===pose && moving===p.playing && epoch===origin && rate===speedBefore,
+      'panel-transport');
+    el('compare').dataset.panel=next;
+    el('stage').setAttribute('aria-label',{both:'Две трёхмерные сцены, одна камера',
+      record:'Только запись par A',engine:'Только расчёт ENGINE par A'}[next]);
+    panels.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  });
   for (const button of views) on(button,'click',()=>scene.select(button.dataset.view));
   for (const b of document.querySelectorAll('[data-at]')) on(b,'click',()=>jump(+b.dataset.at));
   for (const k of ['grid','tint']) on(el(k),'click',()=>{

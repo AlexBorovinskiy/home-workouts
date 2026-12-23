@@ -1,5 +1,10 @@
 # Локальный предпросмотр par A · 160/160
 
+В этой экспериментальной ветке доступен [выбор одной сцены](SINGLE-SCENE.md).
+Ниже сохранён отчёт исходной версии
+[`bb0708c8`](https://github.com/AlexBorovinskiy/home-workouts/tree/bb0708c8e96e2b138a01f6c20587fbdd8ad7396e/experiments/engine-01-a-par-body).
+Её хеши интерфейса и ZIP относятся только к прежнему комплекту.
+
 Численный стык и его [команды](README.md) зафиксированы отдельно в
 [`f19aff7a9d1d9bfdb7c3840a130a896c32d1ae43`](https://github.com/AlexBorovinskiy/home-workouts/commit/f19aff7a9d1d9bfdb7c3840a130a896c32d1ae43).
 Публично передаются код и контрольные суммы. Архив, извлечённые входы

@@ -34,14 +34,19 @@
     <div><span>ENGINE-01 <b> / </b> par A</span><h1>Приседание</h1></div>
   </div>
   <p class="scope">par A, контроль, не B, не физическая симуляция</p>
+  <div class="modes" role="group" aria-label="Какие сцены показывать">
+    <button data-panel="both" aria-pressed="true" title="Запись и расчёт рядом">Обе</button>
+    <button data-panel="record" aria-pressed="false" title="Показать только исходную запись par A">Запись A</button>
+    <button data-panel="engine" aria-pressed="false" title="Показать только расчёт par A">ENGINE</button>
+  </div>
   <button id="about"><svg><use href="#i-info"/></svg><span>О расчёте</span></button>
 </header>
 
 <main id="app" aria-busy="true">
-  <section id="compare" aria-label="Сравнение в одном времени">
+  <section id="compare" aria-label="Сравнение в одном времени" data-panel="both">
     <div class="titles">
       <div><b><i class="dot bone"></i>Запись par A</b><small>160 из записи</small></div>
-      <div><b><i class="dot mint"></i>Расчёт par A</b><small>160 по ключам · 0 из записи</small></div>
+      <div><b><i class="dot mint"></i>ENGINE · par A</b><small>160 по ключам · 0 из записи</small></div>
     </div>
     <div id="stage" aria-label="Две трёхмерные сцены, одна камера">
       <div id="canvas"></div>
@@ -107,7 +112,8 @@
 <dialog id="info">
   <form method="dialog"><button class="close" aria-label="Закрыть" autofocus>×</button></form>
   <h2>Что сравнивается</h2>
-  <p>Слева показана исходная запись приседания par A. Справа все 160 объектов получают позы из заранее рассчитанных ключей. Ни одна поза справа не берётся из левого окна.</p>
+  <p>В режиме «Обе» слева показана исходная запись par A. Справа все 160 объектов получают позы из заранее рассчитанных ключей. Ни одна поза справа не берётся из левого окна.</p>
+  <p>На медленном компьютере выберите «Запись A» или «ENGINE». Обе сцены сохраняют общее время и камеру. Рисуется только выбранная сцена. Для сравнения одной и той же позы остановите воспроизведение и переключайтесь между ними.</p>
   <p><i class="dot mint"></i><b>115 верхних объектов</b> включают корпус, шею, голову, плечи и руки.</p>
   <p><i class="dot gold"></i><b>45 нижних объектов</b> включают крестец, таз и ноги. В расчёте использованы внешняя ориентация правого бедра и относительные преобразования из исходного lower.</p>
   <p>Между 571 ключом плеер интерполирует готовые мировые позы. Выделение меняет только цвет. Сетка показывает уровень пола. Силы и контакт здесь не рассчитываются.</p>
