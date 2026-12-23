@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="@@CSP@@">
+<link rel="icon" href="data:,">
+<title>Приседание · Контроль par A</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.5a1.5 1.5 0 0 1 2.25-1.3l13 7.5a1.5 1.5 0 0 1 0 2.6l-13 7.5A1.5 1.5 0 0 1 6 19.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M7.5 5v14M16.5 5v14"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14m12-13-8 6 8 6z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M6 6l8 6-8 6z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5v8l-10 5-10-5zm0 0 10 5 10-5m-10 5v8M7 5.5l10 5m0-5-10 5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15l6-6m-4-2 2-2a4.95 4.95 0 0 1 7 7l-2 2m-5 3-2 2a4.95 4.95 0 0 1-7-7l2-2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 44" aria-hidden="true">
+      <rect x="1" y="1" width="42" height="42" rx="13" fill="#163c42"/>
+      <g fill="none" stroke="#6ee6cf" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 13h13l-6 9h13M12 22h2m3 9h8l6-9"/>
+        <circle cx="29" cy="12" r="2" fill="#6ee6cf"/>
+      </g>
+    </svg>
+    <div><span>ENGINE-01 <b> / </b> par A</span><h1>Приседание</h1></div>
+  </div>
+  <p class="scope">par A, контроль, не B, не физическая симуляция</p>
+  <button id="about"><svg><use href="#i-info"/></svg><span>О расчёте</span></button>
+</header>
+
+<main id="app" aria-busy="true">
+  <section id="compare" aria-label="Сравнение в одном времени">
+    <div class="titles">
+      <div><b><i class="dot bone"></i>Запись par A</b><small>160 из записи</small></div>
+      <div><b><i class="dot mint"></i>Расчёт par A</b><small>160 по ключам · 0 из записи</small></div>
+    </div>
+    <div id="stage" aria-label="Две трёхмерные сцены, одна камера">
+      <div id="canvas"></div>
+      <div id="loading" role="status"><div class="loader"></div><b id="detail">Проверяю рассчитанные ключи…</b></div>
+    </div>
+    <div id="controls">
+      <div class="views" role="group" aria-label="Общий ракурс">
+        <button data-view="oblique" aria-pressed="true">¾</button>
+        <button data-view="front" aria-pressed="false">Спереди</button>
+        <button data-view="side" aria-pressed="false">Сбоку</button>
+        <button data-view="back" aria-pressed="false">Сзади</button>
+      </div>
+      <div class="zoom">
+        <button id="out" title="Отдалить" aria-label="Отдалить">−</button>
+        <button id="home" title="Вернуть общий ракурс" aria-label="Вернуть общий ракурс"><svg><use href="#i-home"/></svg></button>
+        <button id="in" title="Приблизить" aria-label="Приблизить">+</button>
+      </div>
+      <button id="grid" aria-pressed="true"><svg><use href="#i-grid"/></svg>Пол</button>
+      <div id="sources">
+        <div class="legend"><span><i class="dot mint"></i>Верх · 115</span><span><i class="dot gold"></i>Низ · 45</span></div>
+        <button id="tint" aria-pressed="true" title="Показать или убрать цветовую разметку">
+          <span class="switch"></span>Источники</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="transport" aria-label="Общее воспроизведение">
+    <div class="keys">
+      <button id="reset" title="В начало" aria-label="В начало"><svg><use href="#i-reset"/></svg></button>
+      <button id="prev" title="Предыдущий ключ" aria-label="Предыдущий ключ"><svg><use href="#i-prev"/></svg></button>
+      <button id="play" title="Воспроизвести" aria-label="Воспроизвести"><svg><use id="playIcon" href="#i-play"/></svg></button>
+      <button id="next" title="Следующий ключ" aria-label="Следующий ключ"><svg><use href="#i-next"/></svg></button>
+    </div>
+    <div class="track">
+      <div class="row">
+        <output id="time">0,00</output><span class="duration">/ 4,50 с</span>
+        <strong id="phase">Старт</strong>
+        <span id="key"></span>
+      </div>
+      <div id="scale">
+        <div id="bar"><div id="hold"></div><div id="progress"></div></div>
+        <input id="scrub" type="range" min="0" max="4.5" step="0.000001" value="0" aria-label="Время в секундах">
+      </div>
+      <div class="marks">
+        <button data-at="0">0,0</button>
+        <button data-at="2.25" title="Перейти в середину удержания">Удержание 2,0–2,5 с</button>
+        <button data-at="4.5">4,5</button>
+      </div>
+    </div>
+    <select id="speed" title="Скорость" aria-label="Скорость">
+      <option value=".25">0,25×</option>
+      <option value=".5">0,5×</option>
+      <option selected value="1">1×</option>
+      <option value="2">2×</option>
+    </select>
+  </section>
+</main>
+
+<footer><span><svg><use href="#i-link"/></svg>Общее время и камера</span>
+  <span>Вращение мышью · Масштаб колёсиком · Пробел для паузы</span>
+  <span>45 нижних ролей используют внешний источник</span></footer>
+
+<dialog id="info">
+  <form method="dialog"><button class="close" aria-label="Закрыть" autofocus>×</button></form>
+  <h2>Что сравнивается</h2>
+  <p>Слева показана исходная запись приседания par A. Справа все 160 объектов получают позы из заранее рассчитанных ключей. Ни одна поза справа не берётся из левого окна.</p>
+  <p><i class="dot mint"></i><b>115 верхних объектов</b> включают корпус, шею, голову, плечи и руки.</p>
+  <p><i class="dot gold"></i><b>45 нижних объектов</b> включают крестец, таз и ноги. В расчёте использованы внешняя ориентация правого бедра и относительные преобразования из исходного lower.</p>
+  <p>Между 571 ключом плеер интерполирует готовые мировые позы. Выделение меняет только цвет. Сетка показывает уровень пола. Силы и контакт здесь не рассчитываются.</p>
+  <p class="muted">Контроль par A. Полная кинематическая модель, регистрация корня и проверка исходной B находятся за пределами этого просмотра.</p>
+</dialog>
+<noscript>Для локального просмотра нужен браузер с поддержкой JavaScript и WebGL 2.</noscript>
+<!--PAYLOAD-->
+<script type="importmap">@@IMPORTS@@</script>
+<script type="module">@@BOOT@@</script>
+</body>
+</html>
