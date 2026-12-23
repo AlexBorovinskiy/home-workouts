@@ -1,0 +1,34 @@
+/* The close-up is opt-in. The split, projection and controls stay common. */
+[data-view=knee]{color:#ffa6ba!important}
+[data-view=knee][aria-pressed=true]{background:#5a3042!important;color:#ffe6ed!important}
+[data-view=knee]::before,.parts:not(.off) i.knee,#kneeNote i{background:#ff547b}
+[data-view=knee]::before,#kneeNote i{content:"";width:7px;height:7px;display:inline-block;border-radius:50%}
+.parts:not(.off) #cover{color:#ffb7c6}
+#kneeNote{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;white-space:nowrap;padding:8px 14px;
+  border-radius:10px;background:#0d1c28f5;border:1px solid #365064;color:#f6f9fc;
+  font-size:13px;box-shadow:0 4px 24px #0003;pointer-events:none}
+#kneeNote strong{color:#ffc0ce}
+#kneeNote em{color:#d4e6ef;font:12px ui-monospace,Consolas,monospace}
+#kneeNote span{border-right:1px solid #466170;padding-right:11px}
+#stage.off #kneeNote i{background:#b7c5ce}
+#stage.off #kneeNote strong{color:#e2eef6}
+@media(max-width:1390px){.orbitNote{display:none}}
+@media(max-width:1090px){
+  .viewbar .buttons button{padding-inline:9px}
+  .legend .parts{gap:6px 13px}
+}
+@media(max-width:850px){
+  .viewbar{flex-wrap:wrap;justify-content:center}
+  .viewbar>.buttons{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:640px){
+  .viewbar>.buttons{display:grid;grid-template-columns:repeat(3,1fr);flex:1 0 100%}
+  .viewbar .buttons button{font-size:12px;padding-inline:3px}
+  .viewbar{justify-content:flex-start;gap:2px 8px}
+  .viewbar #highlight{margin-left:auto}
+  .legend .parts{gap:5px 10px}
+  #kneeNote{font-size:11px;gap:6px;padding:7px 8px;bottom:8px}
+  #kneeNote span{padding-right:7px}
+  #kneeNote em{font-size:11px}
+}
