@@ -1,0 +1,14 @@
+/* Keep the same camera choices. The two new IDs share one legend group. */
+.parts .right-set,.parts .right-set>span{display:flex;align-items:center;white-space:nowrap}
+.parts .right-set{border:1px solid #624836;background:#302a24;border-radius:9px;
+  padding:5px 10px;gap:clamp(9px,1.15vw,20px)}
+.right-set>span{gap:6px}
+.parts:not(.off) .thigh-r{background:#ff895e}
+.parts:not(.off) .shin-r{background:#b8ec5b}
+.parts:not(.off) .right-set>span:first-child{color:#ffbc9b}
+.parts:not(.off) .right-set>span:last-child{color:#d2f5a2}
+.parts.off .right-set{background:transparent;border-color:transparent}
+@media(max-width:740px){
+  .legend .parts .right-set{padding:5px 7px;gap:6px 10px;justify-content:center;flex-wrap:wrap}
+  .right-set>span{gap:4px}
+}
