@@ -74,3 +74,5 @@
 - [KB-ANK-003](anatomy/source-7871251598.md) — TP v5.3 proximal envelope and distal centerline clearance; unregistered load path (verified_within_scope)
 
 - [KB-VAL-031](validation/source-7235624990.md) — Historical SQUAT-02 run #37: landmark fit versus illustrative balance proxy (verified_within_scope)
+
+- [KB-VAL-032](validation/source-7235868480.md) — Historical SQUAT-03 run #38: sampled stance PASS does not establish a credible descent (verified_within_scope)
