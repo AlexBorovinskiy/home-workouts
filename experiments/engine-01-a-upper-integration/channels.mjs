@@ -16,8 +16,14 @@ function field(k) {
 export function coupledMap(profile) {
   need(arguments.length===1,'descriptor-only');
   checkProfile(profile);
-  const columns=Object.freeze(profile.entries.map(({slot})=>field(slot)));
-  const pairs=columns.map((name,j)=>[profile.entries[j].slot,name]);
+  return describeSlots(profile.entries.map(e=>e.slot));
+}
+
+// A sealed full bank has the same slot order, without raw upper entries.
+// This public descriptor grants no access to a producer or player.
+export function describeSlots(slots) {
+  const columns=Object.freeze(slots.map(field));
+  const pairs=columns.map((name,j)=>[slots[j],name]);
   const sha256=sha(JSON.stringify(pairs));
   need(new Set(columns).size===18 && columns.length===115 &&
     sha256==='c77402b49d5615c204a19992b5f3bd78a68e4c7d36ffe3e358394a70a57a4097','coupled-layout');

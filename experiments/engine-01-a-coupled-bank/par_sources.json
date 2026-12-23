@@ -1,0 +1,20 @@
+{
+  "schema": "motion01.par-sources/1",
+  "sourceCommit": "11dbf0775f897bb01ce171909bed1a906b8f1b26",
+  "keys": 571,
+  "lower": {
+    "commit": "a2c8f24fe61dac1e30ce4fa865d0f4fda32fd661",
+    "path": "experiments/ankle-recalibration/results/squat_frames_glideBs3par.json",
+    "blob": "643b9b0ca99fe01cfcf00577054637bb0aa9ea2f"
+  },
+  "ramp": {
+    "commit": "a2c8f24fe61dac1e30ce4fa865d0f4fda32fd661",
+    "path": "experiments/ankle-recalibration/results/trunk_arms_glideBs3par.json",
+    "blob": "183cf8ec791235d2ee717efc020c150ad0237bbd"
+  },
+  "lp": {
+    "commit": "11dbf0775f897bb01ce171909bed1a906b8f1b26",
+    "path": "experiments/ankle-recalibration/results/lumbopelvic_glideBs3par_lp2.json",
+    "blob": "25e3f991596a0315fa88af70d2e71460b161cb2f"
+  }
+}
