@@ -28,6 +28,13 @@ def world(x=0.0):
     return (0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, x, 0, 0, 1)
 
 
+def translated(block):
+    m = np.eye(4)
+    m[:3, :3] = block
+    m[:3, 3] = (.005, -.003, .002)
+    return tuple(m.ravel(order="F"))
+
+
 class DistalParents(unittest.TestCase):
     def setUp(self):
         bones = json.loads((ROOT / "bindings/right.json").read_bytes())["bones"]
@@ -61,6 +68,47 @@ class DistalParents(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, message):
             probe(faces, parents, route)
         route.assert_not_called()
+
+    def test_nonrigid_parents_stop_before_either_route(self):
+        # QA 8011091946. Reflection passes orthogonality, shear passes det +1.
+        bad = {"reflection": np.diag([-1, 1, 1]), "zero-axis": np.diag([1, 0, 1]),
+               "scale": np.diag([1, 1, 2]), "shear": [[1, .25, 0], [0, 1, 0], [0, 0, 1]]}
+        for role in (MC, MT1):
+            for name, block in bad.items():
+                with self.subTest(role=role, fault=name):
+                    parent = replace(self.parents[role], world=translated(block))
+                    self.refused(self.faces, {**self.parents, role: parent}, "nonrigid world pose")
+
+    def test_rigid_rotations_reach_evaluate_unchanged(self):
+        c, s = .8, .6
+        rotations = {"X": [[1, 0, 0], [0, c, -s], [0, s, c]],
+                     "Y": [[c, 0, s], [0, 1, 0], [-s, 0, c]],
+                     "Z": [[c, -s, 0], [s, c, 0], [0, 0, 1]]}
+        for role in (MC, MT1):
+            for axis, block in rotations.items():
+                with self.subTest(role=role, axis=axis):
+                    parent = replace(self.parents[role], world=translated(block))
+                    inputs = {**self.parents, role: parent}
+                    route = Mock(wraps=evaluate)
+                    status, _ = probe(self.faces, inputs, route)
+                    self.assertEqual(status["candidate"], "UNKNOWN")
+                    self.assertEqual(route.call_count, 2)
+                    for owner, call in zip((MC, MT1), route.call_args_list):
+                        sent = call.args[1]["forefoot"][0].ravel(order="F")
+                        self.assertTrue(np.array_equal(sent, inputs[owner].world))
+
+    def test_registry_roundoff_limits(self):
+        # bindings/check.py cm(): only the diagonal gets a relative allowance.
+        # A small accepted residual must survive the wrapper unchanged.
+        near = replace(self.parents[MT1], world=translated(np.diag([1 + 9e-8, 1, 1])))
+        route = Mock(wraps=evaluate)
+        probe(self.faces, {**self.parents, MT1: near}, route)
+        sent = route.call_args.args[1]["forefoot"][0].ravel(order="F")
+        self.assertTrue(np.array_equal(sent, near.world))
+        for block in (np.diag([1 + 1.1e-7, 1 - 1.1e-7, 1]),  # det close, Gram fails
+                      np.eye(3) * (1 + 4e-8), np.eye(3) * (1 - 4e-8)):  # Gram close, det fails
+            parent = replace(near, world=translated(block))
+            self.refused(self.faces, {**self.parents, MT1: parent}, "nonrigid world pose")
 
     def test_partial_substitutions(self):
         self.refused(self.faces, {MC: self.parents[MC]}, "right TA roles")

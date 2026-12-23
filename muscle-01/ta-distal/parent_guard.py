@@ -66,8 +66,17 @@ def check_pair(faces, parents):
                 type(face.face) is int and 0 <= face.face < src["vertices"] // 3 and
                 face.face in masks["faceIds"][face.patch], "original review face")
         m = np.asarray(parent.world)
-        require(m.shape == (16,) and m.dtype.kind in "fiu" and np.isfinite(m).all() and
+        require(m.shape == (16,) and m.dtype.kind in "fiu" and
                 np.array_equal(m[3::4], [0, 0, 0, 1]), "column-major world pose")
+        # af08353e9637fe28960a8a49901f4639961afc4b muscle-01/bindings/check.py
+        # cm() lines 51-55 and layout line 146. Translation in metres, rotation
+        # dimensionless. Explicit rtol matches np.testing.assert_allclose.
+        with np.errstate(over="ignore", invalid="ignore"):
+            world = m.astype(float, copy=False).reshape(4, 4, order="F")
+            require(np.isfinite(world).all(), "column-major world pose")
+            r = world[:3, :3]
+            require(np.allclose(r.T @ r, np.eye(3), atol=1e-7, rtol=1e-7) and
+                    abs(np.linalg.det(r) - 1) < 1e-7, role + " nonrigid world pose")
     return dict(candidate="UNKNOWN", binding=False, release=False, force=False)
 
 
