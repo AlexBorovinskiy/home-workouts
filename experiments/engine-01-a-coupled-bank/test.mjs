@@ -51,15 +51,18 @@ function boundary(temp) {
   deny(wrong,'arguments',['--sha256',sha(readFileSync(wrong))]);
   need(readFileSync(wrong).equals(Buffer.alloc(COUPLED_BYTES)),'source-edited');
 
-  const text=Buffer.from('PRIVATE IO CHECK ONLY'), dest=outputLocation(file('marker'));
+  const text=Buffer.from('PRIVATE IO CHECK ONLY'), dest=file('marker');
   assert.throws(()=>outputLocation(wrong),/output-exists/);
   if (existsSync(resolve(dir,'../../.git'))) {
     assert.throws(()=>outputLocation(join(dir,'bad-output')),/output-in-git/);
   }
-  assert.throws(()=>writeNew(dest,text,'wrong'),/save-digest/);
-  need(!existsSync(dest),'early-write');
-  writeNew(dest,text,sha(text));
-  assert.throws(()=>writeNew(dest,text,sha(text)),{code:'EEXIST'});
+  const handle=outputLocation(dest);
+  try {
+    assert.throws(()=>writeNew(handle,text,'wrong'),/save-digest/);
+    need(!existsSync(dest),'early-write');
+    writeNew(handle,text,sha(text));
+    assert.throws(()=>writeNew(handle,text,sha(text)),{code:'EEXIST'});
+  } finally {handle.close();}
   need(readFileSync(dest).equals(text) && !(statSync(dest).mode&0o077) &&
     !readdirSync(temp).some(p=>p.endsWith('.tmp')),'publication');
 }

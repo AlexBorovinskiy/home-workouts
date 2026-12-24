@@ -14,10 +14,13 @@ async function run(args) {
   const [input,a,out]=paths.map(p=>resolve(p));
   need(new Set([input,a,out]).size===3,'file-alias');
   const token=await authenticate(readInput(input,COUPLED_BYTES,'coupled'));
-  const file=outputLocation(out);
-  const {bytes,receipt}=await build(token,readInput(a,seal.size,'par-bank'));
-  writeNew(file,bytes,receipt.bankSha256);
-  console.log(JSON.stringify({...receipt,stage:'source-bank-saved',comparison:null,verdict:null}));
+  const output=outputLocation(out);
+  let result;
+  try {
+    result=await build(token,readInput(a,seal.size,'par-bank'));
+    writeNew(output,result.bytes,result.receipt.bankSha256);
+  } finally {output.close();}
+  console.log(JSON.stringify({...result.receipt,stage:'source-bank-saved',comparison:null,verdict:null}));
 }
 
 try {await run(process.argv.slice(2));}
