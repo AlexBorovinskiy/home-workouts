@@ -44,6 +44,58 @@ function status(message,error=false){
   $('status').textContent=message
   $('status').classList.toggle('error',error)
 }
+// Check raw input before trim() can hide a tab, non-breaking space or BOM.
+const textFields=[$('note'),$('label'),$('uncertaintyMethod')]
+const spacing=/[\u00a0\u202f\t]/g
+// Python check_text allows a space and LF but excludes other categories C and Z.
+const nonPrintable=/(?![ \n])[\p{C}\p{Z}]/u
+function checkText(field){
+  const text=field.value, tooLong=[...text].length>field.maxLength
+  const first=nonPrintable.exec(text)
+  if(!first&&!tooLong&&!field.validity.customError) return true
+  // Probe a copy. A mixed paste needs manual review first. Offsets stay unchanged.
+  const other=nonPrintable.exec(text.replace(spacing,' '))
+  const match=other||first, box=$(field.id+'Help')
+  const name=field.getAttribute('aria-label')||field.labels[0].textContent
+  let message=''
+  if(tooLong) message=name+' · Допустимо до '+field.maxLength+' символов.'
+  else if(match){
+    const code='U+'+match[0].codePointAt(0).toString(16).toUpperCase().padStart(4,'0')
+    message=name+' · '+code+' в позиции '+([...text.slice(0,match.index)].length+1)+'. '+
+      (other?'Исправьте этот символ вручную.':'Заменить все неразрывные пробелы и табуляции в этом поле обычными пробелами?')
+  }
+  if(!message && field.validity.customError)
+    status(field===$('note')?'Текст пометки исправлен':'Текст исправлен · Для сохранения ориентира укажите точку на поверхности')
+  field.setCustomValidity(message)
+  field.setAttribute('aria-invalid',String(!!message))
+  box.hidden=!message
+  box.querySelector('p').textContent=message
+  box.querySelector('.replace').hidden=!!other||tooLong
+  box.querySelector('.manual').onclick=()=>{
+    field.focus()
+    if(match) field.setSelectionRange(match.index,match.index+match[0].length)
+  }
+  return !message
+}
+for(const field of textFields){
+  const box=$('textHelp').content.firstElementChild.cloneNode(true)
+  box.id=field.id+'Help'
+  field.after(box)
+  field.setAttribute('aria-describedby',box.id)
+  field.oninput=()=>checkText(field)
+  box.querySelector('.replace').onclick=()=>{
+    field.value=field.value.replace(spacing,' ')
+    if(field===$('note')) commitNote()
+    else {checkText(field);field.focus()}
+  }
+}
+function textReady(){
+  const bad=textFields.find(field=>!checkText(field))
+  if(!bad) return true
+  status('Правка не применена · '+bad.validationMessage,true)
+  bad.focus()
+  return false
+}
 async function request(url,body) {
   const init={headers:{'X-SOL':'1'}}
   if(body!==undefined) Object.assign(init,{method:'POST',body})
@@ -85,7 +137,14 @@ async function transfer(action){
   catch(e){status('Отказ · '+e.message,true)}
   finally {main.inert=false; $('save').disabled=$('open').disabled=false}
 }
-$('save').onclick=()=>transfer(async()=>{
+$('save').onclick=()=>{
+  if(!textReady()) return
+  if(($('label').value||$('uncertaintyMethod').value) &&
+     !confirm('Ориентир ещё не поставлен. Скачать JSON без данных новой точки?')) return
+  commitNote()
+  transfer(save)
+}
+async function save(){
   const response=await request('/validate',serialize())
   const a=document.createElement('a')
   a.href=URL.createObjectURL(await response.blob())
@@ -95,12 +154,12 @@ $('save').onclick=()=>transfer(async()=>{
   dirty=false
   status(labels?'Черновик '+labels.owner+' передан браузеру · Проверен формат · Регистрация UNKNOWN':
     'JSON проверен и передан браузеру для скачивания. Ориентиры храните локально.')
-})
-$('open').onclick=()=>$('file').click()
+}
+$('open').onclick=()=>{if(textReady()) $('file').click()}
 $('file').onchange=()=>{
   const file=$('file').files[0]
   $('file').value=''
-  if(!file) return
+  if(!file||!textReady()) return
   transfer(async()=>{
     if(file.size>4194304) throw Error('Файл больше 4 МиБ')
     const next=await (await request('/validate',file)).json()
@@ -109,7 +168,9 @@ $('file').onchange=()=>{
     status('Открыто · '+file.name+(labels?' · Только формат · UNKNOWN':' · Проверены все три кости'))
   })
 }
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
+window.addEventListener('beforeunload',e=>{
+  if(dirty||textFields.some(f=>f.validity.customError)){e.preventDefault();e.returnValue=true}
+})
 
 function chooseBone(name,part){
   bone=name
@@ -137,7 +198,7 @@ function chooseBone(name,part){
     dot.style.backgroundColor='rgb('+colors[color].join(',')+')'
     button.dataset.label=code
     button.append(dot,document.createTextNode(title(code)),document.createElement('span'))
-    button.onclick=()=>{selectGroup(i+1);updatePanel();recolor()}
+    button.onclick=()=>{if(textReady()){selectGroup(i+1);updatePanel();recolor()}}
     $('groups').append(button)
   })
   selectGroup(1)
@@ -241,7 +302,7 @@ function updatePanel(){
     }
     del.textContent='×'
     del.setAttribute('aria-label','Снять ориентир '+m.label)
-    del.onclick=()=>commit({marks:[marks(),marks().filter((_,j)=>i!==j)]})
+    del.onclick=()=>{if(textReady()) commit({marks:[marks(),marks().filter((_,j)=>i!==j)]})}
     li.append(show,del)
     $('marks').append(li)
   })
@@ -270,6 +331,7 @@ function commit(change){
   apply(change,1)
 }
 function modify(ids,next){
+  if(!textReady()) return
   $('colors').checked=true
   const changes=[]
   for(const i of ids){
@@ -282,6 +344,7 @@ function modify(ids,next){
   else status('Нет изменений в активной области')
 }
 function step(back){
+  if(!textReady()) return
   const h=history(), from=back?h.past:h.future, to=back?h.future:h.past
   if(!from.length) return
   const change=from.pop()
@@ -306,11 +369,16 @@ $('remove').onclick=()=>byId(id=>modify([id],0))
 $('undo').onclick=()=>step(true)
 $('redo').onclick=()=>step(false)
 $('clear').onclick=()=>modify(labels ? labels.part.faces.filter(f=>flags()[f]&bit(active)) : indices(v=>v===active),0)
-$('component').onchange=()=>chooseBone(bone,$('component').value)
-$('note').onchange=()=>{
+$('component').onchange=()=>{
+  if(textReady()) chooseBone(bone,$('component').value)
+  else $('component').value=labels.key
+}
+function commitNote(){
+  if(!checkText($('note'))) return
   const key=noteKey(),before=doc.notes[key],after=$('note').value
   if(before!==after) commit({key,note:[before,after]})
 }
+$('note').onchange=commitNote
 $('radius').oninput=()=>$('size').value=+$('radius').value ? $('radius').value+' px' : 'Одна грань'
 $('radius').oninput()
 $('all').onclick=()=>{surface.fit();focus=-1;project()}
@@ -324,7 +392,9 @@ $('colors').onchange=()=>{
 }
 for(const btn of document.querySelectorAll('[data-view]')) btn.onclick=()=>setView(btn.dataset.view)
 for(const btn of document.querySelectorAll('[data-mode]')) btn.onclick=()=>setMode(btn.dataset.mode)
-for(const btn of document.querySelectorAll('[data-bone]')) btn.onclick=()=>chooseBone(btn.dataset.bone)
+for(const btn of document.querySelectorAll('[data-bone]')) btn.onclick=()=>{
+  if(textReady()) chooseBone(btn.dataset.bone)
+}
 
 function mouse(e){
   const r=canvas.getBoundingClientRect()
@@ -372,6 +442,7 @@ function pin(x,y){
 }
 canvas.onpointerdown=e=>{
   if(drag||!e.isPrimary||e.button!==0) return
+  if(!textReady()){e.preventDefault();return}
   const [x,y]=mouse(e)
   if(!e.shiftKey && mode==='mark') return pin(x,y)
   canvas.setPointerCapture(e.pointerId)

@@ -229,6 +229,126 @@ def edits(page, blank):
     return data
 
 
+def text_edits(browser, args):
+    """Synthetic browser edits through the normal client, /validate and file download."""
+    def watch(page):
+        sent = []
+        page.on("request", lambda r: sent.append("request") if r.url.endswith("/validate") else None)
+        page.on("download", lambda _: sent.append("download"))
+        return sent
+
+    with browser_session(browser, args+["--reviewer", "A"]) as (page, current):
+        sent = watch(page)
+        initial = "Край — ёж\nВторая строка".ljust(500, "я")
+        page.fill("#note", initial)
+        saved = download(page, "A")
+        assert decode_json(saved)["notes"]["p4.c1"] == initial
+        page.fill("#note", "Вторая правка")
+        page.click('[data-mode="mark"]')
+        page.click("#undo")
+        expect(page.locator("#note")).to_have_value(initial)
+        sent.clear()
+        pasted = "Верх\u00a0—\u202fниз\t2\nЁ"
+        page.fill("#note", pasted)
+        # This click also blurs the note. Neither event may persist the rejected edit.
+        page.click("#save")
+        expect(page.locator("#status")).to_contain_text("Пометка к компоненту")
+        page.click("#noteHelp .manual")
+        assert page.locator("#note").evaluate("n=>n.value.slice(n.selectionStart,n.selectionEnd)") == "\u00a0"
+        page.click("#save")
+        page.click("#redo")
+        page.select_option("#component", "p5.c1")
+        page.click('[data-bone="fibula"]')
+        expect(page.locator("#component")).to_have_value("p4.c1")
+        expect(page.locator("#note")).to_have_value(pasted)
+        expect(page.locator("#redo")).to_be_enabled()
+        assert not sent
+        page.fill("#note", initial)
+        page.click("#redo")
+        expect(page.locator("#note")).to_have_value("Вторая правка")
+        page.click("#undo")
+        page.fill("#note", pasted)
+        page.click("#noteHelp .replace")
+        expect(page.locator("#redo")).to_be_disabled()
+        corrected = download(page, "A")
+        doc = decode_json(corrected)
+        assert doc["notes"]["p4.c1"] == "Верх — низ 2\nЁ"
+        assert current.validate(doc) == corrected
+        page.click("#undo")
+        assert download(page, "A") == saved
+        page.click("#redo")
+        assert download(page, "A") == corrected
+        doc["notes"]["p4.c1"] = pasted
+        with rejected("text"):
+            current.validate(doc)
+
+    with browser_session(browser, args+["--reviewer", "B"]) as (page, current):
+        sent = watch(page)
+        page.click('[data-mode="mark"]')
+        page.select_option("#role", "heldOut")
+        page.fill("#uncertainty", "0.0003")
+        pixel = visible_pixel(page)
+
+        def pin():
+            page.locator("#surface").click(position={"x": pixel["x"], "y": pixel["y"]})
+
+        label = "Край\u00a0— 1".ljust(80, "а")
+        method = "Оценка\u202fпо\tповтору".ljust(160, "б")
+        for field, name, text, code in [
+            ("label", "Название ориентира", "\ufeffМетка", "FEFF"),
+            ("label", "Название ориентира", "Край\u200b\u00a0кости", "200B"),
+            ("uncertaintyMethod", "Метод оценки неопределённости", "По\u200dвтор", "200D"),
+        ]:
+            page.fill("#label", "Край")
+            page.fill("#uncertaintyMethod", "Оценка")
+            page.fill("#"+field, text)
+            pin()
+            expect(page.locator("#"+field+"Help .replace")).to_be_hidden()
+            expect(page.locator("#"+field+"Help")).to_contain_text("U+"+code)
+            page.click("#save")
+            expect(page.locator("#status")).to_contain_text(name)
+            expect(page.locator("#"+field)).to_have_value(text)
+            page.click("#"+field+"Help .manual")
+            page.keyboard.press("Backspace")
+            expect(page.locator("#"+field)).to_have_value(text.replace(chr(int(code, 16)), ""))
+        page.fill("#label", label)
+        page.fill("#uncertaintyMethod", method)
+        page.click("#labelHelp .manual")
+        pin()
+        expect(page.locator("#label")).to_have_value(label)
+        page.click("#labelHelp .replace")
+        page.click("#uncertaintyMethodHelp .manual")
+        pin()
+        page.click("#save")
+        expect(page.locator("#uncertaintyMethod")).to_have_value(method)
+        expect(page.locator("#marks li")).to_have_count(0)
+        expect(page.locator("#undo")).to_be_disabled()
+        assert not sent
+        page.click("#uncertaintyMethodHelp .replace")
+        # Fixed point text is still pending until the reviewer selects a surface point.
+        prompts = []
+        def decline(dialog):
+            prompts.append(dialog.message)
+            dialog.dismiss()
+
+        page.once("dialog", decline)
+        page.click("#save")
+        assert len(prompts) == 1 and "без данных новой точки" in prompts[0] and not sent
+        pin()
+        raw = download(page, "B")
+        doc = decode_json(raw)
+        mark, = doc["landmarks"]["calcaneus"]
+        assert mark["label"] == "Край — 1".ljust(80, "а")
+        assert mark["uncertaintyMethod"] == "Оценка по повтору".ljust(160, "б")
+        assert doc["meta"]["status"] == "UNKNOWN" and current.validate(doc) == raw
+        page.click("#undo")
+        assert download(page, "B") == current.default
+        page.click("#redo")
+        upload(page, corrected, False)
+        assert download(page, "B") == raw
+    print("OK synthetic review text, explicit recovery, blocked stale export, history and A/B")
+
+
 def kit_check(args, directory):
     target = directory / "kit"
     review.main(args + ["--verify"])
@@ -342,6 +462,7 @@ def synthetic_checks(browser, temp):
         drafts = kit_check(args, temp)
         filled_synthetic(path)
         exercise(browser, args, drafts, edit=True)
+        text_edits(browser, args)
     print("OK synthetic HTML, hash, face, ownership, component loss, pick, conflict and held-out controls")
 
 
