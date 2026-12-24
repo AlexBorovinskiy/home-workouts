@@ -115,12 +115,58 @@ class FitDistribution(unittest.TestCase):
         self.assertEqual(b["bones"]["calcaneus"]["fit"]["count"], 1)
         self.assertEqual(fit_distribution(checked())["bones"]["calcaneus"]["fit"]["count"], 0)
 
+    def test_near_and_far_same_fit_and_components(self):
+        # Move only one held-out control on its own synthetic triangle.
+        rows = fit([(0, 0, 0), (0, 32, 0), (32, 0, 0)]) + [("p0.c1", "heldOut", (0, 0, 0))]
+        source, marks = synthetic(rows)
+        session = Independent(source, "A")
+        doc = decode_json(session.default)
+        doc["landmarks"] = marks
+        prior = []
+        for fraction in (1/64, 1):
+            marks["tibia"][3].update(weights=[1-fraction, 0, fraction], localM=[0, 0, fraction / 1024])
+            raw = session.validate(doc)
+            report = fit_distribution(raw)
+            self.assertEqual(report.pop("draftSha256"), sha(raw))
+            self.assertEqual(report["bones"]["tibia"].pop("heldOutNearestFit"), [
+                dict(heldOutIndex=3, nearestFitIndex=0, distanceMm=fraction * 1000 / 1024)])
+            prior.append(report)
+        self.assertEqual(prior[0], prior[1])
+
+    def test_nearest_fit_uses_whole_bone_and_original_indices(self):
+        # The boundary and another bone's fit coincide with the first held-out point.
+        rows = [("p0.c1", "boundary", (3, 4, 12)), ("p0.c1", "fit", (100, 0, 0)),
+                ("p0.c1", "heldOut", (3, 4, 12)), ("p1.c1", "fit", (0, 0, 0)),
+                ("p0.c1", "heldOut", (98, 0, 0)), ("p1.c1", "heldOut", (50, 0, 0)),
+                ("p2.c1", "fit", (3, 4, 12))]
+        source, marks = synthetic(rows)
+        # The validator sorts by name. Input landmark indices now differ from face IDs.
+        marks["tibia"][4]["label"] = "a-first"
+        session = Independent(source, "B")
+        doc = decode_json(session.default)
+        doc["landmarks"] = marks
+        bones = fit_distribution(session.validate(doc))["bones"]
+        self.assertEqual(bones["tibia"]["heldOutNearestFit"], [
+            dict(heldOutIndex=0, nearestFitIndex=2, distanceMm=2 * 1000 / 1024),
+            dict(heldOutIndex=3, nearestFitIndex=4, distanceMm=13 * 1000 / 1024),
+            dict(heldOutIndex=5, nearestFitIndex=2, distanceMm=50 * 1000 / 1024)])
+        self.assertEqual(bones["fibula"]["heldOutNearestFit"], [])
+
+    def test_missing_fit_and_empty_roles(self):
+        rows = [("p0.c1", "heldOut", (1, 0, 0)), ("p1.c1", "heldOut", (2, 0, 0)),
+                ("p2.c1", "fit", (1, 0, 0))]
+        bones = fit_distribution(checked(rows))["bones"]
+        self.assertEqual(bones["tibia"]["heldOutNearestFit"], [
+            dict(heldOutIndex=i, nearestFitIndex=None, distanceMm=None) for i in (0, 1)])
+        self.assertEqual(bones["fibula"]["heldOutNearestFit"], [])
+        self.assertEqual(bones["calcaneus"]["heldOutNearestFit"], [])
+
     def test_local_process_read_only_and_single_input(self):
         def run(*args):
             return subprocess.run([sys.executable, "-B", ROOT / "fit_distribution.py", *args],
                                   capture_output=True)
 
-        raw = checked(fit([(1, 0, 0), (3, 1, 0), (4, 0, 0)]))
+        raw = checked(fit([(1, 0, 0), (3, 1, 0), (4, 0, 0)]) + [("p1.c1", "heldOut", (1, 0, 1))])
         with TemporaryDirectory() as directory:
             path = Path(directory) / "draft"
             path.write_bytes(raw)
@@ -132,6 +178,8 @@ class FitDistribution(unittest.TestCase):
             report = decode_json(result.stdout)
             self.assertEqual((report["draftSha256"], report["reviewer"], report["status"]),
                              (sha(raw), "A", "UNKNOWN"))
+            self.assertEqual(report["bones"]["tibia"]["heldOutNearestFit"], [
+                dict(heldOutIndex=3, nearestFitIndex=0, distanceMm=1000 / 1024)])
             for private in (b"fixture-", b"localM", b"heldOutResidualM", b"weights"):
                 self.assertNotIn(private, result.stdout)
             other = path.with_name("other")

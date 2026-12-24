@@ -7,6 +7,15 @@ python3 -B muscle-01/sol-review/fit_distribution.py --validated "$CHECKED_DRAFT"
 count и byComponent показывают число точек всего и по компонентам отдельно
 для fit и heldOut. Граничные метки и пометки в расчёт не входят.
 
+Дополнение к отчёту (#8039300854) — список bones[кость].heldOutNearestFit
+в порядке входных heldOut. В каждой строке heldOutIndex и nearestFitIndex
+отсчитываются с нуля во всём landmarks[кость] файла с указанным draftSha256.
+Поле distanceMm даёт евклидово расстояние по localM в миллиметрах до ближайшей
+fit той же кости среди всех её компонентов. При равных расстояниях выбирается
+меньший индекс fit. Без fit оба поля nearestFitIndex и distanceMm равны null.
+Без heldOut список пуст. Расстояние не доказывает независимость контроля
+и не измеряет ошибку регистрации.
+
 Для fit поле maxPairDistanceMm даёт наибольшее евклидово расстояние между
 двумя localM в миллиметрах. normalizedSingularValues содержит три сингулярных
 числа центрированной матрицы n×3 по убыванию, делённые на наибольшее.
@@ -50,6 +59,16 @@ def fit_metrics(points):
     return dict(maxPairDistanceMm=span * 1000, normalizedSingularValues=ratios)
 
 
+def held_out_nearest_fit(fit, held_out):
+    """Both lists contain (original landmark index, local metres) for one bone."""
+    rows = []
+    for index, point in held_out:
+        distance, nearest = min(((math.dist(point, q), i) for i, q in fit), default=(None, None))
+        rows.append(dict(heldOutIndex=index, nearestFitIndex=nearest,
+                         distanceMm=None if distance is None else distance * 1000))
+    return rows
+
+
 def fit_distribution(validated):
     """Summarise bytes from one independent reviewer without reading the atlas."""
     doc = decode_json(validated)
@@ -64,8 +83,8 @@ def fit_distribution(validated):
         marks = doc["landmarks"][bone]
         require(type(marks) is list and len(marks) <= 100, "landmark list")
         counts = {"fit": Counter(), "heldOut": Counter()}
-        points = []
-        for mark in marks:
+        points = {role: [] for role in counts}
+        for index, mark in enumerate(marks):
             role = mark["role"]
             if role == "boundary":
                 continue
@@ -77,14 +96,14 @@ def fit_distribution(validated):
                     part["mesh_sha256"] == mark["mesh_sha256"] and mark["face"] in part["faces"],
                     "control source")
             counts[role][component] += 1
-            if role == "fit":
-                point = mark["localM"]
-                require(type(point) is list and len(point) == 3 and
-                        all(type(v) in (int, float) and math.isfinite(v) for v in point), "localM")
-                points.append(point)
+            point = mark["localM"]
+            require(type(point) is list and len(point) == 3 and
+                    all(type(v) in (int, float) and math.isfinite(v) for v in point), "localM")
+            points[role].append((index, point))
         bones[bone] = {role: dict(count=sum(c.values()), byComponent=dict(c))
                        for role, c in counts.items()}
-        bones[bone]["fit"].update(fit_metrics(points))
+        bones[bone]["fit"].update(fit_metrics([p for _, p in points["fit"]]))
+        bones[bone]["heldOutNearestFit"] = held_out_nearest_fit(points["fit"], points["heldOut"])
     return dict(scope="FIT_DISTRIBUTION_ONLY", status="UNKNOWN", reviewer=meta["reviewer"],
                 side=meta["side"], draftSha256=sha(validated), bones=bones)
 
