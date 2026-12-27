@@ -22,7 +22,8 @@ for i, f in enumerate(F):
     Ac = tf(Mt @ np.linalg.inv(A0[0]), L.c[None])[0]; ax = Ac - H
     s = 1.0 if (tf(rot_about(ax, H, 0.01), K[None])[0] - K)[2] < 0 else -1.0
     off0 = foot_offset(f, K); per = off0 - foot_offset(f, tf(rot_about(ax, H, s * np.radians(1)), K[None])[0])
-    need = off0 / per if per > 0.5 else -10.0          # standing: knee medial and per ~ 0 -> no rotation
+    EPS = float(os.environ.get('KNEE_AXIS_EPS', '0.5'))   # continuous in per (Anatomy #8122288427); tracks of 64e3956c used the old branch
+    need = off0 * per / (per * per + EPS * EPS)
     th = float(sp(ALPHA * need)); th_all.append(th)
     R = rot_about(ax, H, s * np.radians(th)); g = dict(f)
     br = {b: (R @ M(f, b)).T.reshape(-1).tolist() if b in MOVED else f['bones_right'][b] for b in f['bones_right']}
