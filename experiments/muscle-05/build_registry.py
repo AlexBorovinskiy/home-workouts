@@ -27,6 +27,10 @@ SOURCES = {
     'ATZ_IHRF': 'Atzmon R et al. The anatomical properties of the indirect head of the rectus femoris tendon: a cadaveric study (26 hips) https://cris.bgu.ac.il/en/publications/the-anatomical-properties-of-the-indirect-head-of-the-rectus-femo-2/',
     'HASS95': 'Hasselman CT et al. An explanation for various rectus femoris strain injuries using previously undescribed muscle architecture. Am J Sports Med 1995;23:493-9, PMID 7573663 https://pubmed.ncbi.nlm.nih.gov/7573663/',
     'PTC24': 'Surg Radiol Anat 2024, proximal tendinous complex of rectus femoris, 48 hemipelvis https://link.springer.com/article/10.1007/s00276-024-03411-z',
+    'SP_LEGPOST': 'StatPearls, Leg Posterior Compartment, NBK537340 https://www.ncbi.nlm.nih.gov/books/NBK537340/',
+    'SP_PTA': 'StatPearls, Posterior Tibial Artery, NBK536981 https://www.ncbi.nlm.nih.gov/books/NBK536981/',
+    'SP_TIBN': 'StatPearls, Tibial Nerve, NBK537028 https://www.ncbi.nlm.nih.gov/books/NBK537028/',
+    'SP_CALF': 'StatPearls, Calf https://www.statpearls.com/point-of-care/24167',
     'TAK14': 'Takizawa M et al. Why adductor magnus muscle is large. Scand J Med Sci Sports 2014;24:197-203, PMID 22537037 https://pubmed.ncbi.nlm.nih.gov/22537037/',
 }
 
@@ -171,6 +175,19 @@ STRUCTURES = [
       'anterior body and inferior ramus of pubis', 'medial proximal tibia via pes anserinus', 'obturator nerve', ['SP_MED']),
 ]
 
+NEIGHBOURHOODS_V16 = [
+    dict(id='tarsal_tunnel', sources=['SP_TIBN', 'SP_LEGPOST'],
+         order_anterior_to_posterior=['tibialis posterior tendon', 'flexor digitorum longus tendon', 'posterior tibial artery and veins',
+                                      'tibial nerve', 'flexor hallucis longus tendon'],
+         rule='behind the medial malleolus a window between the FDL and FHL tendons is EXPECTED (neurovascular bundle, not modelled); '
+              'a window directly between TP and FHL with no FDL means a MISSING structure if FDL is absent from the build'),
+    dict(id='anterior_supramalleolar', sources=['SP_PTA', 'SP_CALF'],
+         order_medial_to_lateral=['tibialis anterior', 'extensor hallucis longus', 'extensor digitorum longus', 'fibularis tertius'],
+         non_muscle=['anterior tibial artery', 'deep fibular nerve'],
+         rule='a narrow window beside the anterior tibial vessels/deep fibular nerve is expected; a broad window lateral to EHL where '
+              'EDL/FT should lie points to a missing EDL (if absent) rather than a route defect of TA/EHL'),
+]
+
 NEIGHBOURHOODS = [   # v1.4, textbook only: what a window in a muscle-only model may legitimately show (Lead #8130799860)
     dict(id='femoral_triangle', sources=['SP_FEMTRI', 'SP_ANT', 'SP_MED'],
          borders=dict(superior='inguinal ligament (no label/surface)', lateral='sartorius (medial border)', medial='adductor longus'),
@@ -184,6 +201,16 @@ NEIGHBOURHOODS = [   # v1.4, textbook only: what a window in a muscle-only model
          rule='a window LATERAL to sartorius between tfl, rf and gmin/gmed, all present in the model, points to a route/shape defect of '
               'those profiles; do not fill it with iliopsoas, which lies medial to sartorius at this level'),
 ]
+
+LEG_CHECKLIST = dict(   # v1.6 (Lead #8131106889): expected leg muscles per compartment, textbook; presence in candidate builds is Lead's to confirm
+    sources=['SP_PTA', 'SP_LEGPOST', 'SP_CALF'],
+    compartments=dict(anterior=['tibialis_anterior', 'extensor_hallucis_longus', 'extensor_digitorum_longus', 'fibularis_tertius'],
+                      lateral=['fibularis_longus', 'fibularis_brevis'],
+                      superficial_posterior=['gastrocnemius_medial', 'gastrocnemius_lateral', 'soleus', 'plantaris'],
+                      deep_posterior=['popliteus', 'flexor_digitorum_longus', 'flexor_hallucis_longus', 'tibialis_posterior']),
+    reported_in_journal_through='#8133123007: TA, SOL, gastrocnemius, Achilles junction; D.27 TP + fibularis longus/brevis/tertius; D.32 EHL, FHL',
+    not_reported='extensor_digitorum_longus, flexor_digitorum_longus, popliteus, plantaris (absence not established: Lead to confirm)',
+    note='plantaris may be absent as a normal variant; fibularis tertius is variable')
 
 MARKING_CRITERIA = [   # v1.4 (Lead #8129763673): criteria only, no donor data; Anatomy decides on the donor
     dict(structure='adductor_magnus', sources=['SP_ADM', 'EL_ADM', 'TAK14'],
@@ -233,7 +260,7 @@ def build():
     return dict(schema='muscle05.registry.v1', side='right', scope='TEXTBOOK_STRUCTURE_ONLY: no coordinates, no donor attachments, no forces',
                 refs=dict(owner='#7881836379', claude='#7882129667', anatomy=['#7882403374', '#7883154190', '#7884772191'], nord='#7882615924'),
                 segments=SEGMENTS, joints={k: list(v) for k, v in JOINTS.items()}, links={k: list(v) for k, v in LINKS.items()}, link_constraints=LINK_CONSTRAINTS, label_inventory=LABEL_INVENTORY,
-                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
+                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS + NEIGHBOURHOODS_V16, leg_checklist=LEG_CHECKLIST, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
 
 
 if __name__ == '__main__':

@@ -1197,8 +1197,75 @@
     "gmin anterior fibres, hip capsule"
    ],
    "rule": "a window LATERAL to sartorius between tfl, rf and gmin/gmed, all present in the model, points to a route/shape defect of those profiles; do not fill it with iliopsoas, which lies medial to sartorius at this level"
+  },
+  {
+   "id": "tarsal_tunnel",
+   "sources": [
+    "SP_TIBN",
+    "SP_LEGPOST"
+   ],
+   "order_anterior_to_posterior": [
+    "tibialis posterior tendon",
+    "flexor digitorum longus tendon",
+    "posterior tibial artery and veins",
+    "tibial nerve",
+    "flexor hallucis longus tendon"
+   ],
+   "rule": "behind the medial malleolus a window between the FDL and FHL tendons is EXPECTED (neurovascular bundle, not modelled); a window directly between TP and FHL with no FDL means a MISSING structure if FDL is absent from the build"
+  },
+  {
+   "id": "anterior_supramalleolar",
+   "sources": [
+    "SP_PTA",
+    "SP_CALF"
+   ],
+   "order_medial_to_lateral": [
+    "tibialis anterior",
+    "extensor hallucis longus",
+    "extensor digitorum longus",
+    "fibularis tertius"
+   ],
+   "non_muscle": [
+    "anterior tibial artery",
+    "deep fibular nerve"
+   ],
+   "rule": "a narrow window beside the anterior tibial vessels/deep fibular nerve is expected; a broad window lateral to EHL where EDL/FT should lie points to a missing EDL (if absent) rather than a route defect of TA/EHL"
   }
  ],
+ "leg_checklist": {
+  "sources": [
+   "SP_PTA",
+   "SP_LEGPOST",
+   "SP_CALF"
+  ],
+  "compartments": {
+   "anterior": [
+    "tibialis_anterior",
+    "extensor_hallucis_longus",
+    "extensor_digitorum_longus",
+    "fibularis_tertius"
+   ],
+   "lateral": [
+    "fibularis_longus",
+    "fibularis_brevis"
+   ],
+   "superficial_posterior": [
+    "gastrocnemius_medial",
+    "gastrocnemius_lateral",
+    "soleus",
+    "plantaris"
+   ],
+   "deep_posterior": [
+    "popliteus",
+    "flexor_digitorum_longus",
+    "flexor_hallucis_longus",
+    "tibialis_posterior"
+   ]
+  },
+  "reported_in_journal_through": "#8133123007: TA, SOL, gastrocnemius, Achilles junction; D.27 TP + fibularis longus/brevis/tertius; D.32 EHL, FHL",
+  "not_reported": "extensor_digitorum_longus, flexor_digitorum_longus, popliteus, plantaris (absence not established: Lead to confirm)",
+  "note": "plantaris may be absent as a normal variant; fibularis tertius is variable"
+ },
  "marking_criteria": [
   {
    "structure": "adductor_magnus",
@@ -1271,6 +1338,10 @@
   "ATZ_IHRF": "Atzmon R et al. The anatomical properties of the indirect head of the rectus femoris tendon: a cadaveric study (26 hips) https://cris.bgu.ac.il/en/publications/the-anatomical-properties-of-the-indirect-head-of-the-rectus-femo-2/",
   "HASS95": "Hasselman CT et al. An explanation for various rectus femoris strain injuries using previously undescribed muscle architecture. Am J Sports Med 1995;23:493-9, PMID 7573663 https://pubmed.ncbi.nlm.nih.gov/7573663/",
   "PTC24": "Surg Radiol Anat 2024, proximal tendinous complex of rectus femoris, 48 hemipelvis https://link.springer.com/article/10.1007/s00276-024-03411-z",
+  "SP_LEGPOST": "StatPearls, Leg Posterior Compartment, NBK537340 https://www.ncbi.nlm.nih.gov/books/NBK537340/",
+  "SP_PTA": "StatPearls, Posterior Tibial Artery, NBK536981 https://www.ncbi.nlm.nih.gov/books/NBK536981/",
+  "SP_TIBN": "StatPearls, Tibial Nerve, NBK537028 https://www.ncbi.nlm.nih.gov/books/NBK537028/",
+  "SP_CALF": "StatPearls, Calf https://www.statpearls.com/point-of-care/24167",
   "TAK14": "Takizawa M et al. Why adductor magnus muscle is large. Scand J Med Sci Sports 2014;24:197-203, PMID 22537037 https://pubmed.ncbi.nlm.nih.gov/22537037/"
  }
 }
