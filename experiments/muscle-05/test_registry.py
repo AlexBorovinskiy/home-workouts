@@ -51,7 +51,7 @@ class Registry(unittest.TestCase):
         ids = [s['id'] for s in self.R['structures']]; self.assertEqual(len(ids), len(set(ids)))
         for s in self.R['structures']:
             for t in s['shared_tendon_with']: self.assertIn(t, ids)
-            for k in s['sources']: self.assertIn(k, self.R['sources'])
+            for k in s['sources'] + s.get('sources_v15', []): self.assertIn(k, self.R['sources'])
             self.assertEqual(s['side'], 'right')
 
     def test_joints_follow_from_route(self):

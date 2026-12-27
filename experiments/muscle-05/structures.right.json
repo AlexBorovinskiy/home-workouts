@@ -158,7 +158,14 @@
     "vm",
     "vi"
    ],
-   "notes": []
+   "notes": [
+    "v1.5: direct-head footprint on AIIS ~10.6x19.6 mm (ATZ_IHRF) to 13.4x26.0 mm (RYAN14); superficial anterior proximal tendon (HASS95)"
+   ],
+   "sources_v15": [
+    "RYAN14",
+    "ATZ_IHRF",
+    "HASS95"
+   ]
   },
   {
    "id": "rf_reflected",
@@ -208,7 +215,17 @@
     "rf_direct"
    ],
    "notes": [
-    "single-head variant reported (SP_RF); display both heads only as conditional volumes"
+    "single-head variant reported (SP_RF); display both heads only as conditional volumes",
+    "v1.5 (Lead #8131859217): footprint on lateral ilium / superior acetabulum and capsule, length ~38-48 mm in cadaver series (ATZ_IHRF 38.1 mm; RYAN14 47.7 mm); firmly attached, then a free tendon over the acetabulum (ATZ_IHRF)",
+    "architecture: indirect head continues as the DEEP intramuscular (central) tendon, bipennate; direct head as the SUPERFICIAL anterior tendon, unipennate proximal belly (HASS95); both converge into a common tendon (PTC24)",
+    "variants: inferior/superior aponeurotic expansions ~44-48%; muscle fibres arising already on the free part of the indirect tendon 39.6% (PTC24); a third tendon may exist",
+    "model consequence: under the superficial TFL-sartorius interval the expected deep tissue is RF (direct superficial, reflected deeper and lateral along the acetabular rim) over the capsule/gmin; a single RF profile from AIIS omits the deep central tendon - do NOT close the superficial interval to contact"
+   ],
+   "sources_v15": [
+    "RYAN14",
+    "ATZ_IHRF",
+    "HASS95",
+    "PTC24"
    ]
   },
   {
@@ -1250,6 +1267,10 @@
   "SP_MED": "StatPearls, Medial Thigh Muscles, NBK534775 https://www.ncbi.nlm.nih.gov/books/NBK534775/",
   "SP_TFL": "StatPearls, Tensor Fasciae Latae Muscle, NBK499870 https://www.ncbi.nlm.nih.gov/books/NBK499870/",
   "SP_SART": "StatPearls, Thigh Sartorius Muscle, NBK532889 https://www.ncbi.nlm.nih.gov/books/NBK532889/",
+  "RYAN14": "Ryan JM et al. Origin of the direct and reflected head of the rectus femoris: an anatomic study. Arthroscopy 2014 (12 hips) https://read.qxmd.com/read/24793210",
+  "ATZ_IHRF": "Atzmon R et al. The anatomical properties of the indirect head of the rectus femoris tendon: a cadaveric study (26 hips) https://cris.bgu.ac.il/en/publications/the-anatomical-properties-of-the-indirect-head-of-the-rectus-femo-2/",
+  "HASS95": "Hasselman CT et al. An explanation for various rectus femoris strain injuries using previously undescribed muscle architecture. Am J Sports Med 1995;23:493-9, PMID 7573663 https://pubmed.ncbi.nlm.nih.gov/7573663/",
+  "PTC24": "Surg Radiol Anat 2024, proximal tendinous complex of rectus femoris, 48 hemipelvis https://link.springer.com/article/10.1007/s00276-024-03411-z",
   "TAK14": "Takizawa M et al. Why adductor magnus muscle is large. Scand J Med Sci Sports 2014;24:197-203, PMID 22537037 https://pubmed.ncbi.nlm.nih.gov/22537037/"
  }
 }
