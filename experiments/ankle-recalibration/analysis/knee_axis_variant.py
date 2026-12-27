@@ -4,7 +4,7 @@ the knee centre on the foot axis (hip_ankle_rotation_bound.py, case B). Femur, p
 (knee, patellofemoral and mortise relations unchanged); calcaneus and forefoot stay fixed (support and foot direction unchanged).
 Left side = S R S (export left = S M S exactly). Checks every key: all seven ankle/foot witnesses of chain3.KEYS as signed
 nearest-vertex gaps (gaps.pair_gap convention, negative = penetration). Writes the private variant track and prints aggregates.
-Usage (from experiments/ankle-recalibration): ANKLE_DATA=$PWD/data_sym python3 analysis/knee_axis_variant.py SRC OUT [ALPHA>=0] [W_MM>0]   (env KNEE_AXIS_EPS>0, mm/deg; KNEE_AXIS_DTH>0, deg)
+Usage (from experiments/ankle-recalibration): ANKLE_DATA=$PWD/data_sym python3 analysis/knee_axis_variant.py SRC OUT [ALPHA>=0] [W_MM>0]   (env KNEE_AXIS_EPS>=1e-3 mm/deg; 0<KNEE_AXIS_DTH<=1 deg)
 Geometric diagnostic: the talus-calcaneus rotation is not about the subtalar axis; no force, load, ligament or clinical claim."""
 import hashlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -12,7 +12,7 @@ SRC, OUT = sys.argv[1], sys.argv[2]; ALPHA = float(sys.argv[3]) if len(sys.argv)
 if os.path.exists(OUT): raise SystemExit(f'FAIL: {OUT} exists')
 import math
 EPS = float(os.environ.get('KNEE_AXIS_EPS', '0.5')); DTH = float(os.environ.get('KNEE_AXIS_DTH', '0.1'))
-for nm, v, ok in (('ALPHA', ALPHA, ALPHA >= 0), ('W_MM', WD, WD > 0), ('KNEE_AXIS_EPS', EPS, EPS > 0), ('KNEE_AXIS_DTH', DTH, 0 < DTH <= 1)):
+for nm, v, ok in (('ALPHA', ALPHA, ALPHA >= 0), ('W_MM', WD, WD > 0), ('KNEE_AXIS_EPS', EPS, EPS >= 1e-3), ('KNEE_AXIS_DTH', DTH, 0 < DTH <= 1)):
     if not (math.isfinite(v) and ok): raise SystemExit(f'FAIL: invalid {nm}={v} (Nord #8126397652)')
 sys.argv = [sys.argv[0], SRC]
 src = open(os.path.join(HERE, 'hip_ankle_rotation_bound.py')).read(); exec(compile(src[:src.index('ib = int(')], 'bound', 'exec'))
@@ -49,11 +49,11 @@ D1 = dict(D0); D1['frames'] = out
 D1['mechanism'] = dict(D0['mechanism'], knee_axis_variant=dict(source=os.path.basename(SRC), source_sha256=hashlib.sha256(open(SRC, 'rb').read()).hexdigest(), alpha=ALPHA, ramp_w_mm=WD, eps_mm_per_deg=EPS, probe_deg=DTH,
                        rule='rigid femur+patella+tibia+fibula+talus rotation about hip_centre->talocrural centre; calcaneus/forefoot fixed; left = S R S',
                        note='joints{} angles are those of the source and are not recomputed'))
-json.dump(D1, open(OUT, 'w'))
 dth = np.diff(th) / np.diff(t); m = np.diff(t) > 1e-9
 nz = th[np.abs(th) > 1e-12]; flips = int(np.sum(np.diff(np.sign(nz)) != 0)) if len(nz) > 1 else 0
 print('signed theta min %.3f max %.3f deg; sign changes among nonzero keys %d; max |dtheta/dt| %.1f deg/s; max |step| %.4f deg' % (th.min(), th.max(), flips, np.abs(dth[m]).max(), np.abs(np.diff(th)).max()))
 print('worst gaps (mm, key, t):', {k: (round(v[0], 3), v[1], round(v[2], 3)) for k, v in worst.items()})
 off_b = [o['knee_axis_variant']['knee_offset_before_mm'] for o in out]; off_a = [o['knee_axis_variant']['knee_offset_after_mm'] for o in out]
 print('knee offset lateral of foot axis: before max %.1f mm, after max %.1f mm' % (max(off_b), max(off_a)))
+tmp = OUT + '.tmp'; json.dump(D1, open(tmp, 'w')); os.replace(tmp, OUT)   # written only after the summary (Nord #8127625832)
 print('OUT', OUT, 'sha256', hashlib.sha256(open(OUT, 'rb').read()).hexdigest(), 'bytes', os.path.getsize(OUT))
