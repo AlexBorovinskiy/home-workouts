@@ -18,6 +18,12 @@ SOURCES = {
     'EL_ADM': 'Elsevier Complete Anatomy, Adductor Magnus https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/adductor-magnus/24411',
     'EL_GMIN': 'Elsevier Complete Anatomy, Gluteus Minimus https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/gluteus-minimus-muscle/23974',
     'RP_GLUT': 'Radiopaedia, Gluteal muscles https://www.radiopaedia.org/articles/gluteal-muscles',
+    'SP_ILIO': 'StatPearls, Iliopsoas Muscle, NBK531508 https://www.ncbi.nlm.nih.gov/books/NBK531508/',
+    'SP_FEMTRI': 'StatPearls, Femoral Triangle, NBK541140 https://www.ncbi.nlm.nih.gov/books/NBK541140/',
+    'SP_MED': 'StatPearls, Medial Thigh Muscles, NBK534775 https://www.ncbi.nlm.nih.gov/books/NBK534775/',
+    'SP_TFL': 'StatPearls, Tensor Fasciae Latae Muscle, NBK499870 https://www.ncbi.nlm.nih.gov/books/NBK499870/',
+    'SP_SART': 'StatPearls, Thigh Sartorius Muscle, NBK532889 https://www.ncbi.nlm.nih.gov/books/NBK532889/',
+    'TAK14': 'Takizawa M et al. Why adductor magnus muscle is large. Scand J Med Sci Sports 2014;24:197-203, PMID 22537037 https://pubmed.ncbi.nlm.nih.gov/22537037/',
 }
 
 # Rig segments (rigid bodies of the player) and the bones/soft structures they carry. Tibia and fibula move as ONE segment in the
@@ -28,8 +34,9 @@ SEGMENTS = {
     'femur': ['femur'],
     'patella': ['patella'],
     'leg': ['tibia', 'fibula'],
+    'lumbar_spine': ['lumbar_vertebrae'],   # v1.4: only for the psoas origin; rig segment/joint to be confirmed (Nord/Lead)
 }
-JOINTS = {'hip': ('pelvis', 'femur'), 'knee': ('femur', 'leg'), 'patellofemoral': ('femur', 'patella')}
+JOINTS = {'hip': ('pelvis', 'femur'), 'knee': ('femur', 'leg'), 'patellofemoral': ('femur', 'patella'), 'lumbosacral': ('lumbar_spine', 'pelvis')}
 # Non-joint soft links that carry a route between segments (not bone contacts).
 LINKS = {'patellar_ligament': ('patella', 'leg'), 'iliotibial_tract': ('femur', 'leg')}
 
@@ -119,6 +126,69 @@ STRUCTURES = [
       [('pelvis', 'ischium', 'inferolateral ischial tuberosity'), ('femur', 'femur', 'adductor tubercle of medial femoral condyle')], ['hip'],
       'ischial tuberosity', 'adductor tubercle, medial supracondylar line', 'tibial division of sciatic nerve', ['SP_ADM', 'EL_ADM'],
       notes=['does NOT cross the knee although it ends at the femoral condyle']),
+    # v1.4 (Lead #8130799860, #8129763673): anterior hip / medial thigh neighbours, textbook only, no coordinates
+    S('psoas_major', 'Большая поясничная мышца', 'Psoas major', 'iliopsoas', 'psoas_major',
+      [('lumbar_spine', 'lumbar_vertebrae', 'lumbar vertebrae (T12-L5 per source)'), ('femur', 'femur', 'lesser trochanter (common iliopsoas tendon)')],
+      ['lumbosacral', 'hip'], 'lumbar vertebrae', 'lesser trochanter', 'lumbar plexus L1-L3', ['SP_ILIO', 'SP_ANT'], shared_tendon_with=['iliacus'],
+      notes=['passes deep to the inguinal ligament anterior to the hip joint; lateral floor of the femoral triangle (SP_FEMTRI)',
+             'requires a lumbar segment not yet in this registry rig: route beyond the pelvis is conditional']),
+    S('iliacus', 'Подвздошная мышца', 'Iliacus', 'iliopsoas', 'iliacus',
+      [('pelvis', 'ilium', 'iliac fossa'), ('femur', 'femur', 'lesser trochanter (common iliopsoas tendon)')], ['hip'],
+      'iliac fossa', 'lesser trochanter', 'femoral nerve', ['SP_ILIO', 'SP_ANT'], shared_tendon_with=['psoas_major'],
+      notes=['with psoas major forms the lateral floor of the femoral triangle, anterior to the hip capsule']),
+    S('sartorius', 'Портняжная мышца', 'Sartorius', 'anterior_thigh', 'sartorius',
+      [('pelvis', 'ilium', 'anterior superior iliac spine'), ('leg', 'tibia', 'superomedial tibia (pes anserinus)')], ['hip', 'knee'],
+      'anterior superior iliac spine', 'superomedial tibia via pes anserinus', 'femoral nerve', ['SP_SART', 'SP_ANT'],
+      notes=['most superficial anterior-compartment muscle; lateral border of the femoral triangle']),
+    S('tfl', 'Напрягатель широкой фасции', 'Tensor fasciae latae', 'gluteals', 'tensor_fasciae_latae',
+      [('pelvis', 'ilium', 'anterior superior iliac spine and anterior iliac crest'), ('leg', 'tibia', 'Gerdy tubercle via iliotibial tract')],
+      ['hip', 'knee'], 'ASIS, anterior iliac crest', 'iliotibial tract -> Gerdy tubercle', 'superior gluteal nerve', ['SP_TFL'],
+      notes=['belly usually ends before the greater trochanter; lies between layers of the iliotibial tract (SP_TFL)',
+             'iliotibial tract has no separate label (LINK_CONSTRAINTS): distal part conditional']),
+    S('pectineus', 'Гребенчатая мышца', 'Pectineus', 'adductors', 'pectineus',
+      [('pelvis', 'pubis', 'pectineal line of the superior pubic ramus'), ('femur', 'femur', 'pectineal line, lesser trochanter to linea aspera')],
+      ['hip'], 'pectineal line of pubis', 'pectineal line of femur', 'femoral nerve (variably obturator)', ['SP_MED', 'SP_FEMTRI'],
+      notes=['medial floor of the femoral triangle, medial to iliopsoas']),
+    S('adductor_longus', 'Длинная приводящая мышца', 'Adductor longus', 'adductors', 'adductor_longus',
+      [('pelvis', 'pubis', 'body of pubis'), ('femur', 'femur', 'middle third of linea aspera')], ['hip'],
+      'body of pubis', 'middle third of linea aspera', 'obturator nerve', ['SP_MED', 'SP_FEMTRI'],
+      notes=['medial border of the femoral triangle']),
+    S('adductor_brevis', 'Короткая приводящая мышца', 'Adductor brevis', 'adductors', 'adductor_brevis',
+      [('pelvis', 'pubis', 'body and inferior ramus of pubis'), ('femur', 'femur', 'pectineal line / proximal linea aspera')], ['hip'],
+      'body and inferior ramus of pubis', 'pectineal line and proximal linea aspera', 'obturator nerve', ['SP_MED']),
+    S('gracilis', 'Тонкая мышца', 'Gracilis', 'adductors', 'gracilis',
+      [('pelvis', 'pubis', 'body and inferior ramus of pubis'), ('leg', 'tibia', 'medial proximal tibia (pes anserinus)')], ['hip', 'knee'],
+      'anterior body and inferior ramus of pubis', 'medial proximal tibia via pes anserinus', 'obturator nerve', ['SP_MED']),
+]
+
+NEIGHBOURHOODS = [   # v1.4, textbook only: what a window in a muscle-only model may legitimately show (Lead #8130799860)
+    dict(id='femoral_triangle', sources=['SP_FEMTRI', 'SP_ANT', 'SP_MED'],
+         borders=dict(superior='inguinal ligament (no label/surface)', lateral='sartorius (medial border)', medial='adductor longus'),
+         floor=dict(lateral=['iliacus', 'psoas_major'], medial=['pectineus', 'adductor_longus']),
+         roof='fascia lata (not modelled)', contents_non_muscle=['femoral nerve', 'femoral artery', 'femoral vein', 'lymphatics', 'fat'],
+         rule='a window inside these borders, superficial to the floor, is EXPECTED (non-muscle contents/fat); a window through the '
+              'lateral floor anterior to the hip capsule means MISSING iliopsoas if it is absent from the model, not a TFL/RF route defect'),
+    dict(id='anterolateral_hip', sources=['SP_TFL', 'SP_RF', 'SP_GMIN', 'SP_SART'],
+         layers_superficial_to_deep=['fascia lata / iliotibial tract (not modelled)', 'tfl (lateral), sartorius (medial)',
+                                     'rf_direct (AIIS) and rf_reflected (superior acetabular ridge)', 'gmin anterior fibres, hip capsule'],
+         rule='a window LATERAL to sartorius between tfl, rf and gmin/gmed, all present in the model, points to a route/shape defect of '
+              'those profiles; do not fill it with iliopsoas, which lies medial to sartorius at this level'),
+]
+
+MARKING_CRITERIA = [   # v1.4 (Lead #8129763673): criteria only, no donor data; Anatomy decides on the donor
+    dict(structure='adductor_magnus', sources=['SP_ADM', 'EL_ADM', 'TAK14'],
+         split='at least two profiles: am_adductor (pubic/ischial ramus -> gluteal tuberosity/linea aspera) and am_ischiocondylar '
+               '(ischial tuberosity -> adductor tubercle); optionally AM1 (most proximal portion, architecturally distinct per TAK14)',
+         boundary='by origin (ramus vs tuberosity) and insertion (linea aspera vs adductor tubercle); the adductor hiatus lies between '
+                  'the aponeurotic linea-aspera insertion and the tendon to the adductor tubercle',
+         check='length change per profile separately; the ischiocondylar part lies behind the hip flexion axis and lengthens with '
+               'flexion, the pubofemoral part changes much less (geometric expectation, not a measurement)'),
+    dict(structure='vastus_intermedius', sources=['SP_ANT', 'SP_QUAD'],
+         split='belly vs tendon: belly on anterior/lateral femoral shaft deep to rectus femoris, between vl and vm; tendon = deep layer '
+               'of the quadriceps tendon to the patellar base',
+         boundary='belly ends at the musculotendinous junction proximal to the patellar base; length change of the envelope beyond it is '
+                  'tendon wrapping over the condyles, not belly stretch',
+         check='report belly length and tendon length separately; no part of the belly may enter the intercondylar notch'),
 ]
 
 PATH_PROPOSALS = [   # Claude's proposals for later path work; NOT data and not wired anywhere
@@ -153,7 +223,7 @@ def build():
     return dict(schema='muscle05.registry.v1', side='right', scope='TEXTBOOK_STRUCTURE_ONLY: no coordinates, no donor attachments, no forces',
                 refs=dict(owner='#7881836379', claude='#7882129667', anatomy=['#7882403374', '#7883154190', '#7884772191'], nord='#7882615924'),
                 segments=SEGMENTS, joints={k: list(v) for k, v in JOINTS.items()}, links={k: list(v) for k, v in LINKS.items()}, link_constraints=LINK_CONSTRAINTS, label_inventory=LABEL_INVENTORY,
-                structures=STRUCTURES, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
+                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
 
 
 if __name__ == '__main__':

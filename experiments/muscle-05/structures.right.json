@@ -31,6 +31,9 @@
   "leg": [
    "tibia",
    "fibula"
+  ],
+  "lumbar_spine": [
+   "lumbar_vertebrae"
   ]
  },
  "joints": {
@@ -45,6 +48,10 @@
   "patellofemoral": [
    "femur",
    "patella"
+  ],
+  "lumbosacral": [
+   "lumbar_spine",
+   "pelvis"
   ]
  },
  "links": {
@@ -776,6 +783,426 @@
    "notes": [
     "does NOT cross the knee although it ends at the femoral condyle"
    ]
+  },
+  {
+   "id": "psoas_major",
+   "side": "right",
+   "name_ru": "Большая поясничная мышца",
+   "name_en": "Psoas major",
+   "group": "iliopsoas",
+   "muscle": "psoas_major",
+   "route": [
+    {
+     "segment": "lumbar_spine",
+     "structure": "lumbar_vertebrae",
+     "landmark": "lumbar vertebrae (T12-L5 per source)"
+    },
+    {
+     "segment": "femur",
+     "structure": "femur",
+     "landmark": "lesser trochanter (common iliopsoas tendon)"
+    }
+   ],
+   "joints_crossed": [
+    "lumbosacral",
+    "hip"
+   ],
+   "proximal_textbook": "lumbar vertebrae",
+   "distal_textbook": "lesser trochanter",
+   "innervation_textbook": "lumbar plexus L1-L3",
+   "sources": [
+    "SP_ILIO",
+    "SP_ANT"
+   ],
+   "status": {
+    "shape_source": "UNKNOWN",
+    "proximal_attachment_donor": "UNKNOWN",
+    "distal_attachment_donor": "UNKNOWN",
+    "path_donor": "UNKNOWN",
+    "force_calculation": "not_available",
+    "activation_display": "forbidden_from_length"
+   },
+   "anatomy_candidates": [],
+   "shared_tendon_with": [
+    "iliacus"
+   ],
+   "notes": [
+    "passes deep to the inguinal ligament anterior to the hip joint; lateral floor of the femoral triangle (SP_FEMTRI)",
+    "requires a lumbar segment not yet in this registry rig: route beyond the pelvis is conditional"
+   ]
+  },
+  {
+   "id": "iliacus",
+   "side": "right",
+   "name_ru": "Подвздошная мышца",
+   "name_en": "Iliacus",
+   "group": "iliopsoas",
+   "muscle": "iliacus",
+   "route": [
+    {
+     "segment": "pelvis",
+     "structure": "ilium",
+     "landmark": "iliac fossa"
+    },
+    {
+     "segment": "femur",
+     "structure": "femur",
+     "landmark": "lesser trochanter (common iliopsoas tendon)"
+    }
+   ],
+   "joints_crossed": [
+    "hip"
+   ],
+   "proximal_textbook": "iliac fossa",
+   "distal_textbook": "lesser trochanter",
+   "innervation_textbook": "femoral nerve",
+   "sources": [
+    "SP_ILIO",
+    "SP_ANT"
+   ],
+   "status": {
+    "shape_source": "UNKNOWN",
+    "proximal_attachment_donor": "UNKNOWN",
+    "distal_attachment_donor": "UNKNOWN",
+    "path_donor": "UNKNOWN",
+    "force_calculation": "not_available",
+    "activation_display": "forbidden_from_length"
+   },
+   "anatomy_candidates": [],
+   "shared_tendon_with": [
+    "psoas_major"
+   ],
+   "notes": [
+    "with psoas major forms the lateral floor of the femoral triangle, anterior to the hip capsule"
+   ]
+  },
+  {
+   "id": "sartorius",
+   "side": "right",
+   "name_ru": "Портняжная мышца",
+   "name_en": "Sartorius",
+   "group": "anterior_thigh",
+   "muscle": "sartorius",
+   "route": [
+    {
+     "segment": "pelvis",
+     "structure": "ilium",
+     "landmark": "anterior superior iliac spine"
+    },
+    {
+     "segment": "leg",
+     "structure": "tibia",
+     "landmark": "superomedial tibia (pes anserinus)"
+    }
+   ],
+   "joints_crossed": [
+    "hip",
+    "knee"
+   ],
+   "proximal_textbook": "anterior superior iliac spine",
+   "distal_textbook": "superomedial tibia via pes anserinus",
+   "innervation_textbook": "femoral nerve",
+   "sources": [
+    "SP_SART",
+    "SP_ANT"
+   ],
+   "status": {
+    "shape_source": "UNKNOWN",
+    "proximal_attachment_donor": "UNKNOWN",
+    "distal_attachment_donor": "UNKNOWN",
+    "path_donor": "UNKNOWN",
+    "force_calculation": "not_available",
+    "activation_display": "forbidden_from_length"
+   },
+   "anatomy_candidates": [],
+   "shared_tendon_with": [],
+   "notes": [
+    "most superficial anterior-compartment muscle; lateral border of the femoral triangle"
+   ]
+  },
+  {
+   "id": "tfl",
+   "side": "right",
+   "name_ru": "Напрягатель широкой фасции",
+   "name_en": "Tensor fasciae latae",
+   "group": "gluteals",
+   "muscle": "tensor_fasciae_latae",
+   "route": [
+    {
+     "segment": "pelvis",
+     "structure": "ilium",
+     "landmark": "anterior superior iliac spine and anterior iliac crest"
+    },
+    {
+     "segment": "leg",
+     "structure": "tibia",
+     "landmark": "Gerdy tubercle via iliotibial tract"
+    }
+   ],
+   "joints_crossed": [
+    "hip",
+    "knee"
+   ],
+   "proximal_textbook": "ASIS, anterior iliac crest",
+   "distal_textbook": "iliotibial tract -> Gerdy tubercle",
+   "innervation_textbook": "superior gluteal nerve",
+   "sources": [
+    "SP_TFL"
+   ],
+   "status": {
+    "shape_source": "UNKNOWN",
+    "proximal_attachment_donor": "UNKNOWN",
+    "distal_attachment_donor": "UNKNOWN",
+    "path_donor": "UNKNOWN",
+    "force_calculation": "not_available",
+    "activation_display": "forbidden_from_length"
+   },
+   "anatomy_candidates": [],
+   "shared_tendon_with": [],
+   "notes": [
+    "belly usually ends before the greater trochanter; lies between layers of the iliotibial tract (SP_TFL)",
+    "iliotibial tract has no separate label (LINK_CONSTRAINTS): distal part conditional"
+   ]
+  },
+  {
+   "id": "pectineus",
+   "side": "right",
+   "name_ru": "Гребенчатая мышца",
+   "name_en": "Pectineus",
+   "group": "adductors",
+   "muscle": "pectineus",
+   "route": [
+    {
+     "segment": "pelvis",
+     "structure": "pubis",
+     "landmark": "pectineal line of the superior pubic ramus"
+    },
+    {
+     "segment": "femur",
+     "structure": "femur",
+     "landmark": "pectineal line, lesser trochanter to linea aspera"
+    }
+   ],
+   "joints_crossed": [
+    "hip"
+   ],
+   "proximal_textbook": "pectineal line of pubis",
+   "distal_textbook": "pectineal line of femur",
+   "innervation_textbook": "femoral nerve (variably obturator)",
+   "sources": [
+    "SP_MED",
+    "SP_FEMTRI"
+   ],
+   "status": {
+    "shape_source": "UNKNOWN",
+    "proximal_attachment_donor": "UNKNOWN",
+    "distal_attachment_donor": "UNKNOWN",
+    "path_donor": "UNKNOWN",
+    "force_calculation": "not_available",
+    "activation_display": "forbidden_from_length"
+   },
+   "anatomy_candidates": [],
+   "shared_tendon_with": [],
+   "notes": [
+    "medial floor of the femoral triangle, medial to iliopsoas"
+   ]
+  },
+  {
+   "id": "adductor_longus",
+   "side": "right",
+   "name_ru": "Длинная приводящая мышца",
+   "name_en": "Adductor longus",
+   "group": "adductors",
+   "muscle": "adductor_longus",
+   "route": [
+    {
+     "segment": "pelvis",
+     "structure": "pubis",
+     "landmark": "body of pubis"
+    },
+    {
+     "segment": "femur",
+     "structure": "femur",
+     "landmark": "middle third of linea aspera"
+    }
+   ],
+   "joints_crossed": [
+    "hip"
+   ],
+   "proximal_textbook": "body of pubis",
+   "distal_textbook": "middle third of linea aspera",
+   "innervation_textbook": "obturator nerve",
+   "sources": [
+    "SP_MED",
+    "SP_FEMTRI"
+   ],
+   "status": {
+    "shape_source": "UNKNOWN",
+    "proximal_attachment_donor": "UNKNOWN",
+    "distal_attachment_donor": "UNKNOWN",
+    "path_donor": "UNKNOWN",
+    "force_calculation": "not_available",
+    "activation_display": "forbidden_from_length"
+   },
+   "anatomy_candidates": [],
+   "shared_tendon_with": [],
+   "notes": [
+    "medial border of the femoral triangle"
+   ]
+  },
+  {
+   "id": "adductor_brevis",
+   "side": "right",
+   "name_ru": "Короткая приводящая мышца",
+   "name_en": "Adductor brevis",
+   "group": "adductors",
+   "muscle": "adductor_brevis",
+   "route": [
+    {
+     "segment": "pelvis",
+     "structure": "pubis",
+     "landmark": "body and inferior ramus of pubis"
+    },
+    {
+     "segment": "femur",
+     "structure": "femur",
+     "landmark": "pectineal line / proximal linea aspera"
+    }
+   ],
+   "joints_crossed": [
+    "hip"
+   ],
+   "proximal_textbook": "body and inferior ramus of pubis",
+   "distal_textbook": "pectineal line and proximal linea aspera",
+   "innervation_textbook": "obturator nerve",
+   "sources": [
+    "SP_MED"
+   ],
+   "status": {
+    "shape_source": "UNKNOWN",
+    "proximal_attachment_donor": "UNKNOWN",
+    "distal_attachment_donor": "UNKNOWN",
+    "path_donor": "UNKNOWN",
+    "force_calculation": "not_available",
+    "activation_display": "forbidden_from_length"
+   },
+   "anatomy_candidates": [],
+   "shared_tendon_with": [],
+   "notes": []
+  },
+  {
+   "id": "gracilis",
+   "side": "right",
+   "name_ru": "Тонкая мышца",
+   "name_en": "Gracilis",
+   "group": "adductors",
+   "muscle": "gracilis",
+   "route": [
+    {
+     "segment": "pelvis",
+     "structure": "pubis",
+     "landmark": "body and inferior ramus of pubis"
+    },
+    {
+     "segment": "leg",
+     "structure": "tibia",
+     "landmark": "medial proximal tibia (pes anserinus)"
+    }
+   ],
+   "joints_crossed": [
+    "hip",
+    "knee"
+   ],
+   "proximal_textbook": "anterior body and inferior ramus of pubis",
+   "distal_textbook": "medial proximal tibia via pes anserinus",
+   "innervation_textbook": "obturator nerve",
+   "sources": [
+    "SP_MED"
+   ],
+   "status": {
+    "shape_source": "UNKNOWN",
+    "proximal_attachment_donor": "UNKNOWN",
+    "distal_attachment_donor": "UNKNOWN",
+    "path_donor": "UNKNOWN",
+    "force_calculation": "not_available",
+    "activation_display": "forbidden_from_length"
+   },
+   "anatomy_candidates": [],
+   "shared_tendon_with": [],
+   "notes": []
+  }
+ ],
+ "neighbourhoods": [
+  {
+   "id": "femoral_triangle",
+   "sources": [
+    "SP_FEMTRI",
+    "SP_ANT",
+    "SP_MED"
+   ],
+   "borders": {
+    "superior": "inguinal ligament (no label/surface)",
+    "lateral": "sartorius (medial border)",
+    "medial": "adductor longus"
+   },
+   "floor": {
+    "lateral": [
+     "iliacus",
+     "psoas_major"
+    ],
+    "medial": [
+     "pectineus",
+     "adductor_longus"
+    ]
+   },
+   "roof": "fascia lata (not modelled)",
+   "contents_non_muscle": [
+    "femoral nerve",
+    "femoral artery",
+    "femoral vein",
+    "lymphatics",
+    "fat"
+   ],
+   "rule": "a window inside these borders, superficial to the floor, is EXPECTED (non-muscle contents/fat); a window through the lateral floor anterior to the hip capsule means MISSING iliopsoas if it is absent from the model, not a TFL/RF route defect"
+  },
+  {
+   "id": "anterolateral_hip",
+   "sources": [
+    "SP_TFL",
+    "SP_RF",
+    "SP_GMIN",
+    "SP_SART"
+   ],
+   "layers_superficial_to_deep": [
+    "fascia lata / iliotibial tract (not modelled)",
+    "tfl (lateral), sartorius (medial)",
+    "rf_direct (AIIS) and rf_reflected (superior acetabular ridge)",
+    "gmin anterior fibres, hip capsule"
+   ],
+   "rule": "a window LATERAL to sartorius between tfl, rf and gmin/gmed, all present in the model, points to a route/shape defect of those profiles; do not fill it with iliopsoas, which lies medial to sartorius at this level"
+  }
+ ],
+ "marking_criteria": [
+  {
+   "structure": "adductor_magnus",
+   "sources": [
+    "SP_ADM",
+    "EL_ADM",
+    "TAK14"
+   ],
+   "split": "at least two profiles: am_adductor (pubic/ischial ramus -> gluteal tuberosity/linea aspera) and am_ischiocondylar (ischial tuberosity -> adductor tubercle); optionally AM1 (most proximal portion, architecturally distinct per TAK14)",
+   "boundary": "by origin (ramus vs tuberosity) and insertion (linea aspera vs adductor tubercle); the adductor hiatus lies between the aponeurotic linea-aspera insertion and the tendon to the adductor tubercle",
+   "check": "length change per profile separately; the ischiocondylar part lies behind the hip flexion axis and lengthens with flexion, the pubofemoral part changes much less (geometric expectation, not a measurement)"
+  },
+  {
+   "structure": "vastus_intermedius",
+   "sources": [
+    "SP_ANT",
+    "SP_QUAD"
+   ],
+   "split": "belly vs tendon: belly on anterior/lateral femoral shaft deep to rectus femoris, between vl and vm; tendon = deep layer of the quadriceps tendon to the patellar base",
+   "boundary": "belly ends at the musculotendinous junction proximal to the patellar base; length change of the envelope beyond it is tendon wrapping over the condyles, not belly stretch",
+   "check": "report belly length and tendon length separately; no part of the belly may enter the intercondylar notch"
   }
  ],
  "path_proposals": [
@@ -817,6 +1244,12 @@
   "EL_BFSH": "Elsevier Complete Anatomy, Short Head of Biceps Femoris https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/short-head-of-biceps-femoris/20384",
   "EL_ADM": "Elsevier Complete Anatomy, Adductor Magnus https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/adductor-magnus/24411",
   "EL_GMIN": "Elsevier Complete Anatomy, Gluteus Minimus https://www.elsevier.com/resources/anatomy/muscular-system/muscles-of-lower-limb/gluteus-minimus-muscle/23974",
-  "RP_GLUT": "Radiopaedia, Gluteal muscles https://www.radiopaedia.org/articles/gluteal-muscles"
+  "RP_GLUT": "Radiopaedia, Gluteal muscles https://www.radiopaedia.org/articles/gluteal-muscles",
+  "SP_ILIO": "StatPearls, Iliopsoas Muscle, NBK531508 https://www.ncbi.nlm.nih.gov/books/NBK531508/",
+  "SP_FEMTRI": "StatPearls, Femoral Triangle, NBK541140 https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+  "SP_MED": "StatPearls, Medial Thigh Muscles, NBK534775 https://www.ncbi.nlm.nih.gov/books/NBK534775/",
+  "SP_TFL": "StatPearls, Tensor Fasciae Latae Muscle, NBK499870 https://www.ncbi.nlm.nih.gov/books/NBK499870/",
+  "SP_SART": "StatPearls, Thigh Sartorius Muscle, NBK532889 https://www.ncbi.nlm.nih.gov/books/NBK532889/",
+  "TAK14": "Takizawa M et al. Why adductor magnus muscle is large. Scand J Med Sci Sports 2014;24:197-203, PMID 22537037 https://pubmed.ncbi.nlm.nih.gov/22537037/"
  }
 }

@@ -34,9 +34,18 @@ class Registry(unittest.TestCase):
     def test_owner_first_queue_complete(self):
         need = {'rectus_femoris', 'vastus_lateralis', 'vastus_medialis', 'vastus_intermedius', 'biceps_femoris', 'semitendinosus',
                 'semimembranosus', 'gluteus_maximus', 'gluteus_medius', 'gluteus_minimus', 'adductor_magnus'}
-        self.assertEqual({s['muscle'] for s in self.R['structures']}, need)
+        self.assertTrue(need <= {s['muscle'] for s in self.R['structures']})   # v1.4 adds neighbours; owner-first queue kept
         bf = {s['id'] for s in self.R['structures'] if s['muscle'] == 'biceps_femoris'}
         self.assertEqual(bf, {'bf_long', 'bf_short'})     # owner: long and short heads distinguishable
+
+    def test_v14_neighbourhoods_resolve(self):
+        ids = {s['id'] for s in self.R['structures']}
+        for n in self.R['neighbourhoods']:
+            for k in n['sources']: self.assertIn(k, self.R['sources'])
+            for side in n.get('floor', {}).values():
+                for x in side: self.assertIn(x, ids)
+        for c in self.R['marking_criteria']:
+            for k in c['sources']: self.assertIn(k, self.R['sources'])
 
     def test_ids_unique_refs_resolve(self):
         ids = [s['id'] for s in self.R['structures']]; self.assertEqual(len(ids), len(set(ids)))
@@ -71,7 +80,7 @@ class Registry(unittest.TestCase):
 
     def test_biarticular_set(self):
         bi = {s['id'] for s in self.R['structures'] if set(s['joints_crossed']) == {'hip', 'knee'}}
-        self.assertEqual(bi, {'rf_direct', 'rf_reflected', 'bf_long', 'st', 'sm'})
+        self.assertEqual(bi, {'rf_direct', 'rf_reflected', 'bf_long', 'st', 'sm', 'sartorius', 'gracilis', 'tfl'})   # v1.4: textbook biarticular neighbours (TFL via iliotibial tract)
 
     def test_nothing_donor_or_force(self):
         def keys(o):
