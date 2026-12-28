@@ -119,15 +119,19 @@ def polyline_separation(P, Q, tol=1e-9):
 
 def fan_validity(S, frames, rel_mag=1e-2):
     """S: (T, R, U, 3) fan rows (origin->insertion). A fan converges, so neighbouring rows may nearly meet at
-    the insertion: instead of per-pair width we test (a) folding: sheet normals keep the sign of the frame's
-    mean normal wherever |n| is not degenerate (> rel_mag x median), and (b) rows r and r+1 never cross in
+    the insertion: instead of per-pair width we test (a) folding: no normal reversal between adjacent cells
+    wherever |n| is not degenerate (> rel_mag x median), and (b) rows r and r+1 never cross in
     their interior (segment test along the row direction, excluding the shared insertion end)."""
     probs = []
     for t in frames:
         st = S[t]; du = np.gradient(st, axis=1); dr = np.gradient(st, axis=0)
-        n = np.cross(du, dr); mag = np.linalg.norm(n, axis=-1); m = n.reshape(-1, 3).sum(0)
+        n = np.cross(du, dr); mag = np.linalg.norm(n, axis=-1)
         ok = mag > rel_mag * np.median(mag)
-        flips = int(((np.einsum('rui,i->ru', n, m) <= 0) & ok).sum())
+        # local test: a fold reverses the normal between adjacent cells (curved sheets that wrap a surface are
+        # allowed to turn their normal gradually, so no comparison with a global mean normal)
+        f1 = (np.einsum('rui,rui->ru', n[1:], n[:-1]) <= 0) & ok[1:] & ok[:-1]
+        f2 = (np.einsum('rui,rui->ru', n[:, 1:], n[:, :-1]) <= 0) & ok[:, 1:] & ok[:, :-1]
+        flips = int(f1.sum() + f2.sum())
         if flips: probs.append(f'frame {t}: fan folds ({flips} normals flipped)')
         for r in range(st.shape[0] - 1):
             P, Q = st[r, :-1], st[r + 1, :-1]                     # drop insertion end

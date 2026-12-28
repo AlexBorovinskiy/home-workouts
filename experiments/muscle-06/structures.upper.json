@@ -1,6 +1,6 @@
 {
  "registry": "MUSCLE-06",
- "version": "1.6",
+ "version": "1.7",
  "scope": "above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)",
  "rules": "textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters",
  "vocabulary": {
@@ -2092,8 +2092,52 @@
    "latissimus over serratus anterior (inferior part)",
    "pectoralis major over pectoralis minor"
   ],
+  "deltoid": {
+   "spec": {
+    "name": "deltoid",
+    "origins": [
+     [
+      "clavicle",
+      "lateral_third_a"
+     ],
+     [
+      "clavicle",
+      "lateral_third_b"
+     ],
+     [
+      "scapula",
+      "acromion_a"
+     ],
+     [
+      "scapula",
+      "acromion_b"
+     ],
+     [
+      "scapula",
+      "spine_a"
+     ],
+     [
+      "scapula",
+      "spine_b"
+     ]
+    ],
+    "insertion": [
+     "humerus",
+     "deltoid_tuberosity"
+    ],
+    "sphere_key": [
+     "humerus",
+     "head_wrap_sphere"
+    ],
+    "wrap_dir_key": [
+     "humerus",
+     "lateral_axis"
+    ],
+    "note": "clavicular, acromial and spinal parts as one wrapped fan; split into parts after Anatomy review"
+   },
+   "status": "experimental wrapped fan over a humeral-head sphere; sphere and lateral axis must come from masks"
+  },
   "not_built": [
-   "deltoid (needs wrapping over the humeral head)",
    "levator scapulae, trapezius descending, rhomboid minor (need C1-C7/occiput slots)"
   ]
  },
