@@ -1,6 +1,6 @@
 {
  "registry": "MUSCLE-06",
- "version": "1.8",
+ "version": "1.9",
  "scope": "above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)",
  "rules": "textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters",
  "vocabulary": {
@@ -2281,6 +2281,154 @@
    "latissimus over serratus anterior (inferior part)",
    "pectoralis major over pectoralis minor"
   ],
+  "rotator_cuff": {
+   "specs": [
+    {
+     "name": "supraspinatus",
+     "origins": [
+      [
+       "scapula",
+       "supraspinous_fossa_a"
+      ],
+      [
+       "scapula",
+       "supraspinous_fossa_b"
+      ],
+      [
+       "scapula",
+       "supraspinous_fossa_c"
+      ],
+      [
+       "scapula",
+       "supraspinous_fossa_d"
+      ]
+     ],
+     "insertion": [
+      "humerus",
+      "greater_tubercle_superior"
+     ],
+     "wrap_dir_key": [
+      "humerus",
+      "superior_axis"
+     ]
+    },
+    {
+     "name": "infraspinatus",
+     "origins": [
+      [
+       "scapula",
+       "infraspinous_fossa_a"
+      ],
+      [
+       "scapula",
+       "infraspinous_fossa_b"
+      ],
+      [
+       "scapula",
+       "infraspinous_fossa_c"
+      ],
+      [
+       "scapula",
+       "infraspinous_fossa_d"
+      ],
+      [
+       "scapula",
+       "infraspinous_fossa_e"
+      ]
+     ],
+     "insertion": [
+      "humerus",
+      "greater_tubercle_middle"
+     ],
+     "wrap_dir_key": [
+      "humerus",
+      "posterior_axis"
+     ]
+    },
+    {
+     "name": "teres_minor",
+     "origins": [
+      [
+       "scapula",
+       "lateral_border_upper_a"
+      ],
+      [
+       "scapula",
+       "lateral_border_upper_b"
+      ],
+      [
+       "scapula",
+       "lateral_border_upper_c"
+      ]
+     ],
+     "insertion": [
+      "humerus",
+      "greater_tubercle_inferior"
+     ],
+     "wrap_dir_key": [
+      "humerus",
+      "posterior_axis"
+     ]
+    },
+    {
+     "name": "subscapularis",
+     "origins": [
+      [
+       "scapula",
+       "subscapular_fossa_a"
+      ],
+      [
+       "scapula",
+       "subscapular_fossa_b"
+      ],
+      [
+       "scapula",
+       "subscapular_fossa_c"
+      ],
+      [
+       "scapula",
+       "subscapular_fossa_d"
+      ],
+      [
+       "scapula",
+       "subscapular_fossa_e"
+      ]
+     ],
+     "insertion": [
+      "humerus",
+      "lesser_tubercle"
+     ],
+     "wrap_dir_key": [
+      "humerus",
+      "anterior_axis"
+     ]
+    },
+    {
+     "name": "teres_major",
+     "origins": [
+      [
+       "scapula",
+       "inferior_angle_a"
+      ],
+      [
+       "scapula",
+       "inferior_angle_b"
+      ],
+      [
+       "scapula",
+       "inferior_angle_c"
+      ]
+     ],
+     "insertion": [
+      "humerus",
+      "medial_lip_intertubercular"
+     ],
+     "wrap_dir_key": null,
+     "note": "usually no head contact: straight fan unless the path hits the sphere"
+    }
+   ],
+   "status": "experimental wrapped fans sharing the head sphere; wrap sides superior/posterior/anterior from masks"
+  },
   "deltoid": {
    "spec": {
     "name": "deltoid",

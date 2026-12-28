@@ -126,7 +126,7 @@ def build():
     used = {j for r in REGIONS.values() for _, i, _ in r['items'] if i for j in (i if isinstance(i, list) else [i])}
     missing_vocab_id = [(reg, name) for reg, r in REGIONS.items() for name, i, _ in r['items'] if i is None]
     return dict(
-        registry='MUSCLE-06', version='1.8', scope='above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)',
+        registry='MUSCLE-06', version='1.9', scope='above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)',
         rules='textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters',
         vocabulary=dict(path='anatomy-rigged/assets/muscles.json@origin/main', sha256=hashlib.sha256(raw).hexdigest(), upper_ids=len(vocab_upper)),
         sources=SOURCES, regions=REGIONS, bone_sources=BONE_SOURCES, bone_binding=BONE_BINDING,
@@ -134,6 +134,7 @@ def build():
                                 required_keys_R=[list(k) for k in spine_param.required_keys('R')], status='synthetic-tested generator, display paths, attachments not_confirmed'),
         group2_3_fans=dict(specs=fan_param.fan_specs(), required_keys_R=[list(k) for k in fan_param.required_keys('R')],
                            layering_needed=['trapezius over rhomboids', 'latissimus over serratus anterior (inferior part)', 'pectoralis major over pectoralis minor'],
+                           rotator_cuff=dict(specs=wrap_param.ROTATOR_CUFF, status='experimental wrapped fans sharing the head sphere; wrap sides superior/posterior/anterior from masks'),
                            deltoid=dict(spec=wrap_param.DELTOID, status='experimental wrapped fan over a humeral-head sphere; sphere and lateral axis must come from masks'),
                            not_built=['pectoralis major bilaminar twisted insertion: a single fan cannot represent the fold, needs two laminae']),
         group2_3=dict(landmarks=group2_candidates.LANDMARKS, slots=group2_candidates.slot_status(), status='textbook candidates; C1-C7 120-126, sternum 159, occiput = zone on skull 134, jaw 133 forbidden (Lead #8153592363)'),

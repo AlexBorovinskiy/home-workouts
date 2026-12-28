@@ -68,3 +68,29 @@ DELTOID = dict(name='deltoid', origins=[('clavicle', 'lateral_third_a'), ('clavi
                                         ('scapula', 'acromion_b'), ('scapula', 'spine_a'), ('scapula', 'spine_b')],
                insertion=('humerus', 'deltoid_tuberosity'), sphere_key=('humerus', 'head_wrap_sphere'), wrap_dir_key=('humerus', 'lateral_axis'),
                note='clavicular, acromial and spinal parts as one wrapped fan; split into parts after Anatomy review')
+
+# Rotator cuff + teres major (Trainer #8148193616 group 4). Each wraps the same head sphere on its own side;
+# wrap side is a direction in the humerus frame supplied with the masks (superior / posterior / anterior).
+ROTATOR_CUFF = [
+    dict(name='supraspinatus', origins=[('scapula', f'supraspinous_fossa_{i}') for i in 'abcd'],
+         insertion=('humerus', 'greater_tubercle_superior'), wrap_dir_key=('humerus', 'superior_axis')),
+    dict(name='infraspinatus', origins=[('scapula', f'infraspinous_fossa_{i}') for i in 'abcde'],
+         insertion=('humerus', 'greater_tubercle_middle'), wrap_dir_key=('humerus', 'posterior_axis')),
+    dict(name='teres_minor', origins=[('scapula', f'lateral_border_upper_{i}') for i in 'abc'],
+         insertion=('humerus', 'greater_tubercle_inferior'), wrap_dir_key=('humerus', 'posterior_axis')),
+    dict(name='subscapularis', origins=[('scapula', f'subscapular_fossa_{i}') for i in 'abcde'],
+         insertion=('humerus', 'lesser_tubercle'), wrap_dir_key=('humerus', 'anterior_axis')),
+    dict(name='teres_major', origins=[('scapula', f'inferior_angle_{i}') for i in 'abc'],
+         insertion=('humerus', 'medial_lip_intertubercular'), wrap_dir_key=None, note='usually no head contact: straight fan unless the path hits the sphere'),
+]
+
+def build_cuff(binding, patches, side, sphere, axes_local):
+    """axes_local: {'superior_axis': v, 'posterior_axis': v, 'anterior_axis': v} in the humerus frame."""
+    out, bad = {}, []
+    for sp in ROTATOR_CUFF:
+        need = [key(b, r, side) for b, r in sp['origins']] + [key(*sp['insertion'], side)]
+        if any(k not in patches for k in need): bad.append(sp['name']); continue
+        wd = None if sp['wrap_dir_key'] is None else axes_local[sp['wrap_dir_key'][1]]
+        try: out[sp['name']] = wrapped_fan(binding, sp['origins'], sp['insertion'], side, patches, sphere, wrap_dir_local=wd)
+        except BandInvalid as e: bad.append(f"{sp['name']} INVALID: {e}")
+    return out, bad
