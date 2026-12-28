@@ -299,9 +299,11 @@ def coverage_axes():
 
 GMAX_ATTACHMENT_PATHS = dict(   # candidate ordered paths for the differentiating tests of #8155035123 (Trainer #8155908366 asks Anatomy to define)
     status='Anatomy #8156445288: Anetai et al. 2025 (DOI 10.1038/s41598-025-05361-x, = PMC12214855) as preferred EXPERIMENTAL structural hypothesis, not donor truth; alternative kept if donor evidence conflicts; no coordinates or thresholds',
+    topology_status='Anatomy #8158111105: ACCEPT qualitative topology with the GMed fascia origin added; footprints, soft origins, paths, parameters UNKNOWN',
+    tool_checks=['Lead #8158390810: point_tri_dist agreed with all 108 Anatomy measurements within 0.0001 mm; first real runs C86/C105 (aggregates in #8158390810, #8158683970)'],
     tool='gmax_tests.py: origin_continuity (bone segments measured, soft segments UNKNOWN) and normal_coverage (local bins, no global fraction); run privately by Lead/Nord on Anatomy masks',
     sources=['PMC12214855 (25 fixed elderly donors; division not histologically confirmed)', 'SP_GMAX'],
-    origin_path_superior_portion=['pelvis: posterior gluteal line / posterior part of the iliac crest (bone)', 'thoracolumbar fascia / erector spinae aponeurosis (soft)',
+    origin_path_superior_portion=['pelvis: posterior gluteal line / posterior part of the iliac crest (bone)', 'gluteus medius fascia (soft, separate fibrous origin; Anatomy #8158111105, Barker et al. 2014 DOI 10.1002/ca.22233; not attachment across the whole GMed)', 'thoracolumbar fascia / erector spinae aponeurosis (soft)',
                                   'sacrum: dorsal-lateral surface (bone)', 'posterior sacroiliac ligament (soft)', 'sacrotuberous ligament, upper half (soft)'],
     origin_path_inferior_portion=['sacrum: lower dorsal-lateral part (bone)', 'coccyx: lateral margin (bone)', 'sacrotuberous ligament, middle-lower part (soft)'],
     insertion_targets=['superior portion: plate-like distal tendon mostly to the gluteal tuberosity of the femur (bone), remainder to the iliotibial tract (soft)',
