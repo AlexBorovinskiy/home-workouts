@@ -1,6 +1,6 @@
 {
  "registry": "MUSCLE-06",
- "version": "2.0",
+ "version": "2.1",
  "scope": "above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)",
  "rules": "textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters",
  "vocabulary": {
@@ -2735,6 +2735,171 @@
    "elbow cylinder (centre, axis, radius, anterior/posterior directions) in the humerus frame from masks"
   ],
   "status": "experimental; synthetic 90 deg elbow flexion; tuberosity/olecranon points need Anatomy (Lead #8154189636)"
+ },
+ "group5b_forearm": {
+  "bands": [
+   {
+    "name": "brachioradialis",
+    "path": [
+     [
+      "humerus",
+      "lateral_supracondylar"
+     ],
+     [
+      "radius",
+      "mid_lateral"
+     ],
+     [
+      "radius",
+      "styloid"
+     ]
+    ],
+    "note": "radius mid via point: display"
+   },
+   {
+    "name": "pronator_teres.humeral",
+    "path": [
+     [
+      "humerus",
+      "medial_epicondyle"
+     ],
+     [
+      "radius",
+      "lateral_mid"
+     ]
+    ]
+   }
+  ],
+  "radius_wrapped": [
+   {
+    "name": "supinator.ulnar",
+    "origins": [
+     [
+      "ulna",
+      "supinator_crest_a"
+     ],
+     [
+      "ulna",
+      "supinator_crest_b"
+     ],
+     [
+      "ulna",
+      "supinator_crest_c"
+     ]
+    ],
+    "insertion": [
+     "radius",
+     "proximal_shaft"
+    ],
+    "wrap": "posterior_lateral",
+    "note": "deep (ulnar) part wraps the radius"
+   },
+   {
+    "name": "supinator.humeral",
+    "origins": [
+     [
+      "humerus",
+      "lateral_epicondyle_sup"
+     ]
+    ],
+    "insertion": [
+     "radius",
+     "proximal_lateral"
+    ],
+    "wrap": "posterior_lateral",
+    "per_point": true,
+    "note": "superficial part, separate layer; winds round the radius in pronation"
+   },
+   {
+    "name": "pronator_quadratus",
+    "origins": [
+     [
+      "ulna",
+      "distal_anterior_a"
+     ],
+     [
+      "ulna",
+      "distal_anterior_b"
+     ],
+     [
+      "ulna",
+      "distal_anterior_c"
+     ]
+    ],
+    "insertion": [
+     "radius",
+     "distal_anterior"
+    ],
+    "wrap": "anterior"
+   }
+  ],
+  "required_keys_R": [
+   [
+    "humerus_R",
+    "lateral_epicondyle_sup"
+   ],
+   [
+    "humerus_R",
+    "lateral_supracondylar"
+   ],
+   [
+    "humerus_R",
+    "medial_epicondyle"
+   ],
+   [
+    "radius_R",
+    "distal_anterior"
+   ],
+   [
+    "radius_R",
+    "lateral_mid"
+   ],
+   [
+    "radius_R",
+    "mid_lateral"
+   ],
+   [
+    "radius_R",
+    "proximal_lateral"
+   ],
+   [
+    "radius_R",
+    "proximal_shaft"
+   ],
+   [
+    "radius_R",
+    "styloid"
+   ],
+   [
+    "ulna_R",
+    "distal_anterior_a"
+   ],
+   [
+    "ulna_R",
+    "distal_anterior_b"
+   ],
+   [
+    "ulna_R",
+    "distal_anterior_c"
+   ],
+   [
+    "ulna_R",
+    "supinator_crest_a"
+   ],
+   [
+    "ulna_R",
+    "supinator_crest_b"
+   ],
+   [
+    "ulna_R",
+    "supinator_crest_c"
+   ]
+  ],
+  "needs": [
+   "radius cylinder (centre, axis, radius, anterior/posterior-lateral directions) in the radius frame",
+   "carpal/metacarpal/phalanx slots for wrist and finger muscles"
+  ],
+  "status": "experimental; synthetic 70 deg pronation + C-like fixed radius; C does not exercise pronation (Lead #8154652940)"
  },
  "group2_3": {
   "landmarks": {

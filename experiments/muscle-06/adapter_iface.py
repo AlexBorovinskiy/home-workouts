@@ -50,7 +50,11 @@ def sha256_names(names):
 class Binding:
     """Track hash alone is not enough: on C the pelvis halves 127/128 carry identical matrices, so a
     label swap leaves the track SHA unchanged. Binding therefore also pins the named slot order."""
-    def __init__(self, track, slot_names, expected_names_sha=None, expected_track_sha=None):
+    def __init__(self, track, slot_names, expected_names_sha=None, expected_track_sha=None, aliases=None, expected_index=None):
+        """slot_names: the source names in bank order (e.g. from slots.json, unchanged). aliases: short name ->
+        full source name (Lead #8154652940: QL code uses short names like 'hip_R', 'L3'). expected_index: short
+        name -> index the alias must land on (slots_group1.SLOTS by default); a mismatch, e.g. a side swap in the
+        alias table, raises instead of silently binding the wrong bone."""
         probs = validate(track)
         if probs: raise ValueError('; '.join(probs))
         if slot_names is None or len(slot_names) != track.shape[1] or len(set(slot_names)) != len(slot_names):
@@ -63,11 +67,25 @@ class Binding:
         self.inv0 = np.linalg.inv(track[0])
         self.names = list(slot_names)
         self.index = {n: i for i, n in enumerate(self.names)}
+        self.aliases = {}
+        if aliases:
+            if expected_index is None:
+                from slots_group1 import SLOTS as expected_index
+            for short, full in aliases.items():
+                if full not in self.index: raise KeyError(f'alias {short!r} -> {full!r}: full name not in slot names')
+                if short in self.index and self.index[short] != self.index[full]:
+                    raise ValueError(f'alias {short!r} collides with a different source name')
+                i = self.index[full]
+                if short in expected_index and expected_index[short] != i:
+                    raise ValueError(f'alias {short!r} -> {full!r} lands on index {i}, expected {expected_index[short]}')
+                self.aliases[short] = full
 
     def _slot(self, slot):
         if isinstance(slot, str):
-            if slot not in self.index: raise KeyError(f'unknown slot name {slot!r}')
-            return self.index[slot]
+            name = self.aliases.get(slot, slot)
+            if name not in self.index:
+                raise KeyError(f'unknown slot name {slot!r}' + ('' if slot in self.aliases else ' (no alias; pass aliases=short->full)'))
+            return self.index[name]
         if isinstance(slot, (bool, np.bool_)) or not isinstance(slot, (int, np.integer)):
             raise TypeError('slot must be a name or a non-negative int')
         if not 0 <= slot < self.M.shape[1]:
