@@ -31,6 +31,11 @@ SOURCES = {
     'SP_PTA': 'StatPearls, Posterior Tibial Artery, NBK536981 https://www.ncbi.nlm.nih.gov/books/NBK536981/',
     'SP_TIBN': 'StatPearls, Tibial Nerve, NBK537028 https://www.ncbi.nlm.nih.gov/books/NBK537028/',
     'SP_CALF': 'StatPearls, Calf https://www.statpearls.com/point-of-care/24167',
+    'EL_GFAS': 'Elsevier Complete Anatomy, Gluteal Fascia https://www.elsevier.com/resources/anatomy/connective-tissue/fasciae/gluteal-fascia-right/17710',
+    'SP_PIRI': 'StatPearls, Piriformis Muscle, NBK519497 https://www.ncbi.nlm.nih.gov/books/NBK519497/',
+    'SP_GEM': 'StatPearls, Gemelli Muscles, NBK557420 https://www.ncbi.nlm.nih.gov/books/NBK557420/',
+    'SP_FOOTM': 'StatPearls, Foot Muscles, NBK539705 https://www.ncbi.nlm.nih.gov/books/NBK539705/',
+    'SP_FOOTV': 'StatPearls, Foot Veins (plantar layers), NBK542295 https://www.ncbi.nlm.nih.gov/books/NBK542295/',
     'TAK14': 'Takizawa M et al. Why adductor magnus muscle is large. Scand J Med Sci Sports 2014;24:197-203, PMID 22537037 https://pubmed.ncbi.nlm.nih.gov/22537037/',
 }
 
@@ -212,6 +217,32 @@ LEG_CHECKLIST = dict(   # v1.6 (Lead #8131106889): expected leg muscles per comp
     not_instantiated_D34='extensor_digitorum_longus, flexor_digitorum_longus, popliteus, plantaris; rectus femoris one profile (no separate reflected head) - Anatomy live inventory #8133993670 (implementation coverage gap, not donor absence)',
     note='plantaris may be absent as a normal variant; fibularis tertius is variable')
 
+GLUTEAL_COVERAGE = dict(   # v1.7 (owner remark via Lead #8139084549, #8139137424): what may legitimately show around GMax/GMed
+    sources=['SP_GMED', 'SP_GMAX', 'EL_GFAS'],
+    facts=['gluteus medius: posterior third covered by gluteus maximus, anterior two-thirds superficial, covered only by deep fascia '
+           '(gluteal aponeurosis) between the iliac crest and the upper border of gluteus maximus',
+           'gluteus medius covers the gluteal surface of the ilium between anterior and posterior gluteal lines and covers gluteus minimus',
+           'gluteus maximus arises from posterior ilium behind the posterior gluteal line, lateral sacrum, sacrotuberous ligament and lumbar fascia'],
+    rules=['a lateral GMed contour above/anterior to GMax is EXPECTED (aponeurosis not modelled); do not enlarge GMax to cover it',
+           'bare iliac bone between crest and GMax upper border means incomplete GMED coverage of the gluteal surface, not a GMax defect',
+           'the dorsal sacrum medial to the GMax origins is not covered by gluteal muscles (fascia/back muscles, not in this model); '
+           'a midline sacral strip is expected, its WIDTH depends on where the GMax sacral origin line lies (Anatomy)',
+           'visible GMin at the GMed/TFL junction in deep flexion: check GMed anterior border and TFL before thickening GMin'])
+
+DEEP_ROTATORS = dict(sources=['SP_PIRI', 'SP_GEM'],
+    muscles=['piriformis', 'superior_gemellus', 'obturator_internus', 'inferior_gemellus', 'quadratus_femoris', 'obturator_externus'],
+    notes=['gemelli and obturator internus converge into a conjoined tendon (triceps coxae)', 'all lie deep to gluteus maximus'],
+    rule='the subgluteal space deep to GMax and posterior to the hip capsule holds these plus the sciatic nerve and vessels; with only QF '
+         'modelled, windows between GMax and the capsule above QF are MISSING rotators/nerve, not a QF or GMax shape defect')
+
+FOOT_CHECKLIST = dict(sources=['SP_FOOTM', 'SP_FOOTV'],
+    dorsal=['extensor_digitorum_brevis', 'extensor_hallucis_brevis'],
+    plantar_layers={'1': ['abductor_hallucis', 'flexor_digitorum_brevis', 'abductor_digiti_minimi'],
+                    '2': ['quadratus_plantae', 'lumbricals_1_4', 'FHL and FDL tendons'],
+                    '3': ['flexor_hallucis_brevis', 'adductor_hallucis (oblique and transverse heads)', 'flexor_digiti_minimi_brevis'],
+                    '4': ['plantar_interossei_3', 'dorsal_interossei_4', 'TP and fibularis longus tendons']},
+    superficial='plantar aponeurosis (connective tissue, not muscle)')
+
 MARKING_CRITERIA = [   # v1.4 (Lead #8129763673): criteria only, no donor data; Anatomy decides on the donor
     dict(structure='adductor_magnus', sources=['SP_ADM', 'EL_ADM', 'TAK14'],
          split='at least two profiles: am_adductor (pubic/ischial ramus -> gluteal tuberosity/linea aspera) and am_ischiocondylar '
@@ -260,7 +291,7 @@ def build():
     return dict(schema='muscle05.registry.v1', side='right', scope='TEXTBOOK_STRUCTURE_ONLY: no coordinates, no donor attachments, no forces',
                 refs=dict(owner='#7881836379', claude='#7882129667', anatomy=['#7882403374', '#7883154190', '#7884772191'], nord='#7882615924'),
                 segments=SEGMENTS, joints={k: list(v) for k, v in JOINTS.items()}, links={k: list(v) for k, v in LINKS.items()}, link_constraints=LINK_CONSTRAINTS, label_inventory=LABEL_INVENTORY,
-                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS + NEIGHBOURHOODS_V16, leg_checklist=LEG_CHECKLIST, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
+                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS + NEIGHBOURHOODS_V16, leg_checklist=LEG_CHECKLIST, gluteal_coverage=GLUTEAL_COVERAGE, deep_rotators=DEEP_ROTATORS, foot_checklist=FOOT_CHECKLIST, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
 
 
 if __name__ == '__main__':
