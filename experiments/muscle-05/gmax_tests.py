@@ -77,7 +77,17 @@ def _ray_first_hit(O, D, A, B, C, eps=1e-12):
     hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (tt > eps)
     tt = np.where(hit, tt, np.inf); return tt.min(1)
 
-def normal_coverage(gmed_verts, gmed_faces, gmax_verts, gmax_faces, axis_world, n_bins=3, max_dist_m=None, chunk=256):
+def reference_groups(gmed_verts, gmed_faces, axis_world, n_bins=3):
+    """Fixed face groups from ONE reference pose/version (Lead #8160215797: per-pose equal ranges move part of the
+    faces between bands across poses and versions). Returns (groups (F,), edges); pass groups= to normal_coverage
+    for every other pose/version with the SAME face topology."""
+    Fm = np.asarray(gmed_faces); cen = (gmed_verts[Fm[:, 0]] + gmed_verts[Fm[:, 1]] + gmed_verts[Fm[:, 2]]) / 3
+    ax = np.asarray(axis_world, float); ax /= np.linalg.norm(ax); x = cen @ ax
+    edges = np.linspace(x.min(), x.max(), n_bins + 1)
+    return np.clip(np.searchsorted(edges, x, 'right') - 1, 0, n_bins - 1), [float(e) for e in edges]
+
+def normal_coverage(gmed_verts, gmed_faces, gmax_verts, gmax_faces, axis_world=None, n_bins=3, max_dist_m=None, chunk=256,
+                    groups=None, weights=None):
     """Per GMed face: outward normal ray, first GMax hit distance (inf = none). Bins faces by their centroid
     projection on axis_world (e.g. the pelvis-local anterior->posterior axis at this frame) into n_bins equal bins.
     Returns per-bin area fraction covered (optionally within max_dist_m) and the bin edges; no global verdict."""
@@ -88,7 +98,13 @@ def normal_coverage(gmed_verts, gmed_faces, gmax_verts, gmax_faces, axis_world, 
     A, B, C = gmax_verts[Fx[:, 0]], gmax_verts[Fx[:, 1]], gmax_verts[Fx[:, 2]]
     dist = np.concatenate([_ray_first_hit(cen[i:i + chunk] + 1e-9 * n[i:i + chunk], n[i:i + chunk], A, B, C) for i in range(0, len(cen), chunk)])
     cov = np.isfinite(dist) if max_dist_m is None else dist <= max_dist_m
-    ax = np.asarray(axis_world, float); ax /= np.linalg.norm(ax); x = cen @ ax
-    edges = np.linspace(x.min(), x.max(), n_bins + 1); k = np.clip(np.searchsorted(edges, x, 'right') - 1, 0, n_bins - 1)
-    bins = [dict(bin=i, area=float(area[k == i].sum()), covered_fraction=float(area[(k == i) & cov].sum() / max(area[k == i].sum(), 1e-300))) for i in range(n_bins)]
-    return dict(bins=bins, edges=[float(e) for e in edges], faces_hit=int(cov.sum()), faces=int(len(cov)))
+    if groups is not None:                                            # fixed membership from a reference pose
+        k = np.asarray(groups); n_bins = int(k.max()) + 1; edges = None
+        if len(k) != len(Fm): raise ValueError('groups must have one entry per GMed face (same topology as the reference)')
+    else:
+        ax = np.asarray(axis_world, float); ax /= np.linalg.norm(ax); x = cen @ ax
+        edges = np.linspace(x.min(), x.max(), n_bins + 1); k = np.clip(np.searchsorted(edges, x, 'right') - 1, 0, n_bins - 1)
+        edges = [float(e) for e in edges]
+    w = area if weights is None else np.asarray(weights, float)      # weights: e.g. reference-pose areas (fixed weights)
+    bins = [dict(bin=i, area=float(w[k == i].sum()), covered_fraction=float(w[(k == i) & cov].sum() / max(w[k == i].sum(), 1e-300))) for i in range(n_bins)]
+    return dict(bins=bins, edges=edges, faces_hit=int(cov.sum()), faces=int(len(cov)), fixed_groups=groups is not None, fixed_weights=weights is not None)

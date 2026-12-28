@@ -49,5 +49,24 @@ class T(unittest.TestCase):
         r2 = G.normal_coverage(gm, gf, xm, xf, axis_world=[1, 0, 0], n_bins=3, max_dist_m=0.001)
         self.assertEqual(r2['faces_hit'], 0)                                 # gap 5 mm > 1 mm limit
 
+class Fixed(unittest.TestCase):
+    def test_fixed_groups_do_not_migrate(self):
+        gm, gf = box([0, 0, 0], [0.09, 0.05, 0.01]); xm, xf = box([0.06, 0.0, 0.015], [0.09, 0.05, 0.03])
+        groups, edges = G.reference_groups(gm, gf, [1, 0, 0], 3)
+        moved = gm.copy(); moved[gm[:, 0] > 0.08, 0] += 0.04                # stretch the posterior end of 'GMed'
+        a = G.normal_coverage(moved, gf, xm, xf, axis_world=[1, 0, 0])          # per-pose ranges: faces migrate
+        b = G.normal_coverage(moved, gf, xm, xf, groups=groups)                 # fixed membership from reference
+        ref = G.normal_coverage(gm, gf, xm, xf, groups=groups)
+        self.assertTrue(b['fixed_groups'] and not a['fixed_groups'])
+        self.assertEqual([x['area'] > 0 for x in b['bins']], [True, True, True])
+        self.assertNotAlmostEqual(a['bins'][1]['covered_fraction'], b['bins'][1]['covered_fraction'], places=3)
+        self.assertAlmostEqual(ref['bins'][0]['covered_fraction'], b['bins'][0]['covered_fraction'], places=12)   # anterior band untouched
+    def test_fixed_weights_and_topology_guard(self):
+        gm, gf = box([0, 0, 0], [0.09, 0.05, 0.01]); xm, xf = box([0.06, 0.0, 0.015], [0.09, 0.05, 0.03])
+        groups, _ = G.reference_groups(gm, gf, [1, 0, 0], 3)
+        w = np.ones(len(gf)); r = G.normal_coverage(gm, gf, xm, xf, groups=groups, weights=w)
+        self.assertTrue(r['fixed_weights'])
+        with self.assertRaises(ValueError): G.normal_coverage(gm, gf, xm, xf, groups=groups[:-1])
+
 if __name__ == '__main__':
     unittest.main()
