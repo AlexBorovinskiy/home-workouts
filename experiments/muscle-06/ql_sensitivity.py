@@ -9,32 +9,47 @@ before any real tolerance is set (Anatomy #8165910099).
 """
 import numpy as np, ql_param as Q
 
-def perturbed(patches, sigma_m, rng, mode='halfnormal'):
-    """mode='halfnormal': |shift| ~ |N(0, sigma)| (median 0.674 sigma, p95 1.960 sigma; Anatomy #8165910099);
-    mode='fixed': |shift| == sigma exactly, random direction (a stress scenario at a stated magnitude)."""
-    out = {}
-    for k, v in patches.items():
-        d = rng.normal(size=3); d /= max(np.linalg.norm(d), 1e-300)
-        out[k] = np.asarray(v) + d * (sigma_m if mode == 'fixed' else sigma_m * abs(rng.normal()))
+def directions(keys, n_trials, seed):
+    """Common random directions (and half-normal factors) per trial and patch, reused for every magnitude so that
+    magnitudes are compared on the same sequence (Lead #8166908240)."""
+    rng = np.random.default_rng(seed); out = []
+    for _ in range(n_trials):
+        D = {}
+        for k in keys:
+            d = rng.normal(size=3); D[k] = (d / max(np.linalg.norm(d), 1e-300), abs(rng.normal()))
+        out.append(D)
     return out
 
+def perturbed(patches, sigma_m, dirs, mode='halfnormal'):
+    """mode='halfnormal': |shift| = sigma*|N(0,1)| (median 0.674 sigma, p95 1.960 sigma; Anatomy #8165910099);
+    mode='fixed': |shift| == sigma exactly. dirs: one entry of directions()."""
+    return {k: np.asarray(v) + dirs[k][0] * (sigma_m if mode == 'fixed' else sigma_m * dirs[k][1]) for k, v in patches.items()}
+
 def study(binding, patches, side, sigmas_m, n_trials=20, frames=(0, 113, 120, 135, 150, 157, 270), seed=0, neighbor_tol_m=0.002, mode='halfnormal'):
-    reg = Q.load_lead(); base = Q.span_profile(binding, patches, side, list(frames), reg)
-    rng = np.random.default_rng(seed); res = {}
+    """Per magnitude: built/invalid/missing counts, span change only for bands that were BUILT in that trial and
+    measured with the same ends (band_ends), explicit counts of empty samples. Stress scenarios, not bounds."""
+    reg = Q.load_lead()
+    base_bands, _, _ = Q.build_ql(binding, patches, side, reg)
+    base = Q.span_profile(binding, patches, side, list(frames), reg, only=set(base_bands))['measured']
+    dirs = directions(sorted(patches, key=str), n_trials, seed); res = {}
     for s in sigmas_m:
-        valid, dspan, nb, rel = [], [], [], []
-        for _ in range(n_trials):
-            P = perturbed(patches, s, rng, mode)
+        valid, dspan, rel, nb, n_inv, n_miss, empty = [], [], [], [], 0, 0, 0
+        for D in dirs:
+            P = perturbed(patches, s, D, mode)
             bands, missing, invalid = Q.build_ql(binding, P, side, reg)
-            valid.append(len(bands) / (len(bands) + len(invalid) + len(missing)))
-            sp = Q.span_profile(binding, P, side, list(frames), reg)
-            dspan += [abs(sp[n]['rel_range_all'] - base[n]['rel_range_all']) for n in sp]
-            rel += [abs(sp[n]['rel_range_all'] - base[n]['rel_range_all']) / max(base[n]['rel_range_all'], 1e-12) for n in sp]
+            n_inv += len(invalid); n_miss += len(missing)
+            valid.append(len(bands) / max(len(bands) + len(invalid) + len(missing), 1))
+            sp = Q.span_profile(binding, P, side, list(frames), reg, only=set(bands) & set(base))['measured']
+            if not sp: empty += 1
+            for n, v in sp.items():
+                dspan.append(abs(v['rel_range_all'] - base[n]['rel_range_all']))
+                rel.append(dspan[-1] / max(base[n]['rel_range_all'], 1e-12))
             nb.append(len(Q.neighbor_check(P, side, reg, tol_m=neighbor_tol_m)['problems']))
-        res[s] = dict(valid_fraction_mean=float(np.mean(valid)), valid_fraction_min=float(np.min(valid)),
-                      span_range_change_median=float(np.median(dspan)), span_range_change_p90=float(np.percentile(dspan, 90)),
-                      span_range_change_rel_median=float(np.median(rel)), span_range_change_rel_p90=float(np.percentile(rel, 90)),
-                      span_range_change_rel_max=float(np.max(rel)), neighbor_problems_mean=float(np.mean(nb)),
-                      trials_with_neighbor_problem=float(np.mean(np.array(nb) > 0)), mode=mode)
+        q = lambda a, p: float(np.percentile(a, p)) if a else None
+        res[s] = dict(mode=mode, trials=n_trials, valid_fraction_mean=float(np.mean(valid)), valid_fraction_min=float(np.min(valid)),
+                      invalid_bands_total=n_inv, missing_bands_total=n_miss, trials_with_empty_measurement=empty, measured_pairs=len(rel),
+                      span_range_change_median=q(dspan, 50), span_range_change_p90=q(dspan, 90),
+                      span_range_change_rel_median=q(rel, 50), span_range_change_rel_p90=q(rel, 90), span_range_change_rel_max=(max(rel) if rel else None),
+                      neighbor_problems_mean=float(np.mean(nb)), trials_with_neighbor_problem=float(np.mean(np.array(nb) > 0)))
     res['base_rel_range'] = {n: v['rel_range_all'] for n, v in base.items()}
     return res

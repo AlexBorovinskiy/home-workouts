@@ -30,7 +30,7 @@ class T(unittest.TestCase):
     def test_span_and_neighbors_with_full_names(self):
         F = [0, 113, 120, 135, 150, 157, 270]
         for s in 'LR':
-            a = Q.span_profile(self.bf, self.P[s], s, F); b = Q.span_profile(self.bs, self.P[s], s, F)
+            a = Q.span_profile(self.bf, self.P[s], s, F)['measured']; b = Q.span_profile(self.bs, self.P[s], s, F)['measured']
             self.assertEqual(a.keys(), b.keys())
             for k in a: self.assertAlmostEqual(a[k]['rel_range_all'], b[k]['rel_range_all'], places=12)
             self.assertEqual(Q.neighbor_check(self.P[s], s)['problems'], [])

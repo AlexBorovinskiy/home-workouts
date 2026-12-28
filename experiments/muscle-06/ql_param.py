@@ -106,18 +106,27 @@ def patch_key(bone, region, side):
     """TP regions are per side on a shared vertebra slot: key (bone, region, side); paired bones: (bone, region)."""
     return (bone, region, side) if bone in ('L1', 'L2', 'L3', 'L4', 'L5') else (bone, region)
 
+def band_ends(name, ba, ra, bb, rb, side, patches):
+    """ONE choice of both ends per band, shared by mesh building and measuring (Lead #8166908240): a per-band
+    sub-patch (bone, region[, side], band_name) is preferred over the shared region key, for each end separately.
+    Returns (key_a, key_b, source) with source in {'shared', 'subpatch', 'mixed'} or None if an end is missing."""
+    ka, kb = patch_key(ba, ra, side), patch_key(bb, rb, side)
+    sa, sb = (*ka, name) in patches, (*kb, name) in patches
+    ka = (*ka, name) if sa else ka; kb = (*kb, name) if sb else kb
+    if ka not in patches or kb not in patches: return None
+    return ka, kb, ('subpatch' if sa and sb else 'mixed' if (sa or sb) else 'shared')
+
 def build_ql(binding, patches, side, registry=None, **kw):
-    """patches[key] -> (K,3) local polyline in the bone frame, key from patch_key(). Missing patch -> band skipped."""
+    """patches[key] -> (K,3) local polyline in the bone frame, key from patch_key() or a per-band sub-patch.
+    Returns (bands, missing, invalid). Ends are chosen by band_ends(), the same as in span_profile()."""
     d = registry or load_lead()
     bands, missing, invalid = {}, [], {}
     for name, ba, ra, bb, rb in ql_bands(d, side):
-        ka, kb = patch_key(ba, ra, side), patch_key(bb, rb, side)
-        ka = (*ka, name) if (*ka, name) in patches else ka            # optional per-band sub-patch
-        kb = (*kb, name) if (*kb, name) in patches else kb
-        if ka not in patches or kb not in patches:
-            missing.append(name); continue
+        e = band_ends(name, ba, ra, bb, rb, side, patches)
+        if e is None: missing.append(name); continue
+        ka, kb, _ = e
         try: bands[name] = band_mesh(binding, ba, patches[ka], bb, patches[kb], **kw)
-        except BandInvalid as e: invalid[name] = str(e)
+        except BandInvalid as ex: invalid[name] = str(ex)
     return bands, missing, invalid
 
 def mesh_quality(bands, frames, min_area_m2=1e-10):
@@ -134,16 +143,20 @@ def mesh_quality(bands, frames, min_area_m2=1e-10):
             if h: pairs[f'{a}|{b}'] = int(h)
     return rep, pairs
 
-def span_profile(binding, patches, side, frames, registry=None):
-    """Deformation between bony ends: distance between mid-points of origin and insertion patches per frame,
-    relative to frame 0. Geometric descriptor only, not a muscle length."""
-    d = registry or load_lead(); out = {}
+def span_profile(binding, patches, side, frames, registry=None, only=None):
+    """Deformation between bony ends: distance between mid-points of the SAME ends that build_ql uses (band_ends),
+    per frame relative to frame 0, and max/min - 1 over all frames. Geometric descriptor only, not a muscle length.
+    only: optional set of band names to measure (e.g. the bands build_ql actually built). Returns
+    dict(measured={name: ...}, missing=[...], skipped=[...]); 'missing' = an end absent, 'skipped' = not in `only`."""
+    d = registry or load_lead(); out = dict(measured={}, missing=[], skipped=[])
     for name, ba, ra, bb, rb in ql_bands(d, side):
-        ka, kb = patch_key(ba, ra, side), patch_key(bb, rb, side)
-        if ka not in patches or kb not in patches: continue
+        if only is not None and name not in only: out['skipped'].append(name); continue
+        e = band_ends(name, ba, ra, bb, rb, side, patches)
+        if e is None: out['missing'].append(name); continue
+        ka, kb, src = e
         pa = binding.position(ba, np.asarray(patches[ka]).mean(0)); pb = binding.position(bb, np.asarray(patches[kb]).mean(0))
         L = np.linalg.norm(pb - pa, axis=1)
-        out[name] = dict(rel={int(f): float(L[f] / L[0] - 1) for f in frames}, rel_range_all=float(L.max() / L.min() - 1))
+        out['measured'][name] = dict(rel={int(f): float(L[f] / L[0] - 1) for f in frames}, rel_range_all=float(L.max() / L.min() - 1), ends=src)
     return out
 
 def neighbor_check(patches, side, registry=None, faces=None, tol_m=1e-9):

@@ -64,7 +64,7 @@ class T(unittest.TestCase):
         self.assertLess(np.abs(mid1 - self.b.position('rib12_R', P[('rib12_R', 'rib')][1])).max(), 1e-12)
     def test_deformation_between_ends(self):
         for s in ('L', 'R'):
-            sp = Q.span_profile(self.b, synth_patches(s), s, FRAMES, self.reg)
+            sp = Q.span_profile(self.b, synth_patches(s), s, FRAMES, self.reg)['measured']
             self.assertEqual(len(sp), 7)
             for name, r in sp.items():
                 self.assertEqual(r['rel'][0], 0.0)
@@ -74,7 +74,7 @@ class T(unittest.TestCase):
         tr[:, :, :3, 3] += np.linspace(0, 0.01, A.T_SAMPLES)[:, None, None]  # avoid 'frozen' rejection
         names = [f's{i:03d}' for i in range(A.N_SLOTS)]
         for k, i in G.SLOTS.items(): names[i] = k
-        sp = Q.span_profile(A.Binding(tr, names), synth_patches('R'), 'R', FRAMES, self.reg)
+        sp = Q.span_profile(A.Binding(tr, names), synth_patches('R'), 'R', FRAMES, self.reg)['measured']
         for r in sp.values(): self.assertLess(r['rel_range_all'], 1e-12)
     def test_neighbor_zones(self):
         for s in ('L', 'R'): self.assertEqual(Q.neighbor_check(synth_patches(s), s, self.reg)['problems'], [])
@@ -146,6 +146,42 @@ class Counterexamples(unittest.TestCase):
         v2, f2 = Q.band_mesh(b, 'hip_R', A2, 'rib12_R', B2, h_mid=0.002)
         rep, pairs = Q.mesh_quality({'a': (v1, f1), 'b': (v2, f2)}, [0, 135])
         self.assertTrue(pairs); self.assertTrue(all(r['area_ok'] and r['self_hits'] == 0 for r in rep.values()))
+
+class SubpatchConsistency(unittest.TestCase):
+    """Lead #8166908240: build_ql and span_profile must use the same ends when per-band sub-patches exist."""
+    @classmethod
+    def setUpClass(cls):
+        cls.b = synth_binding(); global _B; _B = cls.b; cls.reg = Q.load_lead()
+    def sub(self, side, which=('crest', 'rib')):
+        P = synth_patches(side); out = dict(P)
+        for name, ba, ra, bb, rb in Q.ql_bands(self.reg, side):
+            for bone, reg in ((ba, ra), (bb, rb)):
+                k = Q.patch_key(bone, reg, side)
+                if reg in which: out[(*k, name)] = P[k] + np.array([0.0, 0.004, 0.0])   # a distinct sub-patch per band
+        return out
+    def ends_from_mesh(self, v, ns=12, K=4):
+        a = 0.5 * (v[:, 0:K] + v[:, ns * K:ns * K + K]).mean(1); b = 0.5 * (v[:, (ns - 1) * K:ns * K] + v[:, ns * K + (ns - 1) * K:2 * ns * K]).mean(1)
+        return np.linalg.norm(b - a, axis=1)
+    def test_same_ends_for_mesh_and_span(self):
+        P = self.sub('R'); bands, miss, inv = Q.build_ql(self.b, P, 'R', self.reg)
+        sp = Q.span_profile(self.b, P, 'R', FRAMES, self.reg, only=set(bands))
+        self.assertEqual(sorted(sp['measured']), sorted(bands))
+        for n, (v, f) in bands.items():
+            L = self.ends_from_mesh(v); r = L.max() / L.min() - 1
+            self.assertAlmostEqual(r, sp['measured'][n]['rel_range_all'], places=9, msg=n)
+            self.assertEqual(sp['measured'][n]['ends'], 'subpatch' if n == 'iliocostal' else 'mixed')
+    def test_subpatch_changes_span_vs_shared(self):
+        P0 = synth_patches('R'); P1 = self.sub('R')
+        a = Q.span_profile(self.b, P0, 'R', FRAMES, self.reg)['measured']; b = Q.span_profile(self.b, P1, 'R', FRAMES, self.reg)['measured']
+        self.assertTrue(all(abs(a[n]['rel_range_all'] - b[n]['rel_range_all']) > 1e-9 for n in a))
+    def test_only_subpatches_on_crest_rib(self):
+        P = self.sub('R'); P = {k: v for k, v in P.items() if not (len(k) == 2 and k[1] in ('crest', 'rib'))}
+        bands, miss, inv = Q.build_ql(self.b, P, 'R', self.reg)
+        sp = Q.span_profile(self.b, P, 'R', FRAMES, self.reg)
+        self.assertEqual(len(bands) + len(inv), 7); self.assertEqual(len(sp['measured']), 7); self.assertEqual(sp['missing'], [])
+    def test_only_filter_reports_skipped(self):
+        sp = Q.span_profile(self.b, synth_patches('R'), 'R', FRAMES, self.reg, only={'iliocostal'})
+        self.assertEqual(list(sp['measured']), ['iliocostal']); self.assertEqual(len(sp['skipped']), 6)
 
 if __name__ == '__main__':
     unittest.main()
