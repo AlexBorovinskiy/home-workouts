@@ -94,3 +94,55 @@ def build_cuff(binding, patches, side, sphere, axes_local):
         try: out[sp['name']] = wrapped_fan(binding, sp['origins'], sp['insertion'], side, patches, sphere, wrap_dir_local=wd)
         except BandInvalid as e: bad.append(f"{sp['name']} INVALID: {e}")
     return out, bad
+
+# ---------- cylinder wrapping (elbow) ----------
+def cyl_wrap_path(O, I, c, axis, r, wrap_dir, n=15):
+    """Path O -> I around an infinite cylinder (point c, unit axis, radius r): in the cross-section plane the
+    tangent-arc-tangent path on the prescribed side; the axial coordinate varies linearly with the in-plane
+    length (straight tangent lines in 3D, helical arc). Raises if an endpoint is inside the cylinder."""
+    O, I, c, a = (np.asarray(x, float) for x in (O, I, c, axis)); a = a / np.linalg.norm(a)
+    proj = lambda X: (X - c) - np.dot(X - c, a) * a
+    o2, i2 = proj(O), proj(I); zo, zi = np.dot(O - c, a), np.dot(I - c, a)
+    if np.linalg.norm(o2) <= r or np.linalg.norm(i2) <= r: raise BandInvalid('endpoint inside wrap cylinder')
+    d2 = i2 - o2; t = np.clip(-np.dot(o2, d2) / max(np.dot(d2, d2), 1e-300), 0, 1)
+    if np.linalg.norm(o2 + t * d2) >= r:
+        return O[None] + np.linspace(0, 1, n)[:, None] * (I - O)[None]
+    e1 = o2 / np.linalg.norm(o2); e2 = np.cross(a, e1)
+    wd = np.asarray(wrap_dir, float)
+    if np.dot(e2, wd - np.dot(wd, a) * a) < 0: e2 = -e2; flip = True
+    else: flip = False
+    ang = lambda X: np.arctan2(np.dot(X, e2), np.dot(X, e1)) % (2 * np.pi)
+    dO, dI = np.arccos(r / np.linalg.norm(o2)), np.arccos(r / np.linalg.norm(i2))
+    a0, a1 = dO, ang(i2) - dI
+    if a1 <= a0 + 1e-12: raise BandInvalid('straight path hits the cylinder but no wrap on the prescribed side')
+    circ = lambda u: r * (np.cos(u) * e1 + np.sin(u) * e2)
+    T0, T1 = circ(a0), circ(a1)
+    L1, L2, L3 = np.linalg.norm(T0 - o2), r * (a1 - a0), np.linalg.norm(i2 - T1); L = L1 + L2 + L3
+    out = []
+    for x in np.linspace(0, L, n):
+        if x <= L1: p2 = o2 + (T0 - o2) * (x / L1 if L1 else 0)
+        elif x <= L1 + L2: p2 = circ(a0 + (a1 - a0) * ((x - L1) / L2 if L2 else 0))
+        else: p2 = T1 + (i2 - T1) * ((x - L1 - L2) / L3 if L3 else 0)
+        out.append(c + p2 + (zo + (zi - zo) * x / L) * a)
+    return np.array(out)
+
+def cyl_wrapped_rows(binding, rows, side, patches, cyl, n=15, thickness=0.008, ref_dir=(1.0, 0.0, 0.0)):
+    """rows: list of (origin (bone, region, k or None), insertion (bone, region, f)) where k selects a point of the
+    origin polyline (None = mean) and f a fraction along the insertion polyline. cyl = dict(bone, centre, axis,
+    radius, wrap_dir) in that bone's local frame. Returns closed slab; raises on penetration or folding."""
+    cs = slot_of(cyl['bone'], side); T = binding.M.shape[0]
+    Ms = binding.M[:, binding._slot(cs)]
+    C = binding.position(cs, np.asarray(cyl['centre'], float))
+    A = np.einsum('tij,j->ti', Ms[:, :3, :3], np.asarray(cyl['axis'], float))
+    WD = np.einsum('tij,j->ti', Ms[:, :3, :3], np.asarray(cyl['wrap_dir'], float))
+    S = np.zeros((T, len(rows), n, 3))
+    for i, ((ob, orr, k), (ib, ir, f)) in enumerate(rows):
+        Po = np.asarray(patches[key(ob, orr, side)], float); Pi = np.asarray(patches[key(ib, ir, side)], float)
+        po = binding.position(slot_of(ob, side), Po.mean(0) if k is None else Po[k])
+        IP = np.stack([binding.position(slot_of(ib, side), p) for p in Pi], 1); pi = _interp_polyline(IP, f)
+        for t in range(T): S[t, i] = cyl_wrap_path(po[t], pi[t], C[t], A[t], cyl['radius'], WD[t], n)
+    rad = np.linalg.norm(np.cross(S - C[:, None, None], A[:, None, None]), axis=-1)   # distance to the axis
+    if rad.min() < cyl['radius'] * (1 - 1e-9): raise BandInvalid(f'path penetrates wrap cylinder (min {rad.min():.4g})')
+    probs = GC.fan_validity(S, list(range(T)))
+    if probs: raise BandInvalid('; '.join(probs[:3]))
+    return _closed_slab(S, np.full(len(rows), thickness), np.asarray(ref_dir, float))

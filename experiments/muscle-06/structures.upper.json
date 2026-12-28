@@ -1,6 +1,6 @@
 {
  "registry": "MUSCLE-06",
- "version": "1.9",
+ "version": "2.0",
  "scope": "above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)",
  "rules": "textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters",
  "vocabulary": {
@@ -2478,6 +2478,264 @@
    "pectoralis major bilaminar twisted insertion: a single fan cannot represent the fold, needs two laminae"
   ]
  },
+ "group5_arm": {
+  "bands": [
+   {
+    "name": "biceps.long_head",
+    "path": [
+     [
+      "scapula",
+      "supraglenoid"
+     ],
+     [
+      "humerus",
+      "groove_top"
+     ],
+     [
+      "humerus",
+      "groove_bottom"
+     ],
+     [
+      "radius",
+      "tuberosity"
+     ]
+    ]
+   },
+   {
+    "name": "biceps.short_head",
+    "path": [
+     [
+      "scapula",
+      "coracoid_tip"
+     ],
+     [
+      "humerus",
+      "anterior_mid"
+     ],
+     [
+      "radius",
+      "tuberosity"
+     ]
+    ],
+    "note": "humerus via point: display"
+   },
+   {
+    "name": "coracobrachialis",
+    "path": [
+     [
+      "scapula",
+      "coracoid_tip"
+     ],
+     [
+      "humerus",
+      "medial_mid"
+     ]
+    ]
+   },
+   {
+    "name": "anconeus",
+    "path": [
+     [
+      "humerus",
+      "lateral_epicondyle"
+     ],
+     [
+      "ulna",
+      "olecranon_lateral"
+     ]
+    ]
+   }
+  ],
+  "elbow_wrapped": [
+   {
+    "name": "brachialis",
+    "origins": [
+     [
+      "humerus",
+      "anterior_distal_a"
+     ],
+     [
+      "humerus",
+      "anterior_distal_b"
+     ],
+     [
+      "humerus",
+      "anterior_distal_c"
+     ],
+     [
+      "humerus",
+      "anterior_distal_d"
+     ]
+    ],
+    "insertion": [
+     "ulna",
+     "tuberosity_coronoid"
+    ],
+    "wrap": "anterior"
+   },
+   {
+    "name": "triceps.long_head",
+    "origins": [
+     [
+      "scapula",
+      "infraglenoid"
+     ]
+    ],
+    "insertion": [
+     "ulna",
+     "olecranon"
+    ],
+    "wrap": "posterior",
+    "per_point": true
+   },
+   {
+    "name": "triceps.lateral_head",
+    "origins": [
+     [
+      "humerus",
+      "posterior_upper_a"
+     ],
+     [
+      "humerus",
+      "posterior_upper_b"
+     ],
+     [
+      "humerus",
+      "posterior_upper_c"
+     ]
+    ],
+    "insertion": [
+     "ulna",
+     "olecranon"
+    ],
+    "wrap": "posterior"
+   },
+   {
+    "name": "triceps.medial_head",
+    "origins": [
+     [
+      "humerus",
+      "posterior_lower_a"
+     ],
+     [
+      "humerus",
+      "posterior_lower_b"
+     ],
+     [
+      "humerus",
+      "posterior_lower_c"
+     ],
+     [
+      "humerus",
+      "posterior_lower_d"
+     ]
+    ],
+    "insertion": [
+     "ulna",
+     "olecranon"
+    ],
+    "wrap": "posterior"
+   }
+  ],
+  "required_keys_R": [
+   [
+    "humerus_R",
+    "anterior_distal_a"
+   ],
+   [
+    "humerus_R",
+    "anterior_distal_b"
+   ],
+   [
+    "humerus_R",
+    "anterior_distal_c"
+   ],
+   [
+    "humerus_R",
+    "anterior_distal_d"
+   ],
+   [
+    "humerus_R",
+    "anterior_mid"
+   ],
+   [
+    "humerus_R",
+    "groove_bottom"
+   ],
+   [
+    "humerus_R",
+    "groove_top"
+   ],
+   [
+    "humerus_R",
+    "lateral_epicondyle"
+   ],
+   [
+    "humerus_R",
+    "medial_mid"
+   ],
+   [
+    "humerus_R",
+    "posterior_lower_a"
+   ],
+   [
+    "humerus_R",
+    "posterior_lower_b"
+   ],
+   [
+    "humerus_R",
+    "posterior_lower_c"
+   ],
+   [
+    "humerus_R",
+    "posterior_lower_d"
+   ],
+   [
+    "humerus_R",
+    "posterior_upper_a"
+   ],
+   [
+    "humerus_R",
+    "posterior_upper_b"
+   ],
+   [
+    "humerus_R",
+    "posterior_upper_c"
+   ],
+   [
+    "radius_R",
+    "tuberosity"
+   ],
+   [
+    "scapula_R",
+    "coracoid_tip"
+   ],
+   [
+    "scapula_R",
+    "infraglenoid"
+   ],
+   [
+    "scapula_R",
+    "supraglenoid"
+   ],
+   [
+    "ulna_R",
+    "olecranon"
+   ],
+   [
+    "ulna_R",
+    "olecranon_lateral"
+   ],
+   [
+    "ulna_R",
+    "tuberosity_coronoid"
+   ]
+  ],
+  "needs": [
+   "elbow cylinder (centre, axis, radius, anterior/posterior directions) in the humerus frame from masks"
+  ],
+  "status": "experimental; synthetic 90 deg elbow flexion; tuberosity/olecranon points need Anatomy (Lead #8154189636)"
+ },
  "group2_3": {
   "landmarks": {
    "group2": [
@@ -2891,6 +3149,10 @@
    "C7": 126,
    "sternum": 159,
    "skull": 134,
+   "radius_L": 43,
+   "ulna_L": 44,
+   "radius_R": 73,
+   "ulna_R": 74,
    "clavicle_L": 129,
    "scapula_L": 130,
    "humerus_L": 42,
@@ -2899,6 +3161,7 @@
    "humerus_R": 72
   },
   "slot_notes": [
+   "radius/ulna L 43/44 (LA2R/LA2U), R 73/74 (RA2R/RA2U), D.objects zero-based, same in C63 and C85 (Lead #8154189636)",
    "C1-C7 = 120-126 (cerv1..cerv7), sternum = 159, skull = 134 (Lead #8153592363); no separate occiput slot: occipital landmarks only as a marked local zone on skull 134",
    "jaw = 133 must never stand in for the occiput, even though on this motion 133 is constant relative to 134 (Lead #8153592363); see FORBIDDEN_SUBSTITUTES",
    "Lead candidate registry group1_candidates_lead.json (blob 515b8c47, #8151553061) is authoritative for QL pairs/regions; its 44 slots equal SLOTS here",
