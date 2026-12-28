@@ -76,4 +76,4 @@ function balanced(mesh,{axis,requested,reserve,pins,maxMove,accept}) {
   if(accept(xyz.slice())!==true) return {reason:'guard'};
   return {xyz,factor,relativeChange:(end-start)/start};
 }
-module.exports={balanced};
+module.exports={balanced,prepared,volume6};
