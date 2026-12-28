@@ -43,21 +43,44 @@ def validate(track, t=T_SAMPLES, n=N_SLOTS, max_extent_m=5.0):
     if np.allclose(track, track[:1]): p.append('frozen motion (all samples equal sample 0)')
     return p
 
+def sha256_names(names):
+    """Named slot order hash (Lead #8150944975): one name per line, UTF-8, '\n'-joined, no trailing newline."""
+    return hashlib.sha256('\n'.join(names).encode('utf-8')).hexdigest()
+
 class Binding:
-    def __init__(self, track, slot_names=None):
+    """Track hash alone is not enough: on C the pelvis halves 127/128 carry identical matrices, so a
+    label swap leaves the track SHA unchanged. Binding therefore also pins the named slot order."""
+    def __init__(self, track, slot_names, expected_names_sha=None, expected_track_sha=None):
         probs = validate(track)
         if probs: raise ValueError('; '.join(probs))
+        if slot_names is None or len(slot_names) != track.shape[1] or len(set(slot_names)) != len(slot_names):
+            raise ValueError('slot_names must be a list of unique names, one per slot')
+        if expected_names_sha is not None and sha256_names(slot_names) != expected_names_sha:
+            raise ValueError('named slot order hash mismatch')
+        if expected_track_sha is not None and sha256_track(track) != expected_track_sha:
+            raise ValueError('track hash mismatch')
         self.M = track
         self.inv0 = np.linalg.inv(track[0])
-        self.names = slot_names
+        self.names = list(slot_names)
+        self.index = {n: i for i, n in enumerate(self.names)}
+
+    def _slot(self, slot):
+        if isinstance(slot, str):
+            if slot not in self.index: raise KeyError(f'unknown slot name {slot!r}')
+            return self.index[slot]
+        if isinstance(slot, (bool, np.bool_)) or not isinstance(slot, (int, np.integer)):
+            raise TypeError('slot must be a name or a non-negative int')
+        if not 0 <= slot < self.M.shape[1]:
+            raise IndexError(f'slot {slot} out of range 0..{self.M.shape[1]-1} (negative indices are forbidden)')
+        return int(slot)
 
     def local(self, slot, p_world):
         p = np.append(np.asarray(p_world, float), 1.0)
-        return (self.inv0[slot] @ p)[:3]
+        return (self.inv0[self._slot(slot)] @ p)[:3]
 
     def position(self, slot, p_local):
         p = np.append(np.asarray(p_local, float), 1.0)
-        return (self.M[:, slot] @ p)[:, :3]
+        return (self.M[:, self._slot(slot)] @ p)[:, :3]
 
     def roundtrip_error(self, slot, p_world):
         return float(np.abs(self.position(slot, self.local(slot, p_world))[0] - np.asarray(p_world)).max())

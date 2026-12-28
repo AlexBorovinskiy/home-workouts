@@ -4,35 +4,51 @@ player slot ids and textbook landmark list. No coordinates. Slot ids from Codex 
 
 SLOTS = {
     'L1': 102, 'L2': 103, 'L3': 104, 'L4': 105, 'L5': 106, 'sacrum': 107,
+    'T1': 108, 'T2': 112, 'T3': 113, 'T4': 114, 'T5': 115, 'T6': 116, 'T7': 117, 'T8': 118, 'T9': 119,
     'T10': 109, 'T11': 110, 'T12': 111,
     'hip_L': 127, 'hip_R': 128,
+    'rib1_L': 141, 'rib1_R': 142, 'rib2_L': 143, 'rib2_R': 144, 'rib3_L': 145, 'rib3_R': 146, 'rib4_L': 147, 'rib4_R': 148, 'rib5_L': 149, 'rib5_R': 150, 'rib6_L': 151, 'rib6_R': 152, 'rib7_L': 153, 'rib7_R': 154, 'rib8_L': 155, 'rib8_R': 156, 'rib9_L': 157, 'rib9_R': 158, 
     'rib10_L': 135, 'rib10_R': 136, 'rib11_L': 137, 'rib11_R': 138, 'rib12_L': 139, 'rib12_R': 140,
     'clavicle_L': 129, 'scapula_L': 130, 'humerus_L': 42, 'clavicle_R': 131, 'scapula_R': 132, 'humerus_R': 72,
 }
-SLOT_NOTES = ['T1-T9 and ribs I-IX slot ids not yet listed in the journal: erector spinae / spinalis / semispinalis above T10 pending',
+SLOT_NOTES = ['T1 = 108, T2-T9 = 112-119, ribs I-IX L/R = 141/142 ... 157/158 (Lead #8150944975, from source names)',
+              'pelvis halves 127/128 have identical matrices on C: sides must be pinned by named slot order hash, not track hash (#8150944975, Anatomy #8151386312)',
               'lower ribs move with their vertebrae to <4.3e-8 on this track: independent breathing not verified (#8150411352)',
               'fhs label does not establish a single soft-tissue donor or attachments (#8150411352)']
 
 # landmark: (muscle, role, bone key(s), textbook description) — Lead #8150411352 proposes QL first
-LANDMARKS = [
-  # quadratus lumborum (paired)
-  ('quadratus_lumborum', 'origin', ['hip_L', 'hip_R'], 'posterior part of the iliac crest (and iliolumbar ligament, no bone slot)'),
-  ('quadratus_lumborum', 'insertion', ['rib12_L', 'rib12_R'], 'inferior border of rib XII, medial half'),
-  ('quadratus_lumborum', 'insertion', ['L1', 'L2', 'L3', 'L4'], 'tips of transverse processes L1-L4'),
-  # multifidus
+LANDMARKS = [   # v1.4: Anatomy #8151386312 REVISE applied; candidate registry, attachments UNKNOWN
+  # quadratus lumborum: three fascicle groups, separate anchors per bone end (no common centre)
+  ('quadratus_lumborum.iliocostal', 'origin', ['hip_L', 'hip_R'], 'inner lip of the posterior iliac crest (candidate area)'),
+  ('quadratus_lumborum.iliocostal', 'insertion', ['rib12_L', 'rib12_R'], 'inferoanterior surface of rib XII; extent not pre-restricted to the medial half'),
+  ('quadratus_lumborum.iliolumbar', 'origin', ['hip_L', 'hip_R'], 'inner lip of the iliac crest; iliolumbar ligament is a separate structure, not a bone slot'),
+  ('quadratus_lumborum.iliolumbar', 'insertion', ['L2', 'L3', 'L4'], 'inferolateral corner of the transverse process tip'),
+  ('quadratus_lumborum.lumbocostal', 'origin', ['L2', 'L3', 'L4'], 'superolateral corner of the transverse process tip'),
+  ('quadratus_lumborum.lumbocostal', 'insertion', ['rib12_L', 'rib12_R'], 'inferoanterior surface of rib XII'),
+  ('quadratus_lumborum.candidate', 'optional', ['L1'], 'L1 transverse process kept as candidate, boundaries not confirmed'),
+  ('quadratus_lumborum.variant', 'optional_unknown', ['T12', 'L5'], 'iliothoracic variant to lateral T12 body and rare L5: optional/UNKNOWN, not built by default'),
+  ('transverse_process.neighbours', 'note', ['L2', 'L3', 'L4'], 'on TP: middle layer of TLF at lateral edge/tip mostly posterior; psoas anteromedial; QL corners as above'),
+  # multifidus: levels and layers, no uniform span, fascicles may interconnect
   ('multifidus', 'origin', ['sacrum'], 'dorsal surface of the sacrum'),
   ('multifidus', 'origin', ['hip_L', 'hip_R'], 'posterior superior iliac spine region'),
-  ('multifidus', 'origin', ['L1', 'L2', 'L3', 'L4', 'L5'], 'mammillary processes of lumbar vertebrae'),
-  ('multifidus', 'insertion', ['L1', 'L2', 'L3', 'L4', 'L5', 'T10', 'T11', 'T12'], 'spinous processes 2-4 segments above origin'),
-  # erector spinae (lumbar/lower thoracic part within available slots)
-  ('erector_spinae', 'common_origin', ['sacrum', 'hip_L', 'hip_R', 'L1', 'L2', 'L3', 'L4', 'L5', 'T11', 'T12'],
-   'common tendinous origin: dorsal sacrum, posterior iliac crest, lumbar and lower thoracic spinous processes'),
-  ('erector_spinae.iliocostalis', 'insertion', ['rib10_L', 'rib10_R', 'rib11_L', 'rib11_R', 'rib12_L', 'rib12_R'], 'angles of the lower ribs (laterally)'),
-  ('erector_spinae.longissimus', 'insertion', ['L1', 'L2', 'L3', 'L4', 'L5', 'T10', 'T11', 'T12'], 'transverse / accessory processes (intermediate column)'),
-  ('erector_spinae.spinalis', 'insertion', ['T10', 'T11', 'T12'], 'spinous processes, medial column (upper part pending T1-T9 slots)'),
+  ('multifidus', 'origin', ['L1', 'L2', 'L3', 'L4', 'L5'], 'mamillary processes'),
+  ('multifidus', 'insertion', ['L1', 'L2', 'L3', 'L4', 'L5', 'T10', 'T11', 'T12'], 'spinous processes; span varies by level and layer (not a fixed 2-4)'),
+  ('multifidus.deep', 'attachment', ['L1', 'L2', 'L3', 'L4', 'L5'], 'laminae: deep short fascicles'),
+  # erector spinae: thoracic and lumbar parts separate
+  ('erector_spinae.longissimus_thoracis', 'origin', ['sacrum', 'hip_L', 'hip_R'], 'via the erector spinae aponeurosis (thoracic part)'),
+  ('erector_spinae.iliocostalis_lumborum.thoracic_part', 'insertion', ['rib10_L', 'rib10_R', 'rib11_L', 'rib11_R', 'rib12_L', 'rib12_R'], 'angles of the lower ribs'),
+  ('erector_spinae.lumbar_fascicles', 'origin', ['L1', 'L2', 'L3', 'L4'], 'accessory and transverse processes; own iliac connections, not all through the common aponeurosis'),
+  ('erector_spinae.lumbar_fascicles', 'insertion', ['hip_L', 'hip_R'], 'iliac crest / PSIS region'),
+  ('erector_spinae.spinalis', 'attachment', ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12'], 'separate medial thoracic part on spinous processes; no lumbar attachments'),
   # thoracolumbar fascia
-  ('thoracolumbar_fascia.posterior_layer', 'attachment', ['L1', 'L2', 'L3', 'L4', 'L5', 'sacrum', 'hip_L', 'hip_R'], 'lumbar and sacral spinous processes, iliac crest'),
-  ('thoracolumbar_fascia.middle_layer', 'attachment', ['L1', 'L2', 'L3', 'L4', 'L5', 'rib12_L', 'rib12_R', 'hip_L', 'hip_R'], 'tips of lumbar transverse processes, rib XII, iliac crest'),
-  ('thoracolumbar_fascia.interface', 'note', [], 'lateral raphe joins internal oblique / transversus abdominis (abdominal wall = Lead) and latissimus dorsi: shared interface, no geometry here'),
+  ('thoracolumbar_fascia.posterior_layer', 'attachment', ['L1', 'L2', 'L3', 'L4', 'L5', 'sacrum', 'hip_L', 'hip_R'], 'behind the paraspinal muscles: lumbar and sacral spinous processes, iliac crest'),
+  ('thoracolumbar_fascia.middle_layer', 'attachment', ['L1', 'L2', 'L3', 'L4', 'L5', 'rib12_L', 'rib12_R', 'hip_L', 'hip_R'], 'between QL and paraspinals: TP tips/lateral edges, rib XII, iliac crest'),
+  ('thoracolumbar_fascia.anterior_layer', 'deferred', [], 'thin anterior layer / QL fascia: deferred (not muscle, no force)'),
+  ('thoracolumbar_fascia.lateral_raphe', 'interface', [], 'interface with TrA/IO (Lead) and latissimus dorsi; fascia must not stand in for missing muscle volume'),
 ]
-STATUS = dict(reconstruction='parametric experimental (Lead #8149939879), attachments not_confirmed', anatomy_decision='pending ACCEPT/REVISE x3 #8149939879')
+LANDMARK_SOURCES = ['Phillips et al. DOI 10.1243/09544119JEIM266 PMID 18441751', 'Barker et al. DOI 10.1007/s00586-007-0502-z PMID 17924150',
+                    'Macintosh et al. DOI 10.1016/0268-0033(86)90146-4 PMID 23915550', 'Lonnemann et al. DOI 10.1179/jmt.2008.16.4.84E PMID 19771186',
+                    'Macintosh & Bogduk DOI 10.1097/00007632-198709000-00004 PMID 3686217', 'Willard et al. 2012 DOI 10.1111/j.1469-7580.2012.01511.x',
+                    '(sources as cited by Anatomy #8151386312; topology and variant ranges only, no numeric transfer)']
+STATUS = dict(reconstruction='parametric experimental, ACCEPT as experiment (Anatomy #8151386312)', pose='start of C ACCEPT for binding, not neutral',
+              group='composition ACCEPT; landmarks REVISE applied v1.4; QL may start experimentally; specific patches UNKNOWN')
