@@ -297,6 +297,17 @@ def coverage_axes():
                       attachments='not_confirmed' if st in ('present', 'partial', 'trial') else 'n/a', note=note)
     return out
 
+GMAX_ATTACHMENT_PATHS = dict(   # candidate ordered paths for the differentiating tests of #8155035123 (Trainer #8155908366 asks Anatomy to define)
+    status='candidate for Anatomy; textbook/primary-source topology only, no coordinates or thresholds',
+    sources=['PMC12214855 (25 fixed elderly donors; division not histologically confirmed)', 'SP_GMAX'],
+    origin_path_superior_portion=['pelvis: posterior gluteal line / posterior part of the iliac crest (bone)', 'thoracolumbar fascia / erector spinae aponeurosis (soft)',
+                                  'sacrum: dorsal-lateral surface (bone)', 'posterior sacroiliac ligament (soft)', 'sacrotuberous ligament, upper half (soft)'],
+    origin_path_inferior_portion=['sacrum: lower dorsal-lateral part (bone)', 'coccyx: lateral margin (bone)', 'sacrotuberous ligament, middle-lower part (soft)'],
+    insertion_targets=['superior portion: plate-like distal tendon mostly to the gluteal tuberosity of the femur (bone), remainder to the iliotibial tract (soft)',
+                       'inferior portion: complex of lateral femoral intermuscular septum, superior-portion tendon and vastus lateralis proximal tendon (soft); minimal ITT'],
+    test_notes=['test (a) measures continuity only along the BONE segments; soft segments need their own surfaces before they can be tested',
+                'textbook schemes that send ~3/4 of GMax into the ITT differ from PMC12214855; Anatomy chooses the scheme'])
+
 PERINEUM_GENITAL = dict(   # v1.9: owner 28.12 "not enough genital muscles"; textbook only, donor is male (VHM), sex variants noted
     sources=['SP_SPS', 'SP_PBODY', 'SP_PFD', 'SP_SCROT', 'SP_INGL'],
     superficial_perineal_pouch=['ischiocavernosus (ischial tuberosity/ischiopubic ramus -> crus)', 'bulbospongiosus (perineal body/median raphe -> bulb)',
@@ -371,7 +382,7 @@ def build():
     return dict(schema='muscle05.registry.v1', side='right', scope='TEXTBOOK_STRUCTURE_ONLY: no coordinates, no donor attachments, no forces',
                 refs=dict(owner='#7881836379', claude='#7882129667', anatomy=['#7882403374', '#7883154190', '#7884772191'], nord='#7882615924'),
                 segments=SEGMENTS, joints={k: list(v) for k, v in JOINTS.items()}, links={k: list(v) for k, v in LINKS.items()}, link_constraints=LINK_CONSTRAINTS, label_inventory=LABEL_INVENTORY,
-                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS + NEIGHBOURHOODS_V16, leg_checklist=LEG_CHECKLIST, coverage=COVERAGE, coverage_axes=coverage_axes(), perineum_genital=PERINEUM_GENITAL, abdominal_wall=ABDOMINAL_WALL, gluteal_coverage=GLUTEAL_COVERAGE, deep_rotators=DEEP_ROTATORS, foot_checklist=FOOT_CHECKLIST, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
+                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS + NEIGHBOURHOODS_V16, leg_checklist=LEG_CHECKLIST, coverage=COVERAGE, coverage_axes=coverage_axes(), perineum_genital=PERINEUM_GENITAL, gmax_attachment_paths=GMAX_ATTACHMENT_PATHS, abdominal_wall=ABDOMINAL_WALL, gluteal_coverage=GLUTEAL_COVERAGE, deep_rotators=DEEP_ROTATORS, foot_checklist=FOOT_CHECKLIST, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
 
 
 if __name__ == '__main__':

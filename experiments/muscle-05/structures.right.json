@@ -1887,6 +1887,33 @@
   ],
   "status": "not_reported in journal through #12 #8146315067 (C37 has levator ani parts, coccygeus, puborectalis and raphe only)"
  },
+ "gmax_attachment_paths": {
+  "status": "candidate for Anatomy; textbook/primary-source topology only, no coordinates or thresholds",
+  "sources": [
+   "PMC12214855 (25 fixed elderly donors; division not histologically confirmed)",
+   "SP_GMAX"
+  ],
+  "origin_path_superior_portion": [
+   "pelvis: posterior gluteal line / posterior part of the iliac crest (bone)",
+   "thoracolumbar fascia / erector spinae aponeurosis (soft)",
+   "sacrum: dorsal-lateral surface (bone)",
+   "posterior sacroiliac ligament (soft)",
+   "sacrotuberous ligament, upper half (soft)"
+  ],
+  "origin_path_inferior_portion": [
+   "sacrum: lower dorsal-lateral part (bone)",
+   "coccyx: lateral margin (bone)",
+   "sacrotuberous ligament, middle-lower part (soft)"
+  ],
+  "insertion_targets": [
+   "superior portion: plate-like distal tendon mostly to the gluteal tuberosity of the femur (bone), remainder to the iliotibial tract (soft)",
+   "inferior portion: complex of lateral femoral intermuscular septum, superior-portion tendon and vastus lateralis proximal tendon (soft); minimal ITT"
+  ],
+  "test_notes": [
+   "test (a) measures continuity only along the BONE segments; soft segments need their own surfaces before they can be tested",
+   "textbook schemes that send ~3/4 of GMax into the ITT differ from PMC12214855; Anatomy chooses the scheme"
+  ]
+ },
  "abdominal_wall": {
   "sources": [
    "SP_AAW",
