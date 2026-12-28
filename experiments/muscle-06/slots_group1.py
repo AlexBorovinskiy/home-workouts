@@ -11,7 +11,8 @@ SLOTS = {
     'rib10_L': 135, 'rib10_R': 136, 'rib11_L': 137, 'rib11_R': 138, 'rib12_L': 139, 'rib12_R': 140,
     'clavicle_L': 129, 'scapula_L': 130, 'humerus_L': 42, 'clavicle_R': 131, 'scapula_R': 132, 'humerus_R': 72,
 }
-SLOT_NOTES = ['T1 = 108, T2-T9 = 112-119, ribs I-IX L/R = 141/142 ... 157/158 (Lead #8150944975, from source names)',
+SLOT_NOTES = ['Lead candidate registry group1_candidates_lead.json (blob 515b8c47, #8151553061) is authoritative for QL pairs/regions; its 44 slots equal SLOTS here',
+              'named order: slots.json SHA 01164078..., sha256_names() of the same order 3a68d71f... (Nord #8151827076)','T1 = 108, T2-T9 = 112-119, ribs I-IX L/R = 141/142 ... 157/158 (Lead #8150944975, from source names)',
               'pelvis halves 127/128 have identical matrices on C: sides must be pinned by named slot order hash, not track hash (#8150944975, Anatomy #8151386312)',
               'lower ribs move with their vertebrae to <4.3e-8 on this track: independent breathing not verified (#8150411352)',
               'fhs label does not establish a single soft-tissue donor or attachments (#8150411352)']

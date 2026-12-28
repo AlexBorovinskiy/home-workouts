@@ -1,0 +1,338 @@
+{
+  "scope": "MUSCLE-06 group 1 candidate landmarks for C",
+  "base": "8539ac6e23eeaadab16dab276652bf4fec54bdd1",
+  "decisions": [
+    8149939879,
+    8150944975,
+    8151386312
+  ],
+  "status": "reconstruction",
+  "attachment": "not_confirmed",
+  "reference": "C sample 0, not anatomical neutral",
+  "slot_names_sha256": "01164078cc0134b900336dde6b02e32421f18eb6c5e803bef24ca482474de374",
+  "frames": [
+    0,
+    113,
+    120,
+    135,
+    150,
+    157,
+    270
+  ],
+  "samples": 271,
+  "rate_hz": 60,
+  "slots": {
+    "L1": 102,
+    "L2": 103,
+    "L3": 104,
+    "L4": 105,
+    "L5": 106,
+    "sacrum": 107,
+    "T1": 108,
+    "rib1_L": 141,
+    "rib1_R": 142,
+    "T2": 112,
+    "rib2_L": 143,
+    "rib2_R": 144,
+    "T3": 113,
+    "rib3_L": 145,
+    "rib3_R": 146,
+    "T4": 114,
+    "rib4_L": 147,
+    "rib4_R": 148,
+    "T5": 115,
+    "rib5_L": 149,
+    "rib5_R": 150,
+    "T6": 116,
+    "rib6_L": 151,
+    "rib6_R": 152,
+    "T7": 117,
+    "rib7_L": 153,
+    "rib7_R": 154,
+    "T8": 118,
+    "rib8_L": 155,
+    "rib8_R": 156,
+    "T9": 119,
+    "rib9_L": 157,
+    "rib9_R": 158,
+    "T10": 109,
+    "rib10_L": 135,
+    "rib10_R": 136,
+    "T11": 110,
+    "rib11_L": 137,
+    "rib11_R": 138,
+    "T12": 111,
+    "rib12_L": 139,
+    "rib12_R": 140,
+    "hip_L": 127,
+    "hip_R": 128
+  },
+  "rules": [
+    "Resolve each side separately by name, mesh ID, mesh hash, side and slot. Reject negative indices. Verify the ordered slot-name digest separately from motion.",
+    "Store private landmark positions in local metres per endpoint. Use inv(M(0)) for binding and M(t) for motion. No mirroring. Deform the tissue between endpoints.",
+    "Require per-patch registration, independent held-out residuals and uncertainty before accepting attachments. No donor measurements or force inference."
+  ],
+  "QL": {
+    "regions": {
+      "crest": "internal lip of iliac crest",
+      "rib": "inferoanterior surface of XII, no medial-half restriction",
+      "upper": "superolateral TP corner",
+      "lower": "inferolateral TP corner",
+      "MLF": "lateral TP border or tip, predominantly posterior",
+      "psoas": "anteromedial TP region"
+    },
+    "pairs": [
+      {
+        "side": "L",
+        "kind": "iliocostal",
+        "from": [
+          "hip_L",
+          "crest"
+        ],
+        "to": [
+          "rib12_L",
+          "rib"
+        ]
+      },
+      {
+        "side": "L",
+        "kind": "iliolumbar",
+        "from": [
+          "hip_L",
+          "crest"
+        ],
+        "to": [
+          "L2",
+          "lower"
+        ]
+      },
+      {
+        "side": "L",
+        "kind": "lumbocostal",
+        "from": [
+          "L2",
+          "upper"
+        ],
+        "to": [
+          "rib12_L",
+          "rib"
+        ]
+      },
+      {
+        "side": "L",
+        "kind": "iliolumbar",
+        "from": [
+          "hip_L",
+          "crest"
+        ],
+        "to": [
+          "L3",
+          "lower"
+        ]
+      },
+      {
+        "side": "L",
+        "kind": "lumbocostal",
+        "from": [
+          "L3",
+          "upper"
+        ],
+        "to": [
+          "rib12_L",
+          "rib"
+        ]
+      },
+      {
+        "side": "L",
+        "kind": "iliolumbar",
+        "from": [
+          "hip_L",
+          "crest"
+        ],
+        "to": [
+          "L4",
+          "lower"
+        ]
+      },
+      {
+        "side": "L",
+        "kind": "lumbocostal",
+        "from": [
+          "L4",
+          "upper"
+        ],
+        "to": [
+          "rib12_L",
+          "rib"
+        ]
+      },
+      {
+        "side": "R",
+        "kind": "iliocostal",
+        "from": [
+          "hip_R",
+          "crest"
+        ],
+        "to": [
+          "rib12_R",
+          "rib"
+        ]
+      },
+      {
+        "side": "R",
+        "kind": "iliolumbar",
+        "from": [
+          "hip_R",
+          "crest"
+        ],
+        "to": [
+          "L2",
+          "lower"
+        ]
+      },
+      {
+        "side": "R",
+        "kind": "lumbocostal",
+        "from": [
+          "L2",
+          "upper"
+        ],
+        "to": [
+          "rib12_R",
+          "rib"
+        ]
+      },
+      {
+        "side": "R",
+        "kind": "iliolumbar",
+        "from": [
+          "hip_R",
+          "crest"
+        ],
+        "to": [
+          "L3",
+          "lower"
+        ]
+      },
+      {
+        "side": "R",
+        "kind": "lumbocostal",
+        "from": [
+          "L3",
+          "upper"
+        ],
+        "to": [
+          "rib12_R",
+          "rib"
+        ]
+      },
+      {
+        "side": "R",
+        "kind": "iliolumbar",
+        "from": [
+          "hip_R",
+          "crest"
+        ],
+        "to": [
+          "L4",
+          "lower"
+        ]
+      },
+      {
+        "side": "R",
+        "kind": "lumbocostal",
+        "from": [
+          "L4",
+          "upper"
+        ],
+        "to": [
+          "rib12_R",
+          "rib"
+        ]
+      }
+    ],
+    "neighbors": [
+      {
+        "side": "L",
+        "level": "L2",
+        "separate": [
+          "upper",
+          "lower",
+          "MLF",
+          "psoas"
+        ]
+      },
+      {
+        "side": "L",
+        "level": "L3",
+        "separate": [
+          "upper",
+          "lower",
+          "MLF",
+          "psoas"
+        ]
+      },
+      {
+        "side": "L",
+        "level": "L4",
+        "separate": [
+          "upper",
+          "lower",
+          "MLF",
+          "psoas"
+        ]
+      },
+      {
+        "side": "R",
+        "level": "L2",
+        "separate": [
+          "upper",
+          "lower",
+          "MLF",
+          "psoas"
+        ]
+      },
+      {
+        "side": "R",
+        "level": "L3",
+        "separate": [
+          "upper",
+          "lower",
+          "MLF",
+          "psoas"
+        ]
+      },
+      {
+        "side": "R",
+        "level": "L4",
+        "separate": [
+          "upper",
+          "lower",
+          "MLF",
+          "psoas"
+        ]
+      }
+    ],
+    "deferred": [
+      "Iliolumbar ligament is a separate soft structure, no bone slot",
+      "L1 TP region candidate, exact boundaries unknown",
+      "L5 variant optional, unknown",
+      "Iliothoracic variant to lateral T12 body optional, unknown"
+    ]
+  },
+  "multifidus": [
+    "Sacrum and PSIS, mammillary and spinous landmarks, laminae and short deep fascicles",
+    "Model by layer and level. Allow interconnections. No fixed common segment span."
+  ],
+  "erector_spinae": [
+    "Separate lumbar and thoracic iliocostalis and longissimus",
+    "Include independent lumbar ilium connections for accessory and transverse process fascicles L1-L4",
+    "Spinalis is medial thoracic, no invented lumbar attachments"
+  ],
+  "TLF": [
+    "Middle layer between QL and paraspinals",
+    "Posterior layer behind paraspinals",
+    "Lateral seam interfaces with TrA, IO and latissimus",
+    "Anterior QL fascia deferred. No muscle volume substitution."
+  ]
+}

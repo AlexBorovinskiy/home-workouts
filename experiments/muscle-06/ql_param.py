@@ -73,17 +73,70 @@ def mesh_checks(verts, faces):
     return dict(closed=closed, finite=bool(np.isfinite(v).all()), vol_min=float(vol.min()), vol_max=float(vol.max()),
                 vol_rel_range=float((vol.max() - vol.min()) / abs(vol.mean())), outward=bool((vol > 0).all()))
 
-# fascicle groups (Anatomy #8151386312); anchors are keys into a patch dict supplied by Lead/Nord
-QL_BANDS = {side: [('iliocostal', f'hip_{side}', 'crest_inner_lip', f'rib12_{side}', 'rib12_inferoanterior')]
-                  + [(f'iliolumbar_{L}', f'hip_{side}', 'crest_inner_lip', L, f'tp_{side}_inferolateral') for L in ('L2', 'L3', 'L4')]
-                  + [(f'lumbocostal_{L}', L, f'tp_{side}_superolateral', f'rib12_{side}', 'rib12_inferoanterior') for L in ('L2', 'L3', 'L4')]
-            for side in ('L', 'R')}
+# Pairs and regions come from Codex Lead's candidate registry (codex/muscle-06-ql-candidates, blob 515b8c47, #8151553061).
+import json, os
+LEAD_REGISTRY = os.path.join(os.path.dirname(__file__), 'group1_candidates_lead.json')
+NAMES_FILE_SHA = '01164078cc0134b900336dde6b02e32421f18eb6c5e803bef24ca482474de374'    # slots.json file (Lead/Anatomy)
+NAMES_JOINED_SHA = '3a68d71fa4f5e08a1e3e3879de7ee1413955a368499a1c662ad1d71941958c75'  # sha256_names() of the same order (Nord #8151827076)
 
-def build_ql(binding, patches, side, **kw):
-    """patches[(bone_key, patch_name)] -> (K,3) local polyline. Missing patch -> band skipped and reported."""
+def load_lead(path=LEAD_REGISTRY):
+    d = json.load(open(path, encoding='utf-8'))
+    assert d['slot_names_sha256'] == NAMES_FILE_SHA and d['attachment'] == 'not_confirmed'
+    return d
+
+def ql_bands(d, side):
+    """[(name, bone_a, region_a, bone_b, region_b)] for one side, names like 'iliolumbar_L3'."""
+    out = []
+    for p in d['QL']['pairs']:
+        if p['side'] != side: continue
+        (ba, ra), (bb, rb) = p['from'], p['to']
+        lvl = next((b for b in (ba, bb) if b in ('L1', 'L2', 'L3', 'L4', 'L5')), None)
+        out.append((p['kind'] + (f'_{lvl}' if lvl else ''), ba, ra, bb, rb))
+    return out
+
+def patch_key(bone, region, side):
+    """TP regions are per side on a shared vertebra slot: key (bone, region, side); paired bones: (bone, region)."""
+    return (bone, region, side) if bone in ('L1', 'L2', 'L3', 'L4', 'L5') else (bone, region)
+
+def build_ql(binding, patches, side, registry=None, **kw):
+    """patches[key] -> (K,3) local polyline in the bone frame, key from patch_key(). Missing patch -> band skipped."""
+    d = registry or load_lead()
     bands, missing = {}, []
-    for name, ba, pa, bb, pb in QL_BANDS[side]:
-        if (ba, pa) not in patches or (bb, pb) not in patches:
+    for name, ba, ra, bb, rb in ql_bands(d, side):
+        ka, kb = patch_key(ba, ra, side), patch_key(bb, rb, side)
+        if ka not in patches or kb not in patches:
             missing.append(name); continue
-        bands[name] = band_mesh(binding, ba, patches[(ba, pa)], bb, patches[(bb, pb)], **kw)
+        bands[name] = band_mesh(binding, ba, patches[ka], bb, patches[kb], **kw)
     return bands, missing
+
+def span_profile(binding, patches, side, frames, registry=None):
+    """Deformation between bony ends: distance between mid-points of origin and insertion patches per frame,
+    relative to frame 0. Geometric descriptor only, not a muscle length."""
+    d = registry or load_lead(); out = {}
+    for name, ba, ra, bb, rb in ql_bands(d, side):
+        ka, kb = patch_key(ba, ra, side), patch_key(bb, rb, side)
+        if ka not in patches or kb not in patches: continue
+        pa = binding.position(ba, np.asarray(patches[ka]).mean(0)); pb = binding.position(bb, np.asarray(patches[kb]).mean(0))
+        L = np.linalg.norm(pb - pa, axis=1)
+        out[name] = dict(rel={int(f): float(L[f] / L[0] - 1) for f in frames}, rel_range_all=float(L.max() / L.min() - 1))
+    return out
+
+def neighbor_check(patches, side, registry=None, faces=None, min_gap_m=0.0):
+    """On each TP level the four regions (upper, lower, MLF, psoas) must be separate: disjoint face-id sets when
+    face ids are supplied (real masks), otherwise distinct point sets with pairwise gap > min_gap_m (synthetic).
+    Returns list of problems; a missing region is reported, never filled in."""
+    d = registry or load_lead(); probs = []
+    for nb in d['QL']['neighbors']:
+        if nb['side'] != side: continue
+        lvl, regs = nb['level'], nb['separate']
+        keys = {r: patch_key(lvl, r, side) for r in regs}
+        miss = [r for r, k in keys.items() if k not in patches]
+        if miss: probs.append(f'{side} {lvl}: missing {miss}'); continue
+        for i, a in enumerate(regs):
+            for b in regs[i + 1:]:
+                if faces is not None and faces.get(keys[a], set()) & faces.get(keys[b], set()):
+                    probs.append(f'{side} {lvl}: {a}/{b} share faces')
+                pa, pb = np.asarray(patches[keys[a]]), np.asarray(patches[keys[b]])
+                gap = np.linalg.norm(pa[:, None] - pb[None], axis=-1).min()
+                if gap <= min_gap_m: probs.append(f'{side} {lvl}: {a}/{b} touch (gap {gap:.2e} m)')
+    return probs
