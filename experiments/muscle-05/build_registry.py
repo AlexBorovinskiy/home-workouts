@@ -41,6 +41,7 @@ SOURCES = {
     'SP_PFD': 'StatPearls, Pelvic Floor Dysfunction, NBK559246 https://www.ncbi.nlm.nih.gov/books/NBK559246/',
     'SP_SCROT': 'StatPearls, Scrotum, NBK549893 https://www.ncbi.nlm.nih.gov/books/NBK549893/',
     'SP_INGL': 'StatPearls, Inguinal Ligament, NBK542321 https://www.ncbi.nlm.nih.gov/books/NBK542321/',
+    'SP_AAW': 'StatPearls, Anterolateral Abdominal Wall, NBK525975 https://www.ncbi.nlm.nih.gov/books/NBK525975/',
     'TAK14': 'Takizawa M et al. Why adductor magnus muscle is large. Scand J Med Sci Sports 2014;24:197-203, PMID 22537037 https://pubmed.ncbi.nlm.nih.gov/22537037/',
 }
 
@@ -279,6 +280,7 @@ COVERAGE = dict(as_of='#12 #8146134187 (C50, 120 soft surfaces)', rule='journal 
     'quadratus_plantae': ('not_reported', 'depends on FDL'), 'lumbricals': ('not_reported', 'depend on FDL'),
     'flexor_hallucis_brevis': ('present', 'C43'), 'adductor_hallucis': ('present', 'C43'), 'flexor_digiti_minimi_brevis': ('present', 'C43'),
     'interossei': ('present', 'C43'),
+    'abdominal_wall': ('not_reported', 'owner approved scope 28.12; see abdominal_wall'),
     'perineal_and_genital_muscles': ('not_reported', 'see perineum_genital (owner 28.12)'),
     'connective': ('partial', 'achilles present; gluteal aponeurosis trial C47 #8145453882; iliotibial tract, retinacula, plantar aponeurosis, quadriceps/patellar tendons as separate structures not reported'),
 })
@@ -296,6 +298,18 @@ PERINEUM_GENITAL = dict(   # v1.9: owner 28.12 "not enough genital muscles"; tex
     dependencies=['perineal muscles need the ischiopubic rami, ischial tuberosities and a perineal body anchor; with levator ani/raphe already present (C37) they attach below it',
                   'cremaster needs internal oblique and inguinal ligament (abdominal wall is outside the current lower-limb scope)'],
     status='not_reported in journal through #12 #8146315067 (C37 has levator ani parts, coccygeus, puborectalis and raphe only)')
+
+ABDOMINAL_WALL = dict(   # v2.0: owner 28.12 approved adding the abdominal wall together with the cremaster; textbook only
+    sources=['SP_AAW', 'SP_INGL', 'SP_SCROT'],
+    layers_superficial_to_deep=['external_oblique (lower ribs -> iliac crest, linea alba, pubis; lower edge folds into the inguinal ligament)',
+                                'internal_oblique (from iliac crest/thoracolumbar fascia/lateral inguinal ligament; lower fibres give the cremaster)',
+                                'transversus_abdominis (deepest layer; with internal oblique forms the conjoint tendon to the pubic crest)'],
+    anterior=['rectus_abdominis (in the rectus sheath, either side of the linea alba)', 'pyramidalis (inconstant)'],
+    connective=['linea alba', 'rectus sheath', 'inguinal ligament', 'superficial and deep inguinal rings / inguinal canal', 'spermatic cord coverings: external spermatic fascia, cremasteric fascia, internal spermatic fascia'],
+    cremaster='see perineum_genital.cremaster; built after internal oblique and the inguinal canal',
+    order=['inguinal ligament + external oblique lower part', 'internal oblique', 'transversus abdominis', 'inguinal canal/spermatic cord', 'cremaster', 'rectus abdominis'],
+    scope_note='extends the lower-limb scope upward to the inferior abdominal wall; superior attachments to ribs require thorax context',
+    status='owner_approved_scope 28.12; not_reported in model')
 
 MARKING_CRITERIA = [   # v1.4 (Lead #8129763673): criteria only, no donor data; Anatomy decides on the donor
     dict(structure='adductor_magnus', sources=['SP_ADM', 'EL_ADM', 'TAK14'],
@@ -345,7 +359,7 @@ def build():
     return dict(schema='muscle05.registry.v1', side='right', scope='TEXTBOOK_STRUCTURE_ONLY: no coordinates, no donor attachments, no forces',
                 refs=dict(owner='#7881836379', claude='#7882129667', anatomy=['#7882403374', '#7883154190', '#7884772191'], nord='#7882615924'),
                 segments=SEGMENTS, joints={k: list(v) for k, v in JOINTS.items()}, links={k: list(v) for k, v in LINKS.items()}, link_constraints=LINK_CONSTRAINTS, label_inventory=LABEL_INVENTORY,
-                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS + NEIGHBOURHOODS_V16, leg_checklist=LEG_CHECKLIST, coverage=COVERAGE, perineum_genital=PERINEUM_GENITAL, gluteal_coverage=GLUTEAL_COVERAGE, deep_rotators=DEEP_ROTATORS, foot_checklist=FOOT_CHECKLIST, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
+                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS + NEIGHBOURHOODS_V16, leg_checklist=LEG_CHECKLIST, coverage=COVERAGE, perineum_genital=PERINEUM_GENITAL, abdominal_wall=ABDOMINAL_WALL, gluteal_coverage=GLUTEAL_COVERAGE, deep_rotators=DEEP_ROTATORS, foot_checklist=FOOT_CHECKLIST, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
 
 
 if __name__ == '__main__':

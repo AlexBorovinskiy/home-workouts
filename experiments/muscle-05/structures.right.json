@@ -1490,6 +1490,10 @@
     "present",
     "C43"
    ],
+   "abdominal_wall": [
+    "not_reported",
+    "owner approved scope 28.12; see abdominal_wall"
+   ],
    "perineal_and_genital_muscles": [
     "not_reported",
     "see perineum_genital (owner 28.12)"
@@ -1532,6 +1536,40 @@
    "cremaster needs internal oblique and inguinal ligament (abdominal wall is outside the current lower-limb scope)"
   ],
   "status": "not_reported in journal through #12 #8146315067 (C37 has levator ani parts, coccygeus, puborectalis and raphe only)"
+ },
+ "abdominal_wall": {
+  "sources": [
+   "SP_AAW",
+   "SP_INGL",
+   "SP_SCROT"
+  ],
+  "layers_superficial_to_deep": [
+   "external_oblique (lower ribs -> iliac crest, linea alba, pubis; lower edge folds into the inguinal ligament)",
+   "internal_oblique (from iliac crest/thoracolumbar fascia/lateral inguinal ligament; lower fibres give the cremaster)",
+   "transversus_abdominis (deepest layer; with internal oblique forms the conjoint tendon to the pubic crest)"
+  ],
+  "anterior": [
+   "rectus_abdominis (in the rectus sheath, either side of the linea alba)",
+   "pyramidalis (inconstant)"
+  ],
+  "connective": [
+   "linea alba",
+   "rectus sheath",
+   "inguinal ligament",
+   "superficial and deep inguinal rings / inguinal canal",
+   "spermatic cord coverings: external spermatic fascia, cremasteric fascia, internal spermatic fascia"
+  ],
+  "cremaster": "see perineum_genital.cremaster; built after internal oblique and the inguinal canal",
+  "order": [
+   "inguinal ligament + external oblique lower part",
+   "internal oblique",
+   "transversus abdominis",
+   "inguinal canal/spermatic cord",
+   "cremaster",
+   "rectus abdominis"
+  ],
+  "scope_note": "extends the lower-limb scope upward to the inferior abdominal wall; superior attachments to ribs require thorax context",
+  "status": "owner_approved_scope 28.12; not_reported in model"
  },
  "gluteal_coverage": {
   "sources": [
@@ -1695,6 +1733,7 @@
   "SP_PFD": "StatPearls, Pelvic Floor Dysfunction, NBK559246 https://www.ncbi.nlm.nih.gov/books/NBK559246/",
   "SP_SCROT": "StatPearls, Scrotum, NBK549893 https://www.ncbi.nlm.nih.gov/books/NBK549893/",
   "SP_INGL": "StatPearls, Inguinal Ligament, NBK542321 https://www.ncbi.nlm.nih.gov/books/NBK542321/",
+  "SP_AAW": "StatPearls, Anterolateral Abdominal Wall, NBK525975 https://www.ncbi.nlm.nih.gov/books/NBK525975/",
   "TAK14": "Takizawa M et al. Why adductor magnus muscle is large. Scand J Med Sci Sports 2014;24:197-203, PMID 22537037 https://pubmed.ncbi.nlm.nih.gov/22537037/"
  }
 }
