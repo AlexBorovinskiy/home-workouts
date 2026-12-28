@@ -149,7 +149,9 @@ def span_profile(binding, patches, side, frames, registry=None):
 def neighbor_check(patches, side, registry=None, faces=None, tol_m=1e-9):
     """On each TP level the four regions (upper, lower, MLF, psoas) must be separate.
     Point mode: polylines compared by segment-segment distance; 'interior_cross' is a problem, 'boundary_touch'
-    is reported separately as a note (distinct regions may share an edge). Face mode (faces given): shared face
+    is reported separately as a note (distinct regions may share an edge). NOTE: with the default tol_m=1e-9 the
+    point mode only detects exact contact, which two 3D polylines almost never have; for real use set tol_m to the
+    mask resolution / registration uncertainty, or use face mode (ql_sensitivity.py shows the difference). Face mode (faces given): shared face
     ids are an overlap; a missing or empty face set is UNKNOWN, never evidence of separation.
     Returns dict(problems=[...], notes=[...], unknown=[...]); a missing region is reported, never filled in."""
     d = registry or load_lead(); out = dict(problems=[], notes=[], unknown=[])
