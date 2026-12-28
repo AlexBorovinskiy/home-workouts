@@ -115,3 +115,22 @@ def polyline_separation(P, Q, tol=1e-9):
     if interior_on(P, Q) or interior_on(Q, P): return d, 'interior_cross'
     at_end = lambda k, x, n: (k == 0 and x <= tol) or (k == n - 2 and x >= 1 - tol)
     return d, ('boundary_touch' if at_end(i, s, len(P)) or at_end(j, t, len(Q)) else 'interior_cross')
+
+
+def fan_validity(S, frames, rel_mag=1e-2):
+    """S: (T, R, U, 3) fan rows (origin->insertion). A fan converges, so neighbouring rows may nearly meet at
+    the insertion: instead of per-pair width we test (a) folding: sheet normals keep the sign of the frame's
+    mean normal wherever |n| is not degenerate (> rel_mag x median), and (b) rows r and r+1 never cross in
+    their interior (segment test along the row direction, excluding the shared insertion end)."""
+    probs = []
+    for t in frames:
+        st = S[t]; du = np.gradient(st, axis=1); dr = np.gradient(st, axis=0)
+        n = np.cross(du, dr); mag = np.linalg.norm(n, axis=-1); m = n.reshape(-1, 3).sum(0)
+        ok = mag > rel_mag * np.median(mag)
+        flips = int(((np.einsum('rui,i->ru', n, m) <= 0) & ok).sum())
+        if flips: probs.append(f'frame {t}: fan folds ({flips} normals flipped)')
+        for r in range(st.shape[0] - 1):
+            P, Q = st[r, :-1], st[r + 1, :-1]                     # drop insertion end
+            d, kind = polyline_separation(P, Q)
+            if kind == 'interior_cross': probs.append(f'frame {t}: rows {r}/{r+1} cross'); break
+    return probs

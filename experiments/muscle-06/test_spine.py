@@ -1,9 +1,22 @@
 import unittest, numpy as np, adapter_iface as A, slots_group1 as G, spine_param as S, ql_param as Q
 
-def binding(seed=7):
+import synth_helpers as H
+
+def wild_binding(seed=7):
+    # independent random per-bone motion (harsh): used to show the checker rejects twisted segments
     names = [f's{i:03d}' for i in range(A.N_SLOTS)]
     for k, i in G.SLOTS.items(): names[i] = k
     return A.Binding(A.synthetic_track(seed, amp=0.07), names)
+
+def _centre(name):
+    sx = -1 if name.endswith('_L') else 1
+    if name in LEVEL_Y: return np.array([-0.03, LEVEL_Y[name], 0.0])
+    if name.startswith('rib'): n = int(name[3:].split('_')[0]); return np.array([-0.02, LEVEL_Y[f'T{n}'] - 0.01, 0.06 * sx])
+    if name.startswith('hip'): return np.array([-0.03, 0.02, 0.07 * sx])
+    return np.zeros(3)
+
+def binding(seed=7):
+    return H.named_binding(H.articulated_track(_centre, seed=seed))
 
 LEVEL_Y = {'sacrum': 0.0, **{f'L{i}': 0.18 - 0.03 * i for i in range(1, 6)}, **{f'T{i}': 0.18 + 0.03 * (13 - i) for i in range(1, 13)}}
 REGION = {'spinous': (-0.045, 0.004), 'lamina': (-0.03, 0.012), 'mamillary': (-0.024, 0.02), 'accessory': (-0.018, 0.03),
@@ -29,16 +42,14 @@ class T(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.b = binding(); cls.out = {s: S.build_group(cls.b, synth_patches(s, b=cls.b), s) for s in ('L', 'R')}
-    def test_all_built_or_rejected_for_geometry(self):
-        # No patch is missing; every band is either built or rejected by a geometric check (never silently kept).
-        # On this synthetic track the L side has one twisting segment (L3 tp -> crest) shared by 6 paths: the
-        # checker must reject all of them; the R side builds completely.
+    def test_all_built(self):
         n = len(S.multifidus_specs()) + len(S.erector_specs()) + len(S.tlf_specs())
-        for s, (o, miss) in self.out.items():
-            self.assertEqual(len(o) + len(miss), n)
-            for m in miss: self.assertIn('INVALID', m)
-        self.assertEqual(self.out['R'][1], [])
-        self.assertTrue(all("('L3', 'tp')->('hip', 'crest')" in m for m in self.out['L'][1]))
+        for s, (o, miss) in self.out.items(): self.assertEqual(miss, [], s); self.assertEqual(len(o), n)
+    def test_wild_motion_twists_are_rejected_not_kept(self):
+        b = wild_binding(); o, miss = S.build_group(b, synth_patches('L', b=b), 'L')
+        n = len(S.multifidus_specs()) + len(S.erector_specs()) + len(S.tlf_specs())
+        self.assertEqual(len(o) + len(miss), n)
+        self.assertTrue(miss and all('INVALID' in m for m in miss))
     def test_closed_outward_finite(self):
         for s, (o, _) in self.out.items():
             for name, (v, f) in o.items():
