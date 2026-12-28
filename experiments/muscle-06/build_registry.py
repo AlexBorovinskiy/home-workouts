@@ -126,7 +126,7 @@ def build():
     used = {j for r in REGIONS.values() for _, i, _ in r['items'] if i for j in (i if isinstance(i, list) else [i])}
     missing_vocab_id = [(reg, name) for reg, r in REGIONS.items() for name, i, _ in r['items'] if i is None]
     return dict(
-        registry='MUSCLE-06', version='1.3', scope='above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)',
+        registry='MUSCLE-06', version='1.4', scope='above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)',
         rules='textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters',
         vocabulary=dict(path='anatomy-rigged/assets/muscles.json@origin/main', sha256=hashlib.sha256(raw).hexdigest(), upper_ids=len(vocab_upper)),
         sources=SOURCES, regions=REGIONS, bone_sources=BONE_SOURCES, bone_binding=BONE_BINDING,
