@@ -3,29 +3,37 @@ import unittest, numpy as np, adapter_iface as A, slots_group1 as G, ql_param as
 FRAMES = [0, 113, 120, 135, 150, 157, 270]
 
 def synth_binding():
-    tr = A.synthetic_track(5)
+    tr = A.synthetic_track(5, amp=0.07)
     names = [f's{i:03d}' for i in range(A.N_SLOTS)]
     for k, i in G.SLOTS.items(): names[i] = k
     return A.Binding(tr, names)
 
-def synth_patches(side):
-    """Synthetic local polylines (metres) for tests only; real patches come from Lead/Nord masks."""
+_B = None
+def synth_patches(side, binding=None):
+    """Synthetic patches laid out coherently in WORLD at frame 0 (all polylines run the same way, +Z*side),
+    then converted to each bone's local frame. Tests only; real patches come from Lead/Nord masks."""
+    global _B
+    b = binding or (_B := _B or synth_binding())
     sx = -1 if side == 'L' else 1; K = 4
-    line = lambda c, dvec: np.array(c, float) + np.linspace(-0.5, 0.5, K)[:, None] * np.array(dvec, float)
-    p = {(f'hip_{side}', 'crest'): line([0, 0, 0.06 * sx], [0, 0, 0.03]),
-         (f'rib12_{side}', 'rib'): line([0, -0.12, 0.05 * sx], [0, 0, 0.03])}
-    for L in ('L2', 'L3', 'L4'):
-        p[(L, 'upper', side)] = line([0, 0.01, 0.04 * sx], [0, 0.004, 0.002 * sx])
-        p[(L, 'lower', side)] = line([0, -0.01, 0.04 * sx], [0, 0.004, 0.002 * sx])
-        p[(L, 'MLF', side)] = line([-0.006, 0.0, 0.046 * sx], [0, 0.004, 0])
-        p[(L, 'psoas', side)] = line([0.008, 0.0, 0.03 * sx], [0, 0.004, 0])
-    return p
+    line = lambda c, half: np.array(c, float) + np.linspace(-1, 1, K)[:, None] * np.array([0, 0, half * sx])
+    W = {(f'hip_{side}', 'crest'): line([0, 0.00, 0.08 * sx], 0.015),
+         (f'rib12_{side}', 'rib'): line([0, 0.14, 0.075 * sx], 0.015)}
+    for n, L in enumerate(('L4', 'L3', 'L2')):
+        y = 0.06 + 0.022 * n
+        W[(L, 'lower', side)] = line([0.000, y - 0.004, 0.05 * sx], 0.004)
+        W[(L, 'upper', side)] = line([0.000, y + 0.004, 0.05 * sx], 0.004)
+        W[(L, 'MLF', side)] = line([-0.008, y, 0.058 * sx], 0.003)
+        W[(L, 'psoas', side)] = line([0.010, y, 0.035 * sx], 0.003)
+    bone = lambda k: k[0] if k[0] in ('L1', 'L2', 'L3', 'L4', 'L5') else k[0]
+    return {k: np.array([b.local(bone(k), p) for p in v]) for k, v in W.items()}
 
 class T(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.reg = Q.load_lead(); cls.b = synth_binding()
+        global _B; _B = cls.b
         cls.res = {s: Q.build_ql(cls.b, synth_patches(s), s, cls.reg) for s in ('L', 'R')}
+        cls.res = {s: (r[0], r[1] + list(r[2])) for s, r in cls.res.items()}
     def test_lead_registry_matches_slots(self):
         for k, v in self.reg['slots'].items(): self.assertEqual(G.SLOTS[k], v, k)
         self.assertEqual(self.reg['frames'], FRAMES)
@@ -62,26 +70,82 @@ class T(unittest.TestCase):
                 self.assertEqual(r['rel'][0], 0.0)
                 self.assertGreater(r['rel_range_all'], 1e-3, name)   # ends on different bones: span is not rigid
     def test_rigid_control_has_zero_deformation(self):
-        tr = A.synthetic_track(5); tr[:] = tr[:, :1]          # every bone follows bone 0: no relative motion
+        tr = A.synthetic_track(5, amp=0.07); tr[:] = tr[:, :1]          # every bone follows bone 0: no relative motion
         tr[:, :, :3, 3] += np.linspace(0, 0.01, A.T_SAMPLES)[:, None, None]  # avoid 'frozen' rejection
         names = [f's{i:03d}' for i in range(A.N_SLOTS)]
         for k, i in G.SLOTS.items(): names[i] = k
         sp = Q.span_profile(A.Binding(tr, names), synth_patches('R'), 'R', FRAMES, self.reg)
         for r in sp.values(): self.assertLess(r['rel_range_all'], 1e-12)
     def test_neighbor_zones(self):
-        for s in ('L', 'R'): self.assertEqual(Q.neighbor_check(synth_patches(s), s, self.reg), [])
+        for s in ('L', 'R'): self.assertEqual(Q.neighbor_check(synth_patches(s), s, self.reg)['problems'], [])
         bad = synth_patches('R'); bad[('L3', 'MLF', 'R')] = bad[('L3', 'upper', 'R')].copy()
-        self.assertTrue(any('L3' in p for p in Q.neighbor_check(bad, 'R', self.reg)))
+        self.assertTrue(any('L3' in p for p in Q.neighbor_check(bad, 'R', self.reg)['problems']))
         faces = {k: {i} for i, k in enumerate(synth_patches('L'))}; faces[('L2', 'psoas', 'L')] = {faces[('L2', 'upper', 'L')].copy().pop()}
-        self.assertTrue(any('share faces' in p for p in Q.neighbor_check(synth_patches('L'), 'L', self.reg, faces)))
+        self.assertTrue(any('share' in p for p in Q.neighbor_check(synth_patches('L'), 'L', self.reg, faces)['problems']))
         miss = synth_patches('L'); del miss[('L4', 'psoas', 'L')]
-        self.assertTrue(any('missing' in p for p in Q.neighbor_check(miss, 'L', self.reg)))
+        self.assertTrue(any('missing' in p for p in Q.neighbor_check(miss, 'L', self.reg)['problems']))
     def test_missing_patch_reported(self):
         p = synth_patches('L'); del p[('L3', 'upper', 'L')]
-        bands, missing = Q.build_ql(self.b, p, 'L', self.reg)
+        bands, missing, invalid = Q.build_ql(self.b, p, 'L', self.reg)
         self.assertEqual(missing, ['lumbocostal_L3'])
     def test_bad_polylines(self):
         with self.assertRaises(ValueError): Q.band_mesh(self.b, 'hip_R', np.zeros((3, 3)), 'rib12_R', np.zeros((4, 3)))
+
+def flat_binding():
+    """All bones: identity rotation, common small translation drift (world == local up to the drift)."""
+    tr = np.zeros((A.T_SAMPLES, A.N_SLOTS, 4, 4)); tr[..., :3, :3] = np.eye(3); tr[..., 3, 3] = 1
+    tr[..., 1, 3] = np.linspace(0, 0.01, A.T_SAMPLES)[:, None]
+    names = [f's{i:03d}' for i in range(A.N_SLOTS)]
+    for k, i in G.SLOTS.items(): names[i] = k
+    return A.Binding(tr, names)
+
+class Counterexamples(unittest.TestCase):
+    """Anatomy #8153031026 fixtures."""
+    z = np.array([-.015, -.005, .005, .015])
+    def AB(self):
+        A_ = np.stack([np.zeros(4), np.zeros(4), self.z], 1); B_ = np.stack([np.zeros(4), np.full(4, .12), self.z], 1)
+        return A_, B_
+    def test_ordered_control_passes(self):
+        A_, B_ = self.AB(); v, f = Q.band_mesh(flat_binding(), 'hip_R', A_, 'rib12_R', B_)
+        self.assertTrue(Q.mesh_checks(v, f)['closed'])
+        import geom_checks as GC
+        self.assertAlmostEqual(GC.ruled_min_width(A_, B_)[0] * 3, 0.03, places=12)
+    def test_reversed_rejected_at_any_ns(self):
+        A_, B_ = self.AB()
+        for ns in (11, 12, 13, 24):
+            with self.assertRaises(Q.BandInvalid): Q.band_mesh(flat_binding(), 'hip_R', A_, 'rib12_R', B_[::-1], ns=ns)
+    def test_analytic_collapse_found_between_rows(self):
+        import geom_checks as GC
+        A_, B_ = self.AB(); w, s, j = GC.ruled_min_width(A_, B_[::-1])
+        self.assertLess(w, 1e-15); self.assertAlmostEqual(s, 0.5)
+    def test_crossing_segments_not_hidden_by_vertex_distance(self):
+        import geom_checks as GC
+        P = np.array([(-.01, 0, 0), (.01, 0, 0)]); R_ = np.array([(0, -.01, 0), (0, .01, 0)])
+        self.assertAlmostEqual(np.linalg.norm(P[:, None] - R_[None], axis=-1).min(), 0.0141421356, places=9)
+        d, kind = GC.polyline_separation(P, R_)
+        self.assertLess(d, 1e-12); self.assertEqual(kind, 'interior_cross')
+    def test_boundary_touch_separate_from_cross(self):
+        import geom_checks as GC
+        P = np.array([(0, 0, 0), (.01, 0, 0)]); R_ = np.array([(.01, 0, 0), (.02, .01, 0)])
+        self.assertEqual(GC.polyline_separation(P, R_)[1], 'boundary_touch')
+    def test_empty_face_set_is_unknown(self):
+        reg = Q.load_lead(); P = synth_patches('R')
+        faces = {k: {i} for i, k in enumerate(P)}; faces[('L3', 'MLF', 'R')] = set()
+        out = Q.neighbor_check(P, 'R', reg, faces)
+        self.assertTrue(any('L3' in u and 'MLF' in u for u in out['unknown']))
+        self.assertFalse(any('L3' in p and 'MLF' in p for p in out['problems']))
+        del faces[('L4', 'psoas', 'R')]
+        self.assertTrue(any('L4' in u for u in Q.neighbor_check(P, 'R', reg, faces)['unknown']))
+    def test_mesh_quality_detects_crossing_bands(self):
+        b = flat_binding(); A_, B_ = self.AB()
+        v1, f1 = Q.band_mesh(b, 'hip_R', A_, 'rib12_R', B_)
+        A2 = np.stack([self.z * 0 + .0, self.z * 0 + .06, np.zeros(4)], 1) + np.array([[-0.03, 0, 0]]) + np.stack([self.z * 4, np.zeros(4), np.zeros(4)], 1)
+        B2 = A2 + np.array([[0, 0, 0.0]]) + np.array([[0.0, 0.0, 0.0]]); B2 = A2.copy(); B2[:, 0] += 0.0; B2[:, 2] += 0.0
+        A2 = np.array([[-.04, .06, -.002], [-.013, .06, -.002], [.013, .06, -.002], [.04, .06, -.002]])
+        B2 = A2 + np.array([0, 0, .004])
+        v2, f2 = Q.band_mesh(b, 'hip_R', A2, 'rib12_R', B2, h_mid=0.002)
+        rep, pairs = Q.mesh_quality({'a': (v1, f1), 'b': (v2, f2)}, [0, 135])
+        self.assertTrue(pairs); self.assertTrue(all(r['area_ok'] and r['self_hits'] == 0 for r in rep.values()))
 
 if __name__ == '__main__':
     unittest.main()

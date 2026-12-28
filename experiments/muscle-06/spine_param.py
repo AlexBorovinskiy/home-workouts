@@ -12,7 +12,8 @@ Long fascicles get via points on intermediate bones (each via point follows its 
 band does not cut through the column; this is a display path, not a muscle path model.
 """
 import numpy as np
-from ql_param import mesh_checks
+from ql_param import mesh_checks, BandInvalid
+import geom_checks as GC
 
 LUMBAR = ['L1', 'L2', 'L3', 'L4', 'L5']
 THORACIC = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12']
@@ -71,6 +72,9 @@ def _closed_slab(S, h, ref):
 def path_band(binding, wps, side, patches, ns_per_seg=6, h_end=0.002, h_mid=0.006, ref_dir=(-1.0, 0.0, 0.0)):
     """Band along waypoints [(bone, region), ...]; piecewise-linear between consecutive anchors."""
     W = _world(binding, wps, side, patches)
+    for (wa, a), (wb, b) in zip(zip(wps[:-1], W[:-1]), zip(wps[1:], W[1:])):
+        probs = GC.band_validity(a, b, list(range(a.shape[0])))
+        if probs: raise BandInvalid(f'{wa}->{wb}: ' + '; '.join(probs[:3]))
     segs = []
     for a, b in zip(W[:-1], W[1:]):
         s = np.linspace(0, 1, ns_per_seg)[None, :, None, None]
@@ -159,7 +163,8 @@ def build_group(binding, patches, side):
     for sp in multifidus_specs() + erector_specs():
         need = [key(b, r, side) for b, r in sp['path']]
         if any(k not in patches for k in need): missing.append(sp['name']); continue
-        out[sp['name']] = path_band(binding, sp['path'], side, patches)
+        try: out[sp['name']] = path_band(binding, sp['path'], side, patches)
+        except BandInvalid as e: missing.append(f"{sp['name']} INVALID: {e}")
     for sp in tlf_specs():
         need = [key(*a, side) for a, _ in sp['rows']] + [key(*b, side) for _, b in sp['rows']]
         if any(k not in patches for k in need): missing.append(sp['name']); continue

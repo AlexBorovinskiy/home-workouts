@@ -11,6 +11,10 @@ sheet normal with h(s) = h_end + (h_mid - h_end) * sin(pi s). h is an illustrati
 scale with span length, so enclosed volume changes with the span (display, not a volume model).
 """
 import numpy as np
+import geom_checks as GC
+
+class BandInvalid(ValueError):
+    pass
 
 def _band_frame(PA, PB, ns):
     s = np.linspace(0, 1, ns)[:, None, None]
@@ -22,14 +26,18 @@ def _normals(S, ref):
     if np.dot(n.reshape(-1, 3).mean(0), ref) < 0: n = -n     # consistent side
     return n
 
-def band_mesh(binding, slot_a, local_a, slot_b, local_b, ns=12, h_end=0.002, h_mid=0.008, ref_dir=(1.0, 0.0, 0.0)):
-    """Returns verts (T, V, 3) and faces (F, 3) of one closed band. local_a/local_b: (K, 3) local polylines."""
+def band_mesh(binding, slot_a, local_a, slot_b, local_b, ns=12, h_end=0.002, h_mid=0.008, ref_dir=(1.0, 0.0, 0.0), min_width_m=5e-4):
+    """Returns verts (T, V, 3) and faces (F, 3) of one closed band. local_a/local_b: (K, 3) local polylines.
+    Raises BandInvalid if endpoint order disagrees or the ruled sheet collapses / flips anywhere on the span
+    (checked analytically, all 271 frames). Order is never flipped silently."""
     la, lb = np.asarray(local_a, float), np.asarray(local_b, float)
     if la.shape != lb.shape or la.ndim != 2 or la.shape[1] != 3 or la.shape[0] < 2:
         raise ValueError('origin and insertion polylines must both be (K>=2, 3)')
     K = la.shape[0]
     PA = np.stack([binding.position(slot_a, p) for p in la], 1)   # (T, K, 3), each end follows its own bone
     PB = np.stack([binding.position(slot_b, p) for p in lb], 1)
+    probs = GC.band_validity(PA, PB, list(range(PA.shape[0])), min_width_m)
+    if probs: raise BandInvalid('; '.join(probs[:5]) + (f' (+{len(probs)-5} more)' if len(probs) > 5 else ''))
     s = np.linspace(0, 1, ns)
     h = (h_end + (h_mid - h_end) * np.sin(np.pi * s))[:, None, None]
     ref = np.asarray(ref_dir, float); prev = None; out = []
@@ -101,13 +109,30 @@ def patch_key(bone, region, side):
 def build_ql(binding, patches, side, registry=None, **kw):
     """patches[key] -> (K,3) local polyline in the bone frame, key from patch_key(). Missing patch -> band skipped."""
     d = registry or load_lead()
-    bands, missing = {}, []
+    bands, missing, invalid = {}, [], {}
     for name, ba, ra, bb, rb in ql_bands(d, side):
         ka, kb = patch_key(ba, ra, side), patch_key(bb, rb, side)
+        ka = (*ka, name) if (*ka, name) in patches else ka            # optional per-band sub-patch
+        kb = (*kb, name) if (*kb, name) in patches else kb
         if ka not in patches or kb not in patches:
             missing.append(name); continue
-        bands[name] = band_mesh(binding, ba, patches[ka], bb, patches[kb], **kw)
-    return bands, missing
+        try: bands[name] = band_mesh(binding, ba, patches[ka], bb, patches[kb], **kw)
+        except BandInvalid as e: invalid[name] = str(e)
+    return bands, missing, invalid
+
+def mesh_quality(bands, frames, min_area_m2=1e-10):
+    """Per band: min triangle area and self-intersections at the given frames; pairwise band intersections."""
+    rep = {}
+    for n, (v, f) in bands.items():
+        rep[n] = dict(min_area=float(min(GC.tri_areas(v[t], f).min() for t in frames)),
+                      self_hits=int(sum(GC.self_intersections(v[t], f) for t in frames)))
+        rep[n]['area_ok'] = rep[n]['min_area'] > min_area_m2
+    names = sorted(bands); pairs = {}
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            h = sum(GC.mutual_intersections(bands[a][0][t], bands[a][1], bands[b][0][t], bands[b][1]) for t in frames)
+            if h: pairs[f'{a}|{b}'] = int(h)
+    return rep, pairs
 
 def span_profile(binding, patches, side, frames, registry=None):
     """Deformation between bony ends: distance between mid-points of origin and insertion patches per frame,
@@ -121,22 +146,27 @@ def span_profile(binding, patches, side, frames, registry=None):
         out[name] = dict(rel={int(f): float(L[f] / L[0] - 1) for f in frames}, rel_range_all=float(L.max() / L.min() - 1))
     return out
 
-def neighbor_check(patches, side, registry=None, faces=None, min_gap_m=0.0):
-    """On each TP level the four regions (upper, lower, MLF, psoas) must be separate: disjoint face-id sets when
-    face ids are supplied (real masks), otherwise distinct point sets with pairwise gap > min_gap_m (synthetic).
-    Returns list of problems; a missing region is reported, never filled in."""
-    d = registry or load_lead(); probs = []
+def neighbor_check(patches, side, registry=None, faces=None, tol_m=1e-9):
+    """On each TP level the four regions (upper, lower, MLF, psoas) must be separate.
+    Point mode: polylines compared by segment-segment distance; 'interior_cross' is a problem, 'boundary_touch'
+    is reported separately as a note (distinct regions may share an edge). Face mode (faces given): shared face
+    ids are an overlap; a missing or empty face set is UNKNOWN, never evidence of separation.
+    Returns dict(problems=[...], notes=[...], unknown=[...]); a missing region is reported, never filled in."""
+    d = registry or load_lead(); out = dict(problems=[], notes=[], unknown=[])
     for nb in d['QL']['neighbors']:
         if nb['side'] != side: continue
         lvl, regs = nb['level'], nb['separate']
         keys = {r: patch_key(lvl, r, side) for r in regs}
         miss = [r for r, k in keys.items() if k not in patches]
-        if miss: probs.append(f'{side} {lvl}: missing {miss}'); continue
+        if miss: out['problems'].append(f'{side} {lvl}: missing {miss}'); continue
         for i, a in enumerate(regs):
             for b in regs[i + 1:]:
-                if faces is not None and faces.get(keys[a], set()) & faces.get(keys[b], set()):
-                    probs.append(f'{side} {lvl}: {a}/{b} share faces')
-                pa, pb = np.asarray(patches[keys[a]]), np.asarray(patches[keys[b]])
-                gap = np.linalg.norm(pa[:, None] - pb[None], axis=-1).min()
-                if gap <= min_gap_m: probs.append(f'{side} {lvl}: {a}/{b} touch (gap {gap:.2e} m)')
-    return probs
+                if faces is not None:
+                    fa, fb = faces.get(keys[a]), faces.get(keys[b])
+                    if not fa or not fb: out['unknown'].append(f'{side} {lvl}: {a}/{b} face set missing/empty'); continue
+                    if fa & fb: out['problems'].append(f'{side} {lvl}: {a}/{b} share {len(fa & fb)} faces')
+                    continue
+                dist, kind = GC.polyline_separation(np.asarray(patches[keys[a]], float), np.asarray(patches[keys[b]], float), tol_m)
+                if kind == 'interior_cross': out['problems'].append(f'{side} {lvl}: {a}/{b} cross')
+                elif kind == 'boundary_touch': out['notes'].append(f'{side} {lvl}: {a}/{b} touch at boundary')
+    return out

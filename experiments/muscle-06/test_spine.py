@@ -3,30 +3,49 @@ import unittest, numpy as np, adapter_iface as A, slots_group1 as G, spine_param
 def binding(seed=7):
     names = [f's{i:03d}' for i in range(A.N_SLOTS)]
     for k, i in G.SLOTS.items(): names[i] = k
-    return A.Binding(A.synthetic_track(seed), names)
+    return A.Binding(A.synthetic_track(seed, amp=0.07), names)
 
-def synth_patches(side, K=3):
-    """Synthetic local polylines for every key the specs need (tests only)."""
-    sx = -1 if side == 'L' else 1; rng = np.random.default_rng(11 if side == 'L' else 12); P = {}
+LEVEL_Y = {'sacrum': 0.0, **{f'L{i}': 0.18 - 0.03 * i for i in range(1, 6)}, **{f'T{i}': 0.18 + 0.03 * (13 - i) for i in range(1, 13)}}
+REGION = {'spinous': (-0.045, 0.004), 'lamina': (-0.03, 0.012), 'mamillary': (-0.024, 0.02), 'accessory': (-0.018, 0.03),
+          'tp': (-0.006, 0.045), 'MLF': (-0.01, 0.052), 'raphe': (-0.03, 0.095), 'dorsal': (-0.045, 0.015),
+          'psis': (-0.05, 0.035), 'crest': (-0.03, 0.075), 'crest_lateral': (-0.01, 0.11), 'angle': (-0.04, 0.06), 'lateral': (-0.015, 0.1)}
+HIP_Y = {'psis': 0.0, 'crest': 0.03, 'crest_lateral': 0.04}
+
+def synth_patches(side, K=3, b=None):
+    """Synthetic patches laid out coherently in WORLD at frame 0 (column along +Y, every polyline runs along
+    +Z*side, across the fibres), then converted to local frames. Tests only."""
+    b = b or binding(); sx = -1 if side == 'L' else 1; P = {}
     for k in S.required_keys(side):
-        c = rng.uniform(-0.03, 0.03, 3); c[2] = abs(c[2]) * sx + 0.01 * sx
-        P[k] = c + np.linspace(-0.5, 0.5, K)[:, None] * np.array([0, 0.006, 0.002])
+        bone, reg = k[0], k[1]
+        x, z = REGION[reg]
+        if bone in S.VERT: y = LEVEL_Y[bone]
+        elif bone.startswith('hip'): y = HIP_Y[reg]
+        else: n = int(bone[3:].split('_')[0]); y = LEVEL_Y[f'T{n}'] - 0.01
+        c = np.array([x, y, z * sx]); W = c + np.linspace(-1, 1, K)[:, None] * np.array([0, 0, 0.004 * sx])
+        P[k] = np.array([b.local(S.slot_of(bone, side), p) for p in W])
     return P
 
 class T(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.b = binding(); cls.out = {s: S.build_group(cls.b, synth_patches(s), s) for s in ('L', 'R')}
-    def test_all_built(self):
+        cls.b = binding(); cls.out = {s: S.build_group(cls.b, synth_patches(s, b=cls.b), s) for s in ('L', 'R')}
+    def test_all_built_or_rejected_for_geometry(self):
+        # No patch is missing; every band is either built or rejected by a geometric check (never silently kept).
+        # On this synthetic track the L side has one twisting segment (L3 tp -> crest) shared by 6 paths: the
+        # checker must reject all of them; the R side builds completely.
         n = len(S.multifidus_specs()) + len(S.erector_specs()) + len(S.tlf_specs())
-        for s, (o, miss) in self.out.items(): self.assertEqual(miss, []); self.assertEqual(len(o), n)
+        for s, (o, miss) in self.out.items():
+            self.assertEqual(len(o) + len(miss), n)
+            for m in miss: self.assertIn('INVALID', m)
+        self.assertEqual(self.out['R'][1], [])
+        self.assertTrue(all("('L3', 'tp')->('hip', 'crest')" in m for m in self.out['L'][1]))
     def test_closed_outward_finite(self):
         for s, (o, _) in self.out.items():
             for name, (v, f) in o.items():
                 c = Q.mesh_checks(v, f); self.assertTrue(c['closed'] and c['finite'] and c['outward'], (s, name))
     def test_waypoints_follow_own_bone(self):
         sp = next(x for x in S.erector_specs() if x['name'] == 'longissimus.thoracic.T8')
-        P = synth_patches('R'); v, f = self.out['R'][0]['longissimus.thoracic.T8']
+        P = synth_patches('R', b=self.b); v, f = self.out['R'][0]['longissimus.thoracic.T8']
         K = 3; Rr = (len(sp['path']) - 1) * (6 - 1) + 1
         for wi, (bone, reg) in enumerate(sp['path']):
             row = wi * 5
@@ -51,13 +70,17 @@ class T(unittest.TestCase):
         self.assertEqual([b for _, b in post['rows']], [b for _, b in mid['rows']])
         self.assertNotIn('anterior', ' '.join(sp['name'] for sp in S.tlf_specs()))
     def test_missing_reported(self):
-        P = synth_patches('L'); del P[S.key('L3', 'lamina', 'L')]
+        P = synth_patches('L', b=self.b); del P[S.key('L3', 'lamina', 'L')]
         o, miss = S.build_group(self.b, P, 'L'); self.assertIn('multifidus.deep.L3->L1', miss)
     def test_layer_order(self):
-        P = synth_patches('R')
+        P = synth_patches('R', b=self.b)
         for i, r in enumerate(['psoas', 'tp_lower', 'MLF']): P[S.key('L3', r, 'R')] = np.array([[0.01 * i, 0, 0.04]] * 3)
         self.assertEqual(S.layer_order(self.b, P, 'R', 'L3', ['psoas', 'tp_lower', 'MLF']), [])
         self.assertTrue(S.layer_order(self.b, P, 'R', 'L3', ['MLF', 'tp_lower', 'psoas']))
+    def test_reversed_waypoint_rejected(self):
+        P = synth_patches('R', b=self.b); k = S.key('L1', 'spinous', 'R'); P[k] = P[k][::-1].copy()
+        o, miss = S.build_group(self.b, P, 'R')
+        self.assertTrue(any(m.startswith('multifidus.deep.L3->L1 INVALID') for m in miss))
     def test_keys_side_explicit_for_midline(self):
         for k in S.required_keys('R'):
             if k[0] in S.VERT: self.assertEqual(len(k), 3); self.assertEqual(k[2], 'R')

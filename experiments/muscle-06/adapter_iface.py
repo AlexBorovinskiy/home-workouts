@@ -85,14 +85,14 @@ class Binding:
     def roundtrip_error(self, slot, p_world):
         return float(np.abs(self.position(slot, self.local(slot, p_world))[0] - np.asarray(p_world)).max())
 
-def synthetic_track(seed=0, t=T_SAMPLES, n=N_SLOTS):
+def synthetic_track(seed=0, t=T_SAMPLES, n=N_SLOTS, amp=0.6):
     """Rigid random motions in metres; for tests only."""
     rng = np.random.default_rng(seed)
     out = np.zeros((t, n, 4, 4))
     axes = rng.normal(size=(n, 3)); axes /= np.linalg.norm(axes, axis=1, keepdims=True)
     base = rng.uniform(-0.5, 0.5, size=(n, 3)) + np.array([0, 1.0, 0])
     for k in range(t):
-        ang = 0.6 * np.sin(2 * np.pi * k / (t - 1)) * (1 + np.arange(n) / n)
+        ang = amp * np.sin(2 * np.pi * k / (t - 1)) * (1 + np.arange(n) / n)
         for j in range(n):
             a, x = ang[j], axes[j]
             K = np.array([[0, -x[2], x[1]], [x[2], 0, -x[0]], [-x[1], x[0], 0]])
