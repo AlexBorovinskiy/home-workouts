@@ -209,7 +209,7 @@ LEG_CHECKLIST = dict(   # v1.6 (Lead #8131106889): expected leg muscles per comp
                       superficial_posterior=['gastrocnemius_medial', 'gastrocnemius_lateral', 'soleus', 'plantaris'],
                       deep_posterior=['popliteus', 'flexor_digitorum_longus', 'flexor_hallucis_longus', 'tibialis_posterior']),
     reported_in_journal_through='#8133123007: TA, SOL, gastrocnemius, Achilles junction; D.27 TP + fibularis longus/brevis/tertius; D.32 EHL, FHL',
-    not_reported='extensor_digitorum_longus, flexor_digitorum_longus, popliteus, plantaris (absence not established: Lead to confirm)',
+    not_instantiated_D34='extensor_digitorum_longus, flexor_digitorum_longus, popliteus, plantaris; rectus femoris one profile (no separate reflected head) - Anatomy live inventory #8133993670 (implementation coverage gap, not donor absence)',
     note='plantaris may be absent as a normal variant; fibularis tertius is variable')
 
 MARKING_CRITERIA = [   # v1.4 (Lead #8129763673): criteria only, no donor data; Anatomy decides on the donor
