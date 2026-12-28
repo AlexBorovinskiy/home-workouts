@@ -78,3 +78,5 @@
 - [KB-VAL-032](validation/source-7235868480.md) — Historical SQUAT-03 run #38: sampled stance PASS does not establish a credible descent (verified_within_scope)
 
 - [KB-ANK-004](anatomy/source-8009040837.md) — TA distal attachment identity: identical MC and MT1 trajectories conceal parent swaps (verified_within_scope)
+
+- [KB-VAL-033](validation/source-7236319149.md) — Historical SQUAT-04 run #39: coupled continuity constraints reduce retreat but expose vertical support failure (verified_within_scope)
