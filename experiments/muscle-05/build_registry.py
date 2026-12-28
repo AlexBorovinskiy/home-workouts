@@ -36,6 +36,11 @@ SOURCES = {
     'SP_GEM': 'StatPearls, Gemelli Muscles, NBK557420 https://www.ncbi.nlm.nih.gov/books/NBK557420/',
     'SP_FOOTM': 'StatPearls, Foot Muscles, NBK539705 https://www.ncbi.nlm.nih.gov/books/NBK539705/',
     'SP_FOOTV': 'StatPearls, Foot Veins (plantar layers), NBK542295 https://www.ncbi.nlm.nih.gov/books/NBK542295/',
+    'SP_SPS': 'StatPearls, Superficial Perineal Space, NBK542289 https://www.ncbi.nlm.nih.gov/books/NBK542289/',
+    'SP_PBODY': 'StatPearls, Perineal Body, NBK537345 https://www.ncbi.nlm.nih.gov/books/NBK537345/',
+    'SP_PFD': 'StatPearls, Pelvic Floor Dysfunction, NBK559246 https://www.ncbi.nlm.nih.gov/books/NBK559246/',
+    'SP_SCROT': 'StatPearls, Scrotum, NBK549893 https://www.ncbi.nlm.nih.gov/books/NBK549893/',
+    'SP_INGL': 'StatPearls, Inguinal Ligament, NBK542321 https://www.ncbi.nlm.nih.gov/books/NBK542321/',
     'TAK14': 'Takizawa M et al. Why adductor magnus muscle is large. Scand J Med Sci Sports 2014;24:197-203, PMID 22537037 https://pubmed.ncbi.nlm.nih.gov/22537037/',
 }
 
@@ -274,8 +279,23 @@ COVERAGE = dict(as_of='#12 #8146134187 (C50, 120 soft surfaces)', rule='journal 
     'quadratus_plantae': ('not_reported', 'depends on FDL'), 'lumbricals': ('not_reported', 'depend on FDL'),
     'flexor_hallucis_brevis': ('present', 'C43'), 'adductor_hallucis': ('present', 'C43'), 'flexor_digiti_minimi_brevis': ('present', 'C43'),
     'interossei': ('present', 'C43'),
+    'perineal_and_genital_muscles': ('not_reported', 'see perineum_genital (owner 28.12)'),
     'connective': ('partial', 'achilles present; gluteal aponeurosis trial C47 #8145453882; iliotibial tract, retinacula, plantar aponeurosis, quadriceps/patellar tendons as separate structures not reported'),
 })
+
+PERINEUM_GENITAL = dict(   # v1.9: owner 28.12 "not enough genital muscles"; textbook only, donor is male (VHM), sex variants noted
+    sources=['SP_SPS', 'SP_PBODY', 'SP_PFD', 'SP_SCROT', 'SP_INGL'],
+    superficial_perineal_pouch=['ischiocavernosus (ischial tuberosity/ischiopubic ramus -> crus)', 'bulbospongiosus (perineal body/median raphe -> bulb)',
+                                'superficial_transverse_perineal (ischial tuberosity -> perineal body)'],
+    deep_perineal_pouch=['deep_transverse_perineal', 'external_urethral_sphincter (female: compressor urethrae, sphincter urethrovaginalis)'],
+    anal_triangle=['external_anal_sphincter (attaches posterolaterally to the perineal body, anococcygeal ligament)'],
+    perineal_body='fibromuscular central tendon between anus and bulb; bulbospongiosus, transverse perineals, external anal sphincter and part of levator ani converge on it',
+    perineal_membrane='connective layer separating deep and superficial pouches (not muscle)',
+    cremaster=['lateral part: from internal oblique and middle third of the inguinal ligament', 'medial part: from the pubic tubercle',
+               'surrounds the spermatic cord and testis; requires spermatic cord / inguinal canal context (male); female homologue: fibres along the round ligament'],
+    dependencies=['perineal muscles need the ischiopubic rami, ischial tuberosities and a perineal body anchor; with levator ani/raphe already present (C37) they attach below it',
+                  'cremaster needs internal oblique and inguinal ligament (abdominal wall is outside the current lower-limb scope)'],
+    status='not_reported in journal through #12 #8146315067 (C37 has levator ani parts, coccygeus, puborectalis and raphe only)')
 
 MARKING_CRITERIA = [   # v1.4 (Lead #8129763673): criteria only, no donor data; Anatomy decides on the donor
     dict(structure='adductor_magnus', sources=['SP_ADM', 'EL_ADM', 'TAK14'],
@@ -325,7 +345,7 @@ def build():
     return dict(schema='muscle05.registry.v1', side='right', scope='TEXTBOOK_STRUCTURE_ONLY: no coordinates, no donor attachments, no forces',
                 refs=dict(owner='#7881836379', claude='#7882129667', anatomy=['#7882403374', '#7883154190', '#7884772191'], nord='#7882615924'),
                 segments=SEGMENTS, joints={k: list(v) for k, v in JOINTS.items()}, links={k: list(v) for k, v in LINKS.items()}, link_constraints=LINK_CONSTRAINTS, label_inventory=LABEL_INVENTORY,
-                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS + NEIGHBOURHOODS_V16, leg_checklist=LEG_CHECKLIST, coverage=COVERAGE, gluteal_coverage=GLUTEAL_COVERAGE, deep_rotators=DEEP_ROTATORS, foot_checklist=FOOT_CHECKLIST, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
+                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS + NEIGHBOURHOODS_V16, leg_checklist=LEG_CHECKLIST, coverage=COVERAGE, perineum_genital=PERINEUM_GENITAL, gluteal_coverage=GLUTEAL_COVERAGE, deep_rotators=DEEP_ROTATORS, foot_checklist=FOOT_CHECKLIST, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
 
 
 if __name__ == '__main__':

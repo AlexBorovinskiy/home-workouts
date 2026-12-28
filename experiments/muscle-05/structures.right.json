@@ -1490,11 +1490,48 @@
     "present",
     "C43"
    ],
+   "perineal_and_genital_muscles": [
+    "not_reported",
+    "see perineum_genital (owner 28.12)"
+   ],
    "connective": [
     "partial",
     "achilles present; gluteal aponeurosis trial C47 #8145453882; iliotibial tract, retinacula, plantar aponeurosis, quadriceps/patellar tendons as separate structures not reported"
    ]
   }
+ },
+ "perineum_genital": {
+  "sources": [
+   "SP_SPS",
+   "SP_PBODY",
+   "SP_PFD",
+   "SP_SCROT",
+   "SP_INGL"
+  ],
+  "superficial_perineal_pouch": [
+   "ischiocavernosus (ischial tuberosity/ischiopubic ramus -> crus)",
+   "bulbospongiosus (perineal body/median raphe -> bulb)",
+   "superficial_transverse_perineal (ischial tuberosity -> perineal body)"
+  ],
+  "deep_perineal_pouch": [
+   "deep_transverse_perineal",
+   "external_urethral_sphincter (female: compressor urethrae, sphincter urethrovaginalis)"
+  ],
+  "anal_triangle": [
+   "external_anal_sphincter (attaches posterolaterally to the perineal body, anococcygeal ligament)"
+  ],
+  "perineal_body": "fibromuscular central tendon between anus and bulb; bulbospongiosus, transverse perineals, external anal sphincter and part of levator ani converge on it",
+  "perineal_membrane": "connective layer separating deep and superficial pouches (not muscle)",
+  "cremaster": [
+   "lateral part: from internal oblique and middle third of the inguinal ligament",
+   "medial part: from the pubic tubercle",
+   "surrounds the spermatic cord and testis; requires spermatic cord / inguinal canal context (male); female homologue: fibres along the round ligament"
+  ],
+  "dependencies": [
+   "perineal muscles need the ischiopubic rami, ischial tuberosities and a perineal body anchor; with levator ani/raphe already present (C37) they attach below it",
+   "cremaster needs internal oblique and inguinal ligament (abdominal wall is outside the current lower-limb scope)"
+  ],
+  "status": "not_reported in journal through #12 #8146315067 (C37 has levator ani parts, coccygeus, puborectalis and raphe only)"
  },
  "gluteal_coverage": {
   "sources": [
@@ -1653,6 +1690,11 @@
   "SP_GEM": "StatPearls, Gemelli Muscles, NBK557420 https://www.ncbi.nlm.nih.gov/books/NBK557420/",
   "SP_FOOTM": "StatPearls, Foot Muscles, NBK539705 https://www.ncbi.nlm.nih.gov/books/NBK539705/",
   "SP_FOOTV": "StatPearls, Foot Veins (plantar layers), NBK542295 https://www.ncbi.nlm.nih.gov/books/NBK542295/",
+  "SP_SPS": "StatPearls, Superficial Perineal Space, NBK542289 https://www.ncbi.nlm.nih.gov/books/NBK542289/",
+  "SP_PBODY": "StatPearls, Perineal Body, NBK537345 https://www.ncbi.nlm.nih.gov/books/NBK537345/",
+  "SP_PFD": "StatPearls, Pelvic Floor Dysfunction, NBK559246 https://www.ncbi.nlm.nih.gov/books/NBK559246/",
+  "SP_SCROT": "StatPearls, Scrotum, NBK549893 https://www.ncbi.nlm.nih.gov/books/NBK549893/",
+  "SP_INGL": "StatPearls, Inguinal Ligament, NBK542321 https://www.ncbi.nlm.nih.gov/books/NBK542321/",
   "TAK14": "Takizawa M et al. Why adductor magnus muscle is large. Scand J Med Sci Sports 2014;24:197-203, PMID 22537037 https://pubmed.ncbi.nlm.nih.gov/22537037/"
  }
 }
