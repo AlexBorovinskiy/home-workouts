@@ -17,13 +17,19 @@ import geom_checks as GC
 
 LUMBAR = ['L1', 'L2', 'L3', 'L4', 'L5']
 THORACIC = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12']
+CERVICAL = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7']
 COLUMN = THORACIC + LUMBAR                    # cranial -> caudal
-VERT = set(COLUMN) | {'sacrum'}
+VERT = set(COLUMN) | set(CERVICAL) | {'sacrum', 'sternum', 'skull'}   # midline slots: side is part of the key
 
 def key(bone, region, side):
+    from slots_group1 import BONE_ALIASES
+    bone = BONE_ALIASES.get(bone, bone)
     return (bone, region, side) if bone in VERT else (f'{bone}_{side}' if not bone.endswith(('_L', '_R')) else bone, region)
 
 def slot_of(bone, side):
+    from slots_group1 import BONE_ALIASES, FORBIDDEN_SLOTS
+    bone = BONE_ALIASES.get(bone, bone)
+    if bone in FORBIDDEN_SLOTS: raise ValueError(f'slot {bone!r} is forbidden as an attachment substitute (Lead #8153592363)')
     return bone if bone in VERT else (bone if bone.endswith(('_L', '_R')) else f'{bone}_{side}')
 
 # ---------- geometry ----------

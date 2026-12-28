@@ -2,7 +2,7 @@
 (scapular stabilizers): textbook candidate landmarks and slot needs. No coordinates; attachments not_confirmed.
 Sources: StatPearls NBK537216 (extrinsic back muscles), NBK482410 (upper limb muscles), NBK537056 (deltoid),
 NBK538321 (thorax muscles) - see build_registry.SOURCES."""
-from slots_group1 import SLOTS
+from slots_group1 import SLOTS, BONE_ALIASES
 
 # bones referenced; those without a known player slot are listed as missing (ask Lead/Nord)
 NEEDED = ['occiput', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'sternum', 'clavicle_L', 'clavicle_R', 'scapula_L', 'scapula_R',
@@ -46,7 +46,7 @@ LANDMARKS = {
 
 def slot_status():
     known, missing = [], []
-    for b in NEEDED: (known if b in SLOTS else missing).append(b)
+    for b in NEEDED: (known if BONE_ALIASES.get(b, b) in SLOTS else missing).append(b)
     return dict(known=known, missing=missing)
 
 if __name__ == '__main__':

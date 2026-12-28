@@ -256,7 +256,7 @@ FOOT_CHECKLIST = dict(sources=['SP_FOOTM', 'SP_FOOTV'],
 # v1.8: coverage of the owner goal "both lower limbs from pelvis to feet" (28.12), reconstructed ONLY from journal statements.
 # status: present = reported instantiated in a candidate build (ref = journal comment); missing = reported not instantiated;
 # not_reported = never mentioned (absence not established). Per side; experimental builds, not acceptance.
-COVERAGE = dict(as_of='#12 #8150674082 (C69)', rule='journal statements only; Lead/Anatomy confirm', items={
+COVERAGE = dict(as_of='#12 #8153648335 (C76 review)', rule='journal statements only; Lead/Anatomy confirm', items={
     'gluteus_maximus': ('present', '#8098874522 / C46 #8144919471'), 'gluteus_medius': ('present', 'C44 #8144588502'),
     'gluteus_minimus': ('present', 'D.4 #8102865996'), 'tensor_fasciae_latae': ('present', 'D.9 #8113527558'),
     'piriformis': ('present', 'C38 #8139624211'), 'superior_gemellus': ('present', 'C39 #8143758522'), 'inferior_gemellus': ('present', 'C39 #8143758522'),
@@ -264,7 +264,7 @@ COVERAGE = dict(as_of='#12 #8150674082 (C69)', rule='journal statements only; Le
     'iliacus': ('present', 'D.34 #8131672791 (experimental)'), 'iliocapsularis': ('present', 'D.26 #8131106889, not a substitute for iliopsoas'), 'psoas_major': ('trial', 'C67 #8150394216 merged with iliacus into one shell per side (iliacus_R/L), continuous distal loop; tendon path / lesser trochanter not confirmed; earlier REVISE #8148318970'),
     'pelvic_floor': ('present', 'C37 #8139507963 (3 paired + puborectalis + raphe)'),
     'sartorius': ('present', 'D.9 #8113527558'), 'rectus_femoris_direct': ('present', 'single profile, #8133993670'),
-    'rectus_femoris_reflected': ('missing', '#8133993670'), 'vastus_lateralis': ('present', ''), 'vastus_medialis': ('present', ''),
+    'rectus_femoris_reflected': ('trial', 'C71 #8150954990 merged with direct head and belly per side, author check; C76 fork under review #8153648335'), 'vastus_lateralis': ('present', ''), 'vastus_medialis': ('present', ''),
     'vastus_intermedius': ('present', '#8118320784'), 'articularis_genus': ('trial', 'C63 #8147918430 unsaved trial, not accepted (#8148054478)'),
     'pectineus': ('present', 'D.6 #8106036339'), 'adductor_longus': ('present', 'D.6'), 'adductor_brevis': ('present', 'D.6'),
     'adductor_magnus': ('present', 'single profile + proximal bundle D.26 #8131106889; split per marking_criteria open'), 'gracilis': ('present', 'D.6'),
@@ -281,7 +281,7 @@ COVERAGE = dict(as_of='#12 #8150674082 (C69)', rule='journal statements only; Le
     'flexor_hallucis_brevis': ('present', 'C43'), 'adductor_hallucis': ('present', 'C43'), 'flexor_digiti_minimi_brevis': ('present', 'C43'),
     'interossei': ('present', 'C43'),
     'abdominal_wall': ('not_reported', 'owner approved scope 28.12; see abdominal_wall'),
-    'perineal_and_genital_muscles': ('not_reported', 'see perineum_genital (owner 28.12)'),
+    'perineal_and_genital_muscles': ('not_reported', 'status held per Lead #8151305610; C76 REVIEW #8153648335 draft surfaces: perineal body, superficial transverse perineal (paired), external anal sphincter inferior ring only (deep/superficial parts may belong to puborectalis, DOI 10.1371/journal.pone.0132226)'),
     'connective': ('partial', 'achilles present; gluteal aponeurosis trial C47 #8145453882; iliotibial tract partial C59 #8147392735 (separate material, no full fascia), retinacula, plantar aponeurosis, quadriceps/patellar tendons as separate structures not reported'),
 })
 

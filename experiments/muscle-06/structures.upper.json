@@ -1,6 +1,6 @@
 {
  "registry": "MUSCLE-06",
- "version": "1.7",
+ "version": "1.8",
  "scope": "above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)",
  "rules": "textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters",
  "vocabulary": {
@@ -1639,6 +1639,10 @@
     "name": "trapezius.transverse",
     "origins": [
      [
+      "C7",
+      "spinous"
+     ],
+     [
       "T1",
       "spinous"
      ],
@@ -1654,8 +1658,7 @@
     "insertion": [
      "scapula",
      "spine_acromion"
-    ],
-    "note": "C7 slot missing"
+    ]
    },
    {
     "name": "trapezius.ascending",
@@ -1857,41 +1860,188 @@
     ]
    },
    {
-    "name": "pectoralis_major.costal",
+    "name": "pectoralis_major.sternocostal",
     "origins": [
      [
-      "rib1",
-      "cartilage"
+      "sternum",
+      "border_1"
      ],
      [
-      "rib2",
-      "cartilage"
+      "sternum",
+      "border_2"
      ],
      [
-      "rib3",
-      "cartilage"
+      "sternum",
+      "border_3"
      ],
      [
-      "rib4",
-      "cartilage"
+      "sternum",
+      "border_4"
      ],
      [
-      "rib5",
-      "cartilage"
+      "sternum",
+      "border_5"
      ],
      [
-      "rib6",
-      "cartilage"
+      "sternum",
+      "border_6"
      ]
     ],
     "insertion": [
      "humerus",
      "lateral_lip"
     ],
-    "note": "sternal origin missing (no sternum slot); clavicular part separate; abdominal part = Lead interface"
+    "note": "sternal border at the level of costal cartilages 1-6 (sternum = 159); abdominal part = Lead interface"
+   },
+   {
+    "name": "pectoralis_major.clavicular",
+    "origins": [
+     [
+      "clavicle",
+      "medial_half_a"
+     ],
+     [
+      "clavicle",
+      "medial_half_b"
+     ],
+     [
+      "clavicle",
+      "medial_half_c"
+     ]
+    ],
+    "insertion": [
+     "humerus",
+     "lateral_lip_upper"
+    ]
+   },
+   {
+    "name": "trapezius.descending",
+    "origins": [
+     [
+      "occiput",
+      "superior_nuchal_line"
+     ],
+     [
+      "C2",
+      "spinous"
+     ],
+     [
+      "C3",
+      "spinous"
+     ],
+     [
+      "C4",
+      "spinous"
+     ],
+     [
+      "C5",
+      "spinous"
+     ],
+     [
+      "C6",
+      "spinous"
+     ]
+    ],
+    "insertion": [
+     "clavicle",
+     "lateral_third"
+    ],
+    "note": "occiput = marked zone on skull 134, never jaw 133; C2-C6 anchors stand for the nuchal ligament (display)"
+   },
+   {
+    "name": "rhomboid_minor",
+    "origins": [
+     [
+      "C7",
+      "spinous"
+     ],
+     [
+      "T1",
+      "spinous"
+     ]
+    ],
+    "insertion": [
+     "scapula",
+     "medial_border_upper"
+    ]
+   },
+   {
+    "name": "levator_scapulae",
+    "origins": [
+     [
+      "C1",
+      "tp"
+     ],
+     [
+      "C2",
+      "tp"
+     ],
+     [
+      "C3",
+      "tp"
+     ],
+     [
+      "C4",
+      "tp"
+     ]
+    ],
+    "insertion": [
+     "scapula",
+     "superior_angle"
+    ]
    }
   ],
   "required_keys_R": [
+   [
+    "C1",
+    "tp",
+    "R"
+   ],
+   [
+    "C2",
+    "spinous",
+    "R"
+   ],
+   [
+    "C2",
+    "tp",
+    "R"
+   ],
+   [
+    "C3",
+    "spinous",
+    "R"
+   ],
+   [
+    "C3",
+    "tp",
+    "R"
+   ],
+   [
+    "C4",
+    "spinous",
+    "R"
+   ],
+   [
+    "C4",
+    "tp",
+    "R"
+   ],
+   [
+    "C5",
+    "spinous",
+    "R"
+   ],
+   [
+    "C6",
+    "spinous",
+    "R"
+   ],
+   [
+    "C7",
+    "spinous",
+    "R"
+   ],
    [
     "L1",
     "spinous",
@@ -1978,6 +2128,22 @@
     "R"
    ],
    [
+    "clavicle_R",
+    "lateral_third"
+   ],
+   [
+    "clavicle_R",
+    "medial_half_a"
+   ],
+   [
+    "clavicle_R",
+    "medial_half_b"
+   ],
+   [
+    "clavicle_R",
+    "medial_half_c"
+   ],
+   [
     "hip_R",
     "crest"
    ],
@@ -1990,8 +2156,8 @@
     "lateral_lip"
    ],
    [
-    "rib1_R",
-    "cartilage"
+    "humerus_R",
+    "lateral_lip_upper"
    ],
    [
     "rib1_R",
@@ -1999,15 +2165,7 @@
    ],
    [
     "rib2_R",
-    "cartilage"
-   ],
-   [
-    "rib2_R",
     "outer"
-   ],
-   [
-    "rib3_R",
-    "cartilage"
    ],
    [
     "rib3_R",
@@ -2019,10 +2177,6 @@
    ],
    [
     "rib4_R",
-    "cartilage"
-   ],
-   [
-    "rib4_R",
     "outer"
    ],
    [
@@ -2031,19 +2185,11 @@
    ],
    [
     "rib5_R",
-    "cartilage"
-   ],
-   [
-    "rib5_R",
     "outer"
    ],
    [
     "rib5_R",
     "outer_anterior"
-   ],
-   [
-    "rib6_R",
-    "cartilage"
    ],
    [
     "rib6_R",
@@ -2080,11 +2226,54 @@
    ],
    [
     "scapula_R",
+    "medial_border_upper"
+   ],
+   [
+    "scapula_R",
     "spine_acromion"
    ],
    [
     "scapula_R",
     "spine_medial"
+   ],
+   [
+    "scapula_R",
+    "superior_angle"
+   ],
+   [
+    "skull",
+    "superior_nuchal_line",
+    "R"
+   ],
+   [
+    "sternum",
+    "border_1",
+    "R"
+   ],
+   [
+    "sternum",
+    "border_2",
+    "R"
+   ],
+   [
+    "sternum",
+    "border_3",
+    "R"
+   ],
+   [
+    "sternum",
+    "border_4",
+    "R"
+   ],
+   [
+    "sternum",
+    "border_5",
+    "R"
+   ],
+   [
+    "sternum",
+    "border_6",
+    "R"
    ]
   ],
   "layering_needed": [
@@ -2138,7 +2327,7 @@
    "status": "experimental wrapped fan over a humeral-head sphere; sphere and lateral axis must come from masks"
   },
   "not_built": [
-   "levator scapulae, trapezius descending, rhomboid minor (need C1-C7/occiput slots)"
+   "pectoralis major bilaminar twisted insertion: a single fan cannot represent the fold, needs two laminae"
   ]
  },
  "group2_3": {
@@ -2435,6 +2624,15 @@
   },
   "slots": {
    "known": [
+    "occiput",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "sternum",
     "clavicle_L",
     "clavicle_R",
     "scapula_L",
@@ -2486,19 +2684,9 @@
     "rib12_L",
     "rib12_R"
    ],
-   "missing": [
-    "occiput",
-    "C1",
-    "C2",
-    "C3",
-    "C4",
-    "C5",
-    "C6",
-    "C7",
-    "sternum"
-   ]
+   "missing": []
   },
-  "status": "textbook candidates; slots for occiput, C1-C7, sternum needed"
+  "status": "textbook candidates; C1-C7 120-126, sternum 159, occiput = zone on skull 134, jaw 133 forbidden (Lead #8153592363)"
  },
  "group1": {
   "slots": {
@@ -2546,6 +2734,15 @@
    "rib11_R": 138,
    "rib12_L": 139,
    "rib12_R": 140,
+   "C1": 120,
+   "C2": 121,
+   "C3": 122,
+   "C4": 123,
+   "C5": 124,
+   "C6": 125,
+   "C7": 126,
+   "sternum": 159,
+   "skull": 134,
    "clavicle_L": 129,
    "scapula_L": 130,
    "humerus_L": 42,
@@ -2554,6 +2751,8 @@
    "humerus_R": 72
   },
   "slot_notes": [
+   "C1-C7 = 120-126 (cerv1..cerv7), sternum = 159, skull = 134 (Lead #8153592363); no separate occiput slot: occipital landmarks only as a marked local zone on skull 134",
+   "jaw = 133 must never stand in for the occiput, even though on this motion 133 is constant relative to 134 (Lead #8153592363); see FORBIDDEN_SUBSTITUTES",
    "Lead candidate registry group1_candidates_lead.json (blob 515b8c47, #8151553061) is authoritative for QL pairs/regions; its 44 slots equal SLOTS here",
    "named order: slots.json SHA 01164078..., sha256_names() of the same order 3a68d71f... (Nord #8151827076)",
    "T1 = 108, T2-T9 = 112-119, ribs I-IX L/R = 141/142 ... 157/158 (Lead #8150944975, from source names)",

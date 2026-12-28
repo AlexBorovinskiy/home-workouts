@@ -9,13 +9,19 @@ SLOTS = {
     'hip_L': 127, 'hip_R': 128,
     'rib1_L': 141, 'rib1_R': 142, 'rib2_L': 143, 'rib2_R': 144, 'rib3_L': 145, 'rib3_R': 146, 'rib4_L': 147, 'rib4_R': 148, 'rib5_L': 149, 'rib5_R': 150, 'rib6_L': 151, 'rib6_R': 152, 'rib7_L': 153, 'rib7_R': 154, 'rib8_L': 155, 'rib8_R': 156, 'rib9_L': 157, 'rib9_R': 158, 
     'rib10_L': 135, 'rib10_R': 136, 'rib11_L': 137, 'rib11_R': 138, 'rib12_L': 139, 'rib12_R': 140,
+    'C1': 120, 'C2': 121, 'C3': 122, 'C4': 123, 'C5': 124, 'C6': 125, 'C7': 126, 'sternum': 159, 'skull': 134,
     'clavicle_L': 129, 'scapula_L': 130, 'humerus_L': 42, 'clavicle_R': 131, 'scapula_R': 132, 'humerus_R': 72,
 }
-SLOT_NOTES = ['Lead candidate registry group1_candidates_lead.json (blob 515b8c47, #8151553061) is authoritative for QL pairs/regions; its 44 slots equal SLOTS here',
+SLOT_NOTES = ['C1-C7 = 120-126 (cerv1..cerv7), sternum = 159, skull = 134 (Lead #8153592363); no separate occiput slot: occipital landmarks only as a marked local zone on skull 134',
+              'jaw = 133 must never stand in for the occiput, even though on this motion 133 is constant relative to 134 (Lead #8153592363); see FORBIDDEN_SUBSTITUTES','Lead candidate registry group1_candidates_lead.json (blob 515b8c47, #8151553061) is authoritative for QL pairs/regions; its 44 slots equal SLOTS here',
               'named order: slots.json SHA 01164078..., sha256_names() of the same order 3a68d71f... (Nord #8151827076)','T1 = 108, T2-T9 = 112-119, ribs I-IX L/R = 141/142 ... 157/158 (Lead #8150944975, from source names)',
               'pelvis halves 127/128 have identical matrices on C: sides must be pinned by named slot order hash, not track hash (#8150944975, Anatomy #8151386312)',
               'lower ribs move with their vertebrae to <4.3e-8 on this track: independent breathing not verified (#8150411352)',
               'fhs label does not establish a single soft-tissue donor or attachments (#8150411352)']
+
+FORBIDDEN_SLOTS = {'jaw': 133}
+FORBIDDEN_SUBSTITUTES = {'occiput': ['jaw']}
+BONE_ALIASES = {'occiput': 'skull'}   # occipital zone lives on the skull slot
 
 # landmark: (muscle, role, bone key(s), textbook description) — Lead #8150411352 proposes QL first
 LANDMARKS = [   # v1.4: Anatomy #8151386312 REVISE applied; candidate registry, attachments UNKNOWN

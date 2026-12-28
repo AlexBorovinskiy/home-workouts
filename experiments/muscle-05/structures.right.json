@@ -1267,7 +1267,7 @@
   "note": "plantaris may be absent as a normal variant; fibularis tertius is variable"
  },
  "coverage": {
-  "as_of": "#12 #8150674082 (C69)",
+  "as_of": "#12 #8153648335 (C76 review)",
   "rule": "journal statements only; Lead/Anatomy confirm",
   "items": {
    "gluteus_maximus": [
@@ -1335,8 +1335,8 @@
     "single profile, #8133993670"
    ],
    "rectus_femoris_reflected": [
-    "missing",
-    "#8133993670"
+    "trial",
+    "C71 #8150954990 merged with direct head and belly per side, author check; C76 fork under review #8153648335"
    ],
    "vastus_lateralis": [
     "present",
@@ -1496,7 +1496,7 @@
    ],
    "perineal_and_genital_muscles": [
     "not_reported",
-    "see perineum_genital (owner 28.12)"
+    "status held per Lead #8151305610; C76 REVIEW #8153648335 draft surfaces: perineal body, superficial transverse perineal (paired), external anal sphincter inferior ring only (deep/superficial parts may belong to puborectalis, DOI 10.1371/journal.pone.0132226)"
    ],
    "connective": [
     "partial",
@@ -1602,10 +1602,10 @@
    "note": "single profile, #8133993670"
   },
   "rectus_femoris_reflected": {
-   "surface": "missing",
-   "path_check": "n/a",
-   "attachments": "n/a",
-   "note": "#8133993670"
+   "surface": "trial",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C71 #8150954990 merged with direct head and belly per side, author check; C76 fork under review #8153648335"
   },
   "vastus_lateralis": {
    "surface": "present",
@@ -1845,7 +1845,7 @@
    "surface": "not_reported",
    "path_check": "n/a",
    "attachments": "n/a",
-   "note": "see perineum_genital (owner 28.12)"
+   "note": "status held per Lead #8151305610; C76 REVIEW #8153648335 draft surfaces: perineal body, superficial transverse perineal (paired), external anal sphincter inferior ring only (deep/superficial parts may belong to puborectalis, DOI 10.1371/journal.pone.0132226)"
   },
   "connective": {
    "surface": "partial",

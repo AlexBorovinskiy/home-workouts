@@ -36,15 +36,21 @@ def fan(binding, origins, insertion, side, patches, nu=7, thickness=0.004, ref_d
 def fan_specs():
     T = [f'T{i}' for i in range(1, 13)]
     return [
-      dict(name='trapezius.transverse', origins=[(t, 'spinous') for t in T[0:3]], insertion=('scapula', 'spine_acromion'), note='C7 slot missing'),
+      dict(name='trapezius.transverse', origins=[('C7', 'spinous')] + [(t, 'spinous') for t in T[0:3]], insertion=('scapula', 'spine_acromion')),
       dict(name='trapezius.ascending', origins=[(t, 'spinous') for t in T[3:12]], insertion=('scapula', 'spine_medial')),
       dict(name='latissimus_dorsi', origins=[(t, 'spinous') for t in T[6:12]] + [(l, 'spinous') for l in ('L1', 'L2', 'L3', 'L4', 'L5')]
            + [('sacrum', 'dorsal'), ('hip', 'crest')], insertion=('humerus', 'intertubercular_floor'), note='lumbar/sacral part via TLF; rib slips and scapular slip optional'),
       dict(name='rhomboid_major', origins=[(t, 'spinous') for t in T[1:5]], insertion=('scapula', 'medial_border')),
       dict(name='serratus_anterior', origins=[(f'rib{i}', 'outer') for i in range(1, 10)], insertion=('scapula', 'medial_border_costal'), note='rib count variable'),
       dict(name='pectoralis_minor', origins=[(f'rib{i}', 'outer_anterior') for i in (3, 4, 5)], insertion=('scapula', 'coracoid')),
-      dict(name='pectoralis_major.costal', origins=[(f'rib{i}', 'cartilage') for i in range(1, 7)], insertion=('humerus', 'lateral_lip'),
-           note='sternal origin missing (no sternum slot); clavicular part separate; abdominal part = Lead interface'),
+      dict(name='pectoralis_major.sternocostal', origins=[('sternum', f'border_{i}') for i in range(1, 7)], insertion=('humerus', 'lateral_lip'),
+           note='sternal border at the level of costal cartilages 1-6 (sternum = 159); abdominal part = Lead interface'),
+      dict(name='pectoralis_major.clavicular', origins=[('clavicle', 'medial_half_a'), ('clavicle', 'medial_half_b'), ('clavicle', 'medial_half_c')],
+           insertion=('humerus', 'lateral_lip_upper')),
+      dict(name='trapezius.descending', origins=[('occiput', 'superior_nuchal_line')] + [(f'C{i}', 'spinous') for i in range(2, 7)],
+           insertion=('clavicle', 'lateral_third'), note='occiput = marked zone on skull 134, never jaw 133; C2-C6 anchors stand for the nuchal ligament (display)'),
+      dict(name='rhomboid_minor', origins=[('C7', 'spinous'), ('T1', 'spinous')], insertion=('scapula', 'medial_border_upper')),
+      dict(name='levator_scapulae', origins=[(f'C{i}', 'tp') for i in range(1, 5)], insertion=('scapula', 'superior_angle')),
     ]
 
 def required_keys(side):
