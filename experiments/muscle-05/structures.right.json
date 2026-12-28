@@ -1334,7 +1334,13 @@
     "TP and fibularis longus tendons"
    ]
   },
-  "superficial": "plantar aponeurosis (connective tissue, not muscle)"
+  "superficial": "plantar aponeurosis (connective tissue, not muscle)",
+  "dependencies": [
+   "quadratus plantae inserts on the FDL tendon and lumbricals arise from the FDL tendons: layer 2 cannot be routed before FDL exists",
+   "FDB tendons split at the proximal phalanges and FDL tendons pass through the split to the distal phalanges: FDB distal paths depend on FDL",
+   "FHL tendon runs between the heads of FHB; TP and fibularis longus tendons belong to layer 4 / deep plantar course"
+  ],
+  "order_proposal": "FDL (leg belly + tendons) -> quadratus plantae and lumbricals -> FDB split over FDL -> deep layer tendons"
  },
  "marking_criteria": [
   {

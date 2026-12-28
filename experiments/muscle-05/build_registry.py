@@ -241,7 +241,11 @@ FOOT_CHECKLIST = dict(sources=['SP_FOOTM', 'SP_FOOTV'],
                     '2': ['quadratus_plantae', 'lumbricals_1_4', 'FHL and FDL tendons'],
                     '3': ['flexor_hallucis_brevis', 'adductor_hallucis (oblique and transverse heads)', 'flexor_digiti_minimi_brevis'],
                     '4': ['plantar_interossei_3', 'dorsal_interossei_4', 'TP and fibularis longus tendons']},
-    superficial='plantar aponeurosis (connective tissue, not muscle)')
+    superficial='plantar aponeurosis (connective tissue, not muscle)',
+    dependencies=['quadratus plantae inserts on the FDL tendon and lumbricals arise from the FDL tendons: layer 2 cannot be routed before FDL exists',
+                  'FDB tendons split at the proximal phalanges and FDL tendons pass through the split to the distal phalanges: FDB distal paths depend on FDL',
+                  'FHL tendon runs between the heads of FHB; TP and fibularis longus tendons belong to layer 4 / deep plantar course'],
+    order_proposal='FDL (leg belly + tendons) -> quadratus plantae and lumbricals -> FDB split over FDL -> deep layer tendons')
 
 MARKING_CRITERIA = [   # v1.4 (Lead #8129763673): criteria only, no donor data; Anatomy decides on the donor
     dict(structure='adductor_magnus', sources=['SP_ADM', 'EL_ADM', 'TAK14'],
