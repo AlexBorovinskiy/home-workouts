@@ -1,6 +1,6 @@
 {
  "registry": "MUSCLE-06",
- "version": "1.1",
+ "version": "1.2",
  "scope": "above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)",
  "rules": "textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters",
  "vocabulary": {
@@ -632,13 +632,12 @@
   ]
  },
  "build_order": [
-  "1 trunk core around lumbopelvic joint already moving in squat: erector_spinae, multifidus, quadratus_lumborum, thoracolumbar fascia",
-  "2 abdominal wall (owner-approved 28.12): external/internal oblique, transversus, rectus, inguinal canal, cremaster",
-  "3 shoulder girdle silhouette: trapezius, latissimus_dorsi, deltoid, pectoralis_major, serratus_anterior",
-  "4 rotator cuff + teres major, rhomboids, levator scapulae, pectoralis minor, subclavius",
-  "5 arm: biceps, brachialis, coracobrachialis, triceps, anconeus",
-  "6 forearm compartments, then hand",
-  "7 neck: SCM, scalenes, splenius, deep neck; thoracic wall (intercostals, diaphragm) last: respiratory, not visible"
+  "1 lumbar stabilizers: erector_spinae, multifidus, quadratus_lumborum, thoracolumbar fascia",
+  "2 shoulder-girdle silhouette: trapezius, latissimus_dorsi, deltoid, pectoralis_major",
+  "3 scapular stabilizers: serratus_anterior, trapezius, rhomboids (levator_scapulae, pectoralis_minor with them)",
+  "4 linked functional group: rotator cuff (+teres_major), triceps_brachii, pectoralis_major",
+  "5 contact chain before any push-up acceptance: elbow (biceps, brachialis, anconeus), forearm compartments, wrist, hand",
+  "6 later unless needed for movement or owner scope: neck, thoracic wall, diaphragm"
  ],
  "vocabulary_gaps": {
   "textbook_without_vocab_id": [

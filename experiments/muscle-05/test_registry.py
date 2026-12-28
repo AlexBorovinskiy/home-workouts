@@ -49,7 +49,7 @@ class Registry(unittest.TestCase):
 
     def test_v18_coverage_complete(self):
         cov = self.R['coverage']['items']
-        for st, ref in cov.values(): self.assertIn(st, {'present', 'missing', 'not_reported', 'partial'})
+        for st, ref in cov.values(): self.assertIn(st, {'present', 'missing', 'not_reported', 'partial', 'trial'})
         need = set(sum(self.R['leg_checklist']['compartments'].values(), [])) - {'gastrocnemius_medial', 'gastrocnemius_lateral'}
         need |= set(self.R['deep_rotators']['muscles']) | set(self.R['foot_checklist']['dorsal'])
         self.assertTrue(need <= set(cov) | {'gastrocnemius_medial', 'gastrocnemius_lateral'}, need - set(cov))

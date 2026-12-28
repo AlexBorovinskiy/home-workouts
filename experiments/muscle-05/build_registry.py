@@ -256,16 +256,16 @@ FOOT_CHECKLIST = dict(sources=['SP_FOOTM', 'SP_FOOTV'],
 # v1.8: coverage of the owner goal "both lower limbs from pelvis to feet" (28.12), reconstructed ONLY from journal statements.
 # status: present = reported instantiated in a candidate build (ref = journal comment); missing = reported not instantiated;
 # not_reported = never mentioned (absence not established). Per side; experimental builds, not acceptance.
-COVERAGE = dict(as_of='#12 #8146134187 (C50, 120 soft surfaces)', rule='journal statements only; Lead/Anatomy confirm', items={
+COVERAGE = dict(as_of='#12 #8148054478 (C62 saved, 148 soft surfaces)', rule='journal statements only; Lead/Anatomy confirm', items={
     'gluteus_maximus': ('present', '#8098874522 / C46 #8144919471'), 'gluteus_medius': ('present', 'C44 #8144588502'),
     'gluteus_minimus': ('present', 'D.4 #8102865996'), 'tensor_fasciae_latae': ('present', 'D.9 #8113527558'),
     'piriformis': ('present', 'C38 #8139624211'), 'superior_gemellus': ('present', 'C39 #8143758522'), 'inferior_gemellus': ('present', 'C39 #8143758522'),
     'obturator_internus': ('present', 'C39 #8143758522'), 'obturator_externus': ('present', 'C39 #8143758522'), 'quadratus_femoris': ('present', 'D.19 #8129763673'),
-    'iliacus': ('present', 'D.34 #8131672791 (experimental)'), 'iliocapsularis': ('present', 'D.26 #8131106889, not a substitute for iliopsoas'), 'psoas_major': ('not_reported', ''),
+    'iliacus': ('present', 'D.34 #8131672791 (experimental)'), 'iliocapsularis': ('present', 'D.26 #8131106889, not a substitute for iliopsoas'), 'psoas_major': ('trial', 'C62 #8147793119 bellies both sides, no continuous tendon; distal continuity REVISE #8148318970 #8148624145'),
     'pelvic_floor': ('present', 'C37 #8139507963 (3 paired + puborectalis + raphe)'),
     'sartorius': ('present', 'D.9 #8113527558'), 'rectus_femoris_direct': ('present', 'single profile, #8133993670'),
     'rectus_femoris_reflected': ('missing', '#8133993670'), 'vastus_lateralis': ('present', ''), 'vastus_medialis': ('present', ''),
-    'vastus_intermedius': ('present', '#8118320784'), 'articularis_genus': ('not_reported', ''),
+    'vastus_intermedius': ('present', '#8118320784'), 'articularis_genus': ('trial', 'C63 #8147918430 unsaved trial, not accepted (#8148054478)'),
     'pectineus': ('present', 'D.6 #8106036339'), 'adductor_longus': ('present', 'D.6'), 'adductor_brevis': ('present', 'D.6'),
     'adductor_magnus': ('present', 'single profile + proximal bundle D.26 #8131106889; split per marking_criteria open'), 'gracilis': ('present', 'D.6'),
     'biceps_femoris_long': ('present', 'D.5 #8105874591'), 'biceps_femoris_short': ('present', 'D.5'), 'semitendinosus': ('present', 'D.5'), 'semimembranosus': ('present', 'D.5'),
@@ -274,16 +274,28 @@ COVERAGE = dict(as_of='#12 #8146134187 (C50, 120 soft surfaces)', rule='journal 
     'fibularis_longus': ('present', 'D.27'), 'fibularis_brevis': ('present', 'D.27'),
     'gastrocnemius_medial': ('present', '#8133993670'), 'gastrocnemius_lateral': ('present', '#8133993670'), 'soleus': ('present', '#8133993670'),
     'plantaris': ('missing', '#8133993670 (may be absent as variant)'), 'popliteus': ('present', 'C58 #8147243493 experimental, acceptance open'),
-    'tibialis_posterior': ('present', 'D.27'), 'flexor_hallucis_longus': ('present', 'D.32'), 'flexor_digitorum_longus': ('present', 'C55 #8146885327; QA scoped PASS #8147085231'),
+    'tibialis_posterior': ('present', 'D.27'), 'flexor_hallucis_longus': ('present', 'D.32'), 'flexor_digitorum_longus': ('present', 'C52 #8146498379 four branches; C55 #8146885327 FDB split; QA scoped PASS #8147085231'),
     'extensor_digitorum_brevis': ('present', 'C57 #8147084765 (slips II-IV)'), 'extensor_hallucis_brevis': ('present', 'C57 #8147084765'),
     'abductor_hallucis': ('present', 'C43 #8144216065'), 'flexor_digitorum_brevis': ('present', 'C50 #8146134187 (4 slips, no split)'), 'abductor_digiti_minimi': ('present', 'C43'),
-    'quadratus_plantae': ('not_reported', 'FDL now present C55; Anatomy #8146891047: FHL slips separate'), 'lumbricals': ('not_reported', 'FDL now present C55; distal to extensor expansions'),
+    'quadratus_plantae': ('present', 'C52 #8146498379 both heads; FDL/FHL slip topology open #8146891047'), 'lumbricals': ('present', 'C52 #8146498379 four per foot; extensor-expansion link open #8146891047'),
     'flexor_hallucis_brevis': ('present', 'C43'), 'adductor_hallucis': ('present', 'C43'), 'flexor_digiti_minimi_brevis': ('present', 'C43'),
     'interossei': ('present', 'C43'),
     'abdominal_wall': ('not_reported', 'owner approved scope 28.12; see abdominal_wall'),
     'perineal_and_genital_muscles': ('not_reported', 'see perineum_genital (owner 28.12)'),
     'connective': ('partial', 'achilles present; gluteal aponeurosis trial C47 #8145453882; iliotibial tract partial C59 #8147392735 (separate material, no full fascia), retinacula, plantar aponeurosis, quadriceps/patellar tendons as separate structures not reported'),
 })
+
+# Lead #8148054478: separate surface presence, path check and attachment confirmation
+INDEPENDENT_PATH = {'flexor_digitorum_longus': 'QA #8147085231 (C55, scoped)', 'flexor_digitorum_brevis': 'QA #8147085231 (C55 III-IV, scoped)',
+                    'psoas_major': 'QA #8148624145 (C62, scoped numeric; continuity REVISE)'}
+def coverage_axes():
+    out = {}
+    for k, (st, note) in COVERAGE['items'].items():
+        surf = {'present': 'present', 'partial': 'partial', 'trial': 'trial'}.get(st, st)
+        path = INDEPENDENT_PATH.get(k, 'author_only' if st in ('present', 'partial', 'trial') else 'n/a')
+        out[k] = dict(surface=surf, path_check=path,
+                      attachments='not_confirmed' if st in ('present', 'partial', 'trial') else 'n/a', note=note)
+    return out
 
 PERINEUM_GENITAL = dict(   # v1.9: owner 28.12 "not enough genital muscles"; textbook only, donor is male (VHM), sex variants noted
     sources=['SP_SPS', 'SP_PBODY', 'SP_PFD', 'SP_SCROT', 'SP_INGL'],
@@ -359,7 +371,7 @@ def build():
     return dict(schema='muscle05.registry.v1', side='right', scope='TEXTBOOK_STRUCTURE_ONLY: no coordinates, no donor attachments, no forces',
                 refs=dict(owner='#7881836379', claude='#7882129667', anatomy=['#7882403374', '#7883154190', '#7884772191'], nord='#7882615924'),
                 segments=SEGMENTS, joints={k: list(v) for k, v in JOINTS.items()}, links={k: list(v) for k, v in LINKS.items()}, link_constraints=LINK_CONSTRAINTS, label_inventory=LABEL_INVENTORY,
-                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS + NEIGHBOURHOODS_V16, leg_checklist=LEG_CHECKLIST, coverage=COVERAGE, perineum_genital=PERINEUM_GENITAL, abdominal_wall=ABDOMINAL_WALL, gluteal_coverage=GLUTEAL_COVERAGE, deep_rotators=DEEP_ROTATORS, foot_checklist=FOOT_CHECKLIST, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
+                structures=STRUCTURES, neighbourhoods=NEIGHBOURHOODS + NEIGHBOURHOODS_V16, leg_checklist=LEG_CHECKLIST, coverage=COVERAGE, coverage_axes=coverage_axes(), perineum_genital=PERINEUM_GENITAL, abdominal_wall=ABDOMINAL_WALL, gluteal_coverage=GLUTEAL_COVERAGE, deep_rotators=DEEP_ROTATORS, foot_checklist=FOOT_CHECKLIST, marking_criteria=MARKING_CRITERIA, path_proposals=PATH_PROPOSALS, open_checks=OPEN_CHECKS, sources=SOURCES)
 
 
 if __name__ == '__main__':

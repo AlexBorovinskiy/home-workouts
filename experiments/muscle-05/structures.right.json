@@ -1267,7 +1267,7 @@
   "note": "plantaris may be absent as a normal variant; fibularis tertius is variable"
  },
  "coverage": {
-  "as_of": "#12 #8146134187 (C50, 120 soft surfaces)",
+  "as_of": "#12 #8148054478 (C62 saved, 148 soft surfaces)",
   "rule": "journal statements only; Lead/Anatomy confirm",
   "items": {
    "gluteus_maximus": [
@@ -1319,8 +1319,8 @@
     "D.26 #8131106889, not a substitute for iliopsoas"
    ],
    "psoas_major": [
-    "not_reported",
-    ""
+    "trial",
+    "C62 #8147793119 bellies both sides, no continuous tendon; distal continuity REVISE #8148318970 #8148624145"
    ],
    "pelvic_floor": [
     "present",
@@ -1351,8 +1351,8 @@
     "#8118320784"
    ],
    "articularis_genus": [
-    "not_reported",
-    ""
+    "trial",
+    "C63 #8147918430 unsaved trial, not accepted (#8148054478)"
    ],
    "pectineus": [
     "present",
@@ -1444,7 +1444,7 @@
    ],
    "flexor_digitorum_longus": [
     "present",
-    "C55 #8146885327; QA scoped PASS #8147085231"
+    "C52 #8146498379 four branches; C55 #8146885327 FDB split; QA scoped PASS #8147085231"
    ],
    "extensor_digitorum_brevis": [
     "present",
@@ -1467,12 +1467,12 @@
     "C43"
    ],
    "quadratus_plantae": [
-    "not_reported",
-    "FDL now present C55; Anatomy #8146891047: FHL slips separate"
+    "present",
+    "C52 #8146498379 both heads; FDL/FHL slip topology open #8146891047"
    ],
    "lumbricals": [
-    "not_reported",
-    "FDL now present C55; distal to extensor expansions"
+    "present",
+    "C52 #8146498379 four per foot; extensor-expansion link open #8146891047"
    ],
    "flexor_hallucis_brevis": [
     "present",
@@ -1502,6 +1502,356 @@
     "partial",
     "achilles present; gluteal aponeurosis trial C47 #8145453882; iliotibial tract partial C59 #8147392735 (separate material, no full fascia), retinacula, plantar aponeurosis, quadriceps/patellar tendons as separate structures not reported"
    ]
+  }
+ },
+ "coverage_axes": {
+  "gluteus_maximus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "#8098874522 / C46 #8144919471"
+  },
+  "gluteus_medius": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C44 #8144588502"
+  },
+  "gluteus_minimus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.4 #8102865996"
+  },
+  "tensor_fasciae_latae": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.9 #8113527558"
+  },
+  "piriformis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C38 #8139624211"
+  },
+  "superior_gemellus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C39 #8143758522"
+  },
+  "inferior_gemellus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C39 #8143758522"
+  },
+  "obturator_internus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C39 #8143758522"
+  },
+  "obturator_externus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C39 #8143758522"
+  },
+  "quadratus_femoris": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.19 #8129763673"
+  },
+  "iliacus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.34 #8131672791 (experimental)"
+  },
+  "iliocapsularis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.26 #8131106889, not a substitute for iliopsoas"
+  },
+  "psoas_major": {
+   "surface": "trial",
+   "path_check": "QA #8148624145 (C62, scoped numeric; continuity REVISE)",
+   "attachments": "not_confirmed",
+   "note": "C62 #8147793119 bellies both sides, no continuous tendon; distal continuity REVISE #8148318970 #8148624145"
+  },
+  "pelvic_floor": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C37 #8139507963 (3 paired + puborectalis + raphe)"
+  },
+  "sartorius": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.9 #8113527558"
+  },
+  "rectus_femoris_direct": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "single profile, #8133993670"
+  },
+  "rectus_femoris_reflected": {
+   "surface": "missing",
+   "path_check": "n/a",
+   "attachments": "n/a",
+   "note": "#8133993670"
+  },
+  "vastus_lateralis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": ""
+  },
+  "vastus_medialis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": ""
+  },
+  "vastus_intermedius": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "#8118320784"
+  },
+  "articularis_genus": {
+   "surface": "trial",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C63 #8147918430 unsaved trial, not accepted (#8148054478)"
+  },
+  "pectineus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.6 #8106036339"
+  },
+  "adductor_longus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.6"
+  },
+  "adductor_brevis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.6"
+  },
+  "adductor_magnus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "single profile + proximal bundle D.26 #8131106889; split per marking_criteria open"
+  },
+  "gracilis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.6"
+  },
+  "biceps_femoris_long": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.5 #8105874591"
+  },
+  "biceps_femoris_short": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.5"
+  },
+  "semitendinosus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.5"
+  },
+  "semimembranosus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.5"
+  },
+  "tibialis_anterior": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.9 #8113527558"
+  },
+  "extensor_hallucis_longus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.32 #8131484935"
+  },
+  "extensor_digitorum_longus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C56 #8146980891 bilateral (author scoped)"
+  },
+  "fibularis_tertius": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.27 #8131242591"
+  },
+  "fibularis_longus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.27"
+  },
+  "fibularis_brevis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.27"
+  },
+  "gastrocnemius_medial": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "#8133993670"
+  },
+  "gastrocnemius_lateral": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "#8133993670"
+  },
+  "soleus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "#8133993670"
+  },
+  "plantaris": {
+   "surface": "missing",
+   "path_check": "n/a",
+   "attachments": "n/a",
+   "note": "#8133993670 (may be absent as variant)"
+  },
+  "popliteus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C58 #8147243493 experimental, acceptance open"
+  },
+  "tibialis_posterior": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.27"
+  },
+  "flexor_hallucis_longus": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "D.32"
+  },
+  "flexor_digitorum_longus": {
+   "surface": "present",
+   "path_check": "QA #8147085231 (C55, scoped)",
+   "attachments": "not_confirmed",
+   "note": "C52 #8146498379 four branches; C55 #8146885327 FDB split; QA scoped PASS #8147085231"
+  },
+  "extensor_digitorum_brevis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C57 #8147084765 (slips II-IV)"
+  },
+  "extensor_hallucis_brevis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C57 #8147084765"
+  },
+  "abductor_hallucis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C43 #8144216065"
+  },
+  "flexor_digitorum_brevis": {
+   "surface": "present",
+   "path_check": "QA #8147085231 (C55 III-IV, scoped)",
+   "attachments": "not_confirmed",
+   "note": "C50 #8146134187 (4 slips, no split)"
+  },
+  "abductor_digiti_minimi": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C43"
+  },
+  "quadratus_plantae": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C52 #8146498379 both heads; FDL/FHL slip topology open #8146891047"
+  },
+  "lumbricals": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C52 #8146498379 four per foot; extensor-expansion link open #8146891047"
+  },
+  "flexor_hallucis_brevis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C43"
+  },
+  "adductor_hallucis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C43"
+  },
+  "flexor_digiti_minimi_brevis": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C43"
+  },
+  "interossei": {
+   "surface": "present",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C43"
+  },
+  "abdominal_wall": {
+   "surface": "not_reported",
+   "path_check": "n/a",
+   "attachments": "n/a",
+   "note": "owner approved scope 28.12; see abdominal_wall"
+  },
+  "perineal_and_genital_muscles": {
+   "surface": "not_reported",
+   "path_check": "n/a",
+   "attachments": "n/a",
+   "note": "see perineum_genital (owner 28.12)"
+  },
+  "connective": {
+   "surface": "partial",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "achilles present; gluteal aponeurosis trial C47 #8145453882; iliotibial tract partial C59 #8147392735 (separate material, no full fascia), retinacula, plantar aponeurosis, quadriceps/patellar tendons as separate structures not reported"
   }
  },
  "perineum_genital": {

@@ -105,14 +105,13 @@ BONE_BINDING = dict(
           'tissue source to be approved by Lead and Anatomy; NIH 3D arm entries 12629/12628 are reference candidates only, terms unconfirmed, do not copy meshes'])
 
 # Build order: first what the trainer's current exercises load and what shapes the visible silhouette
-BUILD_ORDER = [
-  '1 trunk core around lumbopelvic joint already moving in squat: erector_spinae, multifidus, quadratus_lumborum, thoracolumbar fascia',
-  '2 abdominal wall (owner-approved 28.12): external/internal oblique, transversus, rectus, inguinal canal, cremaster',
-  '3 shoulder girdle silhouette: trapezius, latissimus_dorsi, deltoid, pectoralis_major, serratus_anterior',
-  '4 rotator cuff + teres major, rhomboids, levator scapulae, pectoralis minor, subclavius',
-  '5 arm: biceps, brachialis, coracobrachialis, triceps, anconeus',
-  '6 forearm compartments, then hand',
-  '7 neck: SCM, scalenes, splenius, deep neck; thoracic wall (intercostals, diaphragm) last: respiratory, not visible',
+BUILD_ORDER = [   # v1.2: Trainer #8148193616 adjustment for upcoming heel raises / push-ups (exercise priority, not geometry or binding)
+  '1 lumbar stabilizers: erector_spinae, multifidus, quadratus_lumborum, thoracolumbar fascia',
+  '2 shoulder-girdle silhouette: trapezius, latissimus_dorsi, deltoid, pectoralis_major',
+  '3 scapular stabilizers: serratus_anterior, trapezius, rhomboids (levator_scapulae, pectoralis_minor with them)',
+  '4 linked functional group: rotator cuff (+teres_major), triceps_brachii, pectoralis_major',
+  '5 contact chain before any push-up acceptance: elbow (biceps, brachialis, anconeus), forearm compartments, wrist, hand',
+  '6 later unless needed for movement or owner scope: neck, thoracic wall, diaphragm',
 ]
 
 def vocab():
@@ -126,7 +125,7 @@ def build():
     used = {j for r in REGIONS.values() for _, i, _ in r['items'] if i for j in (i if isinstance(i, list) else [i])}
     missing_vocab_id = [(reg, name) for reg, r in REGIONS.items() for name, i, _ in r['items'] if i is None]
     return dict(
-        registry='MUSCLE-06', version='1.1', scope='above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)',
+        registry='MUSCLE-06', version='1.2', scope='above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)',
         rules='textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters',
         vocabulary=dict(path='anatomy-rigged/assets/muscles.json@origin/main', sha256=hashlib.sha256(raw).hexdigest(), upper_ids=len(vocab_upper)),
         sources=SOURCES, regions=REGIONS, bone_sources=BONE_SOURCES, bone_binding=BONE_BINDING, build_order=BUILD_ORDER,
