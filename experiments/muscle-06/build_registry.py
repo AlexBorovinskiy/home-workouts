@@ -94,6 +94,16 @@ BONE_SOURCES = ['nord/engine-01-a-thorax-source 6f30af4 (T12 + 36 chest instance
                 'nord/engine-01-a-forearm-hand-source 0449203', 'nord/engine-01-a-cervical-source b181c26',
                 'nord/engine-01-a-upper-integration 31e2c79 (115 upper roles)']
 
+# Nord #8147489828: diagnostic par A bone poses come from the shared bank, not a second transform set
+BONE_BINDING = dict(
+    bank='experiments/engine-01-a-upper-integration/profile.mjs @31e2c79 (prepare -> entries[j].id, frames[i].matrices[j]; seek: pair.seek(t), pair.right[slot].matrixWorld)',
+    slots=dict(left=dict(clavicle=129, scapula=130, humerus=42), right=dict(clavicle=131, scapula=132, humerus=72)),
+    bank_columns=dict(left=[84, 85, 0], right=[86, 87, 30]),
+    parents='clavicle/scapula follow lp2-l1, humerus lp2-shoulder-ramp (computational parents, not anatomical hierarchy)',
+    rules=['own C05 placement per side: do not re-mirror left world poses', '+X forward, +Y up, +Z right; metres, degrees, seconds, column-major matrices'],
+    open=['not proven compatible with the current C build, donor registration or MUSCLE-06 attachments', 'one confirmed bind needed before modelling the shared joint',
+          'tissue source to be approved by Lead and Anatomy; NIH 3D arm entries 12629/12628 are reference candidates only, terms unconfirmed, do not copy meshes'])
+
 # Build order: first what the trainer's current exercises load and what shapes the visible silhouette
 BUILD_ORDER = [
   '1 trunk core around lumbopelvic joint already moving in squat: erector_spinae, multifidus, quadratus_lumborum, thoracolumbar fascia',
@@ -116,10 +126,10 @@ def build():
     used = {j for r in REGIONS.values() for _, i, _ in r['items'] if i for j in (i if isinstance(i, list) else [i])}
     missing_vocab_id = [(reg, name) for reg, r in REGIONS.items() for name, i, _ in r['items'] if i is None]
     return dict(
-        registry='MUSCLE-06', version='1.0', scope='above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)',
+        registry='MUSCLE-06', version='1.1', scope='above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)',
         rules='textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters',
         vocabulary=dict(path='anatomy-rigged/assets/muscles.json@origin/main', sha256=hashlib.sha256(raw).hexdigest(), upper_ids=len(vocab_upper)),
-        sources=SOURCES, regions=REGIONS, bone_sources=BONE_SOURCES, build_order=BUILD_ORDER,
+        sources=SOURCES, regions=REGIONS, bone_sources=BONE_SOURCES, bone_binding=BONE_BINDING, build_order=BUILD_ORDER,
         vocabulary_gaps=dict(textbook_without_vocab_id=missing_vocab_id,
                              vocab_upper_not_referenced=[i for i in vocab_upper if i not in used]),
         status=dict(model='no upper-body soft tissue in CT line (ENGINE-01 A sources are bones/kinematics)', all_regions='not_reported'))

@@ -1,6 +1,6 @@
 {
  "registry": "MUSCLE-06",
- "version": "1.0",
+ "version": "1.1",
  "scope": "above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)",
  "rules": "textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters",
  "vocabulary": {
@@ -594,6 +594,43 @@
   "nord/engine-01-a-cervical-source b181c26",
   "nord/engine-01-a-upper-integration 31e2c79 (115 upper roles)"
  ],
+ "bone_binding": {
+  "bank": "experiments/engine-01-a-upper-integration/profile.mjs @31e2c79 (prepare -> entries[j].id, frames[i].matrices[j]; seek: pair.seek(t), pair.right[slot].matrixWorld)",
+  "slots": {
+   "left": {
+    "clavicle": 129,
+    "scapula": 130,
+    "humerus": 42
+   },
+   "right": {
+    "clavicle": 131,
+    "scapula": 132,
+    "humerus": 72
+   }
+  },
+  "bank_columns": {
+   "left": [
+    84,
+    85,
+    0
+   ],
+   "right": [
+    86,
+    87,
+    30
+   ]
+  },
+  "parents": "clavicle/scapula follow lp2-l1, humerus lp2-shoulder-ramp (computational parents, not anatomical hierarchy)",
+  "rules": [
+   "own C05 placement per side: do not re-mirror left world poses",
+   "+X forward, +Y up, +Z right; metres, degrees, seconds, column-major matrices"
+  ],
+  "open": [
+   "not proven compatible with the current C build, donor registration or MUSCLE-06 attachments",
+   "one confirmed bind needed before modelling the shared joint",
+   "tissue source to be approved by Lead and Anatomy; NIH 3D arm entries 12629/12628 are reference candidates only, terms unconfirmed, do not copy meshes"
+  ]
+ },
  "build_order": [
   "1 trunk core around lumbopelvic joint already moving in squat: erector_spinae, multifidus, quadratus_lumborum, thoracolumbar fascia",
   "2 abdominal wall (owner-approved 28.12): external/internal oblique, transversus, rectus, inguinal canal, cremaster",
