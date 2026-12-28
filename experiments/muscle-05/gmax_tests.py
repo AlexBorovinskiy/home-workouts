@@ -10,6 +10,7 @@ Tool only: Lead/Nord run it privately on C85 with Anatomy-defined masks; only ag
 Geometry is in metres; tolerances are inputs (Anatomy sets them), several can be passed at once.
 """
 import numpy as np
+import hashlib
 
 def point_tri_dist(P, A, B, C):
     """Exact distances from points P (n,3) to triangles (m,3 each) -> (n,) minimum. Ericson's closest-point method."""
@@ -80,14 +81,20 @@ def _ray_first_hit(O, D, A, B, C, eps=1e-12):
 def reference_groups(gmed_verts, gmed_faces, axis_world, n_bins=3):
     """Fixed face groups from ONE reference pose/version (Lead #8160215797: per-pose equal ranges move part of the
     faces between bands across poses and versions). Returns (groups (F,), edges); pass groups= to normal_coverage
-    for every other pose/version with the SAME face topology."""
+    for every other pose/version with the SAME face topology.
+    Also returns faces_sha (SHA-256 of the int64 LE face array): pass it as ref_faces_sha so that a reordered or
+    renumbered face array with the same face count is REJECTED (Nord #8162024217). Equal index arrays do not prove
+    that the vertices are the same anatomical points; that continuity must be checked separately."""
     Fm = np.asarray(gmed_faces); cen = (gmed_verts[Fm[:, 0]] + gmed_verts[Fm[:, 1]] + gmed_verts[Fm[:, 2]]) / 3
     ax = np.asarray(axis_world, float); ax /= np.linalg.norm(ax); x = cen @ ax
     edges = np.linspace(x.min(), x.max(), n_bins + 1)
-    return np.clip(np.searchsorted(edges, x, 'right') - 1, 0, n_bins - 1), [float(e) for e in edges]
+    return np.clip(np.searchsorted(edges, x, 'right') - 1, 0, n_bins - 1), [float(e) for e in edges], faces_sha(Fm)
+
+def faces_sha(faces):
+    return hashlib.sha256(np.ascontiguousarray(np.asarray(faces, dtype='<i8')).tobytes()).hexdigest()
 
 def normal_coverage(gmed_verts, gmed_faces, gmax_verts, gmax_faces, axis_world=None, n_bins=3, max_dist_m=None, chunk=256,
-                    groups=None, weights=None):
+                    groups=None, weights=None, ref_faces_sha=None):
     """Per GMed face: outward normal ray, first GMax hit distance (inf = none). Bins faces by their centroid
     projection on axis_world (e.g. the pelvis-local anterior->posterior axis at this frame) into n_bins equal bins.
     Returns per-bin area fraction covered (optionally within max_dist_m) and the bin edges; no global verdict."""
@@ -101,6 +108,8 @@ def normal_coverage(gmed_verts, gmed_faces, gmax_verts, gmax_faces, axis_world=N
     if groups is not None:                                            # fixed membership from a reference pose
         k = np.asarray(groups); n_bins = int(k.max()) + 1; edges = None
         if len(k) != len(Fm): raise ValueError('groups must have one entry per GMed face (same topology as the reference)')
+        if ref_faces_sha is None: raise ValueError('fixed groups need ref_faces_sha from reference_groups (face order identity)')
+        if faces_sha(Fm) != ref_faces_sha: raise ValueError('GMed face array differs from the reference (reordered/renumbered): fixed groups refused')
     else:
         ax = np.asarray(axis_world, float); ax /= np.linalg.norm(ax); x = cen @ ax
         edges = np.linspace(x.min(), x.max(), n_bins + 1); k = np.clip(np.searchsorted(edges, x, 'right') - 1, 0, n_bins - 1)
