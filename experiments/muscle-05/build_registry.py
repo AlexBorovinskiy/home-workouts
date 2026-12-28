@@ -256,12 +256,12 @@ FOOT_CHECKLIST = dict(sources=['SP_FOOTM', 'SP_FOOTV'],
 # v1.8: coverage of the owner goal "both lower limbs from pelvis to feet" (28.12), reconstructed ONLY from journal statements.
 # status: present = reported instantiated in a candidate build (ref = journal comment); missing = reported not instantiated;
 # not_reported = never mentioned (absence not established). Per side; experimental builds, not acceptance.
-COVERAGE = dict(as_of='#12 #8148054478 (C62 saved, 148 soft surfaces)', rule='journal statements only; Lead/Anatomy confirm', items={
+COVERAGE = dict(as_of='#12 #8150674082 (C69)', rule='journal statements only; Lead/Anatomy confirm', items={
     'gluteus_maximus': ('present', '#8098874522 / C46 #8144919471'), 'gluteus_medius': ('present', 'C44 #8144588502'),
     'gluteus_minimus': ('present', 'D.4 #8102865996'), 'tensor_fasciae_latae': ('present', 'D.9 #8113527558'),
     'piriformis': ('present', 'C38 #8139624211'), 'superior_gemellus': ('present', 'C39 #8143758522'), 'inferior_gemellus': ('present', 'C39 #8143758522'),
     'obturator_internus': ('present', 'C39 #8143758522'), 'obturator_externus': ('present', 'C39 #8143758522'), 'quadratus_femoris': ('present', 'D.19 #8129763673'),
-    'iliacus': ('present', 'D.34 #8131672791 (experimental)'), 'iliocapsularis': ('present', 'D.26 #8131106889, not a substitute for iliopsoas'), 'psoas_major': ('trial', 'C62 #8147793119 bellies both sides, no continuous tendon; distal continuity REVISE #8148318970 #8148624145'),
+    'iliacus': ('present', 'D.34 #8131672791 (experimental)'), 'iliocapsularis': ('present', 'D.26 #8131106889, not a substitute for iliopsoas'), 'psoas_major': ('trial', 'C67 #8150394216 merged with iliacus into one shell per side (iliacus_R/L), continuous distal loop; tendon path / lesser trochanter not confirmed; earlier REVISE #8148318970'),
     'pelvic_floor': ('present', 'C37 #8139507963 (3 paired + puborectalis + raphe)'),
     'sartorius': ('present', 'D.9 #8113527558'), 'rectus_femoris_direct': ('present', 'single profile, #8133993670'),
     'rectus_femoris_reflected': ('missing', '#8133993670'), 'vastus_lateralis': ('present', ''), 'vastus_medialis': ('present', ''),
@@ -273,7 +273,7 @@ COVERAGE = dict(as_of='#12 #8148054478 (C62 saved, 148 soft surfaces)', rule='jo
     'extensor_digitorum_longus': ('present', 'C56 #8146980891 bilateral (author scoped)'), 'fibularis_tertius': ('present', 'D.27 #8131242591'),
     'fibularis_longus': ('present', 'D.27'), 'fibularis_brevis': ('present', 'D.27'),
     'gastrocnemius_medial': ('present', '#8133993670'), 'gastrocnemius_lateral': ('present', '#8133993670'), 'soleus': ('present', '#8133993670'),
-    'plantaris': ('missing', '#8133993670 (may be absent as variant)'), 'popliteus': ('present', 'C58 #8147243493 experimental, acceptance open'),
+    'plantaris': ('trial', 'C69 #8150674082 R/L, author check; heel attachment variant open'), 'popliteus': ('present', 'C58 #8147243493 experimental, acceptance open'),
     'tibialis_posterior': ('present', 'D.27'), 'flexor_hallucis_longus': ('present', 'D.32'), 'flexor_digitorum_longus': ('present', 'C52 #8146498379 four branches; C55 #8146885327 FDB split; QA scoped PASS #8147085231'),
     'extensor_digitorum_brevis': ('present', 'C57 #8147084765 (slips II-IV)'), 'extensor_hallucis_brevis': ('present', 'C57 #8147084765'),
     'abductor_hallucis': ('present', 'C43 #8144216065'), 'flexor_digitorum_brevis': ('present', 'C50 #8146134187 (4 slips, no split)'), 'abductor_digiti_minimi': ('present', 'C43'),

@@ -6,6 +6,7 @@ Scope split with Codex Lead (owner, 28.12): Lead keeps pelvis and lower limbs; t
 covers trunk, thorax, neck, shoulder girdle and upper limbs.
 """
 import json, subprocess, sys, hashlib
+import slots_group1
 
 SOURCES = {
     'SP_BACK': 'StatPearls, Anatomy, Back, NBK539746 https://www.ncbi.nlm.nih.gov/books/NBK539746/',
@@ -125,10 +126,12 @@ def build():
     used = {j for r in REGIONS.values() for _, i, _ in r['items'] if i for j in (i if isinstance(i, list) else [i])}
     missing_vocab_id = [(reg, name) for reg, r in REGIONS.items() for name, i, _ in r['items'] if i is None]
     return dict(
-        registry='MUSCLE-06', version='1.2', scope='above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)',
+        registry='MUSCLE-06', version='1.3', scope='above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)',
         rules='textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters',
         vocabulary=dict(path='anatomy-rigged/assets/muscles.json@origin/main', sha256=hashlib.sha256(raw).hexdigest(), upper_ids=len(vocab_upper)),
-        sources=SOURCES, regions=REGIONS, bone_sources=BONE_SOURCES, bone_binding=BONE_BINDING, build_order=BUILD_ORDER,
+        sources=SOURCES, regions=REGIONS, bone_sources=BONE_SOURCES, bone_binding=BONE_BINDING,
+        group1=dict(slots=slots_group1.SLOTS, slot_notes=slots_group1.SLOT_NOTES, landmarks=slots_group1.LANDMARKS, status=slots_group1.STATUS,
+                    pose_contract='Lead #8149939879: D=deep(pair), pair.seek(0), D.update(), Mj=D.objects[j].matrixWorld; start of C, not anatomical neutral; verified Nord #8150270843 #8150552376'), build_order=BUILD_ORDER,
         vocabulary_gaps=dict(textbook_without_vocab_id=missing_vocab_id,
                              vocab_upper_not_referenced=[i for i in vocab_upper if i not in used]),
         status=dict(model='no upper-body soft tissue in CT line (ENGINE-01 A sources are bones/kinematics)', all_regions='not_reported'))

@@ -1267,7 +1267,7 @@
   "note": "plantaris may be absent as a normal variant; fibularis tertius is variable"
  },
  "coverage": {
-  "as_of": "#12 #8148054478 (C62 saved, 148 soft surfaces)",
+  "as_of": "#12 #8150674082 (C69)",
   "rule": "journal statements only; Lead/Anatomy confirm",
   "items": {
    "gluteus_maximus": [
@@ -1320,7 +1320,7 @@
    ],
    "psoas_major": [
     "trial",
-    "C62 #8147793119 bellies both sides, no continuous tendon; distal continuity REVISE #8148318970 #8148624145"
+    "C67 #8150394216 merged with iliacus into one shell per side (iliacus_R/L), continuous distal loop; tendon path / lesser trochanter not confirmed; earlier REVISE #8148318970"
    ],
    "pelvic_floor": [
     "present",
@@ -1427,8 +1427,8 @@
     "#8133993670"
    ],
    "plantaris": [
-    "missing",
-    "#8133993670 (may be absent as variant)"
+    "trial",
+    "C69 #8150674082 R/L, author check; heel attachment variant open"
    ],
    "popliteus": [
     "present",
@@ -1581,7 +1581,7 @@
    "surface": "trial",
    "path_check": "QA #8148624145 (C62, scoped numeric; continuity REVISE)",
    "attachments": "not_confirmed",
-   "note": "C62 #8147793119 bellies both sides, no continuous tendon; distal continuity REVISE #8148318970 #8148624145"
+   "note": "C67 #8150394216 merged with iliacus into one shell per side (iliacus_R/L), continuous distal loop; tendon path / lesser trochanter not confirmed; earlier REVISE #8148318970"
   },
   "pelvic_floor": {
    "surface": "present",
@@ -1740,10 +1740,10 @@
    "note": "#8133993670"
   },
   "plantaris": {
-   "surface": "missing",
-   "path_check": "n/a",
-   "attachments": "n/a",
-   "note": "#8133993670 (may be absent as variant)"
+   "surface": "trial",
+   "path_check": "author_only",
+   "attachments": "not_confirmed",
+   "note": "C69 #8150674082 R/L, author check; heel attachment variant open"
   },
   "popliteus": {
    "surface": "present",
