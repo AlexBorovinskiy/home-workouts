@@ -1,6 +1,6 @@
 {
  "registry": "MUSCLE-06",
- "version": "1.4",
+ "version": "1.5",
  "scope": "above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)",
  "rules": "textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters",
  "vocabulary": {
@@ -630,6 +630,1367 @@
    "one confirmed bind needed before modelling the shared joint",
    "tissue source to be approved by Lead and Anatomy; NIH 3D arm entries 12629/12628 are reference candidates only, terms unconfirmed, do not copy meshes"
   ]
+ },
+ "group1_spine_specs": {
+  "multifidus": [
+   {
+    "name": "multifidus.deep.L1->T11",
+    "layer": "deep",
+    "path": [
+     [
+      "L1",
+      "lamina"
+     ],
+     [
+      "T11",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.deep.L2->T12",
+    "layer": "deep",
+    "path": [
+     [
+      "L2",
+      "lamina"
+     ],
+     [
+      "T12",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.deep.L3->L1",
+    "layer": "deep",
+    "path": [
+     [
+      "L3",
+      "lamina"
+     ],
+     [
+      "L1",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.deep.L4->L2",
+    "layer": "deep",
+    "path": [
+     [
+      "L4",
+      "lamina"
+     ],
+     [
+      "L2",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.deep.L5->L3",
+    "layer": "deep",
+    "path": [
+     [
+      "L5",
+      "lamina"
+     ],
+     [
+      "L3",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.sup.L3->L1",
+    "layer": "superficial",
+    "span": 2,
+    "path": [
+     [
+      "L3",
+      "mamillary"
+     ],
+     [
+      "L1",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.sup.L4->L1",
+    "layer": "superficial",
+    "span": 3,
+    "path": [
+     [
+      "L4",
+      "mamillary"
+     ],
+     [
+      "L1",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.sup.L5->L1",
+    "layer": "superficial",
+    "span": 4,
+    "path": [
+     [
+      "L5",
+      "mamillary"
+     ],
+     [
+      "L1",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.sup.L4->L2",
+    "layer": "superficial",
+    "span": 2,
+    "path": [
+     [
+      "L4",
+      "mamillary"
+     ],
+     [
+      "L2",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.sup.L5->L2",
+    "layer": "superficial",
+    "span": 3,
+    "path": [
+     [
+      "L5",
+      "mamillary"
+     ],
+     [
+      "L2",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.sup.L5->L3",
+    "layer": "superficial",
+    "span": 2,
+    "path": [
+     [
+      "L5",
+      "mamillary"
+     ],
+     [
+      "L3",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.sup.sacrum->L3",
+    "layer": "superficial",
+    "path": [
+     [
+      "sacrum",
+      "dorsal"
+     ],
+     [
+      "L3",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.sup.sacrum->L4",
+    "layer": "superficial",
+    "path": [
+     [
+      "sacrum",
+      "dorsal"
+     ],
+     [
+      "L4",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.sup.sacrum->L5",
+    "layer": "superficial",
+    "path": [
+     [
+      "sacrum",
+      "dorsal"
+     ],
+     [
+      "L5",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.sup.psis->L4",
+    "layer": "superficial",
+    "path": [
+     [
+      "hip",
+      "psis"
+     ],
+     [
+      "L4",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "multifidus.sup.psis->L5",
+    "layer": "superficial",
+    "path": [
+     [
+      "hip",
+      "psis"
+     ],
+     [
+      "L5",
+      "spinous"
+     ]
+    ]
+   }
+  ],
+  "erector_spinae": [
+   {
+    "name": "longissimus.lumborum.L1",
+    "part": "lumbar",
+    "path": [
+     [
+      "L1",
+      "accessory"
+     ],
+     [
+      "hip",
+      "psis"
+     ]
+    ]
+   },
+   {
+    "name": "iliocostalis.lumborum.L1",
+    "part": "lumbar",
+    "path": [
+     [
+      "L1",
+      "tp"
+     ],
+     [
+      "hip",
+      "crest"
+     ]
+    ]
+   },
+   {
+    "name": "longissimus.lumborum.L2",
+    "part": "lumbar",
+    "path": [
+     [
+      "L2",
+      "accessory"
+     ],
+     [
+      "hip",
+      "psis"
+     ]
+    ]
+   },
+   {
+    "name": "iliocostalis.lumborum.L2",
+    "part": "lumbar",
+    "path": [
+     [
+      "L2",
+      "tp"
+     ],
+     [
+      "hip",
+      "crest"
+     ]
+    ]
+   },
+   {
+    "name": "longissimus.lumborum.L3",
+    "part": "lumbar",
+    "path": [
+     [
+      "L3",
+      "accessory"
+     ],
+     [
+      "hip",
+      "psis"
+     ]
+    ]
+   },
+   {
+    "name": "iliocostalis.lumborum.L3",
+    "part": "lumbar",
+    "path": [
+     [
+      "L3",
+      "tp"
+     ],
+     [
+      "hip",
+      "crest"
+     ]
+    ]
+   },
+   {
+    "name": "longissimus.lumborum.L4",
+    "part": "lumbar",
+    "path": [
+     [
+      "L4",
+      "accessory"
+     ],
+     [
+      "hip",
+      "psis"
+     ]
+    ]
+   },
+   {
+    "name": "iliocostalis.lumborum.L4",
+    "part": "lumbar",
+    "path": [
+     [
+      "L4",
+      "tp"
+     ],
+     [
+      "hip",
+      "crest"
+     ]
+    ]
+   },
+   {
+    "name": "iliocostalis.thoracic.rib8",
+    "part": "thoracic",
+    "path": [
+     [
+      "rib8",
+      "angle"
+     ],
+     [
+      "L1",
+      "tp"
+     ],
+     [
+      "L3",
+      "tp"
+     ],
+     [
+      "hip",
+      "crest"
+     ]
+    ]
+   },
+   {
+    "name": "iliocostalis.thoracic.rib9",
+    "part": "thoracic",
+    "path": [
+     [
+      "rib9",
+      "angle"
+     ],
+     [
+      "L1",
+      "tp"
+     ],
+     [
+      "L3",
+      "tp"
+     ],
+     [
+      "hip",
+      "crest"
+     ]
+    ]
+   },
+   {
+    "name": "iliocostalis.thoracic.rib10",
+    "part": "thoracic",
+    "path": [
+     [
+      "rib10",
+      "angle"
+     ],
+     [
+      "L1",
+      "tp"
+     ],
+     [
+      "L3",
+      "tp"
+     ],
+     [
+      "hip",
+      "crest"
+     ]
+    ]
+   },
+   {
+    "name": "iliocostalis.thoracic.rib11",
+    "part": "thoracic",
+    "path": [
+     [
+      "rib11",
+      "angle"
+     ],
+     [
+      "L1",
+      "tp"
+     ],
+     [
+      "L3",
+      "tp"
+     ],
+     [
+      "hip",
+      "crest"
+     ]
+    ]
+   },
+   {
+    "name": "iliocostalis.thoracic.rib12",
+    "part": "thoracic",
+    "path": [
+     [
+      "rib12",
+      "angle"
+     ],
+     [
+      "L1",
+      "tp"
+     ],
+     [
+      "L3",
+      "tp"
+     ],
+     [
+      "hip",
+      "crest"
+     ]
+    ]
+   },
+   {
+    "name": "longissimus.thoracic.T6",
+    "part": "thoracic",
+    "path": [
+     [
+      "T6",
+      "tp"
+     ],
+     [
+      "T10",
+      "tp"
+     ],
+     [
+      "T12",
+      "tp"
+     ],
+     [
+      "L2",
+      "tp"
+     ],
+     [
+      "L4",
+      "tp"
+     ],
+     [
+      "sacrum",
+      "dorsal"
+     ]
+    ]
+   },
+   {
+    "name": "longissimus.thoracic.T8",
+    "part": "thoracic",
+    "path": [
+     [
+      "T8",
+      "tp"
+     ],
+     [
+      "T10",
+      "tp"
+     ],
+     [
+      "T12",
+      "tp"
+     ],
+     [
+      "L2",
+      "tp"
+     ],
+     [
+      "L4",
+      "tp"
+     ],
+     [
+      "sacrum",
+      "dorsal"
+     ]
+    ]
+   },
+   {
+    "name": "longissimus.thoracic.T10",
+    "part": "thoracic",
+    "path": [
+     [
+      "T10",
+      "tp"
+     ],
+     [
+      "T12",
+      "tp"
+     ],
+     [
+      "L2",
+      "tp"
+     ],
+     [
+      "L4",
+      "tp"
+     ],
+     [
+      "sacrum",
+      "dorsal"
+     ]
+    ]
+   },
+   {
+    "name": "longissimus.thoracic.T12",
+    "part": "thoracic",
+    "path": [
+     [
+      "T12",
+      "tp"
+     ],
+     [
+      "L2",
+      "tp"
+     ],
+     [
+      "L4",
+      "tp"
+     ],
+     [
+      "sacrum",
+      "dorsal"
+     ]
+    ]
+   },
+   {
+    "name": "spinalis.thoracis.T10->T4",
+    "part": "thoracic",
+    "path": [
+     [
+      "T10",
+      "spinous"
+     ],
+     [
+      "T9",
+      "spinous"
+     ],
+     [
+      "T7",
+      "spinous"
+     ],
+     [
+      "T5",
+      "spinous"
+     ],
+     [
+      "T4",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "spinalis.thoracis.T11->T3",
+    "part": "thoracic",
+    "path": [
+     [
+      "T11",
+      "spinous"
+     ],
+     [
+      "T10",
+      "spinous"
+     ],
+     [
+      "T8",
+      "spinous"
+     ],
+     [
+      "T6",
+      "spinous"
+     ],
+     [
+      "T4",
+      "spinous"
+     ],
+     [
+      "T3",
+      "spinous"
+     ]
+    ]
+   },
+   {
+    "name": "spinalis.thoracis.T12->T2",
+    "part": "thoracic",
+    "path": [
+     [
+      "T12",
+      "spinous"
+     ],
+     [
+      "T11",
+      "spinous"
+     ],
+     [
+      "T9",
+      "spinous"
+     ],
+     [
+      "T7",
+      "spinous"
+     ],
+     [
+      "T5",
+      "spinous"
+     ],
+     [
+      "T3",
+      "spinous"
+     ],
+     [
+      "T2",
+      "spinous"
+     ]
+    ]
+   }
+  ],
+  "tlf": [
+   {
+    "name": "tlf.posterior",
+    "rows": [
+     [
+      [
+       "L1",
+       "spinous"
+      ],
+      [
+       "rib12",
+       "lateral"
+      ]
+     ],
+     [
+      [
+       "L2",
+       "spinous"
+      ],
+      [
+       "L2",
+       "raphe"
+      ]
+     ],
+     [
+      [
+       "L4",
+       "spinous"
+      ],
+      [
+       "L4",
+       "raphe"
+      ]
+     ],
+     [
+      [
+       "L5",
+       "spinous"
+      ],
+      [
+       "hip",
+       "crest_lateral"
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "tlf.middle",
+    "rows": [
+     [
+      [
+       "L1",
+       "MLF"
+      ],
+      [
+       "rib12",
+       "lateral"
+      ]
+     ],
+     [
+      [
+       "L2",
+       "MLF"
+      ],
+      [
+       "L2",
+       "raphe"
+      ]
+     ],
+     [
+      [
+       "L4",
+       "MLF"
+      ],
+      [
+       "L4",
+       "raphe"
+      ]
+     ],
+     [
+      [
+       "L5",
+       "MLF"
+      ],
+      [
+       "hip",
+       "crest_lateral"
+      ]
+     ]
+    ]
+   }
+  ],
+  "required_keys_R": [
+   [
+    "L1",
+    "MLF",
+    "R"
+   ],
+   [
+    "L1",
+    "accessory",
+    "R"
+   ],
+   [
+    "L1",
+    "lamina",
+    "R"
+   ],
+   [
+    "L1",
+    "spinous",
+    "R"
+   ],
+   [
+    "L1",
+    "tp",
+    "R"
+   ],
+   [
+    "L2",
+    "MLF",
+    "R"
+   ],
+   [
+    "L2",
+    "accessory",
+    "R"
+   ],
+   [
+    "L2",
+    "lamina",
+    "R"
+   ],
+   [
+    "L2",
+    "raphe",
+    "R"
+   ],
+   [
+    "L2",
+    "spinous",
+    "R"
+   ],
+   [
+    "L2",
+    "tp",
+    "R"
+   ],
+   [
+    "L3",
+    "accessory",
+    "R"
+   ],
+   [
+    "L3",
+    "lamina",
+    "R"
+   ],
+   [
+    "L3",
+    "mamillary",
+    "R"
+   ],
+   [
+    "L3",
+    "spinous",
+    "R"
+   ],
+   [
+    "L3",
+    "tp",
+    "R"
+   ],
+   [
+    "L4",
+    "MLF",
+    "R"
+   ],
+   [
+    "L4",
+    "accessory",
+    "R"
+   ],
+   [
+    "L4",
+    "lamina",
+    "R"
+   ],
+   [
+    "L4",
+    "mamillary",
+    "R"
+   ],
+   [
+    "L4",
+    "raphe",
+    "R"
+   ],
+   [
+    "L4",
+    "spinous",
+    "R"
+   ],
+   [
+    "L4",
+    "tp",
+    "R"
+   ],
+   [
+    "L5",
+    "MLF",
+    "R"
+   ],
+   [
+    "L5",
+    "lamina",
+    "R"
+   ],
+   [
+    "L5",
+    "mamillary",
+    "R"
+   ],
+   [
+    "L5",
+    "spinous",
+    "R"
+   ],
+   [
+    "T10",
+    "spinous",
+    "R"
+   ],
+   [
+    "T10",
+    "tp",
+    "R"
+   ],
+   [
+    "T11",
+    "spinous",
+    "R"
+   ],
+   [
+    "T12",
+    "spinous",
+    "R"
+   ],
+   [
+    "T12",
+    "tp",
+    "R"
+   ],
+   [
+    "T2",
+    "spinous",
+    "R"
+   ],
+   [
+    "T3",
+    "spinous",
+    "R"
+   ],
+   [
+    "T4",
+    "spinous",
+    "R"
+   ],
+   [
+    "T5",
+    "spinous",
+    "R"
+   ],
+   [
+    "T6",
+    "spinous",
+    "R"
+   ],
+   [
+    "T6",
+    "tp",
+    "R"
+   ],
+   [
+    "T7",
+    "spinous",
+    "R"
+   ],
+   [
+    "T8",
+    "spinous",
+    "R"
+   ],
+   [
+    "T8",
+    "tp",
+    "R"
+   ],
+   [
+    "T9",
+    "spinous",
+    "R"
+   ],
+   [
+    "hip_R",
+    "crest"
+   ],
+   [
+    "hip_R",
+    "crest_lateral"
+   ],
+   [
+    "hip_R",
+    "psis"
+   ],
+   [
+    "rib10_R",
+    "angle"
+   ],
+   [
+    "rib11_R",
+    "angle"
+   ],
+   [
+    "rib12_R",
+    "angle"
+   ],
+   [
+    "rib12_R",
+    "lateral"
+   ],
+   [
+    "rib8_R",
+    "angle"
+   ],
+   [
+    "rib9_R",
+    "angle"
+   ],
+   [
+    "sacrum",
+    "dorsal",
+    "R"
+   ]
+  ],
+  "status": "synthetic-tested generator, display paths, attachments not_confirmed"
+ },
+ "group2_3": {
+  "landmarks": {
+   "group2": [
+    [
+     "trapezius.descending",
+     "origin",
+     [
+      "occiput",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+     ],
+     "superior nuchal line, external occipital protuberance, nuchal ligament"
+    ],
+    [
+     "trapezius.descending",
+     "insertion",
+     [
+      "clavicle"
+     ],
+     "lateral third of clavicle"
+    ],
+    [
+     "trapezius.transverse",
+     "origin",
+     [
+      "C7",
+      "T1",
+      "T2",
+      "T3"
+     ],
+     "spinous processes C7-T3"
+    ],
+    [
+     "trapezius.transverse",
+     "insertion",
+     [
+      "scapula"
+     ],
+     "acromion and spine of scapula"
+    ],
+    [
+     "trapezius.ascending",
+     "origin",
+     [
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10",
+      "T11",
+      "T12"
+     ],
+     "spinous processes T4-T12"
+    ],
+    [
+     "trapezius.ascending",
+     "insertion",
+     [
+      "scapula"
+     ],
+     "medial end of the scapular spine"
+    ],
+    [
+     "latissimus_dorsi",
+     "origin",
+     [
+      "T7",
+      "T8",
+      "T9",
+      "T10",
+      "T11",
+      "T12",
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "sacrum",
+      "hip"
+     ],
+     "spinous T7-T12, via TLF to lumbar/sacral spines, posterior iliac crest"
+    ],
+    [
+     "latissimus_dorsi",
+     "origin",
+     [
+      "rib9",
+      "rib10",
+      "rib11",
+      "rib12"
+     ],
+     "lower ribs (variable count)"
+    ],
+    [
+     "latissimus_dorsi",
+     "origin_variant",
+     [
+      "scapula"
+     ],
+     "inferior angle slip (variable)"
+    ],
+    [
+     "latissimus_dorsi",
+     "insertion",
+     [
+      "humerus"
+     ],
+     "floor of the intertubercular groove"
+    ],
+    [
+     "deltoid.clavicular",
+     "origin",
+     [
+      "clavicle"
+     ],
+     "lateral third of clavicle"
+    ],
+    [
+     "deltoid.acromial",
+     "origin",
+     [
+      "scapula"
+     ],
+     "acromion"
+    ],
+    [
+     "deltoid.spinal",
+     "origin",
+     [
+      "scapula"
+     ],
+     "spine of scapula"
+    ],
+    [
+     "deltoid",
+     "insertion",
+     [
+      "humerus"
+     ],
+     "deltoid tuberosity"
+    ],
+    [
+     "pectoralis_major.clavicular",
+     "origin",
+     [
+      "clavicle"
+     ],
+     "medial half of clavicle"
+    ],
+    [
+     "pectoralis_major.sternocostal",
+     "origin",
+     [
+      "sternum",
+      "rib1",
+      "rib2",
+      "rib3",
+      "rib4",
+      "rib5",
+      "rib6"
+     ],
+     "sternum and costal cartilages 1-6"
+    ],
+    [
+     "pectoralis_major.abdominal",
+     "origin",
+     [],
+     "rectus sheath (abdominal wall = Lead): interface only"
+    ],
+    [
+     "pectoralis_major",
+     "insertion",
+     [
+      "humerus"
+     ],
+     "lateral lip of the intertubercular groove"
+    ]
+   ],
+   "group3": [
+    [
+     "serratus_anterior",
+     "origin",
+     [
+      "rib1",
+      "rib2",
+      "rib3",
+      "rib4",
+      "rib5",
+      "rib6",
+      "rib7",
+      "rib8",
+      "rib9"
+     ],
+     "outer surfaces of ribs 1-8/9 (variable)"
+    ],
+    [
+     "serratus_anterior",
+     "insertion",
+     [
+      "scapula"
+     ],
+     "costal surface of the medial border"
+    ],
+    [
+     "rhomboid_minor",
+     "origin",
+     [
+      "C7",
+      "T1"
+     ],
+     "spinous processes C7-T1, nuchal ligament"
+    ],
+    [
+     "rhomboid_major",
+     "origin",
+     [
+      "T2",
+      "T3",
+      "T4",
+      "T5"
+     ],
+     "spinous processes T2-T5"
+    ],
+    [
+     "rhomboids",
+     "insertion",
+     [
+      "scapula"
+     ],
+     "medial border of scapula"
+    ],
+    [
+     "levator_scapulae",
+     "origin",
+     [
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+     ],
+     "transverse processes C1-C4"
+    ],
+    [
+     "levator_scapulae",
+     "insertion",
+     [
+      "scapula"
+     ],
+     "superior angle / upper medial border"
+    ],
+    [
+     "pectoralis_minor",
+     "origin",
+     [
+      "rib3",
+      "rib4",
+      "rib5"
+     ],
+     "ribs 3-5"
+    ],
+    [
+     "pectoralis_minor",
+     "insertion",
+     [
+      "scapula"
+     ],
+     "coracoid process"
+    ],
+    [
+     "subclavius",
+     "origin",
+     [
+      "rib1"
+     ],
+     "first rib and cartilage"
+    ],
+    [
+     "subclavius",
+     "insertion",
+     [
+      "clavicle"
+     ],
+     "inferior surface of clavicle"
+    ]
+   ]
+  },
+  "slots": {
+   "known": [
+    "clavicle_L",
+    "clavicle_R",
+    "scapula_L",
+    "scapula_R",
+    "humerus_L",
+    "humerus_R",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9",
+    "T10",
+    "T11",
+    "T12",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "sacrum",
+    "hip_L",
+    "hip_R",
+    "rib1_L",
+    "rib1_R",
+    "rib2_L",
+    "rib2_R",
+    "rib3_L",
+    "rib3_R",
+    "rib4_L",
+    "rib4_R",
+    "rib5_L",
+    "rib5_R",
+    "rib6_L",
+    "rib6_R",
+    "rib7_L",
+    "rib7_R",
+    "rib8_L",
+    "rib8_R",
+    "rib9_L",
+    "rib9_R",
+    "rib10_L",
+    "rib10_R",
+    "rib11_L",
+    "rib11_R",
+    "rib12_L",
+    "rib12_R"
+   ],
+   "missing": [
+    "occiput",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "sternum"
+   ]
+  },
+  "status": "textbook candidates; slots for occiput, C1-C7, sternum needed"
  },
  "group1": {
   "slots": {
