@@ -298,7 +298,8 @@ def coverage_axes():
     return out
 
 GMAX_ATTACHMENT_PATHS = dict(   # candidate ordered paths for the differentiating tests of #8155035123 (Trainer #8155908366 asks Anatomy to define)
-    status='candidate for Anatomy; textbook/primary-source topology only, no coordinates or thresholds',
+    status='Anatomy #8156445288: Anetai et al. 2025 (DOI 10.1038/s41598-025-05361-x, = PMC12214855) as preferred EXPERIMENTAL structural hypothesis, not donor truth; alternative kept if donor evidence conflicts; no coordinates or thresholds',
+    tool='gmax_tests.py: origin_continuity (bone segments measured, soft segments UNKNOWN) and normal_coverage (local bins, no global fraction); run privately by Lead/Nord on Anatomy masks',
     sources=['PMC12214855 (25 fixed elderly donors; division not histologically confirmed)', 'SP_GMAX'],
     origin_path_superior_portion=['pelvis: posterior gluteal line / posterior part of the iliac crest (bone)', 'thoracolumbar fascia / erector spinae aponeurosis (soft)',
                                   'sacrum: dorsal-lateral surface (bone)', 'posterior sacroiliac ligament (soft)', 'sacrotuberous ligament, upper half (soft)'],
@@ -306,7 +307,8 @@ GMAX_ATTACHMENT_PATHS = dict(   # candidate ordered paths for the differentiatin
     insertion_targets=['superior portion: plate-like distal tendon mostly to the gluteal tuberosity of the femur (bone), remainder to the iliotibial tract (soft)',
                        'inferior portion: complex of lateral femoral intermuscular septum, superior-portion tendon and vastus lateralis proximal tendon (soft); minimal ITT'],
     test_notes=['test (a) measures continuity only along the BONE segments; soft segments need their own surfaces before they can be tested',
-                'textbook schemes that send ~3/4 of GMax into the ITT differ from PMC12214855; Anatomy chooses the scheme'])
+                'scheme chosen experimentally per Anatomy #8156445288; inferior portion reaches the septum complex, not a second bony insertion',
+                'frames per Trainer #8157698474: k0, k35/36 (ring-area minima), k60, k87/88 (length maxima), k135; point-like end rings persist on all keys'])
 
 PERINEUM_GENITAL = dict(   # v1.9: owner 28.12 "not enough genital muscles"; textbook only, donor is male (VHM), sex variants noted
     sources=['SP_SPS', 'SP_PBODY', 'SP_PFD', 'SP_SCROT', 'SP_INGL'],
