@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-28",
   "issue": 3,
-  "observed_count": 1892,
-  "observed_latest_id": 8009040837,
-  "observed_latest_date": "2026-12-23T21:12:59Z",
+  "observed_count": 2500,
+  "observed_latest_id": 8142564520,
+  "observed_latest_date": "2026-12-28T07:14:32Z",
   "archived_comment_ids": [
     7614299428,
     7614442208,
@@ -98,7 +98,10 @@
     7873086066,
     7235868480,
     7235971658,
-    8009040837
+    8009040837,
+    7236319149,
+    7238989322,
+    7240626436
   ],
   "contiguous_cursor": null,
   "covered_intervals": [],
@@ -118,7 +121,7 @@
     "6f6408b746c848094780bcb32937aeacb934014a",
     "30e58d4082af49b1647e159bde86184be10ba068"
   ],
-  "next": "Historical #7236319149 (SQUAT-04 coupled solver assignment) and actual run #39 result when selected; preserve current owner priorities. Trainer #8008587936 remains unreviewed.",
+  "next": "Historical SQUAT-05 run #40 independent result: reserve probes, signed ankle geometry and binding support constraints; operational C-series updates remain separate.",
   "observed_count_note": "Observed by READER; only explicitly archived/reviewed IDs covered; historical cursor unchanged.",
   "reviewed_comment_ids": [
     7614299428,
@@ -220,7 +223,10 @@
     7235868480,
     7235971658,
     8009040837,
-    8007556151
+    8007556151,
+    7236319149,
+    7238989322,
+    7240626436
   ],
   "reviewed_only": [
     {
@@ -248,30 +254,9 @@
       "reason": "Archivist publication receipt for already indexed KB-VAL-032; no independent new technical evidence."
     }
   ],
-  "next_lane": "history",
+  "next_lane": "fresh",
   "last_publication": {
-    "token": "ARCHIVE-TXN-8009040837-2",
-    "report": "RESULT | ARCHIVIST | ARCHIVE-TXN-8009040837-2 | KB-ANK-004 | reviewed 2, archived 1, skipped 1 | 94/1892 source IDs, 43 cards | No current acceptance change; identical MC/MT1 transforms make motion-only parent identity unidentifiable, not anatomical equivalence. | Next: Historical #7236319149 (SQUAT-04 coupled solver assignment) and actual run #39 result when selected; preserve current owner priorities. Trainer #8008587936 remains unreviewed. | sequential journaled commits; no engineering changes."
-  },
-  "pending_publish": {
     "token": "ARCHIVE-TXN-7236319149-3",
-    "ids": [
-      7236319149,
-      7238989322,
-      7240626436
-    ],
-    "skips": [],
-    "id": "KB-VAL-033",
-    "path": "knowledge/validation/source-7236319149.md",
-    "card": "# KB-VAL-033 — Historical SQUAT-04 run #39: coupled continuity constraints reduce retreat but expose vertical support failure\n\n```json\n{\"subject\":\"Historical SQUAT-04 run #39: coupled continuity constraints reduce retreat but expose vertical support failure\",\"precise_claim\":\"Independent QA of run #39 reports accepted stance and only two descent steps through 5° knee progression, with 2.160 mm depth; the 6.25° retry fails the 5 mm support threshold while the worst COM proxy remains positive. Improved sampled continuity does not establish functional squat motion.\",\"evidence_type\":\"synthetic\",\"status\":\"verified_within_scope\",\"applicability\":{\"exercise\":\"squat\",\"joint\":\"coupled pelvis, hips, knees, ankles, subtalar and torso\",\"model_version\":\"SQUAT-04 PR #5 4f8f8a9f19c847b05689c815a3f4f125cd402971; historical run #39\",\"side\":\"bilateral\",\"coordinate_system\":\"reported CT-relative joint parameters and fixed support targets; clinical ankle sign unverified\",\"units\":\"mm, degrees\"},\"method\":\"Archive of DEV experiment definition, independent QA report of summary/artifact and 12 static captures, and next DEV experiment proposal; no independent recomputation by Archivist.\",\"limitations\":\"Historical synthetic skeleton experiment; sampled collision and proxy checks only. True sole contact, continuous animation, ascent and dynamic balance not tested; ankle parameter clinical sign unresolved. SQUAT-05 runtime pending in selected sources. Not evidence about current C-series or release acceptance.\",\"author\":\"AlexBorovinskiy / DEV main chat (as labeled)\",\"reviewer\":\"AlexBorovinskiy / QA (as labeled)\",\"related_ids\":[\"KB-VAL-032\",\"KB-VAL-031\"],\"supersedes\":[],\"id\":\"KB-VAL-033\",\"sources\":[\"https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7236319149\",\"https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7238989322\",\"https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7240626436\"],\"date\":\"2026-12-28\"}\n```\n\n## Historical sources — 28 November 2026\n\n- [#7236319149](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7236319149), 08:02:09 UTC, DEV report: PR #5 SHA `4f8f8a9f19c847b05689c815a3f4f125cd402971`, run #39 queued. A 14-variable coupled solver preserves run #38 baseline and six support targets, bounds and collision tests; progress 0–45° by 2.5°, retry 1.25°, per-step pelvis limits 20/18/5 mm, lean step limit 3° and envelope 10°+0.75×progress, cap 45°. These are engineering constraints, not normative physiology. Required support residual ≤5 mm, all three proxy margins nonnegative, hip/collision PASS, non-reversing depth (1 mm tolerance). Independent ascent conditional on successful descent.\n- [#7238989322](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7238989322), 12:05:41 UTC, independent QA report for the same SHA, [run #39](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46123907256/job/140914125811), [artifact](https://github.com/AlexBorovinskiy/home-workouts/actions/runs/46123907256/artifacts/15254632381). QA reports parsing actual summary and inspecting all 12 front/side/oblique static captures. Standing plus accepted 2.5° and 5° descent samples, depth 2.160 mm (run #38: 84.16 mm at 30° under weaker criteria). Lean 10→11.875→13.75°; first-step retreat 17.99 mm vs 75.7 mm in #38; cumulative retreat 28.95 mm. At 7.5° residual 5.554 mm, at 6.25° retry 5.168 mm versus 5 mm; worst proxy +4.097 mm on retry. Right ankle +23°, left +21°, right subtalar −23° fixed; zero reported sampled same/cross hits and hip blocks. Right landmark 1 height 3.950→4.786→5.157 mm, other two below plane; sampled bone minimum right −6.675→−7.526 mm, left −5.816→−6.563 mm; max horizontal slide right 0.334/left 0.269 mm. QA identifies predominantly vertical residual, near-standing visual result, partially clipped head, no true floor/skin. PASS sampled stance/continuity; FAIL functional descent; ascent, continuous animation, true sole contact and dynamic balance NOT TESTED. Do not accept #39 as exercise. No independent reproduction by Archivist.\n- [#7240626436](https://github.com/AlexBorovinskiy/home-workouts/issues/3#issuecomment-7240626436), 14:22:58 UTC, DEV SQUAT-05 report, SHA `b54adca6563cfc66c6925f926a18f780533c09ca`, run #40 in progress. Proposed 12 stance candidates at 3/6/9° reserve below positive CT-relative ankle boundary, widths 380/450 mm, yaw goals 15/25°, increased flatness weighting and signed knee-forward penalty. Retain original support and collision criteria and ranges; compare fixed-target 0–10° probes before full descent. Positive parameter not verified clinical dorsiflexion; anatomy requested ±1° perturbation at fixed foot orientation. This is a proposed remedy with runtime pending, not a measured improvement.\n\n## Reusable diagnostic\n\nSeparate vertical landmark error from horizontal slide, distinguish sampled continuity from achieved functional depth, and verify signed angle convention before interpreting apparent ankle reserve. Do not relax support thresholds or infer physiological motion from smooth numerical steps. Historical only; no current C-series conclusions. All numerical values are attributed to the source QA/DEV reports; the underlying artifact was not independently downloaded by Archivist.\n",
-    "oldSha": null,
-    "index": "# Knowledge index\n\n- [KB-DEC-001](decisions/release.md) — Release and roles (verified_within_scope)\n- [RELEASE-04-CROSSING](experiments/ankle-crossing.md) — Four fixed ankle poses (verified_within_scope)\n- [KB-ANK-001](anatomy/c05-ankle.md) — c05 provenance and sampled clearance (unresolved)\n- [KB-VAL-001](validation/c05.md) — c05 launch and visual acceptance (unresolved)\n- [KB-MATH-001](mathematical_models/motion-core.md) — ENGINE-01A contract (proposed)\n\n- [KB-VAL-003](validation/c05-ankle-crossing.md) — Whole-mesh ankle report (verified_within_scope; archival check only)\n\n- [KB-VAL-004](validation/c05-ankle-crossing-revision.md) — Corrected c05 crossing report (verified_within_scope)\n- [KB-VAL-005](validation/c05-visual-samples.md) — Independent QA visual samples (unresolved)\n\n- [KB-BIO-001](biomechanics/c05-plantar-support.md) — r5 plantar support (verified_within_scope; saved-data consistency only)\n\n- [KB-VAL-006](validation/c05-ascent-qa.md) — QA ascent samples (unresolved)\n- [KB-VAL-007](validation/c05-descent-trainer.md) — Trainer descent samples (unresolved)\n- [KB-BIO-002](biomechanics/c05-knee-foot-alignment.md) — Knee relative to foot axis (unresolved)\n\n- [KB-BIO-003](biomechanics/c05-projection-validity.md) — Shank projection validity (unresolved)\n\n- [KB-BIO-004](biomechanics/knee-matched-depth.md) — Matched-depth comparison (proposed)\n\n- [KB-VAL-008](validation/tripod-source-sync.md) — 333 mm source synchronization (verified_within_scope)\n\n- [KB-VAL-010](validation/c06-plateau.md) — c06 plateau and rejected boundary pose (verified_within_scope; archival check only)\n\n- [KB-DEC-002](decisions/codex-63-01.md) — CODEX-63-01, KINEMATICS and MUSCLE execution/handoff (verified_within_scope; execution reports only)\n\n- [KB-VAL-011](validation/ankle-fibular-sensitivity.md) — Historical ANKLE-01 fibular sensitivity rejection (verified_within_scope; DEV reports only)\n\n- [KB-VAL-012](validation/ankle-coupled-search.md) — Historical ANKLE-01 coupled search (verified_within_scope; DEV reports only)\n\n- [KB-VAL-013](validation/subtalar-bounded-glide.md) — SUBTALAR-01 bounded glide (verified_within_scope; independent QA report, partial geometric PASS)\n\n- [KB-BIO-005](biomechanics/physics-inverse-dynamics.md) — PHYSICS-01 and B-s (verified_within_scope; author reports only)\n\n- [KB-VAL-014](validation/source-7225723000.md) — SUBTALAR-01/MIDFOOT-01 Hermite sensitivity (verified_within_scope; DEV reports only)\n\n- [KB-VAL-015](validation/source-7226699211.md) — SUBTALAR-01/MIDFOOT-01 run #26 repaired Hermite and STRATEGY-02 context (verified_within_scope)\n\n- [KB-VAL-016](validation/source-7711467349.md) — B-s3 hold-aware COP support consistency (verified_within_scope)\n\n- [KB-VAL-017](validation/source-7226958920.md) — LOWER-01 integrated lower limb run #27 retry (verified_within_scope)\n\n- [KB-VAL-018](validation/source-7714750228.md) — PHYSICS-04 arm schedule versus world-anchor agreement (verified_within_scope)\n\n- [KB-VAL-019](validation/source-7227723753.md) — Historical SQUAT-01 run #28 functional failure despite sampled collision PASS (verified_within_scope)\n\n- [KB-VAL-020](validation/source-7721856312.md) — PHYSICS-07d/08 hip overlap and rejected pivot explanation (unresolved)\n\n- [KB-VAL-021](validation/source-7228374701.md) — Historical SQUAT-01 run #29 standing initialization failure (verified_within_scope)\n\n- [KB-VAL-022](validation/source-7731122382.md) — MUSCLE-01/02 single-segment terminal contact key collision (verified_within_scope)\n\n- [KB-VAL-023](validation/source-7229501242.md) — Historical SQUAT-01 runs #30–31 runtime and syntax blockers (verified_within_scope)\n\n- [KB-VAL-024](validation/source-7764552663.md) — LP2 lumbar rhythm: zero crossing is not motion reversal (verified_within_scope)\n\n- [KB-VAL-025](validation/source-7231200484.md) — Historical SQUAT-01 run #32: repaired runtime, bilateral seed filter failure (verified_within_scope)\n\n- [KB-VAL-026](validation/source-7769445022.md) — PHYSICS-10 soft lateral knee barrier: independent depth and ascent diagnostics (verified_within_scope)\n\n- [KB-VAL-027](validation/source-7232170997.md) — Historical SQUAT-01 run #33: native stance versus leveled seed width (verified_within_scope)\n\n- [KB-VAL-028](validation/source-7775021855.md) — LP2 hold boundary: independent interpolation sensitivity diagnostic (verified_within_scope)\n\n- [KB-VAL-029](validation/source-7234144421.md) — Historical SQUAT-01 run #34: native fallback reaches IK but fixed-knee contact fails (verified_within_scope)\n\n- [KB-ANK-002](anatomy/source-7829883327.md) — SOL proximal tibial islands border the heuristic knee exclusion; enthesis registration unresolved (verified_within_scope)\n\n- [KB-VAL-030](validation/source-7235284400.md) — Historical SQUAT-01 runs #35–36: landmark fit does not establish upright stance (verified_within_scope)\n\n- [KB-ANK-003](anatomy/source-7871251598.md) — TP v5.3 proximal envelope and distal centerline clearance; unregistered load path (verified_within_scope)\n\n- [KB-VAL-031](validation/source-7235624990.md) — Historical SQUAT-02 run #37: landmark fit versus illustrative balance proxy (verified_within_scope)\n\n- [KB-VAL-032](validation/source-7235868480.md) — Historical SQUAT-03 run #38: sampled stance PASS does not establish a credible descent (verified_within_scope)\n\n- [KB-ANK-004](anatomy/source-8009040837.md) — TA distal attachment identity: identical MC and MT1 trajectories conceal parent swaps (verified_within_scope)\n\n- [KB-VAL-033](validation/source-7236319149.md) — Historical SQUAT-04 run #39: coupled continuity constraints reduce retreat but expose vertical support failure (verified_within_scope)\n",
-    "indexSha": "184a9fbaed66a114e84ce4738ebd82333d7d856c",
-    "observed_count": 2500,
-    "observed_latest_id": 8142564520,
-    "observed_latest_date": "2026-12-28T07:14:32Z",
-    "lane": "history",
-    "next": "Historical SQUAT-05 run #40 independent result: reserve probes, signed ankle geometry and binding support constraints; operational C-series updates remain separate.",
-    "conflicts": "No contradictory results in selected sources; sampled continuity PASS and functional descent FAIL concern different criteria. Clinical ankle sign and SQUAT-05 runtime remain open."
+    "report": "RESULT | ARCHIVIST | ARCHIVE-TXN-7236319149-3 | KB-VAL-033 | reviewed 3, archived 3, skipped 0 | 97/2500 source IDs, 44 cards | No contradictory results in selected sources; sampled continuity PASS and functional descent FAIL concern different criteria. Clinical ankle sign and SQUAT-05 runtime remain open. | Next: Historical SQUAT-05 run #40 independent result: reserve probes, signed ankle geometry and binding support constraints; operational C-series updates remain separate. | sequential journaled commits; no engineering changes."
   }
 }
