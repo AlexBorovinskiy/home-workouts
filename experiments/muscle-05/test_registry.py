@@ -47,6 +47,13 @@ class Registry(unittest.TestCase):
         for c in self.R['marking_criteria']:
             for k in c['sources']: self.assertIn(k, self.R['sources'])
 
+    def test_v18_coverage_complete(self):
+        cov = self.R['coverage']['items']
+        for st, ref in cov.values(): self.assertIn(st, {'present', 'missing', 'not_reported', 'partial'})
+        need = set(sum(self.R['leg_checklist']['compartments'].values(), [])) - {'gastrocnemius_medial', 'gastrocnemius_lateral'}
+        need |= set(self.R['deep_rotators']['muscles']) | set(self.R['foot_checklist']['dorsal'])
+        self.assertTrue(need <= set(cov) | {'gastrocnemius_medial', 'gastrocnemius_lateral'}, need - set(cov))
+
     def test_ids_unique_refs_resolve(self):
         ids = [s['id'] for s in self.R['structures']]; self.assertEqual(len(ids), len(set(ids)))
         for s in self.R['structures']:
