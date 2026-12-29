@@ -1,6 +1,6 @@
 {
  "registry": "MUSCLE-06",
- "version": "2.2",
+ "version": "2.3",
  "scope": "above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)",
  "rules": "textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters",
  "vocabulary": {
@@ -2901,6 +2901,810 @@
   ],
   "status": "experimental; synthetic 70 deg pronation + C-like fixed radius; C does not exercise pronation (Lead #8154652940)"
  },
+ "group5c_wrist_digits": {
+  "specs": [
+   {
+    "name": "flexor_carpi_radialis",
+    "path": [
+     [
+      "humerus",
+      "medial_epicondyle_cfo"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "trapezium",
+      "palmar"
+     ],
+     [
+      "mc2",
+      "base_palmar"
+     ]
+    ]
+   },
+   {
+    "name": "flexor_carpi_ulnaris",
+    "path": [
+     [
+      "humerus",
+      "medial_epicondyle_cfo"
+     ],
+     [
+      "ulna",
+      "distal_anterior"
+     ],
+     [
+      "pisiform",
+      "palmar"
+     ]
+    ]
+   },
+   {
+    "name": "palmaris_longus",
+    "path": [
+     [
+      "humerus",
+      "medial_epicondyle_cfo"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "capitate",
+      "palmar"
+     ]
+    ],
+    "note": "inserts into the palmar aponeurosis (soft); the carpal via point is its display end; may be absent"
+   },
+   {
+    "name": "flexor_pollicis_longus",
+    "path": [
+     [
+      "radius",
+      "anterior_mid"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "trapezium",
+      "palmar"
+     ],
+     [
+      "mc1",
+      "shaft_palmar"
+     ],
+     [
+      "dp1",
+      "base_palmar"
+     ]
+    ]
+   },
+   {
+    "name": "extensor_carpi_radialis_longus",
+    "path": [
+     [
+      "humerus",
+      "lateral_supracondylar_lower"
+     ],
+     [
+      "radius",
+      "distal_dorsal_extensor"
+     ],
+     [
+      "mc2",
+      "base_dorsal"
+     ]
+    ]
+   },
+   {
+    "name": "extensor_carpi_radialis_brevis",
+    "path": [
+     [
+      "humerus",
+      "lateral_epicondyle_ceo"
+     ],
+     [
+      "radius",
+      "distal_dorsal_extensor"
+     ],
+     [
+      "mc3",
+      "base_dorsal"
+     ]
+    ]
+   },
+   {
+    "name": "extensor_carpi_ulnaris",
+    "path": [
+     [
+      "humerus",
+      "lateral_epicondyle_ceo"
+     ],
+     [
+      "ulna",
+      "distal_dorsal"
+     ],
+     [
+      "mc5",
+      "base_dorsal"
+     ]
+    ]
+   },
+   {
+    "name": "abductor_pollicis_longus",
+    "path": [
+     [
+      "ulna",
+      "posterior_mid"
+     ],
+     [
+      "radius",
+      "distal_lateral"
+     ],
+     [
+      "mc1",
+      "base_lateral"
+     ]
+    ]
+   },
+   {
+    "name": "extensor_pollicis_brevis",
+    "path": [
+     [
+      "radius",
+      "posterior_mid"
+     ],
+     [
+      "radius",
+      "distal_lateral"
+     ],
+     [
+      "pp1",
+      "base_dorsal"
+     ]
+    ]
+   },
+   {
+    "name": "extensor_pollicis_longus",
+    "path": [
+     [
+      "ulna",
+      "posterior_mid"
+     ],
+     [
+      "radius",
+      "dorsal_tubercle"
+     ],
+     [
+      "mc1",
+      "shaft_dorsal"
+     ],
+     [
+      "dp1",
+      "base_dorsal"
+     ]
+    ]
+   },
+   {
+    "name": "flexor_digitorum_superficialis.index",
+    "path": [
+     [
+      "humerus",
+      "medial_epicondyle_cfo"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "capitate",
+      "palmar"
+     ],
+     [
+      "mc2",
+      "head_palmar"
+     ],
+     [
+      "mp2",
+      "shaft_palmar"
+     ]
+    ]
+   },
+   {
+    "name": "flexor_digitorum_profundus.index",
+    "path": [
+     [
+      "ulna",
+      "anterior_mid"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "capitate",
+      "palmar"
+     ],
+     [
+      "mc2",
+      "head_palmar"
+     ],
+     [
+      "pp2",
+      "shaft_palmar"
+     ],
+     [
+      "dp2",
+      "base_palmar"
+     ]
+    ]
+   },
+   {
+    "name": "extensor_digitorum.index",
+    "path": [
+     [
+      "humerus",
+      "lateral_epicondyle_ceo"
+     ],
+     [
+      "radius",
+      "distal_dorsal_extensor"
+     ],
+     [
+      "capitate",
+      "dorsal"
+     ],
+     [
+      "mc2",
+      "head_dorsal"
+     ],
+     [
+      "pp2",
+      "dorsal"
+     ],
+     [
+      "mp2",
+      "base_dorsal"
+     ]
+    ],
+    "note": "extensor expansion to middle/distal phalanges not modelled; ends at the middle phalanx base"
+   },
+   {
+    "name": "flexor_digitorum_superficialis.middle",
+    "path": [
+     [
+      "humerus",
+      "medial_epicondyle_cfo"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "capitate",
+      "palmar"
+     ],
+     [
+      "mc3",
+      "head_palmar"
+     ],
+     [
+      "mp3",
+      "shaft_palmar"
+     ]
+    ]
+   },
+   {
+    "name": "flexor_digitorum_profundus.middle",
+    "path": [
+     [
+      "ulna",
+      "anterior_mid"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "capitate",
+      "palmar"
+     ],
+     [
+      "mc3",
+      "head_palmar"
+     ],
+     [
+      "pp3",
+      "shaft_palmar"
+     ],
+     [
+      "dp3",
+      "base_palmar"
+     ]
+    ]
+   },
+   {
+    "name": "extensor_digitorum.middle",
+    "path": [
+     [
+      "humerus",
+      "lateral_epicondyle_ceo"
+     ],
+     [
+      "radius",
+      "distal_dorsal_extensor"
+     ],
+     [
+      "capitate",
+      "dorsal"
+     ],
+     [
+      "mc3",
+      "head_dorsal"
+     ],
+     [
+      "pp3",
+      "dorsal"
+     ],
+     [
+      "mp3",
+      "base_dorsal"
+     ]
+    ],
+    "note": "extensor expansion to middle/distal phalanges not modelled; ends at the middle phalanx base"
+   },
+   {
+    "name": "flexor_digitorum_superficialis.ring",
+    "path": [
+     [
+      "humerus",
+      "medial_epicondyle_cfo"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "capitate",
+      "palmar"
+     ],
+     [
+      "mc4",
+      "head_palmar"
+     ],
+     [
+      "mp4",
+      "shaft_palmar"
+     ]
+    ]
+   },
+   {
+    "name": "flexor_digitorum_profundus.ring",
+    "path": [
+     [
+      "ulna",
+      "anterior_mid"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "capitate",
+      "palmar"
+     ],
+     [
+      "mc4",
+      "head_palmar"
+     ],
+     [
+      "pp4",
+      "shaft_palmar"
+     ],
+     [
+      "dp4",
+      "base_palmar"
+     ]
+    ]
+   },
+   {
+    "name": "extensor_digitorum.ring",
+    "path": [
+     [
+      "humerus",
+      "lateral_epicondyle_ceo"
+     ],
+     [
+      "radius",
+      "distal_dorsal_extensor"
+     ],
+     [
+      "capitate",
+      "dorsal"
+     ],
+     [
+      "mc4",
+      "head_dorsal"
+     ],
+     [
+      "pp4",
+      "dorsal"
+     ],
+     [
+      "mp4",
+      "base_dorsal"
+     ]
+    ],
+    "note": "extensor expansion to middle/distal phalanges not modelled; ends at the middle phalanx base"
+   },
+   {
+    "name": "flexor_digitorum_superficialis.little",
+    "path": [
+     [
+      "humerus",
+      "medial_epicondyle_cfo"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "capitate",
+      "palmar"
+     ],
+     [
+      "mc5",
+      "head_palmar"
+     ],
+     [
+      "mp5",
+      "shaft_palmar"
+     ]
+    ]
+   },
+   {
+    "name": "flexor_digitorum_profundus.little",
+    "path": [
+     [
+      "ulna",
+      "anterior_mid"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "capitate",
+      "palmar"
+     ],
+     [
+      "mc5",
+      "head_palmar"
+     ],
+     [
+      "pp5",
+      "shaft_palmar"
+     ],
+     [
+      "dp5",
+      "base_palmar"
+     ]
+    ]
+   },
+   {
+    "name": "extensor_digitorum.little",
+    "path": [
+     [
+      "humerus",
+      "lateral_epicondyle_ceo"
+     ],
+     [
+      "radius",
+      "distal_dorsal_extensor"
+     ],
+     [
+      "capitate",
+      "dorsal"
+     ],
+     [
+      "mc5",
+      "head_dorsal"
+     ],
+     [
+      "pp5",
+      "dorsal"
+     ],
+     [
+      "mp5",
+      "base_dorsal"
+     ]
+    ],
+    "note": "extensor expansion to middle/distal phalanges not modelled; ends at the middle phalanx base"
+   },
+   {
+    "name": "extensor_digiti_minimi",
+    "path": [
+     [
+      "humerus",
+      "lateral_epicondyle_ceo"
+     ],
+     [
+      "ulna",
+      "distal_dorsal"
+     ],
+     [
+      "capitate",
+      "dorsal"
+     ],
+     [
+      "mc5",
+      "head_dorsal"
+     ],
+     [
+      "pp5",
+      "dorsal"
+     ]
+    ]
+   },
+   {
+    "name": "extensor_indicis",
+    "path": [
+     [
+      "ulna",
+      "posterior_distal"
+     ],
+     [
+      "radius",
+      "distal_dorsal_extensor"
+     ],
+     [
+      "capitate",
+      "dorsal"
+     ],
+     [
+      "mc2",
+      "head_dorsal"
+     ],
+     [
+      "pp2",
+      "dorsal"
+     ]
+    ]
+   }
+  ],
+  "required_keys_R": [
+   [
+    "capitate_R",
+    "dorsal"
+   ],
+   [
+    "capitate_R",
+    "palmar"
+   ],
+   [
+    "dp1_R",
+    "base_dorsal"
+   ],
+   [
+    "dp1_R",
+    "base_palmar"
+   ],
+   [
+    "dp2_R",
+    "base_palmar"
+   ],
+   [
+    "dp3_R",
+    "base_palmar"
+   ],
+   [
+    "dp4_R",
+    "base_palmar"
+   ],
+   [
+    "dp5_R",
+    "base_palmar"
+   ],
+   [
+    "humerus_R",
+    "lateral_epicondyle_ceo"
+   ],
+   [
+    "humerus_R",
+    "lateral_supracondylar_lower"
+   ],
+   [
+    "humerus_R",
+    "medial_epicondyle_cfo"
+   ],
+   [
+    "mc1_R",
+    "base_lateral"
+   ],
+   [
+    "mc1_R",
+    "shaft_dorsal"
+   ],
+   [
+    "mc1_R",
+    "shaft_palmar"
+   ],
+   [
+    "mc2_R",
+    "base_dorsal"
+   ],
+   [
+    "mc2_R",
+    "base_palmar"
+   ],
+   [
+    "mc2_R",
+    "head_dorsal"
+   ],
+   [
+    "mc2_R",
+    "head_palmar"
+   ],
+   [
+    "mc3_R",
+    "base_dorsal"
+   ],
+   [
+    "mc3_R",
+    "head_dorsal"
+   ],
+   [
+    "mc3_R",
+    "head_palmar"
+   ],
+   [
+    "mc4_R",
+    "head_dorsal"
+   ],
+   [
+    "mc4_R",
+    "head_palmar"
+   ],
+   [
+    "mc5_R",
+    "base_dorsal"
+   ],
+   [
+    "mc5_R",
+    "head_dorsal"
+   ],
+   [
+    "mc5_R",
+    "head_palmar"
+   ],
+   [
+    "mp2_R",
+    "base_dorsal"
+   ],
+   [
+    "mp2_R",
+    "shaft_palmar"
+   ],
+   [
+    "mp3_R",
+    "base_dorsal"
+   ],
+   [
+    "mp3_R",
+    "shaft_palmar"
+   ],
+   [
+    "mp4_R",
+    "base_dorsal"
+   ],
+   [
+    "mp4_R",
+    "shaft_palmar"
+   ],
+   [
+    "mp5_R",
+    "base_dorsal"
+   ],
+   [
+    "mp5_R",
+    "shaft_palmar"
+   ],
+   [
+    "pisiform_R",
+    "palmar"
+   ],
+   [
+    "pp1_R",
+    "base_dorsal"
+   ],
+   [
+    "pp2_R",
+    "dorsal"
+   ],
+   [
+    "pp2_R",
+    "shaft_palmar"
+   ],
+   [
+    "pp3_R",
+    "dorsal"
+   ],
+   [
+    "pp3_R",
+    "shaft_palmar"
+   ],
+   [
+    "pp4_R",
+    "dorsal"
+   ],
+   [
+    "pp4_R",
+    "shaft_palmar"
+   ],
+   [
+    "pp5_R",
+    "dorsal"
+   ],
+   [
+    "pp5_R",
+    "shaft_palmar"
+   ],
+   [
+    "radius_R",
+    "anterior_mid"
+   ],
+   [
+    "radius_R",
+    "distal_anterior_flexor"
+   ],
+   [
+    "radius_R",
+    "distal_dorsal_extensor"
+   ],
+   [
+    "radius_R",
+    "distal_lateral"
+   ],
+   [
+    "radius_R",
+    "dorsal_tubercle"
+   ],
+   [
+    "radius_R",
+    "posterior_mid"
+   ],
+   [
+    "trapezium_R",
+    "palmar"
+   ],
+   [
+    "ulna_R",
+    "anterior_mid"
+   ],
+   [
+    "ulna_R",
+    "distal_anterior"
+   ],
+   [
+    "ulna_R",
+    "distal_dorsal"
+   ],
+   [
+    "ulna_R",
+    "posterior_distal"
+   ],
+   [
+    "ulna_R",
+    "posterior_mid"
+   ]
+  ],
+  "status": "experimental; synthetic 40 deg wrist flexion; C moves the hand as one block (Lead #8185738930); intrinsics not built"
+ },
  "group6_neck": {
   "specs": [
    {
@@ -3604,6 +4408,60 @@
    "C7": 126,
    "sternum": 159,
    "skull": 134,
+   "capitate_L": 45,
+   "hamate_L": 46,
+   "lunate_L": 47,
+   "trapezoid_L": 48,
+   "pisiform_L": 49,
+   "triquetrum_L": 50,
+   "scaphoid_L": 51,
+   "trapezium_L": 52,
+   "mc1_L": 53,
+   "mc2_L": 54,
+   "mc3_L": 55,
+   "mc4_L": 56,
+   "mc5_L": 57,
+   "pp1_L": 58,
+   "pp2_L": 59,
+   "pp3_L": 60,
+   "pp4_L": 61,
+   "pp5_L": 62,
+   "dp1_L": 63,
+   "mp2_L": 64,
+   "mp3_L": 65,
+   "mp4_L": 66,
+   "mp5_L": 67,
+   "dp2_L": 68,
+   "dp3_L": 69,
+   "dp4_L": 70,
+   "dp5_L": 71,
+   "capitate_R": 75,
+   "hamate_R": 76,
+   "lunate_R": 77,
+   "trapezoid_R": 78,
+   "pisiform_R": 79,
+   "triquetrum_R": 80,
+   "scaphoid_R": 81,
+   "trapezium_R": 82,
+   "mc1_R": 83,
+   "mc2_R": 84,
+   "mc3_R": 85,
+   "mc4_R": 86,
+   "mc5_R": 87,
+   "pp1_R": 88,
+   "pp2_R": 89,
+   "pp3_R": 90,
+   "pp4_R": 91,
+   "pp5_R": 92,
+   "dp1_R": 93,
+   "mp2_R": 94,
+   "mp3_R": 95,
+   "mp4_R": 96,
+   "mp5_R": 97,
+   "dp2_R": 98,
+   "dp3_R": 99,
+   "dp4_R": 100,
+   "dp5_R": 101,
    "radius_L": 43,
    "ulna_L": 44,
    "radius_R": 73,
@@ -3616,6 +4474,7 @@
    "humerus_R": 72
   },
   "slot_notes": [
+   "hand: 27 slots per side (Lead #8185738930): carpals capitate..trapezium L 45-52 / R 75-82, metacarpals I-V 53-57 / 83-87, proximal phalanges I-V 58-62 / 88-92, thumb distal 63 / 93, middle II-V 64-67 / 94-97, distal II-V 68-71 / 98-101; one shared hand motion channel (fingers do not move in the squat); thumb has no middle phalanx",
    "radius/ulna L 43/44 (LA2R/LA2U), R 73/74 (RA2R/RA2U), D.objects zero-based, same in C63 and C85 (Lead #8154189636)",
    "C1-C7 = 120-126 (cerv1..cerv7), sternum = 159, skull = 134 (Lead #8153592363); no separate occiput slot: occipital landmarks only as a marked local zone on skull 134",
    "jaw = 133 must never stand in for the occiput, even though on this motion 133 is constant relative to 134 (Lead #8153592363); see FORBIDDEN_SUBSTITUTES",
