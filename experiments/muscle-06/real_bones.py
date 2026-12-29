@@ -64,9 +64,19 @@ def region_point(B, bone, region, side):
         return _cent(cen, ar, post & (lat > 0.005) & (lat < 0.025) & (yr > 0.5), region)
     raise KeyError(f'no rule for region {region!r}')
 
+def snap_out(B, bone, p, lift=0.001):
+    """Region centroids of curved facet sets lie inside the bone; an attachment sits ON the surface. Snap to the
+    nearest facet centroid and lift `lift` along its outward normal (raphe display anchors are not snapped)."""
+    from scipy.spatial import cKDTree
+    cen, nrm, ar = B.get(bone)
+    if not hasattr(B, '_kd'): B._kd = {}
+    if bone not in B._kd: B._kd[bone] = cKDTree(cen)
+    d, i = B._kd[bone].query(p); return cen[i] + lift * nrm[i]
+
 def patch(B, bone, region, side, half=0.0025, k=3):
-    """k-point rung, medial -> lateral (ORDER_AXES convention), centred on the region point."""
+    """k-point rung, medial -> lateral (ORDER_AXES convention), centred on the region point snapped to the surface."""
     e = np.array([0, 0, 1.0 if side == 'R' else -1.0]); p = region_point(B, bone, region, side)
+    if region != 'raphe': p = snap_out(B, bone, p)
     return p + np.linspace(-half, half, k)[:, None] * e
 
 def identity_binding():
@@ -432,12 +442,17 @@ def thorax_hull(B, margin=0.004, bones_=None):
 def hull_rows(S0, c, N, D, keep_ends=True):
     """Radial (central) projection from c of row points that lie inside the offset hull onto its surface. The hull is
     convex, hence star-shaped from c: the projection is a homeomorphism of directions, so rows cannot cross each other."""
+    from ql_param import BandInvalid
     S = S0.copy(); flat = S.reshape(-1, 3); v = flat - c
+    if (np.linalg.norm(v, axis=1) < 1e-9).any(): raise BandInvalid('row node at the projection centre (undefined ray)')
     nv = v @ N.T; t = np.where(nv > 1e-12, -(c @ N.T + D)[None] / np.where(nv > 1e-12, nv, 1), np.inf).min(1)
     inside_ = t > 1.0
     if keep_ends:
         m = np.zeros(S.shape[:-1], bool); m[..., 0] = m[..., -1] = True; inside_ &= ~m.reshape(-1)
-    flat[inside_] = c + v[inside_] * t[inside_, None]; return flat.reshape(S.shape)
+    flat[inside_] = c + v[inside_] * t[inside_, None]; S = flat.reshape(S.shape)
+    if not np.all(np.isfinite(S)): raise BandInvalid('non-finite projected node')
+    if (np.linalg.norm(np.diff(S, axis=-2), axis=-1) < 1e-7).any(): raise BandInvalid('distinct row nodes merged by projection (same ray)')
+    return S
 
 RIBCAGE = [f'rib{i}_{s}' for i in range(1, 13) for s in 'LR'] + ['sternum']
 FAN_WRAP = {   # display wrap surface per fan (offset convex hull), chosen on the donor pose; None = straight rows
@@ -458,3 +473,147 @@ def wrapped_fan_static(B, P, sp, side, nu=61, thickness=0.004):
     probs = GC.fan_validity(S1[None], [0])
     if probs: raise BandInvalid('; '.join(probs[:3]))
     v, f = _closed_slab(S1[None], np.full(S1.shape[0], thickness), np.array([-1.0, 0, 0])); return v, f, S1
+
+# ---- continuous checks on actual segments / triangles (QA #8198650051, Nord #8198769973) -------------------------
+def _bone_tris(B, bone):
+    if not hasattr(B, '_tris'): B._tris = {}
+    if bone not in B._tris:
+        from scipy.spatial import cKDTree
+        t, _ = BL.load_tris(f'{B.dir}/{stl_name(bone)}', B.T); c = t.mean(1)
+        r = np.linalg.norm(t - c[:, None], axis=-1).max(1); B._tris[bone] = (t, cKDTree(c), float(r.max()))
+    return B._tris[bone]
+
+def _seg_tri_t(o, d, tri, eps=1e-12):
+    """Moller-Trumbore, segments o + s d (s in [0,1]) against triangles: (nS, nT) hit mask and segment parameter."""
+    v0, v1, v2 = tri[:, 0], tri[:, 1], tri[:, 2]; e1, e2 = v1 - v0, v2 - v0
+    p = np.cross(d[:, None], e2[None]); det = np.einsum('stc,tc->st', p, e1); ok = np.abs(det) > eps
+    inv = np.where(ok, 1.0 / np.where(ok, det, 1), 0); tv = o[:, None] - v0[None]
+    u = np.einsum('stc,stc->st', tv, p) * inv; q = np.cross(tv, e1[None]); v = np.einsum('sc,stc->st', d, q) * inv
+    t = np.einsum('tc,stc->st', e2, q) * inv
+    tol = 1e-9                       # inclusive at triangle edges/vertices: a crossing through a shared edge must not vanish
+    return ok & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol) & (t > eps) & (t < 1 - eps), t
+
+def segments_cross_bone(B, A, Bp, bone, exclude=(), excl_r=0.006):
+    """Exact test of segments A[i]->Bp[i] against the bone's triangle surface (no sampling). Surface crossings whose
+    intersection point lies within excl_r of an `exclude` point (own original anchors: the end leaves its own bone
+    there) are ignored. Returns the number of counted crossings per segment."""
+    tris, kd, rmax = _bone_tris(B, bone); A = np.asarray(A, float); Bp = np.asarray(Bp, float); out = np.zeros(len(A), int)
+    ex = np.array(exclude, float).reshape(-1, 3)
+    for i, (a, b) in enumerate(zip(A, Bp)):
+        m = 0.5 * (a + b); cand = kd.query_ball_point(m, 0.5 * np.linalg.norm(b - a) + rmax)
+        if not cand: continue
+        hit, t = _seg_tri_t(a[None], (b - a)[None], tris[cand])
+        if not hit.any(): continue
+        X = a + t[0][hit[0]][:, None] * (b - a)
+        if len(ex): X = X[np.min(np.linalg.norm(X[:, None] - ex[None], axis=-1), axis=1) > excl_r]
+        out[i] = len(X)
+    return out
+
+def polyline_crossings(B, pts, bones, own):
+    """Consecutive-segment crossings of an actual polyline (route centerline or fan row) with bone surfaces.
+    own: {bone: [anchor points]} (original anchors only). Returns {bone: crossing segments}."""
+    pts = np.asarray(pts, float); res = {}
+    for bone in bones:
+        h = segments_cross_bone(B, pts[:-1], pts[1:], bone, exclude=own.get(bone, []))
+        if h.any(): res[bone] = int(h.sum())
+    return res
+
+def slab_crossings(B, V, F, bones, own, excl_r=0.006):
+    """Edges of the built slab (V (Nv,3), F) crossing bone surfaces, edges near own anchors skipped. One direction
+    (slab edges vs bone triangles) - a bone poking through a slab face without any slab edge crossing is not caught."""
+    E = np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1), axis=0)
+    return polyline_crossings_edges(B, V[E[:, 0]], V[E[:, 1]], bones, own, excl_r)
+
+def polyline_crossings_edges(B, A, Bp, bones, own, excl_r=0.006):
+    res = {}
+    for bone in bones:
+        h = segments_cross_bone(B, A, Bp, bone, exclude=own.get(bone, []), excl_r=excl_r)
+        if h.any(): res[bone] = int(h.sum())
+    return res
+
+def inside_intervals(B, a, b, bone, step=0.00025):
+    """Exact surface crossings of segment a->b split it into intervals; inside/outside alternates from the start
+    point's status. For each inside interval: (t0, t1, max depth, length), depth by nearest facet at a 0.25 mm step
+    WITHIN the exact interval (so an interval is never missed; its depth is approximate)."""
+    tris, kd, rmax = _bone_tris(B, bone); a = np.asarray(a, float); b = np.asarray(b, float); L = np.linalg.norm(b - a)
+    cand = kd.query_ball_point(0.5 * (a + b), 0.5 * L + rmax)
+    ts = []
+    if cand:
+        hit, t = _seg_tri_t(a[None], (b - a)[None], tris[cand]); tt_ = np.sort(t[0][hit[0]])
+        ts = [x for i_, x in enumerate(tt_) if i_ == 0 or x - tt_[i_ - 1] > 1e-7]     # one crossing per shared edge/vertex
+    edges = [0.0] + list(ts) + [1.0]; ins = depth_of(B, a + 1e-6 * (b - a), bone) > 0; out = []
+    for t0, t1 in zip(edges[:-1], edges[1:]):
+        if ins and t1 > t0:
+            n = max(2, int(np.ceil((t1 - t0) * L / step)) + 1); tt = np.linspace(t0, t1, n)
+            ds = [depth_of(B, a + x * (b - a), bone) for x in tt]; k = int(np.argmax(ds))
+            out.append((t0, t1, ds[k], (t1 - t0) * L, tt[k]))
+        ins = not ins
+    return out
+
+def deep_intervals(B, pts, bones, own, depth=0.002, excl_r=0.006):
+    """Polyline segments: inside-intervals deeper than `depth`, ignoring intervals that lie entirely within excl_r of
+    an own original anchor on that bone. Returns (count, max depth mm, total deep length mm)."""
+    pts = np.asarray(pts, float); n, dmax, Ltot = 0, 0.0, 0.0
+    for bone in bones:
+        ex = np.array(own.get(bone, []), float).reshape(-1, 3)
+        for a, b in zip(pts[:-1], pts[1:]):
+            for t0, t1, d, L, _ in inside_intervals(B, a, b, bone):
+                if d <= depth: continue
+                if len(ex):
+                    q0, q1 = a + t0 * (b - a), a + t1 * (b - a)
+                    if np.linalg.norm(ex - q0, axis=1).min() <= excl_r and np.linalg.norm(ex - q1, axis=1).min() <= excl_r: continue
+                n += 1; dmax = max(dmax, d); Ltot += L
+    return n, dmax * 1e3, Ltot * 1e3
+
+
+def deep_interval_list(B, W, bones, own, depth=0.002, excl_r=0.006):
+    """[(segment j, bone, deepest point, depth)] for exact inside-intervals deeper than `depth` (own-anchor intervals
+    skipped). The single source for exact search and exact scoring."""
+    W = np.asarray(W, float); res = []
+    for j, (a, b) in enumerate(zip(W[:-1], W[1:])):
+        for bone in bones:
+            ex = np.array(own.get(bone, []), float).reshape(-1, 3)
+            for t0, t1, d, L, tm in inside_intervals(B, a, b, bone):
+                if d <= depth: continue
+                q0, q1 = a + t0 * (b - a), a + t1 * (b - a)
+                if len(ex) and np.linalg.norm(ex - q0, axis=1).min() <= excl_r and np.linalg.norm(ex - q1, axis=1).min() <= excl_r: continue
+                res.append((j, bone, a + tm * (b - a), d))
+    return res
+
+def route_exact(B, P, path, side, bones, push_dir, passes=6, depth=0.002, excl_r=0.006, margin=0.003, max_push=0.04):
+    """Like route(), but search and score both use exact surface crossings (deep_interval_list): one via per deep
+    interval, at its deepest point, pushed along push_dir until `margin` outside all listed bones (exact check of the
+    point only). A pass is kept only if the number of deep intervals drops and the route stays sane.
+    Returns (path, added patches, n_via, remaining deep intervals)."""
+    import spine_param as S
+    e = np.array([0, 0, 1.0 if side == 'R' else -1.0]); u = np.asarray(push_dir, float); u = u / np.linalg.norm(u)
+    cur, Q, added = list(path), dict(P), {}
+    def score(Qx, px):
+        W = np.array([np.asarray(Qx[S.key(b_, r, side)], float).mean(0) for b_, r in px])
+        return deep_interval_list(B, W, bones, anchor_mask_points(Qx, px, side), depth, excl_r)
+    hits = score(Q, cur)
+    for _ in range(passes):
+        if not hits: break
+        newP, inserts = {}, {}
+        for j, bone, q, d in hits:
+            t = 0.0
+            while t < max_push and any(inside(B, q, bb, -margin)[0] for bb in bones): q = q + 0.001 * u; t += 0.001
+            if t >= max_push: continue
+            n_ = 1
+            while True:
+                kk = S.key(bone, f'via:{path[0][0]}-{path[-1][0]}:{n_}', side)
+                if kk not in Q and kk not in newP: break
+                n_ += 1
+            newP[kk] = q + np.linspace(-0.0025, 0.0025, 3)[:, None] * e
+            inserts.setdefault(j, []).append((bone if len(kk) == 3 else bone.rsplit('_', 1)[0], kk[1], q))
+        if not inserts: break
+        W = [np.asarray(Q[S.key(b_, r, side)], float).mean(0) for b_, r in cur]; npth = [cur[0]]
+        for j in range(len(cur) - 1):
+            ins = sorted(inserts.get(j, []), key=lambda x: np.dot(x[2] - W[j], W[j + 1] - W[j]))
+            npth.extend([(b_, r) for b_, r, _ in ins]); npth.append(cur[j + 1])
+        Q2 = dict(Q); Q2.update(newP)
+        if check_route(Q2, npth, side): break
+        h2 = score(Q2, npth)
+        if len(h2) >= len(hits): break
+        cur, Q, hits = npth, Q2, h2; added.update(newP)
+    return cur, added, sum(1 for b_, r in cur if r.startswith('via:')), len(hits)

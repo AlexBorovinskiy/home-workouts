@@ -95,3 +95,23 @@ class HullWrap(unittest.TestCase):
         H = S[:, 1] @ N.T + D; self.assertTrue(np.all(H <= 1e-9)); self.assertTrue(np.all(H.max(1) > -1e-9))
         self.assertTrue(np.all(np.diff(S[:, 1, 0]) > 0))       # radial projection keeps the row order
         self.assertTrue(np.allclose(S[:, [0, 2]], rows[:, [0, 2]]))
+
+class ExactIntervals(unittest.TestCase):                  # QA #8198650051 / Nord #8198769973: no between-probe miss
+    def _B(self):
+        B = FakeBones({'L3': TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01])}); B.dir = None
+        B._tris = {}
+        from scipy.spatial import cKDTree
+        t = TB.refine(TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01]), 3); c = t.mean(1)
+        B._tris['L3'] = (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))
+        return B
+    def test_short_shallow_chord_found(self):
+        B = self._B()
+        # chord clipping a corner: inside part ~0.56 mm long, max depth ~0.28 mm -> found as an interval, below 2 mm
+        a, b = np.array([-0.02, 0.0098, 0.0]), np.array([0.02, 0.0098, 0.0])
+        iv = RB.inside_intervals(B, a, b, 'L3'); self.assertEqual(len(iv), 1); self.assertAlmostEqual(iv[0][3], 0.02, 3)
+        self.assertLess(iv[0][2], 0.0005)
+    def test_deep_chord_counted_and_clear_not(self):
+        B = self._B()
+        n, d, L = RB.deep_intervals(B, np.array([[-0.02, 0.0, 0.0], [0.02, 0.0, 0.0]]), ['L3'], {})
+        self.assertEqual(n, 1); self.assertGreater(d, 8.0); self.assertAlmostEqual(L, 20.0, 0)
+        self.assertEqual(RB.deep_intervals(B, np.array([[-0.02, 0.03, 0.0], [0.02, 0.03, 0.0]]), ['L3'], {})[0], 0)

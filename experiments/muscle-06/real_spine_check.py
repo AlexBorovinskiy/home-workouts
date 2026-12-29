@@ -18,6 +18,13 @@ def run(stl_dir, manifest):
             Q = dict(P); Q.update(add)
             try: S.path_band(bind, np_, side, Q); r['bands_built'] += 1
             except Exception as ex: r.setdefault('invalid', {})[sp['name']] = str(ex)[:200]
+            # exact metric (surface crossings, inside-intervals deeper than 2 mm), search and score from one source
+            W0 = RB.scoring_nodes(P, sp['path'], side)[2]
+            h0 = RB.deep_interval_list(B, W0, ALL(side), RB.anchor_mask_points(P, sp['path'], side))
+            xp, xadd, xn, xrem = RB.route_exact(B, P, sp['path'], side, ALL(side), push)
+            r.setdefault('exact', dict(straight=0, routed=0, via=0, remaining={}))
+            r['exact']['straight'] += bool(h0); r['exact']['routed'] += bool(xrem); r['exact']['via'] += xn
+            if xrem: r['exact']['remaining'][sp['name']] = xrem
         rep[side] = r
     rep['stl_sha256'] = {k: v[:16] for k, v in sorted(B.sha.items())}
     return rep
