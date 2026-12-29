@@ -37,27 +37,48 @@ def candidate_source(key):
         return dict(source='rib XII seeds (#8156445288 / #8162335899 / #8162914454)', kind='sparse_points', zone=f'{bone}.inferior_anterior')
     return dict(source=None, kind=None, zone=None)
 
+def _unit_axis(axis_local):
+    ax = np.asarray(axis_local, float)
+    if ax.shape != (3,) or not np.all(np.isfinite(ax)): raise ValueError('order axis must be a finite 3-vector')
+    n = np.linalg.norm(ax)
+    if not np.isfinite(n) or n < 1e-12: raise ValueError('order axis has zero or non-finite length')
+    return ax / n
+
 def faces_to_polyline(verts_local, faces, face_ids, axis_local, K=4):
     """Face set -> K points: face centroids (area-weighted) binned into K equal ranges along axis_local; each bin's
     weighted centroid is one point, ordered along +axis. Empty bins -> fewer points; < 2 points -> None."""
+    ax = _unit_axis(axis_local)
+    if not isinstance(K, (int, np.integer)) or isinstance(K, bool) or K < 2: raise ValueError('K must be an int >= 2')
+    if len(face_ids) == 0: return None
     F = np.asarray(faces)[sorted(face_ids)]; V = np.asarray(verts_local, float)
+    if not np.all(np.isfinite(V[F])): raise ValueError('non-finite vertex in the face set')
     a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]
     cen = (a + b + c) / 3; w = 0.5 * np.linalg.norm(np.cross(b - a, c - a), axis=1)
-    ax = np.asarray(axis_local, float); ax /= np.linalg.norm(ax); x = cen @ ax
-    if len(F) == 0 or x.max() - x.min() < 1e-12: return None
+    x = cen @ ax
+    if x.max() - x.min() < 1e-12: return None
     edges = np.linspace(x.min(), x.max(), K + 1); k = np.clip(np.searchsorted(edges, x, 'right') - 1, 0, K - 1)
     pts = [np.average(cen[k == i], axis=0, weights=w[k == i]) for i in range(K) if (k == i).any() and w[k == i].sum() > 0]
     return np.array(pts) if len(pts) >= 2 else None
 
 def seeds_to_polyline(points_local, axis_local, K=None):
     """Sparse seeds -> ordered polyline along +axis_local (no fitting, no smoothing; K=None keeps all seeds)."""
+    ax = _unit_axis(axis_local)
     P = np.asarray(points_local, float)
+    if P.ndim != 2 or P.shape[1] != 3: raise ValueError('seeds must be (n, 3)')
+    if not np.all(np.isfinite(P)): raise ValueError('non-finite seed')
     if len(P) < 2: return None
-    ax = np.asarray(axis_local, float); ax /= np.linalg.norm(ax)
     P = P[np.argsort(P @ ax)]
     if K is not None and K < len(P):
         P = P[np.round(np.linspace(0, len(P) - 1, K)).astype(int)]
     return P
+
+def match_k(partner_points):
+    """K for a face-set end so that both ends of a band have the same point count: the partner end's count
+    (e.g. six crest/rib seeds -> K=6 for the TP end, Lead #8186916230). Empty bins can still return fewer points;
+    build_ql then rejects only that band (shape mismatch), never the whole call."""
+    n = 0 if partner_points is None else len(partner_points)
+    if n < 2: raise ValueError('partner end needs >= 2 points')
+    return int(n)
 
 def build_manifest(side, available=None, registry=None):
     """available: optional set of keys for which the private run actually has a candidate. Returns the manifest
@@ -67,7 +88,7 @@ def build_manifest(side, available=None, registry=None):
     entries = {}
     for k in keys:
         src = candidate_source(k)
-        rule = 'faces_to_polyline(K=4, area-weighted bins)' if src['kind'] == 'face_set' else 'seeds_to_polyline(all seeds, no fit)' if src['kind'] else None
+        rule = 'faces_to_polyline(K=match_k(partner end), area-weighted bins)' if src['kind'] == 'face_set' else 'seeds_to_polyline(all seeds, no fit)' if src['kind'] else None
         entries[str(k)] = dict(key=list(k), **src, rule=rule, order_axis=ORDER_AXES.get(k[1]),
                                available=(None if available is None else (k in available)))
     bands, skipped = [], []

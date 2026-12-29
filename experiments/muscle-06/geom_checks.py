@@ -27,20 +27,41 @@ def ruled_min_width(A, B):
     w = np.linalg.norm(dA + s[:, None] * d, axis=1)
     j = int(np.argmin(w)); return float(w[j]), float(s[j]), j
 
-def normal_consistency(A, B, n_s=101):
-    """Sign of the ruled-sheet normal along the span (dense s plus each column's analytic width minimum)."""
-    dA = A[1:] - A[:-1]; dB = B[1:] - B[:-1]
-    mA = 0.5 * (A[1:] + A[:-1]); mB = 0.5 * (B[1:] + B[:-1])
-    ss = list(np.linspace(0, 1, n_s))
-    d = dB - dA; dd = np.einsum('ji,ji->j', d, d)
-    ss += [float(x) for x in np.clip(-np.einsum('ji,ji->j', dA, d) / np.where(dd > 0, dd, 1), 0, 1)]
-    ss = np.array(sorted(set(ss)))
-    du = dA[None] + ss[:, None, None] * d[None]                     # (S, J, 3)
-    ds = (mB - mA)[None].repeat(len(ss), 0)
-    n = np.cross(du, ds); nn = np.linalg.norm(n, axis=-1)
-    ref = n[0] / np.maximum(nn[0][:, None], 1e-300)
-    dots = np.einsum('sji,ji->sj', n, ref)
-    return dict(min_norm=float(nn.min()), flips=int((dots <= 0).sum()))
+def _min_norm_parallelogram(N0, P, Q):
+    """min |N0 + s P + u Q| over s,u in [0,1]: interior stationary point, the four edges, the four corners."""
+    def f(s_, u_): return float(np.linalg.norm(N0 + s_ * P + u_ * Q))
+    best = min(f(a, b) for a in (0.0, 1.0) for b in (0.0, 1.0))
+    G = np.array([[P @ P, P @ Q], [P @ Q, Q @ Q]]); r = -np.array([N0 @ P, N0 @ Q])
+    if abs(np.linalg.det(G)) > 1e-30:
+        s_, u_ = np.linalg.solve(G, r)
+        if 0 <= s_ <= 1 and 0 <= u_ <= 1: best = min(best, f(s_, u_))
+    for fixed, var, other in ((0.0, P, Q), (1.0, P, Q), (0.0, Q, P), (1.0, Q, P)):
+        base = N0 + fixed * other; vv = var @ var
+        if vv > 0:
+            x = float(np.clip(-(base @ var) / vv, 0, 1)); best = min(best, float(np.linalg.norm(base + x * var)))
+    return best
+
+def normal_consistency(A, B, n_s=None):
+    """Normal of the ruled mid-surface over each WHOLE bilinear cell (column j between rungs j and j+1).
+    S(s,u) = (1-s)[(1-u)A_j + u A_j+1] + s[(1-u)B_j + u B_j+1];  N = dS/du x dS/ds is affine in (s,u):
+    N = N0 + s P + u Q with N0 = dA x e, P = d x e, Q = dA x d  (dA = A_j+1 - A_j, d = dB - dA, e = B_j - A_j).
+    flips: corners whose N has non-positive projection on the column reference (N at s=0, u=1/2) — for an affine field
+    the minimum projection over the cell is at a corner (Lead #8188115634); min_norm: exact min |N| over the cell,
+    interior and edges included, reported separately (a sign change alone does not prove zero area). n_s is unused,
+    kept for call compatibility."""
+    A = np.asarray(A, float); B = np.asarray(B, float)
+    dA = A[1:] - A[:-1]; d = (B[1:] - B[:-1]) - dA; e = B[:-1] - A[:-1]
+    N0 = np.cross(dA, e); P = np.cross(d, e); Q = np.cross(dA, d)
+    flips, mins, refs = 0, [], []
+    for j in range(len(dA)):
+        ref = N0[j] + 0.5 * Q[j]; rn = np.linalg.norm(ref)
+        ref = ref / rn if rn > 0 else ref
+        for s_ in (0.0, 1.0):
+            for u_ in (0.0, 1.0):
+                if (N0[j] + s_ * P[j] + u_ * Q[j]) @ ref <= 0: flips += 1
+        mins.append(_min_norm_parallelogram(N0[j], P[j], Q[j])); refs.append(ref)
+    adj = sum(1 for j in range(1, len(refs)) if refs[j] @ refs[j - 1] <= 0)    # neighbouring columns turned over
+    return dict(min_norm=float(min(mins)), flips=int(flips), column_flips=int(adj))
 
 def band_validity(PA, PB, frames, min_width_m=5e-4):
     probs = []
@@ -50,7 +71,8 @@ def band_validity(PA, PB, frames, min_width_m=5e-4):
         w, s, j = ruled_min_width(PA[t], PB[t])
         if w < min_width_m: probs.append(f'frame {t}: sheet collapses to {w*1e3:.3f} mm at s={s:.3f}, column {j}')
         nc = normal_consistency(PA[t], PB[t])
-        if nc['flips'] or nc['min_norm'] < 1e-12: probs.append(f'frame {t}: normal flips {nc["flips"]}, min |n| {nc["min_norm"]:.2e}')
+        if nc['flips'] or nc['column_flips'] or nc['min_norm'] < 1e-12:
+            probs.append(f'frame {t}: normal flips {nc["flips"]} corner / {nc["column_flips"]} column, min |n| {nc["min_norm"]:.2e}')
     return probs
 
 def tri_areas(V, F):

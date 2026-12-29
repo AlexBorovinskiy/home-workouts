@@ -125,7 +125,12 @@ def build_ql(binding, patches, side, registry=None, **kw):
         e = band_ends(name, ba, ra, bb, rb, side, patches)
         if e is None: missing.append(name); continue
         ka, kb, _ = e
-        try: bands[name] = band_mesh(binding, ba, patches[ka], bb, patches[kb], **kw)
+        pa, pb = np.asarray(patches[ka], float), np.asarray(patches[kb], float)
+        if pa.ndim != 2 or pb.ndim != 2 or pa.shape[1:] != (3,) or pb.shape[1:] != (3,) or len(pa) < 2 or len(pb) < 2:
+            invalid[name] = f'malformed end polyline {pa.shape} / {pb.shape}'; continue
+        if len(pa) != len(pb): invalid[name] = f'point count mismatch {len(pa)} vs {len(pb)} (use match_k)'; continue
+        if not (np.all(np.isfinite(pa)) and np.all(np.isfinite(pb))): invalid[name] = 'non-finite end point'; continue
+        try: bands[name] = band_mesh(binding, ba, pa, bb, pb, **kw)
         except BandInvalid as ex: invalid[name] = str(ex)
     return bands, missing, invalid
 

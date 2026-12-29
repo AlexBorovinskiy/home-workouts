@@ -60,7 +60,7 @@ class Binding:
         if slot_names is None or len(slot_names) != track.shape[1] or len(set(slot_names)) != len(slot_names):
             raise ValueError('slot_names must be a list of unique names, one per slot')
         if expected_names_sha is not None and sha256_names(slot_names) != expected_names_sha:
-            raise ValueError('named slot order hash mismatch')
+            raise ValueError('named slot order hash mismatch (expected_names_sha is sha256 of the names joined by LF without a trailing LF, i.e. sha256_names(); it is NOT the sha256 of the slots.json bytes)')
         if expected_track_sha is not None and sha256_track(track) != expected_track_sha:
             raise ValueError('track hash mismatch')
         self.M = track
