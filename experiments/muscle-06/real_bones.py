@@ -187,3 +187,202 @@ def route(B, P, path, side, bones, push_dir, passes=4, **kw):
         if sc >= best: break
         cur, Q, best = np_, Q2, sc; added.update(add)
     return cur, added, sum(1 for b, r in cur if r.startswith('via:')), best
+
+# ---- shoulder girdle / thorax regions (group 2) ------------------------------------------------------------------
+def _bins_extreme(cen, ar, axis_vals, key_vals, nb, lo, hi, pick='min', band=0.004):
+    """Polyline: split facets by axis_vals into nb bins over [lo, hi] fraction of the range; in each bin take the
+    facets within `band` of the extreme key value, area-weighted centroid. Ordered by increasing axis_vals."""
+    a0, a1 = axis_vals.min(), axis_vals.max(); f = (axis_vals - a0) / max(a1 - a0, 1e-9); pts = []
+    for i in range(nb):
+        m = (f >= lo + (hi - lo) * i / nb) & (f < lo + (hi - lo) * (i + 1) / nb)
+        if not m.any(): continue
+        kv = key_vals[m]; ext = kv.min() if pick == 'min' else kv.max()
+        mm = m & ((key_vals <= ext + band) if pick == 'min' else (key_vals >= ext - band))
+        pts.append(np.average(cen[mm], axis=0, weights=ar[mm]))
+    return np.array(pts)
+
+def girdle_polyline(B, bone, region, side):
+    """Polylines (>= 2 points) for fan insertions and origins on scapula, humerus, clavicle, sternum, ribs, skull.
+    Every polyline is returned top -> bottom or medial -> lateral; fans re-orient insertions to their origin order."""
+    e = np.array([0, 0, 1.0 if side == 'R' else -1.0]); cen, nrm, ar = B.get(bone)
+    lat = cen @ e; y = cen[:, 1]; x = cen[:, 0]; yf = (y - y.min()) / max(np.ptp(y), 1e-9)
+    b = bone.rsplit('_', 1)[0] if bone not in ('sternum', 'skull') else bone
+    if b == 'scapula':
+        # spine of the scapula = posterior-most ridge; its medial root height splits the medial border
+        ridge = _bins_extreme(cen, ar, lat, x, 8, 0.0, 1.0, 'min')
+        root_y = ridge[0][1]
+        if region == 'medial_border':       # below the root of the spine to the inferior angle (top -> bottom)
+            m = y < root_y; P = _bins_extreme(cen[m], ar[m], -y[m], lat[m], 5, 0.05, 0.95, 'min'); return P
+        if region == 'medial_border_upper':
+            m = (y >= root_y - 0.01) & (y <= root_y + 0.02); return _bins_extreme(cen[m], ar[m], -y[m], lat[m], 3, 0, 1, 'min')
+        if region == 'medial_border_costal':
+            m = nrm @ EX > 0.2; return _bins_extreme(cen[m], ar[m], -y[m], lat[m], 6, 0.05, 0.95, 'min')
+        if region == 'superior_angle':
+            m = lat < np.percentile(lat, 30); top = m & (y >= y[m].max() - 0.008); p = np.average(cen[top], axis=0, weights=ar[top]); return p + np.array([[0, 0.0025, 0], [0, -0.0025, 0]])
+        if region == 'spine_medial': return ridge[:3]
+        if region == 'spine_acromion': return ridge[3:]
+        if region == 'coracoid':
+            m = x >= x.max() - 0.006; p = np.average(cen[m], axis=0, weights=ar[m]); return p + np.array([[0, 0.003, 0], [0, -0.003, 0]])
+    if b == 'humerus':
+        prox = (yf > 0.72) & (yf < 0.88); ant = nrm @ EX > 0.4
+        if region == 'intertubercular_floor':
+            m = prox & ant; c = np.average(lat[m], weights=ar[m]); mm = m & (np.abs(lat - c) < 0.004)
+            return _bins_extreme(cen[mm], ar[mm], -y[mm], -x[mm], 4, 0, 1, 'min')
+        if region in ('lateral_lip', 'lateral_lip_upper'):
+            m = prox & (nrm @ unit_(EX + e) > 0.5)
+            if region == 'lateral_lip_upper': m &= yf > 0.80
+            return _bins_extreme(cen[m], ar[m], -y[m], -x[m], 4, 0, 1, 'min')
+    if b == 'clavicle':
+        if region == 'lateral_third':
+            m = (lat >= np.percentile(lat, 66)) & (nrm @ (EY - EX) > 0.2); return _bins_extreme(cen[m], ar[m], lat[m], -y[m], 4, 0, 1, 'min')
+        if region.startswith('medial_half_'):
+            i = 'abc'.index(region[-1]); m = (lat <= np.percentile(lat, 50)) & (nrm @ EX > 0.4)
+            P = _bins_extreme(cen[m], ar[m], lat[m], -x[m], 3, 0, 1, 'min'); p = P[i]; return p + np.array([[0, 0.0025, 0], [0, -0.0025, 0]])
+    if b == 'sternum' and region.startswith('border_'):
+        i = int(region.split('_')[1]) - 1; P = _bins_extreme(cen, ar, -y, -lat, 6, 0.0, 0.85, 'min')
+        p = P[min(i, len(P) - 1)]; return p + np.array([[0, 0.003, 0], [0, -0.003, 0]])
+    if b.startswith('rib'):
+        if region == 'outer':
+            m = lat >= lat.max() - 0.006; p = np.average(cen[m], axis=0, weights=ar[m]); return p + np.array([[0, 0.003, 0], [0, -0.003, 0]])
+        if region == 'outer_anterior':
+            m = x >= x.max() - 0.006; p = np.average(cen[m], axis=0, weights=ar[m]); return p + np.array([[0, 0.003, 0], [0, -0.003, 0]])
+    if b == 'skull' and region == 'superior_nuchal_line':
+        post = (x <= x.min() + 0.015) & ((cen - np.average(cen, axis=0, weights=ar)) @ e > 0.005)
+        m = post & (nrm @ (-EX) > 0.5); return _bins_extreme(cen[m], ar[m], lat[m], -y[m], 3, 0, 1, 'min')
+    raise KeyError(f'no girdle rule for {bone}/{region}')
+
+def unit_(v): v = np.asarray(v, float); return v / np.linalg.norm(v)
+
+def make_patches_any(B, keys):
+    P, fail = {}, {}
+    for k in keys:
+        bone, region, side = key_parts(k)
+        if bone in ('occiput',): bone = 'skull'
+        try:
+            if bone.startswith(('scapula', 'humerus', 'clavicle', 'sternum', 'skull')) or (bone.startswith('rib') and region.startswith('outer')):
+                P[k] = girdle_polyline(B, bone, region, side)
+            else: P[k] = patch(B, bone, region, side)
+        except (LookupError, KeyError, FileNotFoundError, IndexError, ValueError, ZeroDivisionError) as ex: fail[k] = f'{type(ex).__name__}: {ex}'
+    return P, fail
+
+def orient_insertions(P, specs, side):
+    """Fans map origin i to insertion fraction i/(n-1): re-orient each insertion polyline so that its direction agrees
+    with the origin order (first->last origin), measured by projection. Shared insertion keys are not reoriented twice."""
+    import spine_param as S
+    done = set()
+    for sp in specs:
+        k = S.key(*sp['insertion'], side)
+        if k in done or k not in P: continue
+        O = [np.asarray(P[S.key(b, r, side)], float).mean(0) for b, r in sp['origins'] if S.key(b, r, side) in P]
+        if len(O) < 2: continue
+        d = O[-1] - O[0]; I = np.asarray(P[k], float)
+        if (I[-1] - I[0]) @ d < 0: P[k] = I[::-1].copy()
+        done.add(k)
+    return P
+
+def fan_penetration(B, P, sp, side, bones, depth=0.002, anchor_r=0.006, n=25):
+    """Straight fan rows (origin centroid -> insertion fraction) deeper than `depth` inside a bone, own-end
+    neighbourhoods excluded. Returns (rows hit, rows total, {bone: points})."""
+    import spine_param as S
+    ib, ir = sp['insertion']; I = np.asarray(P[S.key(ib, ir, side)], float); m = len(sp['origins'])
+    seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(I, axis=0), axis=1))]; seg = seg / seg[-1] if seg[-1] > 0 else seg
+    hit_rows, hits = 0, {}
+    for i, (ob, orr) in enumerate(sp['origins']):
+        o = np.asarray(P[S.key(ob, orr, side)], float).mean(0); f = i / (m - 1) if m > 1 else 0.5
+        q = np.array([np.interp(f, seg, I[:, c]) for c in range(3)])
+        s = np.linspace(0, 1, n + 1)[:, None]; pts = (1 - s) * o + s * q; row_hit = False
+        for bone in bones:
+            mask = np.ones(len(pts), bool)
+            if bone == S.slot_of(ob, side): mask &= np.linalg.norm(pts - o, axis=1) > anchor_r
+            if bone == S.slot_of(ib, side): mask &= np.linalg.norm(pts - q, axis=1) > anchor_r
+            k = int(inside(B, pts[mask], bone, depth).sum()) if mask.any() else 0
+            if k: hits[bone] = hits.get(bone, 0) + k; row_hit = True
+        hit_rows += row_hit
+    return hit_rows, m, hits
+
+def routed_fan_rows(B, P, sp, side, bones, push, nu=31, margin=0.003, depth=0.002, anchor_r=0.006, max_push=0.05, rounds=4):
+    """Static (donor pose) fan rows that avoid bone. Each straight row is sampled densely; points deeper than `depth`
+    inside a bone (own-end neighbourhoods excluded) are pushed by push(point) until `margin` outside all listed bones.
+    Rounds of light smoothing (fixed ends) and re-pushing follow; the last round only pushes, so smoothing cannot pull
+    points back into bone. Resampled to nu points. Display routing only: ends never move; no sliding/contact model.
+    Returns (S (R, nu, 3), rows_moved, unresolved_points)."""
+    import spine_param as S
+    ib, ir = sp['insertion']; I = np.asarray(P[S.key(ib, ir, side)], float); m = len(sp['origins'])
+    seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(I, axis=0), axis=1))]; seg = seg / seg[-1] if seg[-1] > 0 else seg
+    rows, moved, unresolved = [], 0, 0
+    for i, (ob, orr) in enumerate(sp['origins']):
+        o = np.asarray(P[S.key(ob, orr, side)], float).mean(0); f = i / (m - 1) if m > 1 else 0.5
+        q = np.array([np.interp(f, seg, I[:, c]) for c in range(3)])
+        s = np.linspace(0, 1, 121)[:, None]; pts = (1 - s) * o + s * q; changed = False
+        def bad(pp, d):
+            for bone in bones:
+                if bone == S.slot_of(ob, side) and np.linalg.norm(pp - o) <= anchor_r: continue
+                if bone == S.slot_of(ib, side) and np.linalg.norm(pp - q) <= anchor_r: continue
+                if inside(B, pp, bone, d)[0]: return True
+            return False
+        for rnd in range(rounds + 1):
+            any_push = False
+            for j in range(1, len(pts) - 1):
+                p = pts[j]
+                if not bad(p, depth if rnd == 0 else -0.0005): continue
+                t = 0.0
+                while t < max_push and bad(p, -margin): p = p + 0.001 * push(p); t += 0.001
+                if t >= max_push and rnd == rounds: unresolved += 1
+                pts[j] = p; any_push = changed = True
+            if not any_push or rnd == rounds: break
+            pts[1:-1] = 0.5 * pts[1:-1] + 0.25 * (pts[:-2] + pts[2:])
+        moved += changed
+        L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]; u = np.linspace(0, L[-1], nu)
+        rows.append(np.stack([np.interp(u, L, pts[:, c]) for c in range(3)], 1))
+    return np.array(rows), moved, unresolved
+
+def rows_penetration(B, Srows, sp, side, bones, P, depth=0.002, anchor_r=0.006):
+    import spine_param as S
+    ib, ir = sp['insertion']; hit = 0
+    for i, row in enumerate(Srows):
+        ob, orr = sp['origins'][i]; o, q = row[0], row[-1]; dense = []
+        for a, b in zip(row[:-1], row[1:]): dense.extend(list(a + np.linspace(0, 1, 6)[:-1, None] * (b - a)))
+        pts = np.array(dense + [q]); h = False
+        for bone in bones:
+            mask = np.ones(len(pts), bool)
+            if bone == S.slot_of(ob, side): mask &= np.linalg.norm(pts - o, axis=1) > anchor_r
+            if bone == S.slot_of(ib, side): mask &= np.linalg.norm(pts - q, axis=1) > anchor_r
+            if mask.any() and inside(B, pts[mask], bone, depth).any(): h = True
+        hit += h
+    return hit
+
+def thorax_axis(B, side):
+    C = np.concatenate([B.get(f'rib{i}_{s}')[0] for i in range(1, 13) for s in 'LR']); return C.mean(0)
+
+def radial_push(c):
+    def f(p):
+        d = p - c; d[1] = 0.0; n = np.linalg.norm(d); return d / n if n > 0 else np.array([-1.0, 0, 0])
+    return f
+
+def thorax_ellipsoid(B, q=0.995, margin=0.004):
+    """Axis-aligned ellipsoid around ribs I-XII (both sides): centre = rib facet centroid mean; semi-axes scaled so a
+    fraction q of rib facets lie inside, then inflated by `margin`. A smooth wrap surface for chest-wall fans."""
+    C = np.concatenate([B.get(f'rib{i}_{s}')[0] for i in range(1, 13) for s in 'LR']); c = C.mean(0)
+    ax = np.ptp(C, 0) / 2; lev = np.sqrt((((C - c) / ax) ** 2).sum(1)); k = np.quantile(lev, q)
+    return c, ax * k + margin
+
+def ellipsoid_rows(S0, c, ax, keep_ends=True):
+    """Central projection of row points lying inside the ellipsoid onto its surface (smooth for smooth rows)."""
+    S = S0.copy(); n = (S - c) / ax; lev = np.sqrt((n ** 2).sum(-1)); m = lev < 1
+    if keep_ends: m[..., 0] = m[..., -1] = False
+    S[m] = c + (S[m] - c) / lev[m][:, None]; return S
+
+def straight_rows(P, sp, side, nu=31):
+    import spine_param as S
+    ib, ir = sp['insertion']; I = np.asarray(P[S.key(ib, ir, side)], float); m = len(sp['origins'])
+    seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(I, axis=0), axis=1))]; seg = seg / seg[-1] if seg[-1] > 0 else seg
+    R = []
+    for i, (ob, orr) in enumerate(sp['origins']):
+        o = np.asarray(P[S.key(ob, orr, side)], float).mean(0); f = i / (m - 1) if m > 1 else 0.5
+        q = np.array([np.interp(f, seg, I[:, c]) for c in range(3)]); u = np.linspace(0, 1, nu)[:, None]; R.append((1 - u) * o + u * q)
+    return np.array(R)
+
+def fan_rows_through_bone(B, P, sp, side, bones):
+    """Single metric for fans (supersedes fan_penetration's coarser sampling): straight rows, nu=31, each chord
+    sampled 5x, depth 2 mm, own-end neighbourhoods 6 mm excluded. Returns (rows hit, rows)."""
+    S0 = straight_rows(P, sp, side); return rows_penetration(B, S0, sp, side, bones, P), len(S0)
