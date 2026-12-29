@@ -9,7 +9,7 @@ flexion wraps the trochlea/olecranon: not modelled; a via point on the distal po
 the bone at moderate flexion and the validity checks reject anything that twists or collapses.
 """
 from ql_param import BandInvalid
-from spine_param import key, path_band
+from spine_param import key, path_band, get_patch
 from fan_param import fan
 from wrap_param import cyl_wrapped_rows
 
@@ -37,7 +37,7 @@ def required_keys(side):
 
 def _rows(sp, patches, side):
     if sp.get('per_point'):               # one origin polyline: row k = origin point k -> insertion fraction k/(K-1)
-        (ob, orr), = sp['origins']; K = len(patches[key(ob, orr, side)])
+        (ob, orr), = sp['origins']; K = len(get_patch(patches, key(ob, orr, side), 2))
         return [((ob, orr, k), (*sp['insertion'], k / (K - 1))) for k in range(K)]
     n = len(sp['origins'])
     return [((ob, orr, None), (*sp['insertion'], i / (n - 1))) for i, (ob, orr) in enumerate(sp['origins'])]

@@ -70,3 +70,30 @@ class WholeCell(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class LocalInvalidEverywhere(unittest.TestCase):                    # Nord #8190878700
+    def test_hand_mixed_k_is_local(self):
+        import test_hand_intrinsic as THI, hand_param as Hp
+        THI.T.setUpClass(); b = THI.T.b
+        for side in 'LR':
+            P = THI.patches(b, side)
+            k = next(x for x in P if x[1] == 'shaft_palmar')
+            P[k] = np.vstack([P[k], P[k][-1:] + 1e-4])                   # 3 -> 4 points on one end
+            out, bad = Hp.build_intrinsic(b, P, side)                     # must not raise
+            self.assertTrue(any('mismatch' in x for x in bad), bad); self.assertGreater(len(out), 10)
+            P[k] = P[k][:1]
+            out, bad = Hp.build_intrinsic(b, P, side)
+            self.assertTrue(any('malformed' in x for x in bad), bad)
+            P[k] = np.full((3, 3), np.nan)
+            out, bad = Hp.build_intrinsic(b, P, side)
+            self.assertTrue(any('non-finite' in x for x in bad), bad)
+    def test_seeds_k_bounds(self):
+        with self.assertRaises(ValueError): PM.seeds_to_polyline(np.eye(3), [1, 0, 0], K=4)
+        with self.assertRaises(ValueError): PM.seeds_to_polyline(np.eye(3), [1, 0, 0], K=np.timedelta64(2))
+        self.assertEqual(len(PM.seeds_to_polyline(np.eye(3), [1, 0, 0], K=np.int64(3))), 3)
+    def test_shared_prefixes(self):
+        import hand_param as Hp
+        g = {tuple(x['paths']): x['segments'] for x in Hp.shared_prefixes()}
+        fdp = tuple(sorted(f'flexor_digitorum_profundus.{d}' for d in ('index', 'middle', 'ring', 'little')))
+        self.assertEqual(g[fdp], 2)
+        self.assertTrue(any('palmaris_longus' in k for k in g))

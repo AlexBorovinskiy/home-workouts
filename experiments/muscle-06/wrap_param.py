@@ -10,7 +10,7 @@ side where the straight segment passes (no flip between frames). Thickness for d
 import numpy as np
 import geom_checks as GC
 from ql_param import BandInvalid
-from spine_param import key, slot_of, _closed_slab
+from spine_param import key, slot_of, _closed_slab, get_patch
 from fan_param import _interp_polyline
 
 def wrap_path(O, I, c, r, n=15, wrap_dir=None):
@@ -49,11 +49,11 @@ def wrapped_fan(binding, origins, insertion, side, patches, sphere, n=15, thickn
     in the insertion (humerus) frame; wrap_dir_local: wrap side as a direction in the humerus frame (lateral),
     required for a consistent side across fibres. Returns verts, faces; raises BandInvalid on fold/penetration."""
     ib, ir = insertion; islot = slot_of(ib, side)
-    IP = np.stack([binding.position(islot, p) for p in np.asarray(patches[key(ib, ir, side)], float)], 1)
+    IP = np.stack([binding.position(islot, p) for p in get_patch(patches, key(ib, ir, side))], 1)
     C = binding.position(islot, np.asarray(sphere[0], float)); r = float(sphere[1])
     T = IP.shape[0]; R = len(origins); S = np.zeros((T, R, n, 3))
     for i, (ob, orr) in enumerate(origins):
-        po = binding.position(slot_of(ob, side), np.asarray(patches[key(ob, orr, side)], float).mean(0))
+        po = binding.position(slot_of(ob, side), get_patch(patches, key(ob, orr, side)).mean(0))
         pi = _interp_polyline(IP, i / (R - 1) if R > 1 else 0.5)
         for t in range(T):
             wd = None if wrap_dir_local is None else binding.M[t, binding._slot(islot), :3, :3] @ np.asarray(wrap_dir_local, float)
@@ -137,7 +137,7 @@ def cyl_wrapped_rows(binding, rows, side, patches, cyl, n=15, thickness=0.008, r
     WD = np.einsum('tij,j->ti', Ms[:, :3, :3], np.asarray(cyl['wrap_dir'], float))
     S = np.zeros((T, len(rows), n, 3))
     for i, ((ob, orr, k), (ib, ir, f)) in enumerate(rows):
-        Po = np.asarray(patches[key(ob, orr, side)], float); Pi = np.asarray(patches[key(ib, ir, side)], float)
+        Po = get_patch(patches, key(ob, orr, side)); Pi = get_patch(patches, key(ib, ir, side))
         po = binding.position(slot_of(ob, side), Po.mean(0) if k is None else Po[k])
         IP = np.stack([binding.position(slot_of(ib, side), p) for p in Pi], 1); pi = _interp_polyline(IP, f)
         for t in range(T): S[t, i] = cyl_wrap_path(po[t], pi[t], C[t], A[t], cyl['radius'], WD[t], n)

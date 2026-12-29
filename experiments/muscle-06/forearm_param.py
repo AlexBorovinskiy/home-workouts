@@ -10,7 +10,7 @@ a reversed order is rejected as a fold, never re-sorted. Supinator is split into
 ulnar (deep, wrapping) parts: as one fan the two layers fold into each other.
 """
 from ql_param import BandInvalid
-from spine_param import key, path_band
+from spine_param import key, path_band, get_patch
 from fan_param import fan
 from wrap_param import cyl_wrapped_rows
 
@@ -44,13 +44,14 @@ def build_forearm(binding, patches, side, radius_cyl=None):
     for sp in RADIUS_WRAPPED:
         need = [key(b, r, side) for b, r in sp['origins']] + [key(*sp['insertion'], side)]
         if radius_cyl is None or any(k not in patches for k in need): bad.append(sp['name'] + ('' if radius_cyl else ' (no radius cylinder)')); continue
-        if sp.get('per_point'):
-            (ob, orr), = sp['origins']; K = len(patches[key(ob, orr, side)])
-            rows = [((ob, orr, k), (*sp['insertion'], k / (K - 1))) for k in range(K)]
-        else:
-            n = len(sp['origins'])
-            rows = [((ob, orr, None), (*sp['insertion'], i / (n - 1))) for i, (ob, orr) in enumerate(sp['origins'])]
         cyl = dict(bone='radius', centre=radius_cyl['centre'], axis=radius_cyl['axis'], radius=radius_cyl['radius'], wrap_dir=radius_cyl[sp['wrap']])
-        try: out[sp['name']] = cyl_wrapped_rows(binding, rows, side, patches, cyl, thickness=0.005)
+        try:
+            if sp.get('per_point'):
+                (ob, orr), = sp['origins']; K = len(get_patch(patches, key(ob, orr, side), 2))
+                rows = [((ob, orr, k), (*sp['insertion'], k / (K - 1))) for k in range(K)]
+            else:
+                n = len(sp['origins'])
+                rows = [((ob, orr, None), (*sp['insertion'], i / (n - 1))) for i, (ob, orr) in enumerate(sp['origins'])]
+            out[sp['name']] = cyl_wrapped_rows(binding, rows, side, patches, cyl, thickness=0.005)
         except BandInvalid as e: bad.append(f"{sp['name']} INVALID: {e}")
     return out, bad

@@ -10,7 +10,7 @@ humeral head and needs a wrapping surface, not a straight fan. Thickness is for 
 import numpy as np
 import geom_checks as GC
 from ql_param import BandInvalid
-from spine_param import key, slot_of, _closed_slab
+from spine_param import key, slot_of, _closed_slab, get_patch
 
 def _interp_polyline(P, f):
     """P: (T, K, 3); f in [0,1] by index parameter."""
@@ -20,11 +20,11 @@ def _interp_polyline(P, f):
 def fan(binding, origins, insertion, side, patches, nu=7, thickness=0.004, ref_dir=(-1.0, 0.0, 0.0), min_width_m=5e-4):
     T = binding.M.shape[0]
     ib, ir = insertion
-    IP = np.stack([binding.position(slot_of(ib, side), p) for p in np.asarray(patches[key(ib, ir, side)], float)], 1)
+    IP = np.stack([binding.position(slot_of(ib, side), p) for p in get_patch(patches, key(ib, ir, side))], 1)
     rows = []
     n = len(origins)
     for i, (ob, orr) in enumerate(origins):
-        po = binding.position(slot_of(ob, side), np.asarray(patches[key(ob, orr, side)], float).mean(0))
+        po = binding.position(slot_of(ob, side), get_patch(patches, key(ob, orr, side)).mean(0))
         pi = _interp_polyline(IP, i / (n - 1) if n > 1 else 0.5)
         u = np.linspace(0, 1, nu)[None, :, None]
         rows.append((1 - u) * po[:, None] + u * pi[:, None])

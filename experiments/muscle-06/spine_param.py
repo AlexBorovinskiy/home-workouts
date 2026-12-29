@@ -33,13 +33,21 @@ def slot_of(bone, side):
     return bone if bone in VERT else (bone if bone.endswith(('_L', '_R')) else f'{bone}_{side}')
 
 # ---------- geometry ----------
+def get_patch(patches, k, min_pts=1):
+    """One end polyline (n, 3), finite, n >= min_pts; otherwise BandInvalid, so only the dependent band is rejected
+    (Nord #8190878700). No points are substituted."""
+    P = np.asarray(patches[k], float)
+    if P.ndim != 2 or P.shape[1] != 3 or len(P) < min_pts: raise BandInvalid(f'malformed end polyline {k}: shape {P.shape}')
+    if not np.all(np.isfinite(P)): raise BandInvalid(f'non-finite end point in {k}')
+    return P
+
 def _world(binding, wps, side, patches):
     out = []
     for bone, region in wps:
-        P = np.asarray(patches[key(bone, region, side)], float)
+        P = get_patch(patches, key(bone, region, side), 2)
         out.append(np.stack([binding.position(slot_of(bone, side), p) for p in P], 1))   # (T, K, 3)
     K = {w.shape[1] for w in out}
-    if len(K) != 1: raise ValueError('all waypoint polylines of one path must have the same K')
+    if len(K) != 1: raise BandInvalid(f'point count mismatch along path: {sorted(K)} (all waypoint polylines need the same K)')
     return out
 
 def _closed_slab(S, h, ref):
@@ -96,8 +104,8 @@ def sheet(binding, rows, side, patches, thickness=0.0015, ref_dir=(-1.0, 0.0, 0.
     Each row spans its medial and lateral anchor points (point = patch mean); nu columns across."""
     T = binding.M.shape[0]; S = []
     for (mb, mr), (lb, lr) in rows:
-        pm = binding.position(slot_of(mb, side), np.asarray(patches[key(mb, mr, side)], float).mean(0))
-        pl = binding.position(slot_of(lb, side), np.asarray(patches[key(lb, lr, side)], float).mean(0))
+        pm = binding.position(slot_of(mb, side), get_patch(patches, key(mb, mr, side)).mean(0))
+        pl = binding.position(slot_of(lb, side), get_patch(patches, key(lb, lr, side)).mean(0))
         u = np.linspace(0, 1, nu)[None, :, None]
         S.append((1 - u) * pm[:, None] + u * pl[:, None])            # (T, nu, 3)
     S = np.stack(S, 1)                                              # (T, R, nu, 3)
@@ -174,7 +182,8 @@ def build_group(binding, patches, side):
     for sp in tlf_specs():
         need = [key(*a, side) for a, _ in sp['rows']] + [key(*b, side) for _, b in sp['rows']]
         if any(k not in patches for k in need): missing.append(sp['name']); continue
-        out[sp['name']] = sheet(binding, sp['rows'], side, patches)
+        try: out[sp['name']] = sheet(binding, sp['rows'], side, patches)
+        except BandInvalid as e: missing.append(f"{sp['name']} INVALID: {e}")
     return out, missing
 
 def layer_order(binding, patches, side, bone, regions_in_order, axis_local=(1.0, 0.0, 0.0), frames=None):
@@ -183,7 +192,7 @@ def layer_order(binding, patches, side, bone, regions_in_order, axis_local=(1.0,
     ax = np.asarray(axis_local, float); ax /= np.linalg.norm(ax); probs = []
     slot = slot_of(bone, side); Ms = binding.M[:, binding._slot(slot)]
     frames = range(Ms.shape[0]) if frames is None else frames
-    cents = [binding.position(slot, np.asarray(patches[key(bone, r, side)], float).mean(0)) for r in regions_in_order]
+    cents = [binding.position(slot, get_patch(patches, key(bone, r, side)).mean(0)) for r in regions_in_order]
     for t in frames:
         a = Ms[t, :3, :3] @ ax
         proj = [float(c[t] @ a) for c in cents]

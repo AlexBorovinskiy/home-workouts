@@ -85,3 +85,23 @@ def build_intrinsic(binding, patches, side):
         try: out[sp['name']] = path_band(binding, sp['path'], side, patches, h_end=0.001, h_mid=0.003)
         except BandInvalid as e: bad.append(f"{sp['name']} INVALID: {e}")
     return out, bad
+
+def shared_prefixes(specs=None):
+    """Paths that share their first n waypoints (n >= 2): with one patch dictionary and the same samples per segment,
+    path_band gives identical mid-surface rows over that stretch (Lead #8190624687). For a combined preview mark the
+    shared stretch or draw it once, keeping per-digit isolation. A shared stretch is a display artefact of shared
+    anchors, NOT evidence of a common tendon."""
+    specs = specs if specs is not None else specs_all()
+    groups = {}
+    for a in specs:
+        for b in specs:
+            if a['name'] >= b['name']: continue
+            n = 0
+            for x, y in zip(a['path'], b['path']):
+                if x != y: break
+                n += 1
+            if n >= 2: groups.setdefault(tuple(a['path'][:n]), set()).update({a['name'], b['name']})
+    return [dict(waypoints=[list(w) for w in k], segments=len(k) - 1, paths=sorted(v)) for k, v in sorted(groups.items(), key=lambda kv: str(kv[0]))]
+
+def specs_all():
+    return specs() + intrinsic_specs()

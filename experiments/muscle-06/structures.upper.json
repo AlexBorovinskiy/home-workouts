@@ -1,6 +1,6 @@
 {
  "registry": "MUSCLE-06",
- "version": "2.4",
+ "version": "2.5",
  "scope": "above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)",
  "rules": "textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters",
  "vocabulary": {
@@ -3702,6 +3702,136 @@
     "ulna_R",
     "posterior_mid"
    ]
+  ],
+  "shared_prefixes": [
+   {
+    "waypoints": [
+     [
+      "humerus",
+      "lateral_epicondyle_ceo"
+     ],
+     [
+      "radius",
+      "distal_dorsal_extensor"
+     ]
+    ],
+    "segments": 1,
+    "paths": [
+     "extensor_carpi_radialis_brevis",
+     "extensor_digitorum.index",
+     "extensor_digitorum.little",
+     "extensor_digitorum.middle",
+     "extensor_digitorum.ring"
+    ]
+   },
+   {
+    "waypoints": [
+     [
+      "humerus",
+      "lateral_epicondyle_ceo"
+     ],
+     [
+      "radius",
+      "distal_dorsal_extensor"
+     ],
+     [
+      "capitate",
+      "dorsal"
+     ]
+    ],
+    "segments": 2,
+    "paths": [
+     "extensor_digitorum.index",
+     "extensor_digitorum.little",
+     "extensor_digitorum.middle",
+     "extensor_digitorum.ring"
+    ]
+   },
+   {
+    "waypoints": [
+     [
+      "humerus",
+      "lateral_epicondyle_ceo"
+     ],
+     [
+      "ulna",
+      "distal_dorsal"
+     ]
+    ],
+    "segments": 1,
+    "paths": [
+     "extensor_carpi_ulnaris",
+     "extensor_digiti_minimi"
+    ]
+   },
+   {
+    "waypoints": [
+     [
+      "humerus",
+      "medial_epicondyle_cfo"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ]
+    ],
+    "segments": 1,
+    "paths": [
+     "flexor_carpi_radialis",
+     "flexor_digitorum_superficialis.index",
+     "flexor_digitorum_superficialis.little",
+     "flexor_digitorum_superficialis.middle",
+     "flexor_digitorum_superficialis.ring",
+     "palmaris_longus"
+    ]
+   },
+   {
+    "waypoints": [
+     [
+      "humerus",
+      "medial_epicondyle_cfo"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "capitate",
+      "palmar"
+     ]
+    ],
+    "segments": 2,
+    "paths": [
+     "flexor_digitorum_superficialis.index",
+     "flexor_digitorum_superficialis.little",
+     "flexor_digitorum_superficialis.middle",
+     "flexor_digitorum_superficialis.ring",
+     "palmaris_longus"
+    ]
+   },
+   {
+    "waypoints": [
+     [
+      "ulna",
+      "anterior_mid"
+     ],
+     [
+      "radius",
+      "distal_anterior_flexor"
+     ],
+     [
+      "capitate",
+      "palmar"
+     ]
+    ],
+    "segments": 2,
+    "paths": [
+     "flexor_digitorum_profundus.index",
+     "flexor_digitorum_profundus.little",
+     "flexor_digitorum_profundus.middle",
+     "flexor_digitorum_profundus.ring"
+    ]
+   }
   ],
   "status": "experimental; synthetic 40 deg wrist flexion; C moves the hand as one block (Lead #8185738930); intrinsics not built"
  },

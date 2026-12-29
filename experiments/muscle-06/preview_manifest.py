@@ -37,6 +37,9 @@ def candidate_source(key):
         return dict(source='rib XII seeds (#8156445288 / #8162335899 / #8162914454)', kind='sparse_points', zone=f'{bone}.inferior_anterior')
     return dict(source=None, kind=None, zone=None)
 
+def _is_count(K):
+    return isinstance(K, (int, np.integer)) and not isinstance(K, (bool, np.bool_, np.timedelta64))
+
 def _unit_axis(axis_local):
     ax = np.asarray(axis_local, float)
     if ax.shape != (3,) or not np.all(np.isfinite(ax)): raise ValueError('order axis must be a finite 3-vector')
@@ -48,7 +51,7 @@ def faces_to_polyline(verts_local, faces, face_ids, axis_local, K=4):
     """Face set -> K points: face centroids (area-weighted) binned into K equal ranges along axis_local; each bin's
     weighted centroid is one point, ordered along +axis. Empty bins -> fewer points; < 2 points -> None."""
     ax = _unit_axis(axis_local)
-    if not isinstance(K, (int, np.integer)) or isinstance(K, bool) or K < 2: raise ValueError('K must be an int >= 2')
+    if not _is_count(K) or K < 2: raise ValueError('K must be an int >= 2')
     if len(face_ids) == 0: return None
     F = np.asarray(faces)[sorted(face_ids)]; V = np.asarray(verts_local, float)
     if not np.all(np.isfinite(V[F])): raise ValueError('non-finite vertex in the face set')
@@ -66,9 +69,10 @@ def seeds_to_polyline(points_local, axis_local, K=None):
     P = np.asarray(points_local, float)
     if P.ndim != 2 or P.shape[1] != 3: raise ValueError('seeds must be (n, 3)')
     if not np.all(np.isfinite(P)): raise ValueError('non-finite seed')
-    if K is not None and (not isinstance(K, (int, np.integer)) or isinstance(K, bool) or K < 2):
+    if K is not None and (not _is_count(K) or K < 2):
         raise ValueError('K must be None or an int >= 2')
     if len(P) < 2: return None
+    if K is not None and K > len(P): raise ValueError(f'K={K} exceeds the {len(P)} seeds; no points are invented')
     P = P[np.argsort(P @ ax)]
     if K is not None and K < len(P):
         P = P[np.round(np.linspace(0, len(P) - 1, K)).astype(int)]
