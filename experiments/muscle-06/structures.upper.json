@@ -1,6 +1,6 @@
 {
  "registry": "MUSCLE-06",
- "version": "2.1",
+ "version": "2.2",
  "scope": "above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)",
  "rules": "textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters",
  "vocabulary": {
@@ -2900,6 +2900,296 @@
    "carpal/metacarpal/phalanx slots for wrist and finger muscles"
   ],
   "status": "experimental; synthetic 70 deg pronation + C-like fixed radius; C does not exercise pronation (Lead #8154652940)"
+ },
+ "group6_neck": {
+  "specs": [
+   {
+    "name": "sternocleidomastoid.sternal",
+    "origins": [
+     [
+      "sternum",
+      "manubrium_anterior"
+     ]
+    ],
+    "insertion": [
+     "skull",
+     "mastoid"
+    ],
+    "per_point": true
+   },
+   {
+    "name": "sternocleidomastoid.clavicular",
+    "origins": [
+     [
+      "clavicle",
+      "medial_third"
+     ]
+    ],
+    "insertion": [
+     "skull",
+     "superior_nuchal_lateral"
+    ],
+    "per_point": true
+   },
+   {
+    "name": "scalenus_anterior",
+    "origins": [
+     [
+      "C3",
+      "tp_anterior"
+     ],
+     [
+      "C4",
+      "tp_anterior"
+     ],
+     [
+      "C5",
+      "tp_anterior"
+     ],
+     [
+      "C6",
+      "tp_anterior"
+     ]
+    ],
+    "insertion": [
+     "rib1",
+     "scalene_tubercle"
+    ]
+   },
+   {
+    "name": "scalenus_medius",
+    "origins": [
+     [
+      "C2",
+      "tp_posterior"
+     ],
+     [
+      "C3",
+      "tp_posterior"
+     ],
+     [
+      "C4",
+      "tp_posterior"
+     ],
+     [
+      "C5",
+      "tp_posterior"
+     ],
+     [
+      "C6",
+      "tp_posterior"
+     ],
+     [
+      "C7",
+      "tp_posterior"
+     ]
+    ],
+    "insertion": [
+     "rib1",
+     "upper_surface_posterior"
+    ]
+   },
+   {
+    "name": "scalenus_posterior",
+    "origins": [
+     [
+      "C4",
+      "tp_posterior"
+     ],
+     [
+      "C5",
+      "tp_posterior"
+     ],
+     [
+      "C6",
+      "tp_posterior"
+     ]
+    ],
+    "insertion": [
+     "rib2",
+     "outer_surface"
+    ]
+   },
+   {
+    "name": "splenius_capitis",
+    "origins": [
+     [
+      "C7",
+      "spinous"
+     ],
+     [
+      "T1",
+      "spinous"
+     ],
+     [
+      "T2",
+      "spinous"
+     ],
+     [
+      "T3",
+      "spinous"
+     ]
+    ],
+    "insertion": [
+     "skull",
+     "mastoid_superior_nuchal"
+    ]
+   },
+   {
+    "name": "splenius_cervicis",
+    "origins": [
+     [
+      "T3",
+      "spinous"
+     ],
+     [
+      "T4",
+      "spinous"
+     ],
+     [
+      "T5",
+      "spinous"
+     ],
+     [
+      "T6",
+      "spinous"
+     ]
+    ],
+    "insertion": [
+     "C1",
+     "tp"
+    ]
+   }
+  ],
+  "required_keys_R": [
+   [
+    "C1",
+    "tp",
+    "R"
+   ],
+   [
+    "C2",
+    "tp_posterior",
+    "R"
+   ],
+   [
+    "C3",
+    "tp_anterior",
+    "R"
+   ],
+   [
+    "C3",
+    "tp_posterior",
+    "R"
+   ],
+   [
+    "C4",
+    "tp_anterior",
+    "R"
+   ],
+   [
+    "C4",
+    "tp_posterior",
+    "R"
+   ],
+   [
+    "C5",
+    "tp_anterior",
+    "R"
+   ],
+   [
+    "C5",
+    "tp_posterior",
+    "R"
+   ],
+   [
+    "C6",
+    "tp_anterior",
+    "R"
+   ],
+   [
+    "C6",
+    "tp_posterior",
+    "R"
+   ],
+   [
+    "C7",
+    "spinous",
+    "R"
+   ],
+   [
+    "C7",
+    "tp_posterior",
+    "R"
+   ],
+   [
+    "T1",
+    "spinous",
+    "R"
+   ],
+   [
+    "T2",
+    "spinous",
+    "R"
+   ],
+   [
+    "T3",
+    "spinous",
+    "R"
+   ],
+   [
+    "T4",
+    "spinous",
+    "R"
+   ],
+   [
+    "T5",
+    "spinous",
+    "R"
+   ],
+   [
+    "T6",
+    "spinous",
+    "R"
+   ],
+   [
+    "clavicle_R",
+    "medial_third"
+   ],
+   [
+    "rib1_R",
+    "scalene_tubercle"
+   ],
+   [
+    "rib1_R",
+    "upper_surface_posterior"
+   ],
+   [
+    "rib2_R",
+    "outer_surface"
+   ],
+   [
+    "skull",
+    "mastoid",
+    "R"
+   ],
+   [
+    "skull",
+    "mastoid_superior_nuchal",
+    "R"
+   ],
+   [
+    "skull",
+    "superior_nuchal_lateral",
+    "R"
+   ],
+   [
+    "sternum",
+    "manubrium_anterior",
+    "R"
+   ]
+  ],
+  "status": "experimental; synthetic 35 deg neck flexion; mastoid/nuchal zones on skull 134, jaw forbidden"
  },
  "group2_3": {
   "landmarks": {
