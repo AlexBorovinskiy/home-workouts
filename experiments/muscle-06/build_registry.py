@@ -126,7 +126,7 @@ def build():
     used = {j for r in REGIONS.values() for _, i, _ in r['items'] if i for j in (i if isinstance(i, list) else [i])}
     missing_vocab_id = [(reg, name) for reg, r in REGIONS.items() for name, i, _ in r['items'] if i is None]
     return dict(
-        registry='MUSCLE-06', version='2.3', scope='above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)',
+        registry='MUSCLE-06', version='2.4', scope='above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)',
         rules='textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters',
         vocabulary=dict(path='anatomy-rigged/assets/muscles.json@origin/main', sha256=hashlib.sha256(raw).hexdigest(), upper_ids=len(vocab_upper)),
         sources=SOURCES, regions=REGIONS, bone_sources=BONE_SOURCES, bone_binding=BONE_BINDING,
@@ -145,6 +145,9 @@ def build():
                              status='experimental; synthetic 70 deg pronation + C-like fixed radius; C does not exercise pronation (Lead #8154652940)'),
         group5c_wrist_digits=dict(specs=hand_param.specs(), required_keys_R=[list(k) for k in hand_param.required_keys('R')],
                                   status='experimental; synthetic 40 deg wrist flexion; C moves the hand as one block (Lead #8185738930); intrinsics not built'),
+        group5d_hand_intrinsic=dict(specs=hand_param.intrinsic_specs(), skipped=hand_param.INTRINSIC_SKIPPED,
+                                  required_keys_R=[list(k) for k in hand_param.intrinsic_required_keys('R')],
+                                  status='experimental; synthetic 30 deg MCP flexion; C keeps fingers fixed (Lead #8185738930)'),
         group6_neck=dict(specs=neck_param.FANS, required_keys_R=[list(k) for k in neck_param.required_keys('R')],
                          status='experimental; synthetic 35 deg neck flexion; mastoid/nuchal zones on skull 134, jaw forbidden'),
         group2_3=dict(landmarks=group2_candidates.LANDMARKS, slots=group2_candidates.slot_status(), status='textbook candidates; C1-C7 120-126, sternum 159, occiput = zone on skull 134, jaw 133 forbidden (Lead #8153592363)'),

@@ -45,3 +45,43 @@ def build_hand(binding, patches, side):
         try: out[sp['name']] = path_band(binding, sp['path'], side, patches, h_end=0.0015, h_mid=0.004)
         except BandInvalid as e: bad.append(f"{sp['name']} INVALID: {e}")
     return out, bad
+
+# ---- intrinsic hand muscles (group 5d) -------------------------------------------------------------------------
+# Bony ends only. Lumbricals arise from the FDP tendons (soft origin) and insert into the extensor expansion (soft):
+# no bony end on either side, so they are listed as skipped, not built. Dorsal interossei are bipennate: each head
+# is a separate path. Radial/ulnar = toward the thumb / little finger in each hand's own frame (private run maps it).
+# Textbook topology (StatPearls hand muscles: thenar NBK537229, hypothenar NBK545208, interossei NBK539733).
+INTRINSIC_SKIPPED = {f'lumbrical_{i}': 'origin on FDP tendon and insertion on extensor expansion are soft tissue' for i in (1, 2, 3, 4)}
+
+def intrinsic_specs():
+    s = [
+        dict(name='abductor_pollicis_brevis', path=[('scaphoid', 'tubercle_palmar'), ('pp1', 'base_radial')]),
+        dict(name='flexor_pollicis_brevis', path=[('trapezium', 'tubercle_palmar'), ('pp1', 'base_palmar')]),
+        dict(name='opponens_pollicis', path=[('trapezium', 'tubercle_palmar'), ('mc1', 'shaft_radial')]),
+        dict(name='adductor_pollicis.oblique', path=[('capitate', 'palmar'), ('pp1', 'base_ulnar')]),
+        dict(name='adductor_pollicis.transverse', path=[('mc3', 'shaft_palmar'), ('pp1', 'base_ulnar')]),
+        dict(name='abductor_digiti_minimi', path=[('pisiform', 'palmar'), ('pp5', 'base_ulnar')]),
+        dict(name='flexor_digiti_minimi_brevis', path=[('hamate', 'hook_palmar'), ('pp5', 'base_palmar')]),
+        dict(name='opponens_digiti_minimi', path=[('hamate', 'hook_palmar'), ('mc5', 'shaft_ulnar')]),
+    ]
+    dors = {1: (1, 2, 2, 'radial'), 2: (2, 3, 3, 'radial'), 3: (3, 4, 3, 'ulnar'), 4: (4, 5, 4, 'ulnar')}
+    for i, (ma, mb, pp, sd) in dors.items():
+        for m, head in ((ma, 'a'), (mb, 'b')):
+            face = 'shaft_ulnar' if m == min(ma, mb) else 'shaft_radial'      # the two facing metacarpal sides
+            s.append(dict(name=f'dorsal_interosseous_{i}.{head}', path=[(f'mc{m}', face), (f'pp{pp}', f'base_{sd}')]))
+    for i, (m, sd) in {1: (2, 'ulnar'), 2: (4, 'radial'), 3: (5, 'radial')}.items():
+        s.append(dict(name=f'palmar_interosseous_{i}', path=[(f'mc{m}', f'shaft_{sd}'), (f'pp{m}', f'base_{sd}')]))
+    return s
+
+def intrinsic_required_keys(side):
+    ks = set()
+    for sp in intrinsic_specs(): ks |= {key(b, r, side) for b, r in sp['path']}
+    return sorted(ks, key=str)
+
+def build_intrinsic(binding, patches, side):
+    out, bad = {}, []
+    for sp in intrinsic_specs():
+        if any(key(b, r, side) not in patches for b, r in sp['path']): bad.append(sp['name']); continue
+        try: out[sp['name']] = path_band(binding, sp['path'], side, patches, h_end=0.001, h_mid=0.003)
+        except BandInvalid as e: bad.append(f"{sp['name']} INVALID: {e}")
+    return out, bad

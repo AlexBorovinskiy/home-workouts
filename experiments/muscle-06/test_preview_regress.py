@@ -13,6 +13,10 @@ class Axis(unittest.TestCase):
     def test_seeds_bad_axis(self):
         for ax in ([0, 0, 0], [np.nan, 0, 1], [np.inf, 0, 0], [1, 0]):
             with self.assertRaises(ValueError): PM.seeds_to_polyline(np.eye(3), ax)
+    def test_seeds_k_one(self):                                    # Nord #8188945824 residual note
+        for K in (1, 0, -1, 2.0, True):
+            with self.assertRaises(ValueError): PM.seeds_to_polyline(np.eye(3), [1, 0, 0], K=K)
+        self.assertEqual(len(PM.seeds_to_polyline(np.eye(3), [1, 0, 0], K=2)), 2)
     def test_seeds_bad_points(self):
         P = np.eye(3); P[1, 1] = np.nan
         with self.assertRaises(ValueError): PM.seeds_to_polyline(P, [1, 0, 0])

@@ -66,6 +66,8 @@ def seeds_to_polyline(points_local, axis_local, K=None):
     P = np.asarray(points_local, float)
     if P.ndim != 2 or P.shape[1] != 3: raise ValueError('seeds must be (n, 3)')
     if not np.all(np.isfinite(P)): raise ValueError('non-finite seed')
+    if K is not None and (not isinstance(K, (int, np.integer)) or isinstance(K, bool) or K < 2):
+        raise ValueError('K must be None or an int >= 2')
     if len(P) < 2: return None
     P = P[np.argsort(P @ ax)]
     if K is not None and K < len(P):

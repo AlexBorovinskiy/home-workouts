@@ -1,6 +1,6 @@
 {
  "registry": "MUSCLE-06",
- "version": "2.3",
+ "version": "2.4",
  "scope": "above pelvis: trunk, thorax, neck, shoulder girdle, upper limbs (right side described; left = mirror)",
  "rules": "textbook only; no donor geometry, coordinates, attachment areas from data or physiological parameters",
  "vocabulary": {
@@ -3704,6 +3704,378 @@
    ]
   ],
   "status": "experimental; synthetic 40 deg wrist flexion; C moves the hand as one block (Lead #8185738930); intrinsics not built"
+ },
+ "group5d_hand_intrinsic": {
+  "specs": [
+   {
+    "name": "abductor_pollicis_brevis",
+    "path": [
+     [
+      "scaphoid",
+      "tubercle_palmar"
+     ],
+     [
+      "pp1",
+      "base_radial"
+     ]
+    ]
+   },
+   {
+    "name": "flexor_pollicis_brevis",
+    "path": [
+     [
+      "trapezium",
+      "tubercle_palmar"
+     ],
+     [
+      "pp1",
+      "base_palmar"
+     ]
+    ]
+   },
+   {
+    "name": "opponens_pollicis",
+    "path": [
+     [
+      "trapezium",
+      "tubercle_palmar"
+     ],
+     [
+      "mc1",
+      "shaft_radial"
+     ]
+    ]
+   },
+   {
+    "name": "adductor_pollicis.oblique",
+    "path": [
+     [
+      "capitate",
+      "palmar"
+     ],
+     [
+      "pp1",
+      "base_ulnar"
+     ]
+    ]
+   },
+   {
+    "name": "adductor_pollicis.transverse",
+    "path": [
+     [
+      "mc3",
+      "shaft_palmar"
+     ],
+     [
+      "pp1",
+      "base_ulnar"
+     ]
+    ]
+   },
+   {
+    "name": "abductor_digiti_minimi",
+    "path": [
+     [
+      "pisiform",
+      "palmar"
+     ],
+     [
+      "pp5",
+      "base_ulnar"
+     ]
+    ]
+   },
+   {
+    "name": "flexor_digiti_minimi_brevis",
+    "path": [
+     [
+      "hamate",
+      "hook_palmar"
+     ],
+     [
+      "pp5",
+      "base_palmar"
+     ]
+    ]
+   },
+   {
+    "name": "opponens_digiti_minimi",
+    "path": [
+     [
+      "hamate",
+      "hook_palmar"
+     ],
+     [
+      "mc5",
+      "shaft_ulnar"
+     ]
+    ]
+   },
+   {
+    "name": "dorsal_interosseous_1.a",
+    "path": [
+     [
+      "mc1",
+      "shaft_ulnar"
+     ],
+     [
+      "pp2",
+      "base_radial"
+     ]
+    ]
+   },
+   {
+    "name": "dorsal_interosseous_1.b",
+    "path": [
+     [
+      "mc2",
+      "shaft_radial"
+     ],
+     [
+      "pp2",
+      "base_radial"
+     ]
+    ]
+   },
+   {
+    "name": "dorsal_interosseous_2.a",
+    "path": [
+     [
+      "mc2",
+      "shaft_ulnar"
+     ],
+     [
+      "pp3",
+      "base_radial"
+     ]
+    ]
+   },
+   {
+    "name": "dorsal_interosseous_2.b",
+    "path": [
+     [
+      "mc3",
+      "shaft_radial"
+     ],
+     [
+      "pp3",
+      "base_radial"
+     ]
+    ]
+   },
+   {
+    "name": "dorsal_interosseous_3.a",
+    "path": [
+     [
+      "mc3",
+      "shaft_ulnar"
+     ],
+     [
+      "pp3",
+      "base_ulnar"
+     ]
+    ]
+   },
+   {
+    "name": "dorsal_interosseous_3.b",
+    "path": [
+     [
+      "mc4",
+      "shaft_radial"
+     ],
+     [
+      "pp3",
+      "base_ulnar"
+     ]
+    ]
+   },
+   {
+    "name": "dorsal_interosseous_4.a",
+    "path": [
+     [
+      "mc4",
+      "shaft_ulnar"
+     ],
+     [
+      "pp4",
+      "base_ulnar"
+     ]
+    ]
+   },
+   {
+    "name": "dorsal_interosseous_4.b",
+    "path": [
+     [
+      "mc5",
+      "shaft_radial"
+     ],
+     [
+      "pp4",
+      "base_ulnar"
+     ]
+    ]
+   },
+   {
+    "name": "palmar_interosseous_1",
+    "path": [
+     [
+      "mc2",
+      "shaft_ulnar"
+     ],
+     [
+      "pp2",
+      "base_ulnar"
+     ]
+    ]
+   },
+   {
+    "name": "palmar_interosseous_2",
+    "path": [
+     [
+      "mc4",
+      "shaft_radial"
+     ],
+     [
+      "pp4",
+      "base_radial"
+     ]
+    ]
+   },
+   {
+    "name": "palmar_interosseous_3",
+    "path": [
+     [
+      "mc5",
+      "shaft_radial"
+     ],
+     [
+      "pp5",
+      "base_radial"
+     ]
+    ]
+   }
+  ],
+  "skipped": {
+   "lumbrical_1": "origin on FDP tendon and insertion on extensor expansion are soft tissue",
+   "lumbrical_2": "origin on FDP tendon and insertion on extensor expansion are soft tissue",
+   "lumbrical_3": "origin on FDP tendon and insertion on extensor expansion are soft tissue",
+   "lumbrical_4": "origin on FDP tendon and insertion on extensor expansion are soft tissue"
+  },
+  "required_keys_R": [
+   [
+    "capitate_R",
+    "palmar"
+   ],
+   [
+    "hamate_R",
+    "hook_palmar"
+   ],
+   [
+    "mc1_R",
+    "shaft_radial"
+   ],
+   [
+    "mc1_R",
+    "shaft_ulnar"
+   ],
+   [
+    "mc2_R",
+    "shaft_radial"
+   ],
+   [
+    "mc2_R",
+    "shaft_ulnar"
+   ],
+   [
+    "mc3_R",
+    "shaft_palmar"
+   ],
+   [
+    "mc3_R",
+    "shaft_radial"
+   ],
+   [
+    "mc3_R",
+    "shaft_ulnar"
+   ],
+   [
+    "mc4_R",
+    "shaft_radial"
+   ],
+   [
+    "mc4_R",
+    "shaft_ulnar"
+   ],
+   [
+    "mc5_R",
+    "shaft_radial"
+   ],
+   [
+    "mc5_R",
+    "shaft_ulnar"
+   ],
+   [
+    "pisiform_R",
+    "palmar"
+   ],
+   [
+    "pp1_R",
+    "base_palmar"
+   ],
+   [
+    "pp1_R",
+    "base_radial"
+   ],
+   [
+    "pp1_R",
+    "base_ulnar"
+   ],
+   [
+    "pp2_R",
+    "base_radial"
+   ],
+   [
+    "pp2_R",
+    "base_ulnar"
+   ],
+   [
+    "pp3_R",
+    "base_radial"
+   ],
+   [
+    "pp3_R",
+    "base_ulnar"
+   ],
+   [
+    "pp4_R",
+    "base_radial"
+   ],
+   [
+    "pp4_R",
+    "base_ulnar"
+   ],
+   [
+    "pp5_R",
+    "base_palmar"
+   ],
+   [
+    "pp5_R",
+    "base_radial"
+   ],
+   [
+    "pp5_R",
+    "base_ulnar"
+   ],
+   [
+    "scaphoid_R",
+    "tubercle_palmar"
+   ],
+   [
+    "trapezium_R",
+    "tubercle_palmar"
+   ]
+  ],
+  "status": "experimental; synthetic 30 deg MCP flexion; C keeps fingers fixed (Lead #8185738930)"
  },
  "group6_neck": {
   "specs": [
