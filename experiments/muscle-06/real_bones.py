@@ -182,7 +182,7 @@ def clear_route(B, P, path, side, bones, push_dir, margin=0.003, max_push=0.04, 
     pts, seg, W = scoring_nodes(P, path, side, step); who = deep_hits(B, pts, bones, anchor_mask_points(P, path, side), depth, anchor_r)
     new_path, newP, nvia, unresolved = [path[0]], {}, 0, 0
     for j in range(len(path) - 1):
-        idx = np.where(seg == j)[0]; idx = idx[idx > 0]; flag = np.array([who[i] is not None for i in idx])
+        idx = np.where(seg == j)[0]; flag = np.array([who[i] is not None for i in idx])
         runs, k = [], 0
         while k < len(idx):
             if flag[k]:
@@ -420,3 +420,41 @@ def fan_rows_through_bone(B, P, sp, side, bones):
     """Single metric for fans (supersedes fan_penetration's coarser sampling): straight rows, nu=31, each chord
     sampled 5x, depth 2 mm, own-end neighbourhoods 6 mm excluded. Returns (rows hit, rows)."""
     S0 = straight_rows(P, sp, side); return rows_penetration(B, S0, sp, side, bones, P), len(S0)
+
+def thorax_hull(B, margin=0.004, bones_=None):
+    """Convex hull of ribs I-XII (both sides) and the sternum, offset outward by `margin`: a smooth-enough, star-shaped
+    wrap surface. Returns (centre, normals (F,3), offsets (F,)) with inside = n.x + d <= 0."""
+    from scipy.spatial import ConvexHull
+    names = bones_ or [f'rib{i}_{s}' for i in range(1, 13) for s in 'LR'] + ['sternum']
+    C = np.concatenate([B.get(n)[0] for n in names]); h = ConvexHull(C)
+    N, D = h.equations[:, :3], h.equations[:, 3] - margin; return C.mean(0), N, D
+
+def hull_rows(S0, c, N, D, keep_ends=True):
+    """Radial (central) projection from c of row points that lie inside the offset hull onto its surface. The hull is
+    convex, hence star-shaped from c: the projection is a homeomorphism of directions, so rows cannot cross each other."""
+    S = S0.copy(); flat = S.reshape(-1, 3); v = flat - c
+    nv = v @ N.T; t = np.where(nv > 1e-12, -(c @ N.T + D)[None] / np.where(nv > 1e-12, nv, 1), np.inf).min(1)
+    inside_ = t > 1.0
+    if keep_ends:
+        m = np.zeros(S.shape[:-1], bool); m[..., 0] = m[..., -1] = True; inside_ &= ~m.reshape(-1)
+    flat[inside_] = c + v[inside_] * t[inside_, None]; return flat.reshape(S.shape)
+
+RIBCAGE = [f'rib{i}_{s}' for i in range(1, 13) for s in 'LR'] + ['sternum']
+FAN_WRAP = {   # display wrap surface per fan (offset convex hull), chosen on the donor pose; None = straight rows
+    'serratus_anterior': RIBCAGE,
+    'pectoralis_major.sternocostal': RIBCAGE,
+    'trapezius.transverse': RIBCAGE + ['scapula_L', 'scapula_R'] + [f'T{i}' for i in range(1, 13)] + [f'L{i}' for i in range(1, 6)],
+}
+
+def wrapped_fan_static(B, P, sp, side, nu=61, thickness=0.004):
+    """Static donor-pose fan with rows radially projected onto the fan's offset hull (FAN_WRAP); returns
+    (verts (1,V,3), faces, rows) or raises BandInvalid via geom_checks.fan_validity. Display only."""
+    import geom_checks as GC
+    from spine_param import _closed_slab
+    from ql_param import BandInvalid
+    S0 = straight_rows(P, sp, side, nu)
+    hb = FAN_WRAP.get(sp['name'])
+    S1 = S0 if hb is None else hull_rows(S0, *thorax_hull(B, bones_=hb))
+    probs = GC.fan_validity(S1[None], [0])
+    if probs: raise BandInvalid('; '.join(probs[:3]))
+    v, f = _closed_slab(S1[None], np.full(S1.shape[0], thickness), np.array([-1.0, 0, 0])); return v, f, S1

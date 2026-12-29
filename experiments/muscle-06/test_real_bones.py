@@ -84,3 +84,14 @@ class ScoringContract(unittest.TestCase):                 # QA #8195388522, Lead
         sp = dict(origins=[('T1', 'spinous'), ('T2', 'spinous'), ('T3', 'spinous')], insertion=('scapula', 'x'))
         R = RB.straight_rows(P, sp, 'R')
         self.assertTrue(np.allclose(R[1, -1], F._interp_polyline(I[None], 0.5)[0]))
+
+class HullWrap(unittest.TestCase):
+    def test_rows_projected_outside_and_ordered(self):
+        B = FakeBones({'rib1_L': TB.box([-0.1, -0.1, -0.1], [0.1, 0.1, 0.1])})
+        c, N, D = RB.thorax_hull(B, margin=0.004, bones_=['rib1_L'])
+        rows = np.array([[[x, y, -0.15], [x, y, 0.0], [x, y, 0.15]] for x, y in ((-0.05, 0.12), (0.0, 0.12), (0.05, 0.12))])
+        rows[:, 1, 1] = 0.05                                  # middle points inside the box
+        S = RB.hull_rows(rows, c, N, D)
+        H = S[:, 1] @ N.T + D; self.assertTrue(np.all(H <= 1e-9)); self.assertTrue(np.all(H.max(1) > -1e-9))
+        self.assertTrue(np.all(np.diff(S[:, 1, 0]) > 0))       # radial projection keeps the row order
+        self.assertTrue(np.allclose(S[:, [0, 2]], rows[:, [0, 2]]))

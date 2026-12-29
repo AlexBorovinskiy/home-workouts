@@ -14,6 +14,17 @@ def run(stl_dir, manifest):
         out, missing = F.build_fans(bind, P, side)
         rep[side] = dict(keys=len(P), key_failures=len(fail), built=len(out), invalid=[m[:120] for m in missing],
                          rows_through_bone={sp['name']: '%d/%d' % RB.fan_rows_through_bone(B, P, sp, side, bones(side)) for sp in F.fan_specs()})
+        wr = {}
+        for sp in F.fan_specs():
+            if sp['name'] not in RB.FAN_WRAP: continue
+            try:
+                v, f, S1 = RB.wrapped_fan_static(B, P, sp, side)
+                import ql_param as Q
+                c = Q.mesh_checks(v, f)
+                wr[sp['name']] = dict(rows_through_bone='%d/%d' % (RB.rows_penetration(B, S1, sp, side, bones(side), P), len(S1)),
+                                      closed=bool(c['closed']), outward=bool(c['outward']))
+            except Exception as ex: wr[sp['name']] = f'INVALID: {str(ex)[:120]}'
+        rep[side]['wrapped'] = wr
     return rep
 
 if __name__ == '__main__':
