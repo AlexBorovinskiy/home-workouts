@@ -59,7 +59,7 @@ def region_point(B, bone, region, side):
         return _cent(cen, ar, (cen[:, 0] <= cen[:, 0].min() + 0.006) & (yr > 0.5), region)
     if region in ('crest', 'crest_lateral'):
         p, pts = BL.crest_inner_lip(cen, nrm, ar, e, 0.003, 0.002)
-        return p if region == 'crest' else pts[-1]
+        return p if region == 'crest' else [q for q in pts if q is not None][-1]
     if region == 'dorsal':         # sacrum: dorsal surface, upper half, beside the median crest
         return _cent(cen, ar, post & (lat > 0.005) & (lat < 0.025) & (yr > 0.5), region)
     raise KeyError(f'no rule for region {region!r}')
@@ -107,21 +107,22 @@ def make_patches(B, keys):
         except (LookupError, KeyError, FileNotFoundError) as e: fail[k] = str(e)
     return P, fail
 
-def centerline(P, path, side, n_per_seg=25):
-    """Static centerline through waypoint centroids (donor pose) and the indices of the anchors along it."""
+def centerline(P, path, side, step=0.002):
+    """Static centerline through waypoint centroids (donor pose), sampled at a constant step along its length
+    (Lead #8192332974), plus the waypoint positions."""
     import spine_param as S
-    W = [np.asarray(P[S.key(b, r, side)], float).mean(0) for b, r in path]
-    pts = [W[0]]
+    W = np.array([np.asarray(P[S.key(b, r, side)], float).mean(0) for b, r in path]); pts = [W[0]]
     for a, b in zip(W[:-1], W[1:]):
-        s = np.linspace(0, 1, n_per_seg + 1)[1:, None]; pts.extend(list((1 - s) * a + s * b))
-    return np.array(pts), np.array(W)
+        n = max(1, int(np.ceil(np.linalg.norm(b - a) / step))); s_ = np.linspace(0, 1, n + 1)[1:, None]; pts.extend(list((1 - s_) * a + s_ * b))
+    return np.array(pts), W
 
 def path_penetration(B, P, path, side, bones, depth=0.002, anchor_r=0.006):
-    """Centerline points deeper than `depth` inside any bone, ignoring points within anchor_r of an anchor on that
-    anchor's own bone (the end sits on its bone). Returns ({bone: points}, total points)."""
+    """Centerline points (constant 2 mm step) deeper than `depth` inside any bone, ignoring points within anchor_r of
+    an ORIGINAL anchor on that anchor's own bone (display via points get no exclusion). Returns ({bone: points}, n)."""
     import spine_param as S
     pts, W = centerline(P, path, side); own = {}
-    for (b, r), w in zip(path, W): own.setdefault(S.slot_of(b, side), []).append(w)
+    for (b, r), w in zip(path, W):
+        if not r.startswith('via:'): own.setdefault(S.slot_of(b, side), []).append(w)   # exclusions only at real anchors
     hits = {}
     for bone in bones:
         q = pts
@@ -138,6 +139,23 @@ def inside(B, pts, bone, depth=0.0):
     if not hasattr(B, '_kd'): B._kd = {}
     if bone not in B._kd: B._kd[bone] = cKDTree(cen)
     d, i = B._kd[bone].query(np.atleast_2d(pts)); return np.einsum('ij,ij->i', np.atleast_2d(pts) - cen[i], nrm[i]) < -depth
+
+def depth_of(B, p, bone):
+    """Signed depth inside `bone` (positive inside) from the nearest facet centroid and its outward normal."""
+    from scipy.spatial import cKDTree
+    cen, nrm, ar = B.get(bone)
+    if not hasattr(B, '_kd'): B._kd = {}
+    if bone not in B._kd: B._kd[bone] = cKDTree(cen)
+    d, i = B._kd[bone].query(np.asarray(p, float)); return float(-(np.asarray(p, float) - cen[i]) @ nrm[i])
+
+def check_route(P, path, side, min_seg=1e-4):
+    """Route sanity: no repeated waypoint key, no (near) zero-length segment. Returns list of problems."""
+    import spine_param as S
+    ks = [S.key(b, r, side) for b, r in path]; probs = []
+    if len(set(ks)) != len(ks): probs.append('repeated waypoint key')
+    W = np.array([np.asarray(P[k], float).mean(0) for k in ks])
+    if (np.linalg.norm(np.diff(W, axis=0), axis=1) < min_seg).any(): probs.append('zero-length segment')
+    return probs
 
 def clear_route(B, P, path, side, bones, push_dir, margin=0.003, max_push=0.04, anchor_r=0.006, depth=0.002):
     """Display routing on real bones: where the straight centerline between anchors runs deeper than `depth` inside a
@@ -165,11 +183,16 @@ def clear_route(B, P, path, side, bones, push_dir, margin=0.003, max_push=0.04, 
                 runs.append((i, k)); i = k
             else: i += 1
         for (i0, i1) in runs:
-            mid = (i0 + i1 - 1) // 2; q = pts[mid].copy(); bone = who[mid]; t = 0.0
+            dep = np.array([depth_of(B, pts[j], who[j]) for j in range(i0, i1)]); mid = i0 + int(np.argmax(dep))
+            q = pts[mid].copy(); bone = who[mid]; t = 0.0
             while t < max_push and any(inside(B, q, bb, -margin)[0] for bb in bones):
                 q = q + 0.001 * u; t += 0.001
             if t >= max_push: unresolved += 1; continue
-            nvia += 1; kk = (S.key(bone, f'via:{path[0][0]}-{path[-1][0]}:{nvia}', side))
+            nvia += 1; idx = nvia
+            while True:                                   # unique across passes and patches (Lead #8192621474/#8193045953)
+                kk = S.key(bone, f'via:{path[0][0]}-{path[-1][0]}:{idx}', side)
+                if kk not in P and kk not in newP: break
+                idx += 1
             newP[kk] = q + np.linspace(-0.0025, 0.0025, 3)[:, None] * e
             new_path.append((bone if len(kk) == 3 else bone.rsplit('_', 1)[0], kk[1]))
         new_path.append(path[j + 1])
@@ -183,7 +206,9 @@ def route(B, P, path, side, bones, push_dir, passes=4, **kw):
     for _ in range(passes):
         if best == 0: break
         np_, add, n, u = clear_route(B, Q, cur, side, bones, push_dir, **kw)
-        Q2 = dict(Q); Q2.update(add); sc = sum(path_penetration(B, Q2, np_, side, bones)[0].values())
+        Q2 = dict(Q); Q2.update(add)
+        if check_route(Q2, np_, side): break
+        sc = sum(path_penetration(B, Q2, np_, side, bones)[0].values())
         if sc >= best: break
         cur, Q, best = np_, Q2, sc; added.update(add)
     return cur, added, sum(1 for b, r in cur if r.startswith('via:')), best

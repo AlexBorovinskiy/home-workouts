@@ -36,9 +36,19 @@ def slot_of(bone, side):
 def get_patch(patches, k, min_pts=1):
     """One end polyline (n, 3), finite, n >= min_pts; otherwise BandInvalid, so only the dependent band is rejected
     (Nord #8190878700). No points are substituted."""
-    P = np.asarray(patches[k], float)
+    try: P = np.asarray(patches[k], float)
+    except (ValueError, TypeError) as ex: raise BandInvalid(f'end polyline {k} not convertible to floats: {ex}')
     if P.ndim != 2 or P.shape[1] != 3 or len(P) < min_pts: raise BandInvalid(f'malformed end polyline {k}: shape {P.shape}')
     if not np.all(np.isfinite(P)): raise BandInvalid(f'non-finite end point in {k}')
+    return P
+
+def get_insertion(patches, k, min_len_m=5e-4):
+    """Insertion polyline that rows are interpolated along (fans, wrapped rows): >= 2 points and a total length of at
+    least min_len_m, otherwise the interpolated rows collapse to one point and give zero-area triangles
+    (Nord #8193288828). Single-point anchors stay allowed where they only give a centre (origins use the mean)."""
+    P = get_patch(patches, k, 2)
+    L = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum())
+    if L < min_len_m: raise BandInvalid(f'insertion {k} too short for interpolated rows ({L*1e3:.3f} mm)')
     return P
 
 def _world(binding, wps, side, patches):

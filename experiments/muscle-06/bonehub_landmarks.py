@@ -36,8 +36,8 @@ def rib_surface(cen, nrm, ar, e_lat, thr, K=4):
     sel = nrm @ unit(EX - EY) > thr
     if sel.sum() == 0: return None, None
     x = cen[sel] @ e_lat; edges = np.linspace(x.min(), x.max(), K + 1); k = np.clip(np.searchsorted(edges, x, 'right') - 1, 0, K - 1)
-    pts = [np.average(cen[sel][k == i], axis=0, weights=ar[sel][k == i]) for i in range(K) if (k == i).any()]
-    return wcentroid(cen, ar, sel), np.array(pts)
+    pts = [np.average(cen[sel][k == i], axis=0, weights=ar[sel][k == i]) if (k == i).any() else None for i in range(K)]
+    return wcentroid(cen, ar, sel), pts
 
 def crest_inner_lip(cen, nrm, ar, e_lat, h, w, K=4, bin_deg=2.0):
     """Inner lip of the posterior iliac crest, as an edge rather than a surface patch. Around the hip centroid in the
@@ -57,8 +57,18 @@ def crest_inner_lip(cen, nrm, ar, e_lat, h, w, K=4, bin_deg=2.0):
         sel_all |= lip
     if sel_all.sum() == 0: return None, None
     x = cen[sel_all] @ e_lat; edges = np.linspace(x.min(), x.max(), K + 1); kk = np.clip(np.searchsorted(edges, x, 'right') - 1, 0, K - 1)
-    pts = [np.average(cen[sel_all][kk == i], axis=0, weights=ar[sel_all][kk == i]) for i in range(K) if (kk == i).any()]
-    return wcentroid(cen, ar, sel_all), np.array(pts)
+    pts = [np.average(cen[sel_all][kk == i], axis=0, weights=ar[sel_all][kk == i]) if (kk == i).any() else None for i in range(K)]
+    return wcentroid(cen, ar, sel_all), pts
+
+def point_spreads_mm(variants):
+    """Per polyline point (same K bins in every variant): max distance from the per-point median, and how many
+    variants left that bin empty (Lead #8192332974: a stable centre does not make each point stable)."""
+    K = max(len(v) for v in variants); out = []
+    for i in range(K):
+        P = [v[i] for v in variants if i < len(v) and v[i] is not None]; miss = len(variants) - len(P)
+        if not P: out.append(dict(spread_mm=None, empty=miss)); continue
+        P = np.array(P); med = np.median(P, 0); out.append(dict(spread_mm=round(float(np.linalg.norm(P - med, axis=1).max() * 1e3), 2), empty=miss))
+    return out
 
 def spread_mm(pts):
     P = np.array([p for p in pts if p is not None]); med = np.median(P, 0)
@@ -79,12 +89,14 @@ def run(stl_dir, manifest_path):
                 s, med = spread_mm(vals); key = f'{L}.{which}.{side}'; out[key] = med.tolist(); agg[key] = dict(spread_mm=round(s, 2), variants=len([v for v in vals if v is not None]))
         cen, nrm, ar = F[f'rib12_{side}']
         res = [rib_surface(cen, nrm, ar, e_lat, thr) for thr in (0.3, 0.5, 0.7)]
-        s, med = spread_mm([r[0] for r in res]); out[f'rib12.rib.{side}'] = dict(centroid=med.tolist(), polyline=res[1][1].tolist())
-        agg[f'rib12.rib.{side}'] = dict(spread_mm=round(s, 2), polyline_points=len(res[1][1]))
+        s, med = spread_mm([r[0] for r in res]); pl = [p.tolist() if p is not None else None for p in res[1][1]]
+        out[f'rib12.rib.{side}'] = dict(centroid=med.tolist(), polyline=pl)
+        agg[f'rib12.rib.{side}'] = dict(spread_mm=round(s, 2), points=point_spreads_mm([r[1] for r in res]))
         cen, nrm, ar = F[f'hip_{side}']
         res = [crest_inner_lip(cen, nrm, ar, e_lat, h, w) for h, w in itertools.product((0.002, 0.003, 0.004), (0.001, 0.002, 0.003))]
         s, med = spread_mm([r[0] for r in res]); mid = res[4]
-        out[f'hip.crest.{side}'] = dict(centroid=med.tolist(), polyline=mid[1].tolist()); agg[f'hip.crest.{side}'] = dict(spread_mm=round(s, 2), polyline_points=len(mid[1]))
+        out[f'hip.crest.{side}'] = dict(centroid=med.tolist(), polyline=[p.tolist() if p is not None else None for p in mid[1]])
+        agg[f'hip.crest.{side}'] = dict(spread_mm=round(s, 2), points=point_spreads_mm([r[1] for r in res]))
     # bilateral self-consistency: mirror R across the mid-sagittal plane z = mid_z and compare with L (aggregate only)
     sym = {}
     for k in out:
