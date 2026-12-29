@@ -107,30 +107,45 @@ def make_patches(B, keys):
         except (LookupError, KeyError, FileNotFoundError) as e: fail[k] = str(e)
     return P, fail
 
-def centerline(P, path, side, step=0.002):
-    """Static centerline through waypoint centroids (donor pose), sampled at a constant step along its length
-    (Lead #8192332974), plus the waypoint positions."""
+def scoring_nodes(P, path, side, step=0.002):
+    """THE sample nodes used by both the route search and its scoring (QA #8195388522, Lead #8194524910): per segment
+    j, n_j = ceil(len/step) equal parts, nodes s = k/n_j (k = 1..n_j), plus the start point. Returns (pts, seg, W)."""
     import spine_param as S
-    W = np.array([np.asarray(P[S.key(b, r, side)], float).mean(0) for b, r in path]); pts = [W[0]]
-    for a, b in zip(W[:-1], W[1:]):
-        n = max(1, int(np.ceil(np.linalg.norm(b - a) / step))); s_ = np.linspace(0, 1, n + 1)[1:, None]; pts.extend(list((1 - s_) * a + s_ * b))
-    return np.array(pts), W
+    W = np.array([np.asarray(P[S.key(b_, r, side)], float).mean(0) for b_, r in path]); pts, seg = [W[0]], [0]
+    for j, (a_, b_) in enumerate(zip(W[:-1], W[1:])):
+        n = max(1, int(np.ceil(np.linalg.norm(b_ - a_) / step))); s_ = np.linspace(0, 1, n + 1)[1:, None]
+        pts.extend(list((1 - s_) * a_ + s_ * b_)); seg.extend([j] * n)
+    return np.array(pts), np.array(seg), W
 
-def path_penetration(B, P, path, side, bones, depth=0.002, anchor_r=0.006):
-    """Centerline points (constant 2 mm step) deeper than `depth` inside any bone, ignoring points within anchor_r of
-    an ORIGINAL anchor on that anchor's own bone (display via points get no exclusion). Returns ({bone: points}, n)."""
+def centerline(P, path, side, step=0.002):
+    pts, seg, W = scoring_nodes(P, path, side, step); return pts, W
+
+def anchor_mask_points(P, path, side):
+    """Exclusion centres: ORIGINAL anchors only (never 'via:' points), grouped by their own bone slot."""
     import spine_param as S
-    pts, W = centerline(P, path, side); own = {}
-    for (b, r), w in zip(path, W):
-        if not r.startswith('via:'): own.setdefault(S.slot_of(b, side), []).append(w)   # exclusions only at real anchors
-    hits = {}
+    own = {}
+    for b_, r in path:
+        if not r.startswith('via:'): own.setdefault(S.slot_of(b_, side), []).append(np.asarray(P[S.key(b_, r, side)], float).mean(0))
+    return own
+
+def deep_hits(B, pts, bones, own, depth=0.002, anchor_r=0.006):
+    """Per node: the first listed bone in which it lies deeper than `depth` (own-anchor neighbourhoods excluded),
+    else None. Shared by search and scoring."""
+    who = np.full(len(pts), None, object)
     for bone in bones:
-        q = pts
+        m = inside(B, pts, bone, depth) & np.array([w is None for w in who])
         if bone in own:
-            d = np.min(np.linalg.norm(pts[:, None] - np.array(own[bone])[None], axis=-1), axis=1); q = pts[d > anchor_r]
-        if len(q):
-            h = penetration(B, q, [bone], depth)
-            if h: hits[bone] = h[bone]
+            m &= np.min(np.linalg.norm(pts[:, None] - np.array(own[bone])[None], axis=-1), axis=1) > anchor_r
+        who[m] = bone
+    return who
+
+def path_penetration(B, P, path, side, bones, depth=0.002, anchor_r=0.006, step=0.002):
+    """Nodes from scoring_nodes deeper than `depth` inside a bone, own-anchor neighbourhoods excluded (no exclusion at
+    'via:'). Finite samples: a zero count is not a proof of continuous clearance. Returns ({bone: nodes}, n)."""
+    pts, seg, W = scoring_nodes(P, path, side, step); who = deep_hits(B, pts, bones, anchor_mask_points(P, path, side), depth, anchor_r)
+    hits = {}
+    for w in who:
+        if w is not None: hits[w] = hits.get(w, 0) + 1
     return hits, len(pts)
 
 def inside(B, pts, bone, depth=0.0):
@@ -157,42 +172,35 @@ def check_route(P, path, side, min_seg=1e-4):
     if (np.linalg.norm(np.diff(W, axis=0), axis=1) < min_seg).any(): probs.append('zero-length segment')
     return probs
 
-def clear_route(B, P, path, side, bones, push_dir, margin=0.003, max_push=0.04, anchor_r=0.006, depth=0.002):
-    """Display routing on real bones: where the straight centerline between anchors runs deeper than `depth` inside a
-    bone (anchor neighbourhoods on their own bone excluded), insert ONE via point per contiguous run: the deepest
-    point of the run pushed along push_dir until it is `margin` outside every listed bone. The via point is bound to
-    the bone it was pushed out of (so it follows that bone), key region 'via:<i>'. Anchors are never moved.
-    Via points are routing aids for display, NOT attachments. Returns (new_path, new_patches, n_via, unresolved)."""
+def clear_route(B, P, path, side, bones, push_dir, margin=0.003, max_push=0.04, anchor_r=0.006, depth=0.002, step=0.002):
+    """Display routing on real bones. Uses exactly the scoring nodes and masks of path_penetration: per segment, each
+    contiguous run of deep nodes gets ONE via point = the run's deepest node pushed along push_dir until `margin`
+    outside every listed bone, bound to the bone it was pushed out of (region 'via:<i>', key unique). Anchors never
+    move. Via points are display routing aids, NOT attachments. Returns (new_path, new_patches, n_via, unresolved)."""
     import spine_param as S
     e = np.array([0, 0, 1.0 if side == 'R' else -1.0]); u = np.asarray(push_dir, float); u = u / np.linalg.norm(u)
-    W = [np.asarray(P[S.key(b, r, side)], float).mean(0) for b, r in path]
+    pts, seg, W = scoring_nodes(P, path, side, step); who = deep_hits(B, pts, bones, anchor_mask_points(P, path, side), depth, anchor_r)
     new_path, newP, nvia, unresolved = [path[0]], {}, 0, 0
-    for j, (a, b) in enumerate(zip(W[:-1], W[1:])):
-        s = np.linspace(0, 1, 41)[1:-1]; pts = (1 - s[:, None]) * a + s[:, None] * b
-        own = {S.slot_of(path[j][0], side): a, S.slot_of(path[j + 1][0], side): b}
-        flag = np.zeros(len(pts), bool); who = np.full(len(pts), None, object)
-        for bone in bones:
-            m = inside(B, pts, bone, depth)
-            if bone in own: m &= np.linalg.norm(pts - own[bone], axis=1) > anchor_r
-            who[m & ~flag] = bone; flag |= m
-        runs, i = [], 0
-        while i < len(pts):
-            if flag[i]:
-                k = i
-                while k < len(pts) and flag[k]: k += 1
-                runs.append((i, k)); i = k
-            else: i += 1
-        for (i0, i1) in runs:
-            dep = np.array([depth_of(B, pts[j], who[j]) for j in range(i0, i1)]); mid = i0 + int(np.argmax(dep))
+    for j in range(len(path) - 1):
+        idx = np.where(seg == j)[0]; idx = idx[idx > 0]; flag = np.array([who[i] is not None for i in idx])
+        runs, k = [], 0
+        while k < len(idx):
+            if flag[k]:
+                k1 = k
+                while k1 < len(idx) and flag[k1]: k1 += 1
+                runs.append(idx[k:k1]); k = k1
+            else: k += 1
+        for run in runs:
+            dep = np.array([depth_of(B, pts[i], who[i]) for i in run]); mid = run[int(np.argmax(dep))]
             q = pts[mid].copy(); bone = who[mid]; t = 0.0
             while t < max_push and any(inside(B, q, bb, -margin)[0] for bb in bones):
                 q = q + 0.001 * u; t += 0.001
             if t >= max_push: unresolved += 1; continue
-            nvia += 1; idx = nvia
-            while True:                                   # unique across passes and patches (Lead #8192621474/#8193045953)
-                kk = S.key(bone, f'via:{path[0][0]}-{path[-1][0]}:{idx}', side)
+            nvia += 1; n_ = nvia
+            while True:
+                kk = S.key(bone, f'via:{path[0][0]}-{path[-1][0]}:{n_}', side)
                 if kk not in P and kk not in newP: break
-                idx += 1
+                n_ += 1
             newP[kk] = q + np.linspace(-0.0025, 0.0025, 3)[:, None] * e
             new_path.append((bone if len(kk) == 3 else bone.rsplit('_', 1)[0], kk[1]))
         new_path.append(path[j + 1])
@@ -201,14 +209,15 @@ def clear_route(B, P, path, side, bones, push_dir, margin=0.003, max_push=0.04, 
 def route(B, P, path, side, bones, push_dir, passes=4, **kw):
     """Repeat clear_route until the centerline is clear or `passes` are used; a pass is kept only if it reduces the
     number of deep centerline points. Returns (path, added patches, n_via, remaining deep points)."""
+    sc_kw = {k: kw[k] for k in ('depth', 'anchor_r', 'step') if k in kw}      # one scoring contract for search and score
     cur, Q, added = list(path), dict(P), {}
-    best = sum(path_penetration(B, Q, cur, side, bones)[0].values())
+    best = sum(path_penetration(B, Q, cur, side, bones, **sc_kw)[0].values())
     for _ in range(passes):
         if best == 0: break
         np_, add, n, u = clear_route(B, Q, cur, side, bones, push_dir, **kw)
         Q2 = dict(Q); Q2.update(add)
         if check_route(Q2, np_, side): break
-        sc = sum(path_penetration(B, Q2, np_, side, bones)[0].values())
+        sc = sum(path_penetration(B, Q2, np_, side, bones, **sc_kw)[0].values())
         if sc >= best: break
         cur, Q, best = np_, Q2, sc; added.update(add)
     return cur, added, sum(1 for b, r in cur if r.startswith('via:')), best
@@ -314,7 +323,7 @@ def fan_penetration(B, P, sp, side, bones, depth=0.002, anchor_r=0.006, n=25):
     hit_rows, hits = 0, {}
     for i, (ob, orr) in enumerate(sp['origins']):
         o = np.asarray(P[S.key(ob, orr, side)], float).mean(0); f = i / (m - 1) if m > 1 else 0.5
-        q = np.array([np.interp(f, seg, I[:, c]) for c in range(3)])
+        from fan_param import _interp_polyline; q = _interp_polyline(I[None], f)[0]
         s = np.linspace(0, 1, n + 1)[:, None]; pts = (1 - s) * o + s * q; row_hit = False
         for bone in bones:
             mask = np.ones(len(pts), bool)
@@ -337,7 +346,7 @@ def routed_fan_rows(B, P, sp, side, bones, push, nu=31, margin=0.003, depth=0.00
     rows, moved, unresolved = [], 0, 0
     for i, (ob, orr) in enumerate(sp['origins']):
         o = np.asarray(P[S.key(ob, orr, side)], float).mean(0); f = i / (m - 1) if m > 1 else 0.5
-        q = np.array([np.interp(f, seg, I[:, c]) for c in range(3)])
+        from fan_param import _interp_polyline; q = _interp_polyline(I[None], f)[0]
         s = np.linspace(0, 1, 121)[:, None]; pts = (1 - s) * o + s * q; changed = False
         def bad(pp, d):
             for bone in bones:
@@ -399,12 +408,12 @@ def ellipsoid_rows(S0, c, ax, keep_ends=True):
 
 def straight_rows(P, sp, side, nu=31):
     import spine_param as S
+    from fan_param import _interp_polyline                 # same INDEX parametrisation as the built fan (Lead #8194162042)
     ib, ir = sp['insertion']; I = np.asarray(P[S.key(ib, ir, side)], float); m = len(sp['origins'])
-    seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(I, axis=0), axis=1))]; seg = seg / seg[-1] if seg[-1] > 0 else seg
     R = []
     for i, (ob, orr) in enumerate(sp['origins']):
         o = np.asarray(P[S.key(ob, orr, side)], float).mean(0); f = i / (m - 1) if m > 1 else 0.5
-        q = np.array([np.interp(f, seg, I[:, c]) for c in range(3)]); u = np.linspace(0, 1, nu)[:, None]; R.append((1 - u) * o + u * q)
+        q = _interp_polyline(I[None], f)[0]; u = np.linspace(0, 1, nu)[:, None]; R.append((1 - u) * o + u * q)
     return np.array(R)
 
 def fan_rows_through_bone(B, P, sp, side, bones):

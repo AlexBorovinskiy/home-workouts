@@ -55,3 +55,32 @@ class EndInputs(unittest.TestCase):                      # Nord #8193288828
         with self.assertRaises(BandInvalid): S.get_insertion({'k': np.zeros((3, 3))}, 'k')
         with self.assertRaises(BandInvalid): S.get_insertion({'k': np.zeros((1, 3))}, 'k')
         self.assertEqual(len(S.get_insertion({'k': np.array([[0, 0, 0], [0.001, 0, 0]])}, 'k')), 2)
+
+class ScoringContract(unittest.TestCase):                 # QA #8195388522, Lead #8194524910
+    def _fixture(self, hh=0.02, x0=-0.011):
+        B = FakeBones({'L1': TB.box([-0.008, 0.10, -0.01], [0.01, 0.12, 0.01]), 'L5': TB.box([-0.008, -0.02, -0.01], [0.01, 0.0, 0.01]),
+                       'L3': TB.box([-0.03, 0.05 - hh, -0.03], [0.012, 0.05 + hh, 0.03])})
+        P = {('L1', 'spinous', 'R'): np.array([[x0, 0.11, z] for z in (-0.0025, 0, 0.0025)]),
+             ('L5', 'spinous', 'R'): np.array([[x0, -0.01, z] for z in (-0.0025, 0, 0.0025)])}
+        return B, P, [('L1', 'spinous'), ('L5', 'spinous')], ['L1', 'L3', 'L5']
+    def test_reported_equals_rescored_for_nondefault_options(self):
+        for opts in (dict(), dict(depth=0.001), dict(depth=0.004), dict(anchor_r=0.02), dict(step=0.001)):
+            B, P, path, bones = self._fixture()
+            new, add, nvia, rem = RB.route(B, P, path, 'R', bones, [-1.0, 0, 0], **opts)
+            Q = dict(P); Q.update(add)
+            sc = {k: v for k, v in opts.items()}
+            self.assertEqual(rem, sum(RB.path_penetration(B, Q, new, 'R', bones, **sc)[0].values()), opts)
+    def test_search_sees_what_score_sees(self):
+        B, P, path, bones = self._fixture()
+        pts, seg, W = RB.scoring_nodes(P, path, 'R'); self.assertEqual(len(pts), len(seg))
+        h, n = RB.path_penetration(B, P, path, 'R', bones)
+        new, add, nvia, rem = RB.clear_route(B, P, path, 'R', bones, [-1.0, 0, 0])
+        if sum(h.values()): self.assertGreater(nvia, 0)
+    def test_fan_rows_use_index_parametrisation(self):
+        import fan_param as F
+        I = np.array([[0, 0, 0], [0.001, 0, 0], [0.002, 0, 0], [0.05, 0, 0.]])       # very uneven spacing
+        P = {('T1', 'spinous', 'R'): np.zeros((3, 3)) + [0, 0.1, 0], ('T2', 'spinous', 'R'): np.zeros((3, 3)) + [0, 0.09, 0],
+             ('T3', 'spinous', 'R'): np.zeros((3, 3)) + [0, 0.08, 0], ('scapula_R', 'x'): I}
+        sp = dict(origins=[('T1', 'spinous'), ('T2', 'spinous'), ('T3', 'spinous')], insertion=('scapula', 'x'))
+        R = RB.straight_rows(P, sp, 'R')
+        self.assertTrue(np.allclose(R[1, -1], F._interp_polyline(I[None], 0.5)[0]))
