@@ -173,6 +173,14 @@ def depth_of(B, p, bone):
     if bone not in B._kd: B._kd[bone] = cKDTree(cen)
     d, i = B._kd[bone].query(np.asarray(p, float)); return float(-(np.asarray(p, float) - cen[i]) @ nrm[i])
 
+def depth_arr(B, pts, bone):
+    """Vectorised depth_of for (N, 3) points."""
+    from scipy.spatial import cKDTree
+    cen, nrm, ar = B.get(bone)
+    if not hasattr(B, '_kd'): B._kd = {}
+    if bone not in B._kd: B._kd[bone] = cKDTree(cen)
+    pts = np.asarray(pts, float); d, i = B._kd[bone].query(pts); return -np.einsum('ij,ij->i', pts - cen[i], nrm[i])
+
 def check_route(P, path, side, min_seg=1e-4):
     """Route sanity: no repeated waypoint key, no (near) zero-length segment. Returns list of problems."""
     import spine_param as S
@@ -545,7 +553,7 @@ def inside_intervals(B, a, b, bone, step=0.00025):
     for t0, t1 in zip(edges[:-1], edges[1:]):
         if ins and t1 > t0:
             n = max(2, int(np.ceil((t1 - t0) * L / step)) + 1); tt = np.linspace(t0, t1, n)
-            ds = [depth_of(B, a + x * (b - a), bone) for x in tt]; k = int(np.argmax(ds))
+            ds = depth_arr(B, a[None] + tt[:, None] * (b - a)[None], bone); k = int(np.argmax(ds))
             out.append((t0, t1, ds[k], (t1 - t0) * L, tt[k]))
         ins = not ins
     return out
@@ -580,13 +588,54 @@ def deep_interval_list(B, W, bones, own, depth=0.002, excl_r=0.006):
                 res.append((j, bone, a + tm * (b - a), d))
     return res
 
+def route_exact_multi(B, P, path, side, bones, push_dirs, depart_m=0.004, **kw):
+    """route_exact for several candidate push directions; keeps the result with the fewest remaining deep intervals
+    (ties: fewer via points). The candidates are display choices (e.g. posterior, lateral gutter), not mechanics."""
+    best = None
+    for u in push_dirs:
+        r = route_exact(B, P, path, side, bones, u, **kw)
+        if best is None or (r[3], r[2]) < (best[3], best[2]): best = r
+        if best[3] == 0 and best[2] <= 1: break
+    if best[3] and depart_m:
+        # fibres leave an attachment away from its bone: departure via points at both ends, lifted along the surface
+        # normal (bound to the anchor's own bone), then the same search. Kept only if it leaves fewer deep intervals.
+        import spine_param as S
+        from scipy.spatial import cKDTree
+        if not hasattr(B, '_kd'): B._kd = {}
+        e = np.array([0, 0, 1.0 if side == 'R' else -1.0]); Q = dict(P); npth = list(path)
+        for end in (0, -1):
+            b_, r_ = path[end]; slot = S.slot_of(b_, side); p0 = np.asarray(P[S.key(b_, r_, side)], float).mean(0)
+            cen, nrm, ar = B.get(slot)
+            if slot not in B._kd: B._kd[slot] = cKDTree(cen)
+            q = p0 + depart_m * nrm[B._kd[slot].query(p0)[1]]
+            kk = S.key(b_, f'via:depart:{path[0][0]}-{path[-1][0]}:{"a" if end == 0 else "b"}', side); Q[kk] = q + np.linspace(-0.0025, 0.0025, 3)[:, None] * e
+            if end == 0: npth.insert(1, (b_, kk[1]))
+            else: npth.insert(len(npth) - 1, (b_, kk[1]))
+        if not check_route(Q, npth, side):
+            for u in push_dirs:
+                r = route_exact(B, Q, npth, side, bones, u, **kw)
+                add = dict(r[1]); add.update({k: v for k, v in Q.items() if k not in P})
+                r = (r[0], add, r[2], r[3])
+                if (r[3], r[2]) < (best[3], best[2]): best = r
+                if best[3] == 0: break
+    return best
+
 def route_exact(B, P, path, side, bones, push_dir, passes=6, depth=0.002, excl_r=0.006, margin=0.003, max_push=0.04):
     """Like route(), but search and score both use exact surface crossings (deep_interval_list): one via per deep
-    interval, at its deepest point, pushed along push_dir until `margin` outside all listed bones (exact check of the
-    point only). A pass is kept only if the number of deep intervals drops and the route stays sane.
+    interval, at its deepest point, pushed until `margin` outside all listed bones (exact check of the point only).
+    push_dir: a vector, or 'normal' = the outward normal of the nearest facet of the bone the point is in.
+    A pass is kept only if the number of deep intervals drops and the route stays sane.
     Returns (path, added patches, n_via, remaining deep intervals)."""
     import spine_param as S
-    e = np.array([0, 0, 1.0 if side == 'R' else -1.0]); u = np.asarray(push_dir, float); u = u / np.linalg.norm(u)
+    from scipy.spatial import cKDTree
+    e = np.array([0, 0, 1.0 if side == 'R' else -1.0])
+    def udir(q, bone):
+        if isinstance(push_dir, str):
+            cen, nrm, ar = B.get(bone)
+            if bone not in B._kd: B._kd[bone] = cKDTree(cen)
+            return nrm[B._kd[bone].query(q)[1]]
+        v = np.asarray(push_dir, float); return v / np.linalg.norm(v)
+    if not hasattr(B, '_kd'): B._kd = {}
     cur, Q, added = list(path), dict(P), {}
     def score(Qx, px):
         W = np.array([np.asarray(Qx[S.key(b_, r, side)], float).mean(0) for b_, r in px])
@@ -596,7 +645,7 @@ def route_exact(B, P, path, side, bones, push_dir, passes=6, depth=0.002, excl_r
         if not hits: break
         newP, inserts = {}, {}
         for j, bone, q, d in hits:
-            t = 0.0
+            t = 0.0; u = udir(q, bone)
             while t < max_push and any(inside(B, q, bb, -margin)[0] for bb in bones): q = q + 0.001 * u; t += 0.001
             if t >= max_push: continue
             n_ = 1
@@ -617,3 +666,505 @@ def route_exact(B, P, path, side, bones, push_dir, passes=6, depth=0.002, excl_r
         if len(h2) >= len(hits): break
         cur, Q, hits = npth, Q2, h2; added.update(newP)
     return cur, added, sum(1 for b_, r in cur if r.startswith('via:')), len(hits)
+
+def mesh_edges(F):
+    return np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1), axis=0)
+
+def slab_deep_edges(B, V, F, bones, own, depth=0.002, excl_r=0.006):
+    """Built slab (V (Nv,3), F): its edges with an exact inside-interval deeper than `depth` in any bone (own-anchor
+    intervals skipped). Edges whose midpoint is farther from a bone's facet centroids than half their length plus the
+    bone's largest facet radius plus 1 mm cannot cross that bone and are skipped (pure pruning, same result).
+    Returns (edges hit, edges, max depth mm)."""
+    E = mesh_edges(F); A, Bp = V[E[:, 0]], V[E[:, 1]]; M = 0.5 * (A + Bp); hl = 0.5 * np.linalg.norm(Bp - A, axis=1)
+    hitmask = np.zeros(len(E), bool); dmax = 0.0
+    for bone in bones:
+        tris, kd, rmax = _bone_tris(B, bone); d, _ = kd.query(M); cand = np.nonzero(d <= hl + rmax + 0.001)[0]
+        ex = np.array(own.get(bone, []), float).reshape(-1, 3)
+        for i in cand:
+            a, b = A[i], Bp[i]
+            for t0, t1, dd, L, tm in inside_intervals(B, a, b, bone):
+                if dd <= depth: continue
+                q0, q1 = a + t0 * (b - a), a + t1 * (b - a)
+                if len(ex) and np.linalg.norm(ex - q0, axis=1).min() <= excl_r and np.linalg.norm(ex - q1, axis=1).min() <= excl_r: continue
+                hitmask[i] = True; dmax = max(dmax, dd)
+    return int(hitmask.sum()), len(E), dmax * 1e3
+
+def bone_edges_through_slab(B, V, F, bones, own, excl_r=0.006, chunk=4000):
+    """Reverse direction: bone triangle edges that cross slab triangles (a bone poking through a face without any slab
+    edge crossing). Crossing points within excl_r of own anchors are ignored. Returns {bone: crossings}."""
+    lo, hi = V.min(0) - 0.002, V.max(0) + 0.002; tri = V[F]; res = {}
+    for bone in bones:
+        t, kd, rmax = _bone_tris(B, bone); c = t.mean(1); m = np.all((c >= lo - rmax) & (c <= hi + rmax), axis=1)
+        if not m.any(): continue
+        tt = t[m]; Eb = np.concatenate([tt[:, [0, 1]], tt[:, [1, 2]], tt[:, [2, 0]]]); Eb = Eb.reshape(-1, 2, 3)
+        ex = np.array(own.get(bone, []), float).reshape(-1, 3); n = 0
+        for k in range(0, len(Eb), chunk):
+            o = Eb[k:k + chunk, 0]; d = Eb[k:k + chunk, 1] - o
+            hitm, tp = _seg_tri_t(o, d, tri)
+            si, ti = np.nonzero(hitm)
+            if not len(si): continue
+            X = o[si] + tp[si, ti][:, None] * d[si]
+            if len(ex): X = X[np.min(np.linalg.norm(X[:, None] - ex[None], axis=-1), axis=1) > excl_r]
+            n += len(X)
+        if n: res[bone] = n // 2 if n > 1 else n          # each bone edge is shared by two triangles
+    return res
+
+# ---- one-sided display volumes on real bones ----------------------------------------------------------------------
+def band_midsurface(P, wps, side, ns_per_seg=6, row_step=None):
+    """Static (donor pose) mid-surface of path_band: (R, K, 3); ns_per_seg rows per segment as in spine_param.path_band,
+    or, with row_step, one row every row_step metres (denser display surface on real bones)."""
+    import spine_param as S
+    W = [np.asarray(P[S.key(b, r, side)], float) for b, r in wps]; segs = []
+    for a, b in zip(W[:-1], W[1:]):
+        n = ns_per_seg if row_step is None else max(2, int(np.ceil(np.linalg.norm(b.mean(0) - a.mean(0)) / row_step)) + 1)
+        s = np.linspace(0, 1, n)[:, None, None]; seg = (1 - s) * a[None] + s * b[None]
+        segs.append(seg if not segs else seg[1:])
+    return np.concatenate(segs, 0)
+
+def nearest_bone_normal(B, pts, bones):
+    """Outward normal of the nearest facet over all listed bones, per point."""
+    from scipy.spatial import cKDTree
+    if not hasattr(B, '_kd'): B._kd = {}
+    best_d = np.full(len(pts), np.inf); best_n = np.zeros((len(pts), 3))
+    for bone in bones:
+        cen, nrm, ar = B.get(bone)
+        if bone not in B._kd: B._kd[bone] = cKDTree(cen)
+        d, i = B._kd[bone].query(pts); m = d < best_d; best_d[m] = d[m]; best_n[m] = nrm[i[m]]
+    return best_n, best_d
+
+def outward_slab(B, S2, h, bones, smooth=2):
+    """Closed display volume whose INNER face is the mid-surface S2 (R, K, 3) and whose outer face lies h (per row)
+    away along the smoothed outward normal of the nearest bone: the volume grows away from bone instead of half into
+    it. Returns verts (Nv, 3), faces (same topology as spine_param._closed_slab)."""
+    from spine_param import _closed_slab
+    R, K, _ = S2.shape; n, _ = nearest_bone_normal(B, S2.reshape(-1, 3), bones); n = n.reshape(R, K, 3)
+    for _ in range(smooth):
+        n[1:-1] = 0.5 * n[1:-1] + 0.25 * (n[:-2] + n[2:])
+        n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-12)
+    mid = S2 + 0.5 * np.asarray(h)[:, None, None] * n
+    v, f = _closed_slab(mid[None], np.asarray(h, float), n.reshape(-1, 3).mean(0))
+    return v[0], f
+
+def _pt_tri_dist(p, t):
+    """Exact distance from point p to triangle t (3, 3) (Ericson, closest point on triangle)."""
+    a, b, c = t; ab, ac, ap = b - a, c - a, p - a; d1, d2 = ab @ ap, ac @ ap
+    if d1 <= 0 and d2 <= 0: return float(np.linalg.norm(ap))
+    bp = p - b; d3, d4 = ab @ bp, ac @ bp
+    if d3 >= 0 and d4 <= d3: return float(np.linalg.norm(bp))
+    vc = d1 * d4 - d3 * d2
+    if vc <= 0 and d1 >= 0 and d3 <= 0: return float(np.linalg.norm(p - (a + d1 / (d1 - d3) * ab)))
+    cp = p - c; d5, d6 = ab @ cp, ac @ cp
+    if d6 >= 0 and d5 <= d6: return float(np.linalg.norm(cp))
+    vb = d5 * d2 - d1 * d6
+    if vb <= 0 and d2 >= 0 and d6 <= 0: return float(np.linalg.norm(p - (a + d2 / (d2 - d6) * ac)))
+    va = d3 * d6 - d5 * d4
+    if va <= 0 and (d4 - d3) >= 0 and (d5 - d6) >= 0:
+        w = (d4 - d3) / ((d4 - d3) + (d5 - d6)); return float(np.linalg.norm(p - (b + w * (c - b))))
+    den = 1.0 / (va + vb + vc); v = vb * den; w = vc * den; return float(np.linalg.norm(p - (a + ab * v + ac * w)))
+
+def bone_vertices_in_slab(B, V, F, bones, own, depth=0.002, excl_r=0.006):
+    """Reverse check: bone surface vertices that lie inside the closed slab volume (exact ray parity against slab
+    triangles) and deeper than `depth` from the slab's surface; vertices within excl_r of own anchors skipped."""
+    tri = V[F]; lo, hi = V.min(0), V.max(0); res = {}
+    from scipy.spatial import cKDTree
+    kd = cKDTree(tri.mean(1))
+    for bone in bones:
+        t, _, _ = _bone_tris(B, bone); P_ = np.unique(t.reshape(-1, 3), axis=0)
+        P_ = P_[np.all((P_ >= lo) & (P_ <= hi), axis=1)]
+        if not len(P_): continue
+        ex = np.array(own.get(bone, []), float).reshape(-1, 3)
+        if len(ex): P_ = P_[np.min(np.linalg.norm(P_[:, None] - ex[None], axis=-1), axis=1) > excl_r]
+        if not len(P_): continue
+        # parity along TWO different rays (chunked to bound memory); a vertex counts as inside only if both agree
+        ins = []
+        for d in (np.array([1.0, 0.37, 0.11]), np.array([-0.21, 1.0, 0.43])):
+            d = d / np.linalg.norm(d); par = np.zeros(len(P_), bool)
+            for k0 in range(0, len(P_), 400):
+                Pc = P_[k0:k0 + 400]; hit, _ = _seg_tri_t(Pc, np.repeat(d[None] * 10.0, len(Pc), 0), tri); par[k0:k0 + 400] = hit.sum(1) % 2 == 1
+            ins.append(par)
+        inside_ = ins[0] & ins[1]
+        if not inside_.any(): continue
+        # exact point-triangle distance to the slab surface over the 12 nearest triangles (by centroid)
+        Pi = P_[inside_]; _, idx = kd.query(Pi, k=min(12, len(tri))); idx = np.atleast_2d(idx)
+        dd = np.array([min(_pt_tri_dist(p, tri[j]) for j in row) for p, row in zip(Pi, idx)]); n = int((dd > depth).sum())
+        if n: res[bone] = n
+    return res
+
+def lift_surface(B, S2, bones, own, clear=0.0005, keep_r=0.006, rounds=5):
+    """Display surface (R, K, 3): vertices inside or closer than `clear` to any listed bone (except within keep_r of
+    own original anchors) are moved along the nearest bone's outward normal to `clear` outside. Rounds of light row
+    smoothing and re-lifting; the last round only lifts. Display only."""
+    S = S2.copy(); R, K, _ = S.shape
+    exall = np.concatenate([np.array(v, float).reshape(-1, 3) for v in own.values()]) if own else np.zeros((0, 3))
+    def lift_once():  # noqa
+        flat = S.reshape(-1, 3); moved = 0
+        keep = np.zeros(len(flat), bool) if not len(exall) else (np.min(np.linalg.norm(flat[:, None] - exall[None], axis=-1), axis=1) <= keep_r)
+        for _ in range(6):
+            n, _ = nearest_bone_normal(B, flat, bones)
+            dep = np.max(np.stack([depth_arr(B, flat, b) for b in bones]), axis=0)
+            m = (dep > -clear) & ~keep
+            if not m.any(): break
+            flat[m] += (dep[m] + clear + 1e-4)[:, None] * n[m]; moved += int(m.sum())
+        return moved
+    for r in range(rounds + 1):
+        mv = lift_once()
+        if r == rounds or mv == 0: break
+        S[1:-1] = 0.5 * S[1:-1] + 0.25 * (S[:-2] + S[2:])
+    return S
+
+def bones_near(B, V, bones, pad=0.003):
+    lo, hi = V.min(0) - pad, V.max(0) + pad; out = []
+    for b in bones:
+        t, kd, rmax = _bone_tris(B, b); bl, bh = t.reshape(-1, 3).min(0), t.reshape(-1, 3).max(0)
+        if np.all(bh >= lo) and np.all(bl <= hi): out.append(b)
+    return out
+
+def display_volume(B, S2raw, h, bones, own, clears=(0.0005, 0.001, 0.002, 0.003), lift_rounds=(5, 10)):
+    """Display volume on real bones: lift the mid-surface off bone (lift_surface), grow the thickness outward
+    (outward_slab), then check folds (fan_validity), slab edges with exact inside-intervals > 2 mm, and bone vertices
+    inside the volume. Tries increasing clearances; returns the first clean result, else the one with fewest problems.
+    Returns (V, F, report)."""
+    import geom_checks as GC
+    best = None
+    for c, lr in [(c, lr) for lr in lift_rounds for c in clears]:
+        S2 = lift_surface(B, S2raw, bones, own, clear=c, rounds=lr); V, F = outward_slab(B, S2, h, bones); nb = bones_near(B, V, bones)
+        fold = len(GC.fan_validity(S2[None], [0])); de = slab_deep_edges(B, V, F, nb, own); bv = bone_vertices_in_slab(B, V, F, nb, own)
+        rep = dict(clear_mm=c * 1e3, lift_rounds=lr, folds=fold, deep_edges=de[0], edges=de[1], max_depth_mm=round(float(de[2]), 2), bone_verts_inside=int(sum(bv.values())))
+        score = (fold > 0) + (de[0] > 0) + (rep['bone_verts_inside'] > 0), fold + de[0] + rep['bone_verts_inside']
+        if best is None or score < best[0]: best = (score, V, F, rep)
+        if score[0] == 0: break
+    return best[1], best[2], best[3]
+
+def band_midsurface_adaptive(B, P, wps, side, bones, row_step=0.002, half=0.0025, k=3, smooth=8):
+    """Display mid-surface on real bones with the rung re-oriented per row: across the local path tangent and the
+    nearest bone normal (r = t x n), sign-continuous along the band and starting medial->lateral. Avoids degenerate
+    bands where a display via turns the path parallel to the fixed lateral rung. Returns (R, k, 3)."""
+    import spine_param as S
+    e = np.array([0, 0, 1.0 if side == 'R' else -1.0])
+    C = [np.asarray(P[S.key(b, r, side)], float).mean(0) for b, r in wps]; pts = [C[0]]
+    for a, b in zip(C[:-1], C[1:]):
+        n_ = max(2, int(np.ceil(np.linalg.norm(b - a) / row_step)) + 1); s = np.linspace(0, 1, n_)[1:, None]; pts.extend(list((1 - s) * a + s * b))
+    pts = np.array(pts)
+    for _ in range(smooth):                       # round corners (fixed ends) so rungs of half-width `half` cannot cross
+        pts[1:-1] = 0.5 * pts[1:-1] + 0.25 * (pts[:-2] + pts[2:])
+    T = np.gradient(pts, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-12)
+    N, _ = nearest_bone_normal(B, pts, bones); R_ = np.cross(T, N); nr = np.linalg.norm(R_, axis=1)
+    bad = nr < 1e-6; R_[bad] = np.cross(T[bad], e); R_ /= np.maximum(np.linalg.norm(R_, axis=1, keepdims=True), 1e-12)
+    if R_[0] @ e < 0: R_[0] = -R_[0]
+    for i in range(1, len(R_)):
+        if R_[i] @ R_[i - 1] < 0: R_[i] = -R_[i]
+    for _ in range(3): R_[1:-1] = 0.5 * R_[1:-1] + 0.25 * (R_[:-2] + R_[2:]); R_ /= np.linalg.norm(R_, axis=1, keepdims=True)
+    return pts[:, None] + np.linspace(-half, half, k)[None, :, None] * R_[:, None]
+
+# ---- long bones, hand and neck: table-driven regions (group 3-6) ------------------------------------------------
+HAND_STL = {**{c: c.upper() for c in ('capitate', 'hamate', 'lunate', 'trapezoid', 'pisiform', 'triquetrum', 'scaphoid', 'trapezium')},
+            **{f'mc{i}': f'METACARPAL_{i}' for i in range(1, 6)}}
+PROX_REF = {'humerus': 'scapula', 'radius': 'humerus', 'ulna': 'humerus', 'clavicle': 'sternum'}
+
+def _stl_any(bone):
+    b, s = bone.rsplit('_', 1); S = {'L': 'LEFT', 'R': 'RIGHT'}[s]
+    if b in HAND_STL: return f'{HAND_STL[b]}_{S}.stl'
+    if b.startswith(('pp', 'mp', 'dp')): return f'PHALANGE_HAND_{b[2:]}_{S}.stl'
+    return stl_name(bone)
+
+class Bones2(Bones):
+    """Bones plus hand bones. BoneHub labels all phalanges of one finger as ONE connected mesh, and in the donor the
+    fingers are flexed; two geometric splits (joint narrowing, joint widening along the principal axis) gave
+    implausible phalanx lengths, so pp/mp/dp are NOT separated: keys on them are reported as unavailable."""
+    def get(self, bone):
+        if bone in self.c: return self.c[bone]
+        b, s = bone.rsplit('_', 1) if '_' in bone else (bone, None)
+        if s and b[:2] in ('pp', 'mp', 'dp') and b[2:].isdigit():
+            raise LookupError(f'{bone}: phalanges are fused per finger in BoneHub; not separable')
+        if s and b in HAND_STL:
+            t, self.sha[bone] = BL.load_tris(f'{self.dir}/{_stl_any(bone)}', self.T); self.c[bone] = BL.facets(t); return self.c[bone]
+        return super().get(bone)
+
+def long_frame(B, bone, side):
+    """Bone-local frame from the mesh: axis = principal direction, oriented proximal -> distal (proximal end = the
+    end nearer the reference bone); anterior/lateral = global +x / side-lateral projected off the axis."""
+    cen, nrm, ar = B.get(bone); c = np.average(cen, axis=0, weights=ar); X = cen - c
+    w, U = np.linalg.eigh((X * ar[:, None]).T @ X); ax = U[:, -1]
+    b = bone.rsplit('_', 1)[0]; ref = PROX_REF.get(b)
+    if ref: rc = np.average(B.get(f'{ref}_{side}' if ref != 'sternum' else 'sternum')[0], axis=0)
+    elif b.startswith('mc'): rc = np.average(B.get(f'capitate_{side}')[0], axis=0)
+    elif b.startswith(('pp', 'mp', 'dp')): rc = np.average(B.get(f'mc{b[2:]}_{side}')[0], axis=0)
+    else: rc = c + EY
+    t = X @ ax; p_end = c + ax * t.min(); d_end = c + ax * t.max()
+    if np.linalg.norm(d_end - rc) < np.linalg.norm(p_end - rc): ax = -ax
+    t = (cen - c) @ ax; f = (t - t.min()) / max(np.ptp(t), 1e-9)
+    e = np.array([0, 0, 1.0 if side == 'R' else -1.0])
+    ant = EX - (EX @ ax) * ax; ant /= np.linalg.norm(ant); lat = np.cross(ax, ant); lat = lat if lat @ e > 0 else -lat
+    return dict(c=c, ax=ax, ant=ant, lat=lat, f=f)
+
+SECTORS = {'anterior': (1, 0), 'posterior': (-1, 0), 'lateral': (0, 1), 'medial': (0, -1),
+           'anterolateral': (1, 1), 'anteromedial': (1, -1), 'posterolateral': (-1, 1), 'posteromedial': (-1, -1)}
+
+def band_sector(B, bone, side, f0, f1, sector, width_deg=45.0, n=None):
+    """Surface facets with f in [f0, f1] whose outward normal points into the angular sector around the axis
+    (half-width width_deg); centroid (n=None) or n points split along f, proximal -> distal."""
+    fr = long_frame(B, bone, side); cen, nrm, ar = B.get(bone); a, l = SECTORS[sector]
+    d = a * fr['ant'] + l * fr['lat']; d /= np.linalg.norm(d)
+    nn = nrm - (nrm @ fr['ax'])[:, None] * fr['ax']; nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-12)
+    m = (fr['f'] >= f0) & (fr['f'] <= f1) & (nn @ d >= np.cos(np.radians(width_deg)))
+    if m.sum() == 0: raise LookupError(f'{bone}: no facets in f[{f0},{f1}] {sector}')
+    if n is None: return _cent(cen, ar, m, f'{bone}/{sector}')
+    edges = np.linspace(f0, f1, n + 1); pts = []
+    for i in range(n):
+        mm = m & (fr['f'] >= edges[i]) & (fr['f'] <= edges[i + 1])
+        if mm.any(): pts.append(np.average(cen[mm], axis=0, weights=ar[mm]))
+    if len(pts) < n: raise LookupError(f'{bone}: only {len(pts)}/{n} bins in {sector}')
+    return np.array(pts)
+
+def end_extreme(B, bone, side, which, direction, band=0.004):
+    """Facets within `band` of the extreme along `direction` (frame name or 'distal'/'proximal') at one end."""
+    fr = long_frame(B, bone, side); cen, nrm, ar = B.get(bone)
+    v = {'distal': fr['ax'], 'proximal': -fr['ax'], 'anterior': fr['ant'], 'posterior': -fr['ant'], 'lateral': fr['lat'], 'medial': -fr['lat']}[direction]
+    m = (fr['f'] > 0.8) if which == 'distal' else (fr['f'] < 0.2) if which == 'proximal' else np.ones(len(cen), bool)
+    s = cen @ v; mm = m & (s >= s[m].max() - band); return _cent(cen, ar, mm, f'{bone}/{which}/{direction}')
+
+def forearm_frame(B, bone, side):
+    """Forearm bones: lateral = from the ulna toward the radius at the elbow (true in any pronation), anterior =
+    side-signed lat x axis; f along the bone, proximal -> distal."""
+    fr = long_frame(B, bone, side); ax = fr['ax']
+    ru = np.average(B.get(f'radius_{side}')[0][long_frame(B, f'radius_{side}', side)['f'] < 0.15], axis=0) - \
+         np.average(B.get(f'ulna_{side}')[0][long_frame(B, f'ulna_{side}', side)['f'] < 0.15], axis=0)
+    lat = ru - (ru @ ax) * ax; lat /= np.linalg.norm(lat); ant = np.cross(lat, ax) * (1.0 if side == 'R' else -1.0)
+    if ant @ EX < 0 and False: ant = -ant
+    fr.update(lat=lat, ant=ant); return fr
+
+def _sector_pts(B, bone, fr, f0, f1, sector, n=None, width_deg=45.0):
+    cen, nrm, ar = B.get(bone); a, l = SECTORS[sector]; d = a * fr['ant'] + l * fr['lat']; d /= np.linalg.norm(d)
+    nn = nrm - (nrm @ fr['ax'])[:, None] * fr['ax']; nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-12)
+    m = (fr['f'] >= f0) & (fr['f'] <= f1) & (nn @ d >= np.cos(np.radians(width_deg)))
+    if m.sum() == 0: raise LookupError(f'{bone}: no facets f[{f0},{f1}] {sector}')
+    if n is None: return _cent(cen, ar, m, bone)
+    edges = np.linspace(f0, f1, n + 1); pts = []
+    for i in range(n):
+        mm = m & (fr['f'] >= edges[i]) & (fr['f'] <= edges[i + 1])
+        if mm.any(): pts.append(np.average(cen[mm], axis=0, weights=ar[mm]))
+    if len(pts) < n: raise LookupError(f'{bone}: {len(pts)}/{n} bins {sector}')
+    return np.array(pts)
+
+def _extreme(B, bone, fr, fsel, v, band=0.004):
+    cen, nrm, ar = B.get(bone); m = fsel(fr['f']); s = cen @ v; mm = m & (s >= s[m].max() - band); return _cent(cen, ar, mm, bone)
+
+# (bone kind, region) -> rule; series regions end with _a.._e and take the letter index
+LONG_RULES = {
+  'humerus': {
+    'deltoid_tuberosity': ('sec', 0.30, 0.42, 'anterolateral'), 'greater_tubercle_superior': ('sec', 0.00, 0.06, 'lateral'),
+    'greater_tubercle_middle': ('sec', 0.04, 0.10, 'posterolateral'), 'greater_tubercle_inferior': ('sec', 0.08, 0.14, 'posterolateral'),
+    'lesser_tubercle': ('sec', 0.05, 0.11, 'anteromedial'), 'medial_lip_intertubercular': ('sec', 0.12, 0.22, 'anteromedial'),
+    'groove_top': ('sec', 0.06, 0.12, 'anterior'), 'groove_bottom': ('sec', 0.18, 0.26, 'anterior'),
+    'anterior_mid': ('sec', 0.45, 0.55, 'anterior'), 'medial_mid': ('sec', 0.42, 0.55, 'medial'),
+    'anterior_distal': ('ser', 0.55, 0.88, 'anterior', 4), 'posterior_upper': ('ser', 0.12, 0.35, 'posterolateral', 3),
+    'posterior_lower': ('ser', 0.40, 0.82, 'posterior', 4), 'lateral_epicondyle': ('ext', 'distal', 'lateral'),
+    'medial_epicondyle': ('ext', 'distal', 'medial'), 'lateral_epicondyle_ceo': ('ext', 'distal', 'lateral'),
+    'medial_epicondyle_cfo': ('ext', 'distal', 'medial'), 'lateral_epicondyle_sup': ('sec', 0.84, 0.92, 'lateral'),
+    'lateral_supracondylar': ('sec', 0.70, 0.86, 'lateral'), 'lateral_supracondylar_lower': ('sec', 0.80, 0.90, 'lateral')},
+  'radius': {
+    'tuberosity': ('sec', 0.10, 0.20, 'medial'), 'proximal_shaft': ('sec', 0.15, 0.28, 'anterior'), 'proximal_lateral': ('sec', 0.15, 0.32, 'lateral'),
+    'mid_lateral': ('sec', 0.42, 0.58, 'lateral'), 'lateral_mid': ('sec', 0.42, 0.58, 'lateral'), 'distal_anterior': ('sec', 0.80, 0.92, 'anterior'),
+    'styloid': ('ext', 'distal', 'distal_lat'), 'anterior_mid': ('sec', 0.35, 0.60, 'anterior'), 'posterior_mid': ('sec', 0.35, 0.60, 'posterior'),
+    'distal_anterior_flexor': ('sec', 0.88, 0.96, 'anterior'), 'distal_dorsal_extensor': ('sec', 0.88, 0.96, 'posterior'),
+    'distal_lateral': ('sec', 0.86, 0.96, 'lateral'), 'dorsal_tubercle': ('sec', 0.90, 0.97, 'posterolateral')},
+  'ulna': {
+    'olecranon': ('ext', 'proximal', 'proximal'), 'olecranon_lateral': ('sec', 0.02, 0.09, 'lateral'), 'tuberosity_coronoid': ('sec', 0.06, 0.14, 'anterior'),
+    'supinator_crest': ('ser', 0.10, 0.25, 'lateral', 3), 'distal_anterior': ('ser', 0.74, 0.92, 'anterior', 3),
+    'anterior_mid': ('sec', 0.35, 0.60, 'anterior'), 'posterior_mid': ('sec', 0.35, 0.60, 'posterior'), 'posterior_distal': ('sec', 0.60, 0.80, 'posterior'),
+    'distal_dorsal': ('sec', 0.86, 0.96, 'posterior')},
+}
+
+def epicondyles(B, side):
+    """Distal humerus (f > 0.85): the widest direction perpendicular to the shaft axis (PCA of projected facets) is the
+    epicondylar axis; its two extreme facet groups are the epicondyles; lateral = the one nearer the radial head."""
+    h = f'humerus_{side}'; fr = long_frame(B, h, side); cen, nrm, ar = B.get(h); m = fr['f'] > 0.85
+    X = cen[m] - cen[m].mean(0); X = X - (X @ fr['ax'])[:, None] * fr['ax']; w, U = np.linalg.eigh(X.T @ X); u = U[:, -1]
+    s_ = cen[m] @ u; hi = cen[m][s_ >= s_.max() - 0.004].mean(0); lo = cen[m][s_ <= s_.min() + 0.004].mean(0)
+    rh = np.average(B.get(f'radius_{side}')[0], axis=0, weights=B.get(f'radius_{side}')[2])
+    rf = long_frame(B, f'radius_{side}', side); rh = np.average(B.get(f'radius_{side}')[0][rf['f'] < 0.1], axis=0)
+    return (hi, lo) if np.linalg.norm(hi - rh) < np.linalg.norm(lo - rh) else (lo, hi)
+
+def long_region(B, bone, region, side):
+    """Region point(s) on humerus / radius / ulna from LONG_RULES. Series regions (name_a..name_e) give the n-th
+    point of an n-point series split along the bone; others give one point."""
+    kind = bone.rsplit('_', 1)[0]; rules = LONG_RULES[kind]
+    base, idx = region, None
+    if region not in rules and region[-2] == '_' and region[-1] in 'abcde': base, idx = region[:-2], 'abcde'.index(region[-1])
+    if base not in rules: raise KeyError(f'no long-bone rule for {kind}/{region}')
+    r = rules[base]; fr = forearm_frame(B, bone, side) if kind in ('radius', 'ulna') else long_frame(B, bone, side)
+    if kind == 'humerus' and base == 'deltoid_tuberosity':
+        # V-shaped lateral tuberosity: three points across it, anterolateral -> lateral -> posterolateral, so the
+        # clavicular (anterior) to spinal (posterior) fibres keep their order on the insertion
+        return np.array([_sector_pts(B, bone, fr, 0.30, 0.40, sc, width_deg=25.0) for sc in ('anterolateral', 'lateral', 'posterolateral')])
+    if kind == 'humerus' and base in ('lateral_epicondyle', 'lateral_epicondyle_ceo', 'medial_epicondyle', 'medial_epicondyle_cfo'):
+        le, me = epicondyles(B, side); return le if base.startswith('lateral') else me
+    if r[0] == 'sec': return _sector_pts(B, bone, fr, r[1], r[2], r[3])
+    if r[0] == 'ser':
+        P = _sector_pts(B, bone, fr, r[1], r[2], r[3], n=r[4]); return P[idx] if idx is not None else P
+    sel = (lambda f: f > 0.8) if r[1] == 'distal' else (lambda f: f < 0.2)
+    v = {'lateral': fr['lat'], 'medial': -fr['lat'], 'proximal': -fr['ax'], 'distal_lat': unit_(fr['ax'] + fr['lat'])}[r[2]]
+    return _extreme(B, bone, fr, sel, v)
+
+def fit_sphere(P):
+    A = np.c_[2 * P, np.ones(len(P))]; b = (P ** 2).sum(1); x, *_ = np.linalg.lstsq(A, b, rcond=None)
+    c = x[:3]; return c, float(np.sqrt(x[3] + c @ c))
+
+def humeral_head_sphere(B, side):
+    """Least-squares sphere through the articular head: proximal facets (f < 0.12) facing medially/proximally."""
+    fr = long_frame(B, f'humerus_{side}', side); cen, nrm, ar = B.get(f'humerus_{side}')
+    m = (fr['f'] < 0.12) & (nrm @ unit_(-fr['lat'] - 0.5 * fr['ax']) > 0.3); return fit_sphere(cen[m])
+
+def elbow_cylinder(B, side):
+    """Cylinder for elbow wrapping: axis through both epicondyles, centre mid-way, radius = mean distance of distal
+    articular facets (f > 0.9, anterior/distal-facing) from the axis. Wrap sides: humerus anterior / posterior."""
+    fr = long_frame(B, f'humerus_{side}', side); h = f'humerus_{side}'
+    le, me = epicondyles(B, side)
+    a = unit_(le - me); cen, nrm, ar = B.get(h)
+    # articular part (trochlea + capitulum) = distal facets between the epicondyles, facing distally/anteriorly;
+    # the cylinder is fitted to them (centre on the epicondylar line through their mean, radius = median distance)
+    m = (fr['f'] > 0.9) & (nrm @ unit_(fr['ant'] + fr['ax']) > 0.3)
+    s_ = (cen - me) @ a; m &= (s_ > 0.2 * np.linalg.norm(le - me)) & (s_ < 0.8 * np.linalg.norm(le - me))
+    X0 = cen[m]; c0 = X0.mean(0)
+    def resid(c):
+        X = X0 - c; d = np.linalg.norm(X - (X @ a)[:, None] * a, axis=1); return d - d.mean()
+    from scipy.optimize import least_squares
+    q = np.linalg.svd(np.eye(3) - np.outer(a, a))[0][:, :2]
+    sol = least_squares(lambda z: resid(c0 + q @ z), np.zeros(2)); c = c0 + q @ sol.x
+    X = X0 - c; r = float(np.mean(np.linalg.norm(X - (X @ a)[:, None] * a, axis=1)))
+    return dict(centre=c, axis=a, radius=r, anterior=fr['ant'], posterior=-fr['ant'])
+
+def radius_cylinder(B, side):
+    fr = forearm_frame(B, f'radius_{side}', side); cen, nrm, ar = B.get(f'radius_{side}'); m = (fr['f'] > 0.15) & (fr['f'] < 0.45)
+    c = np.average(cen[m], axis=0, weights=ar[m]); X = cen[m] - c; r = float(np.percentile(np.linalg.norm(X - (X @ fr['ax'])[:, None] * fr['ax'], axis=1), 90))
+    return dict(centre=c, axis=fr['ax'], radius=r * 1.05, anterior=fr['ant'], posterior_lateral=unit_(-fr['ant'] + fr['lat']))
+
+def scapula_region(B, bone, region, side):
+    """Scapula / clavicle regions for the cuff, deltoid, arm and neck groups (series end in _a.._e)."""
+    e = np.array([0, 0, 1.0 if side == 'R' else -1.0]); cen, nrm, ar = B.get(bone); lat = cen @ e; y = cen[:, 1]; x = cen[:, 0]
+    base, idx = region, None
+    if region[-2] == '_' and region[-1] in 'abcde': base, idx = region[:-2], 'abcde'.index(region[-1])
+    def series(P, n):
+        if len(P) < n: raise LookupError(f'{bone}/{region}: {len(P)} < {n} bins')
+        return P[idx] if idx is not None else P
+    if bone.startswith('clavicle'):
+        if base == 'lateral_third':
+            m = (lat >= np.percentile(lat, 66)) & (nrm @ unit_(EY + EX) > 0.2); return series(_bins_extreme(cen[m], ar[m], lat[m], -y[m], 2, 0, 1, 'min'), 2)
+        if base == 'medial_third':
+            m = (lat <= np.percentile(lat, 33)) & (nrm @ EY > 0.4); return _cent(cen, ar, m, region)
+        raise KeyError(region)
+    ridge = _bins_extreme(cen, ar, lat, x, 8, 0.0, 1.0, 'min')                       # spine of the scapula, medial -> lateral
+    glen = lat >= lat.max() - 0.008                                                    # glenoid / lateral angle zone
+    def above_spine(m):
+        yr = np.interp(lat, ridge[:, 2] * e[2], ridge[:, 1]); return m & (y > yr + 0.004)
+    def below_spine(m):
+        yr = np.interp(lat, ridge[:, 2] * e[2], ridge[:, 1]); return m & (y < yr - 0.004)
+    post = nrm @ (-EX) > 0.4; ant = nrm @ EX > 0.4
+    if base == 'supraglenoid': return _cent(cen, ar, glen & (y >= y[glen].max() - 0.004), region)
+    if base == 'infraglenoid':
+        g = glen & (y <= y[glen].min() + 0.004); p = _cent(cen, ar, g, region); return p
+    if base == 'coracoid_tip': return _cent(cen, ar, x >= x.max() - 0.005, region)
+    if base == 'acromion': return series(ridge[-2:], 2)
+    if base == 'spine': return series(ridge[3:5], 2)
+    if base == 'supraspinous_fossa':
+        m = above_spine(post); return series(_bins_extreme(cen[m], ar[m], lat[m], x[m], 4, 0.0, 0.8, 'max', band=0.01), 4)
+    if base == 'infraspinous_fossa':
+        m = below_spine(post); return series(_bins_extreme(cen[m], ar[m], lat[m], x[m], 5, 0.0, 0.85, 'max', band=0.01), 5)
+    if base == 'subscapular_fossa':
+        m = ant & (lat < np.percentile(lat, 85)); return series(_bins_extreme(cen[m], ar[m], lat[m], -x[m], 5, 0.0, 1.0, 'max', band=0.01), 5)
+    if base == 'lateral_border_upper':
+        ig = scapula_region(B, bone, 'infraglenoid', side); ia = _cent(cen, ar, y <= y.min() + 0.005, 'inferior angle')
+        P = np.array([ig + f * (ia - ig) for f in (0.15, 0.3, 0.45)]); return series(np.array([snap_out(B, bone, p, 0.0) for p in P]), 3)
+    if base == 'inferior_angle':
+        m = y <= y.min() + 0.012; return series(_bins_extreme(cen[m], ar[m], lat[m], y[m], 3, 0, 1, 'min'), 3)
+    raise KeyError(f'no scapula rule for {region}')
+
+def any_region(B, bone, region, side):
+    """Dispatcher over all region rule families (spine, girdle, long bones, scapula/clavicle extras)."""
+    b = bone.rsplit('_', 1)[0] if bone not in ('sternum', 'skull') and not bone[:1] in 'CTL' else bone
+    if b in ('humerus', 'radius', 'ulna'): return long_region(B, bone, region, side)
+    if b in ('scapula', 'clavicle'):
+        try: return girdle_polyline(B, bone, region, side)
+        except KeyError: return scapula_region(B, bone, region, side)
+    if region in ('tp_anterior', 'tp_posterior', 'scalene_tubercle', 'upper_surface_posterior', 'outer_surface', 'mastoid',
+                  'superior_nuchal_lateral', 'mastoid_superior_nuchal', 'manubrium_anterior', 'medial_third'):
+        return neck_region(B, bone, region, side)
+    if b in ('sternum', 'skull') or (b.startswith('rib') and region.startswith('outer')): return girdle_polyline(B, bone, region, side)
+    return region_point(B, bone, region, side)
+
+def make_patch_any(B, k, half=0.0025):
+    """Patch for any key: a polyline as returned by the rule (>= 2 points) is used as is; a single point becomes a
+    3-point rung along the bone's long axis (long bones) or the side-lateral axis, after snapping onto the surface."""
+    bone, region, side = key_parts(k); bone = 'skull' if bone.startswith('occiput') else bone
+    p = np.asarray(any_region(B, bone, region, side), float)
+    if p.ndim == 2 and len(p) >= 2: return np.array([snap_out(B, bone, q) for q in p])
+    p = snap_out(B, bone, p.reshape(3)); b = bone.rsplit('_', 1)[0]
+    d = long_frame(B, bone, side)['ax'] if b in ('humerus', 'radius', 'ulna') else np.array([0, 0, 1.0 if side == 'R' else -1.0])
+    return p + np.linspace(-half, half, 3)[:, None] * d
+
+def cuff_rows(B, P, sp, side, sphere, wrap_dir, n=31):
+    """Static rows of a cuff/deltoid fan wrapped on the humeral-head sphere (wrap_param.wrap_path), index
+    parametrisation of the insertion as in wrapped_fan. Returns (R, n, 3)."""
+    import spine_param as S, wrap_param as W
+    from fan_param import _interp_polyline
+    I = np.asarray(P[S.key(*sp['insertion'], side)], float); R_ = len(sp['origins']); rows = []
+    for i, (ob, orr) in enumerate(sp['origins']):
+        o = np.asarray(P[S.key(ob, orr, side)], float).mean(0); q = _interp_polyline(I[None], i / (R_ - 1) if R_ > 1 else 0.5)[0]
+        rows.append(W.wrap_path(o, q, sphere[0], sphere[1], n, wrap_dir))
+    return np.array(rows)
+
+def cuff_sphere(B, P, sp, side, margin=0.001):
+    """Wrap sphere per fan (display): deltoid = sphere around the head centre enclosing the proximal humerus (f < 0.12,
+    head + tubercles) plus `margin`; cuff muscles = the articular-head sphere, its radius reduced if needed so that the
+    insertion (on the tubercles, adjacent to the head) lies `margin` outside it."""
+    import spine_param as S
+    c, r = humeral_head_sphere(B, side); fr = long_frame(B, f'humerus_{side}', side); cen = B.get(f'humerus_{side}')[0]
+    if sp['name'] == 'deltoid':
+        return c, float(np.linalg.norm(cen[fr['f'] < 0.12] - c, axis=1).max() + margin)
+    ends = [np.asarray(P[S.key(*sp['insertion'], side)], float)] + [np.asarray(P[S.key(b, rg, side)], float) for b, rg in sp['origins']]
+    dmin = min(np.linalg.norm(E - c, axis=1).min() for E in ends); return c, float(min(r, dmin - margin))
+
+def face_toward(B, bone, p, target, radius=0.010, thr=0.5, lift=0.001):
+    """Move an attachment point to the part of its neighbourhood (facets within `radius`) that faces the muscle:
+    area-weighted centroid of the facets whose outward normal points toward `target` (cos > thr), snapped and lifted.
+    Fibres leave a bone from the side facing the muscle belly; unchanged if no facet qualifies."""
+    cen, nrm, ar = B.get(bone); d = unit_(np.asarray(target, float) - p)
+    m = (np.linalg.norm(cen - p, axis=1) <= radius) & (nrm @ d > thr)
+    if not m.any(): return p
+    q = np.average(cen[m], axis=0, weights=ar[m]); return snap_out(B, bone, q, lift)
+
+def orient_fan_ends(B, P, sp, side):
+    """Fan origins face the insertion centroid; the insertion polyline faces the origins' centroid (face_toward)."""
+    import spine_param as S
+    ki = S.key(*sp['insertion'], side); I = np.asarray(P[ki], float); O = [S.key(b, r, side) for b, r in sp['origins']]
+    oc = np.mean([np.asarray(P[k], float).mean(0) for k in O], axis=0); ic = I.mean(0)
+    for (b, r), k in zip(sp['origins'], O):
+        bone = S.slot_of(b, side); bone = 'skull' if bone.startswith('occiput') else bone
+        Pk = np.asarray(P[k], float); sh = face_toward(B, bone, Pk.mean(0), ic) - Pk.mean(0); P[k] = Pk + sh
+    ib = S.slot_of(sp['insertion'][0], side); sh = face_toward(B, ib, ic, oc) - ic; P[ki] = I + sh
+    return P
+
+def neck_region(B, bone, region, side):
+    """Neck regions (neck_param FANS): cervical TP tubercles, rib I/II, mastoid and nuchal lines, manubrium."""
+    e = np.array([0, 0, 1.0 if side == 'R' else -1.0]); bone = 'skull' if bone.startswith(('skull', 'occiput')) else bone
+    cen, nrm, ar = B.get(bone); c = np.average(cen, axis=0, weights=ar); lat = (cen - c) @ e; x = cen[:, 0]; y = cen[:, 1]
+    if region in ('tp_anterior', 'tp_posterior'):
+        z = lat >= lat.max() - 0.006; xm = np.median(x[z])
+        return _cent(cen, ar, z & ((x >= xm) if region == 'tp_anterior' else (x < xm)), region)
+    if bone.startswith('rib1') and region in ('scalene_tubercle', 'upper_surface_posterior'):
+        up = nrm @ EY > 0.5; q = np.percentile(x[up], 60 if region == 'scalene_tubercle' else 40)
+        return _cent(cen, ar, up & ((x >= q) if region == 'scalene_tubercle' else (x <= q)), region)
+    if bone.startswith('rib2') and region == 'outer_surface': return _cent(cen, ar, lat >= lat.max() - 0.006, region)
+    if bone == 'skull':
+        postm = x < c[0]
+        if region == 'mastoid':
+            m = postm & (lat > 0.040); return _cent(cen, ar, m & (y <= y[m].min() + 0.006), region)
+        if region == 'superior_nuchal_lateral':
+            m = (nrm @ (-EX) > 0.5) & (lat > 0.025) & (lat < 0.045) & postm; return _cent(cen, ar, m & (x <= x[m].min() + 0.008), region)
+        if region == 'mastoid_superior_nuchal':
+            a = neck_region(B, bone, 'mastoid', side); b = neck_region(B, bone, 'superior_nuchal_lateral', side); return snap_out(B, 'skull', 0.5 * (a + b), 0.0)
+    if bone == 'sternum' and region == 'manubrium_anterior':
+        m = (nrm @ EX > 0.5) & (y >= np.percentile(y, 78)); return _cent(cen, ar, m, region)
+    if region in ('tp', 'spinous'): return region_point(B, bone, region, side)
+    if bone.startswith('clavicle'): return scapula_region(B, bone, region, side)
+    raise KeyError(f'no neck rule for {bone}/{region}')

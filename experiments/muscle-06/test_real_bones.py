@@ -115,3 +115,12 @@ class ExactIntervals(unittest.TestCase):                  # QA #8198650051 / Nor
         n, d, L = RB.deep_intervals(B, np.array([[-0.02, 0.0, 0.0], [0.02, 0.0, 0.0]]), ['L3'], {})
         self.assertEqual(n, 1); self.assertGreater(d, 8.0); self.assertAlmostEqual(L, 20.0, 0)
         self.assertEqual(RB.deep_intervals(B, np.array([[-0.02, 0.03, 0.0], [0.02, 0.03, 0.0]]), ['L3'], {})[0], 0)
+
+class Volumes(unittest.TestCase):
+    def test_pt_tri_dist_and_face_toward(self):
+        t = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0.]])
+        self.assertAlmostEqual(RB._pt_tri_dist(np.array([0.2, 0.2, 1.0]), t), 1.0)
+        self.assertAlmostEqual(RB._pt_tri_dist(np.array([1.0, 1.0, 0.0]), t), 0.5 ** 0.5)
+        B = FakeBones({'L3': TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01])})
+        q = RB.face_toward(B, 'L3', np.array([0.0, 0.0101, 0.0]), np.array([0.0, 0.0, 0.5]), radius=0.012)
+        self.assertGreater(q[2], 0.0099)                      # moved onto the face looking at the target (+z)
