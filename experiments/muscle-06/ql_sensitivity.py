@@ -33,7 +33,7 @@ def study(binding, patches, side, sigmas_m, n_trials=20, frames=(0, 113, 120, 13
     base = Q.span_profile(binding, patches, side, list(frames), reg, only=set(base_bands))['measured']
     dirs = directions(sorted(patches, key=str), n_trials, seed); res = {}
     for s in sigmas_m:
-        valid, dspan, rel, nb, n_inv, n_miss, empty = [], [], [], [], 0, 0, 0
+        valid, dspan, rel, nb, n_inv, n_miss, empty, incomplete = [], [], [], [], 0, 0, 0, 0
         for D in dirs:
             P = perturbed(patches, s, D, mode)
             bands, missing, invalid = Q.build_ql(binding, P, side, reg)
@@ -44,12 +44,14 @@ def study(binding, patches, side, sigmas_m, n_trials=20, frames=(0, 113, 120, 13
             for n, v in sp.items():
                 dspan.append(abs(v['rel_range_all'] - base[n]['rel_range_all']))
                 rel.append(dspan[-1] / max(base[n]['rel_range_all'], 1e-12))
-            nb.append(len(Q.neighbor_check(P, side, reg, tol_m=neighbor_tol_m)['problems']))
+            ncheck = Q.neighbor_check(P, side, reg, tol_m=neighbor_tol_m, built=set(bands))   # built object, conflicts only
+            nb.append(len(ncheck['problems'])); incomplete += (not ncheck['complete'])
         q = lambda a, p: float(np.percentile(a, p)) if a else None
         res[s] = dict(mode=mode, trials=n_trials, valid_fraction_mean=float(np.mean(valid)), valid_fraction_min=float(np.min(valid)),
                       invalid_bands_total=n_inv, missing_bands_total=n_miss, trials_with_empty_measurement=empty, measured_pairs=len(rel),
                       span_range_change_median=q(dspan, 50), span_range_change_p90=q(dspan, 90),
                       span_range_change_rel_median=q(rel, 50), span_range_change_rel_p90=q(rel, 90), span_range_change_rel_max=(max(rel) if rel else None),
-                      neighbor_problems_mean=float(np.mean(nb)), trials_with_neighbor_problem=float(np.mean(np.array(nb) > 0)))
+                      neighbor_problems_mean=float(np.mean(nb)), trials_with_neighbor_problem=float(np.mean(np.array(nb) > 0)),
+                      trials_neighbor_incomplete=incomplete)
     res['base_rel_range'] = {n: v['rel_range_all'] for n, v in base.items()}
     return res

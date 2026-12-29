@@ -88,7 +88,7 @@ NAMES_FILE_SHA = '01164078cc0134b900336dde6b02e32421f18eb6c5e803bef24ca482474de3
 NAMES_JOINED_SHA = '3a68d71fa4f5e08a1e3e3879de7ee1413955a368499a1c662ad1d71941958c75'  # sha256_names() of the same order (Nord #8151827076)
 
 def load_lead(path=LEAD_REGISTRY):
-    d = json.load(open(path, encoding='utf-8'))
+    with open(path, encoding='utf-8') as fh: d = json.load(fh)
     assert d['slot_names_sha256'] == NAMES_FILE_SHA and d['attachment'] == 'not_confirmed'
     return d
 
@@ -159,42 +159,53 @@ def span_profile(binding, patches, side, frames, registry=None, only=None):
         out['measured'][name] = dict(rel={int(f): float(L[f] / L[0] - 1) for f in frames}, rel_range_all=float(L.max() / L.min() - 1), ends=src)
     return out
 
-def effective_tp_keys(patches, side, registry=None):
-    """For each TP level, the patch keys that the built bands ACTUALLY use (band_ends), per region:
-    'upper' from lumbocostal_<L> (origin), 'lower' from iliolumbar_<L> (insertion); MLF/psoas are not band ends and
-    stay on their shared keys. Lead #8176720244: neighbour checks on shared keys miss conflicts between sub-patches."""
+def effective_tp_keys(patches, side, registry=None, built=None):
+    """For each TP level, the patch keys of the band ENDS, per region: 'upper' from lumbocostal_<L> (origin), 'lower'
+    from iliolumbar_<L> (insertion). built=None: every band whose both ends are present (declared/candidate view);
+    built=set of band names: only those bands (e.g. what build_ql actually built). A region with no qualifying end
+    gets an empty set. Lead #8176720244 / #8177435834."""
     d = registry or load_lead(); eff = {}
     for name, ba, ra, bb, rb in ql_bands(d, side):
         e = band_ends(name, ba, ra, bb, rb, side, patches)
+        use = e is not None and (built is None or name in built)
         for bone, reg, k in ((ba, ra, e[0] if e else None), (bb, rb, e[1] if e else None)):
             if bone in ('L1', 'L2', 'L3', 'L4', 'L5') and reg in ('upper', 'lower'):
                 eff.setdefault((bone, reg), set())
-                if k is not None: eff[(bone, reg)].add(k)
+                if use: eff[(bone, reg)].add(k)
     return eff
 
-def neighbor_check(patches, side, registry=None, faces=None, tol_m=1e-9, effective=True):
+def neighbor_check(patches, side, registry=None, faces=None, tol_m=1e-9, effective=True, built=None):
     """On each TP level the four regions (upper, lower, MLF, psoas) must be separate.
-    effective=True (default): 'upper'/'lower' are checked on the keys the bands actually use (per-band sub-patches
-    included, all of them); MLF/psoas on their shared keys. effective=False: shared keys only (legacy behaviour).
-    Point mode: polylines compared by segment-segment distance; 'interior_cross' is a problem, 'boundary_touch'
-    is reported separately as a note (distinct regions may share an edge). NOTE: with the default tol_m=1e-9 the
-    point mode only detects exact contact, which two 3D polylines almost never have; for real use set tol_m to the
-    mask resolution / registration uncertainty, or use face mode.
-    Face mode (faces given): shared face ids are an overlap; a missing or empty face set is UNKNOWN, never evidence
-    of separation. Returns dict(problems, notes, unknown, complete); complete=False whenever anything is UNKNOWN or
-    missing: then the problem list is a lower bound (a confirmed conflict is still reported), not a total."""
-    d = registry or load_lead(); out = dict(problems=[], notes=[], unknown=[], complete=True)
-    eff = effective_tp_keys(patches, side, d) if effective else {}
+    Modes:
+      effective=False: shared region keys only (legacy, 'declared regions').
+      effective=True, built=None ('candidate'): upper/lower on the ends of every band whose both ends exist; if a
+        region has no such end, its shared key is used and the result says so in notes.
+      effective=True, built=set(...) ('built object'): upper/lower ONLY on ends of the given built bands; a region
+        without a built end is UNKNOWN (no fallback to shared zones), so complete=False. Use the bands from build_ql.
+    MLF/psoas are not band ends and stay on their shared keys. Point mode uses segment-segment distance with tol_m
+    (default 1e-9 only detects exact contact; set it to the mask resolution / registration uncertainty), face mode
+    uses shared face ids; a missing or empty face set is UNKNOWN. Missing regions go to 'missing' (not 'problems').
+    Returns dict(mode, problems, notes, unknown, missing, complete); complete=False whenever anything is UNKNOWN or
+    missing: the problem list is then a lower bound (confirmed conflicts are kept), never a total."""
+    d = registry or load_lead()
+    mode = 'declared' if not effective else ('built' if built is not None else 'candidate')
+    out = dict(mode=mode, problems=[], notes=[], unknown=[], missing=[], complete=True)
+    eff = effective_tp_keys(patches, side, d, built) if effective else {}
     for nb in d['QL']['neighbors']:
         if nb['side'] != side: continue
         lvl, regs = nb['level'], nb['separate']
         keys = {}
         for r in regs:
-            ks = sorted(eff.get((lvl, r), set()), key=str) if (effective and r in ('upper', 'lower')) else []
-            if not ks: ks = [patch_key(lvl, r, side)]
+            if effective and r in ('upper', 'lower'):
+                ks = sorted(eff.get((lvl, r), set()), key=str)
+                if not ks:
+                    if mode == 'built':
+                        out['unknown'].append(f'{side} {lvl}: {r} has no built band end'); out['complete'] = False; keys[r] = []; continue
+                    ks = [patch_key(lvl, r, side)]; out['notes'].append(f'{side} {lvl}: {r} checked on its shared region (no band end)')
+            else:
+                ks = [patch_key(lvl, r, side)]
             keys[r] = [k for k in ks if k in patches]
-        miss = [r for r, ks in keys.items() if not ks]
-        if miss: out['problems'].append(f'{side} {lvl}: missing {miss}'); out['complete'] = False
+            if not keys[r]: out['missing'].append(f'{side} {lvl}: {r}'); out['complete'] = False
         for i, a in enumerate(regs):
             for b in regs[i + 1:]:
                 for ka in keys[a]:

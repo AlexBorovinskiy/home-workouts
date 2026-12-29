@@ -83,7 +83,7 @@ class T(unittest.TestCase):
         faces = {k: {i} for i, k in enumerate(synth_patches('L'))}; faces[('L2', 'psoas', 'L')] = {faces[('L2', 'upper', 'L')].copy().pop()}
         self.assertTrue(any('share' in p for p in Q.neighbor_check(synth_patches('L'), 'L', self.reg, faces)['problems']))
         miss = synth_patches('L'); del miss[('L4', 'psoas', 'L')]
-        self.assertTrue(any('missing' in p for p in Q.neighbor_check(miss, 'L', self.reg)['problems']))
+        r = Q.neighbor_check(miss, 'L', self.reg); self.assertTrue(r['missing']); self.assertFalse(r['complete'])
     def test_missing_patch_reported(self):
         p = synth_patches('L'); del p[('L3', 'upper', 'L')]
         bands, missing, invalid = Q.build_ql(self.b, p, 'L', self.reg)
@@ -204,7 +204,8 @@ class EffectiveNeighbors(unittest.TestCase):
         self.assertFalse(any('L3' in p and 'upper/lower' in p for p in eff['problems']), eff)
     def test_no_subpatches_same_as_legacy(self):
         P = synth_patches('L')
-        self.assertEqual(Q.neighbor_check(P, 'L', self.reg, tol_m=0.002), Q.neighbor_check(P, 'L', self.reg, tol_m=0.002, effective=False))
+        a = Q.neighbor_check(P, 'L', self.reg, tol_m=0.002); b = Q.neighbor_check(P, 'L', self.reg, tol_m=0.002, effective=False)
+        a.pop('mode'); b.pop('mode'); self.assertEqual(a, b)
     def test_partial_faces_unknown_but_conflict_kept(self):
         P = synth_patches('R'); P[('L3', 'lower', 'R', 'iliolumbar_L3')] = P[('L3', 'upper', 'R')].copy()
         faces = {k: {i} for i, k in enumerate(P)}
@@ -219,6 +220,36 @@ class EffectiveNeighbors(unittest.TestCase):
         eff = Q.effective_tp_keys(P, 'R', self.reg)
         self.assertEqual(eff[('L3', 'lower')], {('L3', 'lower', 'R', 'iliolumbar_L3')})
         self.assertEqual(eff[('L3', 'upper')], {('L3', 'upper', 'R')})
+
+class BuiltObjectNeighbors(unittest.TestCase):
+    """Lead #8177435834: the built object differs from declared regions."""
+    @classmethod
+    def setUpClass(cls):
+        cls.b = synth_binding(); global _B; _B = cls.b; cls.reg = Q.load_lead()
+    def test_missing_opposite_end_is_unknown_for_built(self):
+        P = synth_patches('R'); P[('L3', 'lower', 'R', 'iliolumbar_L3')] = P[('L3', 'lower', 'R')] + 0.0005
+        del P[('L3', 'lower', 'R')]; del P[('hip_R', 'crest')]          # iliolumbar_L* and iliocostal lose their crest end
+        bands, miss, inv = Q.build_ql(self.b, P, 'R', self.reg)
+        self.assertEqual(len(bands), 3)
+        r = Q.neighbor_check(P, 'R', self.reg, tol_m=0.002, built=set(bands))
+        self.assertEqual(r['mode'], 'built'); self.assertFalse(r['complete'])
+        self.assertTrue(any('L3: lower has no built band end' in u for u in r['unknown']))
+    def test_rejected_band_subpatch_not_counted_for_built(self):
+        P = synth_patches('R'); P[('L3', 'lower', 'R', 'iliolumbar_L3')] = P[('L3', 'upper', 'R')].copy()   # conflicting end
+        cand = Q.neighbor_check(P, 'R', self.reg, tol_m=0.002)
+        built_without = Q.neighbor_check(P, 'R', self.reg, tol_m=0.002, built={n for n, *_ in Q.ql_bands(self.reg, 'R')} - {'iliolumbar_L3'})
+        self.assertTrue(any('L3' in p and 'upper/lower' in p for p in cand['problems']))
+        self.assertFalse(any('L3' in p and 'upper/lower' in p for p in built_without['problems']))
+        self.assertFalse(built_without['complete'])
+    def test_missing_mlf_counts_separately(self):
+        P = synth_patches('R'); del P[('L3', 'MLF', 'R')]; P[('L3', 'lower', 'R', 'iliolumbar_L3')] = P[('L3', 'upper', 'R')].copy()
+        r = Q.neighbor_check(P, 'R', self.reg, tol_m=0.002)
+        self.assertEqual(len([p for p in r['problems'] if 'L3' in p]), 1)
+        self.assertEqual(r['missing'], ['R L3: MLF']); self.assertFalse(r['complete'])
+    def test_candidate_mode_notes_shared_fallback(self):
+        P = synth_patches('R'); del P[('hip_R', 'crest')]
+        r = Q.neighbor_check(P, 'R', self.reg, tol_m=0.002)
+        self.assertEqual(r['mode'], 'candidate'); self.assertTrue(any('shared region' in n for n in r['notes']))
 
 if __name__ == '__main__':
     unittest.main()
