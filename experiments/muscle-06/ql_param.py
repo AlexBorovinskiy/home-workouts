@@ -159,29 +159,54 @@ def span_profile(binding, patches, side, frames, registry=None, only=None):
         out['measured'][name] = dict(rel={int(f): float(L[f] / L[0] - 1) for f in frames}, rel_range_all=float(L.max() / L.min() - 1), ends=src)
     return out
 
-def neighbor_check(patches, side, registry=None, faces=None, tol_m=1e-9):
+def effective_tp_keys(patches, side, registry=None):
+    """For each TP level, the patch keys that the built bands ACTUALLY use (band_ends), per region:
+    'upper' from lumbocostal_<L> (origin), 'lower' from iliolumbar_<L> (insertion); MLF/psoas are not band ends and
+    stay on their shared keys. Lead #8176720244: neighbour checks on shared keys miss conflicts between sub-patches."""
+    d = registry or load_lead(); eff = {}
+    for name, ba, ra, bb, rb in ql_bands(d, side):
+        e = band_ends(name, ba, ra, bb, rb, side, patches)
+        for bone, reg, k in ((ba, ra, e[0] if e else None), (bb, rb, e[1] if e else None)):
+            if bone in ('L1', 'L2', 'L3', 'L4', 'L5') and reg in ('upper', 'lower'):
+                eff.setdefault((bone, reg), set())
+                if k is not None: eff[(bone, reg)].add(k)
+    return eff
+
+def neighbor_check(patches, side, registry=None, faces=None, tol_m=1e-9, effective=True):
     """On each TP level the four regions (upper, lower, MLF, psoas) must be separate.
+    effective=True (default): 'upper'/'lower' are checked on the keys the bands actually use (per-band sub-patches
+    included, all of them); MLF/psoas on their shared keys. effective=False: shared keys only (legacy behaviour).
     Point mode: polylines compared by segment-segment distance; 'interior_cross' is a problem, 'boundary_touch'
     is reported separately as a note (distinct regions may share an edge). NOTE: with the default tol_m=1e-9 the
     point mode only detects exact contact, which two 3D polylines almost never have; for real use set tol_m to the
-    mask resolution / registration uncertainty, or use face mode (ql_sensitivity.py shows the difference). Face mode (faces given): shared face
-    ids are an overlap; a missing or empty face set is UNKNOWN, never evidence of separation.
-    Returns dict(problems=[...], notes=[...], unknown=[...]); a missing region is reported, never filled in."""
-    d = registry or load_lead(); out = dict(problems=[], notes=[], unknown=[])
+    mask resolution / registration uncertainty, or use face mode.
+    Face mode (faces given): shared face ids are an overlap; a missing or empty face set is UNKNOWN, never evidence
+    of separation. Returns dict(problems, notes, unknown, complete); complete=False whenever anything is UNKNOWN or
+    missing: then the problem list is a lower bound (a confirmed conflict is still reported), not a total."""
+    d = registry or load_lead(); out = dict(problems=[], notes=[], unknown=[], complete=True)
+    eff = effective_tp_keys(patches, side, d) if effective else {}
     for nb in d['QL']['neighbors']:
         if nb['side'] != side: continue
         lvl, regs = nb['level'], nb['separate']
-        keys = {r: patch_key(lvl, r, side) for r in regs}
-        miss = [r for r, k in keys.items() if k not in patches]
-        if miss: out['problems'].append(f'{side} {lvl}: missing {miss}'); continue
+        keys = {}
+        for r in regs:
+            ks = sorted(eff.get((lvl, r), set()), key=str) if (effective and r in ('upper', 'lower')) else []
+            if not ks: ks = [patch_key(lvl, r, side)]
+            keys[r] = [k for k in ks if k in patches]
+        miss = [r for r, ks in keys.items() if not ks]
+        if miss: out['problems'].append(f'{side} {lvl}: missing {miss}'); out['complete'] = False
         for i, a in enumerate(regs):
             for b in regs[i + 1:]:
-                if faces is not None:
-                    fa, fb = faces.get(keys[a]), faces.get(keys[b])
-                    if not fa or not fb: out['unknown'].append(f'{side} {lvl}: {a}/{b} face set missing/empty'); continue
-                    if fa & fb: out['problems'].append(f'{side} {lvl}: {a}/{b} share {len(fa & fb)} faces')
-                    continue
-                dist, kind = GC.polyline_separation(np.asarray(patches[keys[a]], float), np.asarray(patches[keys[b]], float), tol_m)
-                if kind == 'interior_cross': out['problems'].append(f'{side} {lvl}: {a}/{b} cross')
-                elif kind == 'boundary_touch': out['notes'].append(f'{side} {lvl}: {a}/{b} touch at boundary')
+                for ka in keys[a]:
+                    for kb in keys[b]:
+                        sub = lambda k: k[-1] if len(k) == 4 else 'shared'
+                        tag = f'{side} {lvl}: {a}/{b}' + ('' if len(ka) < 4 and len(kb) < 4 else f' [{sub(ka)}|{sub(kb)}]')
+                        if faces is not None:
+                            fa, fb = faces.get(ka), faces.get(kb)
+                            if not fa or not fb: out['unknown'].append(tag + ' face set missing/empty'); out['complete'] = False; continue
+                            if fa & fb: out['problems'].append(f'{tag} share {len(fa & fb)} faces')
+                            continue
+                        dist, kind = GC.polyline_separation(np.asarray(patches[ka], float), np.asarray(patches[kb], float), tol_m)
+                        if kind == 'interior_cross': out['problems'].append(f'{tag} cross')
+                        elif kind == 'boundary_touch': out['notes'].append(f'{tag} touch at boundary')
     return out

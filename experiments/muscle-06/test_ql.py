@@ -183,5 +183,42 @@ class SubpatchConsistency(unittest.TestCase):
         sp = Q.span_profile(self.b, synth_patches('R'), 'R', FRAMES, self.reg, only={'iliocostal'})
         self.assertEqual(list(sp['measured']), ['iliocostal']); self.assertEqual(len(sp['skipped']), 6)
 
+class EffectiveNeighbors(unittest.TestCase):
+    """Lead #8176720244 / Nord #8177011087: neighbour checks must use the ends the bands actually use."""
+    @classmethod
+    def setUpClass(cls):
+        cls.b = synth_binding(); global _B; _B = cls.b; cls.reg = Q.load_lead()
+    def test_conflict_between_subpatches_found(self):
+        P = synth_patches('R'); P[('L3', 'lower', 'R', 'iliolumbar_L3')] = P[('L3', 'upper', 'R')].copy()
+        legacy = Q.neighbor_check(P, 'R', self.reg, tol_m=0.002, effective=False)
+        eff = Q.neighbor_check(P, 'R', self.reg, tol_m=0.002)
+        self.assertEqual(legacy['problems'], [])
+        self.assertTrue(any('L3' in p and 'upper/lower' in p for p in eff['problems']), eff)
+        self.assertTrue(eff['complete'])
+    def test_overlapping_unused_shared_regions_not_a_conflict(self):
+        P = synth_patches('R'); P[('L3', 'lower', 'R')] = P[('L3', 'upper', 'R')].copy()   # shared regions collide
+        P[('L3', 'lower', 'R', 'iliolumbar_L3')] = synth_patches('R')[('L3', 'lower', 'R')].copy()   # but the band uses a separate end
+        legacy = Q.neighbor_check(P, 'R', self.reg, tol_m=0.002, effective=False)
+        eff = Q.neighbor_check(P, 'R', self.reg, tol_m=0.002)
+        self.assertTrue(any('L3' in p for p in legacy['problems']))
+        self.assertFalse(any('L3' in p and 'upper/lower' in p for p in eff['problems']), eff)
+    def test_no_subpatches_same_as_legacy(self):
+        P = synth_patches('L')
+        self.assertEqual(Q.neighbor_check(P, 'L', self.reg, tol_m=0.002), Q.neighbor_check(P, 'L', self.reg, tol_m=0.002, effective=False))
+    def test_partial_faces_unknown_but_conflict_kept(self):
+        P = synth_patches('R'); P[('L3', 'lower', 'R', 'iliolumbar_L3')] = P[('L3', 'upper', 'R')].copy()
+        faces = {k: {i} for i, k in enumerate(P)}
+        faces[('L3', 'lower', 'R', 'iliolumbar_L3')] = set(faces[('L3', 'upper', 'R')])   # confirmed shared face
+        del faces[('L4', 'psoas', 'R')]                                                    # unknown elsewhere
+        out = Q.neighbor_check(P, 'R', self.reg, faces=faces)
+        self.assertFalse(out['complete'])
+        self.assertTrue(any('L4' in u for u in out['unknown']))
+        self.assertTrue(any('L3' in p and 'share' in p for p in out['problems']))
+    def test_effective_keys_report(self):
+        P = synth_patches('R'); P[('L3', 'lower', 'R', 'iliolumbar_L3')] = P[('L3', 'lower', 'R')] + 0.001
+        eff = Q.effective_tp_keys(P, 'R', self.reg)
+        self.assertEqual(eff[('L3', 'lower')], {('L3', 'lower', 'R', 'iliolumbar_L3')})
+        self.assertEqual(eff[('L3', 'upper')], {('L3', 'upper', 'R')})
+
 if __name__ == '__main__':
     unittest.main()
