@@ -1545,7 +1545,9 @@ def shell_diagnostics(V, F, fold_cos=-0.9, chunk=400):
     edge^2); folded edges (the two faces on an edge have normals with cos < fold_cos: they lie (nearly) on top of each
     other - a positive-area overlap of incident faces that the row-normal fold test can miss); and self-intersections
     (edge of one face through the interior of a non-incident face, chunked Moller-Trumbore). Diagnostics, not a
-    proof of embedding: coplanar overlaps of faces sharing only a vertex are not detected."""
+    proof of embedding: coplanar overlaps of faces sharing only a vertex are not detected, the fold test is an angle
+    heuristic, and the intersection test uses an absolute determinant epsilon (Nord #8229779652) - an exact
+    area-overlap comparator is still missing. HEURISTIC warnings, not an exact clearance or embedding certificate."""
     import geom_checks as GC
     a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]; n = np.cross(b - a, c - a); ar = np.linalg.norm(n, axis=1)
     L2 = np.maximum.reduce([np.einsum('ij,ij->i', b - a, b - a), np.einsum('ij,ij->i', c - b, c - b), np.einsum('ij,ij->i', a - c, a - c)])
@@ -1561,3 +1563,23 @@ def shell_diagnostics(V, F, fold_cos=-0.9, chunk=400):
         Ec = Eu[k0:k0 + chunk]; h = GC._edge_tri_hits(V, Ec, V, F)
         shared = (Ec[:, None, 0:1] == F[None]).any(-1) | (Ec[:, None, 1:2] == F[None]).any(-1); hits += int((h & ~shared).sum())
     return dict(degenerate_faces=int(degenerate.sum()), folded_edges=int(folded), self_hits=int(hits))
+
+def closest_face(B, bone, p, tie_tol=1e-12):
+    """True closest triangle(s) of the bone surface to p (Anatomy #8228546614, Nord #8229779652): the same globally
+    bounded shortlist as surface_dist, then argmin of the exact point-triangle distance. Returns dict(face (lowest ID
+    among ties), ties (all IDs within tie_tol), distance_m to THAT face, closest point, barycentric (w0, w1, w2))."""
+    tris, kd, rmax = _bone_tris(B, bone); p = np.asarray(p, float)
+    _, idx = kd.query(p, k=min(8, len(tris))); best = pt_tris_dist(p, tris[np.atleast_1d(idx)]).min()
+    cand = np.array(kd.query_ball_point(p, best + rmax)); d = pt_tris_dist(p, tris[cand]); dm = d.min()
+    ties = np.sort(cand[d <= dm + tie_tol]); f = int(ties[0]); a, b, c = tris[f]
+    # closest point on that triangle: minimise over the barycentric simplex via the same edge/plane cases
+    n = np.cross(b - a, c - a); nn = np.linalg.norm(n); cands = []
+    if nn > 0:
+        q = p - ((p - a) @ (n / nn)) * (n / nn); T = np.array([b - a, c - a]).T
+        w12, *_ = np.linalg.lstsq(T, q - a, rcond=None); w = np.array([1 - w12.sum(), w12[0], w12[1]])
+        if np.all(w >= -1e-12): cands.append((np.linalg.norm(p - q), q, np.clip(w, 0, 1) / np.clip(w, 0, 1).sum()))
+    for (u, v, iu, iv) in ((a, b, 0, 1), (b, c, 1, 2), (c, a, 2, 0)):
+        e = v - u; t = float(np.clip((p - u) @ e / max(e @ e, 1e-300), 0, 1)); q = u + t * e; w = np.zeros(3); w[iu] = 1 - t; w[iv] = t
+        cands.append((np.linalg.norm(p - q), q, w))
+    dist, q, w = min(cands, key=lambda x: x[0])
+    return dict(face=f, ties=[int(x) for x in ties], distance_m=float(dist), closest=q.tolist(), barycentric=[float(x) for x in w])

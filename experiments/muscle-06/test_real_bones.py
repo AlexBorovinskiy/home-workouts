@@ -282,3 +282,14 @@ class Shell(unittest.TestCase):                           # Nord #8226633276
         self.assertGreater(RB.shell_diagnostics(V2, np.array([[0, 1, 2], [3, 4, 5]]))['self_hits'], 0)
         Vok = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0.1]], float)
         d = RB.shell_diagnostics(Vok, np.array([[0, 1, 2], [1, 3, 2]])); self.assertEqual((d['folded_edges'], d['self_hits'], d['degenerate_faces']), (0, 0, 0))
+
+class Provenance(unittest.TestCase):                      # Anatomy #8228546614
+    def test_closest_face_is_the_true_nearest(self):
+        from scipy.spatial import cKDTree
+        lo, hi = np.array([-0.05, -0.05, 0.0]), np.array([0.05, 0.05, 0.02]); t = TB.box(lo, hi)   # thin slab, 12 faces
+        B = FakeBones({'L3': t}); c = t.mean(1); B._tris = {'L3': (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))}
+        for x, y in ((0.01, 0.02), (-0.03, 0.04), (0.0, 0.0)):
+            p = np.array([x, y, 0.02]); r = RB.closest_face(B, 'L3', p)
+            self.assertAlmostEqual(r['distance_m'], 0.0, 12); self.assertAlmostEqual(abs(t[r['face']][:, 2] - 0.02).max(), 0.0, 12)  # a top face
+            self.assertAlmostEqual(sum(r['barycentric']), 1.0, 9)
+            self.assertTrue(np.allclose(np.asarray(r['barycentric']) @ t[r['face']], r['closest'], atol=1e-12))

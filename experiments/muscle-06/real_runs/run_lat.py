@@ -22,10 +22,13 @@ for side in sys.argv[1]:
         recs = []
         for i, (ob, orr) in enumerate(sp['origins']):
             for col, (bn, rg, role) in ((0, (S.slot_of(ob, side), orr, roles[i])), (S2.shape[1] - 1, (S.slot_of(*sp['insertion'][:1], side), sp['insertion'][1], 'A-humeral-groove-interpolated'))):
-                cen_, nrm_, ar_ = B.get(bn); fid = int(np.argmin(np.linalg.norm(cen_ - S2[i, col], axis=1)))
+                cen_, nrm_, ar_ = B.get(bn); fid = int(np.argmin(np.linalg.norm(cen_ - S2[i, col], axis=1))); cf = RB.closest_face(B, bn, S2[i, col])
                 recs.append(dict(row=i, col=col, flat=int(i * S2.shape[1] + col), side=side, bone=bn, region=rg, role=role,
                                  S0=S0[i, col].tolist(), S1=S1[i, col].tolist(), S2=S2[i, col].tolist(), inner_layer_equals_S2=True,
-                                 mesh_sha256=B.sha.get(bn), nearest_face=fid, surface_residual_mm=float(RB.surface_dist(B, bn, S2[i, col][None])[0] * 1e3),
+                                 mesh_sha256=B.sha.get(bn), nearest_centroid_face=fid, closest_face=cf['face'], closest_face_ties=cf['ties'],
+                                 closest_point=cf['closest'], barycentric=cf['barycentric'], distance_to_closest_face_mm=cf['distance_m'] * 1e3,
+                                 surface_residual_mm=float(RB.surface_dist(B, bn, S2[i, col][None])[0] * 1e3),
+                                 transform='reference world = donorToReference(donor STL mm*1e-3); identity rig track in donor pose; units m',
                                  frozen=bool(np.min(np.linalg.norm(ex_all - S1[i, col], axis=1)) <= 0.006), disp_S1_S2_mm=float(np.linalg.norm(S2[i, col] - S1[i, col]) * 1e3)))
         json.dump(recs, open(os.environ.get('OUT_DIR', '.') + f'/lat_endpoints_{side}_{hn}.json', 'w'), indent=1)
         ep = dict(endpoints=len(recs), frozen=sum(r_['frozen'] for r_ in recs), max_disp_mm=round(max(r_['disp_S1_S2_mm'] for r_ in recs), 3),
