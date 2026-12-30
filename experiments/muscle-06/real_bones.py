@@ -1253,3 +1253,94 @@ def slab_deep_edges(B, V, F, bones, own, depth=0.002, excl_r=0.006):
         r = polyline_deep(B, np.array([A[i], Bp[i]]), bones, own, depth, excl_r)
         if r['deep_len_mm'] > 0: hit += 1; peak = max(peak, r['peak_mm'])
     return hit, len(E), peak
+
+# ---- v3.2: globally exact surface distance and orientation-independent integration (QA #8205982545) -------------
+def pt_tris_dist(p, T):
+    """Exact distances from point p to triangles T (n, 3, 3), vectorised closest-point (Ericson)."""
+    a, b, c = T[:, 0], T[:, 1], T[:, 2]; ab, ac, ap = b - a, c - a, p - a
+    d1, d2 = np.einsum('ij,ij->i', ab, ap), np.einsum('ij,ij->i', ac, ap); bp = p - b
+    d3, d4 = np.einsum('ij,ij->i', ab, bp), np.einsum('ij,ij->i', ac, bp); cp = p - c
+    d5, d6 = np.einsum('ij,ij->i', ab, cp), np.einsum('ij,ij->i', ac, cp)
+    va, vb, vc = d3 * d6 - d5 * d4, d5 * d2 - d1 * d6, d1 * d4 - d3 * d2
+    den = va + vb + vc; den = np.where(np.abs(den) > 1e-30, den, 1e-30)
+    q = a + ab * (vb / den)[:, None] + ac * (vc / den)[:, None]                 # interior
+    with np.errstate(divide='ignore', invalid='ignore'):
+        e_ab = a + ab * np.nan_to_num(d1 / (d1 - d3))[:, None]; e_ac = a + ac * np.nan_to_num(d2 / (d2 - d6))[:, None]
+        w = np.nan_to_num((d4 - d3) / ((d4 - d3) + (d5 - d6))); e_bc = b + (c - b) * w[:, None]
+    m_ac = (vb <= 0) & (d2 >= 0) & (d6 <= 0); q = np.where(m_ac[:, None], e_ac, q)
+    m_bc = (va <= 0) & ((d4 - d3) >= 0) & ((d5 - d6) >= 0); q = np.where(m_bc[:, None], e_bc, q)
+    m_ab = (vc <= 0) & (d1 >= 0) & (d3 <= 0); q = np.where(m_ab[:, None], e_ab, q)
+    q = np.where(((d6 >= 0) & (d5 <= d6))[:, None], c, q); q = np.where(((d3 >= 0) & (d4 <= d3))[:, None], b, q)
+    q = np.where(((d1 <= 0) & (d2 <= 0))[:, None], a, q)
+    return np.linalg.norm(p - q, axis=1)
+
+def surface_dist(B, bone, P_):
+    """Globally exact distance to the bone surface: shortlist by KD nearest centroids, then ALL triangles whose
+    centroid lies within (best + largest centroid radius) are refined exactly - a bound, not a fixed k."""
+    tris, kd, rmax = _bone_tris(B, bone); out = np.empty(len(P_))
+    for i, p in enumerate(np.atleast_2d(P_)):
+        _, idx = kd.query(p, k=min(8, len(tris))); best = pt_tris_dist(p, tris[np.atleast_1d(idx)]).min()
+        cand = kd.query_ball_point(p, best + rmax); out[i] = pt_tris_dist(p, tris[cand]).min() if cand else best
+    return out
+
+def polyline_deep(B, pts, bones, own, depth=0.002, excl_r=0.006, step=0.00025):
+    """v3.2. Polyline as one curve in arc length; spans between all surface crossings (nodes included, deduplicated),
+    each classified by its midpoint (ray majority); inside spans merged across nodes. Each inside span is split into
+    n EQUAL cells (the same cells in either direction); depth is the globally exact surface distance at each cell's
+    midpoint (deep) and at the cell ends (to detect sub-cell straddling). Cells whose midpoint is > depth and outside
+    every own-anchor ball count as deep; cells with an end > depth but midpoint <= depth count as UNKNOWN.
+    Returns dict(components, deep_len_mm, unknown_len_mm, peak_mm, inside_len_mm)."""
+    pts = np.asarray(pts, float); seg = np.linalg.norm(np.diff(pts, axis=0), axis=1); s_cum = np.r_[0, np.cumsum(seg)]
+    tot = dict(components=0, deep_len_mm=0.0, unknown_len_mm=0.0, peak_mm=0.0, inside_len_mm=0.0)
+    def at(s):
+        j = min(int(np.searchsorted(s_cum, s, 'right') - 1), len(seg) - 1); return pts[j] + (s - s_cum[j]) / max(seg[j], 1e-15) * (pts[j + 1] - pts[j])
+    for bone in bones:
+        tris, kd, rmax = _bone_tris(B, bone); ex = np.array(own.get(bone, []), float).reshape(-1, 3); ev = []
+        for j, (a, b) in enumerate(zip(pts[:-1], pts[1:])):
+            L = seg[j]
+            if L <= 0: continue
+            cand = kd.query_ball_point(0.5 * (a + b), 0.5 * L + rmax)
+            if not cand: continue
+            T = tris[cand]; v0, e1, e2 = T[:, 0], T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]; d = b - a
+            pv = np.cross(np.broadcast_to(d, e2.shape), e2); det = np.einsum('tc,tc->t', pv, e1); ok = np.abs(det) > 1e-15
+            inv = np.where(ok, 1 / np.where(ok, det, 1), 0); tv = a - v0; u = np.einsum('tc,tc->t', tv, pv) * inv
+            q = np.cross(tv, e1); v = np.einsum('c,tc->t', d, q) * inv; t = np.einsum('tc,tc->t', e2, q) * inv; tol = 1e-9
+            h = ok & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol) & (t >= -1e-9) & (t <= 1 + 1e-9)
+            ev.extend(list(s_cum[j] + np.clip(t[h], 0, 1) * L))
+        ev = np.unique(np.round(np.array(ev), 9)) if ev else np.array([])
+        cuts = np.r_[0.0, ev[(ev > 1e-9) & (ev < s_cum[-1] - 1e-9)], s_cum[-1]]
+        mids = np.array([at(0.5 * (x + y)) for x, y in zip(cuts[:-1], cuts[1:])])
+        lo, hi = tris.reshape(-1, 3).min(0), tris.reshape(-1, 3).max(0); box = (mids >= lo).all(1) & (mids <= hi).all(1)
+        ins = np.zeros(len(mids), bool)
+        if box.any(): ins[box] = ray_inside(B, mids[box], bone)
+        prev_deep = False
+        for (x, y), inside_ in zip(zip(cuts[:-1], cuts[1:]), ins):
+            if not inside_: prev_deep = False; continue
+            tot['inside_len_mm'] += (y - x) * 1e3
+            n = max(1, int(np.ceil((y - x) / step))); edges = np.linspace(x, y, n + 1); cm = 0.5 * (edges[:-1] + edges[1:])
+            Pm = np.array([at(s) for s in cm]); Pe = np.array([at(s) for s in edges])
+            dm = surface_dist(B, bone, Pm); de = surface_dist(B, bone, Pe)
+            keep = np.ones(n, bool) if not len(ex) else (np.min(np.linalg.norm(Pm[:, None] - ex[None], axis=-1), axis=1) > excl_r)
+            deep = (dm > depth) & keep; unk = (~deep) & keep & (np.maximum(de[:-1], de[1:]) > depth); cl = (y - x) / n
+            tot['deep_len_mm'] += float(deep.sum() * cl * 1e3); tot['unknown_len_mm'] += float(unk.sum() * cl * 1e3)
+            if deep.any(): tot['peak_mm'] = max(tot['peak_mm'], float(dm[deep].max() * 1e3))
+            runs = int(deep[0]) + int(((~deep[:-1]) & deep[1:]).sum())
+            if prev_deep and deep[0]: runs -= 1
+            tot['components'] += runs; prev_deep = bool(deep[-1])
+    for k_ in ('deep_len_mm', 'unknown_len_mm', 'peak_mm', 'inside_len_mm'): tot[k_] = round(float(tot[k_]), 3)
+    return tot
+
+def slab_deep_edges(B, V, F, bones, own, depth=0.002, excl_r=0.006):
+    """v3.2: volume edges with deep length > 0 (hit) or only UNKNOWN length (reported separately).
+    Returns (edges hit, edges, peak mm) and stores the unknown count in slab_deep_edges.last_unknown."""
+    E = mesh_edges(F); A, Bp = V[E[:, 0]], V[E[:, 1]]; M = 0.5 * (A + Bp); hl = 0.5 * np.linalg.norm(Bp - A, axis=1)
+    near = np.zeros(len(E), bool)
+    for bone in bones:
+        tris, kd, rmax = _bone_tris(B, bone); d, _ = kd.query(M); near |= d <= hl + rmax + 0.001
+    hit, unk, peak = 0, 0, 0.0
+    for i in np.nonzero(near)[0]:
+        r = polyline_deep(B, np.array([A[i], Bp[i]]), bones, own, depth, excl_r)
+        if r['deep_len_mm'] > 0: hit += 1; peak = max(peak, r['peak_mm'])
+        elif r['unknown_len_mm'] > 0: unk += 1
+    slab_deep_edges.last_unknown = unk
+    return hit, len(E), peak

@@ -136,12 +136,32 @@ class RobustPolyline(unittest.TestCase):                  # v3.1: QA #8200191838
             P = np.array([[-0.02 + 0.04 * k / n, 0.0, 0.0] for k in range(n + 1)])
             for Q in (P, P[::-1]):
                 r = RB.polyline_deep(B, Q, ['L3'], {})
-                self.assertEqual(r['components'], 1); self.assertAlmostEqual(r['deep_len_mm'], 16.0, 1); self.assertAlmostEqual(r['peak_mm'], 10.0, 1)
+                self.assertEqual(r['components'], 1); self.assertLessEqual(abs(r['deep_len_mm'] - 16.0), 0.26); self.assertLessEqual(abs(r['peak_mm'] - 10.0), 0.26)   # one 0.25 mm cell
     def test_anchor_balls_subtracted_pointwise(self):
         B = self._B(); own = {'L3': [np.array([-0.01, 0, 0]), np.array([0.01, 0, 0])]}
         r = RB.polyline_deep(B, np.array([[-0.02, 0, 0], [0.02, 0, 0]]), ['L3'], own)
-        self.assertAlmostEqual(r['deep_len_mm'], 8.0, 1)          # 16 mm deep part minus 4 mm inside each 6 mm ball
+        self.assertLessEqual(abs(r['deep_len_mm'] - 8.0), 0.26)   # 16 mm deep part minus 4 mm inside each 6 mm ball
     def test_tangent_and_clear(self):
         B = self._B()
         self.assertEqual(RB.polyline_deep(B, np.array([[-0.02, 0.01, 0.0], [0.02, 0.01, 0.0]]), ['L3'], {})['deep_len_mm'], 0.0)
         self.assertEqual(RB.polyline_deep(B, np.array([[-0.02, 0.03, 0.0], [0.02, 0.03, 0.0]]), ['L3'], {})['inside_len_mm'], 0.0)
+
+class GlobalDistance(unittest.TestCase):                  # v3.2: QA #8205982545
+    def _mk(self, t):
+        from scipy.spatial import cKDTree
+        B = FakeBones({'L3': TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01])}); B.d = {'L3': RB.BL.facets(t)}; B.get = lambda b: B.d[b]
+        c = t.mean(1); B._tris = {'L3': (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))}; return B
+    def test_uneven_tessellation_no_false_deep(self):
+        box = TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01]); hi = [6, 7]
+        coarse = np.concatenate([TB.refine(np.delete(box, hi, axis=0), 4), box[hi]])
+        B = self._mk(coarse)
+        for z in (-0.005, 0.0, 0.004):
+            self.assertEqual(RB.polyline_deep(B, np.array([[-0.02, 0.0085, z], [0.02, 0.0085, z]]), ['L3'], {})['deep_len_mm'], 0.0)
+        p = np.array([0.003, 0.0085, 0.002]); self.assertAlmostEqual(RB.surface_dist(B, 'L3', p[None])[0], 0.0015, 6)
+    def test_reversal_identical_and_unknown_flag(self):
+        B = self._mk(TB.refine(TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01]), 4))
+        for a, b in (([0.0, 0.0079, 0.0], [0.0, 0.0081, 0.0]), ([-0.02, 0.0, 0.0], [0.0075, 0.0, 0.0]), ([-0.02, 0.003, 0.001], [0.004, -0.002, 0.0])):
+            a, b = np.array(a), np.array(b)
+            self.assertEqual(RB.polyline_deep(B, np.array([a, b]), ['L3'], {}), RB.polyline_deep(B, np.array([b, a]), ['L3'], {}))
+        r = RB.polyline_deep(B, np.array([[0.0, 0.0079, 0.0], [0.0, 0.0081, 0.0]]), ['L3'], {})
+        self.assertEqual(r['deep_len_mm'], 0.0); self.assertGreater(r['unknown_len_mm'], 0.0)
