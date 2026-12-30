@@ -162,7 +162,8 @@ class GlobalDistance(unittest.TestCase):                  # v3.2: QA #8205982545
         B = self._mk(TB.refine(TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01]), 4))
         for a, b in (([0.0, 0.0079, 0.0], [0.0, 0.0081, 0.0]), ([-0.02, 0.0, 0.0], [0.0075, 0.0, 0.0]), ([-0.02, 0.003, 0.001], [0.004, -0.002, 0.0])):
             a, b = np.array(a), np.array(b)
-            self.assertEqual(RB.polyline_deep(B, np.array([a, b]), ['L3'], {}), RB.polyline_deep(B, np.array([b, a]), ['L3'], {}))
+            r1, r2 = RB.polyline_deep(B, np.array([a, b]), ['L3'], {}), RB.polyline_deep(B, np.array([b, a]), ['L3'], {})
+            self.assertLess(abs(r1.pop('load_raw_mm') - r2.pop('load_raw_mm')), 1e-6); self.assertEqual(r1, r2)   # raw sum: float order only
         r = RB.polyline_deep(B, np.array([[0.0, 0.0079, 0.0], [0.0, 0.0081, 0.0]]), ['L3'], {})
         self.assertGreater(r['deep_len_mm'], 0.0)        # v3.3: an end sample at 2.1 mm proves a deep part; length counted per cell (<= one cell over)
 
@@ -212,7 +213,7 @@ class Selection(unittest.TestCase):                       # QA #8214777217, Nord
 class Contracts(unittest.TestCase):                       # Nord #8216912505
     def test_unknown_counted_once(self):
         v = dict(folds=0, deep_edges=0, unknown_edges=3, unknown_any_edges=3, bone_verts_inside=0)
-        self.assertEqual(RB.candidate_score(v), (1, 3))
+        self.assertEqual(RB.candidate_score(v), (1, 0, 3))   # failing criteria, known violations, total
     def test_cells_reported(self):
         from scipy.spatial import cKDTree
         t = TB.refine(TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01]), 3)
@@ -222,3 +223,26 @@ class Contracts(unittest.TestCase):                       # Nord #8216912505
         self.assertGreater(r['deep_cells'], 0)
         st = RB.row_states(B, [np.array([[-0.02, 0, 0], [0.02, 0, 0]])], ['L3'], {})
         self.assertEqual(st['deep_only'] + st['mixed'], 1); self.assertEqual(st['clear'], 0)   # threshold-crossing cells may be UNKNOWN
+
+class LiftContract(unittest.TestCase):                    # QA #8220664370, Nord #8220829680
+    def _B(self):
+        from scipy.spatial import cKDTree
+        t = TB.refine(TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01]), 3)
+        B = FakeBones({'L3': TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01])}); B.d = {'L3': RB.BL.facets(t)}; B.get = lambda b: B.d[b]
+        c = t.mean(1); B._tris = {'L3': (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max())), }; B._kd = {}; return B
+    def test_anchor_zone_frozen(self):
+        B = self._B(); a = np.array([-0.012, 0.009, 0.0])                 # anchor just outside the box face region
+        rows = np.array([[[x, 0.009, z] for x in np.linspace(-0.012, 0.012, 13)] for z in (-0.002, 0.0, 0.002)])
+        own = {'L3': [a]}; S = RB.lift_surface(B, rows, ['L3'], own, rounds=5)
+        near = np.linalg.norm(rows - a, axis=-1) <= 0.006
+        self.assertTrue(near.any()); self.assertTrue(np.allclose(S[near], rows[near]))
+        self.assertFalse(np.allclose(S[~near], rows[~near]))               # the rest was lifted
+    def test_no_regress_restores_worse_row(self):
+        B = self._B(); rows = np.array([[[x, 0.03, z] for x in np.linspace(-0.02, 0.02, 9)] for z in (-0.001, 0.0, 0.001)])
+        S = RB.lift_surface(B, rows, ['L3'], {}, rounds=2, no_regress=True)
+        for i in range(3):
+            q0 = RB.polyline_deep(B, rows[i], ['L3'], {}); q1 = RB.polyline_deep(B, S[i], ['L3'], {})
+            self.assertLessEqual(q1['deep_cells'] + q1['unknown_cells'], q0['deep_cells'] + q0['unknown_cells'])
+    def test_tie_policy_known_deep_worse(self):
+        base = dict(folds=0, deep_edges=0, unknown_edges=0, unknown_any_edges=0, bone_verts_inside=0)
+        self.assertLess(RB.candidate_score(dict(base, unknown_any_edges=3)), RB.candidate_score(dict(base, deep_edges=3)))

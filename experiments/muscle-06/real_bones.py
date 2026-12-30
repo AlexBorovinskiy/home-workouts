@@ -643,15 +643,20 @@ def route_exact(B, P, path, side, bones, push_dir, passes=6, depth=0.002, excl_r
     def robust(Qx, px):
         W = np.array([np.asarray(Qx[S.key(b_, r, side)], float).mean(0) for b_, r in px])
         return polyline_deep(B, W, bones, anchor_mask_points(Qx, px, side), depth, excl_r, per_bone=True)
-    def load(r): return r['deep_len_mm'] + r['unknown_len_mm']
+    def load(r): return r.get('load_raw_mm', r['deep_len_mm'] + r['unknown_len_mm'])     # unrounded
+    def clear_(r): return r.get('deep_cells', 0) == 0 and r.get('unknown_cells', 0) == 0
     def no_bone_worse(r2, r1):
         for bn, v in r2['per_bone'].items():
             o = r1['per_bone'].get(bn, dict(deep_len_mm=0.0, unknown_len_mm=0.0))
             if v['deep_len_mm'] + v['unknown_len_mm'] > o['deep_len_mm'] + o['unknown_len_mm'] + 1e-9: return False
         return True
     hits = score(Q, cur); rb = robust(Q, cur)
+    if not hits and not clear_(rb):
+        # UNKNOWN-only residual: use the deepest sampled inside point of each inside span as a candidate via
+        W0 = np.array([np.asarray(Q[S.key(b_, r, side)], float).mean(0) for b_, r in cur])
+        hits = deep_interval_list(B, W0, bones, anchor_mask_points(Q, cur, side), depth=depth - 0.0005, excl_r=excl_r)
     for _ in range(passes):
-        if not hits or load(rb) == 0: break
+        if clear_(rb): break                                   # proven clear only (no deep or UNKNOWN cell)
         newP, inserts = {}, {}
         for j, bone, q, d in hits:
             t = 0.0; u = udir(q, bone)
@@ -676,7 +681,9 @@ def route_exact(B, P, path, side, bones, push_dir, passes=6, depth=0.002, excl_r
         # accept only if deep+UNKNOWN drops, the peak does not grow and no single bone gets worse (Nord #8207816940)
         if not (load(rb2) < load(rb) and rb2['peak_mm'] <= rb['peak_mm'] + 1e-6 and no_bone_worse(rb2, rb)): break
         cur, Q, hits, rb = npth, Q2, h2, rb2; added.update(newP)
-    return cur, added, sum(1 for b_, r in cur if r.startswith('via:')), round(load(rb), 3)
+    rem = load(rb)
+    if rem == 0 and not clear_(rb): rem = 1e-9                  # never report a false zero
+    return cur, added, sum(1 for b_, r in cur if r.startswith('via:')), rem
 
 def mesh_edges(F):
     return np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1), axis=0)
@@ -801,26 +808,37 @@ def bone_vertices_in_slab(B, V, F, bones, own, depth=0.002, excl_r=0.006):
         if n: res[bone] = n
     return res
 
-def lift_surface(B, S2, bones, own, clear=0.0005, keep_r=0.006, rounds=5):
-    """Display surface (R, K, 3): vertices inside or closer than `clear` to any listed bone (except within keep_r of
-    own original anchors) are moved along the nearest bone's outward normal to `clear` outside. Rounds of light row
-    smoothing and re-lifting; the last round only lifts. Display only."""
+def lift_surface(B, S2, bones, own, clear=0.0005, keep_r=0.006, rounds=5, no_regress=False):
+    """Display surface (R, K, 3): vertices inside or closer than `clear` to any listed bone are moved along the
+    nearest bone's outward normal to `clear` outside; rounds of light row smoothing and re-lifting, the last round only
+    lifts. Contract (QA #8220664370, Nord #8220829680): vertices initially within keep_r of an original anchor are an
+    attachment display zone and stay FIXED through every lift and smoothing pass. With no_regress, a row whose
+    deep/UNKNOWN cell count got worse than before lifting is restored to its pre-lift position (the whole slab is then
+    rebuilt and checked by the caller). Display only."""
     S = S2.copy(); R, K, _ = S.shape
     exall = np.concatenate([np.array(v, float).reshape(-1, 3) for v in own.values()]) if own else np.zeros((0, 3))
+    flat0 = S2.reshape(-1, 3)
+    frozen = np.zeros(len(flat0), bool) if not len(exall) else (np.min(np.linalg.norm(flat0[:, None] - exall[None], axis=-1), axis=1) <= keep_r)
+    frozen = frozen.reshape(R, K)
     def lift_once():  # noqa
-        flat = S.reshape(-1, 3); moved = 0
-        keep = np.zeros(len(flat), bool) if not len(exall) else (np.min(np.linalg.norm(flat[:, None] - exall[None], axis=-1), axis=1) <= keep_r)
+        flat = S.reshape(-1, 3); moved = 0; fz = frozen.reshape(-1)
         for _ in range(6):
             n, _ = nearest_bone_normal(B, flat, bones)
             dep = np.max(np.stack([depth_arr(B, flat, b) for b in bones]), axis=0)
-            m = (dep > -clear) & ~keep
+            m = (dep > -clear) & ~fz
             if not m.any(): break
             flat[m] += (dep[m] + clear + 1e-4)[:, None] * n[m]; moved += int(m.sum())
         return moved
     for r in range(rounds + 1):
         mv = lift_once()
         if r == rounds or mv == 0: break
-        S[1:-1] = 0.5 * S[1:-1] + 0.25 * (S[:-2] + S[2:])
+        sm = 0.5 * S[1:-1] + 0.25 * (S[:-2] + S[2:]); keep = frozen[1:-1]
+        S[1:-1] = np.where(keep[..., None], S[1:-1], sm)
+    if no_regress:
+        def cells(row):
+            q = polyline_deep(B, row, bones, own); return q.get('deep_cells', 0) + q.get('unknown_cells', 0)
+        for i in range(R):
+            if cells(S[i]) > cells(S2[i]): S[i] = S2[i]
     return S
 
 def bones_near(B, V, bones, pad=0.003):
@@ -830,7 +848,7 @@ def bones_near(B, V, bones, pad=0.003):
         if np.all(bh >= lo) and np.all(bl <= hi): out.append(b)
     return out
 
-def display_volume(B, S2raw, h, bones, own, clears=(0.0005, 0.001, 0.002, 0.003), lift_rounds=(5, 10)):
+def display_volume(B, S2raw, h, bones, own, clears=(0.0005, 0.001, 0.002, 0.003), lift_rounds=(5, 10), no_regress=False):
     """Display volume on real bones: lift the mid-surface off bone (lift_surface), grow the thickness outward
     (outward_slab), then check folds (fan_validity), slab edges with exact inside-intervals > 2 mm, and bone vertices
     inside the volume. Tries increasing clearances; returns the first clean result, else the one with fewest problems.
@@ -838,7 +856,7 @@ def display_volume(B, S2raw, h, bones, own, clears=(0.0005, 0.001, 0.002, 0.003)
     import geom_checks as GC
     best = None
     for c, lr in [(c, lr) for lr in lift_rounds for c in clears]:
-        S2 = lift_surface(B, S2raw, bones, own, clear=c, rounds=lr); V, F = outward_slab(B, S2, h, bones); nb = bones_near(B, V, bones)
+        S2 = lift_surface(B, S2raw, bones, own, clear=c, rounds=lr, no_regress=no_regress); V, F = outward_slab(B, S2, h, bones); nb = bones_near(B, V, bones)
         fold = len(GC.fan_validity(S2[None], [0])); de = slab_deep_edges(B, V, F, nb, own); ue = getattr(slab_deep_edges, 'last_unknown', 0)
         bv = bone_vertices_in_slab(B, V, F, nb, own)
         rep = dict(clear_mm=c * 1e3, lift_rounds=lr, folds=fold, deep_edges=de[0], unknown_edges=int(ue),
@@ -1445,8 +1463,9 @@ def polyline_deep(B, pts, bones, own, depth=0.002, excl_r=0.006, step=0.00025, p
             runs = int(deep[0]) + int(((~deep[:-1]) & deep[1:]).sum())
             if prev_deep and deep[0]: runs -= 1
             tot['components'] += runs; prev_deep = bool(deep[-1])
-        if pb['deep_len_mm'] or pb['unknown_len_mm']: per[bone] = {k_: round(v_, 3) for k_, v_ in pb.items()}
-    for k_ in ('deep_len_mm', 'unknown_len_mm', 'peak_mm', 'inside_len_mm'): tot[k_] = round(float(tot[k_]), 3)
+        if pb['deep_len_mm'] or pb['unknown_len_mm']: per[bone] = dict(pb)          # unrounded (Nord #8221811032)
+    tot['load_raw_mm'] = float(tot['deep_len_mm'] + tot['unknown_len_mm'])             # full precision for search/termination
+    for k_ in ('deep_len_mm', 'unknown_len_mm', 'peak_mm', 'inside_len_mm'): tot[k_] = round(float(tot[k_]), 3)   # presentation only
     if per_bone: tot['per_bone'] = per
     return tot
 
@@ -1478,7 +1497,10 @@ def candidate_score(vol, rows_post=None):
     bad_rows = 0 if rows_post is None else rows_post['deep_only'] + rows_post['mixed'] + rows_post['unknown_only']
     # unknown_edges (UNKNOWN-only) is a subset of unknown_any_edges: count UNKNOWN once (Nord #8216912505)
     flags = [vol['folds'], vol['deep_edges'], vol.get('unknown_any_edges', vol.get('unknown_edges', 0)), vol['bone_verts_inside'], bad_rows]
-    return (sum(f > 0 for f in flags), sum(flags))
+    known = vol['deep_edges'] + vol['bone_verts_inside'] + vol['folds'] + (0 if rows_post is None else rows_post['deep_only'] + rows_post['mixed'])
+    # tie policy: fewer failing criteria; then fewer KNOWN violations (deep, folds, bone inside) - a confirmed deep
+    # problem ranks worse than an unresolved one; then the total; then input order (Nord #8221811032)
+    return (sum(f > 0 for f in flags), known, sum(flags))
 
 def outward_slab_clamped(B, S2, h, bones, margin=0.0005, h_min=0.0005, smooth=2):
     """Like outward_slab, but each vertex's thickness is limited by the free space along its outward normal: the

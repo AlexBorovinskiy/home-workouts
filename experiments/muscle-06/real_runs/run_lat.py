@@ -13,8 +13,8 @@ for side in sys.argv[1]:
     S0 = RB.straight_rows(P, sp, side, 61); best = None; cands = []
     for hn, hb in hulls.items():
         S1 = RB.hull_rows(S0, *RB.thorax_hull(B, bones_=hb))
-        V, Fc, vol = RB.display_volume(B, S1, np.full(len(S1), 0.004), GB(side), own)
-        S2 = RB.lift_surface(B, S1, GB(side), own, clear=vol['clear_mm'] / 1e3, rounds=vol['lift_rounds'])
+        V, Fc, vol = RB.display_volume(B, S1, np.full(len(S1), 0.004), GB(side), own, no_regress=True)
+        S2 = RB.lift_surface(B, S1, GB(side), own, clear=vol['clear_mm'] / 1e3, rounds=vol['lift_rounds'], no_regress=True)
         pre = RB.row_states(B, S1, GB(side), own); post = RB.row_states(B, S2, GB(side), own)
         rep = dict(hull=hn, rows=len(S2), rows_pre_lift=pre, rows_post_lift=post, volume=vol); print(side, rep, '%.0fs' % (time.time() - t0), flush=True)
         sc = RB.candidate_score(vol, post)
