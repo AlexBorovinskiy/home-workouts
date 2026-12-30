@@ -489,7 +489,7 @@ def _bone_tris(B, bone):
     if not hasattr(B, '_tris'): B._tris = {}
     if bone not in B._tris:
         from scipy.spatial import cKDTree
-        t, _ = BL.load_tris(f'{B.dir}/{_stl_any(bone) if '_stl_any' in globals() else stl_name(bone)}', B.T); c = t.mean(1)
+        t, _ = BL.load_tris(f'{B.dir}/{_stl_any(bone)}', B.T); c = t.mean(1)
         ar_ = 0.5 * np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1)
         L2_ = np.maximum.reduce([np.einsum('ij,ij->i', t[:, 1] - t[:, 0], t[:, 1] - t[:, 0]), np.einsum('ij,ij->i', t[:, 2] - t[:, 1], t[:, 2] - t[:, 1]), np.einsum('ij,ij->i', t[:, 0] - t[:, 2], t[:, 0] - t[:, 2])])
         bad = np.nonzero(ar_ <= 1e-12 * L2_)[0]
@@ -946,6 +946,7 @@ HAND_STL = {**{c: c.upper() for c in ('capitate', 'hamate', 'lunate', 'trapezoid
 PROX_REF = {'humerus': 'scapula', 'radius': 'humerus', 'ulna': 'humerus', 'clavicle': 'sternum'}
 
 def _stl_any(bone):
+    if bone.rsplit('_', 1)[-1] not in ('L', 'R'): return stl_name(bone)     # unsided (vertebrae, sternum, sacrum, skull)
     b, s = bone.rsplit('_', 1); S = {'L': 'LEFT', 'R': 'RIGHT'}[s]
     if b in HAND_STL: return f'{HAND_STL[b]}_{S}.stl'
     if b.startswith(('pp', 'mp', 'dp')): return f'PHALANGE_HAND_{b[2:]}_{S}.stl'
