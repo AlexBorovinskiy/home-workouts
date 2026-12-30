@@ -164,4 +164,24 @@ class GlobalDistance(unittest.TestCase):                  # v3.2: QA #8205982545
             a, b = np.array(a), np.array(b)
             self.assertEqual(RB.polyline_deep(B, np.array([a, b]), ['L3'], {}), RB.polyline_deep(B, np.array([b, a]), ['L3'], {}))
         r = RB.polyline_deep(B, np.array([[0.0, 0.0079, 0.0], [0.0, 0.0081, 0.0]]), ['L3'], {})
-        self.assertEqual(r['deep_len_mm'], 0.0); self.assertGreater(r['unknown_len_mm'], 0.0)
+        self.assertGreater(r['deep_len_mm'], 0.0)        # v3.3: an end sample at 2.1 mm proves a deep part; length counted per cell (<= one cell over)
+
+class V33(unittest.TestCase):                             # QA #8208493078, Nord #8207816940
+    def test_degenerate_and_permutation(self):
+        p = np.array([0.0, 0.001, 0.0])
+        for T in (np.array([[[0, 0, 0], [0, 0, 0], [0.02, 0, 0.]]]), np.array([[[-0.01, 0, 0], [0.01, 0, 0], [0.0, 1e-12, 0.]]]),
+                  np.array([[[0, 0, 0], [0.02, 0, 0], [0.01, 0.001, 0.]]])):
+            ds = [RB.pt_tris_dist(p, T[:, list(perm)])[0] for perm in ((0, 1, 2), (1, 2, 0), (2, 0, 1), (0, 2, 1), (2, 1, 0), (1, 0, 2))]
+            self.assertLess(max(ds) - min(ds), 1e-12)
+        self.assertAlmostEqual(RB.pt_tris_dist(p, np.array([[[-0.01, 0, 0], [0.01, 0, 0], [0.0, 1e-12, 0.]]]))[0], 0.001, 9)
+        self.assertAlmostEqual(RB.pt_tris_dist(np.array([0.005, 0.0005, 0.002]), np.array([[[0, 0, 0], [0.02, 0, 0], [0.01, 0.001, 0.]]]))[0], 0.002, 9)
+    def test_lipschitz_unknown(self):
+        from scipy.spatial import cKDTree
+        t = TB.refine(TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01]), 4)
+        B = FakeBones({'L3': TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01])}); B.d = {'L3': RB.BL.facets(t)}; B.get = lambda b: B.d[b]
+        c = t.mean(1); B._tris = {'L3': (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))}
+        line = np.array([[-0.02, 0.0081, 0.0], [0.02, 0.0081, 0.0]])          # true max depth 1.9 mm everywhere inside
+        coarse = RB.polyline_deep(B, line, ['L3'], {}, step=0.001)             # bound 1.9 + 0.25 > 2: not provable -> UNKNOWN
+        fine = RB.polyline_deep(B, line, ['L3'], {}, step=0.00025)             # bound 1.9 + 0.0625 < 2: proven clear
+        self.assertEqual(coarse['deep_len_mm'], 0.0); self.assertGreater(coarse['unknown_len_mm'], 0.0)
+        self.assertEqual(fine['deep_len_mm'], 0.0); self.assertEqual(fine['unknown_len_mm'], 0.0)

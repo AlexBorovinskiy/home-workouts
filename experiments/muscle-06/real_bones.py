@@ -642,10 +642,16 @@ def route_exact(B, P, path, side, bones, push_dir, passes=6, depth=0.002, excl_r
         return deep_interval_list(B, W, bones, anchor_mask_points(Qx, px, side), depth, excl_r)
     def robust(Qx, px):
         W = np.array([np.asarray(Qx[S.key(b_, r, side)], float).mean(0) for b_, r in px])
-        return polyline_deep(B, W, bones, anchor_mask_points(Qx, px, side), depth, excl_r)
+        return polyline_deep(B, W, bones, anchor_mask_points(Qx, px, side), depth, excl_r, per_bone=True)
+    def load(r): return r['deep_len_mm'] + r['unknown_len_mm']
+    def no_bone_worse(r2, r1):
+        for bn, v in r2['per_bone'].items():
+            o = r1['per_bone'].get(bn, dict(deep_len_mm=0.0, unknown_len_mm=0.0))
+            if v['deep_len_mm'] + v['unknown_len_mm'] > o['deep_len_mm'] + o['unknown_len_mm'] + 1e-9: return False
+        return True
     hits = score(Q, cur); rb = robust(Q, cur)
     for _ in range(passes):
-        if not hits or rb['deep_len_mm'] == 0: break
+        if not hits or load(rb) == 0: break
         newP, inserts = {}, {}
         for j, bone, q, d in hits:
             t = 0.0; u = udir(q, bone)
@@ -667,9 +673,10 @@ def route_exact(B, P, path, side, bones, push_dir, passes=6, depth=0.002, excl_r
         if check_route(Q2, npth, side): break
         h2 = score(Q2, npth); rb2 = robust(Q2, npth)
         # accept only if the deep length drops and the peak does not grow (Nord #8202194151: fewer intervals can be worse)
-        if not (rb2['deep_len_mm'] < rb['deep_len_mm'] and rb2['peak_mm'] <= rb['peak_mm'] + 1e-6): break
+        # accept only if deep+UNKNOWN drops, the peak does not grow and no single bone gets worse (Nord #8207816940)
+        if not (load(rb2) < load(rb) and rb2['peak_mm'] <= rb['peak_mm'] + 1e-6 and no_bone_worse(rb2, rb)): break
         cur, Q, hits, rb = npth, Q2, h2, rb2; added.update(newP)
-    return cur, added, sum(1 for b_, r in cur if r.startswith('via:')), rb['deep_len_mm']
+    return cur, added, sum(1 for b_, r in cur if r.startswith('via:')), round(load(rb), 3)
 
 def mesh_edges(F):
     return np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1), axis=0)
@@ -832,9 +839,10 @@ def display_volume(B, S2raw, h, bones, own, clears=(0.0005, 0.001, 0.002, 0.003)
     best = None
     for c, lr in [(c, lr) for lr in lift_rounds for c in clears]:
         S2 = lift_surface(B, S2raw, bones, own, clear=c, rounds=lr); V, F = outward_slab(B, S2, h, bones); nb = bones_near(B, V, bones)
-        fold = len(GC.fan_validity(S2[None], [0])); de = slab_deep_edges(B, V, F, nb, own); bv = bone_vertices_in_slab(B, V, F, nb, own)
-        rep = dict(clear_mm=c * 1e3, lift_rounds=lr, folds=fold, deep_edges=de[0], edges=de[1], max_depth_mm=round(float(de[2]), 2), bone_verts_inside=int(sum(bv.values())))
-        score = (fold > 0) + (de[0] > 0) + (rep['bone_verts_inside'] > 0), fold + de[0] + rep['bone_verts_inside']
+        fold = len(GC.fan_validity(S2[None], [0])); de = slab_deep_edges(B, V, F, nb, own); ue = getattr(slab_deep_edges, 'last_unknown', 0)
+        bv = bone_vertices_in_slab(B, V, F, nb, own)
+        rep = dict(clear_mm=c * 1e3, lift_rounds=lr, folds=fold, deep_edges=de[0], unknown_edges=int(ue), edges=de[1], max_depth_mm=round(float(de[2]), 2), bone_verts_inside=int(sum(bv.values())))
+        score = (fold > 0) + (de[0] > 0) + (ue > 0) + (rep['bone_verts_inside'] > 0), fold + de[0] + ue + rep['bone_verts_inside']
         if best is None or score < best[0]: best = (score, V, F, rep)
         if score[0] == 0: break
     return best[1], best[2], best[3]
@@ -1344,3 +1352,103 @@ def slab_deep_edges(B, V, F, bones, own, depth=0.002, excl_r=0.006):
         elif r['unknown_len_mm'] > 0: unk += 1
     slab_deep_edges.last_unknown = unk
     return hit, len(E), peak
+
+# ---- v3.3: robust primitive distance, proven inter-sample bound, UNKNOWN propagation (QA #8208493078, Nord #8207816940)
+def _seg_dist(p, a, b):
+    ab = b - a; L2 = np.einsum('ij,ij->i', ab, ab); t = np.where(L2 > 0, np.einsum('ij,ij->i', p - a, ab) / np.where(L2 > 0, L2, 1), 0.0)
+    t = np.clip(t, 0, 1); return np.linalg.norm(p - (a + t[:, None] * ab), axis=1)
+
+def pt_tris_dist(p, T, rel_eps=1e-12):
+    """Distance from p to triangles T (n,3,3), robust for degenerate and badly conditioned faces: the minimum of the
+    three clamped edge-segment distances, and the plane distance only where the face has non-negligible area and the
+    projection lies inside by edge-cross-product signs (no barycentric division). Independent of vertex order."""
+    a, b, c = T[:, 0], T[:, 1], T[:, 2]
+    d = np.minimum(np.minimum(_seg_dist(p, a, b), _seg_dist(p, b, c)), _seg_dist(p, c, a))
+    n = np.cross(b - a, c - a); nn = np.linalg.norm(n, axis=1)
+    scale = np.maximum.reduce([np.einsum('ij,ij->i', b - a, b - a), np.einsum('ij,ij->i', c - b, c - b), np.einsum('ij,ij->i', a - c, a - c)])
+    ok = nn > rel_eps * np.maximum(scale, 1e-300)
+    if ok.any():
+        nu = n[ok] / nn[ok, None]; aa, bb, cc = a[ok], b[ok], c[ok]
+        s1 = np.einsum('ij,ij->i', np.cross(bb - aa, p - aa), nu); s2 = np.einsum('ij,ij->i', np.cross(cc - bb, p - bb), nu)
+        s3 = np.einsum('ij,ij->i', np.cross(aa - cc, p - cc), nu); inside_ = ((s1 >= 0) & (s2 >= 0) & (s3 >= 0)) | ((s1 <= 0) & (s2 <= 0) & (s3 <= 0))
+        pd = np.abs(np.einsum('ij,ij->i', p - aa, nu)); dd = d[ok]; dd[inside_] = np.minimum(dd[inside_], pd[inside_]); d[ok] = dd
+    return d
+
+def mesh_quality(B, bone, eps_area=1e-12, aspect=1e4):
+    """Input face quality of one bone: zero-area faces, faces with coincident vertices, extreme aspect (longest edge^2
+    / (2 area) > aspect), and edges not shared by exactly two faces (open / non-manifold)."""
+    t, _, _ = _bone_tris(B, bone); a, b, c = t[:, 0], t[:, 1], t[:, 2]
+    area = 0.5 * np.linalg.norm(np.cross(b - a, c - a), axis=1); L = np.maximum.reduce([np.linalg.norm(b - a, axis=1), np.linalg.norm(c - b, axis=1), np.linalg.norm(a - c, axis=1)])
+    coinc = (np.linalg.norm(b - a, axis=1) == 0) | (np.linalg.norm(c - b, axis=1) == 0) | (np.linalg.norm(a - c, axis=1) == 0)
+    asp = np.where(area > 0, L ** 2 / np.maximum(2 * area, 1e-300), np.inf)
+    key_ = np.round(t.reshape(-1, 3) / 1e-9).astype(np.int64); _, vid = np.unique(key_, axis=0, return_inverse=True); vid = vid.reshape(-1, 3)
+    E = np.sort(np.concatenate([vid[:, [0, 1]], vid[:, [1, 2]], vid[:, [2, 0]]]), axis=1); _, cnt = np.unique(E, axis=0, return_counts=True)
+    return dict(faces=len(t), zero_area=int((area <= eps_area * L ** 2).sum()), coincident=int(coinc.sum()), aspect_gt=int((asp > aspect).sum()),
+                edges_not_2=int((cnt != 2).sum()), min_area_mm2=float(area.min() * 1e6))
+
+def polyline_deep(B, pts, bones, own, depth=0.002, excl_r=0.006, step=0.00025, per_bone=False):
+    """v3.3. As v3.2 (arc-length spans across nodes, ray-majority membership, equal cells, exact global distance), plus
+    a PROVEN bound between samples: distance to a surface is 1-Lipschitz along the curve, so within a cell of length h
+    sampled at both ends and the midpoint the true maximum is <= max(samples) + h/4. A cell counts as deep if a sample
+    exceeds `depth`; as UNKNOWN if no sample does but max(samples) + h/4 does; as proven clear otherwise. Cells that
+    straddle an own-anchor ball boundary and meet the deep or unknown condition count as UNKNOWN. per_bone=True also
+    returns a per-bone breakdown."""
+    pts = np.asarray(pts, float); seg = np.linalg.norm(np.diff(pts, axis=0), axis=1); s_cum = np.r_[0, np.cumsum(seg)]
+    tot = dict(components=0, deep_len_mm=0.0, unknown_len_mm=0.0, peak_mm=0.0, inside_len_mm=0.0); per = {}
+    def at(s):
+        j = min(int(np.searchsorted(s_cum, s, 'right') - 1), len(seg) - 1); return pts[j] + (s - s_cum[j]) / max(seg[j], 1e-15) * (pts[j + 1] - pts[j])
+    for bone in bones:
+        tris, kd, rmax = _bone_tris(B, bone); ex = np.array(own.get(bone, []), float).reshape(-1, 3); ev = []
+        pb = dict(deep_len_mm=0.0, unknown_len_mm=0.0, peak_mm=0.0)
+        for j, (a, b) in enumerate(zip(pts[:-1], pts[1:])):
+            L = seg[j]
+            if L <= 0: continue
+            cand = kd.query_ball_point(0.5 * (a + b), 0.5 * L + rmax)
+            if not cand: continue
+            T = tris[cand]; v0, e1, e2 = T[:, 0], T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]; d = b - a
+            pv = np.cross(np.broadcast_to(d, e2.shape), e2); det = np.einsum('tc,tc->t', pv, e1); ok = np.abs(det) > 1e-15
+            inv = np.where(ok, 1 / np.where(ok, det, 1), 0); tv = a - v0; u = np.einsum('tc,tc->t', tv, pv) * inv
+            q = np.cross(tv, e1); v = np.einsum('c,tc->t', d, q) * inv; t = np.einsum('tc,tc->t', e2, q) * inv; tol = 1e-9
+            h = ok & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol) & (t >= -1e-9) & (t <= 1 + 1e-9)
+            ev.extend(list(s_cum[j] + np.clip(t[h], 0, 1) * L))
+        ev = np.unique(np.round(np.array(ev), 9)) if ev else np.array([])
+        cuts = np.r_[0.0, ev[(ev > 1e-9) & (ev < s_cum[-1] - 1e-9)], s_cum[-1]]
+        mids = np.array([at(0.5 * (x + y)) for x, y in zip(cuts[:-1], cuts[1:])])
+        lo, hi = tris.reshape(-1, 3).min(0), tris.reshape(-1, 3).max(0); box = (mids >= lo).all(1) & (mids <= hi).all(1)
+        ins = np.zeros(len(mids), bool)
+        if box.any(): ins[box] = ray_inside(B, mids[box], bone)
+        prev_deep = False
+        for (x, y), inside_ in zip(zip(cuts[:-1], cuts[1:]), ins):
+            if not inside_: prev_deep = False; continue
+            tot['inside_len_mm'] += (y - x) * 1e3
+            n = max(1, int(np.ceil((y - x) / step))); edges = np.linspace(x, y, n + 1); cm = 0.5 * (edges[:-1] + edges[1:]); cl = (y - x) / n
+            Pm = np.array([at(s) for s in cm]); Pe = np.array([at(s) for s in edges])
+            dm = surface_dist(B, bone, Pm); de = surface_dist(B, bone, Pe); smax = np.maximum(dm, np.maximum(de[:-1], de[1:]))
+            if len(ex):
+                fm = np.min(np.linalg.norm(Pm[:, None] - ex[None], axis=-1), axis=1) > excl_r
+                fe = np.min(np.linalg.norm(Pe[:, None] - ex[None], axis=-1), axis=1) > excl_r
+                free = fm & fe[:-1] & fe[1:]; part = ~free & (fm | fe[:-1] | fe[1:])
+            else: free = np.ones(n, bool); part = np.zeros(n, bool)
+            deep_c = smax > depth; unk_c = (~deep_c) & (smax + cl / 4 > depth)
+            deep = deep_c & free; unk = (unk_c & free) | ((deep_c | unk_c) & part)
+            tot['deep_len_mm'] += float(deep.sum() * cl * 1e3); tot['unknown_len_mm'] += float(unk.sum() * cl * 1e3)
+            pb['deep_len_mm'] += float(deep.sum() * cl * 1e3); pb['unknown_len_mm'] += float(unk.sum() * cl * 1e3)
+            if deep.any():
+                pk = float(smax[deep].max() * 1e3); tot['peak_mm'] = max(tot['peak_mm'], pk); pb['peak_mm'] = max(pb['peak_mm'], pk)
+            runs = int(deep[0]) + int(((~deep[:-1]) & deep[1:]).sum())
+            if prev_deep and deep[0]: runs -= 1
+            tot['components'] += runs; prev_deep = bool(deep[-1])
+        if pb['deep_len_mm'] or pb['unknown_len_mm']: per[bone] = {k_: round(v_, 3) for k_, v_ in pb.items()}
+    for k_ in ('deep_len_mm', 'unknown_len_mm', 'peak_mm', 'inside_len_mm'): tot[k_] = round(float(tot[k_]), 3)
+    if per_bone: tot['per_bone'] = per
+    return tot
+
+
+def fan_rows_through_bone(B, P, sp, side, bones):
+    """v3.3 girdle reporter: straight rows (index parametrisation as the built fan) scored with polyline_deep.
+    Returns (rows with deep length, rows with only UNKNOWN, rows)."""
+    import spine_param as S
+    S0 = straight_rows(P, sp, side); own = {}
+    for b_, r in sp['origins'] + [sp['insertion']]: own.setdefault(S.slot_of(b_, side), []).append(np.asarray(P[S.key(b_, r, side)], float).mean(0))
+    res = [polyline_deep(B, row, bones, own) for row in S0]
+    return sum(r['deep_len_mm'] > 0 for r in res), sum(r['deep_len_mm'] == 0 and r['unknown_len_mm'] > 0 for r in res), len(S0)
