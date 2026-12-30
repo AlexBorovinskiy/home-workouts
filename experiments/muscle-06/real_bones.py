@@ -752,15 +752,23 @@ def nearest_bone_normal(B, pts, bones):
 
 def outward_slab(B, S2, h, bones, smooth=2):
     """Closed display volume whose INNER face is exactly the mid-surface S2 (R, K, 3) - no re-offset, so vertices
-    held during lifting are not moved by extrusion (Nord #8223251813) - and whose outer face lies h (per row) away
-    along the smoothed outward normal of the nearest bone. Topology from spine_param._closed_slab; the face order is
-    flipped if needed so that normals point outward. Returns verts (Nv, 3), faces."""
+    held during lifting are not moved by extrusion (Nord #8223251813) - and whose outer face lies h away (per row (R,)
+    or per vertex (R, K)) along the sheet's OWN unit normal (a proper offset surface; the nearest-bone normal used
+    before switched between bones and made the outer face cross itself), oriented as a whole away from the bones
+    (sign chosen by the mean nearest-bone normal). Faces flipped if needed so normals point outward."""
     from spine_param import _closed_slab
     import ql_param as Q
-    R, K, _ = S2.shape; P_ = S2.reshape(-1, 3); n, _ = nearest_bone_normal(B, P_, bones); n = n.reshape(R, K, 3)
+    R, K, _ = S2.shape; P_ = S2.reshape(-1, 3)
+    du = np.gradient(S2, axis=1) if K > 1 else np.zeros_like(S2); dr = np.gradient(S2, axis=0) if R > 1 else np.zeros_like(S2)
+    n = np.cross(du, dr); nn = np.linalg.norm(n, axis=-1, keepdims=True); n = n / np.maximum(nn, 1e-15)
+    nb, _ = nearest_bone_normal(B, P_, bones); nb = nb.reshape(R, K, 3)
+    if np.einsum('rkc,rkc->', n, nb) < 0: n = -n
     for _ in range(smooth):
-        n[1:-1] = 0.5 * n[1:-1] + 0.25 * (n[:-2] + n[2:]); n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-12)
-    outer = (S2 + np.asarray(h, float)[:, None, None] * n).reshape(-1, 3)
+        n[1:-1] = 0.5 * n[1:-1] + 0.25 * (n[:-2] + n[2:])
+        if K > 2: n[:, 1:-1] = 0.5 * n[:, 1:-1] + 0.25 * (n[:, :-2] + n[:, 2:])
+        n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-12)
+    h = np.asarray(h, float); h = h[:, None] if h.ndim == 1 else h          # per row (R,) or per vertex (R, K)
+    outer = (S2 + h[..., None] * n).reshape(-1, 3)
     _, F = _closed_slab(S2[None], np.full(R, 1e-3), n.reshape(-1, 3).mean(0))
     V = np.concatenate([outer, P_])
     if not Q.mesh_checks(V[None], F)['outward']: F = F[:, ::-1].copy()
@@ -1583,3 +1591,9 @@ def closest_face(B, bone, p, tie_tol=1e-12):
         cands.append((np.linalg.norm(p - q), q, w))
     dist, q, w = min(cands, key=lambda x: x[0])
     return dict(face=f, ties=[int(x) for x in ties], distance_m=float(dist), closest=q.tolist(), barycentric=[float(x) for x in w])
+
+
+def fan_thickness(R, K, h_mid=0.004, h_end=0.0005):
+    """Per-vertex thickness for a fan sheet (R rows x K points origin -> insertion): tapers from h_end at both ends
+    of every row to h_mid in the middle, so converging rows near a common insertion do not overlap after extrusion."""
+    u = np.linspace(0, 1, K); return np.repeat((h_end + (h_mid - h_end) * np.sin(np.pi * u))[None], R, 0)

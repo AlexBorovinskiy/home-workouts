@@ -1,5 +1,5 @@
 import os, sys, numpy as np, time, json
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import real_bones as RB, spine_param as S, fan_param as F, geom_checks as GC
 B = RB.Bones2(os.environ['BONEHUB_DIR'], os.environ['VHM_MANIFEST']); t0 = time.time(); out = {}
 def GB(s): return [f'C{i}' for i in range(1, 8)] + [f'T{i}' for i in range(1, 13)] + [f'L{i}' for i in range(1, 6)] + ['sacrum', f'hip_{s}', 'sternum', f'scapula_{s}', f'clavicle_{s}', f'humerus_{s}'] + [f'rib{i}_{s}' for i in range(1, 13)]
@@ -13,7 +13,7 @@ for side in sys.argv[1]:
     S0 = RB.straight_rows(P, sp, side, 61); best = None; cands = []
     for hn, hb in hulls.items():
         S1 = RB.hull_rows(S0, *RB.thorax_hull(B, bones_=hb))
-        V, Fc, vol = RB.display_volume(B, S1, np.full(len(S1), 0.004), GB(side), own, no_regress=True)
+        V, Fc, vol = RB.display_volume(B, S1, RB.fan_thickness(*S1.shape[:2]), 0.004), GB(side), own, no_regress=True)
         S2 = RB.lift_surface(B, S1, GB(side), own, clear=vol['clear_mm'] / 1e3, rounds=vol['lift_rounds'], no_regress=True)
         pre = RB.row_states(B, S1, GB(side), own); post = RB.row_states(B, S2, GB(side), own)
         # private endpoint export (Anatomy #8225256512): 2 endpoints per row, roles from the source-level mapping

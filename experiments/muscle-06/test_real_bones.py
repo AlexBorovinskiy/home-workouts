@@ -293,3 +293,16 @@ class Provenance(unittest.TestCase):                      # Anatomy #8228546614
             self.assertAlmostEqual(r['distance_m'], 0.0, 12); self.assertAlmostEqual(abs(t[r['face']][:, 2] - 0.02).max(), 0.0, 12)  # a top face
             self.assertAlmostEqual(sum(r['barycentric']), 1.0, 9)
             self.assertTrue(np.allclose(np.asarray(r['barycentric']) @ t[r['face']], r['closest'], atol=1e-12))
+
+class Taper(unittest.TestCase):
+    def test_converging_fan_shell_cleaner_with_taper(self):
+        from scipy.spatial import cKDTree
+        t = TB.refine(TB.box([-0.05, -0.05, -0.02], [0.05, 0.05, 0.0]), 3)
+        B = FakeBones({'L3': t}); B.d = {'L3': RB.BL.facets(t)}; B.get = lambda b: B.d[b]
+        c = t.mean(1); B._tris = {'L3': (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))}; B._kd = {}
+        u = np.linspace(0, 1, 31)[:, None]; ins = np.array([0.04, 0.0, 0.002])
+        rows = np.array([(1 - u) * np.array([-0.04, y, 0.002]) + u * (ins + [0, y * 1e-3, 0]) for y in np.linspace(-0.03, 0.03, 7)])
+        V0, F0 = RB.outward_slab(B, rows, np.full(7, 0.004), ['L3']); V1, F1 = RB.outward_slab(B, rows, RB.fan_thickness(7, 31), ['L3'])
+        d0, d1 = RB.shell_diagnostics(V0, F0), RB.shell_diagnostics(V1, F1)
+        self.assertLessEqual(d1['self_hits'] + d1['folded_edges'], d0['self_hits'] + d0['folded_edges'])
+        self.assertEqual(RB.fan_thickness(7, 31).shape, (7, 31))

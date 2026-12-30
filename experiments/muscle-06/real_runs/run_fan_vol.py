@@ -13,7 +13,7 @@ for side in sys.argv[1]:
         S0 = RB.straight_rows(P, sp, side, 61); hb = RB.FAN_WRAP.get(sp['name'])
         S1 = S0 if hb is None else RB.hull_rows(S0, *RB.thorax_hull(B, bones_=hb))
         pre = RB.row_states(B, S1, GB(side), own)
-        V, Fc, rep = RB.display_volume(B, S1, np.full(S1.shape[0], 0.004), GB(side), own, no_regress=True)
+        V, Fc, rep = RB.display_volume(B, S1, RB.fan_thickness(*S1.shape[:2]), GB(side), own, no_regress=True)
         post = RB.row_states(B, RB.lift_surface(B, S1, GB(side), own, clear=rep['clear_mm'] / 1e3, rounds=rep['lift_rounds'], no_regress=True), GB(side), own)
         rep.update(rows_pre_lift=pre, rows_post_lift=post, rows=len(S1), wrapped=hb is not None)
         out[f'{side}:{sp["name"]}'] = rep; print(side, sp['name'], rep, '%.0fs' % (time.time() - t0), flush=True)
