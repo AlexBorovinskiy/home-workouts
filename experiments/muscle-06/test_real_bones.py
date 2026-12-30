@@ -246,3 +246,16 @@ class LiftContract(unittest.TestCase):                    # QA #8220664370, Nord
     def test_tie_policy_known_deep_worse(self):
         base = dict(folds=0, deep_edges=0, unknown_edges=0, unknown_any_edges=0, bone_verts_inside=0)
         self.assertLess(RB.candidate_score(dict(base, unknown_any_edges=3)), RB.candidate_score(dict(base, deep_edges=3)))
+
+class SlabChecks(unittest.TestCase):                      # QA #8222200705, #8223803215
+    def _B(self, n):
+        from scipy.spatial import cKDTree
+        t = TB.refine(TB.box([-0.02, -0.02, -0.02], [0.02, 0.02, 0.02]), n)
+        B = FakeBones({'L3': TB.box([-0.02, -0.02, -0.02], [0.02, 0.02, 0.02])}); B.d = {'L3': RB.BL.facets(t)}; B.get = lambda b: B.d[b]
+        c = t.mean(1); B._tris = {'L3': (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))}; return B
+    def test_interior_edges_found_any_tessellation(self):
+        V = np.array([[-0.005, -0.005, -0.005], [0.005, -0.005, -0.005], [0, 0.005, -0.005], [0, 0, 0.005]])   # tetra deep inside
+        F = np.array([[0, 2, 1], [0, 1, 3], [1, 2, 3], [0, 3, 2]])
+        for n in (0, 3):
+            hit, tot, pk = RB.slab_deep_edges(self._B(n), V, F, ['L3'], {})
+            self.assertEqual(hit, tot)

@@ -802,17 +802,24 @@ def bone_vertices_in_slab(B, V, F, bones, own, depth=0.002, excl_r=0.006):
             ins.append(par)
         inside_ = ins[0] & ins[1]
         if not inside_.any(): continue
-        # exact point-triangle distance to the slab surface over the 12 nearest triangles (by centroid)
-        Pi = P_[inside_]; _, idx = kd.query(Pi, k=min(12, len(tri))); idx = np.atleast_2d(idx)
-        dd = np.array([min(_pt_tri_dist(p, tri[j]) for j in row) for p, row in zip(Pi, idx)]); n = int((dd > depth).sum())
+        # globally exact distance to the slab surface (QA #8222200705): shortlist, then every slab triangle whose
+        # centroid lies within (best + largest slab-triangle radius) is refined exactly
+        Pi = P_[inside_]; tc = tri.mean(1); trad = float(np.linalg.norm(tri - tc[:, None], axis=-1).max()); dd = np.empty(len(Pi))
+        for q_i, p in enumerate(Pi):
+            _, idx = kd.query(p, k=min(8, len(tri))); best = pt_tris_dist(p, tri[np.atleast_1d(idx)]).min()
+            cand = kd.query_ball_point(p, best + trad); dd[q_i] = pt_tris_dist(p, tri[cand]).min() if cand else best
+        n = int((dd > depth).sum())
         if n: res[bone] = n
     return res
 
 def lift_surface(B, S2, bones, own, clear=0.0005, keep_r=0.006, rounds=5, no_regress=False):
     """Display surface (R, K, 3): vertices inside or closer than `clear` to any listed bone are moved along the
     nearest bone's outward normal to `clear` outside; rounds of light row smoothing and re-lifting, the last round only
-    lifts. Contract (QA #8220664370, Nord #8220829680): vertices initially within keep_r of an original anchor are an
-    attachment display zone and stay FIXED through every lift and smoothing pass. With no_regress, a row whose
+    lifts. Contract (QA #8220664370, Nord #8220829680, Anatomy #8222277780): vertices initially within keep_r of an
+    original anchor - identified ONCE by their indices in S2, not re-evaluated by distance - stay FIXED through every
+    lift and smoothing pass, for controlled regression. This keep_r zone is a DIAGNOSTIC exclusion (role C), not an
+    anatomical attachment footprint and not a physiological constraint; frozen vertices are still checked against
+    every other bone, and an exclusion excuses contact only with the anchor's own bone. With no_regress, a row whose
     deep/UNKNOWN cell count got worse than before lifting is restored to its pre-lift position (the whole slab is then
     rebuilt and checked by the caller). Display only."""
     S = S2.copy(); R, K, _ = S.shape
@@ -1364,6 +1371,8 @@ def slab_deep_edges(B, V, F, bones, own, depth=0.002, excl_r=0.006):
     near = np.zeros(len(E), bool)
     for bone in bones:
         tris, kd, rmax = _bone_tris(B, bone); d, _ = kd.query(M); near |= d <= hl + rmax + 0.001
+        lo, hi = tris.reshape(-1, 3).min(0), tris.reshape(-1, 3).max(0)
+        near |= np.all((M >= lo) & (M <= hi), axis=1)          # wholly interior edges far from the surface
     hit, unk, unk_any, peak = 0, 0, 0, 0.0
     for i in np.nonzero(near)[0]:
         r = polyline_deep(B, np.array([A[i], Bp[i]]), bones, own, depth, excl_r)
