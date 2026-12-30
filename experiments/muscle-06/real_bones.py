@@ -841,7 +841,8 @@ def display_volume(B, S2raw, h, bones, own, clears=(0.0005, 0.001, 0.002, 0.003)
         S2 = lift_surface(B, S2raw, bones, own, clear=c, rounds=lr); V, F = outward_slab(B, S2, h, bones); nb = bones_near(B, V, bones)
         fold = len(GC.fan_validity(S2[None], [0])); de = slab_deep_edges(B, V, F, nb, own); ue = getattr(slab_deep_edges, 'last_unknown', 0)
         bv = bone_vertices_in_slab(B, V, F, nb, own)
-        rep = dict(clear_mm=c * 1e3, lift_rounds=lr, folds=fold, deep_edges=de[0], unknown_edges=int(ue), edges=de[1], max_depth_mm=round(float(de[2]), 2), bone_verts_inside=int(sum(bv.values())))
+        rep = dict(clear_mm=c * 1e3, lift_rounds=lr, folds=fold, deep_edges=de[0], unknown_edges=int(ue),
+                   unknown_any_edges=int(getattr(slab_deep_edges, 'last_unknown_any', 0)), edges=de[1], max_depth_mm=round(float(de[2]), 2), bone_verts_inside=int(sum(bv.values())))
         score = (fold > 0) + (de[0] > 0) + (ue > 0) + (rep['bone_verts_inside'] > 0), fold + de[0] + ue + rep['bone_verts_inside']
         if best is None or score < best[0]: best = (score, V, F, rep)
         if score[0] == 0: break
@@ -1345,12 +1346,14 @@ def slab_deep_edges(B, V, F, bones, own, depth=0.002, excl_r=0.006):
     near = np.zeros(len(E), bool)
     for bone in bones:
         tris, kd, rmax = _bone_tris(B, bone); d, _ = kd.query(M); near |= d <= hl + rmax + 0.001
-    hit, unk, peak = 0, 0, 0.0
+    hit, unk, unk_any, peak = 0, 0, 0, 0.0
     for i in np.nonzero(near)[0]:
         r = polyline_deep(B, np.array([A[i], Bp[i]]), bones, own, depth, excl_r)
         if r['deep_len_mm'] > 0: hit += 1; peak = max(peak, r['peak_mm'])
         elif r['unknown_len_mm'] > 0: unk += 1
-    slab_deep_edges.last_unknown = unk
+        if r['unknown_len_mm'] > 0: unk_any += 1
+    slab_deep_edges.last_unknown = unk               # UNKNOWN-only edges
+    slab_deep_edges.last_unknown_any = unk_any       # edges with any UNKNOWN length, deep or not (Nord #8215640006)
     return hit, len(E), peak
 
 # ---- v3.3: robust primitive distance, proven inter-sample bound, UNKNOWN propagation (QA #8208493078, Nord #8207816940)
@@ -1455,3 +1458,21 @@ def fan_rows_through_bone(B, P, sp, side, bones):
     for b_, r in sp['origins'] + [sp['insertion']]: own.setdefault(S.slot_of(b_, side), []).append(np.asarray(P[S.key(b_, r, side)], float).mean(0))
     res = [polyline_deep(B, row, bones, own) for row in S0]
     return sum(r['deep_len_mm'] > 0 for r in res), sum(r['deep_len_mm'] == 0 and r['unknown_len_mm'] > 0 for r in res), len(S0)
+
+
+def row_states(B, rows, bones, own):
+    """Per row: deep-only / UNKNOWN-only / mixed / clear (polyline_deep), with the summed lengths, for reporting
+    pre-lift and post-lift rows separately (Nord #8215640006)."""
+    st = dict(deep_only=0, unknown_only=0, mixed=0, clear=0, deep_len_mm=0.0, unknown_len_mm=0.0)
+    for row in rows:
+        r = polyline_deep(B, row, bones, own); d, u = r['deep_len_mm'] > 0, r['unknown_len_mm'] > 0
+        st['mixed' if d and u else 'deep_only' if d else 'unknown_only' if u else 'clear'] += 1
+        st['deep_len_mm'] += r['deep_len_mm']; st['unknown_len_mm'] += r['unknown_len_mm']
+    st['deep_len_mm'] = round(st['deep_len_mm'], 3); st['unknown_len_mm'] = round(st['unknown_len_mm'], 3); return st
+
+def candidate_score(vol, rows_post=None):
+    """Score for choosing between display candidates (lower is better): count of failing criteria, then their sum.
+    UNKNOWN edges and UNKNOWN rows count as failures, never as clear (QA #8214777217)."""
+    bad_rows = 0 if rows_post is None else rows_post['deep_only'] + rows_post['mixed'] + rows_post['unknown_only']
+    flags = [vol['folds'], vol['deep_edges'], vol.get('unknown_edges', 0), vol.get('unknown_any_edges', 0), vol['bone_verts_inside'], bad_rows]
+    return (sum(f > 0 for f in flags), sum(flags))

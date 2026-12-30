@@ -11,6 +11,6 @@ for side in sys.argv[1]:
         np_, add, n, rem = RB.route_exact_multi(B, P, sp['path'], side, SP(side), dirs); Q = dict(P); Q.update(add)
         own = RB.anchor_mask_points(Q, np_, side); S2 = RB.band_midsurface_adaptive(B, Q, np_, side, SP(side))
         u = np.linspace(0, 1, S2.shape[0]); h = 0.002 + 0.004 * np.sin(np.pi * u)
-        V, F, rep = RB.display_volume(B, S2, h, SP(side), own); rep.update(centerline_deep=rem, via=n)
+        V, F, rep = RB.display_volume(B, S2, h, SP(side), own); rep.update(centerline=RB.polyline_deep(B, RB.scoring_nodes(Q, np_, side)[2], SP(side), own), via=n)  # deep and UNKNOWN separate
         out[f'{side}:{sp["name"]}'] = rep; print(side, sp['name'], rep, '%.0fs' % (time.time() - t0), flush=True)
 json.dump(out, open(os.environ.get('OUT_DIR', '.') + f'/spine_volume_{sys.argv[1]}.json', 'w'), indent=1)

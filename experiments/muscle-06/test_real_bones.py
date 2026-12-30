@@ -198,3 +198,13 @@ class MaskCertificate(unittest.TestCase):                 # QA #8209747420
         for step in (0.00025, 0.001):
             res = RB.polyline_deep(B, np.array([[-0.003, y, 0.0], [0.003, y, 0.0]]), ['L3'], own, step=step)
             self.assertGreater(res['deep_len_mm'] + res['unknown_len_mm'], 0.0, step)
+
+class Selection(unittest.TestCase):                       # QA #8214777217, Nord #8215640006
+    def test_unknown_only_never_beats_clear(self):
+        clear = dict(folds=0, deep_edges=0, unknown_edges=0, unknown_any_edges=0, bone_verts_inside=0)
+        unk = dict(clear, unknown_edges=3, unknown_any_edges=3); deep = dict(clear, deep_edges=3)
+        rows_ok = dict(deep_only=0, mixed=0, unknown_only=0); rows_unk = dict(rows_ok, unknown_only=1)
+        for a, b in ((unk, clear), (clear, unk), (deep, clear)):
+            best = min([(RB.candidate_score(v, rows_ok), i) for i, v in enumerate((a, b))])[1]
+            self.assertIs((a, b)[best], clear)
+        self.assertLess(RB.candidate_score(clear, rows_ok), RB.candidate_score(clear, rows_unk))
