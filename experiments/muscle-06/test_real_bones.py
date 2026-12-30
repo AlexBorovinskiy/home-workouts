@@ -259,3 +259,16 @@ class SlabChecks(unittest.TestCase):                      # QA #8222200705, #822
         for n in (0, 3):
             hit, tot, pk = RB.slab_deep_edges(self._B(n), V, F, ['L3'], {})
             self.assertEqual(hit, tot)
+
+class Extrusion(unittest.TestCase):                       # Nord #8223251813
+    def test_inner_face_is_exactly_the_lifted_surface(self):
+        from scipy.spatial import cKDTree
+        import ql_param as Q
+        t = TB.refine(TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01]), 3)
+        B = FakeBones({'L3': TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01])}); B.d = {'L3': RB.BL.facets(t)}; B.get = lambda b: B.d[b]
+        c = t.mean(1); B._tris = {'L3': (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))}; B._kd = {}
+        S2 = np.array([[[x, 0.012 + 0.001 * np.sin(5 * x / 0.01), z] for z in (-0.003, 0.0, 0.003)] for x in np.linspace(-0.008, 0.008, 9)])
+        V, F = RB.outward_slab(B, S2, np.full(9, 0.004), ['L3'])
+        R, K, _ = S2.shape; self.assertTrue(np.array_equal(V[R * K:], S2.reshape(-1, 3)))
+        chk = Q.mesh_checks(V[None], F); self.assertTrue(chk['closed'] and chk['outward'])
+        self.assertTrue(np.all(V[:R * K, 1] > S2.reshape(-1, 3)[:, 1]))     # outer face grows away from the bone (+y)

@@ -751,17 +751,20 @@ def nearest_bone_normal(B, pts, bones):
     return best_n, best_d
 
 def outward_slab(B, S2, h, bones, smooth=2):
-    """Closed display volume whose INNER face is the mid-surface S2 (R, K, 3) and whose outer face lies h (per row)
-    away along the smoothed outward normal of the nearest bone: the volume grows away from bone instead of half into
-    it. Returns verts (Nv, 3), faces (same topology as spine_param._closed_slab)."""
+    """Closed display volume whose INNER face is exactly the mid-surface S2 (R, K, 3) - no re-offset, so vertices
+    held during lifting are not moved by extrusion (Nord #8223251813) - and whose outer face lies h (per row) away
+    along the smoothed outward normal of the nearest bone. Topology from spine_param._closed_slab; the face order is
+    flipped if needed so that normals point outward. Returns verts (Nv, 3), faces."""
     from spine_param import _closed_slab
-    R, K, _ = S2.shape; n, _ = nearest_bone_normal(B, S2.reshape(-1, 3), bones); n = n.reshape(R, K, 3)
+    import ql_param as Q
+    R, K, _ = S2.shape; P_ = S2.reshape(-1, 3); n, _ = nearest_bone_normal(B, P_, bones); n = n.reshape(R, K, 3)
     for _ in range(smooth):
-        n[1:-1] = 0.5 * n[1:-1] + 0.25 * (n[:-2] + n[2:])
-        n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-12)
-    mid = S2 + 0.5 * np.asarray(h)[:, None, None] * n
-    v, f = _closed_slab(mid[None], np.asarray(h, float), n.reshape(-1, 3).mean(0))
-    return v[0], f
+        n[1:-1] = 0.5 * n[1:-1] + 0.25 * (n[:-2] + n[2:]); n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-12)
+    outer = (S2 + np.asarray(h, float)[:, None, None] * n).reshape(-1, 3)
+    _, F = _closed_slab(S2[None], np.full(R, 1e-3), n.reshape(-1, 3).mean(0))
+    V = np.concatenate([outer, P_])
+    if not Q.mesh_checks(V[None], F)['outward']: F = F[:, ::-1].copy()
+    return V, F
 
 def _pt_tri_dist(p, t):
     """Exact distance from point p to triangle t (3, 3) (Ericson, closest point on triangle)."""
