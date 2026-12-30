@@ -314,3 +314,25 @@ class InputDomain(unittest.TestCase):                     # QA #8230390781
         B = FakeBones({'L3': t}); c = t.mean(1); B._tris = {'L3': (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))}
         r = RB.closest_face(B, 'L3', np.array([0.0, 0.003, 0.001]))
         self.assertEqual(r['ties'], [0, 1]); self.assertEqual(r['face'], 0)
+
+class Orientation(unittest.TestCase):                     # QA #8232005248: sign must not depend on tessellation
+    def _B(self, near_ref, far_ref):
+        from scipy.spatial import cKDTree
+        boxes = {'L3': (TB.box([-0.02, 0.002, -0.02], [0.02, 0.03, 0.02]), near_ref), 'L4': (TB.box([-0.02, -0.03, -0.02], [0.02, -0.008, 0.02]), far_ref)}
+        B = FakeBones({k: v[0] for k, v in boxes.items()}); B._tris = {}; B._kd = {}
+        for k, (b, r) in boxes.items():
+            t = TB.refine(b, r); B.d[k] = RB.BL.facets(t); c = t.mean(1)
+            B._tris[k] = (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))
+        B.get = lambda b: B.d[b]; return B
+    def test_sign_from_geometry_not_density(self):
+        S2 = np.array([[[x, 0.0, z] for z in (-0.003, 0.0, 0.003)] for x in np.linspace(-0.008, 0.008, 9)])
+        for near_ref, far_ref in ((0, 4), (4, 0), (3, 3)):
+            V, F = RB.outward_slab(self._B(near_ref, far_ref), S2, np.full(9, 0.004), ['L3', 'L4'])
+            o = RB.outward_slab.last_orient; R, K, _ = S2.shape
+            self.assertEqual(o['status'], 'clear'); self.assertTrue(np.all(V[:R * K, 1] < 0))   # away from the near bone
+            self.assertEqual(min(o['blocked_pos'], o['blocked_neg']), 0); self.assertGreater(max(o['blocked_pos'], o['blocked_neg']), 0)
+    def test_both_blocked_reported(self):
+        S2 = np.array([[[x, -0.003, z] for z in (-0.003, 0.0, 0.003)] for x in np.linspace(-0.008, 0.008, 9)])
+        RB.outward_slab(self._B(2, 2), S2, np.full(9, 0.007), ['L3', 'L4'])
+        self.assertEqual(RB.outward_slab.last_orient['status'], 'blocked')
+        self.assertGreater(RB.candidate_score(dict(folds=0, deep_edges=0, bone_verts_inside=0, orient=RB.outward_slab.last_orient))[0], 0)
