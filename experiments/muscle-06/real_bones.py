@@ -756,21 +756,51 @@ def nearest_bone_normal(B, pts, bones):
         d, i = B._kd[bone].query(pts); m = d < best_d; best_d[m] = d[m]; best_n[m] = nrm[i[m]]
     return best_n, best_d
 
-def outward_slab(B, S2, h, bones, smooth=2):
+def _slab_mesh(S2, n, h):
+    from spine_param import _closed_slab
+    import ql_param as Q
+    R = S2.shape[0]; outer = (S2 + h[..., None] * n).reshape(-1, 3)
+    _, F = _closed_slab(S2[None], np.full(R, 1e-3), n.reshape(-1, 3).mean(0))
+    V = np.concatenate([outer, S2.reshape(-1, 3)])
+    if not Q.mesh_checks(V[None], F)['outward']: F = F[:, ::-1].copy()
+    return V, F
+
+def _orient_probe(B, S2, n, h, near, own, excl_r=0.006):
+    """Exact admissibility of one extrusion sign against the bone SOLIDS (QA #8232005248, Nord #8232369129):
+    rods      - vertices whose segment S2 -> outer crosses a bone surface;
+    edges     - slab edges with at least one outer vertex that cross a bone surface (catches bones between vertices);
+    contained - bone vertices strictly inside the closed slab (two-ray parity; catches a bone wholly inside it);
+    clearance - smallest exact distance from an outer vertex to the bone surfaces.
+    Contact with the muscle's own bone within excl_r of its own anchors is excluded (as in bone_vertices_in_slab)."""
+    R, K, _ = S2.shape; P_ = S2.reshape(-1, 3); nf = n.reshape(-1, 3); hv = np.broadcast_to(h, (R, K)).reshape(-1)
+    outer = P_ + hv[:, None] * nf; V, F = _slab_mesh(S2, n, np.broadcast_to(h, (R, K)))
+    E = np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1), axis=0); E = E[(E < R * K).any(1)]
+    rods = np.zeros(len(P_), bool); edg = np.zeros(len(E), bool); clr = np.inf
+    for bone in near:
+        tris, kd, rmax = _bone_tris(B, bone); ex = np.array(own.get(bone, []), float).reshape(-1, 3)
+        def excused(X):
+            return np.zeros(len(X), bool) if not len(ex) else np.min(np.linalg.norm(X[:, None] - ex[None], axis=-1), axis=1) <= excl_r
+        for arr, A0, A1 in ((rods, P_, outer), (edg, V[E[:, 0]], V[E[:, 1]])):
+            ok = ~(excused(A0) & excused(A1))
+            for i in np.nonzero(ok)[0]:
+                L = float(np.linalg.norm(A1[i] - A0[i])); cand = kd.query_ball_point(0.5 * (A0[i] + A1[i]), 0.5 * L + rmax)
+                if cand:
+                    hit, _ = _seg_tri_t(A0[i][None], (A1[i] - A0[i])[None], tris[cand]); arr[i] |= bool(hit.any())
+        clr = min(clr, float(surface_dist(B, bone, outer).min()))
+    cont = bone_vertices_in_slab(B, V, F, near, own, depth=0.0, excl_r=excl_r)
+    return dict(rods=int(rods.sum()), edges=int(edg.sum()), contained=int(sum(cont.values())), clearance=clr)
+
+def outward_slab(B, S2, h, bones, smooth=2, own=None):
     """Closed display volume whose INNER face is exactly the mid-surface S2 (R, K, 3) - no re-offset, so vertices
     held during lifting are not moved by extrusion (Nord #8223251813) - and whose outer face lies h away (per row (R,)
     or per vertex (R, K)) along the sheet's OWN unit normal (a proper offset surface; the nearest-bone normal used
     before switched between bones and made the outer face cross itself).
-    Orientation (QA #8232005248): BOTH signs of the sheet normal are built and compared against the actual bone
-    surfaces, not against a nearest-centroid vote (which depended on tessellation density):
-      blocked = number of vertices whose extrusion segment S2 -> outer crosses a bone surface (exact segment-triangle);
-      clearance = smallest globally exact distance from an outer vertex to the bone surfaces (surface_dist).
-    The sign with fewer blocked vertices wins; if both have none, the larger clearance wins; if both are blocked, the
-    fewer-blocked sign is used and status 'blocked' is reported; equal on both -> status 'ambiguous'. No physiological
-    direction is inferred from proximity. The decision is in outward_slab.last_orient. Faces flipped if needed so
-    normals point outward."""
-    from spine_param import _closed_slab
-    import ql_param as Q
+    Orientation (QA #8232005248, Nord #8232369129): BOTH signs of the sheet normal are built and tested exactly against
+    the bone solids (_orient_probe: crossing rods, crossing slab edges, bone vertices contained in the slab); the sign
+    with fewer violations wins, then the larger clearance; both violated -> status 'blocked'; equal -> 'ambiguous'. No
+    physiological direction is inferred from proximity (the nearest-centroid vote of v4.2 depended on tessellation).
+    The decision is in outward_slab.last_orient. Faces oriented outward."""
+    own = {} if own is None else own
     R, K, _ = S2.shape; P_ = S2.reshape(-1, 3)
     du = np.gradient(S2, axis=1) if K > 1 else np.zeros_like(S2); dr = np.gradient(S2, axis=0) if R > 1 else np.zeros_like(S2)
     n = np.cross(du, dr); nn = np.linalg.norm(n, axis=-1, keepdims=True); n = n / np.maximum(nn, 1e-15)
@@ -781,32 +811,18 @@ def outward_slab(B, S2, h, bones, smooth=2):
     h = np.asarray(h, float); h = h[:, None] if h.ndim == 1 else h          # per row (R,) or per vertex (R, K)
     hv = np.broadcast_to(h, (R, K)).reshape(-1); nf = n.reshape(-1, 3)
     near = bones_near(B, np.concatenate([P_ - hv[:, None] * nf, P_ + hv[:, None] * nf]), bones)
-    ev = {}
-    for sgn in (1.0, -1.0):
-        outer = P_ + sgn * hv[:, None] * nf; blk = np.zeros(len(P_), bool); clr = np.inf
-        for bone in near:
-            tris, kd, rmax = _bone_tris(B, bone)
-            for i in range(len(P_)):
-                cand = kd.query_ball_point(0.5 * (P_[i] + outer[i]), 0.5 * hv[i] + rmax)
-                if cand:
-                    hit, _ = _seg_tri_t(P_[i][None], (outer[i] - P_[i])[None], tris[cand]); blk[i] |= bool(hit.any())
-            clr = min(clr, float(surface_dist(B, bone, outer).min()))
-        ev[sgn] = (int(blk.sum()), clr)
-    bp, cp = ev[1.0]; bm, cm = ev[-1.0]
-    if bp != bm: sgn = 1.0 if bp < bm else -1.0                       # fewer blocked vertices wins
-    elif bp == 0 and abs(cp - cm) > 1e-9: sgn = 1.0 if cp > cm else -1.0   # both free: larger clearance wins
-    else: sgn = 1.0                                                     # tie (sign not decided by geometry)
-    tied = bp == bm and (bp > 0 or abs(cp - cm) <= 1e-9)
-    status = 'blocked' if min(bp, bm) > 0 else ('ambiguous' if tied else 'clear')
-    outward_slab.last_orient = dict(status=status, sign=int(sgn), blocked_pos=bp, blocked_neg=bm,
-                                    clearance_pos_mm=round(cp * 1e3, 3) if np.isfinite(cp) else None,
-                                    clearance_neg_mm=round(cm * 1e3, 3) if np.isfinite(cm) else None)
-    n = sgn * n
-    outer = (S2 + h[..., None] * n).reshape(-1, 3)
-    _, F = _closed_slab(S2[None], np.full(R, 1e-3), n.reshape(-1, 3).mean(0))
-    V = np.concatenate([outer, P_])
-    if not Q.mesh_checks(V[None], F)['outward']: F = F[:, ::-1].copy()
-    return V, F
+    pr = {sg: _orient_probe(B, S2, sg * n, h, near, own) for sg in (1.0, -1.0)}
+    bad = {sg: pr[sg]['rods'] + pr[sg]['edges'] + pr[sg]['contained'] for sg in pr}; cp, cm = pr[1.0]['clearance'], pr[-1.0]['clearance']
+    if bad[1.0] != bad[-1.0]: sgn = 1.0 if bad[1.0] < bad[-1.0] else -1.0
+    elif bad[1.0] == 0 and abs(cp - cm) > 1e-9: sgn = 1.0 if cp > cm else -1.0
+    else: sgn = 1.0
+    tied = bad[1.0] == bad[-1.0] and (bad[1.0] > 0 or abs(cp - cm) <= 1e-9)
+    status = 'blocked' if min(bad.values()) > 0 else ('ambiguous' if tied else 'clear')
+    rd = lambda c: round(c * 1e3, 3) if np.isfinite(c) else None
+    outward_slab.last_orient = dict(status=status, sign=int(sgn), blocked_pos=bad[1.0], blocked_neg=bad[-1.0],
+                                    pos={k: (rd(v) if k == 'clearance' else v) for k, v in pr[1.0].items()},
+                                    neg={k: (rd(v) if k == 'clearance' else v) for k, v in pr[-1.0].items()})
+    return _slab_mesh(S2, sgn * n, np.broadcast_to(h, (R, K)))
 
 def _pt_tri_dist(p, t):
     """Exact distance from point p to triangle t (3, 3) (Ericson, closest point on triangle)."""
@@ -908,7 +924,7 @@ def display_volume(B, S2raw, h, bones, own, clears=(0.0005, 0.001, 0.002, 0.003)
     import geom_checks as GC
     best = None
     for c, lr in [(c, lr) for lr in lift_rounds for c in clears]:
-        S2 = lift_surface(B, S2raw, bones, own, clear=c, rounds=lr, no_regress=no_regress); V, F = outward_slab(B, S2, h, bones); nb = bones_near(B, V, bones)
+        S2 = lift_surface(B, S2raw, bones, own, clear=c, rounds=lr, no_regress=no_regress); V, F = outward_slab(B, S2, h, bones, own=own); nb = bones_near(B, V, bones)
         fold = len(GC.fan_validity(S2[None], [0])); de = slab_deep_edges(B, V, F, nb, own); ue = getattr(slab_deep_edges, 'last_unknown', 0)
         bv = bone_vertices_in_slab(B, V, F, nb, own); sd = shell_diagnostics(V, F)
         orient = dict(outward_slab.last_orient)

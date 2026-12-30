@@ -343,3 +343,24 @@ class ChainOrder(unittest.TestCase):                      # deltoid sheet folded
         self.assertEqual(RB.chain_order(C), [0, 1, 3, 2, 5, 4])
     def test_ordered_kept(self):
         C = np.array([[0, 0, 0], [0.01, 0.001, 0], [0.02, 0, 0]], float); self.assertEqual(RB.chain_order(C), [0, 1, 2])
+
+class OrientationSolids(unittest.TestCase):                # Nord #8232369129: bone between vertices / inside the slab
+    def _B(self, boxes):
+        from scipy.spatial import cKDTree
+        B = FakeBones({k: v for k, v in boxes.items()}); B._tris = {}; B._kd = {}
+        for k, b in boxes.items():
+            t = TB.refine(b, 2); B.d[k] = RB.BL.facets(t); c = t.mean(1)
+            B._tris[k] = (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))
+        B.get = lambda b: B.d[b]; return B
+    def _run(self, z0, z1):
+        mm = 1e-3; S2 = np.array([[[x * mm, y * mm, 0.0] for x in (0, 12)] for y in (0, 12)])
+        B = self._B({'L3': TB.box([-1 * mm, -1 * mm, -5 * mm], [13 * mm, 13 * mm, -4.5 * mm]), 'L4': TB.box([2.5 * mm, 2.5 * mm, z0 * mm], [3.5 * mm, 3.5 * mm, z1 * mm])})
+        V, F = RB.outward_slab(B, S2, np.full(2, 4 * mm), ['L3', 'L4'], smooth=0); return V, RB.outward_slab.last_orient
+    def test_box_inside_plus_side(self):
+        V, o = self._run(2, 3); self.assertEqual(o['status'], 'clear'); self.assertTrue(np.all(V[:4, 2] < 0))
+        self.assertGreater(o['pos']['contained'], 0); self.assertEqual(o['pos']['rods'], 0); self.assertEqual(o['neg']['contained'] + o['neg']['rods'] + o['neg']['edges'], 0)
+    def test_box_crossing_outer_face(self):
+        V, o = self._run(3, 5); self.assertEqual(o['status'], 'clear'); self.assertTrue(np.all(V[:4, 2] < 0)); self.assertGreater(o['blocked_pos'], 0)
+    def test_box_beyond_is_free_and_clearance_decides(self):
+        V, o = self._run(5, 6); self.assertEqual(o['status'], 'clear'); self.assertTrue(np.all(V[:4, 2] > 0))
+        self.assertAlmostEqual(o['pos']['clearance'], 3.674, places=2); self.assertAlmostEqual(o['neg']['clearance'], 0.5, places=3)
