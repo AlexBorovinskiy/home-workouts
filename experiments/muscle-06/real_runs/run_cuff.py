@@ -16,11 +16,11 @@ for side in sys.argv[1]:
         except Exception as ex: out[f'{side}:{sp["name"]}'] = f'INVALID {ex}'; print(side, sp['name'], 'INVALID', ex); continue
         own = {}
         for b, rg in sp['origins'] + [sp['insertion']]: own.setdefault(S.slot_of(b, side), []).append(P[S.key(b, rg, side)].mean(0))
-        res = [RB.deep_intervals(B, row, GB(side), own) for row in rows]
+        res = [(lambda r_: (r_['deep_len_mm'] + r_['unknown_len_mm'], r_['peak_mm']))(RB.polyline_deep(B, row, GB(side), own)) for row in rows]
         rep = dict(rows=len(rows), rows_deep_wrapped=sum(bool(x[0]) for x in res), max_depth_mm=round(float(max(x[1] for x in res)), 2), folds_wrapped=len(val))
         V, Fc, vol = RB.display_volume(B, rows, np.full(len(rows), 0.004), GB(side), own)
         S2 = RB.lift_surface(B, rows, GB(side), own, clear=vol['clear_mm'] / 1e3, rounds=vol['lift_rounds'])
-        res2 = [RB.deep_intervals(B, row, GB(side), own) for row in S2]
+        res2 = [(lambda r_: (r_['deep_len_mm'] + r_['unknown_len_mm'], r_['peak_mm']))(RB.polyline_deep(B, row, GB(side), own)) for row in S2]
         rep.update(rows_deep_lifted=sum(bool(x[0]) for x in res2), volume=vol)
         out[f'{side}:{sp["name"]}'] = rep; print(side, sp['name'], rep, 'wrap r mm %.1f' % (sph[1] * 1e3), '%.0fs' % (time.time() - t0), flush=True)
 json.dump(out, open(os.environ.get('OUT_DIR', '.') + f'/cuff_{sys.argv[1]}.json', 'w'), indent=1)

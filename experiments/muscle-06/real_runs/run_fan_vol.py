@@ -12,7 +12,7 @@ for side in sys.argv[1]:
         for b_, r in sp['origins'] + [sp['insertion']]: own.setdefault(S.slot_of(b_, side), []).append(np.asarray(P[S.key(b_, r, side)], float).mean(0))
         S0 = RB.straight_rows(P, sp, side, 61); hb = RB.FAN_WRAP.get(sp['name'])
         S1 = S0 if hb is None else RB.hull_rows(S0, *RB.thorax_hull(B, bones_=hb))
-        rows_deep = sum(bool(RB.deep_intervals(B, row, GB(side), own)[0]) for row in S1)
+        rows_deep = sum(bool((lambda r_: r_['deep_len_mm'] + r_['unknown_len_mm'])(RB.polyline_deep(B, row, GB(side), own))) for row in S1)
         V, Fc, rep = RB.display_volume(B, S1, np.full(S1.shape[0], 0.004), GB(side), own); rep.update(rows_deep=rows_deep, rows=len(S1), wrapped=hb is not None)
         out[f'{side}:{sp["name"]}'] = rep; print(side, sp['name'], rep, '%.0fs' % (time.time() - t0), flush=True)
 json.dump(out, open(os.environ.get('OUT_DIR', '.') + f'/fan_volume_{sys.argv[1]}.json', 'w'), indent=1)

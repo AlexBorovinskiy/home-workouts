@@ -14,10 +14,10 @@ for side in sys.argv[1]:
             O = P[S.key(*sp['origins'][0], side)]; I = P[S.key(*sp['insertion'], side)]; K = len(O); u = np.linspace(0, 1, 61)[:, None]
             rows = np.array([(1 - u) * O[k] + u * _interp_polyline(I[None], k / (K - 1))[0] for k in range(K)])
         else: rows = RB.straight_rows(P, sp, side, 61)
-        r0 = sum(bool(RB.deep_intervals(B, row, NB(side), own)[0]) for row in rows)
+        r0 = sum(bool((lambda r_: r_['deep_len_mm'] + r_['unknown_len_mm'])(RB.polyline_deep(B, row, NB(side), own))) for row in rows)
         V, Fc, vol = RB.display_volume(B, rows, np.full(len(rows), 0.005), NB(side), own)
         S2 = RB.lift_surface(B, rows, NB(side), own, clear=vol['clear_mm'] / 1e3, rounds=vol['lift_rounds'])
-        r1 = sum(bool(RB.deep_intervals(B, row, NB(side), own)[0]) for row in S2)
+        r1 = sum(bool((lambda r_: r_['deep_len_mm'] + r_['unknown_len_mm'])(RB.polyline_deep(B, row, NB(side), own))) for row in S2)
         rep = dict(rows=len(rows), rows_deep_straight=r0, rows_deep_lifted=r1, volume=vol); out[f'{side}:{sp["name"]}'] = rep
         print(side, sp['name'], rep, '%.0fs' % (time.time() - t0), flush=True)
 json.dump(out, open(os.environ.get('OUT_DIR', '.') + f'/neck_{sys.argv[1]}.json', 'w'), indent=1)

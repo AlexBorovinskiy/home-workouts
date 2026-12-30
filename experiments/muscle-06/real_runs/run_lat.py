@@ -15,7 +15,7 @@ for side in sys.argv[1]:
         S1 = RB.hull_rows(S0, *RB.thorax_hull(B, bones_=hb))
         V, Fc, vol = RB.display_volume(B, S1, np.full(len(S1), 0.004), GB(side), own)
         S2 = RB.lift_surface(B, S1, GB(side), own, clear=vol['clear_mm'] / 1e3, rounds=vol['lift_rounds'])
-        rd = sum(bool(RB.deep_intervals(B, row, GB(side), own)[0]) for row in S2)
+        rd = sum(bool((lambda r_: r_['deep_len_mm'] + r_['unknown_len_mm'])(RB.polyline_deep(B, row, GB(side), own))) for row in S2)
         rep = dict(hull=hn, rows=len(S2), rows_deep=rd, volume=vol); print(side, rep, '%.0fs' % (time.time() - t0), flush=True)
         sc = (vol['folds'] > 0) + (vol['deep_edges'] > 0) + (vol['bone_verts_inside'] > 0) + (rd > 0)
         if best is None or sc < best[0]: best = (sc, rep)
