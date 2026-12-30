@@ -640,9 +640,12 @@ def route_exact(B, P, path, side, bones, push_dir, passes=6, depth=0.002, excl_r
     def score(Qx, px):
         W = np.array([np.asarray(Qx[S.key(b_, r, side)], float).mean(0) for b_, r in px])
         return deep_interval_list(B, W, bones, anchor_mask_points(Qx, px, side), depth, excl_r)
-    hits = score(Q, cur)
+    def robust(Qx, px):
+        W = np.array([np.asarray(Qx[S.key(b_, r, side)], float).mean(0) for b_, r in px])
+        return polyline_deep(B, W, bones, anchor_mask_points(Qx, px, side), depth, excl_r)
+    hits = score(Q, cur); rb = robust(Q, cur)
     for _ in range(passes):
-        if not hits: break
+        if not hits or rb['deep_len_mm'] == 0: break
         newP, inserts = {}, {}
         for j, bone, q, d in hits:
             t = 0.0; u = udir(q, bone)
@@ -662,15 +665,16 @@ def route_exact(B, P, path, side, bones, push_dir, passes=6, depth=0.002, excl_r
             npth.extend([(b_, r) for b_, r, _ in ins]); npth.append(cur[j + 1])
         Q2 = dict(Q); Q2.update(newP)
         if check_route(Q2, npth, side): break
-        h2 = score(Q2, npth)
-        if len(h2) >= len(hits): break
-        cur, Q, hits = npth, Q2, h2; added.update(newP)
-    return cur, added, sum(1 for b_, r in cur if r.startswith('via:')), len(hits)
+        h2 = score(Q2, npth); rb2 = robust(Q2, npth)
+        # accept only if the deep length drops and the peak does not grow (Nord #8202194151: fewer intervals can be worse)
+        if not (rb2['deep_len_mm'] < rb['deep_len_mm'] and rb2['peak_mm'] <= rb['peak_mm'] + 1e-6): break
+        cur, Q, hits, rb = npth, Q2, h2, rb2; added.update(newP)
+    return cur, added, sum(1 for b_, r in cur if r.startswith('via:')), rb['deep_len_mm']
 
 def mesh_edges(F):
     return np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1), axis=0)
 
-def slab_deep_edges(B, V, F, bones, own, depth=0.002, excl_r=0.006):
+def slab_deep_edges_v30(B, V, F, bones, own, depth=0.002, excl_r=0.006):
     """Built slab (V (Nv,3), F): its edges with an exact inside-interval deeper than `depth` in any bone (own-anchor
     intervals skipped). Edges whose midpoint is farther from a bone's facet centroids than half their length plus the
     bone's largest facet radius plus 1 mm cannot cross that bone and are skipped (pure pruning, same result).
@@ -1168,3 +1172,84 @@ def neck_region(B, bone, region, side):
     if region in ('tp', 'spinous'): return region_point(B, bone, region, side)
     if bone.startswith('clavicle'): return scapula_region(B, bone, region, side)
     raise KeyError(f'no neck rule for {bone}/{region}')
+
+# ---- v3.1 robust polyline metric (QA #8200191838 #8201708426, Nord #8200758287 #8202194151, Lead #8202493731) -----
+def ray_inside(B, pts, bone, dirs=((1.0, 0.37, 0.11), (-0.21, 1.0, 0.43), (0.3, -0.5, 1.0)), step=0.003):
+    """Point membership by majority of three ray-parity tests against the bone's triangles (candidates gathered along
+    each ray with the KD tree of facet centroids; exact Moller-Trumbore, inclusive edges, hits deduplicated by t).
+    Independent of any start-sign assumption and robust to single tangencies."""
+    tris, kd, rmax = _bone_tris(B, bone); pts = np.atleast_2d(np.asarray(pts, float))
+    lo, hi = tris.reshape(-1, 3).min(0), tris.reshape(-1, 3).max(0); out = np.zeros(len(pts), bool)
+    for i, p in enumerate(pts):
+        if np.any(p < lo) or np.any(p > hi): continue
+        votes = 0
+        for d in dirs:
+            d = np.asarray(d, float); d = d / np.linalg.norm(d); L = float(np.linalg.norm(hi - lo)) + 0.01
+            samples = p + np.arange(0, L, step)[:, None] * d; cand = set()
+            for q in kd.query_ball_point(samples, rmax + step): cand.update(q)
+            if not cand: continue
+            cand = np.fromiter(cand, int); hit, t = _seg_tri_t(p[None], (d * L)[None], tris[cand])
+            tt = np.sort(t[0][hit[0]]); n = 0 if len(tt) == 0 else 1 + int((np.diff(tt) > 1e-9).sum())
+            votes += n % 2
+        out[i] = votes >= 2
+    return out
+
+def polyline_deep(B, pts, bones, own, depth=0.002, excl_r=0.006, step=0.00025):
+    """Polyline as ONE curve in arc length: all surface crossings (segment ends included, deduplicated) split it into
+    spans; each span is classified by its midpoint (ray_inside), adjacent inside spans are merged across nodes.
+    Inside spans are sampled at `step`: depth = exact distance to the bone surface (12 nearest triangles); samples
+    deeper than `depth` and outside every own-anchor ball count. Returns dict(components, deep_len_mm, peak_mm,
+    inside_len_mm): connected deep runs, their total length, peak depth, total inside length (all unmasked)."""
+    pts = np.asarray(pts, float); seg = np.linalg.norm(np.diff(pts, axis=0), axis=1); s_cum = np.r_[0, np.cumsum(seg)]
+    total = dict(components=0, deep_len_mm=0.0, peak_mm=0.0, inside_len_mm=0.0)
+    for bone in bones:
+        tris, kd, rmax = _bone_tris(B, bone); ex = np.array(own.get(bone, []), float).reshape(-1, 3)
+        ev = []
+        for j, (a, b) in enumerate(zip(pts[:-1], pts[1:])):
+            L = seg[j]
+            if L <= 0: continue
+            cand = kd.query_ball_point(0.5 * (a + b), 0.5 * L + rmax)
+            if not cand: continue
+            v0, v1, v2 = (tris[cand][:, k] for k in range(3)); e1, e2 = v1 - v0, v2 - v0; d = b - a
+            pv = np.cross(np.broadcast_to(d, e2.shape), e2); det = np.einsum('tc,tc->t', pv, e1); ok = np.abs(det) > 1e-15
+            inv = np.where(ok, 1 / np.where(ok, det, 1), 0); tv = a - v0; u = np.einsum('tc,tc->t', tv, pv) * inv
+            q = np.cross(tv, e1); v = np.einsum('c,tc->t', d, q) * inv; t = np.einsum('tc,tc->t', e2, q) * inv; tol = 1e-9
+            h = ok & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol) & (t >= -1e-9) & (t <= 1 + 1e-9)
+            ev.extend(list(s_cum[j] + np.clip(t[h], 0, 1) * L))
+        ev = np.unique(np.round(np.array(ev), 9)) if ev else np.array([])
+        cuts = np.r_[0.0, ev[(ev > 1e-9) & (ev < s_cum[-1] - 1e-9)], s_cum[-1]]
+        def at(s):
+            j = min(int(np.searchsorted(s_cum, s, 'right') - 1), len(seg) - 1); return pts[j] + (s - s_cum[j]) / max(seg[j], 1e-15) * (pts[j + 1] - pts[j])
+        mids = np.array([at(0.5 * (x + y)) for x, y in zip(cuts[:-1], cuts[1:])])
+        cand_box = (mids >= tris.reshape(-1, 3).min(0)).all(1) & (mids <= tris.reshape(-1, 3).max(0)).all(1)
+        ins = np.zeros(len(mids), bool)
+        if cand_box.any(): ins[cand_box] = ray_inside(B, mids[cand_box], bone)
+        in_run = False
+        for (x, y), inside_ in zip(zip(cuts[:-1], cuts[1:]), ins):
+            if not inside_: in_run = False; continue
+            total['inside_len_mm'] += (y - x) * 1e3
+            n = max(2, int(np.ceil((y - x) / step)) + 1); ss = np.linspace(x, y, n); P_ = np.array([at(s) for s in ss])
+            _, idx = kd.query(P_, k=12); dd = np.array([min(_pt_tri_dist(p, tris[k]) for k in row) for p, row in zip(P_, idx)])
+            keep = np.ones(len(P_), bool) if not len(ex) else (np.min(np.linalg.norm(P_[:, None] - ex[None], axis=-1), axis=1) > excl_r)
+            deep = (dd > depth) & keep; ds = (y - x) / (n - 1)
+            total['deep_len_mm'] += float(deep[:-1].sum() * ds * 1e3)
+            if deep.any(): total['peak_mm'] = max(total['peak_mm'], float(dd[deep].max() * 1e3))
+            runs = int(deep[0]) + int(((~deep[:-1]) & deep[1:]).sum())
+            if in_run and deep[0]: runs -= 1                     # continues a deep run across a node/merged span
+            total['components'] += runs; in_run = bool(deep[-1])
+    total['deep_len_mm'] = round(total['deep_len_mm'], 3); total['peak_mm'] = round(total['peak_mm'], 3); total['inside_len_mm'] = round(total['inside_len_mm'], 3)
+    return total
+
+
+def slab_deep_edges(B, V, F, bones, own, depth=0.002, excl_r=0.006):
+    """v3.1: volume edges whose robust polyline_deep (merged spans, midpoint ray-majority membership, anchor balls
+    subtracted point-wise) has a deep length > 0. Distance pruning as before. Returns (edges hit, edges, peak mm)."""
+    E = mesh_edges(F); A, Bp = V[E[:, 0]], V[E[:, 1]]; M = 0.5 * (A + Bp); hl = 0.5 * np.linalg.norm(Bp - A, axis=1)
+    near = np.zeros(len(E), bool)
+    for bone in bones:
+        tris, kd, rmax = _bone_tris(B, bone); d, _ = kd.query(M); near |= d <= hl + rmax + 0.001
+    hit, peak = 0, 0.0
+    for i in np.nonzero(near)[0]:
+        r = polyline_deep(B, np.array([A[i], Bp[i]]), bones, own, depth, excl_r)
+        if r['deep_len_mm'] > 0: hit += 1; peak = max(peak, r['peak_mm'])
+    return hit, len(E), peak
