@@ -13,7 +13,7 @@ for side in sys.argv[1]:
     S0 = RB.straight_rows(P, sp, side, 61); best = None; cands = []
     for hn, hb in hulls.items():
         S1 = RB.hull_rows(S0, *RB.thorax_hull(B, bones_=hb))
-        V, Fc, vol = RB.display_volume(B, S1, RB.fan_thickness(*S1.shape[:2]), 0.004), GB(side), own, no_regress=True)
+        V, Fc, vol = RB.display_volume(B, S1, RB.fan_thickness(*S1.shape[:2]), GB(side), own, no_regress=True)
         S2 = RB.lift_surface(B, S1, GB(side), own, clear=vol['clear_mm'] / 1e3, rounds=vol['lift_rounds'], no_regress=True)
         pre = RB.row_states(B, S1, GB(side), own); post = RB.row_states(B, S2, GB(side), own)
         # private endpoint export (Anatomy #8225256512): 2 endpoints per row, roles from the source-level mapping
