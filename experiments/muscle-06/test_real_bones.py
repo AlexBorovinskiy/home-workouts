@@ -387,3 +387,14 @@ class OrientationSolids2(OrientationSolids):               # Nord #8233015998, Q
         RB.outward_slab(B, S2, np.full(2, 4 * mm), ['L3'], smooth=0); o = RB.outward_slab.last_orient
         self.assertEqual(o['status'], 'ambiguous')
         self.assertGreater(RB.candidate_score(dict(folds=0, deep_edges=0, bone_verts_inside=0, orient=o))[0], 0)
+
+class ParityScale(unittest.TestCase):                      # QA #8234987398: absolute determinant epsilon
+    def test_tiny_and_large_cubes(self):
+        for scale, ref in ((1e-3, 3), (1e-5, 3), (1.0, 2)):        # facet edge down to ~1.25e-6 m
+            t = TB.refine(TB.box([0, 0, 0], [scale, scale, scale]), ref)
+            P = np.array([[0.5, 0.5, 0.5], [0.2, 0.7, 0.4], [0.9, 0.1, 0.6], [1.5, 0.5, 0.5], [-0.2, 0.3, 0.3]]) * scale
+            ins = RB._mesh_parity(t, P)
+            self.assertEqual(ins.tolist(), [True, True, True, False, False], scale); self.assertFalse(RB._mesh_parity.last_unknown.any())
+    def test_segment_kernel_relative(self):
+        s = 1e-6; t = np.array([[[0, 0, 0], [s, 0, 0], [0, s, 0]]], float)
+        hit, _ = RB._seg_tri_t(np.array([[0.2 * s, 0.2 * s, -s]]), np.array([[0, 0, 2 * s]]), t); self.assertTrue(hit[0, 0])

@@ -497,10 +497,13 @@ def _bone_tris(B, bone):
         r = np.linalg.norm(t - c[:, None], axis=-1).max(1); B._tris[bone] = (t, cKDTree(c), float(r.max()))
     return B._tris[bone]
 
-def _seg_tri_t(o, d, tri, eps=1e-12):
+def _seg_tri_t(o, d, tri, eps=1e-12, rel=1e-9):
     """Moller-Trumbore, segments o + s d (s in [0,1]) against triangles: (nS, nT) hit mask and segment parameter."""
     v0, v1, v2 = tri[:, 0], tri[:, 1], tri[:, 2]; e1, e2 = v1 - v0, v2 - v0
-    p = np.cross(d[:, None], e2[None]); det = np.einsum('stc,tc->st', p, e1); ok = np.abs(det) > eps
+    # RELATIVE determinant test (QA #8234987398): |det| = |d||e1||e2| x (angle factors), so an absolute epsilon made
+    # small facets or short segments look parallel; near-parallel = |det| <= rel x |d||e1||e2|
+    p = np.cross(d[:, None], e2[None]); det = np.einsum('stc,tc->st', p, e1)
+    sc = np.linalg.norm(d, axis=1)[:, None] * (np.linalg.norm(e1, axis=1) * np.linalg.norm(e2, axis=1))[None]; ok = np.abs(det) > rel * sc
     inv = np.where(ok, 1.0 / np.where(ok, det, 1), 0); tv = o[:, None] - v0[None]
     u = np.einsum('stc,stc->st', tv, p) * inv; q = np.cross(tv, e1[None]); v = np.einsum('sc,stc->st', d, q) * inv
     t = np.einsum('tc,stc->st', e2, q) * inv
@@ -783,10 +786,13 @@ class _RadKD:
         if not S_: return np.zeros(0, int), np.zeros(0, int)
         return np.concatenate(S_), np.concatenate(T_)
 
-def _pair_hits(o, d, tri, eps=1e-12, tol=1e-9):
-    """Moller-Trumbore on PAIRS: segment o[i] + s d[i] against triangle tri[i]; same tolerances as _seg_tri_t."""
+def _pair_hits(o, d, tri, eps=1e-12, tol=1e-9, rel=1e-9):
+    """Moller-Trumbore on PAIRS: segment o[i] + s d[i] against triangle tri[i]; same tolerances as _seg_tri_t
+    (relative determinant test). _pair_hits.last_parallel marks near-parallel pairs (not decided)."""
     v0, e1, e2 = tri[:, 0], tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
-    p = np.cross(d, e2); det = np.einsum('ic,ic->i', p, e1); ok = np.abs(det) > eps; inv = np.where(ok, 1.0 / np.where(ok, det, 1), 0)
+    p = np.cross(d, e2); det = np.einsum('ic,ic->i', p, e1)
+    ok = np.abs(det) > rel * np.linalg.norm(d, axis=1) * np.linalg.norm(e1, axis=1) * np.linalg.norm(e2, axis=1); _pair_hits.last_parallel = ~ok
+    inv = np.where(ok, 1.0 / np.where(ok, det, 1), 0)
     tv = o - v0; u = np.einsum('ic,ic->i', tv, p) * inv; q = np.cross(tv, e1); v = np.einsum('ic,ic->i', d, q) * inv; t = np.einsum('ic,ic->i', e2, q) * inv
     return ok & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol) & (t > eps) & (t < 1 - eps), t
 
@@ -804,29 +810,35 @@ def _segs_cross(A0, A1, tris, kd=None, rmax=None, chunk=4000):
         g = si + k0; hit, _ = _pair_hits(A0[g], A1[g] - A0[g], tris[ti]); out[np.unique(g[hit])] = True
     return out
 
-def _mesh_parity(tri, pts, dirs=((1.0, 0.37, 0.11), (-0.21, 1.0, 0.43)), cache=None, key=None):
-    """Exact point-in-closed-mesh by ray parity along each direction (all must agree). Ray candidates found exactly
-    by projecting the mesh along the ray: triangles whose projected centroid lies within their own projected radius
-    of the projected point (_RadKD); (point, triangle) pairs tested at once; hits per point deduplicated by t."""
-    pts = np.atleast_2d(np.asarray(pts, float)); out = np.ones(len(pts), bool)
-    if not len(pts): return np.zeros(0, bool)
+def _mesh_parity(tri, pts, dirs=((1.0, 0.37, 0.11), (-0.21, 1.0, 0.43), (0.3, -0.5, 1.0)), cache=None, key=None):
+    """Exact point-in-closed-mesh by ray parity. Ray candidates found exactly by projecting the mesh along the ray
+    (_RadKD on projected centroids with each triangle's own projected radius); (point, triangle) pairs tested at once
+    with a RELATIVE determinant test; hits per point deduplicated by t. A direction is UNDECIDED for a point if any
+    candidate triangle is near-parallel to that ray (QA #8234987398). Decision: majority of the decided directions,
+    needing at least two that agree; otherwise the point is UNKNOWN (_mesh_parity.last_unknown, a mask) and is
+    returned as not-inside - callers must report it. Returns inside mask."""
+    pts = np.atleast_2d(np.asarray(pts, float))
+    if not len(pts): _mesh_parity.last_unknown = np.zeros(0, bool); return np.zeros(0, bool)
     L = float(np.linalg.norm(np.ptp(np.concatenate([tri.reshape(-1, 3), pts]), axis=0))) + 0.01
+    vin = np.zeros(len(pts), int); vout = np.zeros(len(pts), int)
     for d in dirs:
         d = np.asarray(d, float); d = d / np.linalg.norm(d); ck = None if cache is None else (key, tuple(np.round(d, 9)))
         if ck is not None and ck in cache: u, v, rk = cache[ck]
         else:
             u = np.cross(d, [0.0, 0.0, 1.0] if abs(d[2]) < 0.9 else [1.0, 0.0, 0.0]); u /= np.linalg.norm(u); v = np.cross(d, u)
-            T2 = np.stack([tri @ u, tri @ v], -1); c2 = T2.mean(1); rk = _RadKD(c2, np.linalg.norm(T2 - c2[:, None], axis=-1).max(1) + 1e-9)
+            T2 = np.stack([tri @ u, tri @ v], -1); c2 = T2.mean(1); rk = _RadKD(c2, np.linalg.norm(T2 - c2[:, None], axis=-1).max(1) + 1e-12 * L)
             if ck is not None: cache[ck] = (u, v, rk)
-        par = np.zeros(len(pts), bool)
         for k0 in range(0, len(pts), 4000):
-            Pc = pts[k0:k0 + 4000]; si, ti = rk.pairs(np.stack([Pc @ u, Pc @ v], -1), 0.0)
-            if not len(si): continue
-            hit, t = _pair_hits(Pc[si], np.repeat((d * L)[None], len(si), 0), tri[ti]); si, t = si[hit], t[hit]
-            o = np.lexsort((t, si)); si, t = si[o], t[o]; new = np.ones(len(si), bool); new[1:] = (si[1:] != si[:-1]) | (np.diff(t) > 1e-12)
-            par[k0:k0 + len(Pc)] = np.bincount(si[new], minlength=len(Pc)) % 2 == 1
-        out &= par
-    return out
+            Pc = pts[k0:k0 + 4000]; si, ti = rk.pairs(np.stack([Pc @ u, Pc @ v], -1), 0.0); par = np.zeros(len(Pc), bool); und = np.zeros(len(Pc), bool)
+            if len(si):
+                hit, t = _pair_hits(Pc[si], np.repeat((d * L)[None], len(si), 0), tri[ti]); und[np.unique(si[_pair_hits.last_parallel])] = True
+                si, t = si[hit], t[hit]; o = np.lexsort((t, si)); si, t = si[o], t[o]
+                new = np.ones(len(si), bool); new[1:] = (si[1:] != si[:-1]) | (np.diff(t) > 1e-12)
+                par = np.bincount(si[new], minlength=len(Pc)) % 2 == 1
+            vin[k0:k0 + len(Pc)] += par & ~und; vout[k0:k0 + len(Pc)] += ~par & ~und
+    inside = (vin >= 2) & (vin > vout); outside = (vout >= 2) & (vout > vin)
+    _mesh_parity.last_unknown = ~inside & ~outside
+    return inside
 
 def _parity_inside(B, bone, pts):
     """Exact membership of points in a bone solid (_mesh_parity on its triangles, projection KD cached on B)."""
@@ -854,11 +866,11 @@ def _orient_probe(B, S2, n, h, near, own, excl_r=0.006):
             ok = np.nonzero(~(excused(A0) & excused(A1)))[0]
             arr[ok] |= _segs_cross(A0[ok], A1[ok], tris, kd, rmax)
         clr = min(clr, float(surface_dist(B, bone, outer).min()))
-    cont = bone_vertices_in_slab(B, V, F, near, own, depth=0.0, excl_r=excl_r)
+    cont = bone_vertices_in_slab(B, V, F, near, own, depth=0.0, excl_r=excl_r); unk_c = int(getattr(bone_vertices_in_slab, 'last_unknown', 0))
     # v4.7 (Nord #8233015998): bone EDGES crossing slab faces - a narrow bone can pierce the slab between its edges
     # and vertices with no bone vertex inside; (QA #8233475489): slab wholly inside a bone - outer vertices in a solid
     stri = V[F]; skd = cKDTree(stri.mean(1)); srad = float(np.linalg.norm(stri - stri.mean(1)[:, None], axis=-1).max())
-    lo, hi = V.min(0), V.max(0); bedge = 0; inbone = np.zeros(len(outer), bool)
+    lo, hi = V.min(0), V.max(0); bedge = 0; inbone = np.zeros(len(outer), bool); unk_o = np.zeros(len(outer), bool)
     for bone in near:
         tris, kd, rmax = _bone_tris(B, bone); ex = np.array(own.get(bone, []), float).reshape(-1, 3)
         c = tris.mean(1); sel = np.all((c >= lo - rmax) & (c <= hi + rmax), axis=1)
@@ -876,10 +888,9 @@ def _orient_probe(B, S2, n, h, near, own, excl_r=0.006):
         blo, bhi = tris.reshape(-1, 3).min(0), tris.reshape(-1, 3).max(0); m = np.nonzero(np.all((outer >= blo) & (outer <= bhi), axis=1))[0]
         if len(ex) and len(m): m = m[np.min(np.linalg.norm(outer[m][:, None] - ex[None], axis=-1), axis=1) > excl_r]
         if len(m):
-            votes = _parity_inside(B, bone, outer[m])
-            inbone[m] |= votes
+            votes = _parity_inside(B, bone, outer[m]); inbone[m] |= votes; unk_o[m] |= _mesh_parity.last_unknown
     return dict(rods=int(rods.sum()), edges=int(edg.sum()), contained=int(sum(cont.values())), bone_edges=bedge,
-                outer_in_bone=int(inbone.sum()), clearance=clr)
+                outer_in_bone=int(inbone.sum()), parity_unknown=int(unk_o.sum()) + unk_c, clearance=clr)
 
 def outward_slab(B, S2, h, bones, smooth=2, own=None):
     """Closed display volume whose INNER face is exactly the mid-surface S2 (R, K, 3) - no re-offset, so vertices
@@ -911,6 +922,7 @@ def outward_slab(B, S2, h, bones, smooth=2, own=None):
     else: sgn = 1.0
     tied = bad[1.0] == bad[-1.0] and (bad[1.0] > 0 or not known or abs(cp - cm) <= 1e-9)
     status = 'blocked' if min(bad.values()) > 0 else ('ambiguous' if tied else 'clear')
+    if status == 'clear' and pr[sgn]['parity_unknown'] > 0: status = 'unknown'     # undecided membership on the chosen side
     rd = lambda c: round(c * 1e3, 3) if np.isfinite(c) else None
     outward_slab.last_orient = dict(status=status, sign=int(sgn), blocked_pos=bad[1.0], blocked_neg=bad[-1.0],
                                     pos={k: (rd(v) if k == 'clearance' else v) for k, v in pr[1.0].items()},
@@ -937,7 +949,7 @@ def _pt_tri_dist(p, t):
 def bone_vertices_in_slab(B, V, F, bones, own, depth=0.002, excl_r=0.006):
     """Reverse check: bone surface vertices that lie inside the closed slab volume (exact ray parity against slab
     triangles) and deeper than `depth` from the slab's surface; vertices within excl_r of own anchors skipped."""
-    tri = V[F]; lo, hi = V.min(0), V.max(0); res = {}
+    tri = V[F]; lo, hi = V.min(0), V.max(0); res = {}; bone_vertices_in_slab.last_unknown = 0
     from scipy.spatial import cKDTree
     kd = cKDTree(tri.mean(1))
     for bone in bones:
@@ -947,7 +959,8 @@ def bone_vertices_in_slab(B, V, F, bones, own, depth=0.002, excl_r=0.006):
         ex = np.array(own.get(bone, []), float).reshape(-1, 3)
         if len(ex): P_ = P_[np.min(np.linalg.norm(P_[:, None] - ex[None], axis=-1), axis=1) > excl_r]
         if not len(P_): continue
-        inside_ = _mesh_parity(tri, P_)            # exact two-ray parity, both must agree
+        inside_ = _mesh_parity(tri, P_)            # exact parity, majority of decided rays; UNKNOWN counted
+        bone_vertices_in_slab.last_unknown += int(_mesh_parity.last_unknown.sum())
         if not inside_.any(): continue
         if depth <= 0: res[bone] = int(inside_.sum()); continue      # containment only: no depth needed
         # globally exact distance to the slab surface (QA #8222200705): shortlist, then every slab triangle whose
@@ -1676,7 +1689,7 @@ def candidate_score(vol, rows_post=None):
     bad_rows = 0 if rows_post is None else rows_post['deep_only'] + rows_post['mixed'] + rows_post['unknown_only']
     # unknown_edges (UNKNOWN-only) is a subset of unknown_any_edges: count UNKNOWN once (Nord #8216912505)
     shell = vol.get('degenerate_faces', 0) + vol.get('folded_edges', 0) + vol.get('self_hits', 0)
-    o = vol.get('orient', {}); o_blk = min(o.get('blocked_pos', 0), o.get('blocked_neg', 0)); o_amb = int(o.get('status') == 'ambiguous')
+    o = vol.get('orient', {}); o_blk = min(o.get('blocked_pos', 0), o.get('blocked_neg', 0)); o_amb = int(o.get('status') in ('ambiguous', 'unknown'))
     # extrusion orientation (QA #8232005248): blocked vertices are KNOWN violations, an ambiguous sign is UNKNOWN
     flags = [vol['folds'], vol['deep_edges'], vol.get('unknown_any_edges', vol.get('unknown_edges', 0)), vol['bone_verts_inside'], bad_rows, shell, o_blk, o_amb]
     known = vol['deep_edges'] + vol['bone_verts_inside'] + vol['folds'] + shell + o_blk + (0 if rows_post is None else rows_post['deep_only'] + rows_post['mixed'])
