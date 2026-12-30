@@ -1186,15 +1186,35 @@ def make_patch_any(B, k, half=0.0025):
     d = long_frame(B, bone, side)['ax'] if b in ('humerus', 'radius', 'ulna') else np.array([0, 0, 1.0 if side == 'R' else -1.0])
     return p + np.linspace(-half, half, 3)[:, None] * d
 
-def cuff_rows(B, P, sp, side, sphere, wrap_dir, n=31):
+def chain_order(C):
+    """Order of points C (R, 3) along the shortest open chain (exhaustive for R <= 8, else greedy), oriented so that
+    it starts at the end nearer to the listed first point; ties keep the listed order. Pure sheet topology: rows of a
+    ruled sheet must be ordered spatially, otherwise neighbouring rows zig-zag and the sheet folds onto itself."""
+    import itertools
+    C = np.asarray(C, float); R = len(C)
+    if R <= 2: return list(range(R))
+    L = lambda p: sum(float(np.linalg.norm(C[p[i + 1]] - C[p[i]])) for i in range(len(p) - 1))
+    if R <= 8: best = min(itertools.permutations(range(R)), key=lambda p: (round(L(p), 12), p))
+    else:
+        best = [0]; rest = set(range(1, R))
+        while rest: j = min(rest, key=lambda k: (np.linalg.norm(C[k] - C[best[-1]]), k)); best.append(j); rest.remove(j)
+    best = list(best)
+    if np.linalg.norm(C[best[-1]] - C[0]) < np.linalg.norm(C[best[0]] - C[0]): best = best[::-1]
+    return best
+
+def cuff_rows(B, P, sp, side, sphere, wrap_dir, n=31, order_rows=True):
     """Static rows of a cuff/deltoid fan wrapped on the humeral-head sphere (wrap_param.wrap_path), index
-    parametrisation of the insertion as in wrapped_fan. Returns (R, n, 3)."""
+    parametrisation of the insertion as in wrapped_fan. With order_rows the origin rows are put in spatial chain
+    order first (chain_order; the listed _a/_b order of the deltoid origins zig-zagged and folded the sheet); the
+    order used is in cuff_rows.last_order. Returns (R, n, 3)."""
     import spine_param as S, wrap_param as W
     from fan_param import _interp_polyline
-    I = np.asarray(P[S.key(*sp['insertion'], side)], float); R_ = len(sp['origins']); rows = []
-    for i, (ob, orr) in enumerate(sp['origins']):
-        o = np.asarray(P[S.key(ob, orr, side)], float).mean(0); q = _interp_polyline(I[None], i / (R_ - 1) if R_ > 1 else 0.5)[0]
-        rows.append(W.wrap_path(o, q, sphere[0], sphere[1], n, wrap_dir))
+    I = np.asarray(P[S.key(*sp['insertion'], side)], float); origins = list(sp['origins']); R_ = len(origins)
+    O = [np.asarray(P[S.key(ob, orr, side)], float).mean(0) for ob, orr in origins]
+    order = chain_order(O) if order_rows else list(range(R_)); cuff_rows.last_order = order; rows = []
+    for i, k in enumerate(order):
+        q = _interp_polyline(I[None], i / (R_ - 1) if R_ > 1 else 0.5)[0]
+        rows.append(W.wrap_path(O[k], q, sphere[0], sphere[1], n, wrap_dir))
     return np.array(rows)
 
 def cuff_sphere(B, P, sp, side, margin=0.001):

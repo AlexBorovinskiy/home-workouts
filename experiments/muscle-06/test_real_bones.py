@@ -336,3 +336,10 @@ class Orientation(unittest.TestCase):                     # QA #8232005248: sign
         RB.outward_slab(self._B(2, 2), S2, np.full(9, 0.007), ['L3', 'L4'])
         self.assertEqual(RB.outward_slab.last_orient['status'], 'blocked')
         self.assertGreater(RB.candidate_score(dict(folds=0, deep_edges=0, bone_verts_inside=0, orient=RB.outward_slab.last_orient))[0], 0)
+
+class ChainOrder(unittest.TestCase):                      # deltoid sheet folded by zig-zag origin order
+    def test_zigzag_pairs_reordered(self):
+        C = np.array([[0, 0, 0], [0.02, 0, 0], [0.07, 0, 0], [0.06, 0, 0], [0.22, 0, 0], [0.21, 0, 0]], float)
+        self.assertEqual(RB.chain_order(C), [0, 1, 3, 2, 5, 4])
+    def test_ordered_kept(self):
+        C = np.array([[0, 0, 0], [0.01, 0.001, 0], [0.02, 0, 0]], float); self.assertEqual(RB.chain_order(C), [0, 1, 2])
