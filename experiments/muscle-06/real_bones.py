@@ -1476,3 +1476,28 @@ def candidate_score(vol, rows_post=None):
     bad_rows = 0 if rows_post is None else rows_post['deep_only'] + rows_post['mixed'] + rows_post['unknown_only']
     flags = [vol['folds'], vol['deep_edges'], vol.get('unknown_edges', 0), vol.get('unknown_any_edges', 0), vol['bone_verts_inside'], bad_rows]
     return (sum(f > 0 for f in flags), sum(flags))
+
+def outward_slab_clamped(B, S2, h, bones, margin=0.0005, h_min=0.0005, smooth=2):
+    """Like outward_slab, but each vertex's thickness is limited by the free space along its outward normal: the
+    segment p -> p + h n is tested exactly against the listed bones and the thickness is cut to (first hit - margin),
+    never below h_min. For a sheet lying between two bones (serratus anterior between ribs and scapula) the volume
+    then fills the gap instead of running into the second bone. Returns verts (Nv, 3), faces (closed, outward)."""
+    from spine_param import _closed_slab
+    import ql_param as Q
+    R, K, _ = S2.shape; P_ = S2.reshape(-1, 3); n, _ = nearest_bone_normal(B, P_, bones); n = n.reshape(R, K, 3)
+    for _ in range(smooth):
+        n[1:-1] = 0.5 * n[1:-1] + 0.25 * (n[:-2] + n[2:]); n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-12)
+    hv = np.repeat(np.asarray(h, float)[:, None], K, 1).reshape(-1); nf = n.reshape(-1, 3)
+    for bone in bones_near(B, np.concatenate([P_, P_ + hv[:, None] * nf]), bones):
+        tris, kd, rmax = _bone_tris(B, bone)
+        for i, (p, d, L) in enumerate(zip(P_, nf, hv)):
+            cand = kd.query_ball_point(p + 0.5 * L * d, 0.5 * L + rmax)
+            if not cand: continue
+            hit, t = _seg_tri_t(p[None], (L * d)[None], tris[cand])
+            if hit.any(): hv[i] = max(h_min, min(hv[i], t[0][hit[0]].min() * L - margin))
+    outer = P_ + hv[:, None] * nf
+    _, F = _closed_slab(S2[None], np.ones(R) * 1e-3, nf.mean(0))
+    V = np.concatenate([outer, P_]); c = Q.mesh_checks(V[None], F)
+    if not c['outward']:
+        V = np.concatenate([P_, outer]); c = Q.mesh_checks(V[None], F)
+    return V, F
