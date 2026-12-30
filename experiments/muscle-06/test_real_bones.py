@@ -364,3 +364,26 @@ class OrientationSolids(unittest.TestCase):                # Nord #8232369129: b
     def test_box_beyond_is_free_and_clearance_decides(self):
         V, o = self._run(5, 6); self.assertEqual(o['status'], 'clear'); self.assertTrue(np.all(V[:4, 2] > 0))
         self.assertAlmostEqual(o['pos']['clearance'], 3.674, places=2); self.assertAlmostEqual(o['neg']['clearance'], 0.5, places=3)
+
+class OrientationSolids2(OrientationSolids):               # Nord #8233015998, QA #8233475489
+    def test_pillar_through_both_sides_blocked(self):
+        mm = 1e-3; S2 = np.array([[[x * mm, y * mm, 0.0] for x in (0, 12)] for y in (0, 12)])
+        for ref in (0, 1, 2):
+            from scipy.spatial import cKDTree
+            boxes = {'L3': TB.box([-1 * mm, -1 * mm, -5 * mm], [13 * mm, 13 * mm, -4.5 * mm]), 'L4': TB.box([2.5 * mm, 4.5 * mm, -5 * mm], [3.5 * mm, 5.5 * mm, 5 * mm])}
+            B = FakeBones(boxes); B._tris = {}; B._kd = {}
+            for k, b in boxes.items():
+                t = TB.refine(b, ref); B.d[k] = RB.BL.facets(t); c = t.mean(1); B._tris[k] = (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))
+            B.get = lambda b: B.d[b]; RB.outward_slab(B, S2, np.full(2, 4 * mm), ['L3', 'L4'], smooth=0); o = RB.outward_slab.last_orient
+            self.assertEqual(o['status'], 'blocked', ref); self.assertGreater(o['pos']['bone_edges'], 0); self.assertGreater(o['neg']['bone_edges'], 0)
+    def test_slab_inside_bone_blocked(self):
+        mm = 1e-3; S2 = np.array([[[x * mm, y * mm, 0.0] for x in (0, 6, 12)] for y in (0, 6, 12)])
+        B = self._B({'L3': TB.box([-5 * mm, -5 * mm, -10 * mm], [17 * mm, 17 * mm, 10 * mm])})
+        RB.outward_slab(B, S2, np.full(3, 4 * mm), ['L3'], smooth=0); o = RB.outward_slab.last_orient
+        self.assertEqual(o['status'], 'blocked'); self.assertEqual(o['pos']['outer_in_bone'], 9); self.assertEqual(o['neg']['outer_in_bone'], 9)
+    def test_no_bone_near_is_ambiguous(self):
+        mm = 1e-3; S2 = np.array([[[x * mm, y * mm, 0.0] for x in (0, 12)] for y in (0, 12)])
+        B = self._B({'L3': TB.box([100 * mm, 100 * mm, 100 * mm], [110 * mm, 110 * mm, 110 * mm])})
+        RB.outward_slab(B, S2, np.full(2, 4 * mm), ['L3'], smooth=0); o = RB.outward_slab.last_orient
+        self.assertEqual(o['status'], 'ambiguous')
+        self.assertGreater(RB.candidate_score(dict(folds=0, deep_edges=0, bone_verts_inside=0, orient=o))[0], 0)
