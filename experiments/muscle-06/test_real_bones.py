@@ -306,3 +306,11 @@ class Taper(unittest.TestCase):
         d0, d1 = RB.shell_diagnostics(V0, F0), RB.shell_diagnostics(V1, F1)
         self.assertLessEqual(d1['self_hits'] + d1['folded_edges'], d0['self_hits'] + d0['folded_edges'])
         self.assertEqual(RB.fan_thickness(7, 31).shape, (7, 31))
+
+class InputDomain(unittest.TestCase):                     # QA #8230390781
+    def test_ties_within_tolerance_all_reported(self):
+        from scipy.spatial import cKDTree
+        t = np.array([[[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 0, 0], [0, 1, 0], [-1, 0, 0]]], float) * 0.01   # share edge x=0
+        B = FakeBones({'L3': t}); c = t.mean(1); B._tris = {'L3': (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))}
+        r = RB.closest_face(B, 'L3', np.array([0.0, 0.003, 0.001]))
+        self.assertEqual(r['ties'], [0, 1]); self.assertEqual(r['face'], 0)

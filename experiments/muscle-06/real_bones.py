@@ -484,10 +484,16 @@ def wrapped_fan_static(B, P, sp, side, nu=61, thickness=0.004):
 
 # ---- continuous checks on actual segments / triangles (QA #8198650051, Nord #8198769973) -------------------------
 def _bone_tris(B, bone):
+    """Triangle cache of a bone. Input-domain contract (QA #8230390781): faces with zero area or repeated vertices are
+    REJECTED with an error (original face IDs are kept as file order); the donor audit found none (mesh_quality)."""
     if not hasattr(B, '_tris'): B._tris = {}
     if bone not in B._tris:
         from scipy.spatial import cKDTree
-        t, _ = BL.load_tris(f'{B.dir}/{stl_name(bone)}', B.T); c = t.mean(1)
+        t, _ = BL.load_tris(f'{B.dir}/{_stl_any(bone) if '_stl_any' in globals() else stl_name(bone)}', B.T); c = t.mean(1)
+        ar_ = 0.5 * np.linalg.norm(np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]), axis=1)
+        L2_ = np.maximum.reduce([np.einsum('ij,ij->i', t[:, 1] - t[:, 0], t[:, 1] - t[:, 0]), np.einsum('ij,ij->i', t[:, 2] - t[:, 1], t[:, 2] - t[:, 1]), np.einsum('ij,ij->i', t[:, 0] - t[:, 2], t[:, 0] - t[:, 2])])
+        bad = np.nonzero(ar_ <= 1e-12 * L2_)[0]
+        if len(bad): raise ValueError(f'{bone}: {len(bad)} zero-area/repeated-vertex faces (first IDs {bad[:5].tolist()}); input rejected')
         r = np.linalg.norm(t - c[:, None], axis=-1).max(1); B._tris[bone] = (t, cKDTree(c), float(r.max()))
     return B._tris[bone]
 
@@ -1578,7 +1584,7 @@ def closest_face(B, bone, p, tie_tol=1e-12):
     among ties), ties (all IDs within tie_tol), distance_m to THAT face, closest point, barycentric (w0, w1, w2))."""
     tris, kd, rmax = _bone_tris(B, bone); p = np.asarray(p, float)
     _, idx = kd.query(p, k=min(8, len(tris))); best = pt_tris_dist(p, tris[np.atleast_1d(idx)]).min()
-    cand = np.array(kd.query_ball_point(p, best + rmax)); d = pt_tris_dist(p, tris[cand]); dm = d.min()
+    cand = np.array(kd.query_ball_point(p, best + rmax + 2 * tie_tol)); d = pt_tris_dist(p, tris[cand]); dm = d.min()   # tie_tol in the radius (QA #8230390781)
     ties = np.sort(cand[d <= dm + tie_tol]); f = int(ties[0]); a, b, c = tris[f]
     # closest point on that triangle: minimise over the barycentric simplex via the same edge/plane cases
     n = np.cross(b - a, c - a); nn = np.linalg.norm(n); cands = []
