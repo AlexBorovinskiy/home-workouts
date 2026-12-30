@@ -272,3 +272,13 @@ class Extrusion(unittest.TestCase):                       # Nord #8223251813
         R, K, _ = S2.shape; self.assertTrue(np.array_equal(V[R * K:], S2.reshape(-1, 3)))
         chk = Q.mesh_checks(V[None], F); self.assertTrue(chk['closed'] and chk['outward'])
         self.assertTrue(np.all(V[:R * K, 1] > S2.reshape(-1, 3)[:, 1]))     # outer face grows away from the bone (+y)
+
+class Shell(unittest.TestCase):                           # Nord #8226633276
+    def test_folded_and_self_hits_detected(self):
+        V = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0.2, 0.3, 0.0]], float)   # second face folded flat onto the first
+        F = np.array([[0, 1, 2], [1, 0, 3]])
+        self.assertGreaterEqual(RB.shell_diagnostics(V, F)['folded_edges'], 1)
+        V2 = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0.2, 0.2, -0.5], [0.2, 0.2, 0.5], [0.8, 0.8, 0.5]], float)
+        self.assertGreater(RB.shell_diagnostics(V2, np.array([[0, 1, 2], [3, 4, 5]]))['self_hits'], 0)
+        Vok = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0.1]], float)
+        d = RB.shell_diagnostics(Vok, np.array([[0, 1, 2], [1, 3, 2]])); self.assertEqual((d['folded_edges'], d['self_hits'], d['degenerate_faces']), (0, 0, 0))

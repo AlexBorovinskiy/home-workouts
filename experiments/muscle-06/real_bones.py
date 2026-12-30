@@ -868,10 +868,10 @@ def display_volume(B, S2raw, h, bones, own, clears=(0.0005, 0.001, 0.002, 0.003)
     for c, lr in [(c, lr) for lr in lift_rounds for c in clears]:
         S2 = lift_surface(B, S2raw, bones, own, clear=c, rounds=lr, no_regress=no_regress); V, F = outward_slab(B, S2, h, bones); nb = bones_near(B, V, bones)
         fold = len(GC.fan_validity(S2[None], [0])); de = slab_deep_edges(B, V, F, nb, own); ue = getattr(slab_deep_edges, 'last_unknown', 0)
-        bv = bone_vertices_in_slab(B, V, F, nb, own)
-        rep = dict(clear_mm=c * 1e3, lift_rounds=lr, folds=fold, deep_edges=de[0], unknown_edges=int(ue),
+        bv = bone_vertices_in_slab(B, V, F, nb, own); sd = shell_diagnostics(V, F)
+        rep = dict(clear_mm=c * 1e3, lift_rounds=lr, folds=fold, deep_edges=de[0], unknown_edges=int(ue), **sd,
                    unknown_any_edges=int(getattr(slab_deep_edges, 'last_unknown_any', 0)), edges=de[1], max_depth_mm=round(float(de[2]), 2), bone_verts_inside=int(sum(bv.values())))
-        score = (fold > 0) + (de[0] > 0) + (ue > 0) + (rep['bone_verts_inside'] > 0), fold + de[0] + ue + rep['bone_verts_inside']
+        score = candidate_score(rep)
         if best is None or score < best[0]: best = (score, V, F, rep)
         if score[0] == 0: break
     return best[1], best[2], best[3]
@@ -1508,8 +1508,9 @@ def candidate_score(vol, rows_post=None):
     UNKNOWN edges and UNKNOWN rows count as failures, never as clear (QA #8214777217)."""
     bad_rows = 0 if rows_post is None else rows_post['deep_only'] + rows_post['mixed'] + rows_post['unknown_only']
     # unknown_edges (UNKNOWN-only) is a subset of unknown_any_edges: count UNKNOWN once (Nord #8216912505)
-    flags = [vol['folds'], vol['deep_edges'], vol.get('unknown_any_edges', vol.get('unknown_edges', 0)), vol['bone_verts_inside'], bad_rows]
-    known = vol['deep_edges'] + vol['bone_verts_inside'] + vol['folds'] + (0 if rows_post is None else rows_post['deep_only'] + rows_post['mixed'])
+    shell = vol.get('degenerate_faces', 0) + vol.get('folded_edges', 0) + vol.get('self_hits', 0)
+    flags = [vol['folds'], vol['deep_edges'], vol.get('unknown_any_edges', vol.get('unknown_edges', 0)), vol['bone_verts_inside'], bad_rows, shell]
+    known = vol['deep_edges'] + vol['bone_verts_inside'] + vol['folds'] + shell + (0 if rows_post is None else rows_post['deep_only'] + rows_post['mixed'])
     # tie policy: fewer failing criteria; then fewer KNOWN violations (deep, folds, bone inside) - a confirmed deep
     # problem ranks worse than an unresolved one; then the total; then input order (Nord #8221811032)
     return (sum(f > 0 for f in flags), known, sum(flags))
@@ -1538,3 +1539,25 @@ def outward_slab_clamped(B, S2, h, bones, margin=0.0005, h_min=0.0005, smooth=2)
     if not c['outward']:
         V = np.concatenate([P_, outer]); c = Q.mesh_checks(V[None], F)
     return V, F
+
+def shell_diagnostics(V, F, fold_cos=-0.9, chunk=400):
+    """Whole-shell diagnostics of a built volume (Nord #8226633276): degenerate faces (area <= 1e-12 x longest
+    edge^2); folded edges (the two faces on an edge have normals with cos < fold_cos: they lie (nearly) on top of each
+    other - a positive-area overlap of incident faces that the row-normal fold test can miss); and self-intersections
+    (edge of one face through the interior of a non-incident face, chunked Moller-Trumbore). Diagnostics, not a
+    proof of embedding: coplanar overlaps of faces sharing only a vertex are not detected."""
+    import geom_checks as GC
+    a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]; n = np.cross(b - a, c - a); ar = np.linalg.norm(n, axis=1)
+    L2 = np.maximum.reduce([np.einsum('ij,ij->i', b - a, b - a), np.einsum('ij,ij->i', c - b, c - b), np.einsum('ij,ij->i', a - c, a - c)])
+    degenerate = ar <= 1e-12 * L2; nu = n / np.maximum(ar, 1e-300)[:, None]
+    E = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1); fid = np.tile(np.arange(len(F)), 3)
+    order = np.lexsort((E[:, 1], E[:, 0])); Es, fs = E[order], fid[order]; folded = 0
+    same = np.all(Es[1:] == Es[:-1], axis=1)
+    for k in np.nonzero(same)[0]:
+        f1, f2 = fs[k], fs[k + 1]
+        if not (degenerate[f1] or degenerate[f2]) and nu[f1] @ nu[f2] < fold_cos: folded += 1
+    Eu = np.unique(E, axis=0); hits = 0
+    for k0 in range(0, len(Eu), chunk):
+        Ec = Eu[k0:k0 + chunk]; h = GC._edge_tri_hits(V, Ec, V, F)
+        shared = (Ec[:, None, 0:1] == F[None]).any(-1) | (Ec[:, None, 1:2] == F[None]).any(-1); hits += int((h & ~shared).sum())
+    return dict(degenerate_faces=int(degenerate.sum()), folded_edges=int(folded), self_hits=int(hits))
