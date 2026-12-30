@@ -398,3 +398,18 @@ class ParityScale(unittest.TestCase):                      # QA #8234987398: abs
     def test_segment_kernel_relative(self):
         s = 1e-6; t = np.array([[[0, 0, 0], [s, 0, 0], [0, s, 0]]], float)
         hit, _ = RB._seg_tri_t(np.array([[0.2 * s, 0.2 * s, -s]]), np.array([[0, 0, 2 * s]]), t); self.assertTrue(hit[0, 0])
+
+class ParityGrazing(unittest.TestCase):                    # QA #8236407481: vertex tangencies never decide
+    def _tet_touching(self, p, d, s=0.3):
+        d = np.asarray(d, float); d /= np.linalg.norm(d); a = np.cross(d, [0, 0, 1.0]); a /= np.linalg.norm(a); b = np.cross(d, a)
+        apex = p + 2.0 * d                                        # vertex ON the ray; body entirely to one side
+        base = [apex + s * (a + 0.2 * d), apex + s * (a + 0.6 * b - 0.2 * d), apex + s * (a - 0.6 * b - 0.2 * d)]
+        V = [apex] + base; return np.array([[V[0], V[2], V[1]], [V[0], V[3], V[2]], [V[0], V[1], V[3]], [V[1], V[2], V[3]]])
+    def test_exterior_point_with_two_grazing_rays(self):
+        p = np.zeros(3); T = np.concatenate([self._tet_touching(p, d) for d in RB.MESH_PARITY_DIRS[:2]])
+        self.assertFalse(RB._mesh_parity(T, p[None])[0])
+        self.assertFalse(RB._mesh_parity.last_unknown[0])          # three remaining rays decide: outside
+    def test_interior_point_with_grazing_rays(self):
+        p = np.zeros(3); cube = TB.refine(TB.box([-5, -5, -5], [5, 5, 5]), 1)
+        T = np.concatenate([cube] + [self._tet_touching(p, d) for d in RB.MESH_PARITY_DIRS[:3]])
+        self.assertTrue(RB._mesh_parity(T, p[None])[0])

@@ -794,7 +794,11 @@ def _pair_hits(o, d, tri, eps=1e-12, tol=1e-9, rel=1e-9):
     ok = np.abs(det) > rel * np.linalg.norm(d, axis=1) * np.linalg.norm(e1, axis=1) * np.linalg.norm(e2, axis=1); _pair_hits.last_parallel = ~ok
     inv = np.where(ok, 1.0 / np.where(ok, det, 1), 0)
     tv = o - v0; u = np.einsum('ic,ic->i', tv, p) * inv; q = np.cross(tv, e1); v = np.einsum('ic,ic->i', d, q) * inv; t = np.einsum('ic,ic->i', e2, q) * inv
-    return ok & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol) & (t > eps) & (t < 1 - eps), t
+    inn = ok & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol)
+    # boundary contact (QA #8236407481): the ray meets a triangle edge/vertex, or the start point lies on the face -
+    # a tangency there is not a crossing, so such a ray must not decide membership
+    _pair_hits.last_boundary = inn & ((u <= tol) | (v <= tol) | (u + v >= 1 - tol) | (np.abs(t) <= eps)) & (t > -eps) & (t < 1 - eps)
+    return inn & (t > eps) & (t < 1 - eps), t
 
 def _segs_cross(A0, A1, tris, kd=None, rmax=None, chunk=4000):
     """Exact: does segment A0[i] -> A1[i] cross any of `tris`? Candidates: triangles whose centroid lies within
@@ -810,13 +814,16 @@ def _segs_cross(A0, A1, tris, kd=None, rmax=None, chunk=4000):
         g = si + k0; hit, _ = _pair_hits(A0[g], A1[g] - A0[g], tris[ti]); out[np.unique(g[hit])] = True
     return out
 
-def _mesh_parity(tri, pts, dirs=((1.0, 0.37, 0.11), (-0.21, 1.0, 0.43), (0.3, -0.5, 1.0)), cache=None, key=None):
+MESH_PARITY_DIRS = ((1.0, 0.37, 0.11), (-0.21, 1.0, 0.43), (0.3, -0.5, 1.0), (-0.77, -0.29, 0.53), (0.41, 0.83, -0.62))
+
+def _mesh_parity(tri, pts, dirs=MESH_PARITY_DIRS, cache=None, key=None, need=2):
     """Exact point-in-closed-mesh by ray parity. Ray candidates found exactly by projecting the mesh along the ray
     (_RadKD on projected centroids with each triangle's own projected radius); (point, triangle) pairs tested at once
-    with a RELATIVE determinant test; hits per point deduplicated by t. A direction is UNDECIDED for a point if any
-    candidate triangle is near-parallel to that ray (QA #8234987398). Decision: majority of the decided directions,
-    needing at least two that agree; otherwise the point is UNKNOWN (_mesh_parity.last_unknown, a mask) and is
-    returned as not-inside - callers must report it. Returns inside mask."""
+    with a RELATIVE determinant test. A ray is UNDECIDED for a point if any candidate is near-parallel to it
+    (QA #8234987398) or if the ray touches a triangle EDGE or VERTEX or starts on a face (QA #8236407481: tangencies
+    are not crossings, so they never decide). A decided ray counts genuine interior crossings, which for a closed mesh
+    give exact parity. Decision: at least `need` decided rays and ALL decided rays agree; otherwise UNKNOWN
+    (_mesh_parity.last_unknown) - returned as not-inside, callers report it. Returns inside mask."""
     pts = np.atleast_2d(np.asarray(pts, float))
     if not len(pts): _mesh_parity.last_unknown = np.zeros(0, bool); return np.zeros(0, bool)
     L = float(np.linalg.norm(np.ptp(np.concatenate([tri.reshape(-1, 3), pts]), axis=0))) + 0.01
@@ -831,12 +838,11 @@ def _mesh_parity(tri, pts, dirs=((1.0, 0.37, 0.11), (-0.21, 1.0, 0.43), (0.3, -0
         for k0 in range(0, len(pts), 4000):
             Pc = pts[k0:k0 + 4000]; si, ti = rk.pairs(np.stack([Pc @ u, Pc @ v], -1), 0.0); par = np.zeros(len(Pc), bool); und = np.zeros(len(Pc), bool)
             if len(si):
-                hit, t = _pair_hits(Pc[si], np.repeat((d * L)[None], len(si), 0), tri[ti]); und[np.unique(si[_pair_hits.last_parallel])] = True
-                si, t = si[hit], t[hit]; o = np.lexsort((t, si)); si, t = si[o], t[o]
-                new = np.ones(len(si), bool); new[1:] = (si[1:] != si[:-1]) | (np.diff(t) > 1e-12)
-                par = np.bincount(si[new], minlength=len(Pc)) % 2 == 1
+                hit, _ = _pair_hits(Pc[si], np.repeat((d * L)[None], len(si), 0), tri[ti])
+                und[np.unique(si[_pair_hits.last_parallel | _pair_hits.last_boundary])] = True
+                par = np.bincount(si[hit], minlength=len(Pc)) % 2 == 1
             vin[k0:k0 + len(Pc)] += par & ~und; vout[k0:k0 + len(Pc)] += ~par & ~und
-    inside = (vin >= 2) & (vin > vout); outside = (vout >= 2) & (vout > vin)
+    inside = (vin >= need) & (vout == 0); outside = (vout >= need) & (vin == 0)
     _mesh_parity.last_unknown = ~inside & ~outside
     return inside
 
