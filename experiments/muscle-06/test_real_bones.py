@@ -208,3 +208,15 @@ class Selection(unittest.TestCase):                       # QA #8214777217, Nord
             best = min([(RB.candidate_score(v, rows_ok), i) for i, v in enumerate((a, b))])[1]
             self.assertIs((a, b)[best], clear)
         self.assertLess(RB.candidate_score(clear, rows_ok), RB.candidate_score(clear, rows_unk))
+
+class Contracts(unittest.TestCase):                       # Nord #8216912505
+    def test_unknown_counted_once(self):
+        v = dict(folds=0, deep_edges=0, unknown_edges=3, unknown_any_edges=3, bone_verts_inside=0)
+        self.assertEqual(RB.candidate_score(v), (1, 3))
+    def test_cells_reported(self):
+        from scipy.spatial import cKDTree
+        t = TB.refine(TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01]), 3)
+        B = FakeBones({'L3': TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01])}); B.d = {'L3': RB.BL.facets(t)}; B.get = lambda b: B.d[b]
+        c = t.mean(1); B._tris = {'L3': (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))}
+        r = RB.polyline_deep(B, np.array([[-0.02, 0, 0], [0.02, 0, 0]]), ['L3'], {})
+        self.assertGreater(r['deep_cells'], 0); self.assertEqual(RB.row_states(B, [np.array([[-0.02, 0, 0], [0.02, 0, 0]])], ['L3'], {})['deep_only'], 1)

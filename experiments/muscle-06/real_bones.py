@@ -1349,9 +1349,9 @@ def slab_deep_edges(B, V, F, bones, own, depth=0.002, excl_r=0.006):
     hit, unk, unk_any, peak = 0, 0, 0, 0.0
     for i in np.nonzero(near)[0]:
         r = polyline_deep(B, np.array([A[i], Bp[i]]), bones, own, depth, excl_r)
-        if r['deep_len_mm'] > 0: hit += 1; peak = max(peak, r['peak_mm'])
-        elif r['unknown_len_mm'] > 0: unk += 1
-        if r['unknown_len_mm'] > 0: unk_any += 1
+        if r.get('deep_cells', 0) > 0: hit += 1; peak = max(peak, r['peak_mm'])
+        elif r.get('unknown_cells', 0) > 0: unk += 1
+        if r.get('unknown_cells', 0) > 0: unk_any += 1
     slab_deep_edges.last_unknown = unk               # UNKNOWN-only edges
     slab_deep_edges.last_unknown_any = unk_any       # edges with any UNKNOWN length, deep or not (Nord #8215640006)
     return hit, len(E), peak
@@ -1397,7 +1397,7 @@ def polyline_deep(B, pts, bones, own, depth=0.002, excl_r=0.006, step=0.00025, p
     straddle an own-anchor ball boundary and meet the deep or unknown condition count as UNKNOWN. per_bone=True also
     returns a per-bone breakdown."""
     pts = np.asarray(pts, float); seg = np.linalg.norm(np.diff(pts, axis=0), axis=1); s_cum = np.r_[0, np.cumsum(seg)]
-    tot = dict(components=0, deep_len_mm=0.0, unknown_len_mm=0.0, peak_mm=0.0, inside_len_mm=0.0); per = {}
+    tot = dict(components=0, deep_len_mm=0.0, unknown_len_mm=0.0, peak_mm=0.0, inside_len_mm=0.0, deep_cells=0, unknown_cells=0); per = {}
     def at(s):
         j = min(int(np.searchsorted(s_cum, s, 'right') - 1), len(seg) - 1); return pts[j] + (s - s_cum[j]) / max(seg[j], 1e-15) * (pts[j + 1] - pts[j])
     for bone in bones:
@@ -1438,6 +1438,7 @@ def polyline_deep(B, pts, bones, own, depth=0.002, excl_r=0.006, step=0.00025, p
             deep_c = smax > depth; unk_c = (~deep_c) & (smax + cl / 4 > depth)
             deep = deep_c & free; unk = (unk_c & free) | ((deep_c | unk_c) & part)
             tot['deep_len_mm'] += float(deep.sum() * cl * 1e3); tot['unknown_len_mm'] += float(unk.sum() * cl * 1e3)
+            tot['deep_cells'] += int(deep.sum()); tot['unknown_cells'] += int(unk.sum())      # unrounded classification
             pb['deep_len_mm'] += float(deep.sum() * cl * 1e3); pb['unknown_len_mm'] += float(unk.sum() * cl * 1e3)
             if deep.any():
                 pk = float(smax[deep].max() * 1e3); tot['peak_mm'] = max(tot['peak_mm'], pk); pb['peak_mm'] = max(pb['peak_mm'], pk)
@@ -1461,11 +1462,12 @@ def fan_rows_through_bone(B, P, sp, side, bones):
 
 
 def row_states(B, rows, bones, own):
-    """Per row: deep-only / UNKNOWN-only / mixed / clear (polyline_deep), with the summed lengths, for reporting
+    """Classification by integer deep/UNKNOWN cell counts (unrounded). Summed lengths are per bone and may overlap
+    where bones are close (a sum over bones, not a union). Per row: deep-only / UNKNOWN-only / mixed / clear (polyline_deep), with the summed lengths, for reporting
     pre-lift and post-lift rows separately (Nord #8215640006)."""
     st = dict(deep_only=0, unknown_only=0, mixed=0, clear=0, deep_len_mm=0.0, unknown_len_mm=0.0)
     for row in rows:
-        r = polyline_deep(B, row, bones, own); d, u = r['deep_len_mm'] > 0, r['unknown_len_mm'] > 0
+        r = polyline_deep(B, row, bones, own); d, u = r.get('deep_cells', 0) > 0, r.get('unknown_cells', 0) > 0   # cell counts, not rounded mm
         st['mixed' if d and u else 'deep_only' if d else 'unknown_only' if u else 'clear'] += 1
         st['deep_len_mm'] += r['deep_len_mm']; st['unknown_len_mm'] += r['unknown_len_mm']
     st['deep_len_mm'] = round(st['deep_len_mm'], 3); st['unknown_len_mm'] = round(st['unknown_len_mm'], 3); return st
@@ -1474,7 +1476,8 @@ def candidate_score(vol, rows_post=None):
     """Score for choosing between display candidates (lower is better): count of failing criteria, then their sum.
     UNKNOWN edges and UNKNOWN rows count as failures, never as clear (QA #8214777217)."""
     bad_rows = 0 if rows_post is None else rows_post['deep_only'] + rows_post['mixed'] + rows_post['unknown_only']
-    flags = [vol['folds'], vol['deep_edges'], vol.get('unknown_edges', 0), vol.get('unknown_any_edges', 0), vol['bone_verts_inside'], bad_rows]
+    # unknown_edges (UNKNOWN-only) is a subset of unknown_any_edges: count UNKNOWN once (Nord #8216912505)
+    flags = [vol['folds'], vol['deep_edges'], vol.get('unknown_any_edges', vol.get('unknown_edges', 0)), vol['bone_verts_inside'], bad_rows]
     return (sum(f > 0 for f in flags), sum(flags))
 
 def outward_slab_clamped(B, S2, h, bones, margin=0.0005, h_min=0.0005, smooth=2):
