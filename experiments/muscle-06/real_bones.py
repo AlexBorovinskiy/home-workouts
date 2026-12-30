@@ -1425,9 +1425,12 @@ def polyline_deep(B, pts, bones, own, depth=0.002, excl_r=0.006, step=0.00025, p
             Pm = np.array([at(s) for s in cm]); Pe = np.array([at(s) for s in edges])
             dm = surface_dist(B, bone, Pm); de = surface_dist(B, bone, Pe); smax = np.maximum(dm, np.maximum(de[:-1], de[1:]))
             if len(ex):
-                fm = np.min(np.linalg.norm(Pm[:, None] - ex[None], axis=-1), axis=1) > excl_r
-                fe = np.min(np.linalg.norm(Pe[:, None] - ex[None], axis=-1), axis=1) > excl_r
-                free = fm & fe[:-1] & fe[1:]; part = ~free & (fm | fe[:-1] | fe[1:])
+                # f(s) = distance to the nearest anchor centre is 1-Lipschitz: with samples at both ends and the middle,
+                # the cell is certified inside the union of balls if max(f)+h/4 <= r, certified outside if min(f)-h/4 > r,
+                # otherwise partial (QA #8209747420: three masked probes do not prove continuous coverage)
+                fm = np.min(np.linalg.norm(Pm[:, None] - ex[None], axis=-1), axis=1); fe = np.min(np.linalg.norm(Pe[:, None] - ex[None], axis=-1), axis=1)
+                fmax = np.maximum(fm, np.maximum(fe[:-1], fe[1:])); fmin = np.minimum(fm, np.minimum(fe[:-1], fe[1:]))
+                covered = fmax + cl / 4 <= excl_r; free = fmin - cl / 4 > excl_r; part = ~covered & ~free
             else: free = np.ones(n, bool); part = np.zeros(n, bool)
             deep_c = smax > depth; unk_c = (~deep_c) & (smax + cl / 4 > depth)
             deep = deep_c & free; unk = (unk_c & free) | ((deep_c | unk_c) & part)

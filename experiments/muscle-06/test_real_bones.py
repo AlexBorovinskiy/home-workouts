@@ -140,7 +140,7 @@ class RobustPolyline(unittest.TestCase):                  # v3.1: QA #8200191838
     def test_anchor_balls_subtracted_pointwise(self):
         B = self._B(); own = {'L3': [np.array([-0.01, 0, 0]), np.array([0.01, 0, 0])]}
         r = RB.polyline_deep(B, np.array([[-0.02, 0, 0], [0.02, 0, 0]]), ['L3'], own)
-        self.assertLessEqual(abs(r['deep_len_mm'] - 8.0), 0.26)   # 16 mm deep part minus 4 mm inside each 6 mm ball
+        self.assertLessEqual(r['deep_len_mm'], 8.0 + 1e-9); self.assertGreaterEqual(r['deep_len_mm'] + r['unknown_len_mm'], 8.0 - 0.26)   # ball-boundary cells -> UNKNOWN
     def test_tangent_and_clear(self):
         B = self._B()
         self.assertEqual(RB.polyline_deep(B, np.array([[-0.02, 0.01, 0.0], [0.02, 0.01, 0.0]]), ['L3'], {})['deep_len_mm'], 0.0)
@@ -185,3 +185,16 @@ class V33(unittest.TestCase):                             # QA #8208493078, Nord
         fine = RB.polyline_deep(B, line, ['L3'], {}, step=0.00025)             # bound 1.9 + 0.0625 < 2: proven clear
         self.assertEqual(coarse['deep_len_mm'], 0.0); self.assertGreater(coarse['unknown_len_mm'], 0.0)
         self.assertEqual(fine['deep_len_mm'], 0.0); self.assertEqual(fine['unknown_len_mm'], 0.0)
+
+class MaskCertificate(unittest.TestCase):                 # QA #8209747420
+    def test_gap_between_two_balls_not_hidden(self):
+        from scipy.spatial import cKDTree
+        t = TB.refine(TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01]), 3)
+        B = FakeBones({'L3': TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01])}); B.d = {'L3': RB.BL.facets(t)}; B.get = lambda b: B.d[b]
+        c = t.mean(1); B._tris = {'L3': (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))}
+        # segment at 3 mm depth below the +y face; two anchor balls (r = 6 mm) on the surface leave a 0.1 mm gap
+        y = 0.007; r = 0.006; dy = 0.003; half = np.sqrt(r ** 2 - dy ** 2); gap = 0.0001
+        own = {'L3': [np.array([-(half + gap / 2), 0.01, 0.0]), np.array([half + gap / 2, 0.01, 0.0])]}
+        for step in (0.00025, 0.001):
+            res = RB.polyline_deep(B, np.array([[-0.003, y, 0.0], [0.003, y, 0.0]]), ['L3'], own, step=step)
+            self.assertGreater(res['deep_len_mm'] + res['unknown_len_mm'], 0.0, step)
