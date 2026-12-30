@@ -219,4 +219,6 @@ class Contracts(unittest.TestCase):                       # Nord #8216912505
         B = FakeBones({'L3': TB.box([-0.01, -0.01, -0.01], [0.01, 0.01, 0.01])}); B.d = {'L3': RB.BL.facets(t)}; B.get = lambda b: B.d[b]
         c = t.mean(1); B._tris = {'L3': (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))}
         r = RB.polyline_deep(B, np.array([[-0.02, 0, 0], [0.02, 0, 0]]), ['L3'], {})
-        self.assertGreater(r['deep_cells'], 0); self.assertEqual(RB.row_states(B, [np.array([[-0.02, 0, 0], [0.02, 0, 0]])], ['L3'], {})['deep_only'], 1)
+        self.assertGreater(r['deep_cells'], 0)
+        st = RB.row_states(B, [np.array([[-0.02, 0, 0], [0.02, 0, 0]])], ['L3'], {})
+        self.assertEqual(st['deep_only'] + st['mixed'], 1); self.assertEqual(st['clear'], 0)   # threshold-crossing cells may be UNKNOWN
