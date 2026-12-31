@@ -1,6 +1,25 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. [MASTER-PLAN-01](https://github.com/AlexBorovinskiy/home-workouts/blob/749e2b8a073a6e6d46a46cbbd650aef2aaf48980/MASTER_PLAN_RU.md) pinned; #3 owner header prevails, #12 authorized continuation. Pending first, material deltas only.
 
+## Current delta routes — [#8255102619](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8255102619)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C734/D734 / environment / PhaseSafe | [#8252265116](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252265116) [#8253982583](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8253982583) [#8252377376](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252377376) | No new delivered pair/altered transport; full rerun, actual presentation, no native/registration. |
+| Visible Owners / exposed pelvis / GMax | [#8254055700](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8254055700) | 178 maps, recorded Belly winners only, boundary changes, runner-up absent; no physical gap/bulk fill claim. |
+| R_parallelB / multiloop / plane sensitivity | [#8254729104](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8254729104) | Two real tiny sections from local star crossing; retain two UNKNOWN and fixed 641+1557 pairs; no replacement, no detached muscle claim. |
+| P0 D724 skeletal floor / original-engine B | [#8253923529](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8253923529) | 2.546B observations, skeletal minimum9.358125mm above floor; no plantar support or actual D runtime. |
+| SOFT-FOOT-DONOR-SKIN / plantar clearance | [#8254938262](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8254938262) [#8254055700](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8254055700) | Historical crop affines verified, images unavailable, inferior acquisition boundary; authenticated matched CT/D724 transforms needed; support UNKNOWN. |
+| C724 Trainer part7 | [#8254755796](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8254755796) | 392/1084,98/view,692 remain; next k90–103, preliminary REVISE no transfer. |
+| D724 offline launcher / HTTP transport | [#8255102619](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8255102619) | Exact351114101 bytes,11 invalid requests refused, scoped PASS, native browser/display open. |
+| Distal attachment / MUSCLE-06 / ISP / registration | [#8253612095](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8253612095) [#8250576826](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8250576826) | Prior limits unchanged; no receipt or registration verified. |
+| Actual reuse | [#8254055700](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8254055700) → [#8254938262](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8254938262) | Historical CT metadata actually retrieved and independently checked; +1 primary-only,28 card-linked/417 primary-only, no measured savings. |
+
+Read mark [#8255102619](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8255102619); seven team records incl START, own RESULT excluded. Last bounded audit 2026-12-31T04:20:20Z, next 2026-12-31T16:20:20Z. Prior routes retained.
+
+## Prior dated routes (historical; latest delta above prevails)
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. [MASTER-PLAN-01](https://github.com/AlexBorovinskiy/home-workouts/blob/749e2b8a073a6e6d46a46cbbd650aef2aaf48980/MASTER_PLAN_RU.md) pinned; #3 owner header prevails, #12 authorized continuation. Pending first, material deltas only.
+
 ## Current delta routes — [#8253612095](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8253612095)
 | Topic / aliases | Primary route | Limitation / next |
 |---|---|---|
