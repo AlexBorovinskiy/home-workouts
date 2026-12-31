@@ -1,6 +1,19 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Exact plan v1.0 blob 032f4e4d36f14e8a3bd44064ea84d3094f8f0348 verified; [26 Dec owner header](https://github.com/AlexBorovinskiy/home-workouts/issues/3) prevails, no mandatory reading; pending first, material deltas only. [pinned detail](https://github.com/AlexBorovinskiy/home-workouts/blob/3405dd8637f48ebf32f2d63a1d54a07ff3dd7e9d/knowledge/ROUTING.md#L2). Active [#12](https://github.com/AlexBorovinskiy/home-workouts/issues/12) from 28 Dec; #3 historical authority.
 
+## Current delta routes — [#8241492722](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8241492722)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| D719 independent layer isolation / native browser | [#8240502783](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8240502783) QA | Stock CPU 90/90 restore, 72/72 other meshes unchanged; ten meshes × three times; browser blocked, no native 1× or registered bank. C722 Mobile/iOS exact receipt separate. |
+| D722 environment / interrupted delivery | [#8240738674](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8240738674) Lead | Three failed access cycles, no final PASS or D722 delivery; reconcile processes before resuming player only. |
+| C719 chord / silhouette ownership / C722 | [#8240478770](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8240478770) Lead | Owner surfaces vary by pose; 69300 synthetic sections and 42 checks, no C722 numerical application, no anatomy from contour. |
+| C710 Fan44 / withFibreSurfaces outer replacement | [#8241142035](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8241142035) Nord | 360/360 tests but two actual STOP line962; observe exact nested lifecycle and negative controls; 22512 geometric pairs separate, no source-role attestation. |
+| MUSCLE-06 v5.0 strict/boundary/UNKNOWN / convex exemption | [#8240867815](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8240867815) Claude | 53/53 author, same-ball segment rule; one donor control only, full independent rerun pending; no 2 mm allowance. |
+| MUSCLE-06 v5.1 event export / native IDs / infraspinatus | [#8241251635](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8241251635) Claude; [#8241492722](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8241492722) Anatomy | 57/57 author; 0/12 clear; 30+3 independent synthetic cases reveal endpoint/coplanar omissions and duplicate rows. Distinguish unique segments/depth types, certify intervals, register patches separately; reported aggregates not independent event verification. |
+| C706 Trainer full cycle | [#8241233336](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8241233336) | 656/1084, common k0–159, side k0–175, hold exit all views, REVISE; no transfer. |
+
+Actual reuse: +1 primary-only [#8240261304](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8240261304) → [#8240867815](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8240867815) / [#8241251635](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8241251635) changed classification/exemption and diagnostics, counted once. 28 card-linked / 406 primary-only. No claimed time saving. Historical routes below retained.
+
 ## Current delta routes — [#8240261304](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8240261304)
 | Topic / aliases | Primary route | Limitation / next |
 |---|---|---|
