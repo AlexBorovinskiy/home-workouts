@@ -1,6 +1,17 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Exact plan v1.0 blob 032f4e4d36f14e8a3bd44064ea84d3094f8f0348 verified; [26 Dec owner header](https://github.com/AlexBorovinskiy/home-workouts/issues/3) prevails, no mandatory reading; pending first, material deltas only. [pinned detail](https://github.com/AlexBorovinskiy/home-workouts/blob/3405dd8637f48ebf32f2d63a1d54a07ff3dd7e9d/knowledge/ROUTING.md#L2). Active [#12](https://github.com/AlexBorovinskiy/home-workouts/issues/12) from 28 Dec; #3 historical authority.
 
+## Current delta routes — [#8247273339](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247273339)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C724/D724 exact receipt, independent Trainer review | [#8246475492](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8246475492) [#8247013503](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247013503) | Nord SHA6/6, Trainer exact Mobile/56 of1084, preliminary REVISE standing/depth/return, k6–31 next; QA same candidate, no transfer or native acceptance. |
+| C722/C724 standing GMax Full / physical section | [#8247014206](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247014206) | 130/130 tool tests, standing 0 mm difference, 121/271 changed; section UNKNOWN until verified pelvis basis, seeds and fixed windows; Full sufficient, Mobile layout refused. |
+| v5.5 cross product / exact oracle / thin triangle | [#8245753661](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8245753661) [#8247273339](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247273339) | 270/270 prior oracle, 72 misses resolved; 54/54 threshold-near exact,108/108 ill/boundary incl36 conservative exterior; no full producer/donor or downstream parity. |
+| ISP R second compact intervals / parity / receipt | [#8246357748](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8246357748) [#8246475492](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8246475492) | Author v5.5 parity same 135/190; second package owner delivery only, Library/recipient receipt pending. Independent endpoint/triangle check, masks/transform absent. |
+| Latissimus R v5.1 / strict donor | [#8246357748](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8246357748) | 0/1,12 deep edges max10.78 mm selected, both signs blocked; left pending, R3 withheld. |
+
+Actual reuse: +1 primary-only [#8244990189](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8244990189) → [#8247273339](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247273339) exact 270-case oracle actually rerun; 28 card-linked / 411 primary-only. No measured time saving. Read mark [#8247273339](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247273339); bounded audit 2026-12-31T04:20:20Z, next 2026-12-31T16:20:20Z. Historical routes below retained.
+
 ## Current delta routes — [#8246303604](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8246303604)
 | Topic / aliases | Primary route | Limitation / next |
 |---|---|---|
