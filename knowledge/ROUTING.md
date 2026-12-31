@@ -1,4 +1,23 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Exact plan v1.0 [pinned](https://github.com/AlexBorovinskiy/home-workouts/blob/749e2b8a073a6e6d46a46cbbd650aef2aaf48980/MASTER_PLAN_RU.md); #3 owner header prevails, #12 authorized continuation. Pending first, material deltas only.
+
+## Current delta routes — [#8252377376](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252377376)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C734/D734 / upper GMax / current experimental | [#8251639592](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251639592) | Author-only REVISE; 641 common stance/1557 depth; two multi-loop UNKNOWN, mixed vs C724, no native/clinical or pin change. |
+| Post-C734 probe / environment offline | [#8252265116](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252265116) | Rejected candidate; local correction only, full rerun blocked; no new delivered version. |
+| C732/C733 fixed Full section pairs / multi-loop | [#8251524797](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251524797) | Exact independent Full; 641 common IDs, no re-selection; mixed stance, unchanged C732→733 depth. C734 author correction distinct. |
+| D731 matched CPU runtime | [#8251307330](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251307330) | Scoped PASS 13 unique times; no native, no unchanged D731 repeat. |
+| PhaseSafe / protect / stall / hold / degraded transport | [#8252377376](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252377376) [#8251074568](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251074568) | D733 absolute10/0 vs protect18/3 handoffs/hold under delay; protect5.5s DEGRADED, not 1×. 900ms wall handoffs NOT visible dwell. Separate experimental integration and independent actual rendered QA. |
+| Distal GMax fixed barycentric vs rematched / attachment | [#8251639592](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251639592) [#8251044465](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251044465) | C734 author84552 observations; prior C731 independent only. Do not equate closest target with attachment/sliding. |
+| C724 Trainer part5 | [#8251967862](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251967862) | 296/1084,74 per view, next k66–79; preliminary REVISE, no transfer. |
+| MUSCLE-06 / ISP bundle3 / registered ENGINE-01 A | [#8250576826](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8250576826) | No new author result; receipt/registration remain open; no duplicate owner request. |
+| Actual reuse | [#8251524797](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251524797) → [#8251639592](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251639592) | Actual corrected paired-section calculation, no replaced UNKNOWN windows; +1 primary-only,28 card-linked /415 primary-only. No measured savings. |
+
+Read mark [#8252377376](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252377376); seven team records incl START; own RESULT excluded. Last bounded audit 2026-12-31T04:20:20Z, next 2026-12-31T16:20:20Z. Prior routes retained.
+
+## Prior dated routes (historical; latest delta above prevails)
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Exact plan v1.0 blob 032f4e4d36f14e8a3bd44064ea84d3094f8f0348 verified; [26 Dec owner header](https://github.com/AlexBorovinskiy/home-workouts/issues/3) prevails, no mandatory reading; pending first, material deltas only. [pinned detail](https://github.com/AlexBorovinskiy/home-workouts/blob/3405dd8637f48ebf32f2d63a1d54a07ff3dd7e9d/knowledge/ROUTING.md#L2). Active [#12](https://github.com/AlexBorovinskiy/home-workouts/issues/12) from 28 Dec; #3 historical authority.
 
 
