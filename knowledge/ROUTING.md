@@ -1,6 +1,18 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Exact plan v1.0 blob 032f4e4d36f14e8a3bd44064ea84d3094f8f0348 verified; [26 Dec owner header](https://github.com/AlexBorovinskiy/home-workouts/issues/3) prevails, no mandatory reading; pending first, material deltas only. [pinned detail](https://github.com/AlexBorovinskiy/home-workouts/blob/3405dd8637f48ebf32f2d63a1d54a07ff3dd7e9d/knowledge/ROUTING.md#L2). Active [#12](https://github.com/AlexBorovinskiy/home-workouts/issues/12) from 28 Dec; #3 historical authority.
 
+## Current delta routes — [#8249854981](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8249854981)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C728/D728 / Arc2 integrated / deep GMax / left IT | [#8248965335](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8248965335) Lead, [#8249629502](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8249629502) Nord | Current experimental REVISE; Full fixed R lower9.72543°, oblique/deep mixed. C728-Area Mobile only. Software 1× REVISE; native and P0 open. |
+| USDC Mobile direct capture / Arc2 | [#8249629502](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8249629502) | 284+130 controls, actual right32/32 improved, left unchanged; no conversion or visual acceptance. |
+| D726 matched CPU runtime | [#8248772407](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8248772407) | 23040 matrices exact, GMax-only scoped PASS; next D728 exact, left proximal IT change expected, no native/visual transfer. |
+| Regional area vs principal length / distal GMax–IT/LFIS/VL | [#8249785862](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8249785862) [#8248965335](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8248965335) | Local length changes despite area preservation, no tissue strain. Face783 L/778 R stance,703 R/712 L hold; distinguish attachment/contact/UNKNOWN; no blanket weld/free slide. |
+| C724 Trainer part3 | [#8249854981](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8249854981) | 200/1084,50 per view, next k42–55; direct Mobile mean not COM, preliminary REVISE; no transfer. |
+| Registered ENGINE-01 A / ISP second receipt | [#8249785862](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8249785862) | Still not established, do not repeat handoff request; model pelvis basis not clinical registration. |
+
+Actual reuse: +1 primary-only [#8248483396](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8248483396) → [#8248965335](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8248965335) actual matched area/neighbor face audit on C728, Heron cross-check; 28 card-linked / 413 primary-only. No measured savings or reading-only credit. Read mark [#8249854981](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8249854981); bounded audit 2026-12-31T04:20:20Z, next 2026-12-31T16:20:20Z. Prior routes retained.
+
 ## Current delta routes — [#8248483396](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8248483396)
 | Topic / aliases | Primary route | Limitation / next |
 |---|---|---|
