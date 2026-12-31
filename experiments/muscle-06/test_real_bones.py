@@ -465,3 +465,12 @@ class ThinFacets(unittest.TestCase):                      # QA #8244019423
     def test_degenerate_face_is_unknown(self):
         T = np.array([[[0, 0, 0], [1, 0, 0], [2, 0, 0]]], float)
         st, bd = RB._segs_cross(np.array([[0.5, 0, -1.0]]), np.array([[0.5, 0, 1.0]]), T, split=True); self.assertFalse(st[0]); self.assertTrue(bd[0])
+
+class SkinnyFacets(unittest.TestCase):                    # Anatomy #8244990189: Gram cancellation
+    def test_extreme_aspect(self):
+        for ar in (2.0 ** -28, 2.0 ** -32):
+            T = np.array([[[0, 0, 0], [1, 0, 0], [0.5, ar, 0]]], float); x = np.array([0.5, ar / 3, 0])
+            st, bd = RB._segs_cross((x - [0, 0, 1e-3])[None], (x + [0, 0, 1e-3])[None], T, split=True)
+            self.assertTrue(st[0] or bd[0], ar)                    # decided strict, or explicitly UNKNOWN - never "none"
+            st, bd = RB._segs_cross(np.array([[0.5, -0.1, -1e-3]]), np.array([[0.5, -0.1, 1e-3]]), T, split=True)
+            self.assertEqual((bool(st[0]), bool(bd[0])), (False, False))     # exterior control

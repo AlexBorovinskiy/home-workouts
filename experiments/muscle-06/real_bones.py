@@ -804,10 +804,14 @@ def _pair_hits(o, d, tri, eps=1e-12, tol=1e-9, rel=1e-9):
     cross = ~deg & ~copl & ~((s0 > tau) & (s1 > tau)) & ~((s0 < -tau) & (s1 < -tau))
     den = s0 - s1; t = np.where(cross & (den != 0), s0 / np.where(den != 0, den, 1), np.nan); t = np.clip(t, 0.0, 1.0)
     X = o + np.nan_to_num(t)[:, None] * d; w = X - v0
-    d00 = np.einsum('ic,ic->i', e1, e1); d01 = np.einsum('ic,ic->i', e1, e2); d11 = np.einsum('ic,ic->i', e2, e2)
-    d20 = np.einsum('ic,ic->i', w, e1); d21 = np.einsum('ic,ic->i', w, e2); dn = np.where(deg, 1.0, d00 * d11 - d01 * d01)
-    u = (d11 * d20 - d01 * d21) / dn; v = (d00 * d21 - d01 * d20) / dn
-    inn = cross & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol)
+    # barycentrics from cross products (Anatomy #8244990189: the Gram form d00*d11 - d01^2 cancels to 0 for very
+    # skinny facets): w = u e1 + v e2  ->  u = (w x e2).n / |n|^2,  v = (e1 x w).n / |n|^2
+    n2 = np.where(deg, 1.0, nn * nn)
+    u = np.einsum('ic,ic->i', np.cross(w, e2), nrm) / n2; v = np.einsum('ic,ic->i', np.cross(e1, w), nrm) / n2
+    # ill-conditioned membership (non-finite, or area below 1e-12 of |e1||e2|): UNKNOWN, never clear
+    ill = cross & (~np.isfinite(u) | ~np.isfinite(v) | (nn < 1e-12 * np.linalg.norm(e1, axis=1) * np.linalg.norm(e2, axis=1)))
+    u = np.nan_to_num(u); v = np.nan_to_num(v)
+    inn = cross & ~ill & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol)
     edge = (u <= tol) | (v <= tol) | (u + v >= 1 - tol)
     strict = inn & ~edge & ~on0 & ~on1
     c0 = np.full(len(t), np.nan); c1 = np.full(len(t), np.nan); ic = np.nonzero(copl)[0]
@@ -822,7 +826,8 @@ def _pair_hits(o, d, tri, eps=1e-12, tol=1e-9, rel=1e-9):
         keep = hi_ >= lo_; c0[ic[keep]] = lo_[keep]; c1[ic[keep]] = hi_[keep]; copl = copl.copy(); copl[ic[~keep]] = False
     _pair_hits.last_coplanar = copl; _pair_hits.last_copl_t0 = c0; _pair_hits.last_copl_t1 = c1
     _pair_hits.last_parallel = cross & (np.abs(den) <= tau)
-    _pair_hits.last_boundary = (inn & ~strict) | copl | deg
+    _pair_hits.last_ill = ill
+    _pair_hits.last_boundary = (inn & ~strict) | copl | deg | ill
     return strict, np.where(np.isnan(t), np.inf, t)
 
 def _segs_cross(A0, A1, tris, kd=None, rmax=None, chunk=4000, split=False):
