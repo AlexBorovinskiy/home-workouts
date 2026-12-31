@@ -435,3 +435,11 @@ class EventExport(OrientationSolids):                       # Anatomy #824026130
         self.assertEqual(sum(e['kind'] == 'contained' and e['category'] == 'inside' for e in ev), pr['contained'])
         self.assertTrue(all(e['bone'] == 'L4' for e in ev))
         self.assertEqual(len({tuple(e['seg']) for e in ev if e['kind'] == 'bone_edge' and e['category'] == 'strict'}), pr['bone_edges_strict'])
+
+class BoundaryEnds(unittest.TestCase):                    # Anatomy #8241492722: end-point touch and coplanar slide
+    T = np.array([[[0, 0, 0], [1, 0, 0], [0, 1, 0]]], float)
+    def _c(self, a, b): st, bd = RB._segs_cross(np.array([a], float), np.array([b], float), self.T, split=True); return bool(st[0]), bool(bd[0])
+    def test_end_touch_both_directions(self):
+        self.assertEqual(self._c([0.2, 0.2, -1], [0.2, 0.2, 0]), (False, True)); self.assertEqual(self._c([0.2, 0.2, 0], [0.2, 0.2, -1]), (False, True))
+    def test_coplanar_slide_is_boundary(self):
+        self.assertEqual(self._c([-0.5, 0.2, 0], [1.5, 0.2, 0]), (False, True)); self.assertEqual(self._c([1.5, 0.2, 0], [-0.5, 0.2, 0]), (False, True))

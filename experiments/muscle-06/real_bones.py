@@ -795,9 +795,14 @@ def _pair_hits(o, d, tri, eps=1e-12, tol=1e-9, rel=1e-9):
     inv = np.where(ok, 1.0 / np.where(ok, det, 1), 0)
     tv = o - v0; u = np.einsum('ic,ic->i', tv, p) * inv; q = np.cross(tv, e1); v = np.einsum('ic,ic->i', d, q) * inv; t = np.einsum('ic,ic->i', e2, q) * inv
     inn = ok & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol)
-    # boundary contact (QA #8236407481): the ray meets a triangle edge/vertex, or the start point lies on the face -
-    # a tangency there is not a crossing, so such a ray must not decide membership
-    _pair_hits.last_boundary = inn & ((u <= tol) | (v <= tol) | (u + v >= 1 - tol) | (np.abs(t) <= eps)) & (t > -eps) & (t < 1 - eps)
+    # boundary contact (QA #8236407481, Anatomy #8241492722): the segment meets a triangle edge/vertex, or one of its
+    # END POINTS lies on the face (t = 0 or t = 1), or it lies IN the triangle's plane (coplanar candidate: overlap is
+    # not decided here) - none of these is a proven interior crossing; all are reported as boundary (UNKNOWN)
+    onend = (np.abs(t) <= eps) | (np.abs(t - 1) <= eps)
+    nrm = np.cross(e1, e2); nn = np.linalg.norm(nrm, axis=1); nh = nrm / np.maximum(nn, 1e-300)[:, None]
+    sc = np.linalg.norm(d, axis=1) + np.linalg.norm(e1, axis=1) + np.linalg.norm(e2, axis=1)
+    copl = ~ok & (nn > 0) & (np.abs(np.einsum('ic,ic->i', tv, nh)) <= rel * sc) & (np.abs(np.einsum('ic,ic->i', tv + d, nh)) <= rel * sc)
+    _pair_hits.last_boundary = (inn & ((u <= tol) | (v <= tol) | (u + v >= 1 - tol) | onend) & (t > -eps) & (t < 1 + eps)) | copl
     return inn & (t > eps) & (t < 1 - eps), t
 
 def _segs_cross(A0, A1, tris, kd=None, rmax=None, chunk=4000, split=False):
@@ -930,9 +935,13 @@ def orient_events(B, S2, n, h, near, own, excl_r=0.006):
       kind      rod | slab_edge | bone_edge | contained | outer_in_bone
       category  strict (triangle interior) | boundary (edge/vertex only: UNKNOWN) | inside (solid membership)
       bone, own_bone (the muscle's own bone), excused (inside one own-anchor ball - listed, not counted)
-      seg       index of the sheet vertex (rod), slab edge (vertex pair), bone triangle + local edge, or vertex index
-      face      bone triangle id (file order) or slab triangle id; t (segment parameter); point (3,) world metres
-      depth     exact distance to the other surface for inside events (bone surface or slab surface).
+      seg       sheet vertex (rod); slab edge (vertex pair); bone_edge: [triangle, local edge, key_a, key_b] - the last two
+                are a CANONICAL edge key shared by both incident faces (count unique edges by it, not rows); contained:
+                vertex key, with 'native' = [triangle, corner] of its first occurrence in the file
+      face      bone triangle id (file order) for rod/slab_edge; SLAB triangle id for bone_edge; t; point (3,) world metres
+      depth     exact distance for inside events with depth_type: contained -> to the slab surface, outer_in_bone ->
+                to the bone surface (different quantities, do not mix). One segment may give several rows (one per
+                triangle met): aggregate by unique segment.
     Diagnostic only: no footprint is known, so 'own_bone' is not an attachment footprint."""
     R, K, _ = S2.shape; P_ = S2.reshape(-1, 3); hv = np.broadcast_to(h, (R, K)); outer = (S2 + hv[..., None] * n).reshape(-1, 3)
     V, F = _slab_mesh(S2, n, hv); stri = V[F]
@@ -952,27 +961,33 @@ def orient_events(B, S2, n, h, near, own, excl_r=0.006):
         pair_events(P_, outer, tris, 'rod', bone, own_b, _excused_pairs(P_, outer, ex, excl_r), lambda i: int(i))
         A0, A1 = V[E[:, 0]], V[E[:, 1]]
         pair_events(A0, A1, tris, 'slab_edge', bone, own_b, _excused_pairs(A0, A1, ex, excl_r), lambda i: [int(E[i, 0]), int(E[i, 1])])
+        U, inv = np.unique(tris.reshape(-1, 3), axis=0, return_inverse=True); inv = inv.reshape(-1, 3)   # vertex key = index in sorted unique coordinates
         Eb = np.concatenate([np.stack([tris[:, a], tris[:, b]], 1) for a, b in ((0, 1), (1, 2), (2, 0))]); eid = np.concatenate([np.stack([np.arange(len(tris)), np.full(len(tris), k)], 1) for k in range(3)])
         lo, hi = V.min(0), V.max(0); m = np.all((Eb.min(1) <= hi) & (Eb.max(1) >= lo), axis=1); Eb, eid = Eb[m], eid[m]
         if len(Eb):   # only bone edges that can reach a slab triangle (memory bound; same superset rule as _segs_cross)
             from scipy.spatial import cKDTree
             sc = stri.mean(1); srad = float(np.linalg.norm(stri - sc[:, None], axis=-1).max())
             dd, _ = cKDTree(sc).query(0.5 * (Eb[:, 0] + Eb[:, 1])); m = dd <= srad + 0.5 * np.linalg.norm(Eb[:, 1] - Eb[:, 0], axis=1); Eb, eid = Eb[m], eid[m]
-        if len(Eb): pair_events(Eb[:, 0], Eb[:, 1], stri, 'bone_edge', bone, own_b, _excused_pairs(Eb[:, 0], Eb[:, 1], ex, excl_r), lambda i: [int(eid[i, 0]), int(eid[i, 1])])
-        U, inv = np.unique(tris.reshape(-1, 3), axis=0, return_inverse=True); mm = np.nonzero(np.all((U >= lo) & (U <= hi), axis=1))[0]
+        LOC = ((0, 1), (1, 2), (2, 0))
+        def ekey(i):   # native (triangle, local edge) + canonical edge key (sorted vertex keys) shared by incident faces
+            tr, k = int(eid[i, 0]), int(eid[i, 1]); a, b = sorted((int(inv[tr, LOC[k][0]]), int(inv[tr, LOC[k][1]]))); return [tr, k, a, b]
+        if len(Eb): pair_events(Eb[:, 0], Eb[:, 1], stri, 'bone_edge', bone, own_b, _excused_pairs(Eb[:, 0], Eb[:, 1], ex, excl_r), ekey)
+        first = np.full(len(U), -1); fl = inv.reshape(-1); order = np.argsort(fl, kind='stable'); fu, fi = np.unique(fl[order], return_index=True); first[fu] = order[fi]
+        mm = np.nonzero(np.all((U >= lo) & (U <= hi), axis=1))[0]
         if len(mm):
             ins = _mesh_parity(stri, U[mm]); unk = _mesh_parity.last_unknown
             for k in np.nonzero(ins | unk)[0]:
                 p = U[mm[k]]; exc = bool(len(ex)) and bool(np.min(np.linalg.norm(ex - p, axis=1)) <= excl_r)
                 ev.append(dict(kind='contained', category='inside' if ins[k] else 'unknown', bone=bone, own_bone=own_b, excused=exc,
-                               seg=int(mm[k]), face=None, t=None, point=p.tolist(), depth=float(pt_tris_dist(p, stri).min())))
+                               seg=int(mm[k]), native=[int(first[mm[k]] // 3), int(first[mm[k]] % 3)], face=None, t=None, point=p.tolist(),
+                               depth=float(pt_tris_dist(p, stri).min()), depth_type='to_slab_surface'))
         blo, bhi = tris.reshape(-1, 3).min(0), tris.reshape(-1, 3).max(0); mo = np.nonzero(np.all((outer >= blo) & (outer <= bhi), axis=1))[0]
         if len(mo):
             ins = _parity_inside(B, bone, outer[mo]); unk = _mesh_parity.last_unknown
             for k in np.nonzero(ins | unk)[0]:
                 p = outer[mo[k]]; exc = bool(len(ex)) and bool(np.min(np.linalg.norm(ex - p, axis=1)) <= excl_r)
                 ev.append(dict(kind='outer_in_bone', category='inside' if ins[k] else 'unknown', bone=bone, own_bone=own_b, excused=exc,
-                               seg=int(mo[k]), face=None, t=None, point=p.tolist(), depth=float(surface_dist(B, bone, p[None])[0])))
+                               seg=int(mo[k]), face=None, t=None, point=p.tolist(), depth=float(surface_dist(B, bone, p[None])[0]), depth_type='to_bone_surface'))
     return ev
 
 def outward_slab(B, S2, h, bones, smooth=2, own=None):
