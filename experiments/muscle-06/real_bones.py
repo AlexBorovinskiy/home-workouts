@@ -802,6 +802,22 @@ def _pair_hits(o, d, tri, eps=1e-12, tol=1e-9, rel=1e-9):
     nrm = np.cross(e1, e2); nn = np.linalg.norm(nrm, axis=1); nh = nrm / np.maximum(nn, 1e-300)[:, None]
     sc = np.linalg.norm(d, axis=1) + np.linalg.norm(e1, axis=1) + np.linalg.norm(e2, axis=1)
     copl = ~ok & (nn > 0) & (np.abs(np.einsum('ic,ic->i', tv, nh)) <= rel * sc) & (np.abs(np.einsum('ic,ic->i', tv + d, nh)) <= rel * sc)
+    # coplanar candidates (QA #8242853558, Anatomy #8242829873): exact in-plane clipping of the segment by the three
+    # edge half-planes of the triangle; only a non-empty overlap [t0, t1] is a (boundary) contact, disjoint is not
+    c0 = np.full(len(t), np.nan); c1 = np.full(len(t), np.nan)
+    ic = np.nonzero(copl)[0]
+    if len(ic):
+        lo_ = np.zeros(len(ic)); hi_ = np.ones(len(ic)); T_ = tri[ic]; o_ = o[ic]; d_ = d[ic]; n_ = nh[ic]; tl = tol * sc[ic]
+        for a, b, c in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):
+            ed = T_[:, b] - T_[:, a]; m = np.cross(n_, ed); sgn = np.sign(np.einsum('ic,ic->i', T_[:, c] - T_[:, a], m)); m = m * sgn[:, None]
+            m = m / np.maximum(np.linalg.norm(m, axis=1), 1e-300)[:, None]
+            f0 = np.einsum('ic,ic->i', o_ - T_[:, a], m) + tl; f1 = np.einsum('ic,ic->i', d_, m)     # need f0 + s f1 >= 0
+            pos = f1 > 0; neg = f1 < 0; zer = ~pos & ~neg
+            r = np.where(f1 != 0, -f0 / np.where(f1 != 0, f1, 1), 0)
+            lo_ = np.where(pos, np.maximum(lo_, r), lo_); hi_ = np.where(neg, np.minimum(hi_, r), hi_)
+            hi_ = np.where(zer & (f0 < 0), -1.0, hi_)
+        keep = hi_ >= lo_; c0[ic[keep]] = lo_[keep]; c1[ic[keep]] = hi_[keep]; copl = copl.copy(); copl[ic[~keep]] = False
+    _pair_hits.last_coplanar = copl; _pair_hits.last_copl_t0 = c0; _pair_hits.last_copl_t1 = c1
     _pair_hits.last_boundary = (inn & ((u <= tol) | (v <= tol) | (u + v >= 1 - tol) | onend) & (t > -eps) & (t < 1 + eps)) | copl
     return inn & (t > eps) & (t < 1 - eps), t
 
@@ -953,9 +969,15 @@ def orient_events(B, S2, n, h, near, own, excl_r=0.006):
           si, ti = rk.pairs(0.5 * (A0[k0:k0 + 200] + A1[k0:k0 + 200]), 0.5 * np.linalg.norm(A1[k0:k0 + 200] - A0[k0:k0 + 200], axis=1))
           if not len(si): continue
           si = si + k0; hit, t = _pair_hits(A0[si], A1[si] - A0[si], tris[ti]); bnd = _pair_hits.last_boundary
+          cp, ct0, ct1 = _pair_hits.last_coplanar, _pair_hits.last_copl_t0, _pair_hits.last_copl_t1
           for j in np.nonzero(hit | bnd)[0]:
-            i = si[j]; ev.append(dict(kind=kind, category='boundary' if bnd[j] else 'strict', bone=bone, own_bone=own_b, excused=bool(exc[i]),
-                                      seg=segid(i), face=int(ti[j]), t=float(t[j]), point=(A0[i] + t[j] * (A1[i] - A0[i])).tolist()))
+            i = si[j]
+            if cp[j]:   # coplanar overlap: an interval, no single contact point (Anatomy #8242829873)
+                ev.append(dict(kind=kind, category='boundary', contact='coplanar_interval', bone=bone, own_bone=own_b, excused=bool(exc[i]),
+                               seg=segid(i), face=int(ti[j]), t=None, point=None, interval=[float(ct0[j]), float(ct1[j])]))
+            else:
+                ev.append(dict(kind=kind, category='boundary' if bnd[j] else 'strict', contact='point', bone=bone, own_bone=own_b, excused=bool(exc[i]),
+                               seg=segid(i), face=int(ti[j]), t=float(t[j]), point=(A0[i] + t[j] * (A1[i] - A0[i])).tolist()))
     for bone in near:
         tris, kd, rmax = _bone_tris(B, bone); ex = np.array(own.get(bone, []), float).reshape(-1, 3); own_b = bool(len(ex))
         pair_events(P_, outer, tris, 'rod', bone, own_b, _excused_pairs(P_, outer, ex, excl_r), lambda i: int(i))

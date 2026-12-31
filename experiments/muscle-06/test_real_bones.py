@@ -443,3 +443,14 @@ class BoundaryEnds(unittest.TestCase):                    # Anatomy #8241492722:
         self.assertEqual(self._c([0.2, 0.2, -1], [0.2, 0.2, 0]), (False, True)); self.assertEqual(self._c([0.2, 0.2, 0], [0.2, 0.2, -1]), (False, True))
     def test_coplanar_slide_is_boundary(self):
         self.assertEqual(self._c([-0.5, 0.2, 0], [1.5, 0.2, 0]), (False, True)); self.assertEqual(self._c([1.5, 0.2, 0], [-0.5, 0.2, 0]), (False, True))
+
+class CoplanarClip(unittest.TestCase):                    # QA #8242853558, Anatomy #8242829873
+    T = np.array([[[0, 0, 0], [1, 0, 0], [0, 1, 0]]], float)
+    def _c(self, a, b): st, bd = RB._segs_cross(np.array([a], float), np.array([b], float), self.T, split=True); return bool(st[0]), bool(bd[0])
+    def test_disjoint_coplanar_is_not_contact(self):
+        self.assertEqual(self._c([0.8, 0.8, 0], [1.5, 0.8, 0]), (False, False))
+        self.assertEqual(self._c([-0.5, -0.1, 0], [1.5, -0.1, 0]), (False, False))
+    def test_overlap_interval(self):
+        A0, A1 = np.array([[-0.5, 0.2, 0.0]]), np.array([[1.5, 0.2, 0.0]])
+        RB._pair_hits(A0, A1 - A0, self.T); self.assertTrue(RB._pair_hits.last_coplanar[0])
+        self.assertAlmostEqual(RB._pair_hits.last_copl_t0[0], 0.25, places=6); self.assertAlmostEqual(RB._pair_hits.last_copl_t1[0], 0.65, places=6)
