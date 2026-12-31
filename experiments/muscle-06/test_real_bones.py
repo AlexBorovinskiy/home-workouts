@@ -358,7 +358,7 @@ class OrientationSolids(unittest.TestCase):                # Nord #8232369129: b
         V, F = RB.outward_slab(B, S2, np.full(2, 4 * mm), ['L3', 'L4'], smooth=0); return V, RB.outward_slab.last_orient
     def test_box_inside_plus_side(self):
         V, o = self._run(2, 3); self.assertEqual(o['status'], 'clear'); self.assertTrue(np.all(V[:4, 2] < 0))
-        self.assertGreater(o['pos']['contained'], 0); self.assertEqual(o['pos']['rods'], 0); self.assertEqual(o['neg']['contained'] + o['neg']['rods'] + o['neg']['edges'], 0)
+        self.assertGreater(o['pos']['contained'], 0); self.assertEqual(o['pos']['rods_strict'] + o['pos']['rods_boundary'], 0); self.assertEqual(sum(o['neg'][k] for k in RB.PROVEN + RB.UNPROVEN), 0)
     def test_box_crossing_outer_face(self):
         V, o = self._run(3, 5); self.assertEqual(o['status'], 'clear'); self.assertTrue(np.all(V[:4, 2] < 0)); self.assertGreater(o['blocked_pos'], 0)
     def test_box_beyond_is_free_and_clearance_decides(self):
@@ -375,7 +375,7 @@ class OrientationSolids2(OrientationSolids):               # Nord #8233015998, Q
             for k, b in boxes.items():
                 t = TB.refine(b, ref); B.d[k] = RB.BL.facets(t); c = t.mean(1); B._tris[k] = (t, cKDTree(c), float(np.linalg.norm(t - c[:, None], axis=-1).max()))
             B.get = lambda b: B.d[b]; RB.outward_slab(B, S2, np.full(2, 4 * mm), ['L3', 'L4'], smooth=0); o = RB.outward_slab.last_orient
-            self.assertEqual(o['status'], 'blocked', ref); self.assertGreater(o['pos']['bone_edges'], 0); self.assertGreater(o['neg']['bone_edges'], 0)
+            self.assertEqual(o['status'], 'blocked', ref); self.assertGreater(o['pos']['bone_edges_strict'], 0); self.assertGreater(o['neg']['bone_edges_strict'], 0)
     def test_slab_inside_bone_blocked(self):
         mm = 1e-3; S2 = np.array([[[x * mm, y * mm, 0.0] for x in (0, 6, 12)] for y in (0, 6, 12)])
         B = self._B({'L3': TB.box([-5 * mm, -5 * mm, -10 * mm], [17 * mm, 17 * mm, 10 * mm])})
@@ -413,3 +413,15 @@ class ParityGrazing(unittest.TestCase):                    # QA #8236407481: ver
         p = np.zeros(3); cube = TB.refine(TB.box([-5, -5, -5], [5, 5, 5]), 1)
         T = np.concatenate([cube] + [self._tet_touching(p, d) for d in RB.MESH_PARITY_DIRS[:3]])
         self.assertTrue(RB._mesh_parity(T, p[None])[0])
+
+class ContactCategories(unittest.TestCase):               # Anatomy #8240261304
+    T = np.array([[[0, 0, 0], [1, 0, 0], [0, 1, 0]]], float)
+    def _c(self, a, b): st, bd = RB._segs_cross(np.array([a], float), np.array([b], float), self.T, split=True); return bool(st[0]), bool(bd[0])
+    def test_face_crossing_is_strict(self): self.assertEqual(self._c([0.2, 0.2, -1], [0.2, 0.2, 1]), (True, False))
+    def test_edge_contact_is_boundary(self): self.assertEqual(self._c([0.5, 0, -1], [0.5, 0, 1]), (False, True))
+    def test_vertex_contact_is_boundary_not_strict(self):
+        st, bd = self._c([0, 0, -1], [0, 0, 1]); self.assertFalse(st); self.assertTrue(bd)
+    def test_disjoint_balls_do_not_excuse_middle(self):
+        ex = np.array([[0, 0, 0], [0.020, 0, 0]], float)
+        self.assertFalse(RB._excused_pairs(np.array([[0.001, 0, 0]]), np.array([[0.019, 0, 0]]), ex, 0.006)[0])
+        self.assertTrue(RB._excused_pairs(np.array([[0.001, 0, 0]]), np.array([[0.004, 0, 0]]), ex, 0.006)[0])

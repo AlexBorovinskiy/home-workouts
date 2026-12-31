@@ -800,19 +800,32 @@ def _pair_hits(o, d, tri, eps=1e-12, tol=1e-9, rel=1e-9):
     _pair_hits.last_boundary = inn & ((u <= tol) | (v <= tol) | (u + v >= 1 - tol) | (np.abs(t) <= eps)) & (t > -eps) & (t < 1 - eps)
     return inn & (t > eps) & (t < 1 - eps), t
 
-def _segs_cross(A0, A1, tris, kd=None, rmax=None, chunk=4000):
+def _segs_cross(A0, A1, tris, kd=None, rmax=None, chunk=4000, split=False):
     """Exact: does segment A0[i] -> A1[i] cross any of `tris`? Candidates: triangles whose centroid lies within
     (half segment length + the triangle's own centroid radius) of the segment midpoint (_RadKD, exact superset);
-    all (segment, triangle) pairs then tested at once. kd/rmax are accepted for compatibility and not needed."""
-    A0 = np.asarray(A0, float); A1 = np.asarray(A1, float); out = np.zeros(len(A0), bool)
-    if not len(A0) or not len(tris): return out
-    c = tris.mean(1); rk = _RadKD(c, np.linalg.norm(tris - c[:, None], axis=-1).max(1))
-    mid = 0.5 * (A0 + A1); hl = 0.5 * np.linalg.norm(A1 - A0, axis=1)
-    for k0 in range(0, len(A0), chunk):
-        si, ti = rk.pairs(mid[k0:k0 + chunk], hl[k0:k0 + chunk])
-        if not len(si): continue
-        g = si + k0; hit, _ = _pair_hits(A0[g], A1[g] - A0[g], tris[ti]); out[np.unique(g[hit])] = True
-    return out
+    all (segment, triangle) pairs then tested at once. kd/rmax are accepted for compatibility and not needed.
+    With split=True returns (strict, boundary_only) (Anatomy #8240261304): strict = the segment meets the INTERIOR
+    of some triangle (a proven surface crossing); boundary_only = every contact is at a triangle edge or vertex
+    (tangency OR vertex entry - not decidable here, reported as UNKNOWN contact). Otherwise returns any-contact."""
+    A0 = np.asarray(A0, float); A1 = np.asarray(A1, float); st = np.zeros(len(A0), bool); bd = np.zeros(len(A0), bool)
+    if len(A0) and len(tris):
+        c = tris.mean(1); rk = _RadKD(c, np.linalg.norm(tris - c[:, None], axis=-1).max(1))
+        mid = 0.5 * (A0 + A1); hl = 0.5 * np.linalg.norm(A1 - A0, axis=1)
+        for k0 in range(0, len(A0), chunk):
+            si, ti = rk.pairs(mid[k0:k0 + chunk], hl[k0:k0 + chunk])
+            if not len(si): continue
+            g = si + k0; hit, _ = _pair_hits(A0[g], A1[g] - A0[g], tris[ti]); bnd = _pair_hits.last_boundary
+            st[np.unique(g[hit & ~bnd])] = True; bd[np.unique(g[bnd])] = True
+    bd &= ~st
+    return (st, bd) if split else (st | bd)
+
+def _excused_pairs(X0, X1, ex, r):
+    """A segment is excused from an own-bone contact only if it lies wholly inside ONE own-anchor ball: both ends
+    within r of the same anchor (a ball is convex). Ends in two different balls do not excuse the uncovered middle
+    (Anatomy #8240261304, the #8200191838 class)."""
+    if not len(ex): return np.zeros(len(X0), bool)
+    d0 = np.linalg.norm(X0[:, None] - ex[None], axis=-1) <= r; d1 = np.linalg.norm(X1[:, None] - ex[None], axis=-1) <= r
+    return (d0 & d1).any(1)
 
 MESH_PARITY_DIRS = ((1.0, 0.37, 0.11), (-0.21, 1.0, 0.43), (0.3, -0.5, 1.0), (-0.77, -0.29, 0.53), (0.41, 0.83, -0.62))
 
@@ -853,30 +866,30 @@ def _parity_inside(B, bone, pts):
     return _mesh_parity(tris, pts, cache=B._proj, key=bone)
 
 def _orient_probe(B, S2, n, h, near, own, excl_r=0.006):
+    """Exact admissibility of one extrusion sign against the bone SOLIDS (QA #8232005248, Nord #8232369129,
+    #8233015998, QA #8233475489, Anatomy #8240261304). Separate fields:
+    *_strict   - PROVEN crossings: extrusion rods / slab edges (with an outer vertex) meeting a bone triangle interior,
+                 and bone edges meeting a slab triangle interior;
+    *_boundary - contacts only at triangle edges/vertices (tangency or vertex entry): UNKNOWN, not proven;
+    contained  - bone vertices strictly inside the closed slab; outer_in_bone - outer vertices inside a bone solid;
+    parity_unknown - membership tests left undecided; clearance - smallest exact outer-vertex distance to the bones.
+    Own-bone contact is excused only for segments wholly inside one own-anchor ball (_excused_pairs) and for points
+    within excl_r of an own anchor (as in bone_vertices_in_slab)."""
     from scipy.spatial import cKDTree
-    """Exact admissibility of one extrusion sign against the bone SOLIDS (QA #8232005248, Nord #8232369129):
-    rods      - vertices whose segment S2 -> outer crosses a bone surface;
-    edges     - slab edges with at least one outer vertex that cross a bone surface (catches bones between vertices);
-    contained - bone vertices strictly inside the closed slab (two-ray parity; catches a bone wholly inside it);
-    clearance - smallest exact distance from an outer vertex to the bone surfaces.
-    Contact with the muscle's own bone within excl_r of its own anchors is excluded (as in bone_vertices_in_slab)."""
     R, K, _ = S2.shape; P_ = S2.reshape(-1, 3); nf = n.reshape(-1, 3); hv = np.broadcast_to(h, (R, K)).reshape(-1)
     outer = P_ + hv[:, None] * nf; V, F = _slab_mesh(S2, n, np.broadcast_to(h, (R, K)))
     E = np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1), axis=0); E = E[(E < R * K).any(1)]
-    rods = np.zeros(len(P_), bool); edg = np.zeros(len(E), bool); clr = np.inf
+    rs, rb = np.zeros(len(P_), bool), np.zeros(len(P_), bool); es, eb = np.zeros(len(E), bool), np.zeros(len(E), bool); clr = np.inf
     for bone in near:
         tris, kd, rmax = _bone_tris(B, bone); ex = np.array(own.get(bone, []), float).reshape(-1, 3)
-        def excused(X):
-            return np.zeros(len(X), bool) if not len(ex) else np.min(np.linalg.norm(X[:, None] - ex[None], axis=-1), axis=1) <= excl_r
-        for arr, A0, A1 in ((rods, P_, outer), (edg, V[E[:, 0]], V[E[:, 1]])):
-            ok = np.nonzero(~(excused(A0) & excused(A1)))[0]
-            arr[ok] |= _segs_cross(A0[ok], A1[ok], tris, kd, rmax)
+        for S_, B_, A0, A1 in ((rs, rb, P_, outer), (es, eb, V[E[:, 0]], V[E[:, 1]])):
+            ok = np.nonzero(~_excused_pairs(A0, A1, ex, excl_r))[0]
+            st, bd = _segs_cross(A0[ok], A1[ok], tris, split=True); S_[ok] |= st; B_[ok] |= bd
         clr = min(clr, float(surface_dist(B, bone, outer).min()))
+    rb &= ~rs; eb &= ~es
     cont = bone_vertices_in_slab(B, V, F, near, own, depth=0.0, excl_r=excl_r); unk_c = int(getattr(bone_vertices_in_slab, 'last_unknown', 0))
-    # v4.7 (Nord #8233015998): bone EDGES crossing slab faces - a narrow bone can pierce the slab between its edges
-    # and vertices with no bone vertex inside; (QA #8233475489): slab wholly inside a bone - outer vertices in a solid
-    stri = V[F]; skd = cKDTree(stri.mean(1)); srad = float(np.linalg.norm(stri - stri.mean(1)[:, None], axis=-1).max())
-    lo, hi = V.min(0), V.max(0); bedge = 0; inbone = np.zeros(len(outer), bool); unk_o = np.zeros(len(outer), bool)
+    stri = V[F]; srad = float(np.linalg.norm(stri - stri.mean(1)[:, None], axis=-1).max()); skd = cKDTree(stri.mean(1))
+    lo, hi = V.min(0), V.max(0); bes = beb = 0; inbone = np.zeros(len(outer), bool); unk_o = np.zeros(len(outer), bool)
     for bone in near:
         tris, kd, rmax = _bone_tris(B, bone); ex = np.array(own.get(bone, []), float).reshape(-1, 3)
         c = tris.mean(1); sel = np.all((c >= lo - rmax) & (c <= hi + rmax), axis=1)
@@ -886,17 +899,18 @@ def _orient_probe(B, S2, n, h, near, own, excl_r=0.006):
             Eb = np.concatenate([tris[sel][:, [0, 1]], tris[sel][:, [1, 2]], tris[sel][:, [2, 0]]])
             flip = (Eb[:, 0, 0] > Eb[:, 1, 0]) | ((Eb[:, 0, 0] == Eb[:, 1, 0]) & ((Eb[:, 0, 1] > Eb[:, 1, 1]) | ((Eb[:, 0, 1] == Eb[:, 1, 1]) & (Eb[:, 0, 2] > Eb[:, 1, 2]))))
             Eb[flip] = Eb[flip][:, ::-1]; Eb = np.unique(Eb.reshape(-1, 6), axis=0).reshape(-1, 2, 3)
-            if len(ex):
-                d0 = np.min(np.linalg.norm(Eb[:, 0][:, None] - ex[None], axis=-1), axis=1); d1 = np.min(np.linalg.norm(Eb[:, 1][:, None] - ex[None], axis=-1), axis=1)
-                Eb = Eb[~((d0 <= excl_r) & (d1 <= excl_r))]
-            bedge += int(_segs_cross(Eb[:, 0], Eb[:, 1], stri, skd, srad).sum())
-        # outer vertices inside this bone: exact parity along two rays, both must agree (_parity_inside)
+            Eb = Eb[~_excused_pairs(Eb[:, 0], Eb[:, 1], ex, excl_r)]
+            st, bd = _segs_cross(Eb[:, 0], Eb[:, 1], stri, split=True); bes += int(st.sum()); beb += int(bd.sum())
         blo, bhi = tris.reshape(-1, 3).min(0), tris.reshape(-1, 3).max(0); m = np.nonzero(np.all((outer >= blo) & (outer <= bhi), axis=1))[0]
         if len(ex) and len(m): m = m[np.min(np.linalg.norm(outer[m][:, None] - ex[None], axis=-1), axis=1) > excl_r]
         if len(m):
             votes = _parity_inside(B, bone, outer[m]); inbone[m] |= votes; unk_o[m] |= _mesh_parity.last_unknown
-    return dict(rods=int(rods.sum()), edges=int(edg.sum()), contained=int(sum(cont.values())), bone_edges=bedge,
+    return dict(rods_strict=int(rs.sum()), rods_boundary=int(rb.sum()), edges_strict=int(es.sum()), edges_boundary=int(eb.sum()),
+                bone_edges_strict=bes, bone_edges_boundary=beb, contained=int(sum(cont.values())),
                 outer_in_bone=int(inbone.sum()), parity_unknown=int(unk_o.sum()) + unk_c, clearance=clr)
+
+PROVEN = ('rods_strict', 'edges_strict', 'bone_edges_strict', 'contained', 'outer_in_bone')
+UNPROVEN = ('rods_boundary', 'edges_boundary', 'bone_edges_boundary', 'parity_unknown')
 
 def outward_slab(B, S2, h, bones, smooth=2, own=None):
     """Closed display volume whose INNER face is exactly the mid-surface S2 (R, K, 3) - no re-offset, so vertices
@@ -920,7 +934,7 @@ def outward_slab(B, S2, h, bones, smooth=2, own=None):
     hv = np.broadcast_to(h, (R, K)).reshape(-1); nf = n.reshape(-1, 3)
     near = bones_near(B, np.concatenate([P_ - hv[:, None] * nf, P_ + hv[:, None] * nf]), bones)
     pr = {sg: _orient_probe(B, S2, sg * n, h, near, own) for sg in (1.0, -1.0)}
-    bad = {sg: sum(pr[sg][k] for k in ('rods', 'edges', 'contained', 'bone_edges', 'outer_in_bone')) for sg in pr}
+    bad = {sg: sum(pr[sg][k] for k in PROVEN) for sg in pr}; unk = {sg: sum(pr[sg][k] for k in UNPROVEN) for sg in pr}
     cp, cm = pr[1.0]['clearance'], pr[-1.0]['clearance']; known = np.isfinite(cp) and np.isfinite(cm)
     # missing clearance (no bone near either side, QA #8233475489) is NOT a geometric decision: tie -> ambiguous
     if bad[1.0] != bad[-1.0]: sgn = 1.0 if bad[1.0] < bad[-1.0] else -1.0
@@ -928,9 +942,9 @@ def outward_slab(B, S2, h, bones, smooth=2, own=None):
     else: sgn = 1.0
     tied = bad[1.0] == bad[-1.0] and (bad[1.0] > 0 or not known or abs(cp - cm) <= 1e-9)
     status = 'blocked' if min(bad.values()) > 0 else ('ambiguous' if tied else 'clear')
-    if status == 'clear' and pr[sgn]['parity_unknown'] > 0: status = 'unknown'     # undecided membership on the chosen side
+    if status == 'clear' and unk[sgn] > 0: status = 'unknown'      # unproven contact / undecided membership on the chosen side
     rd = lambda c: round(c * 1e3, 3) if np.isfinite(c) else None
-    outward_slab.last_orient = dict(status=status, sign=int(sgn), blocked_pos=bad[1.0], blocked_neg=bad[-1.0],
+    outward_slab.last_orient = dict(status=status, sign=int(sgn), blocked_pos=bad[1.0], blocked_neg=bad[-1.0], unknown_pos=unk[1.0], unknown_neg=unk[-1.0],
                                     pos={k: (rd(v) if k == 'clearance' else v) for k, v in pr[1.0].items()},
                                     neg={k: (rd(v) if k == 'clearance' else v) for k, v in pr[-1.0].items()})
     return _slab_mesh(S2, sgn * n, np.broadcast_to(h, (R, K)))
