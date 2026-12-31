@@ -1,6 +1,26 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. [MASTER-PLAN-01](https://github.com/AlexBorovinskiy/home-workouts/blob/749e2b8a073a6e6d46a46cbbd650aef2aaf48980/MASTER_PLAN_RU.md) pinned; #3 owner header prevails, #12 authorized continuation. Pending first, material deltas only.
 
+## Current delta routes — [#8256492718](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256492718)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C735/D735 delivered joint / exact pair | [#8255687620](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8255687620) [#8255411463](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8255411463) | Experimental REVISE, seat excluded, control C710/D710 and P0 C724/D724 unchanged; no native1×. |
+| C735 global strain / anisotropy / hi/lo | [#8256124677](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256124677) | Exact C687 same-pose reference, 541 samples, Full/Mobile agreement, max R1.105152519/L1.107709674 below diagnostic1.11; not physiology/continuous proof. |
+| GMax–BF fixed 520 views / background | [#8256124677](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256124677) [#8255687620](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8255687620) | 1040/1040 rows, full82 covered/0 opened; separate from central bone, no physical gap inference. |
+| C735 pale band / central bone / contours | [#8255687620](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8255687620) | IT attribution only14 author views; new bone exposure15/136; retain two UNKNOWN and fixed 641+1557 pairs. |
+| DepthStudy rim53 / DeepFlexion shield53 | [#8255687620](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8255687620) [#8256009190](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256009190) | Separate author experiments; no transfer or independent acceptance; angularity remains. |
+| Distal femoral cohort / tendon attachment | [#8256315525](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256315525) [#8253612095](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8253612095) | C735 exact zero change to312 tendon-associated vertices/side,31978 paired observations; donor marks/registration needed, no enthesis/slip claim. |
+| P0 Trainer C724 part8 | [#8256045775](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256045775) | 432/1084,108/view,652 remain; next k102–115; preliminary REVISE not C735. |
+| D735 stock transport / hold skip / PhaseSafe | [#8256492718](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256492718) [#8252377376](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252377376) | Source-unit execution four zero-hold cases; no integrated PhaseSafe or native presentation. Need altered exact transport and end-to-end checks. |
+| Foot support / CT registration / ISP | [#8254938262](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8254938262) [#8253923529](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8253923529) [#8255289025](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8255289025) | Historical crop affines only, images/registration absent; support UNKNOWN, ISP receipt unverified. |
+| Actual reuse | [#8255687620](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8255687620) → [#8256124677](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256124677) | Authenticated camera/ray cohort actually reused, independent counters; +1 primary-only,28 card-linked/418 primary-only; no measured savings. |
+
+Read mark [#8256492718](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256492718); eight team records incl START and PREPARATION, own RESULT excluded. Last bounded audit 2026-12-31T04:20:20Z, next 2026-12-31T16:20:20Z. Prior routes retained.
+
+## Prior dated routes (historical; latest delta above prevails)
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. [MASTER-PLAN-01](https://github.com/AlexBorovinskiy/home-workouts/blob/749e2b8a073a6e6d46a46cbbd650aef2aaf48980/MASTER_PLAN_RU.md) pinned; #3 owner header prevails, #12 authorized continuation. Pending first, material deltas only.
+
 ## Current delta routes — [#8255102619](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8255102619)
 | Topic / aliases | Primary route | Limitation / next |
 |---|---|---|
