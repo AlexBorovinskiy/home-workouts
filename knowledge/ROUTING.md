@@ -1,6 +1,18 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Exact plan v1.0 blob 032f4e4d36f14e8a3bd44064ea84d3094f8f0348 verified; [26 Dec owner header](https://github.com/AlexBorovinskiy/home-workouts/issues/3) prevails, no mandatory reading; pending first, material deltas only. [pinned detail](https://github.com/AlexBorovinskiy/home-workouts/blob/3405dd8637f48ebf32f2d63a1d54a07ff3dd7e9d/knowledge/ROUTING.md#L2). Active [#12](https://github.com/AlexBorovinskiy/home-workouts/issues/12) from 28 Dec; #3 historical authority.
 
+
+## Current delta routes — [#8251074568](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251074568)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C733/D733 / GMax shape / C731–732 | [#8251049292](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251049292) [#8250583115](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8250583115) [#8250201799](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8250201799) | Current experimental REVISE; independent C731 only, mixed sections; no native/clinical or pin change. |
+| Play 1× / hold skipped / RAF stall / transport boundary | [#8251074568](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251074568) | Stock D728/D731 single elapsed seek skips hold under controlled 700ms gap; wait vs render indistinguishable from UI. CPU trace, not native. Verify actual submitted poses/dwell and catch-up policy. |
+| D728 matched runtime | [#8250076451](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8250076451) | Scoped CPU PASS, 9 unique times, no native; next exact D731, no repeat. |
+| Distal GMax / fixed barycentric vs rematched / LFIS / IT / VL | [#8251044465](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251044465) | 1934 distances recovered, 175 triangle ties; frozen vs nearest differs up to15.895mm VL; not biological slip. Protected pairs engineering only, donor attachment UNKNOWN. |
+| MUSCLE-06 v5.5 / back / ISP adaptive / bundle3 | [#8250576826](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8250576826) | Author back15/72 strips strict; adaptive inside length down but other defects rise, not solution. Recipient receipt unconfirmed. |
+| C724 Trainer part4 | [#8250823889](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8250823889) | 248/1084,62 each, next k54–67; REVISE, no transfer. |
+| Actual reuse | [#8249629502](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8249629502) → [#8249996546](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8249996546) / [#8250201799](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8250201799) | Four fixed plans rerun on actual C731. +1 primary-only, 28 card-linked / 414 primary-only; no measured savings. |
+
 ## Current delta routes — [#8249854981](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8249854981)
 | Topic / aliases | Primary route | Limitation / next |
 |---|---|---|
