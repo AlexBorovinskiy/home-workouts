@@ -425,3 +425,13 @@ class ContactCategories(unittest.TestCase):               # Anatomy #8240261304
         ex = np.array([[0, 0, 0], [0.020, 0, 0]], float)
         self.assertFalse(RB._excused_pairs(np.array([[0.001, 0, 0]]), np.array([[0.019, 0, 0]]), ex, 0.006)[0])
         self.assertTrue(RB._excused_pairs(np.array([[0.001, 0, 0]]), np.array([[0.004, 0, 0]]), ex, 0.006)[0])
+
+class EventExport(OrientationSolids):                       # Anatomy #8240261304: per-event export
+    def test_events_match_probe(self):
+        mm = 1e-3; S2 = np.array([[[x * mm, y * mm, 0.0] for x in (0, 12)] for y in (0, 12)])
+        B = self._B({'L3': TB.box([-1 * mm, -1 * mm, -5 * mm], [13 * mm, 13 * mm, -4.5 * mm]), 'L4': TB.box([2.5 * mm, 2.5 * mm, 3 * mm], [3.5 * mm, 3.5 * mm, 5 * mm])})
+        n = RB.sheet_normal(S2, 0); n = n if n[..., 2].mean() > 0 else -n; h = np.full((2, 2), 4 * mm)
+        ev = RB.orient_events(B, S2, n, h, ['L3', 'L4'], {}); pr = RB._orient_probe(B, S2, n, h, ['L3', 'L4'], {})
+        self.assertEqual(sum(e['kind'] == 'contained' and e['category'] == 'inside' for e in ev), pr['contained'])
+        self.assertTrue(all(e['bone'] == 'L4' for e in ev))
+        self.assertEqual(len({tuple(e['seg']) for e in ev if e['kind'] == 'bone_edge' and e['category'] == 'strict'}), pr['bone_edges_strict'])

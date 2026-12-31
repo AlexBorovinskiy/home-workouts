@@ -912,6 +912,69 @@ def _orient_probe(B, S2, n, h, near, own, excl_r=0.006):
 PROVEN = ('rods_strict', 'edges_strict', 'bone_edges_strict', 'contained', 'outer_in_bone')
 UNPROVEN = ('rods_boundary', 'edges_boundary', 'bone_edges_boundary', 'parity_unknown')
 
+def sheet_normal(S2, smooth=2):
+    """Unit normal field of the sheet S2 (R, K, 3) (cross of the column and row gradients), lightly smoothed; the
+    global sign is NOT chosen here (outward_slab tests both)."""
+    R, K, _ = S2.shape
+    du = np.gradient(S2, axis=1) if K > 1 else np.zeros_like(S2); dr = np.gradient(S2, axis=0) if R > 1 else np.zeros_like(S2)
+    n = np.cross(du, dr); n = n / np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-15)
+    for _ in range(smooth):                      # smoothing commutes with the global sign
+        n[1:-1] = 0.5 * n[1:-1] + 0.25 * (n[:-2] + n[2:])
+        if K > 2: n[:, 1:-1] = 0.5 * n[:, 1:-1] + 0.25 * (n[:, :-2] + n[:, 2:])
+        n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-12)
+    return n
+
+def orient_events(B, S2, n, h, near, own, excl_r=0.006):
+    """PRIVATE event export for one extrusion sign (Anatomy #8240261304): every contact behind _orient_probe, per
+    bone, with category and IDs. Returns a list of dicts:
+      kind      rod | slab_edge | bone_edge | contained | outer_in_bone
+      category  strict (triangle interior) | boundary (edge/vertex only: UNKNOWN) | inside (solid membership)
+      bone, own_bone (the muscle's own bone), excused (inside one own-anchor ball - listed, not counted)
+      seg       index of the sheet vertex (rod), slab edge (vertex pair), bone triangle + local edge, or vertex index
+      face      bone triangle id (file order) or slab triangle id; t (segment parameter); point (3,) world metres
+      depth     exact distance to the other surface for inside events (bone surface or slab surface).
+    Diagnostic only: no footprint is known, so 'own_bone' is not an attachment footprint."""
+    R, K, _ = S2.shape; P_ = S2.reshape(-1, 3); hv = np.broadcast_to(h, (R, K)); outer = (S2 + hv[..., None] * n).reshape(-1, 3)
+    V, F = _slab_mesh(S2, n, hv); stri = V[F]
+    E = np.unique(np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), axis=1), axis=0); E = E[(E < R * K).any(1)]
+    ev = []
+    def pair_events(A0, A1, tris, kind, bone, own_b, exc, segid):
+        c = tris.mean(1); rk = _RadKD(c, np.linalg.norm(tris - c[:, None], axis=-1).max(1))
+        for k0 in range(0, len(A0), 200):            # chunked: bounded memory
+          si, ti = rk.pairs(0.5 * (A0[k0:k0 + 200] + A1[k0:k0 + 200]), 0.5 * np.linalg.norm(A1[k0:k0 + 200] - A0[k0:k0 + 200], axis=1))
+          if not len(si): continue
+          si = si + k0; hit, t = _pair_hits(A0[si], A1[si] - A0[si], tris[ti]); bnd = _pair_hits.last_boundary
+          for j in np.nonzero(hit | bnd)[0]:
+            i = si[j]; ev.append(dict(kind=kind, category='boundary' if bnd[j] else 'strict', bone=bone, own_bone=own_b, excused=bool(exc[i]),
+                                      seg=segid(i), face=int(ti[j]), t=float(t[j]), point=(A0[i] + t[j] * (A1[i] - A0[i])).tolist()))
+    for bone in near:
+        tris, kd, rmax = _bone_tris(B, bone); ex = np.array(own.get(bone, []), float).reshape(-1, 3); own_b = bool(len(ex))
+        pair_events(P_, outer, tris, 'rod', bone, own_b, _excused_pairs(P_, outer, ex, excl_r), lambda i: int(i))
+        A0, A1 = V[E[:, 0]], V[E[:, 1]]
+        pair_events(A0, A1, tris, 'slab_edge', bone, own_b, _excused_pairs(A0, A1, ex, excl_r), lambda i: [int(E[i, 0]), int(E[i, 1])])
+        Eb = np.concatenate([np.stack([tris[:, a], tris[:, b]], 1) for a, b in ((0, 1), (1, 2), (2, 0))]); eid = np.concatenate([np.stack([np.arange(len(tris)), np.full(len(tris), k)], 1) for k in range(3)])
+        lo, hi = V.min(0), V.max(0); m = np.all((Eb.min(1) <= hi) & (Eb.max(1) >= lo), axis=1); Eb, eid = Eb[m], eid[m]
+        if len(Eb):   # only bone edges that can reach a slab triangle (memory bound; same superset rule as _segs_cross)
+            from scipy.spatial import cKDTree
+            sc = stri.mean(1); srad = float(np.linalg.norm(stri - sc[:, None], axis=-1).max())
+            dd, _ = cKDTree(sc).query(0.5 * (Eb[:, 0] + Eb[:, 1])); m = dd <= srad + 0.5 * np.linalg.norm(Eb[:, 1] - Eb[:, 0], axis=1); Eb, eid = Eb[m], eid[m]
+        if len(Eb): pair_events(Eb[:, 0], Eb[:, 1], stri, 'bone_edge', bone, own_b, _excused_pairs(Eb[:, 0], Eb[:, 1], ex, excl_r), lambda i: [int(eid[i, 0]), int(eid[i, 1])])
+        U, inv = np.unique(tris.reshape(-1, 3), axis=0, return_inverse=True); mm = np.nonzero(np.all((U >= lo) & (U <= hi), axis=1))[0]
+        if len(mm):
+            ins = _mesh_parity(stri, U[mm]); unk = _mesh_parity.last_unknown
+            for k in np.nonzero(ins | unk)[0]:
+                p = U[mm[k]]; exc = bool(len(ex)) and bool(np.min(np.linalg.norm(ex - p, axis=1)) <= excl_r)
+                ev.append(dict(kind='contained', category='inside' if ins[k] else 'unknown', bone=bone, own_bone=own_b, excused=exc,
+                               seg=int(mm[k]), face=None, t=None, point=p.tolist(), depth=float(pt_tris_dist(p, stri).min())))
+        blo, bhi = tris.reshape(-1, 3).min(0), tris.reshape(-1, 3).max(0); mo = np.nonzero(np.all((outer >= blo) & (outer <= bhi), axis=1))[0]
+        if len(mo):
+            ins = _parity_inside(B, bone, outer[mo]); unk = _mesh_parity.last_unknown
+            for k in np.nonzero(ins | unk)[0]:
+                p = outer[mo[k]]; exc = bool(len(ex)) and bool(np.min(np.linalg.norm(ex - p, axis=1)) <= excl_r)
+                ev.append(dict(kind='outer_in_bone', category='inside' if ins[k] else 'unknown', bone=bone, own_bone=own_b, excused=exc,
+                               seg=int(mo[k]), face=None, t=None, point=p.tolist(), depth=float(surface_dist(B, bone, p[None])[0])))
+    return ev
+
 def outward_slab(B, S2, h, bones, smooth=2, own=None):
     """Closed display volume whose INNER face is exactly the mid-surface S2 (R, K, 3) - no re-offset, so vertices
     held during lifting are not moved by extrusion (Nord #8223251813) - and whose outer face lies h away (per row (R,)
@@ -923,13 +986,7 @@ def outward_slab(B, S2, h, bones, smooth=2, own=None):
     physiological direction is inferred from proximity (the nearest-centroid vote of v4.2 depended on tessellation).
     The decision is in outward_slab.last_orient. Faces oriented outward."""
     own = {} if own is None else own
-    R, K, _ = S2.shape; P_ = S2.reshape(-1, 3)
-    du = np.gradient(S2, axis=1) if K > 1 else np.zeros_like(S2); dr = np.gradient(S2, axis=0) if R > 1 else np.zeros_like(S2)
-    n = np.cross(du, dr); nn = np.linalg.norm(n, axis=-1, keepdims=True); n = n / np.maximum(nn, 1e-15)
-    for _ in range(smooth):                      # smoothing commutes with the global sign
-        n[1:-1] = 0.5 * n[1:-1] + 0.25 * (n[:-2] + n[2:])
-        if K > 2: n[:, 1:-1] = 0.5 * n[:, 1:-1] + 0.25 * (n[:, :-2] + n[:, 2:])
-        n /= np.maximum(np.linalg.norm(n, axis=-1, keepdims=True), 1e-12)
+    R, K, _ = S2.shape; P_ = S2.reshape(-1, 3); n = sheet_normal(S2, smooth)
     h = np.asarray(h, float); h = h[:, None] if h.ndim == 1 else h          # per row (R,) or per vertex (R, K)
     hv = np.broadcast_to(h, (R, K)).reshape(-1); nf = n.reshape(-1, 3)
     near = bones_near(B, np.concatenate([P_ - hv[:, None] * nf, P_ + hv[:, None] * nf]), bones)
