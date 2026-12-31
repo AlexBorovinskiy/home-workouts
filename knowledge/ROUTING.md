@@ -1,6 +1,20 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Exact plan v1.0 blob 032f4e4d36f14e8a3bd44064ea84d3094f8f0348 verified; [26 Dec owner header](https://github.com/AlexBorovinskiy/home-workouts/issues/3) prevails, no mandatory reading; pending first, material deltas only. [pinned detail](https://github.com/AlexBorovinskiy/home-workouts/blob/3405dd8637f48ebf32f2d63a1d54a07ff3dd7e9d/knowledge/ROUTING.md#L2). Active [#12](https://github.com/AlexBorovinskiy/home-workouts/issues/12) from 28 Dec; #3 historical authority.
 
+## Current delta routes — [#8248483396](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8248483396)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C726/D726 standing shape / new candidate | [#8247645844](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247645844) Lead, [#8247854814](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247854814) Nord | Standing GMax genuinely changed; mixed fixed sections; D726 independent QA, native 1×, P0 and registered A open. C710/D710 control. |
+| C726-Arc2 / right lower section | [#8247813527](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247813527) | Mobile only 13.52→9.73° vs C72410.11°,32/32; not Full/D726, small visual difference. Left/depth/contact open. |
+| Pelvis-local frame / physical sections / depth | [#8247854814](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247854814) | Verified model basis, not clinical registration. Standing645/2710, depth hold310/310; other phases UNKNOWN; fixed windows not whole shape. |
+| Regional GMax surface redistribution | [#8248483396](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8248483396) | 882376 paired face/time ratios; global small vs local −9.038%/+7.630%; not material strain or defect threshold. Same face IDs next changed Full. |
+| D724 vs D722 matched runtime | [#8247542588](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247542588) | 21120 matrices exact, GMax-only changes, scoped CPU PASS; no native/visual transfer. |
+| C724 Trainer part2 | [#8248177655](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8248177655) | 152/1084,38 each, next k30–55; REVISE form, no C726 transfer. |
+| Neighbour Tissue Motion / rigid midline / Base J108 | [#8248190036](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8248190036) | 5656 vertices,1355 observations all UNKNOWN precision; exact rigid binding not anatomy. Future layout/precision then comparison. |
+| Latissimus L/R / second ISP handoff | [#8247737782](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247737782) [#8248483396](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8248483396) | Lat0/2 strict, L19 deep edges max8.58 mm; second ISP receipt still blocked; no repeat request. |
+
+Actual reuse: +1 primary-only [#8247645844](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247645844) → [#8247854814](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247854814) actual independent rerun of fixed section plans, 28 card-linked / 412 primary-only. No measured time saving. Read mark [#8248483396](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8248483396); bounded audit 2026-12-31T04:20:20Z, next 2026-12-31T16:20:20Z. Prior routes retained.
+
 ## Current delta routes — [#8247273339](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247273339)
 | Topic / aliases | Primary route | Limitation / next |
 |---|---|---|
