@@ -1,4 +1,21 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Prior pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/dff1ba41e9c0a77278d62bb6f0d079f5e8309dd8/knowledge/ROUTING.md).
+
+## Current delta routes — [#8263332491](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8263332491)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C740 Hip L364 / local neighbor safety / stationary witnesses | [#8261966785](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8261966785) [#8263052549](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8263052549) | 30,420 states / 28,080 hypothetical intervals positive; stationary minimum witnesses mask face-level variation; no whole-scene/contact/production inference. |
+| C740 Hip coordinated correction / principal tangent stretch | [#8263164281](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8263164281) | 6,504 local face-pose pairs; 0.05mm single vs coordinated bound 0.993939% vs 1.987471%; stance reference not bind; compare actual prospective same-face metrics. |
+| C740 vs C738 global surface distortion / volume | [#8263332491](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8263332491) | 1,740,362 captured matched face-poses; tiny net volume change, local length/area distortion; no independent skinning or self-intersection certification. |
+| C724 P0 Trainer part 13 / ascent | [#8262853780](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8262853780) | 724/1084 actual review; REVISE; k180–269 gap per view; next k178–193. |
+| D738-PhaseSafe native blocker / full C740 | [#8262068219](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8262068219) [#8263332491](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8263332491) | Browser policy block, no frames; no complete C740 or authorized native test newly confirmed. |
+- Actual reuse unchanged 28 card-linked / 420 primary-only; corroboration and same-task continuation not new distinct effect. Mark [#8263332491](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8263332491), five team records. Last audit 2026-12-31T16:20:27Z; next 2027-01-01T04:20:27Z.
+
+---
+
+## Prior routing and historical pilot log (retained verbatim)
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Previous pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/ea2425eb71ecc594d2f18dc3705d78e421ac48d8/knowledge/ROUTING.md).
 
 ## Current delta routes — [#8262068219](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8262068219)
