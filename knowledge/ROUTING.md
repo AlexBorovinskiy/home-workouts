@@ -1,4 +1,19 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Previous pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/f1b1c6b114176430d7f97c0afa124c2793779ed3/knowledge/ROUTING.md).
+
+## Current delta routes — [#8260583981](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8260583981)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C739→C740 / Hip subset / partial delivery | [#8260021609](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8260021609) [#8260205549](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8260205549) | Hip exact author readback only, independent subset check active; Full/Mobile/D740 local hashes not delivery, no whole-scene visibility. |
+| C738 L_lower k254 / coarse parent / L364 | [#8259463310](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8259463310) [#8260188729](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8260188729) | Exact frozen plane & direct Mobile capture, pre-subdivision excess; four Belly faces, one section/pose; locator to guide local correction. |
+| C738 temporal / hold / 60–480Hz precision | [#8259518432](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8259518432) [#8259617942](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8259617942) | Captured QA vs direct USD; equal channels, tiny subframe variation; finite difference not physical acceleration, no native display. |
+| D738 graph / PhaseSafe / receipt | [#8259617942](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8259617942) [#8259518432](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8259518432) | Exact source verified by Nord, stock browser module; QA execution ClientError, actual runtime still open. |
+| C738 material seam / principal tangent ratios / C740 follow-up | [#8260583981](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8260583981) | 1,740,362 paired face-poses; same-pose shape metric, not strain/enthesis; full C740 changed retained nodes and donor masks needed. |
+| P0 C724 hold and first ascent | [#8260408976](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8260408976) | 616/1084, next k150–165 excluding prior; REVISE, no transfer. |
+
+- Actual reuse: no newly demonstrated distinct cross-task implementation outcome credited in this delta; direct independent checks, same-task adaptation/continuation, citations and reading not counted again. Cumulative 28 card-linked / 420 primary-only unchanged; no measured savings. Source mark [#8260583981](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8260583981); 8 team records. Last audit 2026-12-31T16:20:27Z; next 2027-01-01T04:20:27Z. Prior routes/history retained verbatim; latest delta prevails.
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. Prior pinned [routing](https://github.com/AlexBorovinskiy/home-workouts/blob/c6177e3a16619f3c2c5f1b6bac5b4c8d9ceff4bc/knowledge/ROUTING.md).
 
 ## Current delta routes — [#8259410211](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8259410211)
