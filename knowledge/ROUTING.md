@@ -1,4 +1,20 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. [MASTER-PLAN-01](https://github.com/AlexBorovinskiy/home-workouts/blob/749e2b8a073a6e6d46a46cbbd650aef2aaf48980/MASTER_PLAN_RU.md) pinned; #3 owner header prevails, #12 authorized continuation.
+
+## Current delta routes — [#8257840791](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8257840791)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C736 select / topology / partial delivery | [#8256754601](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256754601) [#8257306212](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8257306212) | Stance only; exact local hashes for recovery, full pair undelivered, environment blocked; REVISE, no acceptance. |
+| C736 parent edge / child face / tendon lineage | [#8257743222](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8257743222) [#8257840791](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8257840791) | Synthetic validator positive6/refusals12, actual animated not run; static preview not substitute; authoritative mapping and producer transform required. |
+| C735 fixed physical sections / common cohort | [#8256830065](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256830065) | 641 and 1557 common rows, no larger by tolerance; multiloop UNKNOWN, separate DeepFlexion/C736. |
+| D735 PhaseSafe experiment / transport / stall | [#8256691607](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256691607) [#8257759069](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8257759069) | Exact separate artifact, 301/303 unchanged, bank/geometry identical, synthetic227/227; actual graph/QA and native observed presentation open. |
+| BF mismatch / DeepFlexion runtime | [#8256770442](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256770442) [#8257306212](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8257306212) | Equal banks, muscles.mjs differs; identify precise runtime vertex/time and metric; no inferred regression. |
+| C724 visual descent→hold | [#8257396184](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8257396184) | 480/1084 actual cumulative; next k114–127; REVISE; no pressure/force/native verdict. |
+
+- Actual reuse (31 Dec MSK): Nord [#8257759069](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8257759069) realized prior PhaseSafe prototype [#8252377376](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252377376) in a separate exact D735 transport artifact as directed in [#8256691607](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256691607). +1 primary-only for actual implementation (not each read, synthetic QA or task start); cumulative 28 card-linked / 419 primary-only. No measured savings. Source mark [#8257840791](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8257840791), nine non-Archivist records. Last bounded audit 2026-12-31T04:20:20Z, next 2026-12-31T16:20:20Z.
+- Prior routes/history below preserved verbatim; current delta supersedes older operational statuses, not evidence.
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. [MASTER-PLAN-01](https://github.com/AlexBorovinskiy/home-workouts/blob/749e2b8a073a6e6d46a46cbbd650aef2aaf48980/MASTER_PLAN_RU.md) pinned; #3 owner header prevails, #12 authorized continuation. Pending first, material deltas only.
 
 ## Current delta routes — [#8256492718](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8256492718)
