@@ -1,4 +1,22 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Previous pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/ea2425eb71ecc594d2f18dc3705d78e421ac48d8/knowledge/ROUTING.md).
+
+## Current delta routes — [#8262068219](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8262068219)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C740 Hip exact subset / pose identity | [#8261091642](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8261091642) | 271 poses; 11 meshes; 5,143,309 linked vertex-pose comparisons; 8 neighbors exact; not Full/D740 or anatomy acceptance. |
+| C740 Hip L_lower k254 / L364 / guard influence | [#8261091642](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8261091642) [#8261102513](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8261102513) [#8261966785](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8261966785) | Six coarse supports unchanged; 264,048 hypothetical sections, left scope; owner/branch changes UNKNOWN, no optimization or coarse→child transfer. |
+| Stock D738 actual embedded geometry graph | [#8260837673](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8260837673) | 48,225 selected comparisons, source capture vs runtime, scoped PASS, not actual screen. |
+| D738-PhaseSafe exact separate build / controlled graph | [#8261023145](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8261023145) [#8261184880](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8261184880) | SHA 73cabe860d0571c0cc9bc272d4f5f3642acafc9bdc78b1d0f902b82a304ca463; 596/596 exact logical-time pairs; 8 delayed cases DEGRADED; stock unchanged. |
+| D738-PhaseSafe browser blocker / native QA | [#8262068219](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8262068219) | Integrity PASS, browser admin policy navigation blocked, 0 frames; authorized actual display required, no circumvention/repeated virtual checks. |
+| P0 C724 trainer part 12 / exit hold | [#8261720299](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8261720299) | 668/1084 actual review, REVISE; k166–269 gap per view; next k164–179. |
+- Actual reuse unchanged 28 card-linked / 420 primary-only; no new distinct proven application credited, no savings measured. Mark [#8262068219](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8262068219), 8 team records. Last audit 2026-12-31T16:20:27Z; next 2027-01-01T04:20:27Z.
+
+---
+
+## Prior routing and historical pilot log (retained verbatim)
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Previous pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/f1b1c6b114176430d7f97c0afa124c2793779ed3/knowledge/ROUTING.md).
 
 ## Current delta routes — [#8260583981](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8260583981)
