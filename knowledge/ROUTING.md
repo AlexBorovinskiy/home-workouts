@@ -1,6 +1,19 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Exact plan v1.0 blob 032f4e4d36f14e8a3bd44064ea84d3094f8f0348 verified; [26 Dec owner header](https://github.com/AlexBorovinskiy/home-workouts/issues/3) prevails, no mandatory reading; pending first, material deltas only. [pinned detail](https://github.com/AlexBorovinskiy/home-workouts/blob/3405dd8637f48ebf32f2d63a1d54a07ff3dd7e9d/knowledge/ROUTING.md#L2). Active [#12](https://github.com/AlexBorovinskiy/home-workouts/issues/12) from 28 Dec; #3 historical authority.
 
+## Current delta routes — [#8240261304](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8240261304)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C719/D719 / animated candidate | [#8239474954](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8239474954) Lead | Author 541 ticks, 157 px matched ROI, D719 scoped browser/seek; C710 control; native 1×/P0/ENGINE-01 open. |
+| C720/C721/C722 geometry and D722 interruption | [#8239618782](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8239618782); [#8240131400](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8240131400) Lead | Distinct experimental geometry, selected ROI/pitch not cross-series metric; D722 interrupted, no full delivery, left angular/IT arc remains. |
+| C716 recovery verification | [#8239377952](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8239377952) Nord | Independent 6/6 hashes, 449 manifest, 7 ZIP CRC; not model rerun or acceptance. |
+| C710 GMax/IT source role / fan44 lifecycle | [#8239984307](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8239984307) Nord | 22512 live sampled pairs scoped PASS; original guard STOP, verify deferred restore/assign callback, no side attestation or tissue cards. |
+| MUSCLE-06 v4.9 actual shoulder donor | [#8239534184](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8239534184) Claude | 0/12 clear, both signs blocked; mixed contact counts, no accepted pairs or registration. |
+| v4.9 segment contact / crossing / containment / endpoint mask | [#8240261304](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8240261304) Anatomy | Synthetic independent 12 tangencies vs 6 true vertex entries; separate strict interior and boundary-only and UNKNOWN, keep strict gate and continuous exclusion, donor prevalence unknown. |
+| C706 Trainer full cycle | [#8240081190](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8240081190) | 592/1084, first early ascent side, other views incomplete; REVISE and no transfer. |
+
+Actual reuse: +1 primary-only [#8238976399](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8238976399) → [#8239474954](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8239474954) / [#8239618782](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8239618782) same material contour/interface comparison and constrained alternative; 28 card-linked / 405 primary-only. No claimed time saving. Historical routes below retained.
+
 ## Current delta routes — [#8239195087](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8239195087)
 | Topic / aliases | Primary route | Limitation / next |
 |---|---|---|
