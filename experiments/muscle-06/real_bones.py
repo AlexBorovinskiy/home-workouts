@@ -503,7 +503,7 @@ def _seg_tri_t(o, d, tri, eps=1e-12, rel=1e-9):
     # RELATIVE determinant test (QA #8234987398): |det| = |d||e1||e2| x (angle factors), so an absolute epsilon made
     # small facets or short segments look parallel; near-parallel = |det| <= rel x |d||e1||e2|
     p = np.cross(d[:, None], e2[None]); det = np.einsum('stc,tc->st', p, e1)
-    sc = np.linalg.norm(d, axis=1)[:, None] * (np.linalg.norm(e1, axis=1) * np.linalg.norm(e2, axis=1))[None]; ok = np.abs(det) > rel * sc
+    sc = np.linalg.norm(d, axis=1)[:, None] * np.linalg.norm(np.cross(e1, e2), axis=1)[None]; ok = np.abs(det) > rel * sc   # |det|/(|d||n|) = sine of the segment-plane angle (QA #8244019423: not |e1||e2|)
     inv = np.where(ok, 1.0 / np.where(ok, det, 1), 0); tv = o[:, None] - v0[None]
     u = np.einsum('stc,stc->st', tv, p) * inv; q = np.cross(tv, e1[None]); v = np.einsum('sc,stc->st', d, q) * inv
     t = np.einsum('tc,stc->st', e2, q) * inv
@@ -787,39 +787,43 @@ class _RadKD:
         return np.concatenate(S_), np.concatenate(T_)
 
 def _pair_hits(o, d, tri, eps=1e-12, tol=1e-9, rel=1e-9):
-    """Moller-Trumbore on PAIRS: segment o[i] + s d[i] against triangle tri[i]; same tolerances as _seg_tri_t
-    (relative determinant test). _pair_hits.last_parallel marks near-parallel pairs (not decided)."""
-    v0, e1, e2 = tri[:, 0], tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
-    p = np.cross(d, e2); det = np.einsum('ic,ic->i', p, e1)
-    ok = np.abs(det) > rel * np.linalg.norm(d, axis=1) * np.linalg.norm(e1, axis=1) * np.linalg.norm(e2, axis=1); _pair_hits.last_parallel = ~ok
-    inv = np.where(ok, 1.0 / np.where(ok, det, 1), 0)
-    tv = o - v0; u = np.einsum('ic,ic->i', tv, p) * inv; q = np.cross(tv, e1); v = np.einsum('ic,ic->i', d, q) * inv; t = np.einsum('ic,ic->i', e2, q) * inv
-    inn = ok & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol)
-    # boundary contact (QA #8236407481, Anatomy #8241492722): the segment meets a triangle edge/vertex, or one of its
-    # END POINTS lies on the face (t = 0 or t = 1), or it lies IN the triangle's plane (coplanar candidate: overlap is
-    # not decided here) - none of these is a proven interior crossing; all are reported as boundary (UNKNOWN)
-    onend = (np.abs(t) <= eps) | (np.abs(t - 1) <= eps)
-    nrm = np.cross(e1, e2); nn = np.linalg.norm(nrm, axis=1); nh = nrm / np.maximum(nn, 1e-300)[:, None]
-    sc = np.linalg.norm(d, axis=1) + np.linalg.norm(e1, axis=1) + np.linalg.norm(e2, axis=1)
-    copl = ~ok & (nn > 0) & (np.abs(np.einsum('ic,ic->i', tv, nh)) <= rel * sc) & (np.abs(np.einsum('ic,ic->i', tv + d, nh)) <= rel * sc)
-    # coplanar candidates (QA #8242853558, Anatomy #8242829873): exact in-plane clipping of the segment by the three
-    # edge half-planes of the triangle; only a non-empty overlap [t0, t1] is a (boundary) contact, disjoint is not
-    c0 = np.full(len(t), np.nan); c1 = np.full(len(t), np.nan)
-    ic = np.nonzero(copl)[0]
-    if len(ic):
-        lo_ = np.zeros(len(ic)); hi_ = np.ones(len(ic)); T_ = tri[ic]; o_ = o[ic]; d_ = d[ic]; n_ = nh[ic]; tl = tol * sc[ic]
+    """Segment o[i] + s d[i] (s in [0,1]) against triangle tri[i], decided by SIGNED PLANE DISTANCES (QA #8244019423:
+    a determinant threshold scaled by edge lengths rejected real crossings of thin triangles):
+      s0, s1 = signed distances of the two ends to the triangle plane, tau = rel x (|d| + |e1| + |e2|);
+      both |s| <= tau            -> coplanar: exact in-plane clipping, overlap [t0, t1] -> boundary, disjoint -> none;
+      same sign, both |s| > tau  -> no contact;
+      otherwise the plane is crossed at t = s0 / (s0 - s1); barycentric membership of that point (dimensionless tol):
+        interior and both |s| > tau -> STRICT hit;  on an edge/vertex, or an end on the plane -> boundary (UNKNOWN).
+    Degenerate (zero-area) triangles cannot be decided: every candidate pair with one is boundary (UNKNOWN).
+    Sets last_boundary, last_parallel (ill-conditioned: |s0 - s1| <= tau, not coplanar), last_coplanar, last_copl_t0/1."""
+    o = np.asarray(o, float); d = np.asarray(d, float); v0, e1, e2 = tri[:, 0], tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
+    nrm = np.cross(e1, e2); nn = np.linalg.norm(nrm, axis=1); deg = nn <= 1e-300; nh = nrm / np.where(deg, 1.0, nn)[:, None]
+    tau = rel * (np.linalg.norm(d, axis=1) + np.linalg.norm(e1, axis=1) + np.linalg.norm(e2, axis=1))
+    tv = o - v0; s0 = np.einsum('ic,ic->i', tv, nh); s1 = np.einsum('ic,ic->i', tv + d, nh)
+    on0, on1 = np.abs(s0) <= tau, np.abs(s1) <= tau; copl = ~deg & on0 & on1
+    cross = ~deg & ~copl & ~((s0 > tau) & (s1 > tau)) & ~((s0 < -tau) & (s1 < -tau))
+    den = s0 - s1; t = np.where(cross & (den != 0), s0 / np.where(den != 0, den, 1), np.nan); t = np.clip(t, 0.0, 1.0)
+    X = o + np.nan_to_num(t)[:, None] * d; w = X - v0
+    d00 = np.einsum('ic,ic->i', e1, e1); d01 = np.einsum('ic,ic->i', e1, e2); d11 = np.einsum('ic,ic->i', e2, e2)
+    d20 = np.einsum('ic,ic->i', w, e1); d21 = np.einsum('ic,ic->i', w, e2); dn = np.where(deg, 1.0, d00 * d11 - d01 * d01)
+    u = (d11 * d20 - d01 * d21) / dn; v = (d00 * d21 - d01 * d20) / dn
+    inn = cross & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol)
+    edge = (u <= tol) | (v <= tol) | (u + v >= 1 - tol)
+    strict = inn & ~edge & ~on0 & ~on1
+    c0 = np.full(len(t), np.nan); c1 = np.full(len(t), np.nan); ic = np.nonzero(copl)[0]
+    if len(ic):      # in-plane clipping by the three edge half-planes
+        lo_ = np.zeros(len(ic)); hi_ = np.ones(len(ic)); T_ = tri[ic]; o_ = o[ic]; d_ = d[ic]; n_ = nh[ic]; tl = tol * (tau[ic] / rel)
         for a, b, c in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):
-            ed = T_[:, b] - T_[:, a]; m = np.cross(n_, ed); sgn = np.sign(np.einsum('ic,ic->i', T_[:, c] - T_[:, a], m)); m = m * sgn[:, None]
+            ed = T_[:, b] - T_[:, a]; m = np.cross(n_, ed); sg = np.sign(np.einsum('ic,ic->i', T_[:, c] - T_[:, a], m)); m = m * sg[:, None]
             m = m / np.maximum(np.linalg.norm(m, axis=1), 1e-300)[:, None]
-            f0 = np.einsum('ic,ic->i', o_ - T_[:, a], m) + tl; f1 = np.einsum('ic,ic->i', d_, m)     # need f0 + s f1 >= 0
-            pos = f1 > 0; neg = f1 < 0; zer = ~pos & ~neg
-            r = np.where(f1 != 0, -f0 / np.where(f1 != 0, f1, 1), 0)
-            lo_ = np.where(pos, np.maximum(lo_, r), lo_); hi_ = np.where(neg, np.minimum(hi_, r), hi_)
-            hi_ = np.where(zer & (f0 < 0), -1.0, hi_)
+            f0 = np.einsum('ic,ic->i', o_ - T_[:, a], m) + tl; f1 = np.einsum('ic,ic->i', d_, m)
+            pos = f1 > 0; neg = f1 < 0; zer = ~pos & ~neg; r = np.where(f1 != 0, -f0 / np.where(f1 != 0, f1, 1), 0)
+            lo_ = np.where(pos, np.maximum(lo_, r), lo_); hi_ = np.where(neg, np.minimum(hi_, r), hi_); hi_ = np.where(zer & (f0 < 0), -1.0, hi_)
         keep = hi_ >= lo_; c0[ic[keep]] = lo_[keep]; c1[ic[keep]] = hi_[keep]; copl = copl.copy(); copl[ic[~keep]] = False
     _pair_hits.last_coplanar = copl; _pair_hits.last_copl_t0 = c0; _pair_hits.last_copl_t1 = c1
-    _pair_hits.last_boundary = (inn & ((u <= tol) | (v <= tol) | (u + v >= 1 - tol) | onend) & (t > -eps) & (t < 1 + eps)) | copl
-    return inn & (t > eps) & (t < 1 - eps), t
+    _pair_hits.last_parallel = cross & (np.abs(den) <= tau)
+    _pair_hits.last_boundary = (inn & ~strict) | copl | deg
+    return strict, np.where(np.isnan(t), np.inf, t)
 
 def _segs_cross(A0, A1, tris, kd=None, rmax=None, chunk=4000, split=False):
     """Exact: does segment A0[i] -> A1[i] cross any of `tris`? Candidates: triangles whose centroid lies within

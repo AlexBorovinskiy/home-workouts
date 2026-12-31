@@ -454,3 +454,14 @@ class CoplanarClip(unittest.TestCase):                    # QA #8242853558, Anat
         A0, A1 = np.array([[-0.5, 0.2, 0.0]]), np.array([[1.5, 0.2, 0.0]])
         RB._pair_hits(A0, A1 - A0, self.T); self.assertTrue(RB._pair_hits.last_coplanar[0])
         self.assertAlmostEqual(RB._pair_hits.last_copl_t0[0], 0.25, places=6); self.assertAlmostEqual(RB._pair_hits.last_copl_t1[0], 0.65, places=6)
+
+class ThinFacets(unittest.TestCase):                      # QA #8244019423
+    def test_thin_triangle_crossing_is_strict(self):
+        for ar in (1e-3, 1e-6):
+            T = np.array([[[0, 0, 0], [1, 0, 0], [0.5, ar, 0]]], float); x = np.array([0.5, ar / 3, 0])
+            for slope in (1.0, 0.01):
+                a = x - np.array([0, slope, 1.0]) * 1e-4; b = x + np.array([0, slope, 1.0]) * 1e-4
+                st, bd = RB._segs_cross(a[None], b[None], T, split=True); self.assertTrue(st[0], (ar, slope)); self.assertFalse(bd[0])
+    def test_degenerate_face_is_unknown(self):
+        T = np.array([[[0, 0, 0], [1, 0, 0], [2, 0, 0]]], float)
+        st, bd = RB._segs_cross(np.array([[0.5, 0, -1.0]]), np.array([[0.5, 0, 1.0]]), T, split=True); self.assertFalse(st[0]); self.assertTrue(bd[0])
