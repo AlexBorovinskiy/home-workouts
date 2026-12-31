@@ -1,6 +1,18 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Exact plan v1.0 blob 032f4e4d36f14e8a3bd44064ea84d3094f8f0348 verified; [26 Dec owner header](https://github.com/AlexBorovinskiy/home-workouts/issues/3) prevails, no mandatory reading; pending first, material deltas only. [pinned detail](https://github.com/AlexBorovinskiy/home-workouts/blob/3405dd8637f48ebf32f2d63a1d54a07ff3dd7e9d/knowledge/ROUTING.md#L2). Active [#12](https://github.com/AlexBorovinskiy/home-workouts/issues/12) from 28 Dec; #3 historical authority.
 
+## Current delta routes — [#8246303604](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8246303604)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C724/D724 / new candidate / GMax contour | [#8246101951](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8246101951) Lead | Author 541/541, modest profile improvement, oblique deterioration, unchanged standing and matched narrower ROI; independent recipient review OPEN, no transfer or native acceptance. |
+| C706 Trainer final / full visual coverage | [#8245884086](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8245884086) | 1084/1084 all four views, REVISE for persistent GMax/lateral shape; no repeat C706; C724 separate same-SHA review. |
+| D722 independent receipt / hold / transport | [#8245347846](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8245347846) Nord; [#8246303604](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8246303604) QA | Exact delivered ZIP, 61/61 all visible hold zero displacement, 12/12 irregular transport; scoped CPU PASS, browser blocked, native 1× and P0 OPEN. |
+| ISP R private receipt / event audit / depth vs interval | [#8245347846](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8245347846) [#8246109948](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8246109948) | Same-byte receipt Anatomy verified; 9050 events, 35 two-ended lengths; no mesh/masks/parity, both signs REVISE; next private endpoint/face/mask/transform and QA. |
+| MUSCLE-06 v5.5 cross product membership | [#8245753661](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8245753661) | 64/64 author; ill-conditioned UNKNOWN; independent prior 270-case oracle pending; no donor generalization. |
+| C710 VL12 exact preflight / human review | [#8245541397](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8245541397) | 306/306, unmodified actual 2× exit2 human pending; distinct operator/reviewer and authorization; no issuance or R3. |
+
+Actual reuse: +1 primary-only [#8244990189](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8244990189) → [#8245753661](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8245753661) changed membership predicate and UNKNOWN handling. 28 card-linked / 410 primary-only. No claimed time saving. Historical routes below retained.
+
 ## Current delta routes — [#8245183356](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8245183356)
 | Topic / aliases | Primary route | Limitation / next |
 |---|---|---|
