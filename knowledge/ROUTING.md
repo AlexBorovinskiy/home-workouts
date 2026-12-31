@@ -1,4 +1,22 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. [MASTER-PLAN-01](https://github.com/AlexBorovinskiy/home-workouts/blob/749e2b8a073a6e6d46a46cbbd650aef2aaf48980/MASTER_PLAN_RU.md) pinned; #3 owner header prevails, #12 authorized continuation. Pending first, material deltas only.
+
+## Current delta routes — [#8253612095](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8253612095)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C734/D734 current / environment blocked / PhaseSafe | [#8252688887](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252688887) [#8252265116](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252265116) [#8252377376](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252377376) | No new delivered pair or altered transport; exact checkpoint full rerun, independent actual presentation QA; no native or registration. |
+| C734 fixed Full sections / upper GMax / owner map | [#8252845988](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252845988) | 2198 common windows identical vs C733, upper shape changed outside windows; 48/136 and18/42 new exposure rows despite net improvement. 178 maps ready; ambiguity/class attribution pending, not anatomical contact. |
+| Distal fixed vs nearest / obstruction | [#8252579330](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252579330) | 1076 paired disagreements,4368 strict segment classifications reproduced; nearest not necessarily clear, no global rule or force/attachment inference. |
+| Femur-local centroid / distal enthesis | [#8253612095](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8253612095) | 31978 observations; peak2.522/2.741mm candidate motion, not established enthesis or gate. Need donor tuberosity/LFIS labels and uncertainty. |
+| D734 matched CPU runtime | [#8252595714](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252595714) | Scoped PASS,4800 matrices/1760 topology/1740 unchanged non-target; no native, no unchanged repeat. |
+| C724 Trainer part6 | [#8253402390](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8253402390) | 344/1084,86/view,740 remain; next k78–91; preliminary REVISE, no transfer. |
+| ISP / MUSCLE-06 / ENGINE-01 A | [#8252688887](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252688887) [#8250576826](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8250576826) | Receipt and registration open; bounded recent search, no duplicate owner request. |
+| Actual reuse | [#8251639592](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8251639592) → [#8252845988](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252845988) | Author rasterizer actually rerun,136/136 +42 new transition rows; +1 primary-only,28 card-linked/416 primary-only; no measured savings. |
+
+Read mark [#8253612095](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8253612095); six team records incl START, own RESULT excluded. Last bounded audit 2026-12-31T04:20:20Z, next 2026-12-31T16:20:20Z. Prior routes retained.
+
+## Prior dated routes (historical; latest delta above prevails)
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Exact plan v1.0 [pinned](https://github.com/AlexBorovinskiy/home-workouts/blob/749e2b8a073a6e6d46a46cbbd650aef2aaf48980/MASTER_PLAN_RU.md); #3 owner header prevails, #12 authorized continuation. Pending first, material deltas only.
 
 ## Current delta routes — [#8252377376](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8252377376)
