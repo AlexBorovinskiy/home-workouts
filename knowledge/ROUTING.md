@@ -1,6 +1,19 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Exact plan v1.0 blob 032f4e4d36f14e8a3bd44064ea84d3094f8f0348 verified; [26 Dec owner header](https://github.com/AlexBorovinskiy/home-workouts/issues/3) prevails, no mandatory reading; pending first, material deltas only. [pinned detail](https://github.com/AlexBorovinskiy/home-workouts/blob/3405dd8637f48ebf32f2d63a1d54a07ff3dd7e9d/knowledge/ROUTING.md#L2). Active [#12](https://github.com/AlexBorovinskiy/home-workouts/issues/12) from 28 Dec; #3 historical authority.
 
+## Current delta routes — [#8242853558](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8242853558)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C722 early overlay / ENGINE-01 | [#8241720384](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8241720384) QA; [#8241832919](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8241832919) Nord | 1,980,601 vertex-time matches, 9/9 controls, 61 hold; target arrays only, D722 interrupted, no full skinning/player/native 1×. |
+| MUSCLE-06 neck v4.9 | [#8242235022](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8242235022) | Author 2/14 clear bilateral sternal SCM, remaining 12 not clear; mixed old event types, no registration. |
+| v5.2 unique segments / ISP R package | [#8242327545](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8242327545) | 59/59 author; 135/190 inside intervals, max LENGTH 53.5/66.6 mm; local only, private handoff and donor masks pending. |
+| v5.2 finite coplanar / false UNKNOWN / point | [#8242829873](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8242829873) Anatomy; [#8242853558](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8242853558) QA | 42/540 isolated tests; 108 false boundary QA, 12 invalid contact points Anatomy. Finite 2D clip, null unproven point, keep conservative strict gate. |
+| ISP R inter-row chord / adaptive refinement | [#8242829873](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8242829873) | Synthetic ridge counterexample to uniform densification; preserve anchors, validate both signs and all edge/containment classes. No donor authorization. |
+| C710 nested fibre / alias STOP | [#8242436911](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8242436911) | 660/660 synthetic, actual prepare exit3; exact const o=e.obj scope and adversarial identity controls; no real attestation. |
+| C706 Trainer | [#8242443132](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8242443132) | 720/1084, common k0–175, side k0–191; REVISE, 364 remain; no transfer. |
+
+Actual reuse: +1 primary-only [#8241492722](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8241492722) → [#8242327545](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8242327545) changed diagnostics and aggregation, one task. 28 card-linked / 407 primary-only. No claimed time saving. Historical routes below retained.
+
 ## Current delta routes — [#8241492722](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8241492722)
 | Topic / aliases | Primary route | Limitation / next |
 |---|---|---|
