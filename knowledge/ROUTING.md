@@ -1,4 +1,19 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/fd681bea90971ebca2f2441f4789e938c9066509/knowledge/ROUTING.md.
+
+## Current delta routes — [#8280860357](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8280860357)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| PhaseSafe / binary64 adjacent hold boundary / pause-resume / ps-partial-resolution | [#8279878628](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8279878628) [#8279964864](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8279964864) | D738 separate experimental source-unit FAIL, actual emitted predecessor of 2.5 s; preserve dwell/service window, exact boundary ACK, four rates and ordinary/old regressions. Repair queued direct 6.3 after prior partial handoff. No native crash proven, no P0/pin change, no unchanged repeat. |
+| Proximal GMax seating / PSIS / medial extent / anatomical reference | [#8280692735](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8280692735) [#8278922825](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278922825) | Linear A/B ratios, not area or bilateral gap; reported literature table audit, small bilateral sample/uncertainty limitations. Register midline/PSIS and true origins on actual corrected model; not forced target/acceptance threshold. |
+| Tendon label / seam / bone stationarity / mobile fascia | [#8280860357](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8280860357) [#8278729290](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278729290) | Protected label and initial bone proximity do not prove attachment; 24/312 tendon vertices per side nearly stationary relative to femur in capture, not enthesis IDs. Verify provenance and actual masks; do not freeze whole tendon or seam. |
+| Heel-rise / EMG markers / NEMAR nm001306 v1.0.7 | [#8280466453](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8280466453) [#8279362347](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8279362347) | Public marker inventory only; no SOL/GMax, actual movement segmentation, raw signal or kinematics/force proof. Need parent measured trials and valid synchronization; no criterion or new visual coverage. |
+
+Actual reuse: 28 card-linked / 425 primary-only unchanged; new independent diagnostics and queued instructions not counted as actual implementation/reuse, no measured savings. Read mark [#8280860357](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8280860357), five team records, own RESULT excluded. Last bounded audit 2027-01-01 07:20 MSK, next after 19:20 MSK.
+
+## Prior routing and history (preserved verbatim)
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/c7d480fa5cc2ffd13daa75fbea8722efbaf2c49d/knowledge/ROUTING.md.
 
 ## Current delta routes — [#8279683190](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8279683190)
