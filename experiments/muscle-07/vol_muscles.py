@@ -144,7 +144,7 @@ def build_muscle(rows, T_mm, occ, G, it=4, **prof):
     return m, lo, hi, S, r
 
 
-def mesh_of(mask, lo, G, sigma=0.8, smooth=8):
+def mesh_of(mask, lo, G, sigma=1.0, smooth=20):
     """Marching cubes of the Gaussian-smoothed mask, Taubin smoothing; world coordinates (m)."""
     from skimage.measure import marching_cubes
     f = ndi.gaussian_filter(np.pad(mask.astype(np.float32), 2), sigma)
