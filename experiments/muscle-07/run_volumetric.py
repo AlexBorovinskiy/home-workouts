@@ -72,21 +72,30 @@ LAYERS = [['subscapularis', 'supraspinatus', 'infraspinatus', 'teres_minor', 'te
           ['serratus_anterior', 'pectoralis_minor', 'rhomboid_minor', 'rhomboid_major', 'levator_scapulae', 'splenius_cervicis', 'splenius_capitis'],
           ['latissimus_dorsi', 'deltoid', 'pectoralis_major.sternocostal', 'pectoralis_major.clavicular',
            'trapezius.descending', 'trapezius.transverse', 'trapezius.ascending', 'sternocleidomastoid.clavicular', 'sternocleidomastoid.sternal']]
+SUPERFICIAL = ['latissimus_dorsi', 'trapezius', 'pectoralis_major', 'deltoid', 'serratus_anterior']   # outer sheets placed on a closed envelope
+FLESHY = ['supraspinatus', 'infraspinatus', 'subscapularis', 'teres_minor', 'teres_major', 'deltoid', 'pectoralis_major.sternocostal',
+          'pectoralis_major.clavicular', 'serratus_anterior', 'pectoralis_minor']        # fleshy origins (standard anatomy texts)
 PROF = {'deltoid': dict(p_along=0.6, edge=0.5, tend_o=0.03, tend_i=0.2),
         'pectoralis_major.sternocostal': dict(p_along=0.4, edge=0.7, tend_o=0.0, tend_i=0.15), 'pectoralis_major.clavicular': dict(p_along=0.4, edge=0.7, tend_o=0.0, tend_i=0.15), 'supraspinatus': dict(p_along=0.7, edge=0.6, tend_i=0.2), 'infraspinatus': dict(p_along=0.7, edge=0.6, tend_i=0.2),
         'teres_minor': dict(p_along=0.8, edge=0.6, tend_i=0.2), 'subscapularis': dict(p_along=0.7, edge=0.6, tend_i=0.2), 'teres_major': dict(p_along=0.8, edge=0.6),
-        'latissimus_dorsi': dict(p_along=0.5, edge=0.6, tend_o=0.15, tend_i=0.12), 'trapezius.transverse': dict(p_along=0.5, edge=0.6, tend_o=0.12),
+        'latissimus_dorsi': dict(p_along=0.5, edge=0.6, tend_o=0.15, tend_i=0.12, tendon=0.0022), 'trapezius.transverse': dict(p_along=0.5, edge=0.6, tend_o=0.12),
         'trapezius.ascending': dict(p_along=0.5, edge=0.6, tend_o=0.1), 'trapezius.descending': dict(p_along=0.6, edge=0.6)}
 sides = sys.argv[1] if len(sys.argv) > 1 else 'L'
 TOVR = json.load(open(os.environ['TOVR'])) if os.environ.get('TOVR') else {}
 res = {}
-SPMASK = {s_: np.zeros(G.shape, bool) for s_ in sides}
+SPMASK = {s_: np.zeros(G.shape, bool) for s_ in sides}; STATS = {}
+SHEETS = {}
 def build(side, name, rows_, T, src, prof):
-    m, lo_, hi_, Sh, r = VM.build_muscle(rows_, T, occ, G, **prof)
+    m, lo_, hi_, Sh, r = VM.build_muscle(rows_, T, occ, G, stats_nearest=True, **prof)
+    S0_, _, _ = VM.densify(np.asarray(rows_, float), G.h * 1.5)
+    endshift = float(max(np.linalg.norm(Sh[:, 0] - S0_[:, 0], axis=1).max(), np.linalg.norm(Sh[:, -1] - S0_[:, -1], axis=1).max()))
+    STATS[f'{side}:{name}'] = dict(VM.build_muscle.last_stats, end_shift_max_mm=round(endshift * 1e3, 3), T_mm=T)
+    if name == 'deltoid': SHEETS[f'{side}:{name}'] = dict(pre=S0_.astype(np.float32), post=Sh.astype(np.float32), r=r.astype(np.float32), lo=lo_, hi=hi_, mask=m)
     sl = tuple(slice(a, b) for a, b in zip(lo_, hi_)); occ[sl] |= m
     if any(name.startswith(g) for g in SPINE_ORDER): SPMASK[side][sl] |= m
     v, f, _ = VM.mesh_of(m, lo_, G)
     res[f'{side}:{name}'] = dict(v=v.astype(np.float32), f=f.astype(np.int32), vox=int(m.sum()), T=T, src=src)
+    STATS[f'{side}:{name}']['mesh_faces'] = int(len(f))
     return m
 v_, f_, _ = VM.mesh_of(ic[csl], clo, G); res['intercostales'] = dict(v=v_.astype(np.float32), f=f_.astype(np.int32), vox=int(ic.sum()), T=None, src='morphological closing of the rib cage, R_IC')
 ROWS = {side: {**fan_rows(side), **cuff_rows(side), **spine_rows(side), **neck_rows(side)} for side in sides}; print('rows ready %.0fs' % (time.time() - t0), flush=True)
@@ -99,15 +108,24 @@ from scipy import ndimage as ndi
 for side in sides:   # the bands sample one fascia-bound mass: close the gaps between them (ball R_SP) into a group fill
     keys = [k for k in res if k.startswith(side + ':') and any(k.split(':')[1].startswith(g) for g in SPINE_ORDER)]
     V_ = np.concatenate([res[k]['v'] for k in keys]); I = G.clip(G.idx(V_)); slo = np.maximum(I.min(0) - 6, 0); shi = np.minimum(I.max(0) + 7, G.shape)
-    ssl = tuple(slice(a, b) for a, b in zip(slo, shi)); spm = SPMASK[side][ssl]; rr = int(round(0.016 / G.h)); zz, yy, xx = np.mgrid[-rr:rr + 1, -rr:rr + 1, -rr:rr + 1]
+    ssl = tuple(slice(a, b) for a, b in zip(slo, shi)); spm = SPMASK[side][ssl]; rr = int(round(0.024 / G.h)); zz, yy, xx = np.mgrid[-rr:rr + 1, -rr:rr + 1, -rr:rr + 1]
     fill = ndi.binary_closing(spm, structure=(zz ** 2 + yy ** 2 + xx ** 2) <= rr ** 2) & ~occ[ssl]; occ[ssl] |= fill
     v, f, _ = VM.mesh_of(fill, slo, G); res[f'{side}:paravertebral_group_fill'] = dict(v=v.astype(np.float32), f=f.astype(np.int32), vox=int(fill.sum()), T=None, src='closing of the paravertebral bands (same group)')
+    # display: ONE smooth mesh of the whole paravertebral group (bands + fill); per-band meshes kept but flagged hidden
+    grp = spm | fill; v, f, _ = VM.mesh_of(grp, slo, G, sigma=1.8, smooth=40)
+    res[f'{side}:paravertebral_group_display'] = dict(v=v.astype(np.float32), f=f.astype(np.int32), vox=int(grp.sum()), T=None, src='display union of the paravertebral group')
+    for k in keys: res[k]['hidden'] = True
+    res[f'{side}:paravertebral_group_fill']['hidden'] = True
 for layer in LAYERS:
     for side in sides:
         for name in layer:
-            T, src = VM.THICKNESS[name]; T = TOVR.get(f'{side}:{name}', T); m = build(side, name, ROWS[side][name], T, src, PROF.get(name, {}))
+            T, src = VM.THICKNESS[name]; T = TOVR.get(f'{side}:{name}', T)
+            prof = dict(PROF.get(name, {})); prof.update(fleshy_o=True) if name in FLESHY else None
+            prof.update(env_close=(0.03 if name == 'latissimus_dorsi' else 0.012), close_vox=3) if name.split('.')[0] in SUPERFICIAL else None
+            m = build(side, name, ROWS[side][name], T, src, prof)
             print(side, name, 'vol %.0f cm3' % (m.sum() * G.h ** 3 * 1e6), '%.0fs' % (time.time() - t0), flush=True)
-pickle.dump(dict(res=res, G=(G.lo, G.shape, G.h), T=TOVR), open(os.environ.get('OUT', os.environ.get('OUT_DIR', '.') + f'/muscles_{sides}.pkl'), 'wb'))
-json.dump({k: dict(vol_cm3=v['vox'] * G.h ** 3 * 1e6, T=v['T']) for k, v in res.items()}, open(os.environ.get('OUT', os.environ.get('OUT_DIR', '.') + f'/muscles_{sides}.pkl') + '.vol.json', 'w'), indent=1)
-np.save(os.environ.get('OUT_DIR', '.') + '/bone_occ.npy', bone_occ); np.save(os.environ.get('OUT_DIR', '.') + '/grid.npy', np.r_[G.lo, G.h])
+pickle.dump(dict(STATS=STATS, SHEETS=SHEETS), open(os.environ.get('OUT', os.path.join(os.environ.get('OUT_DIR', '.'), 'muscles.pkl')) + '.stats.pkl', 'wb'))
+pickle.dump(dict(res=res, G=(G.lo, G.shape, G.h), T=TOVR), open(os.environ.get('OUT', os.path.join(os.environ.get('OUT_DIR', '.'), f'muscles_{sides}.pkl')), 'wb'))
+json.dump({k: dict(vol_cm3=v['vox'] * G.h ** 3 * 1e6, T=v['T']) for k, v in res.items()}, open(os.environ.get('OUT', os.path.join(os.environ.get('OUT_DIR', '.'), f'muscles_{sides}.pkl')) + '.vol.json', 'w'), indent=1)
+np.save(os.path.join(os.environ.get('OUT_DIR', '.'), 'bone_occ.npy'), bone_occ); np.save(os.path.join(os.environ.get('OUT_DIR', '.'), 'grid.npy'), np.r_[G.lo, G.h])
 print('done %.0fs' % (time.time() - t0))

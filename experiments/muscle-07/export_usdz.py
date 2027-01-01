@@ -39,7 +39,7 @@ if __name__ == '__main__':
            material('Bone', (0.89, 0.85, 0.74), 0.7), material('Muscle', (0.70, 0.16, 0.14), 0.5), material('MuscleDeep', (0.58, 0.12, 0.11), 0.5), material('MuscleSpine', (0.62, 0.15, 0.13), 0.5), '    }\n']
     out.append(mesh_usda('Bones', to_usd(bv - ctr), bf, 'Bone')); nf = len(bf)
     for k, m in d['res'].items():
-        if not len(m['f']): continue
+        if not len(m['f']) or m.get('hidden'): continue
         v, f = cluster(m['v'].astype(float), m['f'], float(sys.argv[3]) if len(sys.argv) > 3 else 0.0025)
         if len(f) == 0: continue
         nm = ''.join(ch if ch.isalnum() else '_' for ch in k); out.append(mesh_usda(nm, to_usd(v - ctr), f, GROUP(k))); nf += len(f)

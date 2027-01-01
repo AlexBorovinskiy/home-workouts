@@ -37,7 +37,7 @@ if __name__ == '__main__':
     objs = [(bv, bf, np.array([0.90, 0.86, 0.76]))]
     rng = np.random.default_rng(3)
     for k, m in d['res'].items():
-        if len(m['f']): objs.append((m['v'].astype(float), m['f'], np.array([0.75, 0.22, 0.2]) * (0.85 + 0.3 * rng.random())))
+        if len(m['f']) and not m.get('hidden'): objs.append((m['v'].astype(float), m['f'], np.array([0.75, 0.22, 0.2]) * (0.85 + 0.3 * rng.random())))
     views = {'front': ([-1, 0, 0], [0, 1, 0]), 'back': ([1, 0, 0], [0, 1, 0]), 'left': ([0, 0, 1], [0, 1, 0]), 'right': ([0, 0, -1], [0, 1, 0])}
     for nm in sys.argv[2].split(','):
         img = splat(objs, *views[nm]); plt.imsave(os.environ.get('OUT_DIR', '.') + f'/render_{nm}.png', np.clip(img, 0, 1)); print(nm, img.shape)

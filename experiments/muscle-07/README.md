@@ -19,3 +19,19 @@ meshes into the repo.
     OUT_DIR=/private/out BONEHUB_DIR=... VHM_MANIFEST=... python3 calibrate.py 4      # build + volume calibration
     TOVR=$OUT_DIR/tovr.json OUT=$OUT_DIR/final_LR.pkl python3 run_volumetric.py LR  # final build
     python3 check_volumes.py ; python3 export_usdz.py $OUT_DIR/final_LR.pkl $OUT_DIR/preview.usdz 0.003
+
+## v5.8 (2027-01-01)
+
+- Exact union of balls: per-ball clipped box, squared-distance test. `test_vol_muscles.py` has a counterexample for the
+  nearest-centre rule and an exhaustive comparison (XOR = 0). In v5.7 the nearest-centre rule missed 1.69 % of the union
+  voxels (worst case: supraspinatus R, 15.9 %).
+- Fleshy-origin radius profile (`fleshy_o=True`) for the cuff, deltoid, pectoralis major/minor and serratus: full belly
+  radius from the origin, with a taper only toward the insertion tendon.
+- Superficial sheets (lat, trapezius, pectoralis major, deltoid, serratus) sit on an outer envelope, i.e. a ball closing
+  of the occupied set. The ball is 30 mm for lat and 12 mm for the others. Closing only adds voxels, so the envelope never
+  lies inside bone, and carving stays exact. After the carve, a 3-voxel closing removes through-holes.
+- Paravertebral group: shown as one smoothed display mesh. The per-band meshes stay in the pickle, flagged `hidden`.
+- Deltoid: T = 11.9 mm (Kim 2016, a local anterolateral value). It is excluded from volume calibration because no
+  validated whole-muscle thickness exists.
+- `thickness_calibrated_v58.json`: calibrated thicknesses (mm) only, no geometry. Values for the cuff and lat come from
+  log-interpolation toward the Holzbaur 2007 means.

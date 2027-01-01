@@ -26,7 +26,7 @@ THICKNESS = {
     'supraspinatus': (16.1, 'PMC8983312 US, supraspinatus 16.1 (SD 2.8) mm'),
     'infraspinatus': (21.6, 'PMC8983312 US, infraspinatus 21.6 (SD 3.2) mm'),
     'teres_minor': (13.6, 'PMC8983312 US, teres minor 13.6 (SD 3.1) mm'),
-    'deltoid': (13.2, 'PMC9779993 US, deltoid 13.2 mm at 7 cm below acromion; 11.9 (SD 2.0) at acromion edge PMC4974191'),
+    'deltoid': (11.9, 'Kim 2016 JKMS (PMC4974191) US, local anterolateral acromial site, male dominant 11.9 (SD 2.0), male non-dominant 10.0 (1.7) mm; local value, not a whole-muscle maximum'),
     'subscapularis': (15.0, 'provisional'),
     'teres_major': (15.0, 'provisional'),
     'latissimus_dorsi': (8.0, 'provisional'),
@@ -97,10 +97,15 @@ def densify(rows, h):
     return S, U, Vv
 
 
-def radius(U, V, T, tendon=TENDON_R, p_along=0.6, edge=0.5, tend_o=0.08, tend_i=0.12):
-    """Radius field (m): tendon radius at both ends rising to T/2 over the belly (sin^p), thinner toward the borders."""
+def radius(U, V, T, tendon=TENDON_R, p_along=0.6, edge=0.5, tend_o=0.08, tend_i=0.12, fleshy_o=False, u_peak=0.45):
+    """Radius field (m). Tendinous/aponeurotic origin (default): tendon radius at both ends rising to T/2 over the belly
+    (sin^p). fleshy_o=True (fleshy origin from a fossa or a broad bony area: cuff, deltoid, pectoralis, serratus): full
+    belly radius from the origin to u_peak, then tapering to the insertion tendon. Thinner toward the sheet borders."""
     rb = max(T / 2.0, tendon)
-    a = np.clip((U - tend_o) / max(1 - tend_o - tend_i, 1e-6), 0, 1); s = np.sin(np.pi * a) ** p_along
+    if fleshy_o:
+        a = np.clip((1 - tend_i - U) / max(1 - tend_i - u_peak, 1e-6), 0, 1); s = np.where(U <= u_peak, 1.0, np.sin(0.5 * np.pi * a) ** p_along)
+    else:
+        a = np.clip((U - tend_o) / max(1 - tend_o - tend_i, 1e-6), 0, 1); s = np.sin(np.pi * a) ** p_along
     e = edge + (1 - edge) * np.sin(np.pi * np.clip(V, 0, 1)) ** 0.5 if V.max() > 0 else 1.0
     return tendon + (rb - tendon) * s * e
 
@@ -116,35 +121,64 @@ def laplace(S, it=2, keep_ends=True):
     return S
 
 
-def build_muscle(rows, T_mm, occ, G, it=4, **prof):
+def build_muscle(rows, T_mm, occ, G, it=4, stats_nearest=False, keep_ends=True, env_close=0.0, close_vox=2, **prof):
     """Offset the sheet onto the occupied surface and rasterise. Returns (mask_box, lo, hi, sheet, r)."""
     S, U, V = densify(np.asarray(rows, float), G.h * 1.5); r = radius(U, V, T_mm * 1e-3, **prof)
     I = G.idx(S.reshape(-1, 3)); pad = int(np.ceil((T_mm * 1e-3 * 3 + 0.03) / G.h))
     lo = np.maximum(I.min(0) - pad, 0); hi = np.minimum(I.max(0) + pad + 1, G.shape)
     d, g = sdf_local(occ, G, lo, hi)
+    if env_close > 0:   # superficial sheets: place on the ball-closing (radius env_close) of the occupied set, an OUTER envelope that
+        # bridges grooves between ribs/processes and never lies inside bone (closing only adds); carving stays exact.
+        sl = tuple(slice(a, b) for a, b in zip(lo, hi)); R = env_close / G.h
+        dil = ndi.distance_transform_edt(~occ[sl]) <= R; env = ndi.distance_transform_edt(dil) > R; env |= occ[sl]
+        d = (ndi.distance_transform_edt(~env) - ndi.distance_transform_edt(env)).astype(np.float32) * G.h
+        g = np.stack(np.gradient(d, G.h), 0).astype(np.float32)
     for k in range(it):
         P = S.reshape(-1, 3); ph = sample(d, G, lo, P); gr = sample(g, G, lo, P)
         gn = gr / np.maximum(np.linalg.norm(gr, axis=1, keepdims=True), 1e-9)
         P = P + (r.reshape(-1) - ph)[:, None] * gn; S = P.reshape(S.shape)
-        if k < it - 1: S = laplace(S, 6, keep_ends=False)
-    # rasterise the union of balls (nearest-sample criterion), subtract everything already occupied
-    sl = tuple(slice(a, b) for a, b in zip(lo, hi)); shp = tuple(hi - lo)
-    Pf = S.reshape(-1, 3); rf = r.reshape(-1); kd = cKDTree(Pf)
-    Ilo = G.idx(Pf.min(0) - rf.max()) - lo; Ihi = G.idx(Pf.max(0) + rf.max()) - lo + 1
-    Ilo = np.maximum(Ilo, 0); Ihi = np.minimum(Ihi, shp)
-    ax = [np.arange(a, b) for a, b in zip(Ilo, Ihi)]
-    Gx = np.stack(np.meshgrid(*ax, indexing='ij'), -1).reshape(-1, 3); Xw = G.world(Gx + lo)
-    dist, j = kd.query(Xw, distance_upper_bound=rf.max() + G.h)
-    ok = np.isfinite(dist); inside = np.zeros(len(Xw), bool); inside[ok] = dist[ok] <= rf[j[ok]]
-    m = np.zeros(shp, bool); Gi = Gx[inside]; m[Gi[:, 0], Gi[:, 1], Gi[:, 2]] = True
-    m &= ~occ[sl]
+        if k < it - 1: S = laplace(S, 6, keep_ends=keep_ends)
+    # rasterise the EXACT union of balls (Anatomy #8288760417, Nord #8289034782): every ball is written into its own
+    # clipped voxel box with the squared-distance predicate |x - c|^2 <= r^2 (boundary inclusive), OR-ed into the mask.
+    # The nearest-centre criterion of v5.6 is kept only as a diagnostic count (it under-covers when radii vary).
+    sl = tuple(slice(a, b) for a, b in zip(lo, hi)); shp = np.array(hi - lo)
+    Pf = S.reshape(-1, 3); rf = r.reshape(-1)
+    m = union_of_balls(Pf, rf, G, lo, shp)
+    st = dict(union=int(m.sum()))
+    if stats_nearest: st['nearest'] = int(nearest_criterion(Pf, rf, G, lo, shp).sum())
+    m &= ~occ[sl]; st['after_carve'] = int(m.sum())
+    if close_vox:       # close perforations left by the carve (through-holes in thin parts), then re-carve
+        zz, yy, xx = np.mgrid[-close_vox:close_vox + 1, -close_vox:close_vox + 1, -close_vox:close_vox + 1]
+        m = ndi.binary_closing(m, structure=(zz ** 2 + yy ** 2 + xx ** 2) <= close_vox ** 2) & ~occ[sl]; m = ndi.binary_fill_holes(m) & ~occ[sl]
+        st['after_close'] = int(m.sum())
     lab, n = ndi.label(m)
     if n > 1:
         sz = ndi.sum(m, lab, range(1, n + 1)); m = lab == (1 + int(np.argmax(sz)))
+    st['largest_component'] = int(m.sum()); build_muscle.last_stats = st
     return m, lo, hi, S, r
 
 
-def mesh_of(mask, lo, G, sigma=1.0, smooth=20):
+def union_of_balls(C, R, G, lo, shp):
+    """Exact discrete union of balls on the grid nodes (node i at G.lo + (lo + i) h)."""
+    m = np.zeros(tuple(shp), bool); o = G.lo + np.asarray(lo) * G.h
+    a = np.clip(np.ceil((C - R[:, None] - o) / G.h).astype(int), 0, shp - 1); b = np.clip(np.floor((C + R[:, None] - o) / G.h).astype(int), 0, shp - 1)
+    for c, rr, a_, b_ in zip(C, R, a, b):
+        if np.any(b_ < a_): continue
+        xs = o[0] + np.arange(a_[0], b_[0] + 1) * G.h - c[0]; ys = o[1] + np.arange(a_[1], b_[1] + 1) * G.h - c[1]; zs = o[2] + np.arange(a_[2], b_[2] + 1) * G.h - c[2]
+        inside = (xs[:, None, None] ** 2 + ys[None, :, None] ** 2 + zs[None, None, :] ** 2) <= rr * rr
+        m[a_[0]:b_[0] + 1, a_[1]:b_[1] + 1, a_[2]:b_[2] + 1] |= inside
+    return m
+
+
+def nearest_criterion(C, R, G, lo, shp):
+    """v5.6 criterion (nearest centre, its own radius) - diagnostic only."""
+    kd = cKDTree(C); Ilo = np.maximum(G.idx(C.min(0) - R.max()) - lo, 0); Ihi = np.minimum(G.idx(C.max(0) + R.max()) - lo + 1, shp)
+    Gx = np.stack(np.meshgrid(*[np.arange(a, b) for a, b in zip(Ilo, Ihi)], indexing='ij'), -1).reshape(-1, 3); Xw = G.world(Gx + lo)
+    dist, j = kd.query(Xw, distance_upper_bound=R.max() + G.h); ok = np.isfinite(dist); ins = np.zeros(len(Xw), bool); ins[ok] = dist[ok] <= R[j[ok]]
+    m = np.zeros(tuple(shp), bool); Gi = Gx[ins]; m[Gi[:, 0], Gi[:, 1], Gi[:, 2]] = True; return m
+
+
+def mesh_of(mask, lo, G, sigma=1.2, smooth=30):
     """Marching cubes of the Gaussian-smoothed mask, Taubin smoothing; world coordinates (m)."""
     from skimage.measure import marching_cubes
     f = ndi.gaussian_filter(np.pad(mask.astype(np.float32), 2), sigma)
