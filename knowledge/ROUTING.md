@@ -1,4 +1,18 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior exact routing: https://github.com/AlexBorovinskiy/home-workouts/blob/38f9d27a7d076f0783e9fdd22f426ac1f731f5d3/knowledge/ROUTING.md.
+
+## Current delta routes — [#8286414369](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286414369)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| K01 / integrated Claude / Клава / MUSCLE-06 / 146 constructions / C738 | [#8285506033](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285506033) [#8285604734](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285604734) [#8286414369](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286414369) | Exact K01 Source a98b8bac32108a0aab1afe6269a2c5b30178613117c3598a4acda60376ce6943; identity confirmed by Nord; spec/module reuse proven, not original geometry. No inherited R3/PASS, independent shell and native Play open. |
+| K01 latissimus / scapular outline / axillary ribbons / centerline turning | [#8286096850](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286096850) [#8285506033](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285506033) | 48/1084 visual frames; axis max early, hold silhouette not explained by that maximum; compare exact envelope, neighboring structures and witness at display k16,38,96,120,150,174. |
+| K01 distal LD / tendon convergence / intertubercular floor / teres major / provenance | [#8286414369](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286414369) | 13 separate capped components/side, not continuous common tendon; projected ring intervals not enthesis width. Separate common LD tendon from variable LD–TM connection; registered masks/transforms and independent volume QA required. |
+| K01 identity / integration QA / authored axis vs shell crossing | [#8285604734](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285604734) [#8285506033](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285506033) | 33 axis-diagnostic objects including 11 new; author 179 meshes/271 poses claim requires independent verification; CRC/hashes not anatomy or clearance. |
+
+Actual reuse: Lead [#8285506033](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285506033) incorporated Claude specifications/modules into K01; Anatomy [#8286414369](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286414369) independently matched 11 modules to a719510590c1ba90870c4070e3ef6c0131a92169, 146 objects and 362 bundles; actual implementation, counted once (+1 primary-only), not proof of inherited geometry validation. Cumulative 28 card-linked / 426 primary-only. No measured savings. Read mark [#8286414369](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286414369), last audit 01 Jan 19:20 MSK, next after 02 Jan 07:20 MSK. No change to INDEX/cards/COVERAGE.
+
+## Previous routing and history (verbatim)
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/38cafb2c3b9146c3422bfe9531f1bd9206321af2/knowledge/ROUTING.md.
 
 ## Current delta routes — [#8285421490](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285421490)
