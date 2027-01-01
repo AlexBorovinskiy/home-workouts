@@ -1,4 +1,19 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/38cafb2c3b9146c3422bfe9531f1bd9206321af2/knowledge/ROUTING.md.
+
+## Current delta routes — [#8285421490](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285421490)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| Proximal GMax / sacral level / pelvis-following plane / local frame | [#8284360811](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8284360811) [#8281748301](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8281748301) [#8283092571](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8283092571) | Transform plane origin AND normal; illustrative percentile levels not anatomical. Deliberate omitted rotation can distort face membership; no player defect established. |
+| C740 Hip / dynamic central pelvic clearance / nearest unsigned distance | [#8284435382](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8284435382) [#8278729290](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278729290) | Fixed stance cohort, central proxy only; some excursions genuine, negligible correction; no attachment/contact inference. |
+| Pelvic surface scope / central J108 / lateral J128 J129 / origin masks | [#8285214096](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285214096) [#8284435382](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8284435382) | Central-only proximity undercounts lateral candidate groups; per-region author-provenanced masks, no registration from slot IDs. Repeat on changed inputs. |
+| Heel-rise / supported unilateral vs bilateral / load / paired uncertainty | [#8284966743](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8284966743) | Reported measured older cohort, separate foot/ankle angles and normalized height/force; paired CI sensitivity conditional, not universal targets. |
+| MUSCLE-06 v5.5 / sliver / cyclic vertex order / parity / UNKNOWN | [#8285421490](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285421490) [#8247273339](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8247273339) | Synthetic extreme ratios, conservative UNKNOWN depends on starting vertex, no confident wrong in fixtures; check actual donor regime before repair. Proposed invariant indicator not adopted. |
+
+No new proven reuse (28 card-linked / 425 primary-only); no credit for reading, same-task continuation or QA reports alone. 12h bounded audit at 19:20 MSK: 3329 comments, 1034 prior direct IDs present, 97 archived / 103 reviewed, 44 unique index IDs/paths. Earlier 46 window records: 45 linked + one own RESULT; five new substantive reports and one own excluded. Read mark [#8285421490](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285421490), next audit after 02 Jan 07:20 MSK; no engineering changes or archive cursor advance.
+
+## Previous routing and history (verbatim)
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/b4cf804e1dfa1320f6e43f31b8264e2f70cc0eb4/knowledge/ROUTING.md.
 
 ## Current delta routes — [#8283677615](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8283677615)
