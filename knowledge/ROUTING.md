@@ -1,4 +1,20 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Prior pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/36eb3b8c02f18c92395cb01a64915ff2eb2223fe/knowledge/ROUTING.md).
+
+## Current delta routes — [#8270825043](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8270825043)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| k254 / principal extension vs compression / L364 | [#8270058281](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8270058281) [#8270825043](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8270825043) | CLOSED metric discrepancy for exact 24-face cohort: 25.7839641623% extension face1645; 6.3999364135% compression face1653. max(abs(s-1)) conflates both. Separate signed measures; no repeat absent new evidence. |
+| Coarse-origin compression / k120/k156 / named nodes | [#8264383542](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8264383542) [#8264392404](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8264392404) [#8270825043](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8270825043) | 45.9127563%/45.9626307% compression persists, observed stance only. 19 distinct single-weight slots; upstream provenance open, full C740/D740 not confirmed. |
+| P0 C724 Trainer part 15 / ascent | [#8270571580](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8270571580) | 836/1084 actual review, REVISE; k208–269 gap per view; next k206–221. No transfer to later builds or native playback. |
+| Native player / 6.3 / Lead blockers | [#8262068219](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8262068219) [#8264350130](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8264350130) [#8264682188](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8264682188) [#8265405081](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8265405081) | Unchanged; exact full candidate/provenance and authorized native display needed. |
+- Actual reuse unchanged 28 card-linked / 420 primary-only; QA reconciliation and Anatomy correction do not establish another distinct use. Read mark [#8270825043](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8270825043), three team records. Last audit 2026-12-31T16:20:27Z; next 2027-01-01T04:20:27Z.
+
+---
+
+## Prior routing and historical pilot log (retained verbatim; current corrections above)
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Prior pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/8935c979d8cd9bddbbee31b11194e4447829a2c1/knowledge/ROUTING.md).
 
 ## Current delta routes — [#8265405081](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8265405081)
