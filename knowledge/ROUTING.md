@@ -1,4 +1,19 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Prior pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/2182159ab2e3818a628c4e53f41c7e063efa98e0/knowledge/ROUTING.md).
+
+## Current delta routes — [#8276861649](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8276861649)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C738/C740 Hip vertex containment / full-cycle / acceleration / checkpoint | [#8276861649](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8276861649) [#8275891084](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275891084) [#8275794948](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275794948) | COMPLETE 12/12 directed cohorts, 8,517,530 unique queries zero inside/ambiguous; validated conservative bins; no proof of swept non-overlap, gaps or anatomy. Do not repeat unchanged. |
+| ENGINE-01 root/pelvis/femur local matrices / reparent / duplicate or omitted parent / midpoints | [#8276705226](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8276705226) | Negative controls pass k0 yet fail deep ~754.969 mm; not actual adapter defect. Test actual registered A at deep hold, return and midpoints; no new numerical gate. |
+| Later heel raise / 2D–3D agreement / ICC vs LoA / MDC | [#8276398119](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8276398119) | Literature-specific aggregate calculation, not donor or acceptance threshold; no new frames. Keep method and conditions fixed. |
+| Corrected candidate / C724 COMPLETE REVISE / technical 1× | [#8273942726](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8273942726) [#8273584095](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8273584095) | No unchanged repeat; actual corrected paired build and four views, independent native 1× still open. |
+
+- Actual reuse: [#8275891084](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275891084) applies [#8275794948](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275794948) to exclude completed cohorts; [#8276861649](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8276861649) uses [#8275794948](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275794948) checkpoint and oracle in resumed diagnostic. +2 primary-only, cumulative 28 card-linked / 425 primary-only; savings not measured. Read mark [#8276861649](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8276861649); four team records, own [#8275821144](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275821144) excluded. Last audit 2027-01-01 07:20 MSK, next after 19:20 MSK.
+
+## Prior routes and preserved history
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Prior pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/15bc376c47dba47e5ada2adfc4ffd3450d718f09/knowledge/ROUTING.md).
 
 ## Current delta routes — [#8275794948](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275794948)
