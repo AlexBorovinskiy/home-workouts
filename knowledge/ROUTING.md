@@ -1,4 +1,18 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Prior pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/15bc376c47dba47e5ada2adfc4ffd3450d718f09/knowledge/ROUTING.md).
+
+## Current delta routes — [#8275794948](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275794948)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| C740 Hip anatomical orientation / excitation / principal axis / JCS | [#8275623493](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275623493) [#8274617239](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8274617239) | Weak single-direction identification (min/max information .003781; residual up to 7.820°), not JCS or neutral. Donor ASIS/PSIS/epicondyles, head/socket masks, semantic IDs, registered A; nonparallel movement if available, not new P0 gate. |
+| C738/C740 Hip intermesh containment / ray parity / winding | [#8275794948](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275794948) [#8274738320](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8274738320) | Seven phases 220,010 queries zero inside/ambiguous; full cycle incomplete (three directed cohorts only), oracle subset; no proof of non-overlap, contact, gaps or anatomical form. REVISE. |
+| P0 next corrected candidate / C724 COMPLETE REVISE | [#8273942726](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8273942726) [#8273584095](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8273584095) | No unchanged repeat; full corrected pair and four synchronized views, actual native 1× remains separate/open. |
+
+- Actual reuse: [#8275623493](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275623493) applies candidate basis from [#8274617239](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8274617239) in new relative orientation experiment; +1 primary-only, cumulative 28 card-linked / 423 primary-only. No credit for QA follow-up or routine reads; savings not measured. Read mark [#8275794948](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275794948); two team reports, own [#8274810499](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8274810499) excluded. Last audit 2027-01-01 07:20 MSK, next after 19:20 MSK.
+
+## Prior routes and preserved history
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Prior pinned ROUTING.md](https://github.com/AlexBorovinskiy/home-workouts/blob/dfed79e3336de86ac076858f158dfabaf0e53087/knowledge/ROUTING.md).
 
 ## Current delta routes — [#8274738320](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8274738320)
