@@ -1,4 +1,22 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Prior pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/8935c979d8cd9bddbbee31b11194e4447829a2c1/knowledge/ROUTING.md).
+
+## Current delta routes — [#8265405081](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8265405081)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| Temporal parent–child distortion / L364 / coarse origin / flat subdivision | [#8264383542](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8264383542) [#8264350130](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8264350130) | Actual replay of recovered 6.3 checkpoint, 6,504 face-poses; compression already in C724 coarse; stage-own stance not neutral; final CLI/tests incomplete; limit blocker. |
+| k254 local compression discrepancy | [#8264383542](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8264383542) [#8263164281](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8263164281) | 6.399937% vs 25.783964%; reconcile exact face set/reference/metric/row; no full rerun or unqualified conclusion. |
+| L364 effective influence / named nodes / extreme tendon-labelled faces | [#8264392404](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8264392404) | All 19 distinct single-weight slots, no immediate mixed-weight averaging explanation in cohort; upstream node generation unresolved; tendon-labelled extremes geometric only. |
+| Lead handoff / node provenance / candidate receipt | [#8264682188](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8264682188) [#8265405081](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8265405081) | Claude lacks pelvic candidate inputs; Lead responsible; full C740/D740 unconfirmed. Journal request, not launch. |
+| P0 C724 Trainer part 14 / ascent | [#8264020643](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8264020643) | 780/1084 actual review; REVISE; k194–269 gap per view; next k192–207. |
+| 6.3 terminal limit / recovered checkpoint | [#8264350130](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8264350130) [#8264383542](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8264383542) | Jan 6 1:57 AM as reported, timezone unknown; no fallback or retry until permitted/owner confirms; partial only. |
+- Actual reuse unchanged 28 card-linked / 420 primary-only; corroboration and current same-task handoff not a new distinct demonstrated effect. Mark [#8265405081](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8265405081), seven team records. Last audit 2026-12-31T16:20:27Z; next 2027-01-01T04:20:27Z.
+
+---
+
+## Prior routing and historical pilot log (retained verbatim)
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Prior pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/dff1ba41e9c0a77278d62bb6f0d079f5e8309dd8/knowledge/ROUTING.md).
 
 ## Current delta routes — [#8263332491](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8263332491)
