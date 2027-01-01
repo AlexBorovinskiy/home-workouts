@@ -789,7 +789,7 @@ class _RadKD:
 def _pair_hits(o, d, tri, eps=1e-12, tol=1e-9, rel=1e-9):
     """Segment o[i] + s d[i] (s in [0,1]) against triangle tri[i], decided by SIGNED PLANE DISTANCES (QA #8244019423:
     a determinant threshold scaled by edge lengths rejected real crossings of thin triangles):
-      s0, s1 = signed distances of the two ends to the triangle plane, tau = rel x (|d| + |e1| + |e2|);
+      s0, s1 = signed distances of the two ends to the triangle plane, tau = rel x (|d| + perimeter) (permutation-invariant; >= the old rel x (|d|+|e1|+|e2|));
       both |s| <= tau            -> coplanar: exact in-plane clipping, overlap [t0, t1] -> boundary, disjoint -> none;
       same sign, both |s| > tau  -> no contact;
       otherwise the plane is crossed at t = s0 / (s0 - s1); barycentric membership of that point (dimensionless tol):
@@ -798,7 +798,8 @@ def _pair_hits(o, d, tri, eps=1e-12, tol=1e-9, rel=1e-9):
     Sets last_boundary, last_parallel (ill-conditioned: |s0 - s1| <= tau, not coplanar), last_coplanar, last_copl_t0/1."""
     o = np.asarray(o, float); d = np.asarray(d, float); v0, e1, e2 = tri[:, 0], tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
     nrm = np.cross(e1, e2); nn = np.linalg.norm(nrm, axis=1); deg = nn <= 1e-300; nh = nrm / np.where(deg, 1.0, nn)[:, None]
-    tau = rel * (np.linalg.norm(d, axis=1) + np.linalg.norm(e1, axis=1) + np.linalg.norm(e2, axis=1))
+    # permutation-invariant length scale (QA #8290034016): full perimeter, never smaller than the previous two-edge sum
+    tau = rel * (np.linalg.norm(d, axis=1) + np.linalg.norm(e1, axis=1) + np.linalg.norm(e2, axis=1) + np.linalg.norm(e2 - e1, axis=1))
     tv = o - v0; s0 = np.einsum('ic,ic->i', tv, nh); s1 = np.einsum('ic,ic->i', tv + d, nh)
     on0, on1 = np.abs(s0) <= tau, np.abs(s1) <= tau; copl = ~deg & on0 & on1
     cross = ~deg & ~copl & ~((s0 > tau) & (s1 > tau)) & ~((s0 < -tau) & (s1 < -tau))
