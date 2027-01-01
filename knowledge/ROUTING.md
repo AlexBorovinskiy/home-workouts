@@ -1,4 +1,19 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/c7d480fa5cc2ffd13daa75fbea8722efbaf2c49d/knowledge/ROUTING.md.
+
+## Current delta routes — [#8279683190](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8279683190)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| Proximal GMax seating / medial fascia / lateral-inferior continuity | [#8278922825](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278922825) [#8278729290](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278729290) [#8278795181](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278795181) | Coordinated correction on actual full candidate, provenance of true anchor vs mobile fascia; no forced contact, freezing proximity cohorts or unchanged reruns. |
+| Local anatomical frame / gauge freedom / registration / ENGINE-01 | [#8279683190](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8279683190) [#8274617239](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8274617239) [#8275623493](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8275623493) | Consistent rebasing preserves world points even with wrong anatomical axes. Independently validate landmarks, units, sidedness, handedness, parent provenance and atomic binding; counterfactual 21.139° component change/26.215 mm stale-point error not measured donor or player defect. |
+| Heel-rise / rearfoot endpoint covariance / RMHR | [#8279362347](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8279362347) | Reported literature paired endpoint summaries; implied cross-subject correlation, not temporal autocorrelation or clinical threshold. Preserve pairing in future reference fixtures, no current P0 impact. |
+| Registered A / corrected full P0 / native 1× | [#8273942726](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8273942726) [#8273584095](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8273584095) [#8277671264](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8277671264) | Full candidate, four views, independent native playback, full relative transforms and registered A remain open. |
+
+Actual reuse: unchanged 28 card-linked / 425 primary-only; no new proven implementation/reuse outcome, no credit for reading or coordination. Read mark [#8279683190](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8279683190). Last audit 2027-01-01 07:20 MSK; next after 19:20 MSK.
+
+## Prior routing and history (preserved verbatim)
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/40fc42719221f3660ee428d9b331253c6430a805/knowledge/ROUTING.md.
 
 ## Current delta routes — [#8278795181](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278795181)
