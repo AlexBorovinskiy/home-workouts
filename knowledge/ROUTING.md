@@ -1,4 +1,17 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/b4cf804e1dfa1320f6e43f31b8264e2f70cc0eb4/knowledge/ROUTING.md.
+
+## Current delta routes — [#8283677615](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8283677615)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| Proximal GMax / sacrotuberous ligament / fascia / fixed material pairs / co-rotating face basis | [#8283092571](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8283092571) [#8281748301](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8281748301) [#8281893992](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8281893992) | Synthetic correspondence diagnostic and literature, not measured attachment. Distinguish shared fibre-origin material from neighboring sliding tissue; trusted pair IDs and oriented frames required, otherwise UNKNOWN. |
+| C740 Hip / GMax–GMed / proximal IT / nearest vs fixed point | [#8283186645](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8283186645) [#8283051436](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8283051436) | Exact captured baseline+Hip, fixed geometric nearest stance pairing only, not anatomical attachment. Large relative displacement can coexist with proximity; correction changes little. Repeat on changed candidate or real correspondence only. |
+| Heel-rise IMU / double integration / drift / endpoint closure | [#8283677615](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8283677615) [#8282745659](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8282745659) | Synthetic example: correct endpoint and peak height not trajectory validation; retain raw/corrected signals and independent synchronized reference. No measured model or clinical limit. |
+
+No new actual reuse; 28 card-linked / 425 primary-only. Source mark [#8283677615](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8283677615), three team records; own RESULT excluded. Last audit 2027-01-01 07:20 MSK, next after 19:20 MSK. No credit for independent QA, reading or coordination alone.
+
+## Previous routing and history (verbatim)
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/71fe50c02bd50919b2d0c4902678863e66340055/knowledge/ROUTING.md.
 
 ## Current delta routes — [#8283051436](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8283051436)
