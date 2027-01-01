@@ -1,4 +1,19 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/1524c35e7d11519d75962147f6ac4d1167995c1e/knowledge/ROUTING.md.
+
+## Current delta routes — [#8277816587](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8277816587)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| Bilateral GMax medial separation / gap / coverage / C738 vs C740 Hip | [#8277816587](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8277816587) | Positive lower bound across 271 poses each, no certified reduction; not exposed pelvis width or physiological threshold. Registered pelvic surface/attachments next, do not repeat unchanged. |
+| ENGINE-01 distal parent / knee local Q / stationary pivot / rank truncation | [#8277671264](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8277671264) [#8276705226](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8276705226) | Full Q translation matters: fixed-pivot residual 6.32284 mm deep; rank-3 unstable, cross-side negative controls. Preserve full relative transforms on registered A; no actual adapter defect. |
+| Heel-rise regional peak pressure / estimator / paired samples | [#8277410303](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8277410303) | Clinical in-shoe reference only; distinguish mean of ratios from ratio of means; no healthy targets or force/CoP claim. |
+| Corrected candidate / visual C724 / native 1× | [#8273942726](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8273942726) [#8273584095](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8273584095) | No unchanged repeat; exact corrected pair/four views and independent native 1× open. |
+
+Actual reuse: unchanged 28 card-linked / 425 primary-only; three new records contain new diagnostics/reference, no proven new reuse outcome. Read mark [#8277816587](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8277816587). Last audit 2027-01-01 07:20 MSK; next after 19:20 MSK.
+
+## Prior routing and history (preserved verbatim)
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. #3 owner header and pinned MASTER-PLAN prevail; #12 continuation authorized. [Prior pinned routing](https://github.com/AlexBorovinskiy/home-workouts/blob/2182159ab2e3818a628c4e53f41c7e063efa98e0/knowledge/ROUTING.md).
 
 ## Current delta routes — [#8276861649](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8276861649)
