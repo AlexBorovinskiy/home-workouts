@@ -1,4 +1,16 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/71fe50c02bd50919b2d0c4902678863e66340055/knowledge/ROUTING.md.
+
+## Current delta routes — [#8283051436](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8283051436)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| GMax temporal correction / H−A / hold transition / finite differences / odd midpoint | [#8283051436](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8283051436) [#8279878628](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8279878628) [#8279964864](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8279964864) | Exact captured C740 Hip vs baseline, 271 samples. Paired vector finite difference isolates correction, existing sampled stop/start slopes persist; odd midpoint linearity not engine proof. Use same operators on new geometry; PhaseSafe source repair and native play independent. |
+| Heel-rise ANCOVA / F-p-eta consistency / residual df / repeated trials | [#8282745659](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8282745659) [#8281594297](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8281594297) | Published aggregate data only, df assumed, some triples incompatible within rounding; keep source means/SD/statistics and recalculation separate, actual df and inclusion UNKNOWN. No clinical or release gate. |
+
+No new actual reuse; 28 card-linked / 425 primary-only. Source mark [#8283051436](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8283051436), two team records; own RESULT excluded. Last audit 2027-01-01 07:20 MSK, next after 19:20 MSK. No credit for independent QA, literature reading or continued work alone.
+
+## Previous routing and history (verbatim)
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/3df30c9e8a0ffe42387f6c7e2d0a70c85ac28477/knowledge/ROUTING.md.
 
 ## Current delta routes — [#8281893992](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8281893992)
