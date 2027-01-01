@@ -40,3 +40,23 @@ meshes into the repo.
   validated whole-muscle thickness exists.
 - `thickness_calibrated_v58.json`: calibrated thicknesses (mm) only, no geometry. Values for the cuff and lat come from
   log-interpolation toward the Holzbaur 2007 means.
+
+## v5.9 (2027-01-02)
+
+- `push_out(..., f=faces)`: the displacement is spread over the mesh by Laplace diffusion with pushed vertices pinned
+  (12 iterations). Then up to 6 untangle rounds: vertices of faces whose normal reversed move to their neighbour
+  average and are pushed out again. Measured on the same pre-push meshes: faces with reversed normals 216 (vertex-only)
+  → 74 (spreading) → 14 (spreading + untangle); 58,302 vertices moved. Lead #8290957536 reported 32 flips on
+  decimated meshes.
+- Paravertebral display mesh: sigma 1.4, 30 Taubin iterations (was 1.8 / 40).
+- `check_exact_vertices.py`: exact STL ray parity (`real_bones._mesh_parity`, UNKNOWN reported) for every visible
+  mesh vertex against every bone, with depth given by `surface_dist`. Controls pass: 500 bone facet points moved 1 mm
+  inward are all inside, the same points moved 1 mm outward are all outside (scapula, T7, humerus).
+- `check_exact_edges.py`: exact segment/triangle test (`_segs_cross`, strict vs boundary) for every visible mesh edge.
+  The prefilter is an exact superset: edge midpoint within half the edge length plus the largest triangle centroid
+  radius. An earlier 3 mm endpoint prefilter was NOT a superset for edges longer than 6 mm and has been replaced.
+- Static, full resolution, v5.9: 488,210 vertices, 0 inside bone, 0 UNKNOWN. 1,464,564 edges, **24 strict
+  crossings** (L paravertebral display 20, R 3, R latissimus 1) and 0 boundary-only. These are process tips passing
+  through the smoothed display surface. Two repairs were tried and rejected: pushing edge endpoints makes spikes of
+  up to 25 mm, and splitting edges increases the count (the bone passes through faces, not only edges).
+- Decimated or posed meshes are not covered by these checks.

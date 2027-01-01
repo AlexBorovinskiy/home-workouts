@@ -112,7 +112,7 @@ for side in sides:   # the bands sample one fascia-bound mass: close the gaps be
     fill = ndi.binary_closing(spm, structure=(zz ** 2 + yy ** 2 + xx ** 2) <= rr ** 2) & ~occ[ssl]; occ[ssl] |= fill
     v, f, _ = VM.mesh_of(fill, slo, G); res[f'{side}:paravertebral_group_fill'] = dict(v=v.astype(np.float32), f=f.astype(np.int32), vox=int(fill.sum()), T=None, src='closing of the paravertebral bands (same group)')
     # display: ONE smooth mesh of the whole paravertebral group (bands + fill); per-band meshes kept but flagged hidden
-    grp = spm | fill; v, f, _ = VM.mesh_of(grp, slo, G, sigma=1.8, smooth=40)
+    grp = spm | fill; v, f, _ = VM.mesh_of(grp, slo, G, sigma=1.4, smooth=30)
     res[f'{side}:paravertebral_group_display'] = dict(v=v.astype(np.float32), f=f.astype(np.int32), vox=int(grp.sum()), T=None, src='display union of the paravertebral group')
     for k in keys: res[k]['hidden'] = True
     res[f'{side}:paravertebral_group_fill']['hidden'] = True
@@ -126,8 +126,8 @@ for layer in LAYERS:
             print(side, name, 'vol %.0f cm3' % (m.sum() * G.h ** 3 * 1e6), '%.0fs' % (time.time() - t0), flush=True)
 PUSHED = {}
 for k_, m_ in res.items():   # vertices pulled into bone by mesh smoothing -> back out to 0.5 mm (voxel SDF)
-    if len(m_['f']): v_, n_ = VM.push_out(m_['v'], bone_occ, G); m_['v'] = v_.astype(np.float32); PUSHED[k_] = n_
-print('push_out vertices', sum(PUSHED.values()), flush=True)
+    if len(m_['f']): v_, n_, fl_ = VM.push_out(m_['v'], bone_occ, G, f=m_['f']); m_['v'] = v_.astype(np.float32); PUSHED[k_] = (n_, fl_)
+print('push_out vertices', sum(a for a, b in PUSHED.values()), 'flipped faces', sum(b for a, b in PUSHED.values()), flush=True)
 pickle.dump(dict(STATS=STATS, SHEETS=SHEETS), open(os.environ.get('OUT', os.path.join(os.environ.get('OUT_DIR', '.'), 'muscles.pkl')) + '.stats.pkl', 'wb'))
 pickle.dump(dict(res=res, G=(G.lo, G.shape, G.h), T=TOVR), open(os.environ.get('OUT', os.path.join(os.environ.get('OUT_DIR', '.'), f'muscles_{sides}.pkl')), 'wb'))
 json.dump({k: dict(vol_cm3=v['vox'] * G.h ** 3 * 1e6, T=v['T']) for k, v in res.items()}, open(os.environ.get('OUT', os.path.join(os.environ.get('OUT_DIR', '.'), f'muscles_{sides}.pkl')) + '.vol.json', 'w'), indent=1)

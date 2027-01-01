@@ -209,16 +209,42 @@ def vertex_normals(v, f):
     return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
 
 
-def push_out(v, occ_bone, G, margin=0.0005, it=3):
+def _face_normals(v, f):
+    n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-18)
+
+
+def push_out(v, occ_bone, G, margin=0.0005, it=3, f=None, spread=12, untangle=6):
     """Move mesh vertices that lie inside bone (voxel SDF < margin) out along the SDF gradient to distance margin.
     Post-smoothing fix: Taubin/Gaussian mesh smoothing can pull a carved surface a few mm into bone. Voxel-level SDF,
-    so the result is approximate (not an exact STL clearance)."""
-    if not len(v): return v, 0
+    so the result is approximate (not an exact STL clearance).
+    With faces f: the displacement is spread to neighbouring vertices (Laplace diffusion of the displacement field,
+    pushed vertices pinned, `spread` iterations) so a pushed patch moves coherently instead of folding its rim
+    (Lead #8290957536: 32 faces flipped with vertex-only pushing). Returns (v, n_moved, n_flipped_faces)."""
+    if not len(v): return v, 0, 0
     I = G.idx(v); lo = np.maximum(I.min(0) - 4, 0); hi = np.minimum(I.max(0) + 5, G.shape)
-    d, g = sdf_local(occ_bone, G, lo, hi); v = v.astype(float).copy(); moved = np.zeros(len(v), bool)
+    d, g = sdf_local(occ_bone, G, lo, hi); v0 = v.astype(float).copy(); v = v0.copy(); moved = np.zeros(len(v), bool)
+    if f is not None:
+        E = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); E = np.concatenate([E, E[:, ::-1]])
+        deg = np.bincount(E[:, 0], minlength=len(v)).astype(float)
     for _ in range(it):
         ph = sample(d, G, lo, v); bad = ph < margin
         if not bad.any(): break
         gr = sample(g, G, lo, v[bad]); gn = gr / np.maximum(np.linalg.norm(gr, axis=1, keepdims=True), 1e-9)
         v[bad] += (margin - ph[bad])[:, None] * gn; moved |= bad
-    return v, int(moved.sum())
+        if f is not None and spread:
+            D = v - v0; pin = moved.copy()
+            for _k in range(spread):
+                avg = np.zeros_like(D); np.add.at(avg, E[:, 0], D[E[:, 1]]); avg /= np.maximum(deg, 1)[:, None]
+                D = np.where(pin[:, None], D, avg)
+            v = v0 + D
+    if f is not None:   # untangle: vertices of faces whose normal reversed -> neighbour average, then re-push (<= untangle rounds)
+        n0 = _face_normals(v0, f)
+        for _r in range(untangle):
+            fl = np.einsum('ij,ij->i', n0, _face_normals(v, f)) <= 0
+            if not fl.any(): break
+            vs = np.unique(f[fl]); avg = np.zeros_like(v); np.add.at(avg, E[:, 0], v[E[:, 1]]); avg /= np.maximum(deg, 1)[:, None]
+            v[vs] = avg[vs]; ph = sample(d, G, lo, v[vs]); b2 = ph < margin
+            if b2.any():
+                gr = sample(g, G, lo, v[vs[b2]]); gn = gr / np.maximum(np.linalg.norm(gr, axis=1, keepdims=True), 1e-9); v[vs[b2]] += (margin - ph[b2])[:, None] * gn
+    nflip = 0 if f is None else int((np.einsum('ij,ij->i', _face_normals(v0, f), _face_normals(v, f)) <= 0).sum())
+    return v, int(moved.sum()), nflip
