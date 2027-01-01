@@ -32,6 +32,9 @@ meshes into the repo.
   lies inside bone, and carving stays exact. After the carve, a 3-voxel closing removes through-holes.
 - Attachment ends: over the first and last 12 % of the fibre parameter, the offset blends toward the signed distance of
   bone alone (not bone + muscles already built). Maximum end shift per muscle, median 9.0 → 4.0 mm; overall maximum 44.5 → 19.5 mm.
+- `push_out`: mesh vertices that smoothing pulled into bone are moved back out to 0.5 mm along the voxel bone SDF. The
+  v5.8 build moved 61,010 vertices. Voxel SDF >1 mm: 2.16 % → 0 % of vertices. This check uses the same voxel field, so
+  it is NOT an exact STL clearance test.
 - Paravertebral group: shown as one smoothed display mesh. The per-band meshes stay in the pickle, flagged `hidden`.
 - Deltoid: T = 11.9 mm (Kim 2016, a local anterolateral value). It is excluded from volume calibration because no
   validated whole-muscle thickness exists.

@@ -124,6 +124,10 @@ for layer in LAYERS:
             prof.update(env_close=(0.03 if name == 'latissimus_dorsi' else 0.012), close_vox=3) if name.split('.')[0] in SUPERFICIAL else None
             m = build(side, name, ROWS[side][name], T, src, prof)
             print(side, name, 'vol %.0f cm3' % (m.sum() * G.h ** 3 * 1e6), '%.0fs' % (time.time() - t0), flush=True)
+PUSHED = {}
+for k_, m_ in res.items():   # vertices pulled into bone by mesh smoothing -> back out to 0.5 mm (voxel SDF)
+    if len(m_['f']): v_, n_ = VM.push_out(m_['v'], bone_occ, G); m_['v'] = v_.astype(np.float32); PUSHED[k_] = n_
+print('push_out vertices', sum(PUSHED.values()), flush=True)
 pickle.dump(dict(STATS=STATS, SHEETS=SHEETS), open(os.environ.get('OUT', os.path.join(os.environ.get('OUT_DIR', '.'), 'muscles.pkl')) + '.stats.pkl', 'wb'))
 pickle.dump(dict(res=res, G=(G.lo, G.shape, G.h), T=TOVR), open(os.environ.get('OUT', os.path.join(os.environ.get('OUT_DIR', '.'), f'muscles_{sides}.pkl')), 'wb'))
 json.dump({k: dict(vol_cm3=v['vox'] * G.h ** 3 * 1e6, T=v['T']) for k, v in res.items()}, open(os.environ.get('OUT', os.path.join(os.environ.get('OUT_DIR', '.'), f'muscles_{sides}.pkl')) + '.vol.json', 'w'), indent=1)

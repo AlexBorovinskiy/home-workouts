@@ -207,3 +207,18 @@ def vertex_normals(v, f):
     n = np.zeros_like(v); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
     for k in range(3): np.add.at(n, f[:, k], fn)
     return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+
+
+def push_out(v, occ_bone, G, margin=0.0005, it=3):
+    """Move mesh vertices that lie inside bone (voxel SDF < margin) out along the SDF gradient to distance margin.
+    Post-smoothing fix: Taubin/Gaussian mesh smoothing can pull a carved surface a few mm into bone. Voxel-level SDF,
+    so the result is approximate (not an exact STL clearance)."""
+    if not len(v): return v, 0
+    I = G.idx(v); lo = np.maximum(I.min(0) - 4, 0); hi = np.minimum(I.max(0) + 5, G.shape)
+    d, g = sdf_local(occ_bone, G, lo, hi); v = v.astype(float).copy(); moved = np.zeros(len(v), bool)
+    for _ in range(it):
+        ph = sample(d, G, lo, v); bad = ph < margin
+        if not bad.any(): break
+        gr = sample(g, G, lo, v[bad]); gn = gr / np.maximum(np.linalg.norm(gr, axis=1, keepdims=True), 1e-9)
+        v[bad] += (margin - ph[bad])[:, None] * gn; moved |= bad
+    return v, int(moved.sum())
