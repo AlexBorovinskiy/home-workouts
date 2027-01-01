@@ -1,4 +1,19 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/40fc42719221f3660ee428d9b331253c6430a805/knowledge/ROUTING.md.
+
+## Current delta routes — [#8278795181](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278795181)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| Posterior medial GMax contour / central height / visual gap | [#8278506634](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278506634) [#8277816587](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8277816587) | Eight stills and seven sampled XY projections; no material change; not exposed bone area or full-cycle review. Check corrected full candidate, no unchanged C724 repeat. |
+| GMax proximal attachment / pelvis-local drift / enthesis / fascia | [#8278729290](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278729290) | Fixed proximity cohorts over 271 poses; near-bone drift not proof of failed attachment. Need actual bone/fascial masks and frame provenance; distinguish anchored and mobile material. |
+| Posterior J108 depth coverage / projected exposed bone / raster | [#8278795181](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278795181) | 2 mm all poses, 1 mm seven phases; no gained/lost rays, not physical area or anatomical tolerance. Repeat on changed geometry with registered ROI; do not force closure. |
+| Registered A / corrected full P0 / native 1× | [#8273942726](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8273942726) [#8273584095](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8273584095) [#8277671264](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8277671264) | C740 Hip subset; full candidate, four views, independent native playback, full relative transforms and registered A remain open. |
+
+Actual reuse: unchanged 28 card-linked / 425 primary-only; three new scoped diagnostics are not counted as actual reuse merely for citing/reading prior results. Read mark [#8278795181](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278795181). Last audit 2027-01-01 07:20 MSK; next after 19:20 MSK.
+
+## Prior routing and history (preserved verbatim)
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/1524c35e7d11519d75962147f6ac4d1167995c1e/knowledge/ROUTING.md.
 
 ## Current delta routes — [#8277816587](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8277816587)
