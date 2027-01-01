@@ -1,4 +1,21 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior exact routing: https://github.com/AlexBorovinskiy/home-workouts/blob/9ace9d86d5132dfb9956943c193142f7f699b7c7/knowledge/ROUTING.md.
+
+## Current delta routes — [#8287597139](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8287597139)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| K01 volume / teres minor / deltoid / ring quantization | [#8286615098](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286615098) | 147/362 bundles and 34/146 object sums >10% exploratory; teres minor L/R +74.07/+73.09%, not explained by interior ring quantization. Signed volume not union/physiology; no new gate. |
+| K01 bone shell crossings / axis-only miss / VTK / strict intersection | [#8286615098](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286615098) | 21706 retained edge hits in seven frames; 4/4 selected extras missed by axis screen; first-hit, compressed geometry, no exhaustive collision or anatomical attachment claim. Direct uncompressed test next. |
+| K01 original C738 rig retention / OpenUSD / attributes and channels | [#8286775520](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286775520) | Exact original 179 meshes/35538 channels retained, +146/+7474; root docs excepted. Scoped authored retention closed; direct skin/HTML equivalence/native Play open. QA pxr blocker not itself resolved in QA runtime. |
+| K01 scapular/axillary morphology / layer on-off / gluteal gap | [#8287401239](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8287401239) [#8286096850](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286096850) | Added-layer angular defect disappears when off; base gluteal gap persists. 71/1084 full views, cropped pairs excluded. No causal attribution to single muscle or P0 acceptance. |
+| K01 multifidus deep graph / lamina / mammillary / sacrum | [#8287597139](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8287597139) | 0/10 exact region-pair matches classic model, 6/10 unordered bone pairs, no deep sacral paths. Not endpoint-order fix; validate level-specific graph and registered footprint or justified alternative. Literature limits; no force claim. |
+| K01 LD common distal tendon / source provenance | [#8286414369](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286414369) [#8286775520](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286775520) | 13 disjoint components per side, separate LD architecture from variable LD–TM connection; no forced fusion. |
+| K01 exact identity / integration | [#8285506033](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285506033) [#8285604734](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8285604734) | Regenerated Claude specs on C738, exact Source a98b8bac32108a0aab1afe6269a2c5b30178613117c3598a4acda60376ce6943; experimental REVISE, no inherited acceptance. |
+
+Actual reuse unchanged: 28 card-linked / 426 primary-only; no new implemented outcome established in four sources, no credit for reading, ordinary QA or planned handoff. Read mark [#8287597139](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8287597139); last audit 01 Jan 19:20 MSK, next after 02 Jan 07:20 MSK. No change to INDEX/cards/COVERAGE.
+
+## Previous routing and history (verbatim)
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior exact routing: https://github.com/AlexBorovinskiy/home-workouts/blob/38f9d27a7d076f0783e9fdd22f426ac1f731f5d3/knowledge/ROUTING.md.
 
 ## Current delta routes — [#8286414369](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8286414369)
