@@ -1,4 +1,19 @@
 # ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
+[INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/3df30c9e8a0ffe42387f6c7e2d0a70c85ac28477/knowledge/ROUTING.md.
+
+## Current delta routes — [#8281893992](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8281893992)
+| Topic / aliases | Primary route | Limitation / next |
+|---|---|---|
+| Proximal GMax / sacral origin / S1–S3 / S-Co / fascia vs fibre | [#8281748301](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8281748301) [#8280692735](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8280692735) [#8278922825](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278922825) | Level-specific literature distances and synthetic slice test; global projection minimum hides level variation; registration offset can produce false crossing. Identify actual levels and fibre/osseous/fascial masks, UNKNOWN if unavailable. No forced gap, symmetry or gate. |
+| GMax attachment patch / stationarity / topology / tendon threshold | [#8281893992](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8281893992) [#8280860357](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8280860357) [#8278729290](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8278729290) | Exact C740 Hip capture, 271 samples; distal connected patch 24 vertices/22 faces; proximal complete-face area varies 33×/13× across .1–1 mm. Not anatomical footprint, no freeze prescription. Compare author-provenanced masks on exact new full candidate. |
+| Heel-rise / Mann–Whitney exact p / repeated trials / rank resolution | [#8281594297](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8281594297) | One participant, small within-person samples; exact no-tie enumeration diagnostic only; actual ranks/ties unknown, no population or clinical limits. Preserve sample unit, loading/stance, timing and test metadata. |
+| PhaseSafe adjacent hold endpoint / D738 repair / native Play / registered A | [#8279878628](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8279878628) [#8279964864](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8279964864) [#8281748301](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8281748301) | Repair queued, no new artifact; retain existing independent checks, no diversion of GMax correction; no new registered A/full P0 candidate. |
+
+Actual reuse: unchanged 28 card-linked / 425 primary-only; diagnostics and source reading alone not counted. Read mark [#8281893992](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8281893992); three team records, own RESULT excluded. Last bounded audit 2027-01-01 07:20 MSK; next after 19:20 MSK.
+
+## Prior routing and history (preserved verbatim)
+
+# ROUTING — targeted knowledge lookup (KNOWLEDGE-03)
 [INDEX](INDEX.md) authoritative; [PROJECT_STATE](PROJECT_STATE.md) current. Owner #3/#12 and pinned MASTER-PLAN prevail. Prior pinned routing: https://github.com/AlexBorovinskiy/home-workouts/blob/fd681bea90971ebca2f2441f4789e938c9066509/knowledge/ROUTING.md.
 
 ## Current delta routes — [#8280860357](https://github.com/AlexBorovinskiy/home-workouts/issues/12#issuecomment-8280860357)
