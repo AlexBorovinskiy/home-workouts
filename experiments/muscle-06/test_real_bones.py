@@ -474,3 +474,18 @@ class SkinnyFacets(unittest.TestCase):                    # Anatomy #8244990189:
             self.assertTrue(st[0] or bd[0], ar)                    # decided strict, or explicitly UNKNOWN - never "none"
             st, bd = RB._segs_cross(np.array([[0.5, -0.1, -1e-3]]), np.array([[0.5, -0.1, 1e-3]]), T, split=True)
             self.assertEqual((bool(st[0]), bool(bd[0])), (False, False))     # exterior control
+
+class CyclicInvariance(unittest.TestCase):                 # QA #8285421490
+    def test_cyclic_reindex_same_verdict(self):
+        for ar in (2.0 ** -20, 2.0 ** -40, 2.0 ** -44):
+            T = np.array([[0, 0, 0], [1, 0, 0], [0.5, ar, 0]], float); x = np.array([0.5, ar / 3, 0]); res = set()
+            for k in range(3):
+                Tk = np.roll(T, k, axis=0)[None]; st, bd = RB._segs_cross((x - [0, 0, 1e-3])[None], (x + [0, 0, 1e-3])[None], Tk, split=True); res.add((bool(st[0]), bool(bd[0])))
+            self.assertEqual(len(res), 1, ar)
+
+class MultifidusLaminar(unittest.TestCase):                # Anatomy #8287597139
+    def test_caudal_targets(self):
+        import spine_param as S
+        d = {s['path'][0][0]: s['path'][1] for s in S.multifidus_deep_laminar()}
+        self.assertEqual(d, {'L1': ('L3', 'mamillary'), 'L2': ('L4', 'mamillary'), 'L3': ('L5', 'mamillary'), 'L4': ('sacrum', 'dorsal'), 'L5': ('sacrum', 'dorsal')})
+        self.assertTrue(all(s['path'][0][1] == 'lamina' for s in S.multifidus_deep_laminar()))

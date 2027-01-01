@@ -809,7 +809,10 @@ def _pair_hits(o, d, tri, eps=1e-12, tol=1e-9, rel=1e-9):
     n2 = np.where(deg, 1.0, nn * nn)
     u = np.einsum('ic,ic->i', np.cross(w, e2), nrm) / n2; v = np.einsum('ic,ic->i', np.cross(e1, w), nrm) / n2
     # ill-conditioned membership (non-finite, or area below 1e-12 of |e1||e2|): UNKNOWN, never clear
-    ill = cross & (~np.isfinite(u) | ~np.isfinite(v) | (nn < 1e-12 * np.linalg.norm(e1, axis=1) * np.linalg.norm(e2, axis=1)))
+    # permutation-invariant conditioning (QA #8285421490): the largest of the three corner edge-length products, so a
+    # cyclic reindexing of the same face cannot change the verdict
+    e3 = tri[:, 2] - tri[:, 1]; l1, l2, l3 = np.linalg.norm(e1, axis=1), np.linalg.norm(e2, axis=1), np.linalg.norm(e3, axis=1)
+    ill = cross & (~np.isfinite(u) | ~np.isfinite(v) | (nn < 1e-12 * np.maximum.reduce([l1 * l2, l1 * l3, l2 * l3])))
     u = np.nan_to_num(u); v = np.nan_to_num(v)
     inn = cross & ~ill & (u >= -tol) & (v >= -tol) & (u + v <= 1 + tol)
     edge = (u <= tol) | (v <= tol) | (u + v >= 1 - tol)

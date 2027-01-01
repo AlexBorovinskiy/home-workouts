@@ -145,6 +145,17 @@ def multifidus_specs():
         specs.append(dict(name=f'multifidus.sup.psis->{v}', layer='superficial', path=[('hip', 'psis'), (v, 'spinous')]))
     return specs
 
+def multifidus_deep_laminar():
+    """Deep (laminar) multifidus, classic pattern (Anatomy #8287597139; Macintosh & Bogduk): from the caudal edge of the
+    lamina of a lumbar vertebra to the mammillary process two levels BELOW; L4 -> S1 and L5 -> upper dorsal sacrum.
+    Supersedes the deep part of multifidus_specs() (which encoded caudal lamina -> cranial spinous). Footprints remain
+    not_confirmed; the alternative adjacent interlaminar/facet pattern (Lonnemann 2008) is not modelled."""
+    L = ['L1', 'L2', 'L3', 'L4', 'L5']; specs = []
+    for i, v in enumerate(L):
+        tgt = (L[i + 2], 'mamillary') if i + 2 < len(L) else ('sacrum', 'dorsal')
+        specs.append(dict(name=f'multifidus.deep.{v}->{tgt[0]}', layer='deep', path=[(v, 'lamina'), tgt]))
+    return specs
+
 def erector_specs():
     """Lumbar and thoracic parts separate (Anatomy, Macintosh & Bogduk as cited there)."""
     s = []
