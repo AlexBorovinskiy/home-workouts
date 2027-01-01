@@ -30,6 +30,8 @@ meshes into the repo.
 - Superficial sheets (lat, trapezius, pectoralis major, deltoid, serratus) sit on an outer envelope, i.e. a ball closing
   of the occupied set. The ball is 30 mm for lat and 12 mm for the others. Closing only adds voxels, so the envelope never
   lies inside bone, and carving stays exact. After the carve, a 3-voxel closing removes through-holes.
+- Attachment ends: over the first and last 12 % of the fibre parameter, the offset blends toward the signed distance of
+  bone alone (not bone + muscles already built). Maximum end shift per muscle, median 9.0 → 4.0 mm; overall maximum 44.5 → 19.5 mm.
 - Paravertebral group: shown as one smoothed display mesh. The per-band meshes stay in the pickle, flagged `hidden`.
 - Deltoid: T = 11.9 mm (Kim 2016, a local anterolateral value). It is excluded from volume calibration because no
   validated whole-muscle thickness exists.

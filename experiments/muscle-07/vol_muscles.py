@@ -121,20 +121,24 @@ def laplace(S, it=2, keep_ends=True):
     return S
 
 
-def build_muscle(rows, T_mm, occ, G, it=4, stats_nearest=False, keep_ends=True, env_close=0.0, close_vox=2, **prof):
+def build_muscle(rows, T_mm, occ, G, it=4, stats_nearest=False, keep_ends=True, env_close=0.0, end_ramp=0.12, occ_ends=None, close_vox=2, **prof):
     """Offset the sheet onto the occupied surface and rasterise. Returns (mask_box, lo, hi, sheet, r)."""
     S, U, V = densify(np.asarray(rows, float), G.h * 1.5); r = radius(U, V, T_mm * 1e-3, **prof)
     I = G.idx(S.reshape(-1, 3)); pad = int(np.ceil((T_mm * 1e-3 * 3 + 0.03) / G.h))
     lo = np.maximum(I.min(0) - pad, 0); hi = np.minimum(I.max(0) + pad + 1, G.shape)
-    d, g = sdf_local(occ, G, lo, hi)
+    d, g = sdf_local(occ, G, lo, hi); dt, gt = (d, g) if occ_ends is None else sdf_local(occ_ends, G, lo, hi)   # ends: bone surface
     if env_close > 0:   # superficial sheets: place on the ball-closing (radius env_close) of the occupied set, an OUTER envelope that
         # bridges grooves between ribs/processes and never lies inside bone (closing only adds); carving stays exact.
         sl = tuple(slice(a, b) for a, b in zip(lo, hi)); R = env_close / G.h
         dil = ndi.distance_transform_edt(~occ[sl]) <= R; env = ndi.distance_transform_edt(dil) > R; env |= occ[sl]
         d = (ndi.distance_transform_edt(~env) - ndi.distance_transform_edt(env)).astype(np.float32) * G.h
         g = np.stack(np.gradient(d, G.h), 0).astype(np.float32)
+    # attachment ends follow the TRUE surface, the belly the envelope; linear ramp over end_ramp of the fibre parameter
+    blend = env_close > 0 or occ_ends is not None
+    w = (np.clip(1 - np.minimum(U, 1 - U) / end_ramp, 0, 1) if blend else np.zeros_like(U)).reshape(-1)[:, None]
     for k in range(it):
         P = S.reshape(-1, 3); ph = sample(d, G, lo, P); gr = sample(g, G, lo, P)
+        if blend: ph = (1 - w[:, 0]) * ph + w[:, 0] * sample(dt, G, lo, P); gr = (1 - w) * gr + w * sample(gt, G, lo, P)
         gn = gr / np.maximum(np.linalg.norm(gr, axis=1, keepdims=True), 1e-9)
         P = P + (r.reshape(-1) - ph)[:, None] * gn; S = P.reshape(S.shape)
         if k < it - 1: S = laplace(S, 6, keep_ends=keep_ends)

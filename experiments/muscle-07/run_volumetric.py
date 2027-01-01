@@ -86,7 +86,7 @@ res = {}
 SPMASK = {s_: np.zeros(G.shape, bool) for s_ in sides}; STATS = {}
 SHEETS = {}
 def build(side, name, rows_, T, src, prof):
-    m, lo_, hi_, Sh, r = VM.build_muscle(rows_, T, occ, G, stats_nearest=True, **prof)
+    m, lo_, hi_, Sh, r = VM.build_muscle(rows_, T, occ, G, stats_nearest=True, occ_ends=bone_occ, **prof)
     S0_, _, _ = VM.densify(np.asarray(rows_, float), G.h * 1.5)
     endshift = float(max(np.linalg.norm(Sh[:, 0] - S0_[:, 0], axis=1).max(), np.linalg.norm(Sh[:, -1] - S0_[:, -1], axis=1).max()))
     STATS[f'{side}:{name}'] = dict(VM.build_muscle.last_stats, end_shift_max_mm=round(endshift * 1e3, 3), T_mm=T)
