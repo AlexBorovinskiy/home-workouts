@@ -60,3 +60,20 @@ meshes into the repo.
   through the smoothed display surface. Two repairs were tried and rejected: pushing edge endpoints makes spikes of
   up to 25 mm, and splitting edges increases the count (the bone passes through faces, not only edges).
 - Decimated or posed meshes are not covered by these checks.
+
+## v5.10 (2027-01-02)
+
+- `mesh_of(..., clear=bone_occ)`: the Gaussian-smoothed field is set to 0 on bone voxels before marching cubes, so the
+  iso-surface cannot bridge over a bone tip that passes through the muscle mask. For the paravertebral display mesh the
+  bone mask is first dilated by one voxel (`BONE_D1`).
+- `check_exact_reciprocal.py` (QA #8294559076): (a) bone edges vs muscle triangles (`_segs_cross`, strict / boundary-only);
+  (b) bone vertices inside muscle solids (`_mesh_parity`, UNKNOWN reported separately), run only on closed meshes
+  (boundary-edge count is reported). The synthetic control is QA's fixture type (a narrow box passing through both faces
+  of a broad box, placed off the face diagonals, no vertex of either inside the other) and must give forward 0 and reverse
+  8, plus a separated control. `ONLY` and `OUTJ` env vars allow batch runs.
+- v5.9 under the reciprocal audit: 223 strict bone-edge crossings and 150 bone vertices inside muscle solids (L/R
+  paravertebral display, R latissimus), which the forward direction alone did not show. v5.10, 51 visible objects, all
+  closed: forward edges 0 strict / 0 boundary (1,476,177 edges), muscle vertices in bone 0 / UNKNOWN 0 (492,003),
+  bone edges 0 strict / 0 boundary (9,783,194), bone vertices in muscle 0 / UNKNOWN 0 (3,205,653).
+- Remaining: 14 faces with reversed normals after `push_out`. The scope is static and full resolution only; decimated
+  or posed meshes are not covered.

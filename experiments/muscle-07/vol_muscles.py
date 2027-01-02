@@ -182,10 +182,16 @@ def nearest_criterion(C, R, G, lo, shp):
     m = np.zeros(tuple(shp), bool); Gi = Gx[ins]; m[Gi[:, 0], Gi[:, 1], Gi[:, 2]] = True; return m
 
 
-def mesh_of(mask, lo, G, sigma=1.2, smooth=30):
-    """Marching cubes of the Gaussian-smoothed mask, Taubin smoothing; world coordinates (m)."""
+def mesh_of(mask, lo, G, sigma=1.2, smooth=30, clear=None):
+    """Marching cubes of the Gaussian-smoothed mask, Taubin smoothing; world coordinates (m).
+    clear: full-grid bool occupancy (bone); the smoothed field is set to 0 on those voxels BEFORE marching cubes, so the
+    iso-surface cannot bridge over a bone tip that passes through the muscle mask (reciprocal audit: bone edges
+    through muscle faces / bone vertices inside muscle solids)."""
     from skimage.measure import marching_cubes
     f = ndi.gaussian_filter(np.pad(mask.astype(np.float32), 2), sigma)
+    if clear is not None:
+        lo_ = np.asarray(lo) - 2; hi_ = lo_ + np.array(f.shape); a = np.maximum(lo_, 0); b = np.minimum(hi_, G.shape)
+        f[tuple(slice(x - y, z - y) for x, y, z in zip(a, lo_, b))][clear[tuple(slice(x, z) for x, z in zip(a, b))]] = 0.0
     if f.max() < 0.5: return np.zeros((0, 3)), np.zeros((0, 3), int), np.zeros((0, 3))
     v, fc, nrm, _ = marching_cubes(f, 0.5)
     v = G.world(v - 2 + lo)

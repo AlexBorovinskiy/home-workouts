@@ -93,7 +93,7 @@ def build(side, name, rows_, T, src, prof):
     if name == 'deltoid': SHEETS[f'{side}:{name}'] = dict(pre=S0_.astype(np.float32), post=Sh.astype(np.float32), r=r.astype(np.float32), lo=lo_, hi=hi_, mask=m)
     sl = tuple(slice(a, b) for a, b in zip(lo_, hi_)); occ[sl] |= m
     if any(name.startswith(g) for g in SPINE_ORDER): SPMASK[side][sl] |= m
-    v, f, _ = VM.mesh_of(m, lo_, G)
+    v, f, _ = VM.mesh_of(m, lo_, G, clear=bone_occ)
     res[f'{side}:{name}'] = dict(v=v.astype(np.float32), f=f.astype(np.int32), vox=int(m.sum()), T=T, src=src)
     STATS[f'{side}:{name}']['mesh_faces'] = int(len(f))
     return m
@@ -105,6 +105,7 @@ for grp in SPINE_ORDER:                       # layer 0: paravertebral columns, 
             build(side, name, ROWS[side][name], spine_T(name), 'provisional', dict(p_along=0.5, edge=1.0, tend_o=0.05, tend_i=0.05))
     print('spine', grp, '%.0fs' % (time.time() - t0), flush=True)
 from scipy import ndimage as ndi
+BONE_D1 = ndi.binary_dilation(bone_occ)   # 1-voxel (6-neighbour) dilation: display-mesh clearance around process tips
 for side in sides:   # the bands sample one fascia-bound mass: close the gaps between them (ball R_SP) into a group fill
     keys = [k for k in res if k.startswith(side + ':') and any(k.split(':')[1].startswith(g) for g in SPINE_ORDER)]
     V_ = np.concatenate([res[k]['v'] for k in keys]); I = G.clip(G.idx(V_)); slo = np.maximum(I.min(0) - 6, 0); shi = np.minimum(I.max(0) + 7, G.shape)
@@ -112,7 +113,7 @@ for side in sides:   # the bands sample one fascia-bound mass: close the gaps be
     fill = ndi.binary_closing(spm, structure=(zz ** 2 + yy ** 2 + xx ** 2) <= rr ** 2) & ~occ[ssl]; occ[ssl] |= fill
     v, f, _ = VM.mesh_of(fill, slo, G); res[f'{side}:paravertebral_group_fill'] = dict(v=v.astype(np.float32), f=f.astype(np.int32), vox=int(fill.sum()), T=None, src='closing of the paravertebral bands (same group)')
     # display: ONE smooth mesh of the whole paravertebral group (bands + fill); per-band meshes kept but flagged hidden
-    grp = spm | fill; v, f, _ = VM.mesh_of(grp, slo, G, sigma=1.4, smooth=30)
+    grp = spm | fill; v, f, _ = VM.mesh_of(grp, slo, G, sigma=1.4, smooth=30, clear=BONE_D1)
     res[f'{side}:paravertebral_group_display'] = dict(v=v.astype(np.float32), f=f.astype(np.int32), vox=int(grp.sum()), T=None, src='display union of the paravertebral group')
     for k in keys: res[k]['hidden'] = True
     res[f'{side}:paravertebral_group_fill']['hidden'] = True
