@@ -46,3 +46,17 @@ The fitted output is derived from the donor skeleton, so it is **PRIVATE**. No f
   - tendon/aponeurosis materials and fibre texture.
 - The template is a muscular male. Pectoralis and deltoid volumes are above the population MRI means, and the
   pectoralis stands well in front of the ribs.
+
+## v6.1 (2027-01-02): deformation without folding
+- The topology gate on v6.0 showed 93 of 96 objects INVALID, with 106,683 strict self-crossings. The cause was my
+  processing, not the template. Raw template → after the per-vertex warp: pectoralis sternocostal 8 → 78, intercostales
+  151 → 9,180. The two faces of a thin sheet received different bone weights. Vertex-wise `push_out` then added more
+  (pectoralis → 1,797).
+- `fit_template.warp_field`: the same deformation is evaluated on a 5 mm grid, the displacement is smoothed with a
+  Gaussian (σ = 1.2 cells), det(I + ∇D) is reported per muscle, and the field is interpolated trilinearly. After this
+  warp: pectoralis 10, intercostales 179 (template 8 and 151).
+- `push_field.py`: bone clearance as a smooth field (normalized Gaussian convolution of the required push, 8 rounds)
+  instead of per-vertex moves. Intercostals are not pushed.
+- v6.1: 96 objects in total; strict self-crossings 3,981; gate 23 VALID / 73 INVALID (T5 on 73 objects,
+  T6 orientation-vs-depth on 18). Still inside the voxel bone (dilated superset) after clearance: 1,682 vertices.
+  Lowest det J: −0.137 (R longissimus thoracis), −0.133/−0.123 (R intercostals). Exact STL checks not run yet.

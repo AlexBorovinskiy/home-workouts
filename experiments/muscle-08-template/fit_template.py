@@ -3,7 +3,7 @@ A  global similarity from paired bone centroids (Umeyama);
 B  per-bone similarity ICP: donor points -> nearest transformed template points (donor may be partial), trimmed 90 %;
 C  muscle vertices: blend of per-bone similarities, weights exp(-(d_b/sigma)^2), d_b = distance to template bone b;
 D  residual: template bone surface -> donor surface offsets (only where donor within 8 mm), Gaussian-interpolated."""
-import os, sys, os, json, time, pickle, numpy as np
+import os, sys, json, time, pickle, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import bp3d_io as IO
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'muscle-06')); import real_bones as RB
 from scipy.spatial import cKDTree
@@ -125,10 +125,27 @@ def warp_old(V, sigma=0.015, sig_r=0.012):
     w = np.exp(-(dd / sig_r) ** 2); ws = w.sum(1); res = np.einsum('nk,nkd->nd', w, allR[js]) / np.maximum(ws, 1e-12)[:, None] * np.minimum(1.0, ws)[:, None]
     return Y + res
 
+from scipy import ndimage as ndi
+from scipy.interpolate import RegularGridInterpolator
+JAC = {}
+def warp_field(V, bones, h=0.005, sig=1.2):
+    """The per-vertex blend can fold thin sheets (the two faces of an intercostal or of a tendon plate get different
+    bone weights; raw template 151 -> 9180 self-crossings). Evaluate the same deformation on a 5 mm grid, smooth the
+    displacement (Gaussian sigma = sig cells), check det(I + grad D) > 0 on the grid, interpolate trilinearly."""
+    X = G(V); lo = X.min(0) - 6 * h; hi = X.max(0) + 6 * h; axes = [np.arange(a, b + h, h) for a, b in zip(lo, hi)]
+    P = np.stack(np.meshgrid(*axes, indexing='ij'), -1).reshape(-1, 3); shp = tuple(len(a) for a in axes)
+    Gi = lambda Y: (Y - t0g) @ R0 / s0   # inverse of the global similarity (warp() applies G itself)
+    D = (warp(Gi(P), bones=bones) - P).reshape(shp + (3,))
+    for c in range(3): D[..., c] = ndi.gaussian_filter(D[..., c], sig)
+    J = np.stack([np.stack(np.gradient(D[..., c], h), -1) for c in range(3)], -2) + np.eye(3); det = np.linalg.det(J)
+    jmin = float(det.min()); itp = [RegularGridInterpolator(axes, D[..., c]) for c in range(3)]
+    return X + np.stack([f(X) for f in itp], 1), jmin
+
 OUT = {}
 for k, nms in MUSCLES.items():
     v, f = tpl(nms, [FJ[k]] if k in FJ else None)
     if v is None: print('missing muscle', k, nms); continue
-    OUT[k] = dict(v=warp(v, bones=ATT[k]).astype(np.float32), f=f.astype(np.int32), src='BodyParts3D 4.0 (CC BY 4.0) template, fitted to donor skeleton', parts=nms)
-    print(k, len(v), len(f), '%.0fs' % (time.time() - t0), flush=True)
-pickle.dump(dict(res=OUT, report=REP, global_scale=s0), open(sys.argv[1], 'wb')); print('done %.0fs' % (time.time() - t0))
+    vw, jmin = warp_field(v, ATT[k]); JAC[k] = round(jmin, 3)
+    OUT[k] = dict(v=vw.astype(np.float32), jac_min=jmin, f=f.astype(np.int32), src='BodyParts3D 4.0 (CC BY 4.0) template, fitted to donor skeleton', parts=nms)
+    print(k, len(v), len(f), 'detJ_min %.3f' % jmin, '%.0fs' % (time.time() - t0), flush=True)
+pickle.dump(dict(res=OUT, report=REP, global_scale=s0, jac_min=JAC), open(sys.argv[1], 'wb')); print('done %.0fs' % (time.time() - t0))
