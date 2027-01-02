@@ -77,3 +77,28 @@ meshes into the repo.
   bone edges 0 strict / 0 boundary (9,783,194), bone vertices in muscle 0 / UNKNOWN 0 (3,205,653).
 - Remaining: 14 faces with reversed normals after `push_out`. The scope is static and full resolution only; decimated
   or posed meshes are not covered.
+
+## v5.11 (2027-01-02)
+
+- `topology_gate.py`: a precondition for ray-parity containment, following QA #8297673003 and Nord #8297820206. A mesh
+  is VALID only if all of the following hold:
+  - T1: no degenerate faces;
+  - T2: no duplicate faces, by index or by exact geometry (this catches coincident shells);
+  - T3: undirected edge incidence is exactly 2 and every directed edge is unique (consistent orientation);
+  - T4: each vertex link is a single fan (manifold);
+  - T5: no edge meets a non-incident face of the same mesh, either strictly or only at its boundary (boundary contact
+    is UNKNOWN);
+  - T6: every component has nonzero volume, no outward shell lies inside another outward shell, and inward
+    components are accepted only as cavities inside exactly one outward shell.
+  The verdict is VALID, INVALID or UNKNOWN. `check_exact_reciprocal.py` runs parity only on VALID meshes.
+- `test_topology_gate.py`: 10 controls of QA's classes, built independently: single box, disjoint boxes, open box,
+  duplicated faces, coincident shells with separate indices, overlapping outward shells, nested outward shells, a valid
+  cavity, a pinched vertex and a flipped face.
+- The gate found on the real v5.10 meshes: 24 of 51 objects INVALID. The cause was marching cubes winding faces
+  inward (238 components, negative volume), plus specks (92 components, 1,292 faces), 16 degenerate faces and duplicate
+  geometric faces in intercostales and L trapezius.descending. `clean_mesh` runs after `push_out`: it drops degenerate
+  faces, drops components under 1 mm³ or with fewer than 8 faces, and orients every component outward.
+- v5.11: all 51 visible objects are VALID. Forward checks: 0 of 1,474,779 muscle edges cross bone; 0 of 491,399 muscle
+  vertices are in bone (0 UNKNOWN). Reverse checks: 0 of 9,745,289 bone edges cross muscle faces (0 boundary-only); 0 of
+  3,193,392 bone vertices are inside muscle (0 UNKNOWN). Tested with `untangle=30`: faces with a normal reversal against
+  the pre-push normal went from 14 to 16, so 6 rounds are kept. Those 14 faces are not self-contacts (T5 = 0).

@@ -254,3 +254,22 @@ def push_out(v, occ_bone, G, margin=0.0005, it=3, f=None, spread=12, untangle=6)
                 gr = sample(g, G, lo, v[vs[b2]]); gn = gr / np.maximum(np.linalg.norm(gr, axis=1, keepdims=True), 1e-9); v[vs[b2]] += (margin - ph[b2])[:, None] * gn
     nflip = 0 if f is None else int((np.einsum('ij,ij->i', _face_normals(v0, f), _face_normals(v, f)) <= 0).sum())
     return v, int(moved.sum()), nflip
+
+
+def clean_mesh(v, f, min_vol=1e-9, min_faces=8):
+    """Post-processing for the topology gate (QA #8297673003): drop degenerate faces (repeated index / zero area), drop
+    connected components with |signed volume| < min_vol (1 mm^3) or fewer than min_faces faces (marching-cubes
+    specks), and orient every remaining component OUTWARD (skimage marching cubes on a 0..1 mask returns faces wound
+    toward increasing field, i.e. inward). Unreferenced vertices removed. Returns (v, f, report)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    v = np.asarray(v); f = np.asarray(f, np.int64); T = v[f].astype(float)
+    a2 = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1)
+    keep = (f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2]) & (a2 > 0); rep = dict(degenerate=int((~keep).sum()))
+    f = f[keep]; T = T[keep]
+    E = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); n, lab = connected_components(coo_matrix((np.ones(len(E)), (E[:, 0], E[:, 1])), shape=(len(v), len(v))), directed=False)
+    fl = lab[f[:, 0]]; vol = np.zeros(n); cnt = np.bincount(fl, minlength=n); np.add.at(vol, fl, np.einsum('ij,ij->i', T[:, 0], np.cross(T[:, 1], T[:, 2])) / 6.0)
+    small = (np.abs(vol) < min_vol) | (cnt < min_faces); used = cnt > 0
+    rep.update(components_dropped=int((small & used).sum()), faces_dropped=int(cnt[small].sum()), components_flipped=int(((vol < 0) & ~small & used).sum()))
+    ok = ~small[fl]; f = f[ok]; flip = vol[fl[ok]] < 0; f[flip] = f[flip][:, ::-1]
+    u, inv = np.unique(f.ravel(), return_inverse=True); return v[u], inv.reshape(-1, 3).astype(np.int32), rep

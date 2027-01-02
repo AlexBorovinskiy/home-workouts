@@ -129,6 +129,10 @@ PUSHED = {}
 for k_, m_ in res.items():   # vertices pulled into bone by mesh smoothing -> back out to 0.5 mm (voxel SDF)
     if len(m_['f']): v_, n_, fl_ = VM.push_out(m_['v'], bone_occ, G, f=m_['f']); m_['v'] = v_.astype(np.float32); PUSHED[k_] = (n_, fl_)
 print('push_out vertices', sum(a for a, b in PUSHED.values()), 'flipped faces', sum(b for a, b in PUSHED.values()), flush=True)
+CLEAN = {}
+for k_, m_ in res.items():   # topology gate precondition: no degenerate faces / specks, every component outward
+    if len(m_['f']): v_, f_, rp_ = VM.clean_mesh(m_['v'], m_['f']); m_['v'] = v_.astype(np.float32); m_['f'] = f_; CLEAN[k_] = rp_
+print('clean', {a: sum(r[a] for r in CLEAN.values()) for a in ('degenerate', 'components_dropped', 'faces_dropped', 'components_flipped')}, flush=True)
 pickle.dump(dict(STATS=STATS, SHEETS=SHEETS), open(os.environ.get('OUT', os.path.join(os.environ.get('OUT_DIR', '.'), 'muscles.pkl')) + '.stats.pkl', 'wb'))
 pickle.dump(dict(res=res, G=(G.lo, G.shape, G.h), T=TOVR), open(os.environ.get('OUT', os.path.join(os.environ.get('OUT_DIR', '.'), f'muscles_{sides}.pkl')), 'wb'))
 json.dump({k: dict(vol_cm3=v['vox'] * G.h ** 3 * 1e6, T=v['T']) for k, v in res.items()}, open(os.environ.get('OUT', os.path.join(os.environ.get('OUT_DIR', '.'), f'muscles_{sides}.pkl')) + '.vol.json', 'w'), indent=1)
