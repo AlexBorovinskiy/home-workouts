@@ -6,9 +6,9 @@ Parity is only meaningful on an embedded closed oriented surface. A mesh is VALI
   T4 vertex-link manifoldness: the faces around each vertex form ONE edge-connected fan (no pinched vertices);
   T5 no self-intersection: no edge meets the interior of a non-incident face of the same mesh (exact _pair_hits),
      and no edge touches the boundary of a non-incident face (undecidable contact -> UNKNOWN, not VALID);
-  T6 per connected component signed volume != 0; outward (V>0) components must not lie inside another outward
-     component (nested/overlapping outward shells = INVALID); an inward (V<0) component is accepted only as a
-     cavity strictly inside exactly one outward component (parity of one of its vertices), otherwise INVALID.
+  T6 per connected component signed volume != 0; containment tree by parity: nesting depth even -> must be outward
+     (V>0), odd -> must be inward (V<0) (alternating oriented solid, e.g. outward/inward/outward islands allowed);
+     a host test with UNKNOWN parity -> UNKNOWN (QA #8299677467).
 Verdict VALID / INVALID / UNKNOWN with the failing tests; callers must not run parity unless VALID."""
 import os, sys, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'muscle-06')); import real_bones as RB
@@ -68,16 +68,23 @@ def gate(v, f, self_test=True):
     if self_test: r['T5_self_strict'], r['T5_self_boundary'] = self_cross(v, f)
     n, lab = _components(f, nv); fl = lab[f[:, 0]]; vol = np.zeros(n)
     np.add.at(vol, fl, np.einsum('ij,ij->i', T[:, 0], np.cross(T[:, 1], T[:, 2])) / 6.0); r['components'] = int(n)
-    r['T6_zero_volume_components'] = int((vol == 0).sum()); outs = np.nonzero(vol > 0)[0]; ins_ = np.nonzero(vol < 0)[0]; nested_out = 0; bad_cav = 0
-    rep = {k: v[lab == k][0] for k in range(n)}
+    r['T6_zero_volume_components'] = int((vol == 0).sum())
+    # containment tree (QA #8299677467): depth = number of OTHER components containing a vertex of this one; a valid
+    # oriented solid alternates orientation with depth (even -> outward, odd -> inward). Any UNKNOWN parity -> UNKNOWN.
+    rep = {k: v[lab == k][0] for k in range(n)}; depth = np.zeros(n, int); unk_host = 0
     for k in range(n):
-        host = [j for j in outs if j != k and RB._mesh_parity(T[fl == j], rep[k][None])[0]]
-        if k in outs and host: nested_out += 1
-        if k in ins_ and len(host) != 1: bad_cav += 1
-    r['T6_nested_or_overlapping_outward'] = nested_out; r['T6_invalid_inward_components'] = bad_cav; r['T6_cavities'] = int(len(ins_) - bad_cav)
+        for j in range(n):
+            if j == k: continue
+            ins = RB._mesh_parity(T[fl == j], rep[k][None]); u = bool(RB._mesh_parity.last_unknown[0])
+            if u: unk_host += 1
+            elif ins[0]: depth[k] += 1
+    bad_orient = int(((depth % 2 == 0) & (vol < 0)).sum() + ((depth % 2 == 1) & (vol > 0)).sum())
+    r['T6_orientation_vs_depth'] = bad_orient; r['T6_unknown_host'] = unk_host; r['T6_max_depth'] = int(depth.max()) if n else 0
+    r['T6_cavities'] = int(((depth % 2 == 1) & (vol < 0)).sum())
     for k in ('T1_degenerate', 'T2_duplicate_index_faces', 'T2_duplicate_geometric_faces', 'T3_edges_incidence_ne_2', 'T3_directed_edges_repeated',
-              'T4_nonmanifold_vertices', 'T5_self_strict', 'T6_zero_volume_components', 'T6_nested_or_overlapping_outward', 'T6_invalid_inward_components'):
+              'T4_nonmanifold_vertices', 'T5_self_strict', 'T6_zero_volume_components', 'T6_orientation_vs_depth'):
         if r.get(k, 0): bad.append(k)
     if r.get('T5_self_boundary', 0): unk.append('T5_self_boundary')
+    if r.get('T6_unknown_host', 0): unk.append('T6_unknown_host')
     if not self_test: unk.append('T5_not_run')
     r['verdict'] = 'INVALID' if bad else ('UNKNOWN' if unk else 'VALID'); r['failing'] = bad + unk; return r

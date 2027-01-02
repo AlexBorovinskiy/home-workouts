@@ -24,9 +24,15 @@ class TestGate(unittest.TestCase):
     def test_overlapping_outward_invalid(self):
         r = TG.gate(*join(box((0, 0, 0), (1, 1, 1)), box((0.5, 0.2, 0.3), (1.5, 0.8, 0.7)))); self.assertEqual(r['verdict'], 'INVALID'); self.assertIn('T5_self_strict', r['failing'])
     def test_nested_outward_invalid(self):
-        r = TG.gate(*join(box((0, 0, 0), (1, 1, 1)), box((0.3, 0.3, 0.3), (0.6, 0.6, 0.6)))); self.assertEqual(r['verdict'], 'INVALID'); self.assertIn('T6_nested_or_overlapping_outward', r['failing'])
+        r = TG.gate(*join(box((0, 0, 0), (1, 1, 1)), box((0.3, 0.3, 0.3), (0.6, 0.6, 0.6)))); self.assertEqual(r['verdict'], 'INVALID'); self.assertIn('T6_orientation_vs_depth', r['failing'])
     def test_cavity_valid(self):
         iv, iff = box((0.3, 0.3, 0.3), (0.6, 0.6, 0.6)); r = TG.gate(*join(box((0, 0, 0), (1, 1, 1)), (iv, iff[:, ::-1]))); self.assertEqual(r['verdict'], 'VALID'); self.assertEqual(r['T6_cavities'], 1)
+    def test_two_nested_cavities_invalid(self):   # outward host, inward shell, inward shell inside it (QA #8299677467)
+        a = box((0, 0, 0), (1, 1, 1)); b = box((0.2, 0.2, 0.2), (0.8, 0.8, 0.8)); c = box((0.4, 0.4, 0.4), (0.6, 0.6, 0.6))
+        r = TG.gate(*join(a, (b[0], b[1][:, ::-1]), (c[0], c[1][:, ::-1]))); self.assertEqual(r['verdict'], 'INVALID'); self.assertIn('T6_orientation_vs_depth', r['failing'])
+    def test_alternating_island_valid(self):   # outward / inward cavity / outward island
+        a = box((0, 0, 0), (1, 1, 1)); b = box((0.2, 0.2, 0.2), (0.8, 0.8, 0.8)); c = box((0.4, 0.4, 0.4), (0.6, 0.6, 0.6))
+        r = TG.gate(*join(a, (b[0], b[1][:, ::-1]), c)); self.assertEqual(r['verdict'], 'VALID'); self.assertEqual(r['T6_max_depth'], 2)
     def test_pinched_vertex_invalid(self):   # two boxes sharing one corner vertex index
         a = box((0, 0, 0), (1, 1, 1)); b = box((1, 1, 1), (2, 2, 2)); V = np.concatenate([a[0], b[0]]); F = np.concatenate([a[1], b[1] + 8]); F[F == 8] = 6
         r = TG.gate(V, F); self.assertEqual(r['verdict'], 'INVALID'); self.assertIn('T4_nonmanifold_vertices', r['failing'])
