@@ -4,13 +4,15 @@ import os, sys, pickle, time, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'muscle-07')); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import vol_muscles as VM
 from subdiv import subdivide
 from push_field import push_field
+import solid_remesh as SR
 t0 = time.time(); T = pickle.load(open(sys.argv[1], 'rb'))['res']; base = pickle.load(open(sys.argv[2], 'rb')); lo_, shape, h = base['G']
 G = VM.Grid.__new__(VM.Grid); G.lo = np.asarray(lo_, float); G.h = float(h); G.shape = tuple(int(x) for x in shape); occ = np.load(os.environ['BONE_OCC'])
 out = {}; rep = {}
 for k, m in T.items():
     v = m['v'].astype(float); f = m['f'].astype(np.int64); lv = 0
     while os.environ.get('SUBDIV') and lv < 2 and np.median(np.linalg.norm(v[f] - v[np.roll(f, 1, 1)], axis=2)) > 0.0025: v, f = subdivide(v, f, max_edge=0, levels=1); lv += 1
-    if 'intercostal' in k: n1 = fl = 0   # lie between the ribs: the voxel bone occupancy is a dilated superset, do not push
+    if 'intercostal' in k:   # interleave with the ribs: solid by scanline parity minus bone, re-meshed (pushing would bunch them)
+        v, f, rr = SR.remesh_minus_bone(v, f, occ, G, h=0.0012); n1 = rr['solid_vox'] - rr['after_bone']; fl = 0
     else: v, hist = push_field(v, occ, G); n1 = hist[0]; fl = hist[-1]   # fold-free smooth field; fl = vertices still inside (voxel)
     v, f, cr = VM.clean_mesh(v, f)
     out[k] = dict(v=v.astype(np.float32), f=f.astype(np.int32), T=None, src=m['src'])

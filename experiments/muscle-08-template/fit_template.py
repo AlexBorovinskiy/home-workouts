@@ -145,7 +145,10 @@ OUT = {}
 for k, nms in MUSCLES.items():
     v, f = tpl(nms, [FJ[k]] if k in FJ else None)
     if v is None: print('missing muscle', k, nms); continue
-    vw, jmin = warp_field(v, ATT[k]); JAC[k] = round(jmin, 3)
+    for sg in (1.2, 2.0, 3.0, 4.5):   # smooth more until the field is orientation preserving (det J > 0.05 on the grid)
+        vw, jmin = warp_field(v, ATT[k], sig=sg)
+        if jmin > 0.05: break
+    JAC[k] = (round(jmin, 3), sg)
     OUT[k] = dict(v=vw.astype(np.float32), jac_min=jmin, f=f.astype(np.int32), src='BodyParts3D 4.0 (CC BY 4.0) template, fitted to donor skeleton', parts=nms)
     print(k, len(v), len(f), 'detJ_min %.3f' % jmin, '%.0fs' % (time.time() - t0), flush=True)
 pickle.dump(dict(res=OUT, report=REP, global_scale=s0, jac_min=JAC), open(sys.argv[1], 'wb')); print('done %.0fs' % (time.time() - t0))

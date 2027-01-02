@@ -60,3 +60,23 @@ The fitted output is derived from the donor skeleton, so it is **PRIVATE**. No f
 - v6.1: 96 objects in total; strict self-crossings 3,981; gate 23 VALID / 73 INVALID (T5 on 73 objects,
   T6 orientation-vs-depth on 18). Still inside the voxel bone (dilated superset) after clearance: 1,682 vertices.
   Lowest det J: −0.137 (R longissimus thoracis), −0.133/−0.123 (R intercostals). Exact STL checks not run yet.
+
+## v6.2 (2027-01-02)
+- `warp_field` is smoothed more (σ 1.2 → 2 → 3 → 4.5 cells) until det J > 0.05 on the grid. Every object now has min
+  det J ≥ 0.055 (v6.1 had −0.137).
+- `push_field`: each round is scaled down until det(I + ∇D) ≥ 0.5 on the grid (orientation-preserving rounds,
+  σ 1.8, 10 rounds).
+- Intercostals: solid from z-scanline parity of the closed template (`solid_remesh.py`, 1.2 mm), minus donor bone,
+  then marching cubes. Before this step they overlapped the donor ribs (about 48k vertices inside bone).
+- `tendon_map.py` (a local-thickness heuristic for a tendon material) was tried and **rejected by visual check**: the
+  white patches were scattered and not anatomical. It is not used.
+- v6.2 author static checks (96 objects, 1,748,856 edges, 580,836 vertices):
+  - strict self-crossings: 2,630. 1,991 of them are in 44 objects whose raw template already self-crosses; 639
+    (21 objects) were introduced by processing. Gate: 31 VALID / 65 INVALID (T5 on 65, T6 on 18);
+  - muscle vertices in bone: 333 (max 5.6 mm, at SCM and trapezius attachments); 0 UNKNOWN;
+  - muscle edges through bone: 3,143 strict / 0 boundary-only;
+  - bone edges through muscle faces: 24,552 strict / 0 boundary-only, out of 18,442,878;
+  - bone vertices inside VALID muscles: 37,337 (R infraspinatus alone 14,420: the donor scapular blade passes
+    through the fitted muscle), 0 UNKNOWN.
+  The reverse direction shows that the fit around thin bone (scapular blade, acromion) is wrong. This is the next
+  target.
