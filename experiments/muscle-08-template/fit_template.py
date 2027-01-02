@@ -91,8 +91,40 @@ print(json.dumps(REP)[:1500], flush=True)
 SMP = {}; allP = []; allR = []
 for b in keys:
     X = G(TB[b][0]); s, R, t = TR[b]; Y = s * X @ R.T + t; dd, ii = cKDTree(DB[b]).query(Y); ok = dd < 0.008
-    r = np.where(ok[:, None], DB[b][ii] - Y, 0.0); SMP[b] = (cKDTree(X), X); allP.append(Y[ok]); allR.append(r[ok])
+    r = np.where(ok[:, None], DB[b][ii] - Y, 0.0); SMP[b] = (cKDTree(X), X)
+    if b.startswith('scapula') and os.environ.get('SCAP_NONRIGID', '1') == '1': continue   # handled by the non-rigid scapula field
+    allP.append(Y[ok]); allR.append(r[ok])
 allP = np.concatenate(allP); allR = np.concatenate(allR); kdr = cKDTree(allP)
+
+# --- scapular blade pilot (Nord #8304753418): NON-RIGID refinement of the template scapula with side-consistent
+# correspondences (template normal . donor normal > 0.3), so the anterior (costal) and posterior faces of the thin
+# blade never cross-match; displacement smoothed over the template surface (Gaussian, kNN); per-side residuals.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'muscle-07')); import vol_muscles as VM
+SCAP = {}; SCAP_REP = {}
+for side, S in (('L', 'left'), ('R', 'right')):
+    b = f'scapula_{side}'
+    if b not in TR: continue
+    v, f = tpl([f'{S} scapula']); s_, R_, t_ = TR[b]; Y0 = s_ * G(v) @ R_.T + t_; Y = Y0.copy()
+    Tq = Y0[f]; vol = np.einsum('ij,ij->i', Tq[:, 0], np.cross(Tq[:, 1], Tq[:, 2])).sum() / 6
+    if vol < 0: f = f[:, ::-1]   # outward winding so template normals are comparable with the donor STL facet normals
+    Dc, Dn = B.get(b)[0], B.get(b)[1]; kd = cKDTree(Dc)
+    for it in range(20):
+        Nn = VM.vertex_normals(Y, f); dd, ii = kd.query(Y, k=12); ok = (np.einsum('nk,nkd->nk', np.ones_like(dd), Dn[ii] * Nn[:, None, :]) > 0.3) & (dd < 0.015)
+        j = np.argmax(ok, 1); has = ok[np.arange(len(Y)), j]; tgt = Dc[ii[np.arange(len(Y)), j]]
+        disp = np.where(has[:, None], tgt - Y, 0.0); kt = cKDTree(Y); d2, i2 = kt.query(Y, k=48); w = np.exp(-(d2 / 0.006) ** 2) * has[i2]
+        ds = np.einsum('nk,nkd->nd', w, disp[i2]) / np.maximum(w.sum(1), 1e-12)[:, None]; Y = Y + 0.5 * ds
+    # per-side report: scapular plane normal by PCA of donor blade; side by sign of template normal along it
+    c0 = Dc.mean(0); _, _, Vt = np.linalg.svd(Dc - c0, full_matrices=False); pn = Vt[2]; Nn = VM.vertex_normals(Y, f); sgn = Nn @ pn
+    dfin, _ = kd.query(Y); d0, _ = kd.query(Y0); dd2, _ = cKDTree(Y).query(Dc)
+    SCAP_REP[b] = dict(tpl_to_donor_mm_median_before=round(1e3 * np.median(d0), 2), tpl_to_donor_mm_median_after=round(1e3 * np.median(dfin), 2),
+                       sideA_mm_median=round(1e3 * np.median(dfin[sgn > 0.3]), 2), sideB_mm_median=round(1e3 * np.median(dfin[sgn < -0.3]), 2),
+                       donor_to_tpl_mm_p95_after=round(1e3 * np.quantile(dd2, 0.95), 2), max_shift_mm=round(1e3 * np.linalg.norm(Y - Y0, axis=1).max(), 1))
+    SCAP[b] = (cKDTree(Y0), Y - Y0)
+print('scapula nonrigid', SCAP_REP, flush=True)
+# residual term must not double-count the scapulae
+def _scap_field(b, Ysim, sig=0.008):
+    kt, dl = SCAP[b]; d, i = kt.query(Ysim, k=32); w = np.exp(-(d / sig) ** 2); ws = w.sum(1)
+    return np.einsum('nk,nkd->nd', w, dl[i]) / np.maximum(ws, 1e-12)[:, None] * np.minimum(1.0, ws)[:, None]
 
 RIBS = lambda s, a, b: [f'rib{i}_{s}' for i in range(a, b + 1)]
 def attach(k):
@@ -109,7 +141,9 @@ def warp(V, sigma=0.015, sig_r=0.012, bones=None, p=3.0):
     vertex between origin and insertion interpolates smoothly between their transforms (handles arm-pose difference)."""
     X = G(V); W = []; M = []; bones = [b for b in (bones or keys) if b in TR]
     for b in bones:
-        d, _ = SMP[b][0].query(X); W.append(1.0 / np.maximum(d, 1e-4) ** p); s, R, t = TR[b]; M.append(s * X @ R.T + t)
+        d, _ = SMP[b][0].query(X); W.append(1.0 / np.maximum(d, 1e-4) ** p); s, R, t = TR[b]; Ms = s * X @ R.T + t
+        if b in SCAP and os.environ.get('SCAP_NONRIGID', '1') == '1': Ms = Ms + _scap_field(b, Ms)
+        M.append(Ms)
     W = np.array(W); W = W / W.sum(0); Y = np.einsum('bn,bnk->nk', W, np.array(M))
     dd, js = kdr.query(Y, k=48)   # memory-bounded: 48 nearest residual samples (Gaussian weights; far samples ~0)
     w = np.exp(-(dd / sig_r) ** 2); ws = w.sum(1); res = np.einsum('nk,nkd->nd', w, allR[js]) / np.maximum(ws, 1e-12)[:, None] * np.minimum(1.0, ws)[:, None]
@@ -151,4 +185,4 @@ for k, nms in MUSCLES.items():
     JAC[k] = (round(jmin, 3), sg)
     OUT[k] = dict(v=vw.astype(np.float32), jac_min=jmin, f=f.astype(np.int32), src='BodyParts3D 4.0 (CC BY 4.0) template, fitted to donor skeleton', parts=nms)
     print(k, len(v), len(f), 'detJ_min %.3f' % jmin, '%.0fs' % (time.time() - t0), flush=True)
-pickle.dump(dict(res=OUT, report=REP, global_scale=s0, jac_min=JAC), open(sys.argv[1], 'wb')); print('done %.0fs' % (time.time() - t0))
+pickle.dump(dict(res=OUT, report=REP, global_scale=s0, jac_min=JAC, scap=SCAP_REP), open(sys.argv[1], 'wb')); print('done %.0fs' % (time.time() - t0))

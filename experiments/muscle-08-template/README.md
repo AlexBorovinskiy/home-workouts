@@ -80,3 +80,38 @@ The fitted output is derived from the donor skeleton, so it is **PRIVATE**. No f
     through the fitted muscle), 0 UNKNOWN.
   The reverse direction shows that the fit around thin bone (scapular blade, acromion) is wrong. This is the next
   target.
+
+## v6.3 / v6.4 (2027-01-02)
+- `solid_remesh.solid_voxels`, fix for QA #8305600678 and Nord #8304753418:
+  - triangles are winding-normalized in projection;
+  - inside means every edge function > 0, or = 0 on an edge the triangle owns under the top-left rule
+    (complementary half-open ownership of shared edges and vertices);
+  - edge functions are computed in canonical vertex order, so signs on a shared edge are bitwise consistent;
+  - vertical triangles give no events;
+  - a column with an odd number of events is UNKNOWN and never filled (fail-closed, reported).
+  `test_solid_voxels.py` covers 72 cube fixtures (4 cap diagonals × 3 cyclic rotations × reversed order × 3 dyadic
+  spacings, grid-aligned), rotated non-aligned cubes, tetrahedra and a near-degenerate sliver. The new function
+  gives 0 misses and 0 false fills. The v6.2 function misses 6,792 of 89,880 interior voxels on the same cubes. On the
+  real intercostal meshes old and new give identical masks (XOR 0, 0 UNKNOWN columns): ties never occur with
+  non-lattice coordinates there.
+- `push_field`: a round whose field still fails det ≥ 0.5 after 8 halvings is NOT applied (fail-closed). Positive det
+  at the grid nodes is not claimed to prove injectivity.
+- Scapular blade pilot (Nord #8304753418): non-rigid refinement of the template scapula with side-consistent
+  correspondences (template normal · donor normal > 0.3), so the costal and posterior faces never cross-match.
+  Median template-to-donor distance 2.96 / 3.04 → 0.29 / 0.30 mm (L/R); per side 0.29/0.30 and 0.30/0.32 mm;
+  donor-to-template p95 4.4 / 5.1 mm. This did **not** remove the thin-bone collisions: in the raw template itself,
+  789 of 14,055 template-scapula vertices are inside the template infraspinatus (template convention: muscles overlap
+  their attachment bone).
+- v6.4: every muscle is rebuilt as a boolean difference with donor bone. Steps: scanline-parity solid (1.5 mm;
+  intercostals 1.2 mm) minus the 2 mm donor bone occupancy (dilated by 1 voxel for R iliocostalis thoracis, R
+  infraspinatus and R pectoralis sternocostal), Gaussian field σ = 1.1 voxel, marching cubes. There is no mesh
+  smoothing, because Taubin on thin sheets created self-crossings. `clean_mesh(orient='global')` keeps cavities inverse
+  to their host, and it welds positions that coincide after the float32 cast.
+- v6.4 author static checks, full resolution, 96 objects:
+  - gate: 96 VALID;
+  - muscle edges through bone: 0 strict / 0 boundary-only (3,610,563 edges);
+  - muscle vertices in bone: 0 (1,203,605 vertices, 0 UNKNOWN);
+  - bone edges through muscle faces: 0 strict / 0 boundary-only (13,881,196 edges);
+  - bone vertices inside muscle: 0 (4,524,791 vertices, 0 UNKNOWN).
+  Not covered: muscle-muscle contact, poses and the decimated USDZ. Cost: the surface near attachments is pulled back
+  from bone by up to about 2–3 mm (voxel carve).

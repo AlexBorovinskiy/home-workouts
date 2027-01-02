@@ -256,20 +256,28 @@ def push_out(v, occ_bone, G, margin=0.0005, it=3, f=None, spread=12, untangle=6)
     return v, int(moved.sum()), nflip
 
 
-def clean_mesh(v, f, min_vol=1e-9, min_faces=8):
+def clean_mesh(v, f, min_vol=1e-9, min_faces=8, orient='component'):
     """Post-processing for the topology gate (QA #8297673003): drop degenerate faces (repeated index / zero area), drop
     connected components with |signed volume| < min_vol (1 mm^3) or fewer than min_faces faces (marching-cubes
     specks), and orient every remaining component OUTWARD (skimage marching cubes on a 0..1 mask returns faces wound
     toward increasing field, i.e. inward). Unreferenced vertices removed. Returns (v, f, report)."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
-    v = np.asarray(v); f = np.asarray(f, np.int64); T = v[f].astype(float)
+    # weld positions that coincide EXACTLY after the float32 storage cast (two marching-cubes vertices can round to one
+    # float32 point -> zero-area faces, v6.4 L intercostales externi): collapse them first (edge collapse of length 0)
+    v = np.asarray(v, np.float32).astype(float); f = np.asarray(f, np.int64)
+    u, inv = np.unique(v, axis=0, return_inverse=True); rep0 = len(v) - len(u); v = u; f = inv.reshape(-1)[f]; T = v[f]
     a2 = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1)
-    keep = (f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2]) & (a2 > 0); rep = dict(degenerate=int((~keep).sum()))
+    keep = (f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2]) & (a2 > 0); rep = dict(degenerate=int((~keep).sum()), welded=int(rep0))
     f = f[keep]; T = T[keep]
     E = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); n, lab = connected_components(coo_matrix((np.ones(len(E)), (E[:, 0], E[:, 1])), shape=(len(v), len(v))), directed=False)
     fl = lab[f[:, 0]]; vol = np.zeros(n); cnt = np.bincount(fl, minlength=n); np.add.at(vol, fl, np.einsum('ij,ij->i', T[:, 0], np.cross(T[:, 1], T[:, 2])) / 6.0)
     small = (np.abs(vol) < min_vol) | (cnt < min_faces); used = cnt > 0
     rep.update(components_dropped=int((small & used).sum()), faces_dropped=int(cnt[small].sum()), components_flipped=int(((vol < 0) & ~small & used).sum()))
-    ok = ~small[fl]; f = f[ok]; flip = vol[fl[ok]] < 0; f[flip] = f[flip][:, ::-1]
+    ok = ~small[fl]; f = f[ok]
+    if orient == 'global':   # marching cubes of a voxel mask: one consistent winding for the whole mesh, so cavities keep the
+        if vol[~small].sum() < 0: f = f[:, ::-1]   # opposite orientation of their host (T6 depth parity); flip all or nothing
+        rep['components_flipped'] = 0
+    else:
+        flip = vol[fl[ok]] < 0; f[flip] = f[flip][:, ::-1]
     u, inv = np.unique(f.ravel(), return_inverse=True); return v[u], inv.reshape(-1, 3).astype(np.int32), rep
